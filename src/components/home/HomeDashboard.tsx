@@ -1,0 +1,658 @@
+'use client';
+
+import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
+import {
+  Check,
+  Cloud,
+  Code2,
+  Cpu,
+  Download,
+  HardDrive,
+  Image as ImageIcon,
+  Lock,
+  MessageSquare,
+  Mic,
+  RefreshCw,
+  Share2,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
+import type {
+  AiGrade,
+  CloudAiService,
+  DeepScanParseResult,
+  DeviceSpec,
+  Dictionary,
+  HardwareProfile,
+  Locale,
+  LocalModelSpec,
+  ModelCategory,
+  MultiGpuCount,
+  SpecCardPayload,
+} from '@/types/schema';
+import { SITE_URL } from '@/lib/site-config';
+import {
+  buildHybridDiagnosisReport,
+  buildProfileFromDevice,
+} from '@/lib/calculator';
+import {
+  detectHardwareProfile,
+  detectMobileEnvironment,
+} from '@/lib/hardware-detector';
+import { applyDeepScanToProfile } from '@/lib/deep-scan-parser';
+import { downloadSpecCardPng, generateSpecCardDataUrl } from '@/lib/spec-card-canvas';
+import { DualGpuBanner } from './DualGpuBanner';
+import { DevicePicker } from './DevicePicker';
+import { ModelCard } from './ModelCard';
+import { SafeInstallModal } from './SafeInstallModal';
+
+interface HomeDashboardProps {
+  locale: Locale;
+  dict: Dictionary;
+  devices: DeviceSpec[];
+  models: LocalModelSpec[];
+  cloudServices: CloudAiService[];
+}
+
+interface UrlQuerySyncProps {
+  devices: DeviceSpec[];
+  onRestoreFromQuery: (profile: HardwareProfile) => void;
+  onNoQueryParams: () => void;
+}
+
+/**
+ * Isolated component using useSearchParams() — MUST remain wrapped in <Suspense>
+ * for Next.js static export compliance.
+ */
+function UrlQuerySync({
+  devices,
+  onRestoreFromQuery,
+  onNoQueryParams,
+}: UrlQuerySyncProps) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const deviceParam = searchParams.get('device');
+    const ramParam = searchParams.get('ram');
+    const gpusParam = searchParams.get('gpus');
+
+    if (deviceParam) {
+      const matched = devices.find(
+        (d) => d.slug.toLowerCase() === deviceParam.trim().toLowerCase()
+      );
+      if (matched) {
+        const parsedRam = ramParam ? Number(ramParam) : undefined;
+        const validRam =
+          parsedRam && Number.isFinite(parsedRam) && parsedRam >= 2 && parsedRam <= 512
+            ? Math.round(parsedRam)
+            : matched.defaultRamGB;
+        const parsedGpus = Number(gpusParam);
+        const validGpus: MultiGpuCount =
+          matched.supportsMultiGpu && (parsedGpus === 2 || parsedGpus === 4)
+            ? parsedGpus
+            : 1;
+
+        const restored = buildProfileFromDevice(matched, {
+          ramGB: validRam,
+          gpuCount: validGpus,
+          source: 'url-query',
+        });
+        onRestoreFromQuery(restored);
+        return;
+      }
+    }
+
+    onNoQueryParams();
+  }, [searchParams, devices, onRestoreFromQuery, onNoQueryParams]);
+
+  return null;
+}
+
+function gradeBadgeColor(grade: AiGrade): string {
+  switch (grade) {
+    case 'S':
+    case 'A':
+      return 'bg-emerald-500 text-white';
+    case 'B':
+      return 'bg-blue-600 text-white';
+    case 'C':
+    case 'D':
+      return 'bg-amber-500 text-white';
+    default:
+      return 'bg-red-500 text-white';
+  }
+}
+
+export function HomeDashboard({
+  locale,
+  dict,
+  devices,
+  models,
+  cloudServices,
+}: HomeDashboardProps) {
+  // Deterministic initial profile matching SSR + first hydration render (zero mismatch)
+  const initialDevice = useMemo(
+    () => devices.find((d) => d.slug === 'rtx-4060-8gb') ?? devices[0],
+    [devices]
+  );
+
+  const [profile, setProfile] = useState<HardwareProfile>(() =>
+    buildProfileFromDevice(initialDevice, { source: 'manual-selection' })
+  );
+  const [scanning, setScanning] = useState(false);
+  const [activeTab, setActiveTab] = useState<ModelCategory>('chat');
+  const [isMobileClient, setIsMobileClient] = useState(false);
+  const [selectedInstallModel, setSelectedInstallModel] =
+    useState<LocalModelSpec | null>(null);
+  const [linkCopied, setLinkCopied] = useState(false);
+  const [cardStatus, setCardStatus] = useState<'idle' | 'generating' | 'done'>('idle');
+  const [lastCardPreview, setLastCardPreview] = useState<string | null>(null);
+
+  const runLiveScan = useCallback(async () => {
+    setScanning(true);
+    try {
+      const detected = await detectHardwareProfile(devices, { runBenchmark: true });
+      setProfile(detected);
+    } finally {
+      setScanning(false);
+    }
+  }, [devices]);
+
+  // Mobile auto-pin strictly inside useEffect for zero hydration errors
+  useEffect(() => {
+    const mobile = detectMobileEnvironment();
+    setIsMobileClient(mobile);
+    if (mobile) {
+      setActiveTab('mobile');
+    }
+  }, []);
+
+  const handleRestoreFromQuery = useCallback((restored: HardwareProfile) => {
+    setProfile(restored);
+    setScanning(false);
+  }, []);
+
+  const handleNoQueryParams = useCallback(() => {
+    void runLiveScan();
+  }, [runLiveScan]);
+
+  const report = useMemo(
+    () => buildHybridDiagnosisReport(profile, models, cloudServices),
+    [profile, models, cloudServices]
+  );
+
+  const orderedTabs: ModelCategory[] = useMemo(() => {
+    const base: ModelCategory[] = ['chat', 'coding', 'image', 'voice-video', 'mobile'];
+    if (isMobileClient) {
+      return ['mobile', 'chat', 'coding', 'image', 'voice-video'];
+    }
+    return base;
+  }, [isMobileClient]);
+
+  const tabMeta: Record<ModelCategory, { label: string; icon: React.ReactNode }> = {
+    chat: { label: dict.tabs.chat, icon: <MessageSquare className="h-4 w-4" /> },
+    coding: { label: dict.tabs.coding, icon: <Code2 className="h-4 w-4" /> },
+    image: { label: dict.tabs.image, icon: <ImageIcon className="h-4 w-4" /> },
+    'voice-video': { label: dict.tabs.voiceVideo, icon: <Mic className="h-4 w-4" /> },
+    mobile: { label: dict.tabs.mobile, icon: <Smartphone className="h-4 w-4" /> },
+  };
+
+  const handleSelectDevice = (device: DeviceSpec) => {
+    setProfile(
+      buildProfileFromDevice(device, {
+        ramGB: device.defaultRamGB,
+        gpuCount: 1,
+        source: 'manual-selection',
+      })
+    );
+  };
+
+  const handleChangeRam = (newRam: number) => {
+    setProfile((prev) => ({
+      ...prev,
+      ramGB: newRam,
+      vramGB:
+        prev.memoryType === 'unified-memory' || prev.memoryType === 'mobile-ram'
+          ? newRam
+          : prev.vramGB,
+    }));
+  };
+
+  const handleChangeGpuCount = (count: MultiGpuCount) => {
+    setProfile((prev) => ({ ...prev, gpuCount: count }));
+  };
+
+  const handleApplyDeepScan = (parsed: DeepScanParseResult) => {
+    setProfile((prev) => applyDeepScanToProfile(prev, parsed, devices));
+  };
+
+  const handleCopyShareUrl = async () => {
+    const params = new URLSearchParams();
+    if (profile.deviceSlug) params.set('device', profile.deviceSlug);
+    params.set('ram', String(profile.ramGB));
+    if (profile.gpuCount > 1) params.set('gpus', String(profile.gpuCount));
+
+    const origin =
+      typeof window !== 'undefined' ? window.location.origin : SITE_URL;
+    const url = `${origin}/${locale}/?${params.toString()}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2000);
+    } catch {
+      // Fallback
+    }
+  };
+
+  const buildSpecPayload = (): SpecCardPayload => {
+    const topRec =
+      report.recommendationsByCategory.chat.find((r) => r.status !== 'too-heavy') ??
+      report.recommendationsByCategory.mobile.find((r) => r.status !== 'too-heavy') ??
+      report.recommendationsByCategory.chat[0];
+
+    const speedLabel = topRec
+      ? `${topRec.estimatedSpeed} ${topRec.model.speedUnit}`
+      : 'Cloud AI Recommended';
+
+    return {
+      locale,
+      deviceName: profile.gpuName,
+      ramGB: profile.ramGB,
+      vramGB: profile.vramGB,
+      gpuCount: profile.gpuCount,
+      score: report.score,
+      grade: report.grade,
+      tier: report.tier,
+      topModelName: topRec ? topRec.model.name : 'Free Cloud AI Combo',
+      topModelCloudEquiv: topRec ? topRec.model.cloudEquivalent : 'ChatGPT Free + NotebookLM',
+      topSpeedLabel: speedLabel,
+      siteUrl: SITE_URL,
+      labels: dict.specCard,
+    };
+  };
+
+  const handleDownloadSpecCard = () => {
+    setCardStatus('generating');
+    try {
+      const payload = buildSpecPayload();
+      const dataUrl = generateSpecCardDataUrl(payload);
+      if (dataUrl) {
+        setLastCardPreview(dataUrl);
+      }
+      downloadSpecCardPng(
+        payload,
+        `aifitcheck-${profile.deviceSlug || 'spec'}-${report.grade}.png`
+      );
+      setCardStatus('done');
+      window.setTimeout(() => setCardStatus('idle'), 2500);
+    } catch {
+      setCardStatus('idle');
+    }
+  };
+
+  const scrollToPicker = () => {
+    const el = document.getElementById('device-picker');
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const input = document.getElementById('device-search-input');
+    if (input instanceof HTMLInputElement) input.focus();
+  };
+
+  const activeRecommendations = report.recommendationsByCategory[activeTab] ?? [];
+
+  return (
+    <div className="space-y-6">
+      {/* Static-export safe URL query state restorer */}
+      <Suspense fallback={null}>
+        <UrlQuerySync
+          devices={devices}
+          onRestoreFromQuery={handleRestoreFromQuery}
+          onNoQueryParams={handleNoQueryParams}
+        />
+      </Suspense>
+
+      {/* Hero + Live Hardware Scanner Dashboard */}
+      <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <div className="bg-gradient-to-br from-blue-600 via-blue-700 to-slate-900 px-6 py-7 text-white sm:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-xs font-semibold text-emerald-200 ring-1 ring-emerald-400/40">
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+              {dict.hero.privacyBadge}
+            </span>
+            <button
+              type="button"
+              onClick={() => void runLiveScan()}
+              disabled={scanning}
+              data-testid="rescan-btn"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-white/15 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-xs transition hover:bg-white/25 disabled:opacity-60"
+            >
+              <RefreshCw
+                className={`h-3.5 w-3.5 ${scanning ? 'animate-spin' : ''}`}
+                aria-hidden="true"
+              />
+              <span>{scanning ? dict.hero.scanningStatus : dict.hero.reScanButton}</span>
+            </button>
+          </div>
+
+          <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
+            {dict.hero.title}
+          </h1>
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
+            {dict.hero.subtitle}
+          </p>
+        </div>
+
+        {/* Detected Specs & Score Grid */}
+        <div className="grid grid-cols-1 gap-6 p-6 lg:grid-cols-12">
+          {/* Score & Grade Gauge */}
+          <div className="flex items-center gap-5 rounded-xl border border-slate-200 bg-slate-50 p-4 lg:col-span-4 dark:border-slate-800 dark:bg-slate-950/70">
+            <div className="relative flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-white shadow-inner ring-4 ring-blue-600/20 dark:bg-slate-900">
+              <div className="text-center">
+                <p
+                  data-testid="score-value"
+                  className="text-3xl font-black leading-none text-slate-900 dark:text-white"
+                >
+                  {report.score}
+                </p>
+                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+                  / 100
+                </p>
+              </div>
+              <span
+                data-testid="grade-badge"
+                className={`absolute -right-1 -bottom-1 flex h-8 w-8 items-center justify-center rounded-full text-sm font-black shadow-md ${gradeBadgeColor(
+                  report.grade
+                )}`}
+              >
+                {report.grade}
+              </span>
+            </div>
+
+            <div className="min-w-0">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                {dict.scanner.scoreLabel}
+              </p>
+              <p
+                data-testid="detected-gpu-name"
+                className="mt-1 truncate text-base font-bold text-slate-900 dark:text-white"
+                title={profile.gpuName}
+              >
+                {profile.gpuName}
+              </p>
+              <p className="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+                {dict.scanner.sourceLabels[profile.detectionSource]}
+              </p>
+            </div>
+          </div>
+
+          {/* Detailed Hardware Spec Cards */}
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-8">
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                {profile.memoryType === 'dedicated-vram'
+                  ? dict.scanner.vramLabel
+                  : dict.scanner.unifiedMemoryLabel}
+              </p>
+              <p
+                data-testid="detected-vram"
+                className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white"
+              >
+                {profile.gpuCount > 1
+                  ? `${profile.vramGB}GB × ${profile.gpuCount}`
+                  : `${profile.vramGB} GB`}
+              </p>
+              <p className="text-[11px] text-slate-500">{profile.memoryBandwidthGBs} GB/s</p>
+            </div>
+
+            <div className="rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-slate-950/50">
+              <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                {dict.scanner.ramLabel}
+              </p>
+              <p
+                data-testid="detected-ram"
+                className="mt-1 text-lg font-extrabold text-slate-900 dark:text-white"
+              >
+                {profile.ramGB} GB
+              </p>
+              <p className="text-[11px] text-slate-500">
+                {dict.scanner.cpuLabel}: {profile.cpuCores}
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3.5 dark:border-emerald-900/60 dark:bg-emerald-950/30">
+              <p className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300">
+                {dict.scanner.usableMemoryLabel}
+              </p>
+              <p className="mt-1 text-lg font-extrabold text-emerald-700 dark:text-emerald-300">
+                {report.usableMemoryGB} GB
+              </p>
+              <p className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">
+                {report.runnableCount} {dict.hybridReport.runnableSummary}
+              </p>
+            </div>
+
+            {/* Share & PNG Virality Actions */}
+            <div className="flex flex-col justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-800 dark:bg-slate-950/50">
+              <button
+                type="button"
+                onClick={handleCopyShareUrl}
+                data-testid="copy-share-link-btn"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                {linkCopied ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <span>{dict.share.linkCopied}</span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3.5 w-3.5" />
+                    <span>{dict.share.copyLink}</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleDownloadSpecCard}
+                data-testid="download-png-card-btn"
+                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-700"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>
+                  {cardStatus === 'generating'
+                    ? dict.share.generatingCard
+                    : cardStatus === 'done'
+                    ? dict.share.cardDownloaded
+                    : dict.share.downloadCard}
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Subtle status footer note */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 bg-slate-50/70 px-6 py-2.5 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
+          <span className="flex items-center gap-1.5">
+            <Cpu className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            {profile.detectionSource === 'webgl2-fallback'
+              ? dict.scanner.webglFallbackNote
+              : profile.benchmarkRan
+              ? dict.scanner.benchmarkCompleteNote
+              : dict.scanner.manualOverrideNote}
+          </span>
+          {lastCardPreview && (
+            <span
+              data-testid="png-card-generated-indicator"
+              className="font-semibold text-emerald-600 dark:text-emerald-400"
+            >
+              ✓ PNG Card Ready ({Math.round(lastCardPreview.length / 1024)} KB)
+            </span>
+          )}
+        </div>
+      </section>
+
+      {/* Dual-GPU Laptop Protection & Read-Only Deep Scan */}
+      <DualGpuBanner
+        visible={profile.isWindowsIntegratedSuspect}
+        devices={devices}
+        dict={dict}
+        onJumpToPicker={scrollToPicker}
+        onApplyDeepScan={handleApplyDeepScan}
+      />
+
+      {/* Consumer Device Picker + RAM + Multi-GPU */}
+      <DevicePicker
+        devices={devices}
+        selectedSlug={profile.deviceSlug}
+        ramGB={profile.ramGB}
+        gpuCount={profile.gpuCount}
+        supportsMultiGpu={
+          profile.matchedDevice?.supportsMultiGpu ??
+          (profile.category === 'desktop-gpu' && profile.memoryType === 'dedicated-vram')
+        }
+        dict={dict}
+        onSelectDevice={handleSelectDevice}
+        onChangeRam={handleChangeRam}
+        onChangeGpuCount={handleChangeGpuCount}
+      />
+
+      {/* Hybrid Local + Cloud AI Diagnosis Box */}
+      <section
+        aria-label={dict.hybridReport.sectionTitle}
+        data-testid="hybrid-diagnosis-box"
+        className={`rounded-2xl border p-6 shadow-xs ${
+          report.tier === 'high-spec'
+            ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30'
+            : report.tier === 'mid-spec'
+            ? 'border-blue-200 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30'
+            : 'border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/30'
+        }`}
+      >
+        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                {dict.hybridReport.sectionTitle}
+              </span>
+              {report.estimatedMonthlySavingsUsd > 0 && (
+                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                  {dict.hybridReport.savingsBadge}: ~${report.estimatedMonthlySavingsUsd}/mo
+                </span>
+              )}
+            </div>
+
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              {report.tier === 'high-spec'
+                ? dict.hybridReport.highSpecTitle
+                : report.tier === 'mid-spec'
+                ? dict.hybridReport.midSpecTitle
+                : dict.hybridReport.lowSpecTitle}
+            </h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {report.tier === 'high-spec'
+                ? dict.hybridReport.highSpecBody
+                : report.tier === 'mid-spec'
+                ? dict.hybridReport.midSpecBody
+                : dict.hybridReport.lowSpecBody}
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              {dict.hybridReport.usableMemoryNote}
+            </p>
+          </div>
+
+          <Link
+            href={`/${locale}/cloud-ai/`}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-blue-700"
+          >
+            <Cloud className="h-4 w-4" aria-hidden="true" />
+            <span>{dict.hybridReport.lowSpecCta}</span>
+          </Link>
+        </div>
+      </section>
+
+      {/* Popularity-Ordered 5 Category Tabs */}
+      <section aria-label="Recommended Local AI Models" className="space-y-4">
+        <div
+          role="tablist"
+          className="flex gap-2 overflow-x-auto pb-1"
+        >
+          {orderedTabs.map((cat) => {
+            const meta = tabMeta[cat];
+            const recs = report.recommendationsByCategory[cat] ?? [];
+            const runnableInTab = recs.filter((r) => r.status !== 'too-heavy').length;
+            const isActive = activeTab === cat;
+
+            return (
+              <button
+                key={cat}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                data-testid={`tab-${cat}`}
+                onClick={() => setActiveTab(cat)}
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-bold transition ${
+                  isActive
+                    ? 'border-blue-600 bg-blue-600 text-white shadow-sm'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200'
+                }`}
+              >
+                {meta.icon}
+                <span>{meta.label}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
+                    isActive
+                      ? 'bg-white/20 text-white'
+                      : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300'
+                  }`}
+                >
+                  {runnableInTab}/{recs.length}
+                </span>
+                {cat === 'mobile' && isMobileClient && (
+                  <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[10px] font-bold">
+                    {dict.tabs.mobileAutoPinnedBadge}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+          <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span>{dict.hybridReport.cloudEquivExplainer}</span>
+        </p>
+
+        {/* Model Cards Grid */}
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {activeRecommendations.map((rec) => (
+            <ModelCard
+              key={rec.model.slug}
+              recommendation={rec}
+              locale={locale}
+              dict={dict}
+              onOpenInstall={setSelectedInstallModel}
+            />
+          ))}
+        </div>
+
+        {/* Disk & Quantization reminder strip */}
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+          <HardDrive className="h-4 w-4 shrink-0 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <span>{dict.hybridReport.usableMemoryNote}</span>
+        </div>
+      </section>
+
+      {/* Anti-Scam Safe Official Install Modal */}
+      <SafeInstallModal
+        model={selectedInstallModel}
+        locale={locale}
+        dict={dict}
+        onClose={() => setSelectedInstallModel(null)}
+      />
+    </div>
+  );
+}

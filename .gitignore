@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js build & static export
+/.next/
+/out/
+/build
+
+# Testing & logs
+/coverage
+*.log
+npm-debug.log*
+
+# Local env files
+.env
+.env*.local
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Weekly sync transient report
+sync-report.md

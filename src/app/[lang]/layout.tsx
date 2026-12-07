@@ -1,0 +1,111 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import {
+  buildCanonicalUrl,
+  isValidLocale,
+  LOCALE_META,
+  SITE_NAME,
+  SUPPORTED_LOCALES,
+} from '@/lib/site-config';
+import { getDictionary } from '@/lib/i18n';
+import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
+import { LanguageBanner } from '@/components/LanguageBanner';
+import { LocaleHtmlLang } from '@/components/LocaleHtmlLang';
+
+export function generateStaticParams() {
+  return SUPPORTED_LOCALES.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+
+  const dict = getDictionary(lang);
+  const alternatesLanguages: Record<string, string> = {};
+  for (const loc of SUPPORTED_LOCALES) {
+    alternatesLanguages[loc] = buildCanonicalUrl(`/${loc}/`);
+  }
+
+  return {
+    title: {
+      default: dict.meta.siteTitle,
+      template: `%s | ${SITE_NAME}`,
+    },
+    description: dict.meta.siteDescription,
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/`),
+      languages: {
+        ...alternatesLanguages,
+        'x-default': buildCanonicalUrl('/en/'),
+      },
+    },
+    openGraph: {
+      title: dict.meta.siteTitle,
+      description: dict.meta.siteDescription,
+      locale: LOCALE_META[lang].ogLocale,
+      siteName: SITE_NAME,
+      type: 'website',
+      url: buildCanonicalUrl(`/${lang}/`),
+    },
+  };
+}
+
+export default async function LocaleLayout({
+  children,
+  params,
+}: {
+  children: React.ReactNode;
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
+
+  const dict = getDictionary(lang);
+
+  return (
+    <div className="flex min-h-screen flex-col" data-locale={lang}>
+      <LocaleHtmlLang locale={lang} />
+      <LanguageBanner currentLocale={lang} />
+      <Header
+        locale={lang}
+        labels={{
+          home: dict.nav.home,
+          cloudAi: dict.nav.cloudAi,
+          about: dict.nav.about,
+          privacy: dict.nav.privacy,
+          darkMode: dict.nav.darkMode,
+          lightMode: dict.nav.lightMode,
+          openMenu: dict.nav.openMenu,
+          closeMenu: dict.nav.closeMenu,
+        }}
+      />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        {children}
+      </main>
+      <Footer
+        locale={lang}
+        labels={{
+          tagline: dict.footer.tagline,
+          privacyNote: dict.footer.privacyNote,
+          productTitle: dict.footer.productTitle,
+          trustTitle: dict.footer.trustTitle,
+          languagesTitle: dict.footer.languagesTitle,
+          copyright: dict.footer.copyright,
+          home: dict.nav.home,
+          cloudAi: dict.nav.cloudAi,
+          about: dict.nav.about,
+          privacy: dict.nav.privacy,
+          disclaimer: dict.nav.disclaimer,
+          contact: dict.nav.contact,
+        }}
+      />
+    </div>
+  );
+}

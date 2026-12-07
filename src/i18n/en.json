@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "siteTitle": "AIFitCheck — Can Your PC, Mac or Phone Run Local AI?",
+    "siteDescription": "Free 100% local browser hardware check for Local AI models (Llama, Qwen, DeepSeek, FLUX, Whisper) with realistic VRAM margins, anti-scam official links, and Cloud AI guides.",
+    "cloudAiTitle": "Cloud AI Guide — Free Tier Golden Combo, $20 Pro & Privacy Opt-Out",
+    "cloudAiDescription": "Compare the best 100% Free Cloud AI combo (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), $20/mo Pro plans, Local vs Cloud matrix, and 10-second AI training opt-out steps.",
+    "aboutTitle": "About AIFitCheck — Methodology & Authoritative Sources",
+    "aboutDescription": "Learn how AIFitCheck calculates safe OS VRAM margins, tok/s speeds, and Cloud AI intelligence equivalents using Hugging Face, LMArena, LiveBench, and OpenRouter.",
+    "privacyTitle": "Privacy Policy — 100% Local Browser Scan Guarantee",
+    "privacyDescription": "AIFitCheck executes all WebGPU, WebGL2, and deep-scan parsing strictly inside your browser with zero hardware telemetry uploads.",
+    "disclaimerTitle": "Disclaimer — Hardware Estimates & Official Third-Party Links",
+    "disclaimerDescription": "Important disclosures about local AI speed estimates, open-source licenses, and third-party official links.",
+    "contactTitle": "Contact & Anti-Scam Link Reporting",
+    "contactDescription": "Report broken official links, fake AI malware ads, or suggest new hardware and models for AIFitCheck."
+  },
+  "nav": {
+    "home": "AI Spec Check",
+    "cloudAi": "Cloud AI Guide",
+    "about": "About",
+    "privacy": "Privacy",
+    "disclaimer": "Disclaimer",
+    "contact": "Contact",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode",
+    "language": "Language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "langBanner": {
+    "suggestion": "Prefer viewing AIFitCheck in English?",
+    "switchButton": "Switch to English",
+    "dismissButton": "Dismiss"
+  },
+  "hero": {
+    "privacyBadge": "100% Local Browser Scan · Zero Server Upload",
+    "title": "What Local AI Can Your Device Actually Run?",
+    "subtitle": "Instant, private WebGPU hardware diagnosis with realistic OS memory margins, Cloud AI equivalents, and anti-scam official download links.",
+    "scanButton": "Scan My Hardware Now",
+    "scanningStatus": "Running 2-second local WebGPU check…",
+    "reScanButton": "Re-Scan"
+  },
+  "scanner": {
+    "scoreLabel": "Local AI Score",
+    "gradeLabel": "Grade",
+    "detectedGpu": "Detected Hardware",
+    "vramLabel": "Dedicated VRAM",
+    "unifiedMemoryLabel": "Unified / Device Memory",
+    "ramLabel": "System RAM",
+    "usableMemoryLabel": "Safe Usable AI Memory",
+    "cpuLabel": "CPU Threads",
+    "multiGpuLabel": "Multi-GPU Count",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU High-Performance Auto-Wake",
+      "webgpu-low-power": "WebGPU Standard Adapter",
+      "webgl2-fallback": "WebGL2 Silent Fallback",
+      "deep-scan-paste": "Read-Only Deep Scan Verified",
+      "manual-selection": "Manual Consumer Device Selection",
+      "url-query": "Shared URL Spec Snapshot"
+    },
+    "webglFallbackNote": "Your browser uses WebGL2 compatibility mode — specs are estimated locally with zero errors. Pick your exact device below anytime.",
+    "benchmarkCompleteNote": "2-second local WebGPU compute benchmark completed inside your browser.",
+    "manualOverrideNote": "Using selected device specifications — all calculations run 100% locally."
+  },
+  "dualGpuAlert": {
+    "title": "Hidden RTX / Discrete GPU Detected? Browser Power-Saving Alert",
+    "body": "Windows browsers often hide dedicated RTX/Radeon laptop GPUs behind integrated graphics (Intel UHD / Iris Xe / AMD Radeon) to save battery. Unlock your real Local AI score with Option A or Option B below.",
+    "optionAButton": "Option A: Pick My GPU Manually (1 Click)",
+    "optionBButton": "Option B: Zero-Install Safe Deep Scan",
+    "b1Title": "B-1 · 3-Step Task Manager Check (Zero Commands)",
+    "b1Steps": [
+      "Press Ctrl + Shift + Esc on Windows to open Task Manager.",
+      "Click the Performance tab (graph icon) in the left sidebar.",
+      "Check GPU 1 (e.g., NVIDIA RTX 4060) and Dedicated GPU Memory, then pick it in Option A."
+    ],
+    "b2Title": "B-2 · Transparent Read-Only Deep Scan (Anti-ClickFix Safe)",
+    "b2Subtitle": "100% read-only system query piped to clipboard — zero downloads, zero curl/iwr/iex, zero Base64. Inspect the plain command, run it, and paste the copied text below (bypasses Windows' 4GB WMI bug via 64-bit Registry & nvidia-smi).",
+    "b2SafetyBadge": "Anti-ClickFix Verified · Read-Only · Zero Network Calls",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS Terminal",
+    "copyCommand": "Copy Read-Only Command",
+    "copied": "Copied!",
+    "pasteLabel": "Paste Copied Spec Output Here (Parsed 100% Locally)",
+    "pastePlaceholder": "Example:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "Parse & Apply Real Specs",
+    "parseSuccess": "Real hardware applied locally! Updated GPU, VRAM, and RAM.",
+    "parseError": "Could not detect GPU or memory values. Paste the full output from the read-only command or type e.g. 'RTX 4060 8GB 16GB RAM'."
+  },
+  "devicePicker": {
+    "title": "Or Search Your Device by Consumer Name",
+    "searchPlaceholder": "Try \"RTX 4060\", \"MacBook Air M4\", \"iPhone 16 Pro\", \"Galaxy S25\"…",
+    "quickPopularLabel": "Popular Devices:",
+    "allCategories": "All",
+    "categoryLabels": {
+      "desktop-gpu": "Desktop GPU",
+      "laptop-gpu": "Laptop GPU",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "Integrated",
+      "smartphone": "Smartphone"
+    },
+    "noResults": "No matching device found. Try searching by GPU model (e.g. RTX 4060) or phone name.",
+    "customRamLabel": "System RAM (GB)",
+    "multiGpuHint": "Desktop Multi-GPU Pooling (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "Copy Share Link",
+    "linkCopied": "Share Link Copied!",
+    "downloadCard": "Download PNG Spec Card",
+    "generatingCard": "Generating PNG…",
+    "cardDownloaded": "PNG Card Saved!"
+  },
+  "hybridReport": {
+    "sectionTitle": "Hybrid Local + Cloud AI Diagnosis",
+    "lowSpecTitle": "Save Time: Pair Light Offline Notes with 100% Free Cloud AI",
+    "lowSpecBody": "Your device is best kept light — run tiny 1B–3B models offline only for quick notes, and unlock flagship intelligence today for $0/mo using the Free Cloud AI Golden Combo (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecCta": "Open 100% Free Cloud AI Golden Combo →",
+    "midSpecTitle": "Balanced Hybrid Sweet Spot — Great 7B–14B Local AI + Free Cloud Backup",
+    "midSpecBody": "Your hardware runs smooth 7B–14B Local AI for private docs, daily chat, and coding with zero cloud uploads, while Free Cloud AI covers real-time web research and heavy tasks.",
+    "highSpecTitle": "Powerhouse Local AI Workstation — Save up to $20/mo in Subscriptions!",
+    "highSpecBody": "Your hardware runs flagship 14B–32B+ reasoning, coding, and FLUX image models completely offline. Keep private data 100% local and reserve Cloud AI strictly for live web search.",
+    "savingsBadge": "Est. Subscription Savings",
+    "usableMemoryNote": "Calculated with strict OS safety margins (Discrete VRAM − 1GB · Apple Silicon 70% · Mobile 60%).",
+    "cloudEquivExplainer": "Every model shows its Cloud AI intelligence equivalent so you know what quality to expect before downloading.",
+    "runnableSummary": "runnable models matched for your hardware"
+  },
+  "tabs": {
+    "chat": "Chat & Docs",
+    "coding": "Coding",
+    "image": "Image Gen",
+    "voiceVideo": "Voice & Video",
+    "mobile": "Offline Mobile Apps",
+    "mobileAutoPinnedBadge": "Pinned for Mobile"
+  },
+  "modelCard": {
+    "statusOptimal": "Optimal",
+    "statusRunnable": "Runnable",
+    "statusPartialOffload": "Partial GPU Offload · Slower",
+    "statusTooHeavy": "Too Heavy",
+    "speedLightning": "Lightning Fast",
+    "speedSmooth": "Smooth",
+    "speedUsable": "Usable",
+    "speedTooSlow": "Too Slow",
+    "diskLabel": "Disk",
+    "downloadTimeLabel": "100Mbps DL",
+    "minUnit": "min",
+    "quantLabel": "Quant",
+    "shortChatOk": "Short chat fits cleanly",
+    "longPdfWarning": "Long PDF (32K+) may slow down — tighten context length",
+    "powerAdapterTip": "Laptop tip: Plug in your power adapter for full GPU speed",
+    "closeAppsTip": "Mobile tip: Close background apps to prevent OS memory kills",
+    "amdIntelWindowsTip": "Windows AMD/Intel note: Chat works great via LM Studio (Vulkan); Image/Video is much easier on Cloud AI.",
+    "koreanFluentBadge": "Korean Fluent",
+    "cloudEquivPrefix": "Intelligence",
+    "installButton": "Safe Official Install",
+    "detailsLink": "Model Specs",
+    "memoryReqLabel": "Safe Mem Req"
+  },
+  "installModal": {
+    "titlePrefix": "Safe Official Install Shield",
+    "scamBannerTitle": "Anti-Scam Warning: Beware Fake Google Ads & Wrapper Apps",
+    "scamBannerBody": "Malware campaigns regularly buy top search ads impersonating LM Studio, Ollama, and offline mobile AI apps. Always use verified official domains below.",
+    "verifiedSafeBadge": "Verified Official Source",
+    "lastVerifiedLabel": "Last Verified",
+    "guiTabLabel": "Easy GUI Setup",
+    "cliTabLabel": "1-Click CLI (Ollama)",
+    "mobileTabLabel": "Official Mobile Store",
+    "copyCommand": "Copy Command",
+    "copied": "Copied!",
+    "openOfficialLink": "Open Official Download",
+    "troubleshootTitle": "3-Line Quick-Fix Troubleshooting FAQ",
+    "troubleshootItems": [
+      {
+        "q": "macOS says 'App cannot be opened because the developer cannot be verified'",
+        "a": "Open System Settings → Privacy & Security, scroll to the bottom, and click 'Open Anyway' for apps downloaded strictly from the official links above."
+      },
+      {
+        "q": "GPU stays at 0% utilization or speed feels super slow on Windows",
+        "a": "Update your NVIDIA Game Ready/Studio driver, plug in your laptop charger, and enable GPU Offload to Max Layers inside LM Studio."
+      },
+      {
+        "q": "iPhone / Android app suddenly closes when loading a model (OOM crash)",
+        "a": "Swipe away heavy background apps (browser tabs, games) and pick a smaller Q4_K_M model (1.5B–3B) that fits within 60% of your phone's RAM."
+      }
+    ],
+    "reportButton": "Report Scam / Broken Link",
+    "reportPanelTitle": "Report a Broken Link or Fake Ad (Zero Backend)",
+    "reportPlaceholder": "Describe the broken URL or suspicious ad domain you saw…",
+    "reportGitHubButton": "Open Pre-Filled GitHub Issue",
+    "reportCopyButton": "Copy Report Text",
+    "reportCopied": "Report Copied!",
+    "close": "Close"
+  },
+  "cloudAiPage": {
+    "badge": "Zero Hardware Limits · Verified Official Links Only",
+    "heroTitle": "Cloud AI Guide by User Level & 10-Second Privacy Opt-Out",
+    "heroSubtitle": "Whether your laptop is 10 years old or you run a dual-RTX rig, combine the right Free & $20/mo Cloud AIs safely without letting your chats train public models.",
+    "freeComboTitle": "100% Free Tier Golden Combo",
+    "freeComboSubtitle": "Zero credit card needed — combine these official free tools to cover everyday chat, writing, real-time search, and 50-PDF study.",
+    "pro20Title": "$20/mo Pro Plan Comparison",
+    "pro20Subtitle": "If you only pay for one $20 subscription, match it to your primary daily workflow.",
+    "perMonth": "/mo",
+    "freeForever": "100% Free Core",
+    "matrixTitle": "Local AI vs. Cloud AI Comparison Matrix",
+    "matrixColCriterion": "Factor",
+    "matrixColLocal": "Local AI (On Your Device)",
+    "matrixColCloud": "Cloud AI (Web / App)",
+    "optOutTitle": "10-Second 'Turn Off AI Training (Opt-Out)' Privacy Guide",
+    "optOutSubtitle": "Before pasting work notes or drafts into any cloud chat, flip these exact privacy toggles.",
+    "optOutPathLabel": "Exact Setting Path",
+    "optOutPrivacyLink": "Official Privacy Policy",
+    "officialWebButton": "Official Web",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "Verified"
+  },
+  "seoHome": {
+    "guideTitle": "How Realistic Local AI Hardware Matching Works",
+    "guideSections": [
+      {
+        "heading": "Why Raw VRAM Numbers Mislead Beginners",
+        "body": "Operating systems, display compositors, and browser tabs always reserve memory before an AI model loads. AIFitCheck applies strict safety margins — subtracting 1.0 GB from discrete Windows/Linux VRAM, capping Apple Silicon Unified Memory at 70%, and capping smartphone RAM at 60% — so recommended models actually run without crashing."
+      },
+      {
+        "heading": "Hybrid GPU + System RAM Offloading Explained",
+        "body": "When a Q4_K_M model slightly exceeds your GPU VRAM (up to 40%) while your PC has ample system RAM, modern runtimes like llama.cpp, LM Studio, and Ollama split remaining layers onto CPU RAM. AIFitCheck flags these accurately as 'Partial GPU Offload' rather than blocking you outright."
+      },
+      {
+        "heading": "Staying Safe From Fake Local AI Ads & Scam Apps",
+        "body": "Attackers routinely clone popular open-source tools like LM Studio and Ollama in sponsored search ads and publish $9.99/week wrapper scams on mobile stores. Every link inside AIFitCheck is verified against official developer domains, GitHub repositories, Hugging Face pages, and official app stores."
+      }
+    ],
+    "faqTitle": "Frequently Asked Questions",
+    "faqs": [
+      {
+        "q": "Does AIFitCheck upload my hardware specs or deep-scan text to any server?",
+        "a": "Never. AIFitCheck is a 100% static website. WebGPU probing, WebGL2 fallback, deep-scan text parsing, and PNG spec card rendering execute purely inside your browser's local memory."
+      },
+      {
+        "q": "Why did my gaming laptop show Intel UHD or AMD Radeon instead of my NVIDIA RTX GPU?",
+        "a": "Windows power-saving automatically routes web browsers to integrated graphics. Click 'Option B: Zero-Install Safe Deep Scan' in the amber banner to check Task Manager or paste read-only nvidia-smi output locally."
+      },
+      {
+        "q": "Why does AIFitCheck recommend Q4_K_M quantization as the default floor?",
+        "a": "Lower 2-bit or 3-bit quantizations shrink memory usage at the cost of severe hallucinations and broken code. Q4_K_M preserves ~97%+ of original FP16 model intelligence while cutting memory needs nearly in half."
+      },
+      {
+        "q": "Can I run Local AI offline on an iPhone or Android smartphone?",
+        "a": "Yes! Modern 8GB–16GB phones run 1.5B–3.8B models offline via free open-source apps like PocketPal AI, MLC Chat, or Draw Things. Close background apps first so iOS/Android does not terminate the session."
+      },
+      {
+        "q": "What if my PC scores below 40 points?",
+        "a": "You don't need to buy an expensive GPU immediately. Visit our Cloud AI Guide for the 100% Free Tier Golden Combo (ChatGPT Free + NotebookLM + Perplexity + Claude) plus 10-second privacy opt-out instructions."
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "AI Spec Check",
+    "specsTitle": "Hardware AI Specifications",
+    "architectureTipTitle": "Architecture & Runtime Optimization Tip",
+    "highlightsTitle": "Real-World Local AI Takeaways",
+    "compatibleModelsTitle": "Recommended Local AI Models for This Device",
+    "checkYourDeviceCta": "Open Live Interactive Dashboard with This Device",
+    "runnableModelsCount": "Runnable Models"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "AI Spec Check",
+    "requirementsTitle": "Hardware Requirements & Benchmarks",
+    "bestForTitle": "Best Use Cases",
+    "limitationsTitle": "Honest Limitations",
+    "installSectionTitle": "Verified Anti-Scam Install Guide",
+    "compatibleDevicesTitle": "Popular Devices That Run This Model Smoothly",
+    "testMyDeviceCta": "Test My Own Device Against This Model"
+  },
+  "trustPages": {
+    "about": {
+      "title": "About AIFitCheck & Scoring Methodology",
+      "subtitle": "Transparent, engineering-grounded hardware math built to save users from failed downloads, malware ads, and unnecessary subscriptions.",
+      "sections": [
+        {
+          "heading": "Our Mission",
+          "paragraphs": [
+            "Local AI has matured rapidly, yet everyday PC, Mac, and smartphone owners still face confusing jargon (VRAM vs unified memory, GGUF quants, CUDA vs Metal), broken downloads, and dangerous malware clones masquerading as AI installers.",
+            "AIFitCheck bridges that gap with a 100% private, browser-local diagnostic tool paired with realistic hardware margins, Cloud AI intelligence equivalents, and an honest Free Cloud AI fallback for low-spec devices."
+          ]
+        },
+        {
+          "heading": "How We Calculate Speed & Safe Memory",
+          "paragraphs": [
+            "Autoregressive LLM generation is primarily memory-bandwidth bound. We estimate tokens per second from real-world memory bandwidth (GB/s) divided by active quantized model weight size, adjusted for Multi-GPU efficiency and Hybrid GPU+RAM offload penalties.",
+            "Every recommendation enforces strict OS headroom: Discrete GPUs reserve 1.0 GB for display/driver buffers, Apple Silicon reserves 30% of Unified Memory for macOS, and smartphones reserve 40% of RAM to prevent OS out-of-memory kills."
+          ]
+        }
+      ],
+      "sourcesTitle": "Authoritative Benchmarks & Data Sources",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "Official model weights, parameter counts, quantization sizes, and open licenses", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Human-preference Elo rankings informing Cloud AI intelligence equivalents", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "Contamination-free reasoning, coding, and math evaluations", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "Frontier cloud model context windows and pricing benchmarks", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy — 100% Local Browser Scan",
+      "subtitle": "Your GPU model, RAM capacity, deep-scan clipboard text, and PNG spec cards never leave your device.",
+      "sections": [
+        {
+          "heading": "Zero Hardware Telemetry Architecture",
+          "paragraphs": [
+            "AIFitCheck is deployed as a 100% static site on Cloudflare Pages with zero backend API endpoints and zero hardware databases. WebGPU adapter discovery, compute shader benchmarking, WebGL2 fallback, and deep-scan text parsing execute exclusively inside client-side JavaScript memory.",
+            "Optional theme preferences (light/dark) and language banner dismissal are stored strictly in your browser's localStorage/sessionStorage and are never transmitted to any server."
+          ]
+        },
+        {
+          "heading": "Anti-ClickFix Guarantee",
+          "paragraphs": [
+            "Our optional Deep Scan commands for Windows PowerShell and macOS Terminal are short, human-readable, 100% read-only queries that copy text to your local clipboard. They contain zero network calls, zero file downloads, and zero obfuscated code."
+          ]
+        },
+        {
+          "heading": "Advertising & Third-Party Links",
+          "paragraphs": [
+            "To keep AIFitCheck 100% free, we reserve fixed-height ad slots (Google AdSense) which may set standard advertising cookies subject to your regional consent preferences. External official download links lead directly to third-party sites governed by their own privacy policies."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Disclaimer & Safety Notice",
+      "subtitle": "Important information regarding speed estimates, hardware benchmarks, and third-party software.",
+      "sections": [
+        {
+          "heading": "Performance Estimates",
+          "paragraphs": [
+            "Tokens-per-second (tok/s), image generation seconds, and Local AI scores are engineering estimates derived from hardware specifications and lightweight browser WebGPU compute probes. Actual performance varies with cooling, laptop power wattage, driver versions, quantization builds, and context length."
+          ]
+        },
+        {
+          "heading": "Third-Party Trademarks & Official Links",
+          "paragraphs": [
+            "All product names, logos, and trademarks (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LG AI Research, LM Studio, Ollama, etc.) belong to their respective owners. AIFitCheck is an independent educational compatibility tool and is not affiliated with these vendors.",
+            "While we regularly verify every official download URL against fake ad clones, users remain responsible for confirming URLs and complying with each AI model's license terms before downloading or commercializing outputs."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contact & Anti-Scam Reporting",
+      "subtitle": "Help keep the local AI community safe by reporting fake malware ads, broken links, or missing hardware.",
+      "sections": [
+        {
+          "heading": "How to Reach Us (Zero-Tracking Static Workflow)",
+          "paragraphs": [
+            "Because AIFitCheck runs as a privacy-first static site without user accounts or server forms, we accept bug reports, new GPU/model requests, and scam URL alerts via our public issue tracker.",
+            "Please include the exact device or model name, the broken or suspicious URL, and your OS/browser version so we can verify and patch our catalog quickly."
+          ]
+        }
+      ],
+      "reportCtaLabel": "Submit Report or Hardware Request on GitHub"
+    }
+  },
+  "specCard": {
+    "title": "Local AI Hardware Report Card",
+    "scoreLabel": "LOCAL AI SCORE",
+    "gradeLabel": "GRADE",
+    "vramRamLabel": "MEMORY",
+    "topMatchLabel": "TOP LOCAL AI MATCH",
+    "privacyBadge": "100% Local Browser Scan",
+    "watermarkPrefix": "Tested free at"
+  },
+  "footer": {
+    "tagline": "Privacy-first Local & Cloud AI compatibility checker with anti-scam verified download links.",
+    "privacyNote": "100% Local Browser Scan · Zero Upload",
+    "productTitle": "Tools",
+    "trustTitle": "Trust & Legal",
+    "languagesTitle": "Languages",
+    "copyright": "© 2026 AIFitCheck. All hardware checks run 100% locally in your browser."
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Page Not Found",
+    "description": "The hardware or model page you requested doesn't exist. Jump back to your preferred language below.",
+    "chooseLanguage": "Choose your language"
+  }
+}

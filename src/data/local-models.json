@@ -1,0 +1,3884 @@
+[
+  {
+    "slug": "llama-3-1-8b",
+    "name": "Llama 3.1 8B Instruct",
+    "developer": "Meta",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 1,
+    "parameterCountB": 8,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 5.5,
+    "recommendedMemoryGB": 7,
+    "longContextExtraGB": 2.5,
+    "diskSizeGB": 4.9,
+    "workloadFactor": 5,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o mini (Classic)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Llama 3.1 Community",
+    "hfRepoId": "meta-llama/Llama-3.1-8B-Instruct",
+    "openRouterId": "meta-llama/llama-3.1-8b-instruct",
+    "tagline": {
+      "en": "The gold-standard all-around 8B local assistant for everyday Q&A and summaries.",
+      "ko": "전 세계에서 가장 널리 쓰이는 만능 8B 로컬 AI — 8GB GPU·16GB 맥북의 표준 입문 모델.",
+      "ja": "世界標準の万能8BローカルAI。日常の質問や英語・要約タスクの定番エントリーモデル。",
+      "es": "El estándar de oro en 8B para chat diario, resúmenes y redacción rápida en español e inglés."
+    },
+    "description": {
+      "en": "Meta Llama 3.1 8B balances speed, instruction following, and 128K context capability while fitting comfortably on 8GB VRAM GPUs or 16GB Apple Silicon Macs at Q4_K_M.",
+      "ko": "Meta Llama 3.1 8B는 Q4_K_M 기준 약 4.9GB 용량으로 RTX 4060(8GB)이나 MacBook 16GB에서 매우 빠르게 실행되는 대표적인 범용 로컬 모델입니다.",
+      "ja": "Meta Llama 3.1 8BはQ4_K_Mで約4.9GBと扱いやすく、8GB VRAM GPUや16GB Macで高速に動作する定番モデルです。",
+      "es": "Meta Llama 3.1 8B ofrece excelente equilibrio entre velocidad y calidad en español/inglés ocupando solo ~4.9GB en Q4_K_M."
+    },
+    "bestFor": {
+      "en": [
+        "Daily chat & email drafts",
+        "Fast article & meeting summaries",
+        "8GB VRAM / 16GB Mac baseline"
+      ],
+      "ko": [
+        "영어·범용 일상 대화 및 이메일 초안",
+        "빠른 기사·회의록 요약",
+        "RTX 4060(8GB)·맥북 16GB 입문용"
+      ],
+      "ja": [
+        "日常チャットやメール下書き",
+        "高速な要約・翻訳補助",
+        "8GB VRAM / 16GB Macの最初の1本"
+      ],
+      "es": [
+        "Chat diario y correos en español",
+        "Resúmenes rápidos de textos",
+        "Ideal para GPU de 8GB o Mac 16GB"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Less nuanced in Korean/Japanese than Qwen 2.5 or EXAONE 3.5",
+        "Complex multi-step math benefits from 14B+ reasoning models"
+      ],
+      "ko": [
+        "한국어 자연스러움은 EXAONE 3.5나 Qwen 2.5 대비 다소 아쉬울 수 있음",
+        "고난도 추론은 14B 이상 모델 권장"
+      ],
+      "ja": [
+        "日本語の自然さではQwen 2.5に一歩譲る場面あり",
+        "難問推論は14B以上が有利"
+      ],
+      "es": [
+        "Para razonamiento matemático complejo convienen modelos de 14B+",
+        "Alargar mucho el contexto exige más VRAM"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Meta)",
+        "url": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/llama3.1",
+        "type": "website"
+      },
+      {
+        "label": "LM Studio",
+        "url": "https://lmstudio.ai",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Llama-3.1-8B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Llama-3.1-8B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Llama-3.1-8B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Llama-3.1-8B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run llama3.1:8b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run llama3.1:8b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run llama3.1:8b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run llama3.1:8b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run llama3.1:8b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "qwen-2-5-7b",
+    "name": "Qwen 2.5 7B Instruct",
+    "developer": "Alibaba Qwen",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 2,
+    "parameterCountB": 7.6,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 5.2,
+    "recommendedMemoryGB": 6.8,
+    "longContextExtraGB": 2.2,
+    "diskSizeGB": 4.7,
+    "workloadFactor": 4.8,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o mini",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-7B-Instruct",
+    "openRouterId": "qwen/qwen-2.5-7b-instruct",
+    "tagline": {
+      "en": "Top multilingual 7B powerhouse with standout Korean, Japanese, Spanish & structured JSON skills.",
+      "ko": "한국어·일본어·영어 다국어 최강 7B! Apache 2.0 라이선스로 업무·문서 요약에 가장 인기 높은 만능 모델.",
+      "ja": "日本語・英語・韓国語に非常に強い7B実力派。Apache 2.0で商用利用もしやすく定番人気。",
+      "es": "Excelente dominio del español, lógica y resúmenes estructurados en solo 4.7GB bajo licencia Apache 2.0."
+    },
+    "description": {
+      "en": "Qwen 2.5 7B Instruct punches well above its weight in multilingual fluency, table/JSON extraction, and instruction adherence while fitting on mainstream 8GB GPUs.",
+      "ko": "Qwen 2.5 7B는 8GB VRAM 환경에서도 자연스러운 한국어 대화와 표·문서 구조화 요약 성능이 탁월해 국내 로컬 AI 유저들이 가장 먼저 추천하는 모델입니다.",
+      "ja": "Qwen 2.5 7Bは自然な日本語と高い指示追従性を誇り、8GB GPUや16GB Macでの日常利用に最適です。",
+      "es": "Qwen 2.5 7B destaca por su fluidez en español, extracción de datos y gran precisión en equipos de gama media."
+    },
+    "bestFor": {
+      "en": [
+        "Multilingual chat (EN/KO/JA/ES)",
+        "Document & PDF bullet-point summaries",
+        "Commercial-safe Apache 2.0 workflows"
+      ],
+      "ko": [
+        "자연스러운 한국어 대화·번역",
+        "사내 문서·PDF 핵심 요약",
+        "Apache 2.0 상업적 활용 가능"
+      ],
+      "ja": [
+        "自然な日本語チャット・翻訳",
+        "社内文書・PDFの要点整理",
+        "Apache 2.0による安心の商用利用"
+      ],
+      "es": [
+        "Chat natural en español y traducción",
+        "Resúmenes de PDF y notas de estudio",
+        "Licencia libre Apache 2.0"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Long 32K+ PDFs need 10GB+ usable memory to avoid slowdowns",
+        "Deep reasoning trails 14B/32B tiers"
+      ],
+      "ko": [
+        "32K 이상 초장문 PDF는 10GB+ 메모리 환경 권장",
+        "복잡한 다단계 추론은 14B/32B 대비 제한적"
+      ],
+      "ja": [
+        "超長文PDF処理には10GB以上のメモリが望ましい",
+        "難解な推論は14B以上を推奨"
+      ],
+      "es": [
+        "Documentos PDF muy largos requieren más de 10GB útiles",
+        "Razonamiento profundo inferior a 14B+"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Qwen)",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/qwen2.5",
+        "type": "website"
+      },
+      {
+        "label": "LM Studio",
+        "url": "https://lmstudio.ai",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Qwen2.5-7B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Qwen2.5-7B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Qwen2.5-7B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Qwen2.5-7B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run qwen2.5:7b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run qwen2.5:7b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run qwen2.5:7b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run qwen2.5:7b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run qwen2.5:7b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "exaone-3-5-7-8b",
+    "name": "EXAONE 3.5 7.8B Instruct",
+    "developer": "LG AI Research",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 3,
+    "parameterCountB": 7.8,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 5.5,
+    "recommendedMemoryGB": 7,
+    "longContextExtraGB": 2.4,
+    "diskSizeGB": 4.8,
+    "workloadFactor": 4.9,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o mini (Korean Specialist)",
+    "koreanFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "EXAONE Research",
+    "hfRepoId": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+    "tagline": {
+      "en": "LG AI Research bilingual Korean/English specialist built for ultra-natural Korean docs & RAG.",
+      "ko": "LG AI연구원 개발! 번역투 없는 최고 수준 한국어 보고서·공문서·클로바노트 녹취록 요약 특화 모델.",
+      "ja": "LG AI Researchによる韓国語・英語バイリンガル特化7.8Bモデル。長文文書要約に強み。",
+      "es": "Modelo bilingüe coreano/inglés de LG AI Research optimizado para documentos largos y resúmenes precisos."
+    },
+    "description": {
+      "en": "EXAONE 3.5 7.8B delivers top-tier Korean and English comprehension, RAG accuracy, and 32K context support on consumer 8GB VRAM GPUs and 16GB Macs.",
+      "ko": "EXAONE 3.5 7.8B는 외산 모델 특유의 번역투 없이 자연스러운 한국어 비즈니스 문서·강의록·녹취록을 32K 컨텍스트까지 정확하게 정리해 줍니다.",
+      "ja": "EXAONE 3.5 7.8Bは32Kコンテキストと高いRAG精度を備え、8GB GPUで軽快に動作します。",
+      "es": "EXAONE 3.5 7.8B ofrece gran precisión en análisis documental y soporte de 32K tokens en GPUs de 8GB."
+    },
+    "bestFor": {
+      "en": [
+        "Native-grade Korean & English business docs",
+        "Meeting note & transcript summarization",
+        "32K context local RAG"
+      ],
+      "ko": [
+        "번역투 없는 한국어 보고서·이메일",
+        "클로바노트·Whisper 회의 녹취록 요약",
+        "RTX 4060·맥북 16GB 한국어 1순위"
+      ],
+      "ja": [
+        "韓国語・英語のビジネス文書処理",
+        "議事録要約とRAG検索",
+        "8GB GPUでの軽快な動作"
+      ],
+      "es": [
+        "Documentos largos coreano/inglés",
+        "Resúmenes de actas y transcripciones",
+        "RAG local de hasta 32K tokens"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Specialized for Korean & English rather than Japanese/Spanish",
+        "Research license (check terms before commercial deployment)"
+      ],
+      "ko": [
+        "한국어·영어 외 제3외국어는 Qwen 2.5가 유리",
+        "상업적 배포 시 EXAONE 라이선스 조건 확인 필요"
+      ],
+      "ja": [
+        "日本語・スペイン語はQwen 2.5の方が得意",
+        "商用利用時はライセンス要確認"
+      ],
+      "es": [
+        "Para español es preferible Qwen 2.5 o Llama 3.1",
+        "Revisar licencia de investigación antes de uso comercial"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (LG AI Research)",
+        "url": "https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/exaone3.5",
+        "type": "website"
+      },
+      {
+        "label": "LM Studio",
+        "url": "https://lmstudio.ai",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"EXAONE-3.5-7.8B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"EXAONE-3.5-7.8B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「EXAONE-3.5-7.8B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"EXAONE-3.5-7.8B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run exaone3.5:7.8b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run exaone3.5:7.8b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run exaone3.5:7.8b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run exaone3.5:7.8b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run exaone3.5:7.8b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "deepseek-r1-distill-qwen-14b",
+    "name": "DeepSeek-R1-Distill-Qwen 14B",
+    "developer": "DeepSeek",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 4,
+    "parameterCountB": 14.8,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 9.8,
+    "recommendedMemoryGB": 11.5,
+    "longContextExtraGB": 3.5,
+    "diskSizeGB": 9,
+    "workloadFactor": 9.2,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ OpenAI o1-mini / o3-mini (Light)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "MIT",
+    "hfRepoId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "openRouterId": "deepseek/deepseek-r1-distill-qwen-14b",
+    "tagline": {
+      "en": "Step-by-step reasoning powerhouse — private offline DeepSeek-R1 intelligence for 12GB+ GPUs.",
+      "ko": "생각의 사슬(CoT) 추론 특화! 웹 유출 걱정 없이 내 PC에서 100% 오프라인으로 돌리는 DeepSeek-R1 14B.",
+      "ja": "段階的思考（CoT）に特化した推論モデル。機密情報を外部送信せずローカルでDeepSeek-R1の頭脳を活用。",
+      "es": "Razonamiento paso a paso 100% offline y privado con licencia MIT para equipos con 12GB+ de VRAM o Mac 24GB."
+    },
+    "description": {
+      "en": "Distilled from DeepSeek-R1 onto Qwen 2.5 14B, this MIT-licensed model excels at math, logic, and structured problem solving completely offline.",
+      "ko": "DeepSeek-R1의 추론 능력을 Qwen 2.5 14B에 증류한 MIT 오픈소스 모델입니다. RTX 3060 12GB·RTX 4070·Mac 24GB에서 보안 걱정 없이 고난도 문제를 풀 수 있습니다.",
+      "ja": "DeepSeek-R1の推論能力を14Bに蒸留したMITライセンスモデル。数学・論理・設計検討に抜群の威力を発揮します。",
+      "es": "Destilado desde DeepSeek-R1 sobre Qwen 14B, sobresale en matemáticas, lógica y análisis complejo sin conexión."
+    },
+    "bestFor": {
+      "en": [
+        "Private offline math & logic reasoning",
+        "Structured technical decision analysis",
+        "12GB+ VRAM / 24GB Apple Silicon"
+      ],
+      "ko": [
+        "보안 유지가 필요한 기획·논리 분석",
+        "수학·알고리즘 단계별 풀이",
+        "RTX 3060 12GB·4070·맥 24GB 추천"
+      ],
+      "ja": [
+        "機密データの論理分析・設計レビュー",
+        "数学・アルゴリズムの段階的推論",
+        "12GB+ VRAM / 24GB Mac向け"
+      ],
+      "es": [
+        "Matemáticas y lógica paso a paso",
+        "Análisis técnico privado sin nube",
+        "GPUs de 12GB+ o Mac de 24GB"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Generates thinking tokens first, so total reply time feels longer",
+        "Too large for pure VRAM on 8GB cards (uses partial offload)"
+      ],
+      "ko": [
+        "사고 과정(<think>)을 먼저 출력해 단순 질문엔 다소 느리게 느껴질 수 있음",
+        "8GB GPU에서는 부분 오프로딩으로 속도 저하"
+      ],
+      "ja": [
+        "思考トークンを先に出力するため単純質問には冗長な場合あり",
+        "8GB GPUでは部分オフロードになる"
+      ],
+      "es": [
+        "Produce texto de pensamiento antes de responder",
+        "En GPUs de 8GB requiere descarga parcial a RAM"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (DeepSeek)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/deepseek-r1",
+        "type": "website"
+      },
+      {
+        "label": "LM Studio",
+        "url": "https://lmstudio.ai",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"DeepSeek-R1-Distill-Qwen-14B\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"DeepSeek-R1-Distill-Qwen-14B\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「DeepSeek-R1-Distill-Qwen-14B」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"DeepSeek-R1-Distill-Qwen-14B\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run deepseek-r1:14b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run deepseek-r1:14b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run deepseek-r1:14b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run deepseek-r1:14b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run deepseek-r1:14b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "gemma-2-9b",
+    "name": "Gemma 2 9B Instruct",
+    "developer": "Google",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 5,
+    "parameterCountB": 9.2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 6.4,
+    "recommendedMemoryGB": 8,
+    "longContextExtraGB": 2,
+    "diskSizeGB": 5.8,
+    "workloadFactor": 5.9,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ Gemini 1.5 Flash",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Gemma Terms of Use",
+    "hfRepoId": "google/gemma-2-9b-it",
+    "openRouterId": "google/gemma-2-9b-it",
+    "tagline": {
+      "en": "Google’s eloquent 9B writer prized for creative prose, tone control, and clean formatting.",
+      "ko": "구글의 9B 명문장 모델 — 자연스러운 글쓰기·창작·한국어 문체 다듬기에 강점.",
+      "ja": "Google製9Bモデル。自然な文章表現やクリエイティブな執筆・要約で高評価。",
+      "es": "Modelo de 9B de Google ideal para redacción creativa, corrección de estilo y respuestas claras."
+    },
+    "description": {
+      "en": "Gemma 2 9B punches above its parameter count for writing quality, summarization, and friendly conversational tone across 8GB–12GB GPUs and 16GB Macs.",
+      "ko": "Gemma 2 9B는 9B 체급에서 뛰어난 문장력과 자연스러운 톤을 보여주며 RTX 4060(8GB) 이상이나 16GB 맥에서 안정적으로 구동됩니다.",
+      "ja": "Gemma 2 9Bは9Bクラス屈指の表現力を持ち、8GB〜12GB GPUや16GB Macで滑らかな文章生成が可能です。",
+      "es": "Gemma 2 9B brilla en redacción fluida y tono conversacional natural en GPUs de 8GB–12GB o Mac de 16GB."
+    },
+    "bestFor": {
+      "en": [
+        "Creative writing & blog editing",
+        "Polishing emails and tone",
+        "Clean structured explanations"
+      ],
+      "ko": [
+        "블로그·에세이 글쓰기 및 문체 다듬기",
+        "친절한 개념 설명",
+        "8GB~12GB 환경 범용 대화"
+      ],
+      "ja": [
+        "ブログ執筆や文章の推敲",
+        "丁寧でわかりやすい解説生成",
+        "16GB Macでの文書作成支援"
+      ],
+      "es": [
+        "Redacción de artículos y correos",
+        "Explicaciones educativas claras",
+        "Edición de estilo en español"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "8K native context window is shorter than Llama 3.1 / Qwen 2.5",
+        "Not built for huge PDF dumps"
+      ],
+      "ko": [
+        "기본 컨텍스트(8K)가 짧아 초대형 PDF 요약에는 Qwen/EXAONE이 유리"
+      ],
+      "ja": [
+        "コンテキスト長（8K）が短めのため長大PDFには不向き"
+      ],
+      "es": [
+        "Ventana de contexto de 8K más corta para PDFs muy extensos"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Google)",
+        "url": "https://huggingface.co/google/gemma-2-9b-it",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/gemma2",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"gemma-2-9b-it\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"gemma-2-9b-it\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「gemma-2-9b-it」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"gemma-2-9b-it\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run gemma2:9b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run gemma2:9b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run gemma2:9b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run gemma2:9b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run gemma2:9b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "phi-4-14b",
+    "name": "Phi-4 14B",
+    "developer": "Microsoft",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 6,
+    "parameterCountB": 14.7,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 9.8,
+    "recommendedMemoryGB": 11.5,
+    "longContextExtraGB": 3,
+    "diskSizeGB": 9.1,
+    "workloadFactor": 9.1,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o (STEM & Math)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "MIT",
+    "hfRepoId": "microsoft/phi-4",
+    "openRouterId": "microsoft/phi-4",
+    "tagline": {
+      "en": "Microsoft’s textbook-trained 14B MIT model excelling in STEM, logic, and concise answers.",
+      "ko": "마이크로소프트의 MIT 라이선스 14B! 수학·과학·논리력에서 체급을 뛰어넘는 정밀 추론 모델.",
+      "ja": "MicrosoftのMITライセンス14Bモデル。STEM・数学・論理タスクで圧倒的な精度。",
+      "es": "Modelo 14B de Microsoft con licencia MIT sobresaliente en ciencias, matemáticas y respuestas concisas."
+    },
+    "description": {
+      "en": "Trained heavily on high-quality synthetic textbooks, Phi-4 14B outperforms much larger models on STEM, coding logic, and analytical reasoning.",
+      "ko": "고품질 교과서형 합성 데이터로 학습된 Phi-4 14B는 수학·과학·논리 추론에서 30B급 모델에 맞먹는 정확도를 보여줍니다.",
+      "ja": "高品質な教科書データで訓練されたPhi-4 14Bは、理数系・論理タスクで上位モデルに迫る実力を備えます。",
+      "es": "Entrenado con datos académicos de alta calidad, Phi-4 14B brilla en ciencia, matemáticas y análisis lógico."
+    },
+    "bestFor": {
+      "en": [
+        "STEM tutoring & math proofs",
+        "Concise analytical answers",
+        "12GB+ VRAM / 24GB Mac"
+      ],
+      "ko": [
+        "수학·과학·공학 문제 풀이",
+        "군더더기 없는 핵심 답변",
+        "12GB+ VRAM·24GB 맥 추천"
+      ],
+      "ja": [
+        "理数系・エンジニアリング解説",
+        "簡潔で的確な論理回答",
+        "12GB+ VRAM / 24GB Mac"
+      ],
+      "es": [
+        "Estudio de ciencias y matemáticas",
+        "Respuestas precisas sin relleno",
+        "GPUs de 12GB+ o Mac 24GB"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "English-dominant training; less natural for Korean/Japanese prose",
+        "Requires 12GB+ VRAM for pure GPU speed"
+      ],
+      "ko": [
+        "영어 중심으로 학습되어 한국어 문장력은 Qwen/EXAONE 대비 낮음"
+      ],
+      "ja": [
+        "英語中心の学習のため日本語表現はやや硬め"
+      ],
+      "es": [
+        "Mejor en inglés que en redacción literaria en español"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Microsoft)",
+        "url": "https://huggingface.co/microsoft/phi-4",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/phi4",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"phi-4\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"phi-4\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「phi-4」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"phi-4\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run phi4:14b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run phi4:14b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run phi4:14b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run phi4:14b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run phi4:14b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "mistral-nemo-12b",
+    "name": "Mistral NeMo 12B Instruct",
+    "developer": "Mistral AI & NVIDIA",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 7,
+    "parameterCountB": 12.2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 8.2,
+    "recommendedMemoryGB": 10,
+    "longContextExtraGB": 3,
+    "diskSizeGB": 7.5,
+    "workloadFactor": 7.6,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o mini (Long Context)",
+    "koreanFluent": false,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "mistralai/Mistral-Nemo-Instruct-2407",
+    "openRouterId": "mistralai/mistral-nemo",
+    "tagline": {
+      "en": "Sweet-spot 12B model co-built with NVIDIA featuring 128K context and strong European/Japanese support.",
+      "ko": "NVIDIA와 공동 개발된 12B 밸런스 모델 — 128K 컨텍스트와 깔끔한 함수 호출·요약 성능.",
+      "ja": "Mistral×NVIDIA共同開発の12Bモデル。128K長文対応と優れた日本語・多言語性能。",
+      "es": "Modelo de 12B creado junto a NVIDIA con 128K de contexto y excelente español y creatividad."
+    },
+    "description": {
+      "en": "Mistral NeMo 12B sits cleanly between 8B and 14B models, offering Apache 2.0 licensing, 128K context, and crisp multilingual fluency for 12GB GPUs.",
+      "ko": "Mistral NeMo 12B는 8B보다 똑똑하고 14B보다 가벼운 12GB VRAM 최적화 모델로, 긴 문서 요약과 역할극·글쓰기에 강합니다.",
+      "ja": "8Bと14Bの中間に位置する12Bサイズで、12GB GPUや18GB〜24GB Macにぴったり収まります。",
+      "es": "Punto ideal entre 8B y 14B: entra perfecto en GPUs de 12GB con español muy natural y licencia Apache 2.0."
+    },
+    "bestFor": {
+      "en": [
+        "12GB VRAM GPUs (RTX 3060 12GB / 4070)",
+        "Long-context writing & roleplay",
+        "Function calling & JSON tools"
+      ],
+      "ko": [
+        "RTX 3060 12GB·RTX 4070 맞춤 사양",
+        "긴 문서 요약 및 창작",
+        "함수 호출·에이전트 테스트"
+      ],
+      "ja": [
+        "12GB GPU（RTX 3060 12GB / 4070）に最適",
+        "日本語・英語の長文整理",
+        "ツール連携・JSON出力"
+      ],
+      "es": [
+        "GPUs de 12GB (RTX 3060 12GB / 4070)",
+        "Redacción larga en español",
+        "Uso con herramientas JSON"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "8GB VRAM GPUs require partial RAM offload (~40% slower)",
+        "Korean quality lags behind Qwen 2.5 & EXAONE 3.5"
+      ],
+      "ko": [
+        "8GB GPU에서는 부분 오프로딩 필요",
+        "한국어 전문 작업은 Qwen 2.5 / EXAONE 권장"
+      ],
+      "ja": [
+        "8GB GPUでは部分オフロードとなり速度低下"
+      ],
+      "es": [
+        "En GPUs de 8GB necesita descarga parcial a RAM"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Mistral AI)",
+        "url": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/mistral-nemo",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Mistral-Nemo-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Mistral-Nemo-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Mistral-Nemo-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Mistral-Nemo-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run mistral-nemo:12b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run mistral-nemo:12b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run mistral-nemo:12b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run mistral-nemo:12b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run mistral-nemo:12b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "qwen-2-5-32b",
+    "name": "Qwen 2.5 32B Instruct",
+    "developer": "Alibaba Qwen",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 8,
+    "parameterCountB": 32.5,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 21,
+    "recommendedMemoryGB": 23,
+    "longContextExtraGB": 5,
+    "diskSizeGB": 19.9,
+    "workloadFactor": 20,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o / Claude 3.5 Sonnet (Light)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-32B-Instruct",
+    "openRouterId": "qwen/qwen-2.5-32b-instruct",
+    "tagline": {
+      "en": "Flagship local intelligence for 24GB RTX 3090/4090 & 36GB+ Apple Silicon — replaces $20/mo cloud chat.",
+      "ko": "RTX 3090·4090(24GB) 및 맥 36GB+의 끝판왕! 월 20달러 유료 구독을 대체할 만한 고지능 한국어 로컬 AI.",
+      "ja": "24GB GPUや36GB+ Mac向けの最高峰クラス。月額$20クラウドAIの代替になり得る圧倒的な日本語・推論性能。",
+      "es": "Inteligencia local de nivel profesional para GPUs de 24GB o Mac 36GB+, capaz de ahorrar suscripciones de $20/mes."
+    },
+    "description": {
+      "en": "Qwen 2.5 32B brings near-frontier reasoning, nuanced multilingual writing, and high-reliability enterprise document analysis directly to 24GB VRAM workstations.",
+      "ko": "Qwen 2.5 32B는 24GB VRAM이나 36GB+ 애플 실리콘에서 실행 가능한 최고 수준 오픈소스 모델로, 복잡한 보고서 작성·번역·분석을 클라우드 없이 처리합니다.",
+      "ja": "24GB VRAMや36GB+ Apple Siliconで動作する最上位クラスの32Bモデル。高度な日本語文書や専門分析に最適です。",
+      "es": "Lleva razonamiento avanzado, redacción impecable en español y análisis complejo a estaciones con 24GB+ de VRAM."
+    },
+    "bestFor": {
+      "en": [
+        "Replacing paid $20/mo everyday chat",
+        "Complex confidential reports & translations",
+        "RTX 3090/4090/5090 & Mac 36GB+"
+      ],
+      "ko": [
+        "월 $20 유료 구독 절감용 메인 AI",
+        "고난도 기밀 보고서·전문 번역",
+        "RTX 3090/4090/5090 · Mac 36GB+"
+      ],
+      "ja": [
+        "月額$20クラウド課金の節約",
+        "機密性の高い専門文書・翻訳",
+        "RTX 3090/4090/5090・Mac 36GB+"
+      ],
+      "es": [
+        "Sustituir suscripciones pagas de $20/mes",
+        "Informes confidenciales complejos",
+        "RTX 3090/4090/5090 y Mac 36GB+"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Requires 24GB VRAM (or 32GB+ Unified Memory) for pure GPU speed",
+        "~20GB download size"
+      ],
+      "ko": [
+        "최소 24GB VRAM 또는 36GB 이상 통합 메모리 권장",
+        "다운로드 용량 약 20GB"
+      ],
+      "ja": [
+        "24GB以上のVRAMまたは36GB以上のMacメモリが必要",
+        "約20GBの空き容量が必要"
+      ],
+      "es": [
+        "Exige 24GB de VRAM o 36GB+ en Mac",
+        "Descarga pesada de ~20GB"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Qwen)",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/qwen2.5:32b",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Qwen2.5-32B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Qwen2.5-32B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Qwen2.5-32B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Qwen2.5-32B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run qwen2.5:32b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run qwen2.5:32b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run qwen2.5:32b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run qwen2.5:32b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run qwen2.5:32b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "llama-3-3-70b",
+    "name": "Llama 3.3 70B Instruct",
+    "developer": "Meta",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 9,
+    "parameterCountB": 70.6,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 43,
+    "recommendedMemoryGB": 48,
+    "longContextExtraGB": 8,
+    "diskSizeGB": 42.5,
+    "workloadFactor": 42.5,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o / Claude 3.5 Sonnet",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Llama 3.3 Community",
+    "hfRepoId": "meta-llama/Llama-3.3-70B-Instruct",
+    "openRouterId": "meta-llama/llama-3.3-70b-instruct",
+    "tagline": {
+      "en": "Workstation-class 70B giant built for Dual RTX 3090/4090 (2x) or MacBook Pro 64GB–128GB.",
+      "ko": "듀얼 RTX 3090/4090(2x) 또는 Mac 64GB~192GB 워크스테이션을 위한 플래그십 70B 초대형 로컬 AI.",
+      "ja": "デュアルRTX 3090/4090（2x）や64GB〜192GB Mac向けのフラッグシップ70Bモデル。",
+      "es": "Gigante de 70B de nivel empresarial para PCs Multi-GPU (2x 24GB) o Mac Studio / MacBook Pro de 64GB+."
+    },
+    "description": {
+      "en": "Llama 3.3 70B matches flagship 405B-era performance in a 42.5GB Q4_K_M footprint — the benchmark target for 2x 24GB Multi-GPU rigs and 64GB+ Apple Silicon.",
+      "ko": "Llama 3.3 70B는 약 42.5GB 용량으로 멀티 GPU(2x 24GB)나 64GB 이상 애플 실리콘에서 클라우드 최상위급 지능을 완전히 오프라인으로 구현합니다.",
+      "ja": "Llama 3.3 70Bは42.5GBのQ4_K_M構成で、マルチGPUや64GB+ Mac上でクラウド上位並みの知能を再現します。",
+      "es": "Llama 3.3 70B iguala calidad de frontera en local para estaciones Multi-GPU o Mac de 64GB–128GB."
+    },
+    "bestFor": {
+      "en": [
+        "Multi-GPU (2x RTX 3090/4090) & Mac 64GB+",
+        "Deep strategic analysis & writing",
+        "Air-gapped enterprise workloads"
+      ],
+      "ko": [
+        "듀얼 RTX 3090/4090(2x)·맥 64GB+ 활용",
+        "심층 보고서·고난도 영문 작성",
+        "폐쇄망 연구·기업 워크스테이션"
+      ],
+      "ja": [
+        "2x 24GB GPU / 64GB+ Macの真価発揮",
+        "高度な専門分析と英文執筆",
+        "完全オフライン業務環境"
+      ],
+      "es": [
+        "Multi-GPU (2x 24GB) y Mac 64GB+",
+        "Análisis profundo y redacción pro",
+        "Empresas con requisitos offline"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Requires 48GB+ usable memory (single 24GB GPU cannot fit Q4_K_M)",
+        "42.5GB storage download"
+      ],
+      "ko": [
+        "단일 24GB GPU 불가 — 멀티 GPU(2x) 또는 Mac 64GB+ 필수",
+        "42.5GB 대용량 다운로드"
+      ],
+      "ja": [
+        "単体24GB GPUでは不可（2x構成または64GB+ Macが必須）",
+        "42.5GBの空き容量が必要"
+      ],
+      "es": [
+        "Requiere 48GB+ útiles (no cabe en una sola GPU de 24GB)",
+        "Descarga de 42.5GB"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Meta)",
+        "url": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/llama3.3",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Llama-3.3-70B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Llama-3.3-70B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Llama-3.3-70B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Llama-3.3-70B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run llama3.3:70b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run llama3.3:70b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run llama3.3:70b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run llama3.3:70b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run llama3.3:70b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "llama-3-2-3b",
+    "name": "Llama 3.2 3B Instruct",
+    "developer": "Meta",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 10,
+    "parameterCountB": 3.2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 2.5,
+    "recommendedMemoryGB": 3.5,
+    "longContextExtraGB": 1.2,
+    "diskSizeGB": 2,
+    "workloadFactor": 2.1,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ GPT-3.5 Turbo (Fast Drafts)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Llama 3.2 Community",
+    "hfRepoId": "meta-llama/Llama-3.2-3B-Instruct",
+    "tagline": {
+      "en": "Ultra-light 2GB model for 8GB MacBooks, thin laptops, and entry-level GPUs.",
+      "ko": "단 2GB! 8GB 램 맥북·보급형 노트북에서도 튕김 없이 가볍게 돌아가는 초경량 오프라인 메모 AI.",
+      "ja": "わずか2GB！8GB RAMのMacや薄型ノートPCでも軽快に動く超軽量オフラインAI。",
+      "es": "Modelo ultraligero de solo 2GB ideal para laptops básicas, Mac de 8GB y equipos modestos."
+    },
+    "description": {
+      "en": "Designed for edge devices, Llama 3.2 3B runs briskly on 4GB–6GB GPUs, 8GB M1/M2 Macs, and modern integrated laptops for quick offline notes and rewriting.",
+      "ko": "엣지 기기용으로 설계된 Llama 3.2 3B는 8GB 맥북·4GB 노트북 GPU에서도 빠르게 실행되어 간단한 메모 정리와 영문 교정에 유용합니다.",
+      "ja": "エッジ端末向けに最適化された3Bモデル。8GB M1/M2 Macや4GB GPUでも軽快にメモ整理ができます。",
+      "es": "Diseñado para dispositivos ligeros: corre fluido en Mac de 8GB y portátiles económicas para resúmenes cortos."
+    },
+    "bestFor": {
+      "en": [
+        "8GB MacBooks & 4GB–6GB laptops",
+        "Quick offline notes & text cleanup",
+        "Fast 2GB download"
+      ],
+      "ko": [
+        "8GB 맥북·보급형 노트북 오프라인 메모",
+        "간단한 문장 교정 및 초안",
+        "2GB 초고속 다운로드"
+      ],
+      "ja": [
+        "8GB MacBookやエントリーノートPC",
+        "素早いオフラインメモ整理",
+        "2GBの軽量ダウンロード"
+      ],
+      "es": [
+        "Laptops de 8GB y GPUs de 4GB–6GB",
+        "Notas rápidas sin internet",
+        "Descarga rápida de solo 2GB"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Not suited for heavy factual Q&A — pair with Free Cloud AI for complex tasks"
+      ],
+      "ko": [
+        "깊은 지식 질문에는 한계 — 복잡한 작업은 무료 클라우드 AI 병행 추천"
+      ],
+      "ja": [
+        "専門知識や深い推論には不向き（無料クラウドAIと併用推奨）"
+      ],
+      "es": [
+        "Limitado para preguntas complejas: combínalo con ChatGPT Free o NotebookLM"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Meta)",
+        "url": "https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/llama3.2",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Llama-3.2-3B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Llama-3.2-3B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Llama-3.2-3B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Llama-3.2-3B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run llama3.2:3b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run llama3.2:3b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run llama3.2:3b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run llama3.2:3b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run llama3.2:3b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "qwen-2-5-coder-7b",
+    "name": "Qwen 2.5 Coder 7B Instruct",
+    "developer": "Alibaba Qwen",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 1,
+    "parameterCountB": 7.6,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 5.2,
+    "recommendedMemoryGB": 6.8,
+    "longContextExtraGB": 2.2,
+    "diskSizeGB": 4.7,
+    "workloadFactor": 4.8,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ GitHub Copilot (Fast Autocomplete)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-Coder-7B-Instruct",
+    "tagline": {
+      "en": "Best 8GB VRAM local coding assistant — lightning-fast autocomplete & bug fixing in VS Code.",
+      "ko": "8GB GPU·16GB 맥북 개발자 1순위! VS Code(Continue) 연동 시 무료 무제한 로컬 코딩 자동완성.",
+      "ja": "8GB GPU・16GB Mac向けローカル開発支援の決定版。VS Code連携で高速補完・バグ修正。",
+      "es": "El mejor asistente de código para GPUs de 8GB: autocompletado ultrarrápido y privado en VS Code."
+    },
+    "description": {
+      "en": "Trained across 92 programming languages, Qwen 2.5 Coder 7B delivers crisp Python, TypeScript, SQL, and Bash generation with instant response latency on mainstream laptops.",
+      "ko": "92개 프로그래밍 언어로 학습된 Qwen 2.5 Coder 7B는 한국어 주석·질문도 정확히 이해하며 RTX 4060이나 맥북 16GB에서 매우 빠르게 코드를 생성합니다.",
+      "ja": "92言語に対応し、日本語コメントからのコード生成やリファクタリングも高速にこなす定番コーディングモデルです。",
+      "es": "Entrenado en 92 lenguajes, genera Python, TypeScript y SQL con bajísima latencia y 100% privacidad de tu código."
+    },
+    "bestFor": {
+      "en": [
+        "VS Code / JetBrains private autocomplete",
+        "Python, TypeScript, SQL debugging",
+        "Zero source-code cloud leak"
+      ],
+      "ko": [
+        "사내 소스코드 유출 없는 로컬 코딩",
+        "Python·TypeScript·SQL 디버깅",
+        "VS Code Continue 확장 연동"
+      ],
+      "ja": [
+        "社外秘コードを出さないローカル補完",
+        "Python/TS/SQLの高速デバッグ",
+        "VS Code Continue拡張との連携"
+      ],
+      "es": [
+        "Autocompletado privado en VS Code",
+        "Depuración de Python, JS y SQL",
+        "Cero filtración de código propio"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Multi-file architecture refactoring works better on 14B/32B Coder"
+      ],
+      "ko": [
+        "대규모 다중 파일 설계는 14B·32B 버전이 훨씬 정확"
+      ],
+      "ja": [
+        "複数ファイルに跨る大規模設計は14B/32B版が有利"
+      ],
+      "es": [
+        "Para refactorizar proyectos enteros conviene la versión 14B o 32B"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Qwen)",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/qwen2.5-coder",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Qwen2.5-Coder-7B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Qwen2.5-Coder-7B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Qwen2.5-Coder-7B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Qwen2.5-Coder-7B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run qwen2.5-coder:7b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run qwen2.5-coder:7b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run qwen2.5-coder:7b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run qwen2.5-coder:7b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run qwen2.5-coder:7b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "qwen-2-5-coder-14b",
+    "name": "Qwen 2.5 Coder 14B Instruct",
+    "developer": "Alibaba Qwen",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 2,
+    "parameterCountB": 14.8,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 9.8,
+    "recommendedMemoryGB": 11.5,
+    "longContextExtraGB": 3.5,
+    "diskSizeGB": 9,
+    "workloadFactor": 9.1,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ ChatGPT-4o (Coding)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "tagline": {
+      "en": "Mid-tier developer favorite for 12GB–16GB GPUs & 24GB Macs — deep refactoring and test writing.",
+      "ko": "12GB~16GB VRAM·24GB 맥북 개발자의 최적 밸런스! 테스트 코드 작성과 복잡한 버그 해결에 강력.",
+      "ja": "12GB〜16GB GPU・24GB Macの最適解。リファクタリングから単体テスト生成まで高精度。",
+      "es": "Favorito para GPUs de 12GB–16GB y Mac 24GB: excelente refactorización, tests y arquitectura limpia."
+    },
+    "description": {
+      "en": "A major leap over 7B models, Qwen 2.5 Coder 14B reliably writes unit tests, refactors modules, and explains tricky stack traces completely locally.",
+      "ko": "7B 대비 코드 이해력과 버그 추적 정확도가 크게 향상된 14B 코딩 모델로, RTX 4070·3060 12GB·MacBook Pro 24GB에 완벽히 맞습니다.",
+      "ja": "7Bから大きく精度が向上した14B開発モデル。複雑なエラー解析や設計提案を完全オフラインで実行できます。",
+      "es": "Gran salto frente a 7B: redacta pruebas unitarias, explica errores complejos y refactoriza módulos sin conexión."
+    },
+    "bestFor": {
+      "en": [
+        "Refactoring & unit test generation",
+        "12GB–16GB GPUs & 24GB Macs",
+        "Full-stack TypeScript/Python/Go"
+      ],
+      "ko": [
+        "리팩토링 및 단위 테스트 자동 생성",
+        "RTX 3060 12GB·4070·맥 24GB",
+        "풀스택 백엔드·프론트엔드 개발"
+      ],
+      "ja": [
+        "リファクタリングと単体テスト作成",
+        "12GB〜16GB GPU・24GB Mac",
+        "フルスタック開発のローカル相棒"
+      ],
+      "es": [
+        "Refactorización y pruebas unitarias",
+        "GPUs 12GB–16GB y Mac 24GB",
+        "Desarrollo full-stack privado"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Needs partial offload on 8GB VRAM GPUs"
+      ],
+      "ko": [
+        "8GB GPU에서는 부분 오프로딩으로 속도가 떨어짐"
+      ],
+      "ja": [
+        "8GB GPUでは部分オフロードが必要"
+      ],
+      "es": [
+        "En GPUs de 8GB requiere descarga parcial a RAM"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Qwen)",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/qwen2.5-coder:14b",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Qwen2.5-Coder-14B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Qwen2.5-Coder-14B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Qwen2.5-Coder-14B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Qwen2.5-Coder-14B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run qwen2.5-coder:14b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run qwen2.5-coder:14b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run qwen2.5-coder:14b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run qwen2.5-coder:14b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run qwen2.5-coder:14b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "qwen-2-5-coder-32b",
+    "name": "Qwen 2.5 Coder 32B Instruct",
+    "developer": "Alibaba Qwen",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 3,
+    "parameterCountB": 32.5,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 21,
+    "recommendedMemoryGB": 23,
+    "longContextExtraGB": 5,
+    "diskSizeGB": 19.9,
+    "workloadFactor": 20,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ Claude 3.5 Sonnet (Coding)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-Coder-32B-Instruct",
+    "openRouterId": "qwen/qwen-2.5-coder-32b-instruct",
+    "tagline": {
+      "en": "King of open-source local coding — rivals paid cloud coding assistants on 24GB GPUs & 36GB+ Macs.",
+      "ko": "오픈소스 로컬 코딩 최강자! RTX 3090·4090·Mac 36GB+에서 유료 클라우드급 코드 품질 구현.",
+      "ja": "オープンソース開発AIの頂点。24GB GPUや36GB+ Macで有料クラウド級の開発体験を実現。",
+      "es": "El rey del código local abierto: compite con suscripciones pagas en GPUs de 24GB y Mac 36GB+."
+    },
+    "description": {
+      "en": "Widely recognized as the strongest single-GPU open-weights coding model, Qwen 2.5 Coder 32B handles end-to-end feature implementation, SQL optimization, and code reviews offline.",
+      "ko": "단일 24GB GPU에서 실행 가능한 최정상급 코딩 모델로, 기능 구현·코드 리뷰·성능 최적화를 클라우드 비용 0원으로 수행합니다.",
+      "ja": "単体24GB GPUで動く最高クラスのコーディングモデル。設計からコードレビューまで完全ローカルで完結します。",
+      "es": "Considerado el modelo de código local más potente para una sola GPU de 24GB, ideal para proyectos completos."
+    },
+    "bestFor": {
+      "en": [
+        "Senior-level offline code review",
+        "Replacing $20/mo coding subscriptions",
+        "24GB VRAM / 36GB+ Apple Silicon"
+      ],
+      "ko": [
+        "시니어급 로컬 코드 리뷰·아키텍처 설계",
+        "월 $20 코딩 구독 절감",
+        "RTX 3090/4090/5090 · Mac 36GB+"
+      ],
+      "ja": [
+        "高精度なローカルコードレビュー",
+        "月額開発AIサブスクの代替",
+        "24GB GPU / 36GB+ Apple Silicon"
+      ],
+      "es": [
+        "Revisión de código profesional offline",
+        "Ahorrar suscripciones mensuales de código",
+        "GPUs 24GB y Mac 36GB+"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Requires 24GB+ VRAM or 36GB+ Unified Memory for full speed"
+      ],
+      "ko": [
+        "24GB 미만 GPU에서는 실행 불가 또는 매우 느림"
+      ],
+      "ja": [
+        "24GB未満のVRAMでは実用速度が出ない"
+      ],
+      "es": [
+        "Requiere 24GB+ de VRAM o 36GB+ de memoria unificada"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Qwen)",
+        "url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/qwen2.5-coder:32b",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Qwen2.5-Coder-32B-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Qwen2.5-Coder-32B-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Qwen2.5-Coder-32B-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Qwen2.5-Coder-32B-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run qwen2.5-coder:32b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run qwen2.5-coder:32b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run qwen2.5-coder:32b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run qwen2.5-coder:32b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run qwen2.5-coder:32b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "deepseek-coder-v2-lite",
+    "name": "DeepSeek-Coder-V2 Lite 16B (MoE)",
+    "developer": "DeepSeek",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 4,
+    "parameterCountB": 15.7,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 10.5,
+    "recommendedMemoryGB": 12,
+    "longContextExtraGB": 3,
+    "diskSizeGB": 9.8,
+    "workloadFactor": 3.2,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ GPT-4 Turbo (Fast MoE Coding)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "DeepSeek Model License",
+    "hfRepoId": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+    "tagline": {
+      "en": "Blazing-fast Mixture-of-Experts (only 2.4B active params!) for instant IDE Fill-in-the-Middle.",
+      "ko": "MoE 구조(활성 2.4B)로 체감 속도가 압도적으로 빠른 16B 코딩 자동완성 특화 모델.",
+      "ja": "MoE構造（実質2.4B稼働）により爆速でコード補完が返る16Bコーディング特化モデル。",
+      "es": "Arquitectura MoE ultrarrápida (solo 2.4B activos) ideal para autocompletado instantáneo en IDE."
+    },
+    "description": {
+      "en": "Because only 2.4B parameters activate per token, DeepSeek-Coder-V2 Lite streams code completions at 2x–3x the speed of dense 14B models once loaded into 12GB+ memory.",
+      "ko": "토큰당 2.4B 파라미터만 활성화되는 MoE 방식 덕분에 12GB 이상 메모리에 올리면 일반 14B보다 2~3배 빠른 실시간 코드 완성을 제공합니다.",
+      "ja": "1トークンあたり2.4Bのみ稼働するMoE設計で、12GB+メモリ環境では通常の14Bより数倍高速に補完できます。",
+      "es": "Al activar solo 2.4B de parámetros por token, ofrece velocidades 2x–3x mayores que modelos densos de 14B."
+    },
+    "bestFor": {
+      "en": [
+        "Ultra-low-latency IDE autocomplete (FIM)",
+        "12GB–16GB GPUs & 24GB Macs",
+        "338 programming languages"
+      ],
+      "ko": [
+        "실시간 초고속 IDE 자동완성(FIM)",
+        "12GB~16GB GPU·24GB 맥",
+        "광범위한 338개 언어 지원"
+      ],
+      "ja": [
+        "超低遅延なIDEリアルタイム補完",
+        "12GB〜16GB GPU / 24GB Mac",
+        "幅広いプログラミング言語対応"
+      ],
+      "es": [
+        "Autocompletado instantáneo en IDE",
+        "GPUs de 12GB–16GB y Mac 24GB",
+        "Soporte para 338 lenguajes"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Still needs ~10.5GB memory to hold all experts even though generation is very fast"
+      ],
+      "ko": [
+        "속도는 매우 빠르지만 전체 모델 적재에 약 10.5GB 메모리 필요"
+      ],
+      "ja": [
+        "生成は爆速だがモデル全体の保持に約10.5GBのメモリが必要"
+      ],
+      "es": [
+        "Aunque genera rapidísimo, requiere ~10.5GB libres para cargar todos los expertos"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (DeepSeek)",
+        "url": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/deepseek-coder-v2",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"DeepSeek-Coder-V2-Lite-Instruct\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"DeepSeek-Coder-V2-Lite-Instruct\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「DeepSeek-Coder-V2-Lite-Instruct」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"DeepSeek-Coder-V2-Lite-Instruct\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run deepseek-coder-v2:16b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run deepseek-coder-v2:16b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run deepseek-coder-v2:16b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run deepseek-coder-v2:16b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run deepseek-coder-v2:16b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "codestral-22b",
+    "name": "Codestral 22B",
+    "developer": "Mistral AI",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 5,
+    "parameterCountB": 22.2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 14,
+    "recommendedMemoryGB": 16,
+    "longContextExtraGB": 4,
+    "diskSizeGB": 13.3,
+    "workloadFactor": 13.5,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ Claude 3.5 Sonnet (FIM & Refactor)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Mistral Non-Production",
+    "hfRepoId": "mistralai/Codestral-22B-v0.1",
+    "tagline": {
+      "en": "Dedicated 22B IDE powerhouse purpose-built for 16GB VRAM GPUs and 24GB–32GB Macs.",
+      "ko": "16GB VRAM GPU(RTX 4080·4070 Ti Super·4060 Ti 16GB)와 24GB+ 맥을 겨냥한 22B 전문 코딩 모델.",
+      "ja": "16GB VRAM GPUや24GB〜32GB Macにジャストフィットする22B専業コーディングモデル。",
+      "es": "Especialista de 22B perfecto para GPUs de 16GB VRAM y Mac de 24GB–32GB."
+    },
+    "description": {
+      "en": "Codestral 22B fills the exact gap between 14B and 32B coding models, fitting smoothly inside 16GB VRAM cards with 32K context and clean Fill-in-the-Middle support.",
+      "ko": "Codestral 22B는 14B보다 강력하고 32B보다 가벼워 16GB VRAM 그래픽카드에 정확히 들어맞는 고품질 코드 생성 모델입니다.",
+      "ja": "14Bと32Bの隙間を埋める22B設計。16GB GPUに収まりながら高いコード補完品質を実現します。",
+      "es": "Cubre el punto exacto entre 14B y 32B, aprovechando al máximo tarjetas de 16GB con 32K de contexto."
+    },
+    "bestFor": {
+      "en": [
+        "16GB VRAM GPUs (RTX 4060 Ti 16GB / 4080 / 5080)",
+        "Fill-in-the-Middle & backend APIs",
+        "80+ programming languages"
+      ],
+      "ko": [
+        "16GB VRAM 그래픽카드 최대 활용",
+        "백엔드 API 설계 및 중간 코드 채우기",
+        "80개 이상 언어 지원"
+      ],
+      "ja": [
+        "16GB VRAM GPUの性能をフル活用",
+        "バックエンド実装・コード補完",
+        "80以上の開発言語に対応"
+      ],
+      "es": [
+        "GPUs de 16GB VRAM al máximo",
+        "Relleno inteligente de código (FIM)",
+        "Más de 80 lenguajes"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Non-production license — use Qwen 2.5 Coder for Apache 2.0 commercial projects"
+      ],
+      "ko": [
+        "비상업적(Non-Production) 라이선스 — 상업 프로젝트는 Qwen 2.5 Coder 권장"
+      ],
+      "ja": [
+        "非商用ライセンスのため商用プロジェクトにはQwen 2.5 Coderを推奨"
+      ],
+      "es": [
+        "Licencia no comercial; usa Qwen 2.5 Coder para proyectos comerciales"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Mistral AI)",
+        "url": "https://huggingface.co/mistralai/Codestral-22B-v0.1",
+        "type": "huggingface"
+      },
+      {
+        "label": "Ollama Library",
+        "url": "https://ollama.com/library/codestral",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover tab (magnifying glass) and search \"Codestral-22B\".",
+          "Pick a Q4_K_M GGUF build, click Download, and start chatting 100% offline."
+        ],
+        "ko": [
+          "구글 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "좌측 돋보기(Discover) 탭에서 \"Codestral-22B\"을(를) 검색합니다.",
+          "Q4_K_M 양자화 버전을 다운로드한 뒤 로드하면 인터넷 없이 바로 대화할 수 있습니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioをダウンロードしてください。",
+          "虫眼鏡アイコン（Discover）から「Codestral-22B」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードして読み込むと、完全オフラインで会話できます。"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios patrocinados.",
+          "Abre la pestaña Discover (lupa) y busca \"Codestral-22B\".",
+          "Elige la versión GGUF Q4_K_M, descárgala y empieza a chatear 100% sin internet."
+        ]
+      },
+      "cliToolName": "Ollama",
+      "cliToolUrl": "https://ollama.com",
+      "cliCommand": "ollama run codestral:22b",
+      "cliSteps": {
+        "en": [
+          "Install Ollama from the official site (ollama.com).",
+          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
+          "Paste and run: ollama run codestral:22b"
+        ],
+        "ko": [
+          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
+          "윈도우 PowerShell 또는 macOS 터미널을 엽니다.",
+          "아래 명령어를 붙여넣어 바로 실행하세요: ollama run codestral:22b"
+        ],
+        "ja": [
+          "公式サイト（ollama.com）からOllamaをインストールします。",
+          "macOSのターミナルまたはWindowsのPowerShellを開きます。",
+          "次のコマンドを貼り付けて実行します：ollama run codestral:22b"
+        ],
+        "es": [
+          "Instala Ollama desde el sitio oficial (ollama.com).",
+          "Abre la Terminal (macOS/Linux) o PowerShell (Windows).",
+          "Pega y ejecuta el comando: ollama run codestral:22b"
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Fake Google Ads impersonating \"LM Studio Pro\" or \"Ollama Windows Setup\" frequently bundle info-stealer malware. Always verify the exact domain lmstudio.ai or ollama.com.",
+        "ko": "구글 검색 상단에 뜨는 가짜 \"LM Studio 한글판 / 무료 다운로드\" 광고 사이트는 악성코드를 유포하는 사례가 많습니다. 반드시 lmstudio.ai 또는 ollama.com 도메인을 확인하세요.",
+        "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
+        "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "flux-1-schnell",
+    "name": "FLUX.1 Schnell (4-Step)",
+    "developer": "Black Forest Labs",
+    "category": "image",
+    "subCategory": "image-gen",
+    "popularityRank": 1,
+    "parameterCountB": 12,
+    "recommendedQuant": "NF4 / FP8",
+    "minMemoryGB": 7.5,
+    "recommendedMemoryGB": 11,
+    "longContextExtraGB": 1.5,
+    "diskSizeGB": 11.8,
+    "workloadFactor": 9,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ Midjourney v6 (Fast Drafts)",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "Apache 2.0",
+    "hfRepoId": "black-forest-labs/FLUX.1-schnell",
+    "tagline": {
+      "en": "4-step photorealistic image & accurate English typography generator under Apache 2.0.",
+      "ko": "단 4스텝 초고속 실사 이미지 & 정확한 영어 텍스트 렌더링! Apache 2.0 상업 이용 가능.",
+      "ja": "わずか4ステップで高精細な実写画像と正確な英字ロゴを生成。Apache 2.0で商用利用OK。",
+      "es": "Generación fotorrealista en solo 4 pasos con texto legible y licencia libre Apache 2.0."
+    },
+    "description": {
+      "en": "FLUX.1 Schnell generates sharp 1024×1024 images in just 4 inference steps. Using FP8 or NF4 quantization in ComfyUI/Forge, it runs cleanly on 12GB+ RTX GPUs (and via offload on 8GB RTX cards).",
+      "ko": "FLUX.1 Schnell은 단 4스텝만으로 고화질 1024×1024 이미지를 생성하며, ComfyUI·Forge의 FP8/NF4 양자화로 RTX 12GB 이상에서 쾌적하게 작동합니다.",
+      "ja": "FLUX.1 Schnellは4ステップの超高速生成が魅力。FP8/NF4量子化により12GB以上のRTX GPUで実用的に動作します。",
+      "es": "Genera imágenes 1024×1024 en apenas 4 pasos usando ComfyUI o Forge con cuantización FP8/NF4."
+    },
+    "bestFor": {
+      "en": [
+        "Fast 4-step thumbnails & mockups",
+        "Readable text inside generated posters",
+        "Commercial Apache 2.0 assets"
+      ],
+      "ko": [
+        "빠른 썸네일·포스터 시안 제작",
+        "이미지 속 깨지지 않는 영어 텍스트",
+        "상업적 활용 가능한 Apache 2.0"
+      ],
+      "ja": [
+        "高速サムネイル・広告ラフ作成",
+        "崩れにくい英字テキスト描写",
+        "Apache 2.0の安心な商用利用"
+      ],
+      "es": [
+        "Miniaturas y bocetos en segundos",
+        "Texto legible dentro de pósters",
+        "Uso comercial libre Apache 2.0"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Slow on Windows AMD/Intel GPUs without CUDA — use Cloud AI if on iGPU",
+        "Needs 12GB+ VRAM for snappy generation"
+      ],
+      "ko": [
+        "윈도우 AMD/Intel GPU에서는 설정 난이도 높음(클라우드 AI 권장)",
+        "8GB GPU는 메모리 오프로딩으로 다소 느림"
+      ],
+      "ja": [
+        "WindowsのAMD/Intel GPUでは環境構築が難しくクラウドAIが手軽"
+      ],
+      "es": [
+        "Lento en gráficas integradas o AMD/Intel en Windows; mejor en RTX 12GB+"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Black Forest Labs)",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
+        "type": "huggingface"
+      },
+      {
+        "label": "ComfyUI GitHub",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "ComfyUI",
+      "guiToolUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "guiSteps": {
+        "en": [
+          "Download ComfyUI directly from its official GitHub release page (never random mirror sites).",
+          "Place the FLUX.1-schnell FP8 checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "ComfyUI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 FLUX.1-schnell FP8 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "ComfyUIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からFLUX.1-schnell FP8モデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga ComfyUI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de FLUX.1-schnell FP8 (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "flux-1-dev",
+    "name": "FLUX.1 Dev (High Detail)",
+    "developer": "Black Forest Labs",
+    "category": "image",
+    "subCategory": "image-gen",
+    "popularityRank": 2,
+    "parameterCountB": 12,
+    "recommendedQuant": "FP8 / Q4_K_M GGUF",
+    "minMemoryGB": 10.5,
+    "recommendedMemoryGB": 15,
+    "longContextExtraGB": 2,
+    "diskSizeGB": 12.2,
+    "workloadFactor": 22,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ Midjourney v6.1",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "FLUX.1 Dev Non-Commercial",
+    "hfRepoId": "black-forest-labs/FLUX.1-dev",
+    "tagline": {
+      "en": "Studio-grade 20-step photorealism & LoRA ecosystem for 12GB–24GB RTX GPUs.",
+      "ko": "스튜디오급 초고화질 실사·인물·LoRA 생태계의 정점! RTX 12GB~24GB 크리에이터 필수 모델.",
+      "ja": "最高峰の写実表現と豊富なLoRA資産を誇る定番モデル。12GB〜24GB RTX環境の本命。",
+      "es": "Fotorrealismo de estudio y ecosistema enorme de LoRAs para tarjetas RTX de 12GB–24GB."
+    },
+    "description": {
+      "en": "FLUX.1 Dev delivers unmatched anatomy, lighting, and prompt adherence with thousands of community LoRAs on ComfyUI and Stable Diffusion Forge.",
+      "ko": "FLUX.1 Dev는 손가락·조명·프롬프트 반영 정확도가 압도적이며 수천 개의 커뮤니티 LoRA를 ComfyUI·Forge에서 무료로 활용할 수 있습니다.",
+      "ja": "照明・構図・プロンプト追従性が極めて高く、ComfyUI上で豊富なLoRAを組み合わせて自由自在に表現できます。",
+      "es": "Ofrece iluminación, anatomía y fidelidad al prompt sobresalientes con miles de LoRAs gratuitos en ComfyUI."
+    },
+    "bestFor": {
+      "en": [
+        "Photorealistic portraits & product shots",
+        "Custom LoRA fine-tuning & styling",
+        "16GB–24GB RTX workstations"
+      ],
+      "ko": [
+        "실사 인물·제품 촬영 시안",
+        "커스텀 LoRA 스타일 적용",
+        "RTX 4070 Ti Super·4080·4090 워크스테이션"
+      ],
+      "ja": [
+        "写実ポートレート・商品モックアップ",
+        "カスタムLoRAによるスタイル統一",
+        "16GB〜24GB RTX環境"
+      ],
+      "es": [
+        "Retratos fotorrealistas y diseño",
+        "Uso avanzado de LoRAs",
+        "GPUs RTX de 16GB–24GB"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Non-commercial license (use Schnell for commercial projects)",
+        "20–28 steps take ~3x longer than Schnell"
+      ],
+      "ko": [
+        "비상업적 라이선스(상업 용도는 FLUX.1 Schnell 사용)",
+        "20스텝 이상 필요해 Schnell보다 시간 소요"
+      ],
+      "ja": [
+        "非商用ライセンス（商用はSchnellを使用）",
+        "Schnellより生成時間が長い"
+      ],
+      "es": [
+        "Licencia no comercial (usa Schnell para ventas)",
+        "Tarda ~3x más que Schnell"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Black Forest Labs)",
+        "url": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
+        "type": "huggingface"
+      },
+      {
+        "label": "ComfyUI GitHub",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "ComfyUI",
+      "guiToolUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "guiSteps": {
+        "en": [
+          "Download ComfyUI directly from its official GitHub release page (never random mirror sites).",
+          "Place the FLUX.1-dev FP8 checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "ComfyUI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 FLUX.1-dev FP8 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "ComfyUIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からFLUX.1-dev FP8モデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga ComfyUI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de FLUX.1-dev FP8 (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "sdxl-1-0",
+    "name": "Stable Diffusion XL (SDXL 1.0)",
+    "developer": "Stability AI",
+    "category": "image",
+    "subCategory": "image-gen",
+    "popularityRank": 3,
+    "parameterCountB": 3.5,
+    "recommendedQuant": "FP16",
+    "minMemoryGB": 6,
+    "recommendedMemoryGB": 8,
+    "longContextExtraGB": 1,
+    "diskSizeGB": 6.9,
+    "workloadFactor": 6.5,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ DALL·E 3 (Custom Styles)",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "CreativeML Open RAIL++-M",
+    "hfRepoId": "stabilityai/stable-diffusion-xl-base-1.0",
+    "tagline": {
+      "en": "Fast 8GB VRAM workhorse with the world’s largest anime, illustration & ControlNet ecosystem.",
+      "ko": "RTX 4060(8GB)에서도 초고속 생성! 애니메이션·일러스트·ControlNet 생태계 최강 실전 모델.",
+      "ja": "8GB VRAMでも爆速生成！アニメ・イラスト系モデルやControlNet資産が最も豊富な定番基盤。",
+      "es": "Rápido en GPUs de 8GB y respaldado por el mayor ecosistema de estilos anime, ilustración y ControlNet."
+    },
+    "description": {
+      "en": "SDXL 1.0 remains the fastest, most customizable 1024px image architecture for 8GB GPUs, supporting ControlNet pose guidance, inpainting, and thousands of artistic checkpoints.",
+      "ko": "SDXL 1.0은 8GB VRAM 환경에서도 몇 초 만에 1024px 이미지를 뽑아내며, 포즈 제어(ControlNet)와 부분 수정(Inpainting) 지원이 가장 완벽합니다.",
+      "ja": "8GB GPUで数秒生成でき、ControlNetやインペイント対応も万全な最も扱いやすい画像生成基盤です。",
+      "es": "Ideal para GPUs de 8GB: genera imágenes 1024px en segundos con soporte total de ControlNet e inpainting."
+    },
+    "bestFor": {
+      "en": [
+        "8GB VRAM GPUs (RTX 4060 / 3070)",
+        "Illustration, anime & ControlNet poses",
+        "Fast local inpainting"
+      ],
+      "ko": [
+        "RTX 4060·3070(8GB) 초고속 생성",
+        "일러스트·웹툰·포즈 제어(ControlNet)",
+        "무제한 부분 수정(Inpainting)"
+      ],
+      "ja": [
+        "8GB GPUでの高速生成",
+        "アニメ・イラスト・ControlNet活用",
+        "高精度な部分修正"
+      ],
+      "es": [
+        "GPUs de 8GB (RTX 4060 / 3070)",
+        "Ilustración, anime y ControlNet",
+        "Edición local ilimitada"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Text spelling inside images is weaker than FLUX.1"
+      ],
+      "ko": [
+        "이미지 내부 영어 글자 정확도는 FLUX.1 대비 떨어짐"
+      ],
+      "ja": [
+        "画像内の文字描写はFLUX.1に劣る"
+      ],
+      "es": [
+        "Renderiza peor texto dentro de imágenes que FLUX.1"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Stability AI)",
+        "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
+        "type": "huggingface"
+      },
+      {
+        "label": "WebUI Forge GitHub",
+        "url": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "SD WebUI Forge",
+      "guiToolUrl": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+      "guiSteps": {
+        "en": [
+          "Download SD WebUI Forge directly from its official GitHub release page (never random mirror sites).",
+          "Place the SDXL 1.0 Base checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "SD WebUI Forge을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 SDXL 1.0 Base 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "SD WebUI Forgeは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からSDXL 1.0 Baseモデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga SD WebUI Forge directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de SDXL 1.0 Base (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "sd-3-5-medium",
+    "name": "Stable Diffusion 3.5 Medium",
+    "developer": "Stability AI",
+    "category": "image",
+    "subCategory": "image-gen",
+    "popularityRank": 4,
+    "parameterCountB": 2.5,
+    "recommendedQuant": "FP8 / FP16",
+    "minMemoryGB": 6.5,
+    "recommendedMemoryGB": 9.5,
+    "longContextExtraGB": 1,
+    "diskSizeGB": 5.5,
+    "workloadFactor": 7.5,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ DALL·E 3",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "Stability Community License",
+    "hfRepoId": "stabilityai/stable-diffusion-3.5-medium",
+    "tagline": {
+      "en": "Compact 2.5B MMDiT architecture delivering clean typography and diverse styles on 8GB–12GB GPUs.",
+      "ko": "가벼운 2.5B 용량으로 8GB~12GB GPU에서도 깔끔한 구도와 텍스트 표현을 구현하는 최신 SD 3.5.",
+      "ja": "2.5Bの軽量MMDiT設計で、8GB〜12GB GPUでも多様な画風と文字描写を両立。",
+      "es": "Arquitectura ligera de 2.5B que combina buenos textos y estilos variados en tarjetas de 8GB–12GB."
+    },
+    "description": {
+      "en": "Built specifically to run on consumer GPUs without extreme VRAM demands, SD 3.5 Medium produces sharp artistic and photorealistic renders with improved typography over SDXL.",
+      "ko": "소비자용 그래픽카드에 맞춰 경량화된 SD 3.5 Medium은 SDXL보다 개선된 텍스트 묘사와 다채로운 화풍을 제공합니다.",
+      "ja": "コンシューマーGPU向けに最適化され、SDXLより優れたプロンプト理解と文字描写を実現します。",
+      "es": "Optimizado para GPUs domésticas, mejora la comprensión del prompt y tipografía frente a SDXL."
+    },
+    "bestFor": {
+      "en": [
+        "Mid-range 8GB–12GB GPUs",
+        "Graphic design & diverse art styles",
+        "Smaller 5.5GB storage footprint"
+      ],
+      "ko": [
+        "중급형 8GB~12GB 그래픽카드",
+        "그래픽 디자인·다양한 화풍 실험",
+        "FLUX 대비 절반 수준 저장 공간"
+      ],
+      "ja": [
+        "8GB〜12GB中級GPU",
+        "デザイン・多彩なアート表現",
+        "5.5GBの省容量"
+      ],
+      "es": [
+        "GPUs de 8GB–12GB",
+        "Diseño gráfico y estilos artísticos",
+        "Solo 5.5GB de disco"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Smaller LoRA library than SDXL and FLUX.1 Dev"
+      ],
+      "ko": [
+        "SDXL·FLUX 대비 커뮤니티 LoRA 생태계가 작은 편"
+      ],
+      "ja": [
+        "SDXLやFLUX.1 Devと比べるとLoRA資産は少なめ"
+      ],
+      "es": [
+        "Menor catálogo de LoRAs que SDXL o FLUX.1 Dev"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Stability AI)",
+        "url": "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium",
+        "type": "huggingface"
+      },
+      {
+        "label": "ComfyUI GitHub",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "ComfyUI",
+      "guiToolUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "guiSteps": {
+        "en": [
+          "Download ComfyUI directly from its official GitHub release page (never random mirror sites).",
+          "Place the SD 3.5 Medium checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "ComfyUI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 SD 3.5 Medium 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "ComfyUIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からSD 3.5 Mediumモデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga ComfyUI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de SD 3.5 Medium (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "sd-1-5-turbo",
+    "name": "SD 1.5 / SDXL Turbo (Ultra-Light)",
+    "developer": "Stability AI & Community",
+    "category": "image",
+    "subCategory": "image-gen",
+    "popularityRank": 5,
+    "parameterCountB": 0.9,
+    "recommendedQuant": "FP16",
+    "minMemoryGB": 3.5,
+    "recommendedMemoryGB": 5,
+    "longContextExtraGB": 0.5,
+    "diskSizeGB": 2.1,
+    "workloadFactor": 2.2,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ Basic Stock Illustration",
+    "koreanFluent": false,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": true,
+    "license": "CreativeML Open RAIL-M",
+    "hfRepoId": "stabilityai/sd-turbo",
+    "tagline": {
+      "en": "Entry-level 2GB image model runnable even on 4GB–6GB laptops and 8GB MacBooks.",
+      "ko": "4GB~6GB 노트북 GPU·8GB 맥북에서도 실시간에 가깝게 그려내는 초경량 입문 이미지 모델.",
+      "ja": "4GB〜6GBのノートGPUや8GB Macでも軽快に描ける超軽量エントリー画像モデル。",
+      "es": "Modelo ligero de 2GB capaz de generar imágenes incluso en laptops con 4GB–6GB VRAM o Mac de 8GB."
+    },
+    "description": {
+      "en": "Ideal for testing local image generation on modest laptops or older GTX/RTX cards without needing 12GB VRAM.",
+      "ko": "고성능 GPU가 없어도 내 노트북에서 로컬 이미지 생성을 가볍게 체험하고 빠른 콘셉트 스케치를 뽑기에 좋습니다.",
+      "ja": "高価なGPUがなくてもローカル画像生成の仕組みを手軽に体験・プロトタイプできる軽量モデルです。",
+      "es": "Perfecto para probar generación local en equipos modestos y obtener bocetos rápidos sin 12GB de VRAM."
+    },
+    "bestFor": {
+      "en": [
+        "4GB–6GB older GPUs & 8GB Macs",
+        "Real-time concept sketches",
+        "Tiny 2.1GB disk footprint"
+      ],
+      "ko": [
+        "4GB~6GB 구형 GPU·8GB 맥북",
+        "빠른 콘셉트 스케치",
+        "2.1GB 가벼운 용량"
+      ],
+      "ja": [
+        "4GB〜6GB GPUや8GB Mac",
+        "高速ラフスケッチ",
+        "2.1GBの軽量サイズ"
+      ],
+      "es": [
+        "GPUs antiguas de 4GB–6GB",
+        "Bocetos conceptuales rápidos",
+        "Solo 2.1GB en disco"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Lower 512px detail than SDXL/FLUX — use Cloud AI for commercial polish"
+      ],
+      "ko": [
+        "512px 기반이라 정밀도·손 묘사가 최신 FLUX 대비 낮음"
+      ],
+      "ja": [
+        "512px基準のため細部表現はSDXL/FLUXに及ばない"
+      ],
+      "es": [
+        "Menor resolución (512px) frente a SDXL y FLUX"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (SD-Turbo)",
+        "url": "https://huggingface.co/stabilityai/sd-turbo",
+        "type": "huggingface"
+      },
+      {
+        "label": "WebUI Forge GitHub",
+        "url": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "SD WebUI Forge",
+      "guiToolUrl": "https://github.com/lllyasviel/stable-diffusion-webui-forge",
+      "guiSteps": {
+        "en": [
+          "Download SD WebUI Forge directly from its official GitHub release page (never random mirror sites).",
+          "Place the SD-Turbo checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "SD WebUI Forge을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 SD-Turbo 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "SD WebUI Forgeは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からSD-Turboモデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga SD WebUI Forge directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de SD-Turbo (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "whisper-large-v3-turbo",
+    "name": "Whisper Large v3 Turbo (STT)",
+    "developer": "OpenAI",
+    "category": "voice-video",
+    "subCategory": "stt",
+    "popularityRank": 1,
+    "parameterCountB": 0.8,
+    "recommendedQuant": "FP16 / Q8_0",
+    "minMemoryGB": 2.5,
+    "recommendedMemoryGB": 4,
+    "longContextExtraGB": 0.5,
+    "diskSizeGB": 1.6,
+    "workloadFactor": 12,
+    "speedUnit": "realtime-x",
+    "cloudEquivalent": "≈ ClovaNote / Otter Pro (Unlimited $0)",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "MIT",
+    "hfRepoId": "openai/whisper-large-v3-turbo",
+    "tagline": {
+      "en": "Unlimited $0 offline speech-to-text across 99 languages — private alternative to paid transcription apps.",
+      "ko": "월 시간 제한 없는 100% 무료·오프라인 한국어 음성 받아쓰기! 클로바노트 무료 한도가 부족할 때 최고의 로컬 대안.",
+      "ja": "時間制限なし・完全オフラインの99言語文字起こし。機密会議の議事録作成に最適な無料ツール。",
+      "es": "Transcripción de audio a texto en español y 99 idiomas 100% gratis, sin límite de minutos ni nube."
+    },
+    "description": {
+      "en": "Whisper Large v3 Turbo transcribes 1-hour lectures or confidential meetings in minutes using under 4GB memory, with MIT licensing and near-human multilingual accuracy.",
+      "ko": "Whisper Large v3 Turbo는 1시간짜리 강의·회의 녹음 파일을 몇 분 만에 정확히 텍스트로 변환합니다. 기밀 회의록을 외부 서버에 올리지 않아도 되며, 변환 후 EXAONE/NotebookLM으로 요약하면 완벽합니다.",
+      "ja": "1時間の会議音声を数分で高精度に文字起こし。MacでもWindowsでも4GB未満のメモリで動作し、外部流出ゼロで安心です。",
+      "es": "Transcribe clases o reuniones de una hora en minutos ocupando menos de 4GB de memoria y sin subir audios a internet."
+    },
+    "bestFor": {
+      "en": [
+        "Confidential meeting transcription",
+        "Unlimited podcast & lecture subtitles",
+        "Runs even on modest laptops & Macs"
+      ],
+      "ko": [
+        "보안 회의 녹취록 오프라인 받아쓰기",
+        "클로바노트 월 한도 없는 무제한 강의 자막",
+        "보급형 노트북·맥북에서도 쾌적"
+      ],
+      "ja": [
+        "機密会議のオフライン文字起こし",
+        "講義・動画の字幕自動生成",
+        "Mac・ノートPCでも軽快動作"
+      ],
+      "es": [
+        "Transcripción privada de reuniones",
+        "Subtítulos ilimitados de clases y podcasts",
+        "Funciona en casi cualquier PC o Mac"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Does not label multiple speakers automatically without an extra diarization plugin"
+      ],
+      "ko": [
+        "화자 분리(누가 말했는지 구분)는 별도 플러그인 추가 필요"
+      ],
+      "ja": [
+        "話者分離を行うには追加プラグインが必要"
+      ],
+      "es": [
+        "La separación automática de hablantes requiere complemento extra"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (OpenAI)",
+        "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+        "type": "huggingface"
+      },
+      {
+        "label": "whisper.cpp GitHub",
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "type": "github"
+      },
+      {
+        "label": "MacWhisper Official",
+        "url": "https://goodsnooze.gumroad.com/l/macwhisper",
+        "type": "website"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "whisper.cpp / Vibe",
+      "guiToolUrl": "https://github.com/thewh1teagle/vibe",
+      "guiSteps": {
+        "en": [
+          "Download Vibe (free open-source Whisper GUI) from its official GitHub releases page.",
+          "Select \"Large v3 Turbo\" inside the app model picker.",
+          "Drop any MP3/M4A/WAV file to transcribe 100% offline with zero minute limits."
+        ],
+        "ko": [
+          "공식 GitHub(thewh1teagle/vibe)에서 무료 오픈소스 GUI 앱 Vibe를 설치합니다.",
+          "모델 선택에서 \"Large v3 Turbo\"를 선택해 1회 내려받습니다.",
+          "녹음 파일(MP3/M4A/WAV)을 끌어다 놓으면 무제한 오프라인 한국어 받아쓰기가 실행됩니다."
+        ],
+        "ja": [
+          "公式GitHub（thewh1teagle/vibe）から無料GUIアプリVibeをダウンロードします。",
+          "アプリ内で「Large v3 Turbo」モデルを選択します。",
+          "音声ファイルをドラッグ＆ドロップするだけで完全オフライン文字起こしが完了します。"
+        ],
+        "es": [
+          "Descarga Vibe (interfaz gratuita de Whisper) desde su GitHub oficial.",
+          "Elige el modelo \"Large v3 Turbo\" dentro de la app.",
+          "Arrastra cualquier audio MP3/WAV para transcribir sin límites ni conexión."
+        ]
+      },
+      "cliToolName": "whisper.cpp",
+      "cliToolUrl": "https://github.com/ggml-org/whisper.cpp",
+      "cliCommand": "whisper-cli -m ggml-large-v3-turbo.bin -l auto -f meeting.wav",
+      "cliSteps": {
+        "en": [
+          "Install whisper.cpp from github.com/ggml-org/whisper.cpp (or `brew install whisper-cpp` on Mac).",
+          "Download the official ggml-large-v3-turbo.bin weights.",
+          "Run the command above on any local WAV audio file."
+        ],
+        "ko": [
+          "github.com/ggml-org/whisper.cpp (맥은 `brew install whisper-cpp`)를 설치합니다.",
+          "공식 ggml-large-v3-turbo.bin 가중치 파일을 내려받습니다.",
+          "위 명령어로 로컬 음성 파일을 즉시 텍스트·자막(SRT)으로 변환합니다."
+        ],
+        "ja": [
+          "github.com/ggml-org/whisper.cpp（Macは `brew install whisper-cpp`）を導入します。",
+          "公式の ggml-large-v3-turbo.bin を取得します。",
+          "上記コマンドでローカル音声を文字起こしします。"
+        ],
+        "es": [
+          "Instala whisper.cpp desde github.com/ggml-org/whisper.cpp.",
+          "Descarga los pesos oficiales ggml-large-v3-turbo.bin.",
+          "Ejecuta el comando superior sobre tu archivo de audio."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Do not pay for sketchy \"Whisper AI Pro Downloader\" ad sites — OpenAI Whisper & Vibe are 100% free open source on GitHub.",
+        "ko": "\"Whisper 한글판 유료 다운로드\" 같은 사기 광고 사이트를 조심하세요. Whisper와 Vibe는 GitHub에서 100% 무료 오픈소스입니다.",
+        "ja": "偽の有料「Whisper日本語版ダウンローダー」広告に注意。本家はGitHubで完全無料公開されています。",
+        "es": "No pagues en webs falsas de \"Whisper Pro\": Whisper y Vibe son 100% gratuitos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "kokoro-82m-tts",
+    "name": "Kokoro-82M (Natural TTS)",
+    "developer": "hexgrad (Open Source)",
+    "category": "voice-video",
+    "subCategory": "tts",
+    "popularityRank": 2,
+    "parameterCountB": 0.08,
+    "recommendedQuant": "FP16 / ONNX",
+    "minMemoryGB": 1,
+    "recommendedMemoryGB": 2,
+    "longContextExtraGB": 0.2,
+    "diskSizeGB": 0.4,
+    "workloadFactor": 35,
+    "speedUnit": "realtime-x",
+    "cloudEquivalent": "≈ ElevenLabs (Fast Voices)",
+    "koreanFluent": false,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "hexgrad/Kokoro-82M",
+    "tagline": {
+      "en": "Tiny 82M Apache 2.0 voice synthesizer delivering natural studio narration faster than real time.",
+      "ko": "단 400MB 초경량! 영어·일본어·스페인어 내레이션을 실시간보다 수십 배 빠르게 생성하는 무료 TTS.",
+      "ja": "わずか400MB！自然で聞きやすい日本語・英語ナレーションを超高速生成するApache 2.0音声合成。",
+      "es": "Sintetizador de voz de solo 400MB con calidad natural en español e inglés, licencia Apache 2.0."
+    },
+    "description": {
+      "en": "Kokoro-82M fits on virtually any CPU or GPU and generates crisp audiobooks, video voiceovers, and accessibility narration at zero cost.",
+      "ko": "Kokoro-82M은 별도 고사양 GPU 없이도 일반 노트북·맥북에서 오디오북과 유튜브 영문/일문 내레이션을 무료로 생성합니다.",
+      "ja": "高価なGPU不要で、オーディオブックや動画ナレーションを商用利用可能なApache 2.0で無料作成できます。",
+      "es": "Funciona incluso en CPUs modestas generando narraciones naturales para videos, podcasts y audiolibros gratis."
+    },
+    "bestFor": {
+      "en": [
+        "YouTube voiceovers & audiobooks",
+        "Runs smoothly on any CPU or GPU",
+        "Apache 2.0 commercial voice assets"
+      ],
+      "ko": [
+        "유튜브 영어·일본어 내레이션 무료 제작",
+        "저사양 노트북·CPU에서도 초고속",
+        "Apache 2.0 상업적 활용 가능"
+      ],
+      "ja": [
+        "動画ナレーション・オーディオブック制作",
+        "CPUや内蔵GPUでも爆速生成",
+        "Apache 2.0で商用利用OK"
+      ],
+      "es": [
+        "Voces en off para YouTube y audiolibros",
+        "Corre rápido en cualquier laptop",
+        "Uso comercial libre Apache 2.0"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Korean voice support is limited compared to English/Japanese/Spanish"
+      ],
+      "ko": [
+        "한국어 억양 지원은 제한적(영어·일본어·스페인어에 최적화)"
+      ],
+      "ja": [
+        "感情の細かな演技指定は有料クラウドTTSに一歩譲る"
+      ],
+      "es": [
+        "Menor variedad de acentos regionales que ElevenLabs de pago"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Kokoro-82M)",
+        "url": "https://huggingface.co/hexgrad/Kokoro-82M",
+        "type": "huggingface"
+      },
+      {
+        "label": "Kokoro-FastAPI GitHub",
+        "url": "https://github.com/remsky/Kokoro-FastAPI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "Kokoro-FastAPI",
+      "guiToolUrl": "https://github.com/remsky/Kokoro-FastAPI",
+      "guiSteps": {
+        "en": [
+          "Download Kokoro-FastAPI directly from its official GitHub release page (never random mirror sites).",
+          "Place the Kokoro-82M checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "Kokoro-FastAPI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 Kokoro-82M 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "Kokoro-FastAPIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からKokoro-82Mモデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga Kokoro-FastAPI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de Kokoro-82M (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "wan-2-1-t2v-1-3b",
+    "name": "Wan 2.1 Video 1.3B",
+    "developer": "Alibaba Wan",
+    "category": "voice-video",
+    "subCategory": "video-gen",
+    "popularityRank": 3,
+    "parameterCountB": 1.3,
+    "recommendedQuant": "FP8 / BF16",
+    "minMemoryGB": 7.5,
+    "recommendedMemoryGB": 11,
+    "longContextExtraGB": 2,
+    "diskSizeGB": 8.5,
+    "workloadFactor": 65,
+    "speedUnit": "sec/clip",
+    "cloudEquivalent": "≈ Runway Gen-3 (480p Draft)",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "Apache 2.0",
+    "hfRepoId": "Wan-AI/Wan2.1-T2V-1.3B",
+    "tagline": {
+      "en": "Consumer-GPU breakthrough: generate 480p AI video clips locally on 8GB–12GB NVIDIA GPUs.",
+      "ko": "소비자용 8GB~12GB RTX GPU에서도 로컬 AI 영상(480p)을 생성할 수 있는 Apache 2.0 혁신 모델.",
+      "ja": "8GB〜12GBのコンシューマー向けRTX GPUでも480p動画生成ができる画期的なApache 2.0モデル。",
+      "es": "Revolución local: genera clips de video AI en 480p desde GPUs RTX de 8GB–12GB con licencia Apache 2.0."
+    },
+    "description": {
+      "en": "Wan 2.1 1.3B brings genuine text-to-video motion quality to desktop NVIDIA GPUs via ComfyUI without requiring $10,000 server cards.",
+      "ko": "초고가 서버 GPU 없이도 ComfyUI를 통해 개인용 RTX 그래픽카드에서 자연스러운 움직임의 480p 짧은 영상을 오프라인 생성할 수 있습니다.",
+      "ja": "ComfyUI経由で個人向けRTX GPUから滑らかな480pショート動画をローカル生成できます。",
+      "es": "Permite crear clips de video 480p con movimiento fluido en ComfyUI desde tarjetas RTX domésticas."
+    },
+    "bestFor": {
+      "en": [
+        "Local 480p B-roll & storyboard clips",
+        "RTX 3060 12GB / 4070 / 4090 creators",
+        "Apache 2.0 unrestricted experiments"
+      ],
+      "ko": [
+        "로컬 480p 스토리보드·숏폼 B-roll",
+        "RTX 12GB~24GB 크리에이터",
+        "크레딧 제한 없는 무료 영상 실험"
+      ],
+      "ja": [
+        "480p絵コンテ・Bロール素材制作",
+        "RTX 12GB〜24GBクリエイター",
+        "クレジット消費なしの動画実験"
+      ],
+      "es": [
+        "Clips cortos 480p y storyboards",
+        "Creadores con RTX 12GB–24GB",
+        "Sin créditos pagos ni marcas de agua"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "1–3 minutes per clip on mid-range GPUs; Cloud AI is much faster on laptops/AMD/Intel"
+      ],
+      "ko": [
+        "클립당 1~3분 소요 — 노트북·AMD/Intel 윈도우에서는 클라우드 AI 권장"
+      ],
+      "ja": [
+        "1クリップあたり1〜3分必要。ノートPCや内蔵GPUではクラウドAI推奨"
+      ],
+      "es": [
+        "Tarda 1–3 minutos por clip; en laptops modestas conviene usar Cloud AI"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Wan-AI)",
+        "url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+        "type": "huggingface"
+      },
+      {
+        "label": "ComfyUI GitHub",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "ComfyUI",
+      "guiToolUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "guiSteps": {
+        "en": [
+          "Download ComfyUI directly from its official GitHub release page (never random mirror sites).",
+          "Place the Wan2.1-T2V-1.3B checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "ComfyUI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 Wan2.1-T2V-1.3B 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "ComfyUIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からWan2.1-T2V-1.3Bモデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga ComfyUI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de Wan2.1-T2V-1.3B (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "ltx-video-2b",
+    "name": "LTX-Video 2B (Fast Video)",
+    "developer": "Lightricks",
+    "category": "voice-video",
+    "subCategory": "video-gen",
+    "popularityRank": 4,
+    "parameterCountB": 2,
+    "recommendedQuant": "FP8",
+    "minMemoryGB": 10.5,
+    "recommendedMemoryGB": 15,
+    "longContextExtraGB": 2,
+    "diskSizeGB": 9.4,
+    "workloadFactor": 32,
+    "speedUnit": "sec/clip",
+    "cloudEquivalent": "≈ Kling / Luma (Fast Preview)",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": true,
+    "license": "LTX-Video Open License",
+    "hfRepoId": "Lightricks/LTX-Video",
+    "tagline": {
+      "en": "Near-real-time local image-to-video & text-to-video animation for 12GB–24GB NVIDIA GPUs.",
+      "ko": "12GB~24GB RTX에서 가장 빠른 로컬 이미지→영상 변환! 빠른 애니메이션 프로토타이핑에 최적.",
+      "ja": "12GB〜24GB RTXで高速に画像→動画変換できるリアルタイム志向のローカル動画AI。",
+      "es": "Generación rápida de imagen a video y texto a video para GPUs NVIDIA de 12GB–24GB."
+    },
+    "description": {
+      "en": "Engineered for high throughput, LTX-Video turns still SDXL/FLUX images into animated clips in tens of seconds on RTX 4070/4080/4090 GPUs.",
+      "ko": "FLUX·SDXL로 만든 정지 이미지를 RTX 4070~4090에서 수십 초 만에 움직이는 영상으로 바꿔주는 고속 로컬 비디오 모델입니다.",
+      "ja": "FLUXやSDXLで作った静止画を数十秒でアニメーション化できる高速ローカル動画モデルです。",
+      "es": "Convierte imágenes de FLUX o SDXL en clips animados en decenas de segundos sobre RTX 4070–4090."
+    },
+    "bestFor": {
+      "en": [
+        "Animating FLUX/SDXL still images",
+        "Fast local video iteration on RTX 16GB–24GB",
+        "Zero per-second cloud fees"
+      ],
+      "ko": [
+        "FLUX/SDXL 이미지 → 짧은 영상 변환",
+        "RTX 16GB~24GB 빠른 반복 테스트",
+        "초당 과금 없는 무료 생성"
+      ],
+      "ja": [
+        "静止画からの高速アニメーション化",
+        "RTX 16GB〜24GBでの高速検証",
+        "生成課金ゼロ"
+      ],
+      "es": [
+        "Animar imágenes de FLUX/SDXL",
+        "Iteración rápida en RTX 16GB–24GB",
+        "Sin pagos por segundo generado"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Requires strong CUDA GPU (12GB+ VRAM); use Cloud AI on Mac/AMD/Intel laptops"
+      ],
+      "ko": [
+        "12GB+ NVIDIA CUDA GPU 강력 권장(맥·AMD/Intel 윈도우는 클라우드 AI 유리)"
+      ],
+      "ja": [
+        "12GB+ NVIDIA GPU推奨（Macや内蔵GPUはクラウドAIが快適）"
+      ],
+      "es": [
+        "Requiere GPU NVIDIA de 12GB+; en laptops sin RTX usa Cloud AI"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Hugging Face (Lightricks)",
+        "url": "https://huggingface.co/Lightricks/LTX-Video",
+        "type": "huggingface"
+      },
+      {
+        "label": "ComfyUI GitHub",
+        "url": "https://github.com/comfyanonymous/ComfyUI",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "ComfyUI",
+      "guiToolUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "guiSteps": {
+        "en": [
+          "Download ComfyUI directly from its official GitHub release page (never random mirror sites).",
+          "Place the LTX-Video 2B FP8 checkpoint file downloaded from Hugging Face into the models folder.",
+          "Launch the local web UI, select the checkpoint, and generate images offline."
+        ],
+        "ko": [
+          "ComfyUI을(를) 출처 불명 블로그가 아닌 공식 GitHub 릴리스 페이지에서 직접 내려받으세요.",
+          "Hugging Face 공식 저장소에서 LTX-Video 2B FP8 모델 파일을 받아 models 폴더에 넣습니다.",
+          "로컬 웹 UI를 실행하고 모델을 선택하면 무제한 오프라인 이미지 생성이 시작됩니다."
+        ],
+        "ja": [
+          "ComfyUIは必ず公式GitHubリリースページから直接ダウンロードしてください。",
+          "Hugging Face公式からLTX-Video 2B FP8モデルを取得し、modelsフォルダへ配置します。",
+          "ローカルWeb UIを起動してモデルを選べば、完全オフラインで画像生成が可能です。"
+        ],
+        "es": [
+          "Descarga ComfyUI directamente desde su página oficial de GitHub (nunca sitios clonados).",
+          "Coloca el archivo oficial de LTX-Video 2B FP8 (desde Hugging Face) en la carpeta models.",
+          "Abre la interfaz local, selecciona el modelo y genera imágenes sin límites."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid paid \"AI Image Generator Cracked EXE\" YouTube links or fake installer portals — ComfyUI and Forge are 100% free open source on GitHub.",
+        "ko": "유튜브·블로그의 \"설치 한 방 크랙 EXE\" 파일은 암호화폐 지갑 탈취 악성코드 위험이 높습니다. ComfyUI와 Forge는 GitHub에서 100% 무료 오픈소스로 배포됩니다.",
+        "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
+        "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "pocketpal-qwen-2-5-1-5b",
+    "name": "PocketPal AI · Qwen 2.5 1.5B",
+    "developer": "PocketPal AI / Qwen",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 1,
+    "parameterCountB": 1.5,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 2.2,
+    "recommendedMemoryGB": 3.2,
+    "longContextExtraGB": 0.6,
+    "diskSizeGB": 1.1,
+    "workloadFactor": 1.3,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ Offline Travel & Note Helper",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "MIT / Apache 2.0",
+    "hfRepoId": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "tagline": {
+      "en": "#1 free open-source offline AI app for iPhone & Android — runs smoothly even on 6GB–8GB phones.",
+      "ko": "아이폰·갤럭시 1순위 무료 오픈소스 오프라인 AI 앱! 비행기 모드에서 한국어·영어 간단 번역 및 메모 요약.",
+      "ja": "iPhone・Android定番の無料オープンソース・オフラインAI。機内モードでも軽快に日本語対応。",
+      "es": "App gratuita y abierta #1 para iPhone y Android: chatea y resume notas en español incluso en modo avión."
+    },
+    "description": {
+      "en": "PocketPal AI is 100% free, ad-free, and open-source on both iOS and Android. Pairing it with Qwen 2.5 1.5B (1.1GB) gives instant offline multilingual help without draining battery or crashing.",
+      "ko": "광고·구독 유도가 전혀 없는 100% 무료 오픈소스 앱 PocketPal AI에 Qwen 2.5 1.5B(1.1GB)를 올리면 6GB~8GB 스마트폰에서도 비행기 모드 오프라인 대화가 가능합니다.",
+      "ja": "広告・課金一切なしの完全無料オープンソースアプリ。Qwen 2.5 1.5B（1.1GB）なら6GB〜8GBスマホでも安定動作します。",
+      "es": "PocketPal AI es 100% gratis y sin suscripciones ocultas. Con Qwen 2.5 1.5B (1.1GB) corre fluido incluso en Android de gama media."
+    },
+    "bestFor": {
+      "en": [
+        "Flights, subways & zero-signal trips",
+        "6GB–8GB iPhones & budget Androids",
+        "100% free open-source (zero subscription trap)"
+      ],
+      "ko": [
+        "비행기·해외여행 오프라인 번역·메모",
+        "아이폰 14~16·갤럭시 A/S 시리즈",
+        "구독 사기 없는 100% 무료 오픈소스"
+      ],
+      "ja": [
+        "機内モード・オフライン旅行翻訳",
+        "iPhone 14〜16・各種Android端末",
+        "完全無料・怪しい課金なし"
+      ],
+      "es": [
+        "Vuelos, viajes y zonas sin señal",
+        "Android económicos y iPhone 6GB–8GB",
+        "100% gratis y código abierto"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "1.5B models are great for short notes & travel phrases, not deep factual research"
+      ],
+      "ko": [
+        "1.5B 체급 특성상 전문 지식보다는 짧은 요약·번역·메모 용도에 적합"
+      ],
+      "ja": [
+        "1.5Bクラスのため専門知識よりも短文要約・メモ向き"
+      ],
+      "es": [
+        "Ideal para notas y frases cortas; usa Cloud AI gratis para tareas profundas"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "PocketPal AI GitHub",
+        "url": "https://github.com/a-ghorbani/pocketpal-ai",
+        "type": "github"
+      },
+      {
+        "label": "Apple App Store",
+        "url": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+        "type": "app-store"
+      },
+      {
+        "label": "Google Play Store",
+        "url": "https://play.google.com/store/apps/details?id=com.pocketpalai",
+        "type": "play-store"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "PocketPal AI",
+      "guiToolUrl": "https://github.com/a-ghorbani/pocketpal-ai",
+      "guiSteps": {
+        "en": [
+          "Install PocketPal AI ONLY from the verified official Apple App Store or Google Play Store link below.",
+          "Open the Models drawer inside PocketPal AI and search \"Qwen2.5-1.5B-Instruct\" (Q4_K_M).",
+          "Download over Wi-Fi, close heavy background apps, and chat even in Airplane Mode."
+        ],
+        "ko": [
+          "아래 공식 앱스토어/구글 플레이 링크로만 PocketPal AI을(를) 설치하세요 (유사 이름 유료 사기 앱 주의).",
+          "PocketPal AI 내부의 모델(Models) 메뉴에서 \"Qwen2.5-1.5B-Instruct\" (Q4_K_M)을 검색해 내려받습니다.",
+          "Wi-Fi로 다운로드한 뒤 백그라운드 앱을 정리하면 비행기 모드에서도 오프라인으로 작동합니다."
+        ],
+        "ja": [
+          "必ず下の公式App Store／Google PlayリンクからPocketPal AIをインストールしてください。",
+          "PocketPal AI内のモデル一覧から「Qwen2.5-1.5B-Instruct」（Q4_K_M）を検索してダウンロードします。",
+          "Wi-Fiで取得後、バックグラウンドアプリを閉じれば機内モードでも利用できます。"
+        ],
+        "es": [
+          "Instala PocketPal AI SOLO desde los enlaces oficiales de App Store o Google Play de abajo.",
+          "Abre la sección de modelos en PocketPal AI y descarga \"Qwen2.5-1.5B-Instruct\" (Q4_K_M).",
+          "Descarga por Wi-Fi, cierra apps pesadas y chatea incluso en modo avión."
+        ]
+      },
+      "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+      "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai",
+      "scamWarningExample": {
+        "en": "App stores are flooded with $9.99/week scam wrapper apps named \"Offline Chat AI Pro\". Verify the exact developer name on the official store listing below.",
+        "ko": "앱스토어·플레이스토어에 \"오프라인 AI 챗봇 프로\" 같은 주간 1만원대 사기 구독 앱이 매우 많습니다. 반드시 아래 검증된 공식 개발자 링크만 이용하세요.",
+        "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
+        "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "pocketpal-llama-3-2-3b",
+    "name": "PocketPal AI · Llama 3.2 3B",
+    "developer": "PocketPal AI / Meta",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 2,
+    "parameterCountB": 3.2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 3.6,
+    "recommendedMemoryGB": 4.8,
+    "longContextExtraGB": 1,
+    "diskSizeGB": 2,
+    "workloadFactor": 2.2,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ GPT-3.5 Turbo (On-Device)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "MIT / Llama 3.2 Community",
+    "hfRepoId": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+    "tagline": {
+      "en": "Flagship phone sweet spot (iPhone 15/16 Pro, Galaxy S24/S25) for smart offline writing & summaries.",
+      "ko": "아이폰 16 프로·갤럭시 S24/S25(8GB~12GB RAM) 최적화! 스마트폰 단독으로 깔끔한 문서·메모 요약.",
+      "ja": "iPhone 15/16 ProやGalaxy S24/S25向けの定番3B構成。スマホ単体で実用的なオフライン要約が可能。",
+      "es": "Punto dulce para iPhone 16 Pro y Galaxy S24/S25: resúmenes y redacción privada en español sin internet."
+    },
+    "description": {
+      "en": "Llama 3.2 3B was specifically distilled by Meta for mobile NPUs and GPUs, delivering noticeably sharper answers than 1B models on 8GB–16GB flagship smartphones.",
+      "ko": "Meta가 스마트폰 실행을 목표로 경량화한 3B 모델로, 8GB 이상 플래그십 스마트폰에서 백그라운드 앱을 정리하고 쓰면 쾌적하게 작동합니다.",
+      "ja": "モバイル向けに最適化された3Bモデル。8GB〜12GB以上のスマホで1.5Bよりワンランク上の回答品質を発揮します。",
+      "es": "Optimizado por Meta para móviles modernos con 8GB–12GB RAM, ofrece respuestas muy superiores a modelos de 1B."
+    },
+    "bestFor": {
+      "en": [
+        "iPhone 15/16 Pro & Galaxy S24/S25/Pixel 9",
+        "Private journal & email drafting offline",
+        "Zero mobile data usage"
+      ],
+      "ko": [
+        "아이폰 16 프로·갤럭시 S25·픽셀 9",
+        "개인 일기·업무 메모 오프라인 정리",
+        "데이터 로밍 없는 해외 출장"
+      ],
+      "ja": [
+        "iPhone 16 Pro・Galaxy S25・Pixel 9",
+        "オフラインでの日記・メール下書き",
+        "通信量ゼロでの利用"
+      ],
+      "es": [
+        "iPhone 16 Pro, Galaxy S25 y Pixel 9",
+        "Diarios y correos privados offline",
+        "Cero consumo de datos móviles"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Close heavy apps on 8GB iPhones to prevent iOS out-of-memory termination"
+      ],
+      "ko": [
+        "8GB 아이폰에서는 실행 전 다른 무거운 앱을 닫아야 튕김 방지"
+      ],
+      "ja": [
+        "8GB iPhoneでは事前に重いアプリを終了すると安定"
+      ],
+      "es": [
+        "Cierra apps pesadas en teléfonos de 8GB para evitar cierres"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "PocketPal AI GitHub",
+        "url": "https://github.com/a-ghorbani/pocketpal-ai",
+        "type": "github"
+      },
+      {
+        "label": "Apple App Store",
+        "url": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+        "type": "app-store"
+      },
+      {
+        "label": "Google Play Store",
+        "url": "https://play.google.com/store/apps/details?id=com.pocketpalai",
+        "type": "play-store"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "PocketPal AI",
+      "guiToolUrl": "https://github.com/a-ghorbani/pocketpal-ai",
+      "guiSteps": {
+        "en": [
+          "Install PocketPal AI ONLY from the verified official Apple App Store or Google Play Store link below.",
+          "Open the Models drawer inside PocketPal AI and search \"Llama-3.2-3B-Instruct\" (Q4_K_M).",
+          "Download over Wi-Fi, close heavy background apps, and chat even in Airplane Mode."
+        ],
+        "ko": [
+          "아래 공식 앱스토어/구글 플레이 링크로만 PocketPal AI을(를) 설치하세요 (유사 이름 유료 사기 앱 주의).",
+          "PocketPal AI 내부의 모델(Models) 메뉴에서 \"Llama-3.2-3B-Instruct\" (Q4_K_M)을 검색해 내려받습니다.",
+          "Wi-Fi로 다운로드한 뒤 백그라운드 앱을 정리하면 비행기 모드에서도 오프라인으로 작동합니다."
+        ],
+        "ja": [
+          "必ず下の公式App Store／Google PlayリンクからPocketPal AIをインストールしてください。",
+          "PocketPal AI内のモデル一覧から「Llama-3.2-3B-Instruct」（Q4_K_M）を検索してダウンロードします。",
+          "Wi-Fiで取得後、バックグラウンドアプリを閉じれば機内モードでも利用できます。"
+        ],
+        "es": [
+          "Instala PocketPal AI SOLO desde los enlaces oficiales de App Store o Google Play de abajo.",
+          "Abre la sección de modelos en PocketPal AI y descarga \"Llama-3.2-3B-Instruct\" (Q4_K_M).",
+          "Descarga por Wi-Fi, cierra apps pesadas y chatea incluso en modo avión."
+        ]
+      },
+      "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+      "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai",
+      "scamWarningExample": {
+        "en": "App stores are flooded with $9.99/week scam wrapper apps named \"Offline Chat AI Pro\". Verify the exact developer name on the official store listing below.",
+        "ko": "앱스토어·플레이스토어에 \"오프라인 AI 챗봇 프로\" 같은 주간 1만원대 사기 구독 앱이 매우 많습니다. 반드시 아래 검증된 공식 개발자 링크만 이용하세요.",
+        "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
+        "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "private-llm-gemma-2-2b",
+    "name": "Private LLM (iOS) · Gemma 2 2B",
+    "developer": "Numen / Google",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 3,
+    "parameterCountB": 2.6,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 2.8,
+    "recommendedMemoryGB": 3.8,
+    "longContextExtraGB": 0.8,
+    "diskSizeGB": 1.7,
+    "workloadFactor": 1.8,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ Compact Writing Assistant",
+    "koreanFluent": true,
+    "japaneseFluent": true,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Gemma Terms of Use",
+    "hfRepoId": "google/gemma-2-2b-it",
+    "tagline": {
+      "en": "Polished iOS/iPadOS Metal-accelerated offline assistant paired with Google Gemma 2 2B.",
+      "ko": "아이폰·아이패드 Metal 가속에 최적화된 Private LLM + Google Gemma 2 2B 조합.",
+      "ja": "iPhone・iPadのMetal加速に最適化された高品質オフラインアプリ＋Gemma 2 2B構成。",
+      "es": "Excelente experiencia nativa en iPhone/iPad con aceleración Metal y Gemma 2 2B."
+    },
+    "description": {
+      "en": "Gemma 2 2B punches above its tiny 1.7GB footprint for natural prose and multilingual clarity on iPhone 15/16 series and iPads.",
+      "ko": "1.7GB의 작은 크기로 자연스러운 문장 생성을 제공하는 Gemma 2 2B를 iPhone·iPad에서 깔끔한 UI로 실행할 수 있습니다.",
+      "ja": "1.7GBの軽量サイズながら自然な日本語・英語表現が魅力のGemma 2 2BをiOS/iPadOSで快適に動かせます。",
+      "es": "Gemma 2 2B destaca en calidad de texto ocupando solo 1.7GB en iPhone y iPad."
+    },
+    "bestFor": {
+      "en": [
+        "iPhone & iPad native Apple Metal speed",
+        "Short creative drafts offline",
+        "Zero telemetry privacy"
+      ],
+      "ko": [
+        "아이폰·아이패드 Metal 최적화 속도",
+        "오프라인 짧은 글쓰기·요약",
+        "데이터 수집 0% 프라이버시"
+      ],
+      "ja": [
+        "iPhone/iPadでのMetal高速動作",
+        "オフラインでの短文作成",
+        "完全プライバシー保護"
+      ],
+      "es": [
+        "Velocidad Metal en iPhone/iPad",
+        "Borradores rápidos sin internet",
+        "Privacidad sin telemetría"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "iOS/macOS focused — Android users should pick PocketPal AI or MLC Chat"
+      ],
+      "ko": [
+        "iOS·macOS 중심 앱 — 안드로이드 유저는 PocketPal AI 추천"
+      ],
+      "ja": [
+        "iOS/macOS向け（AndroidはPocketPal AI推奨）"
+      ],
+      "es": [
+        "Enfocado a iOS/macOS; en Android usa PocketPal AI"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Private LLM Official",
+        "url": "https://privatellm.app",
+        "type": "website"
+      },
+      {
+        "label": "Hugging Face (Gemma 2 2B)",
+        "url": "https://huggingface.co/google/gemma-2-2b-it",
+        "type": "huggingface"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "Private LLM",
+      "guiToolUrl": "https://privatellm.app",
+      "guiSteps": {
+        "en": [
+          "Install Private LLM ONLY from the verified official Apple App Store or Google Play Store link below.",
+          "Open the Models drawer inside Private LLM and search \"Gemma-2-2B-it\" (Q4_K_M).",
+          "Download over Wi-Fi, close heavy background apps, and chat even in Airplane Mode."
+        ],
+        "ko": [
+          "아래 공식 앱스토어/구글 플레이 링크로만 Private LLM을(를) 설치하세요 (유사 이름 유료 사기 앱 주의).",
+          "Private LLM 내부의 모델(Models) 메뉴에서 \"Gemma-2-2B-it\" (Q4_K_M)을 검색해 내려받습니다.",
+          "Wi-Fi로 다운로드한 뒤 백그라운드 앱을 정리하면 비행기 모드에서도 오프라인으로 작동합니다."
+        ],
+        "ja": [
+          "必ず下の公式App Store／Google PlayリンクからPrivate LLMをインストールしてください。",
+          "Private LLM内のモデル一覧から「Gemma-2-2B-it」（Q4_K_M）を検索してダウンロードします。",
+          "Wi-Fiで取得後、バックグラウンドアプリを閉じれば機内モードでも利用できます。"
+        ],
+        "es": [
+          "Instala Private LLM SOLO desde los enlaces oficiales de App Store o Google Play de abajo.",
+          "Abre la sección de modelos en Private LLM y descarga \"Gemma-2-2B-it\" (Q4_K_M).",
+          "Descarga por Wi-Fi, cierra apps pesadas y chatea incluso en modo avión."
+        ]
+      },
+      "iosStoreUrl": "https://apps.apple.com/app/private-llm-local-ai-chatbot/id6448106860",
+      "scamWarningExample": {
+        "en": "App stores are flooded with $9.99/week scam wrapper apps named \"Offline Chat AI Pro\". Verify the exact developer name on the official store listing below.",
+        "ko": "앱스토어·플레이스토어에 \"오프라인 AI 챗봇 프로\" 같은 주간 1만원대 사기 구독 앱이 매우 많습니다. 반드시 아래 검증된 공식 개발자 링크만 이용하세요.",
+        "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
+        "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "mlc-chat-phi-3-5-mini",
+    "name": "MLC Chat · Phi-3.5 Mini 3.8B",
+    "developer": "MLC AI / Microsoft",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 4,
+    "parameterCountB": 3.8,
+    "recommendedQuant": "Q4F16_1",
+    "minMemoryGB": 4,
+    "recommendedMemoryGB": 5.5,
+    "longContextExtraGB": 1.2,
+    "diskSizeGB": 2.3,
+    "workloadFactor": 2.5,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "≈ GPT-3.5 Turbo (Logic & Study)",
+    "koreanFluent": false,
+    "spanishFluent": true,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0 / MIT",
+    "hfRepoId": "microsoft/Phi-3.5-mini-instruct",
+    "tagline": {
+      "en": "GPU-compiled Android & iOS runtime for 12GB–16GB flagship phones (Galaxy S25 / Pixel 9 Pro / OnePlus 13).",
+      "ko": "갤럭시 S24/S25·픽셀 9 프로(12GB~16GB RAM) 스마트폰의 성능을 끌어내는 GPU 가속 오프라인 추론 앱.",
+      "ja": "12GB〜16GB搭載のハイエンドAndroid・iPhoneでGPUコンパイル推論を行うオープンソース環境。",
+      "es": "Aceleración GPU compilada para smartphones de 12GB–16GB (Galaxy S25, Pixel 9 Pro, OnePlus 13)."
+    },
+    "description": {
+      "en": "MLC Chat compiles neural networks directly for Vulkan (Android) and Metal (iOS), letting 12GB+ smartphones run Microsoft’s sharp 3.8B Phi-3.5 Mini at desktop-like speed.",
+      "ko": "MLC Chat은 안드로이드 Vulkan·아이폰 Metal GPU 가속을 직접 컴파일해 12GB+ 스마트폰에서 Microsoft Phi-3.5 Mini를 쾌적하게 구동합니다.",
+      "ja": "Vulkan/Metalに最適化コンパイルすることで、12GB+スマホ上で3.8Bの論理モデルを高速実行できます。",
+      "es": "Compila el modelo para Vulkan y Metal permitiendo ejecutar Phi-3.5 Mini 3.8B con fluidez en teléfonos de 12GB+."
+    },
+    "bestFor": {
+      "en": [
+        "12GB–16GB Android flagships (Galaxy S25 / OnePlus 13)",
+        "Offline study & coding reference",
+        "100% Apache 2.0 open source"
+      ],
+      "ko": [
+        "12GB~16GB 플래그십 안드로이드(S25·원플러스)",
+        "오프라인 학습·코딩 문법 참고",
+        "Apache 2.0 무료 오픈소스"
+      ],
+      "ja": [
+        "12GB〜16GBハイエンドAndroid",
+        "オフライン学習・コード確認",
+        "Apache 2.0オープンソース"
+      ],
+      "es": [
+        "Android tope de gama (12GB–16GB)",
+        "Estudio y lógica sin internet",
+        "100% código abierto Apache 2.0"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Too heavy for 6GB phones — use PocketPal + Qwen 2.5 1.5B on 6GB–8GB devices"
+      ],
+      "ko": [
+        "6GB 스마트폰에서는 실행 불가 — 6GB~8GB 기기는 Qwen 1.5B 추천"
+      ],
+      "ja": [
+        "6GB端末ではメモリ不足になりやすい（1.5B版推奨）"
+      ],
+      "es": [
+        "Pesado para móviles de 6GB; usa PocketPal + Qwen 1.5B en equipos de entrada"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "MLC LLM Official",
+        "url": "https://llm.mlc.ai",
+        "type": "website"
+      },
+      {
+        "label": "MLC LLM GitHub",
+        "url": "https://github.com/mlc-ai/mlc-llm",
+        "type": "github"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "MLC Chat",
+      "guiToolUrl": "https://llm.mlc.ai",
+      "guiSteps": {
+        "en": [
+          "Install MLC Chat ONLY from the verified official Apple App Store or Google Play Store link below.",
+          "Open the Models drawer inside MLC Chat and search \"Phi-3.5-mini-instruct\" (Q4_K_M).",
+          "Download over Wi-Fi, close heavy background apps, and chat even in Airplane Mode."
+        ],
+        "ko": [
+          "아래 공식 앱스토어/구글 플레이 링크로만 MLC Chat을(를) 설치하세요 (유사 이름 유료 사기 앱 주의).",
+          "MLC Chat 내부의 모델(Models) 메뉴에서 \"Phi-3.5-mini-instruct\" (Q4_K_M)을 검색해 내려받습니다.",
+          "Wi-Fi로 다운로드한 뒤 백그라운드 앱을 정리하면 비행기 모드에서도 오프라인으로 작동합니다."
+        ],
+        "ja": [
+          "必ず下の公式App Store／Google PlayリンクからMLC Chatをインストールしてください。",
+          "MLC Chat内のモデル一覧から「Phi-3.5-mini-instruct」（Q4_K_M）を検索してダウンロードします。",
+          "Wi-Fiで取得後、バックグラウンドアプリを閉じれば機内モードでも利用できます。"
+        ],
+        "es": [
+          "Instala MLC Chat SOLO desde los enlaces oficiales de App Store o Google Play de abajo.",
+          "Abre la sección de modelos en MLC Chat y descarga \"Phi-3.5-mini-instruct\" (Q4_K_M).",
+          "Descarga por Wi-Fi, cierra apps pesadas y chatea incluso en modo avión."
+        ]
+      },
+      "iosStoreUrl": "https://apps.apple.com/app/mlc-chat/id6448482937",
+      "androidStoreUrl": "https://github.com/mlc-ai/mlc-llm/releases",
+      "scamWarningExample": {
+        "en": "App stores are flooded with $9.99/week scam wrapper apps named \"Offline Chat AI Pro\". Verify the exact developer name on the official store listing below.",
+        "ko": "앱스토어·플레이스토어에 \"오프라인 AI 챗봇 프로\" 같은 주간 1만원대 사기 구독 앱이 매우 많습니다. 반드시 아래 검증된 공식 개발자 링크만 이용하세요.",
+        "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
+        "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  },
+  {
+    "slug": "draw-things-sdxl-turbo",
+    "name": "Draw Things (iOS/Mac) · SDXL Turbo",
+    "developer": "Draw Things / Stability AI",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 5,
+    "parameterCountB": 3.5,
+    "recommendedQuant": "6-bit / 8-bit CoreML",
+    "minMemoryGB": 4.2,
+    "recommendedMemoryGB": 5.5,
+    "longContextExtraGB": 0.8,
+    "diskSizeGB": 2.9,
+    "workloadFactor": 14,
+    "speedUnit": "sec/img",
+    "cloudEquivalent": "≈ Offline Mobile Image Studio",
+    "koreanFluent": false,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Free App / Open Weights",
+    "hfRepoId": "stabilityai/sdxl-turbo",
+    "tagline": {
+      "en": "100% free offline AI image generation right on iPhone 15/16 Pro, iPad, and Apple Silicon Macs.",
+      "ko": "아이폰 15/16 프로·아이패드·맥북에서 과금 없이 100% 무료 오프라인 이미지를 생성하는 최고의 앱.",
+      "ja": "iPhone 15/16 Pro・iPad・Macで完全無料・オフライン画像生成ができる圧倒的評価の定番アプリ。",
+      "es": "Generación de imágenes AI 100% gratis y offline directamente en iPhone 15/16 Pro, iPad y Mac."
+    },
+    "description": {
+      "en": "Draw Things harnesses Apple Neural Engine & Metal quantization to run SDXL Turbo and even FLUX models natively on iPhones and Macs with zero cloud credits.",
+      "ko": "Draw Things는 Apple Neural Engine과 Metal 최적화로 아이폰과 맥에서 크레딧 결제 없이 무제한 오프라인 이미지 생성을 지원합니다.",
+      "ja": "Apple Neural EngineとMetal最適化により、iPhoneやMac上で課金ゼロのままSDXL TurboやFLUXをオフライン実行できます。",
+      "es": "Aprovecha el Neural Engine y Metal para ejecutar SDXL Turbo sin pagar créditos ni subir imágenes a la nube."
+    },
+    "bestFor": {
+      "en": [
+        "iPhone 15/16 Pro, iPad M-series & Mac",
+        "Unlimited $0 offline artwork & stickers",
+        "Zero subscription scam risk"
+      ],
+      "ko": [
+        "아이폰 15/16 프로·아이패드·맥북",
+        "구독 결제 없는 무제한 오프라인 이미지",
+        "Apple 공식 무료 앱"
+      ],
+      "ja": [
+        "iPhone 15/16 Pro・MシリーズiPad・Mac",
+        "完全無料のオフライン画像生成",
+        "サブスク不要の安心設計"
+      ],
+      "es": [
+        "iPhone 15/16 Pro, iPad y Mac",
+        "Imágenes ilimitadas gratis y offline",
+        "App oficial sin trampas de pago"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "Apple ecosystem only (iOS/iPadOS/macOS) — Android users should use Cloud AI for images"
+      ],
+      "ko": [
+        "Apple 기기(iOS/iPadOS/macOS) 전용 — 안드로이드 이미지 생성은 클라우드 AI 권장"
+      ],
+      "ja": [
+        "Apple製品専用（Androidでの画像生成はクラウドAIが手軽）"
+      ],
+      "es": [
+        "Solo para dispositivos Apple; en Android conviene usar Cloud AI para imágenes"
+      ]
+    },
+    "officialLinks": [
+      {
+        "label": "Draw Things Official",
+        "url": "https://drawthings.ai",
+        "type": "website"
+      },
+      {
+        "label": "Apple App Store",
+        "url": "https://apps.apple.com/app/draw-things-ai-generation/id6444050820",
+        "type": "app-store"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "Draw Things",
+      "guiToolUrl": "https://drawthings.ai",
+      "guiSteps": {
+        "en": [
+          "Install Draw Things ONLY from the verified official Apple App Store or Google Play Store link below.",
+          "Open the Models drawer inside Draw Things and search \"SDXL Turbo\" (Q4_K_M).",
+          "Download over Wi-Fi, close heavy background apps, and chat even in Airplane Mode."
+        ],
+        "ko": [
+          "아래 공식 앱스토어/구글 플레이 링크로만 Draw Things을(를) 설치하세요 (유사 이름 유료 사기 앱 주의).",
+          "Draw Things 내부의 모델(Models) 메뉴에서 \"SDXL Turbo\" (Q4_K_M)을 검색해 내려받습니다.",
+          "Wi-Fi로 다운로드한 뒤 백그라운드 앱을 정리하면 비행기 모드에서도 오프라인으로 작동합니다."
+        ],
+        "ja": [
+          "必ず下の公式App Store／Google PlayリンクからDraw Thingsをインストールしてください。",
+          "Draw Things内のモデル一覧から「SDXL Turbo」（Q4_K_M）を検索してダウンロードします。",
+          "Wi-Fiで取得後、バックグラウンドアプリを閉じれば機内モードでも利用できます。"
+        ],
+        "es": [
+          "Instala Draw Things SOLO desde los enlaces oficiales de App Store o Google Play de abajo.",
+          "Abre la sección de modelos en Draw Things y descarga \"SDXL Turbo\" (Q4_K_M).",
+          "Descarga por Wi-Fi, cierra apps pesadas y chatea incluso en modo avión."
+        ]
+      },
+      "iosStoreUrl": "https://apps.apple.com/app/draw-things-ai-generation/id6444050820",
+      "scamWarningExample": {
+        "en": "App stores are flooded with $9.99/week scam wrapper apps named \"Offline Chat AI Pro\". Verify the exact developer name on the official store listing below.",
+        "ko": "앱스토어·플레이스토어에 \"오프라인 AI 챗봇 프로\" 같은 주간 1만원대 사기 구독 앱이 매우 많습니다. 반드시 아래 검증된 공식 개발자 링크만 이용하세요.",
+        "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
+        "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
+      },
+      "lastVerified": "2026-12-07"
+    },
+    "lastVerified": "2026-12-07"
+  }
+]

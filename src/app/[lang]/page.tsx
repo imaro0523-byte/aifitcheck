@@ -1,0 +1,201 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
+import {
+  buildCanonicalUrl,
+  isValidLocale,
+  SITE_NAME,
+  SUPPORTED_LOCALES,
+} from '@/lib/site-config';
+import { getDictionary } from '@/lib/i18n';
+import {
+  CLOUD_AI_CATALOG,
+  DEVICES,
+  getPopularDevices,
+  LOCAL_MODELS,
+} from '@/lib/catalog';
+import { HomeDashboard } from '@/components/home/HomeDashboard';
+import { AdSlot } from '@/components/AdSlot';
+
+export function generateStaticParams() {
+  return SUPPORTED_LOCALES.map((lang) => ({ lang }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) return {};
+  const dict = getDictionary(lang);
+  return {
+    title: dict.meta.siteTitle,
+    description: dict.meta.siteDescription,
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/`),
+    },
+  };
+}
+
+export default async function LocaleHomePage({
+  params,
+}: {
+  params: Promise<{ lang: string }>;
+}) {
+  const { lang } = await params;
+  if (!isValidLocale(lang)) {
+    notFound();
+  }
+
+  const dict = getDictionary(lang);
+  const popularDevices = getPopularDevices(12);
+  const topModels = LOCAL_MODELS.slice(0, 12);
+
+  const softwareJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: SITE_NAME,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Windows, macOS, Linux, iOS, Android',
+    url: buildCanonicalUrl(`/${lang}/`),
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    description: dict.meta.siteDescription,
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: dict.seoHome.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.q,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.a,
+      },
+    })),
+  };
+
+  return (
+    <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([softwareJsonLd, faqJsonLd]),
+        }}
+      />
+
+      <HomeDashboard
+        locale={lang}
+        dict={dict}
+        devices={DEVICES}
+        models={LOCAL_MODELS}
+        cloudServices={CLOUD_AI_CATALOG.services}
+      />
+
+      {/* CLS = 0.00 AdSense Leaderboard */}
+      <AdSlot slotId="home-mid-leaderboard" variant="horizontal" />
+
+      {/* Bottom Rich SEO Guide */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+          <BookOpen className="h-5 w-5" aria-hidden="true" />
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+            {dict.seoHome.guideTitle}
+          </h2>
+        </div>
+
+        <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+          {dict.seoHome.guideSections.map((sec, idx) => (
+            <div
+              key={idx}
+              className="rounded-xl border border-slate-100 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60"
+            >
+              <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                {sec.heading}
+              </h3>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {sec.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ Accordion */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+          <HelpCircle className="h-5 w-5" aria-hidden="true" />
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+            {dict.seoHome.faqTitle}
+          </h2>
+        </div>
+
+        <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-800">
+          {dict.seoHome.faqs.map((item, idx) => (
+            <details key={idx} className="group py-4 first:pt-0 last:pb-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400">
+                <span>{item.q}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      {/* Programmatic SEO Internal Links Hub */}
+      <section
+        aria-label="Popular Hardware & Models"
+        className="grid grid-cols-1 gap-6 md:grid-cols-2"
+      >
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {dict.devicePicker.quickPopularLabel}
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {popularDevices.map((d) => (
+              <Link
+                key={d.slug}
+                href={`/${lang}/device/${d.slug}/`}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              >
+                {d.shortName}
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            {dict.deviceDetail.compatibleModelsTitle}
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {topModels.map((m) => (
+              <Link
+                key={m.slug}
+                href={`/${lang}/model/${m.slug}/`}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              >
+                {m.name}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CLS = 0.00 Bottom Rectangle Ad Slot */}
+      <AdSlot slotId="home-bottom-rectangle" variant="rectangle" />
+    </div>
+  );
+}

@@ -1,0 +1,60 @@
+name: Weekly AI Data & Link Sync
+
+on:
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: weekly-ai-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Sync AI data & verify links
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run AI data sync
+        run: node scripts/sync-ai-data.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Validate JSON & types
+        run: |
+          node -e '
+            const fs = require("fs");
+            for (const f of fs.readdirSync("src/data").filter((n) => n.endsWith(".json"))) {
+              JSON.parse(fs.readFileSync("src/data/" + f, "utf8"));
+              console.log("valid JSON:", f);
+            }
+          '
+          npx tsc --noEmit
+
+      - name: Open Safe Pull Request (never pushes to main)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/weekly-ai-sync
+          base: main
+          delete-branch: true
+          add-paths: |
+            src/data/*.json
+          commit-message: 'chore(data): weekly AI data & link sync'
+          title: 'chore(data): Weekly AI Data & Link Sync'
+          body-path: sync-report.md

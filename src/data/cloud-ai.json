@@ -1,0 +1,524 @@
+{
+  "lastSynced": "2026-12-07",
+  "services": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "provider": "OpenAI",
+      "tiers": ["free-combo", "pro-20"],
+      "bestForCategory": "all-round",
+      "freeTierHighlight": {
+        "en": "Generous free access to GPT-4o mini, limited GPT-4o messages, web search, voice mode, and file uploads.",
+        "ko": "GPT-4o mini 무제한급 무료 사용 + GPT-4o 일일 무료 한도, 웹 검색, 음성 대화, 파일 분석 지원.",
+        "ja": "GPT-4o miniの無料利用に加え、GPT-4oの無料枠・Web検索・音声会話・ファイル解析に対応。",
+        "es": "Acceso gratuito generoso a GPT-4o mini, mensajes limitados de GPT-4o, búsqueda web, voz y archivos."
+      },
+      "proPriceMonthlyUsd": 20,
+      "proTierHighlight": {
+        "en": "ChatGPT Plus ($20/mo): Higher frontier model limits, Deep Research, image generation, and Advanced Voice.",
+        "ko": "ChatGPT Plus ($20/월): 고성능 모델 넉넉한 한도, 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
+        "ja": "ChatGPT Plus（月額$20）：上位モデルの高上限、Deep Research、画像生成、高度な音声モード対応。",
+        "es": "ChatGPT Plus ($20/mes): Límites ampliados en modelos avanzados, Deep Research, imágenes y voz avanzada."
+      },
+      "bestFor": {
+        "en": ["Everyday Q&A & brainstorming", "Voice conversation on mobile", "Image & PDF analysis"],
+        "ko": ["일상 질문·브레인스토밍 만능", "모바일 실시간 음성 회화", "이미지·PDF 문서 빠른 요약"],
+        "ja": ["日常の相談やアイデア出し", "スマホでの自然な音声会話", "画像やPDF資料の素早い要約"],
+        "es": ["Preguntas diarias e ideas", "Conversación por voz en el móvil", "Análisis rápido de fotos y PDF"]
+      },
+      "officialWebUrl": "https://chatgpt.com",
+      "iosAppStoreUrl": "https://apps.apple.com/app/chatgpt/id6448311069",
+      "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=com.openai.chatgpt",
+      "optOutGuide": {
+        "supported": true,
+        "settingPath": {
+          "en": "Profile Icon → Settings → Data Controls → Improve the model for everyone → OFF",
+          "ko": "프로필 아이콘 → 설정 → 데이터 제어 → 모두를 위해 모델 개선 → 끄기(OFF)",
+          "ja": "プロフィール → 設定 → データコントロール → すべての人のためにモデルを改善する → オフ",
+          "es": "Perfil → Configuración → Controles de datos → Mejorar el modelo para todos → Desactivar"
+        },
+        "steps": {
+          "en": [
+            "Open ChatGPT on web or mobile and tap your profile picture.",
+            "Go to Settings → Data Controls.",
+            "Toggle OFF 'Improve the model for everyone' (or use Temporary Chat for sensitive drafts)."
+          ],
+          "ko": [
+            "웹 또는 공식 앱에서 프로필 아이콘을 누른 뒤 [설정]으로 이동합니다.",
+            "[데이터 제어] 메뉴를 선택합니다.",
+            "'모두를 위해 모델 개선'을 끄고, 민감한 문서는 [임시 채팅]을 사용하세요."
+          ],
+          "ja": [
+            "Webまたは公式アプリでプロフィールアイコンを開き「設定」へ進みます。",
+            "「データコントロール」を選択します。",
+            "「すべての人のためにモデルを改善する」をオフにします（機密作業は一時チャットも有効）。"
+          ],
+          "es": [
+            "Abre ChatGPT en web o app oficial y toca tu perfil.",
+            "Entra en Configuración → Controles de datos.",
+            "Desactiva 'Mejorar el modelo para todos' (o usa Chat temporal para textos privados)."
+          ]
+        },
+        "privacyUrl": "https://privacy.openai.com/"
+      },
+      "lastVerified": "2026-12-07"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "provider": "Anthropic",
+      "tiers": ["free-combo", "pro-20"],
+      "bestForCategory": "writing-coding",
+      "freeTierHighlight": {
+        "en": "Best-in-class natural writing, Artifacts live previews, and strong coding help even on the free tier.",
+        "ko": "자연스러운 한국어 문장력, Artifacts 실시간 코드 미리보기, 무료 플랜에서도 뛰어난 코딩·문서 작성.",
+        "ja": "極めて自然な日本語表現、Artifactsによるリアルタイムプレビュー、無料枠でも高精度なコーディング支援。",
+        "es": "Escritura muy natural, vistas previas interactivas Artifacts y gran ayuda en programación gratis."
+      },
+      "proPriceMonthlyUsd": 20,
+      "proTierHighlight": {
+        "en": "Claude Pro ($20/mo): 5x higher usage limits, Projects knowledge base, and extended reasoning for complex codebases.",
+        "ko": "Claude Pro ($20/월): 5배 넉넉한 사용량, Projects 문서 지식베이스, 대규모 코드·보고서 심층 추론.",
+        "ja": "Claude Pro（月額$20）：利用上限が大幅増、Projects機能、大規模コードや長文の深い推論に最適。",
+        "es": "Claude Pro ($20/mes): 5x más capacidad, Projects para documentos propios y razonamiento avanzado en código."
+      },
+      "bestFor": {
+        "en": ["Natural essays & business emails", "Full-stack coding & refactoring", "Long structured document analysis"],
+        "ko": ["어색하지 않은 보고서·이메일 작성", "풀스택 코딩 및 리팩토링", "긴 기획서·계약서 구조 분석"],
+        "ja": ["自然で丁寧なビジネス文書・メール", "設計からリファクタリングまでの開発支援", "長文仕様書の精緻な整理"],
+        "es": ["Redacción profesional y correos", "Programación y depuración", "Análisis profundo de documentos largos"]
+      },
+      "officialWebUrl": "https://claude.ai",
+      "iosAppStoreUrl": "https://apps.apple.com/app/claude-by-anthropic/id6473753684",
+      "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=com.anthropic.claude",
+      "optOutGuide": {
+        "supported": true,
+        "settingPath": {
+          "en": "Profile Menu → Settings → Privacy → Help improve Claude → OFF",
+          "ko": "프로필 메뉴 → 설정 → 개인정보 보호(Privacy) → Claude 개선 도움 → 끄기(OFF)",
+          "ja": "プロフィール → 設定 → プライバシー → Claudeの改善に協力する → オフ",
+          "es": "Perfil → Configuración → Privacidad → Ayudar a mejorar Claude → Desactivar"
+        },
+        "steps": {
+          "en": [
+            "Sign in at claude.ai and click your initials in the lower-left corner.",
+            "Open Settings → Privacy.",
+            "Switch OFF model training opt-in so your chats remain private."
+          ],
+          "ko": [
+            "claude.ai 로그인 후 좌측 하단 프로필 이니셜을 클릭합니다.",
+            "[설정] → [개인정보 보호(Privacy)] 탭으로 이동합니다.",
+            "모델 학습 기여 옵션을 끄기(OFF)로 설정하면 대화가 학습에 쓰이지 않습니다."
+          ],
+          "ja": [
+            "claude.ai にログインし、左下のプロフィールメニューを開きます。",
+            "「設定」→「プライバシー」へ進みます。",
+            "モデル改善へのデータ提供トグルをオフにして完了です。"
+          ],
+          "es": [
+            "Inicia sesión en claude.ai y abre el menú de tu perfil.",
+            "Ve a Configuración → Privacidad.",
+            "Desactiva la opción para mejorar el modelo con tus conversaciones."
+          ]
+        },
+        "privacyUrl": "https://privacy.anthropic.com/"
+      },
+      "lastVerified": "2026-12-07"
+    },
+    {
+      "id": "gemini",
+      "name": "Google Gemini",
+      "provider": "Google",
+      "tiers": ["free-combo", "pro-20"],
+      "bestForCategory": "multimodal",
+      "freeTierHighlight": {
+        "en": "Fast multimodal chat, YouTube & Google Workspace integration, and huge context via Google AI Studio.",
+        "ko": "빠른 멀티모달 대화, 유튜브·구글 드라이브 연동, AI Studio에서 초대형 컨텍스트 무료 활용 가능.",
+        "ja": "高速なマルチモーダル処理、YouTube・Googleドライブ連携、AI Studioでの長文処理が強力。",
+        "es": "Chat multimodal rápido, integración con YouTube/Drive y enorme contexto gratuito en móviles Android."
+      },
+      "proPriceMonthlyUsd": 20,
+      "proTierHighlight": {
+        "en": "Google One AI Premium ($19.99/mo): Frontier Gemini Pro + 2TB Google One cloud storage + Gmail/Docs integration.",
+        "ko": "Google One AI Premium (월 $19.99): 최상위 Gemini 모델 + 구글 드라이브 2TB + Gmail/문서 직접 통합.",
+        "ja": "Google One AI プレミアム（月額$19.99相当）：最上位Gemini＋2TBクラウド容量＋Gmail/ドキュメント連携。",
+        "es": "Google One AI Premium ($19.99/mes): Gemini avanzado + 2TB de almacenamiento en la nube + Gmail/Docs."
+      },
+      "bestFor": {
+        "en": ["Huge PDF, video & audio files", "Android & Google Workspace users", "2TB storage + AI bundle value"],
+        "ko": ["대용량 PDF·유튜브 영상 요약", "구글 드라이브·안드로이드 생태계 연동", "2TB 클라우드 용량까지 함께 필요한 분"],
+        "ja": ["長尺動画・音声・大容量PDFの要約", "Google Workspace連携とAndroid活用", "2TBストレージ込みのコスパ重視"],
+        "es": ["PDF enormes, videos y audios", "Usuarios de Android y Google Drive", "Mejor paquete con 2TB de nube"]
+      },
+      "officialWebUrl": "https://gemini.google.com",
+      "iosAppStoreUrl": "https://apps.apple.com/app/google-gemini/id6477489729",
+      "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.bard",
+      "optOutGuide": {
+        "supported": true,
+        "settingPath": {
+          "en": "Gemini Sidebar → Activity → Gemini Apps Activity → Turn off",
+          "ko": "Gemini 좌측 메뉴 → 활동(Activity) → Gemini 앱 활동 → 사용 중지",
+          "ja": "Gemini左メニュー → アクティビティ → Gemini アプリ アクティビティ → オフにする",
+          "es": "Menú lateral de Gemini → Actividad → Actividad en Apps de Gemini → Desactivar"
+        },
+        "steps": {
+          "en": [
+            "Open gemini.google.com and click Activity (clock icon) in the sidebar.",
+            "Click 'Gemini Apps Activity' dropdown at the top.",
+            "Choose 'Turn off' or 'Turn off and delete activity' to stop human review & training."
+          ],
+          "ko": [
+            "gemini.google.com 좌측 메뉴에서 [활동(시계 아이콘)]을 클릭합니다.",
+            "상단의 'Gemini 앱 활동' 드롭다운을 엽니다.",
+            "'사용 중지' 또는 '사용 중지 및 활동 삭제'를 선택하면 학습·검토에서 제외됩니다."
+          ],
+          "ja": [
+            "gemini.google.com の左メニューから「アクティビティ」を開きます。",
+            "上部の「Gemini アプリ アクティビティ」プルダウンをクリックします。",
+            "「オフにする」または「オフにしてアクティビティを削除」を選択します。"
+          ],
+          "es": [
+            "Abre gemini.google.com y pulsa en Actividad en la barra lateral.",
+            "Abre el menú 'Actividad en Apps de Gemini'.",
+            "Selecciona 'Desactivar' para evitar que tus chats se usen para mejorar el servicio."
+          ]
+        },
+        "privacyUrl": "https://support.google.com/gemini/answer/13594961"
+      },
+      "lastVerified": "2026-12-07"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "provider": "Perplexity AI",
+      "tiers": ["free-combo", "pro-20"],
+      "bestForCategory": "research",
+      "freeTierHighlight": {
+        "en": "Instant real-time web answers with clickable source citations — ideal replacement for noisy search tabs.",
+        "ko": "실시간 웹 검색 결과를 출처 링크와 함께 즉시 정리 — 광고 많은 검색 대신 팩트체크 필수 무료 도구.",
+        "ja": "最新のWeb情報を出典リンク付きで即座に要約。リサーチや事実確認に最適な無料検索AI。",
+        "es": "Respuestas en tiempo real de la web con fuentes verificables: reemplazo ideal del buscador tradicional."
+      },
+      "proPriceMonthlyUsd": 20,
+      "proTierHighlight": {
+        "en": "Perplexity Pro ($20/mo): Unlimited Pro Search, Deep Research reports, and multi-model switching.",
+        "ko": "Perplexity Pro ($20/월): 심층 검색 무제한, 딥 리서치 보고서 생성, 최신 모델 자유 전환.",
+        "ja": "Perplexity Pro（月額$20）：Pro検索無制限、Deep Research、複数モデルの切り替えに対応。",
+        "es": "Perplexity Pro ($20/mes): Búsqueda Pro ilimitada, reportes profundos y cambio entre varios modelos."
+      },
+      "bestFor": {
+        "en": ["Fact-checking with inline citations", "Product & market research", "Up-to-date news synthesis"],
+        "ko": ["출처 기반 팩트체크 및 자료조사", "제품 비교·시장 리서치", "최신 뉴스·논문 동향 빠른 파악"],
+        "ja": ["出典付きの事実確認・論文調査", "製品比較や市場リサーチ", "最新ニュースの要点整理"],
+        "es": ["Verificación de datos con fuentes", "Comparar precios y productos", "Resumen de noticias actuales"]
+      },
+      "officialWebUrl": "https://www.perplexity.ai",
+      "iosAppStoreUrl": "https://apps.apple.com/app/perplexity-ask-anything/id1668000334",
+      "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=ai.perplexity.app.android",
+      "optOutGuide": {
+        "supported": true,
+        "settingPath": {
+          "en": "Settings → Account → AI Data Retention → OFF",
+          "ko": "설정(Settings) → 계정 → AI 데이터 보존(AI Data Retention) → 끄기(OFF)",
+          "ja": "設定 → アカウント → AIデータ保持（AI Data Retention） → オフ",
+          "es": "Configuración → Cuenta → Retención de datos de IA → Desactivar"
+        },
+        "steps": {
+          "en": [
+            "Click the gear icon (Settings) at the bottom-left of perplexity.ai.",
+            "Scroll to the 'AI Data Retention' toggle.",
+            "Turn it OFF so your searches are not used to train models."
+          ],
+          "ko": [
+            "perplexity.ai 좌측 하단 톱니바퀴(설정) 아이콘을 클릭합니다.",
+            "'AI Data Retention(AI 데이터 보존)' 항목을 찾습니다.",
+            "토글을 끄기(OFF)로 전환하면 검색 기록이 모델 학습에 사용되지 않습니다."
+          ],
+          "ja": [
+            "perplexity.ai 左下の歯車アイコン（設定）を開きます。",
+            "「AI Data Retention（AIデータ保持）」の項目を探します。",
+            "トグルをオフに切り替えて保存します。"
+          ],
+          "es": [
+            "Haz clic en Configuración en la esquina inferior izquierda de perplexity.ai.",
+            "Busca el interruptor 'AI Data Retention'.",
+            "Desactívalo para que tus búsquedas no entrenen modelos."
+          ]
+        },
+        "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-policy"
+      },
+      "lastVerified": "2026-12-07"
+    },
+    {
+      "id": "notebooklm",
+      "name": "Google NotebookLM",
+      "provider": "Google",
+      "tiers": ["free-combo", "specialized"],
+      "bestForCategory": "docs-study",
+      "freeTierHighlight": {
+        "en": "100% Free grounded Q&A over up to 50 PDFs, lecture notes, YouTube links, and Audio Overview podcasts — zero hallucination outside your sources.",
+        "ko": "100% 무료! PDF·강의록·유튜브 최대 50개 소스를 기반으로 환각 없이 정확히 답변 + 음성 요약 팟캐스트 생성 (클로바노트 녹취록 정리와 궁합 최고).",
+        "ja": "完全無料で最大50件のPDF・講義ノート・YouTubeを根拠にハルシネーションを抑えて回答。音声概要ポッドキャストも作成可能。",
+        "es": "100% Gratis: analiza hasta 50 PDF, apuntes y videos de YouTube con citas exactas y genera resúmenes en audio."
+      },
+      "proPriceMonthlyUsd": null,
+      "proTierHighlight": {
+        "en": "Core NotebookLM is completely free for personal Google accounts, with private source isolation by default.",
+        "ko": "개인 구글 계정으로 핵심 기능 전면 무료 제공! 업로드한 자료는 기본적으로 모델 학습에 사용하지 않습니다.",
+        "ja": "個人向けGoogleアカウントで主要機能が完全無料。アップロードした資料はデフォルトで学習に使われません。",
+        "es": "Totalmente gratis con cuenta personal de Google, y tus documentos subidos no se usan para entrenar modelos por defecto."
+      },
+      "bestFor": {
+        "en": ["Exam study & textbook PDFs", "Meeting transcripts & research papers", "Zero-GPU low-spec laptops & phones"],
+        "ko": ["전공 PDF·자격증 시험 공부", "회의 녹취록·논문 근거 기반 정리", "저사양 노트북·스마트폰에서도 초고속 문서 분석"],
+        "ja": ["資格試験や論文PDFの精読", "議事録や社内資料の横断検索", "低スペックPC・スマホでの長文学習"],
+        "es": ["Estudiar apuntes y PDF universitarios", "Resumir actas y libros sin GPU potente", "Ideal para laptops modestas y móviles"]
+      },
+      "officialWebUrl": "https://notebooklm.google.com",
+      "optOutGuide": {
+        "supported": true,
+        "settingPath": {
+          "en": "Protected by default — Google does not train models on your uploaded NotebookLM sources",
+          "ko": "기본 보호 적용 — 업로드한 NotebookLM 소스·질문은 기본적으로 모델 학습에 사용되지 않음",
+          "ja": "デフォルト保護 — NotebookLMにアップロードした資料はモデルの学習に使用されません",
+          "es": "Protegido por defecto — Google no entrena sus modelos con tus fuentes subidas a NotebookLM"
+        },
+        "steps": {
+          "en": [
+            "No opt-out toggle required: personal sources and queries in NotebookLM are excluded from training by default.",
+            "Avoid submitting optional thumbs-up/down feedback attachments if a document contains confidential data.",
+            "Delete notebooks anytime from the dashboard to permanently remove uploaded files."
+          ],
+          "ko": [
+            "별도 설정 없이도 업로드한 PDF·노트·질문은 기본적으로 AI 학습에서 제외됩니다.",
+            "기밀 문서 작업 시 선택형 피드백(좋아요/싫어요 신고 첨부) 전송만 피하시면 됩니다.",
+            "작업 완료 후 대시보드에서 노트북을 삭제하면 업로드 소스도 함께 제거됩니다."
+          ],
+          "ja": [
+            "追加設定なしで、アップロードした資料や質問はAI学習から除外されています。",
+            "機密資料を扱う際は、任意のフィードバック送信（問題報告添付）を行わないようにしてください。",
+            "不要になったノートブックはダッシュボードからいつでも完全削除できます。"
+          ],
+          "es": [
+            "No hace falta configuración extra: tus documentos y consultas quedan excluidos del entrenamiento por defecto.",
+            "Evita enviar reportes de feedback manuales con fragmentos sensibles.",
+            "Elimina el cuaderno desde el panel cuando termines para borrar los archivos."
+          ]
+        },
+        "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
+      },
+      "lastVerified": "2026-12-07"
+    },
+    {
+      "id": "deepseek-web",
+      "name": "DeepSeek Chat",
+      "provider": "DeepSeek",
+      "tiers": ["free-combo", "specialized"],
+      "bestForCategory": "writing-coding",
+      "freeTierHighlight": {
+        "en": "Free access to frontier reasoning (DeepSeek-R1) & coding models — best paired with strict privacy hygiene (no confidential data on web).",
+        "ko": "고성능 추론(DeepSeek-R1)·코딩 모델 무료 사용 가능 — 단, 민감한 개인·회사 정보는 로컬 실행을 권장합니다.",
+        "ja": "高度な推論（DeepSeek-R1）やコーディング支援が無料。機密情報はWeb版に入力せずローカル実行が安心です。",
+        "es": "Acceso gratuito a razonamiento avanzado (DeepSeek-R1) y programación; usa siempre sin datos personales ni confidenciales."
+      },
+      "proPriceMonthlyUsd": null,
+      "proTierHighlight": {
+        "en": "Free web & mobile chat; for 100% privacy, run DeepSeek-R1-Distill locally via LM Studio or Ollama on your own hardware.",
+        "ko": "웹·앱 무료 제공. 완벽한 보안이 필요하다면 AIFitCheck 로컬 탭의 DeepSeek-R1-Distill을 내 PC에서 오프라인 실행하세요.",
+        "ja": "Web・アプリともに無料。完全な機密保護が必要な場合は、ローカルタブのDeepSeek-R1-Distillをオフライン実行してください。",
+        "es": "Gratis en web y móvil. Si necesitas privacidad total, ejecuta DeepSeek-R1-Distill en local desde la pestaña principal."
+      },
+      "bestFor": {
+        "en": ["Math, logic & algorithm puzzles", "Non-sensitive coding practice", "Comparing reasoning steps for free"],
+        "ko": ["수학·알고리즘·논리 문제 풀이", "비민감 코딩 학습 및 디버깅", "무료로 단계별 추론 과정 확인"],
+        "ja": ["数学・アルゴリズムの推論検証", "機密を含まないコード学習", "思考プロセスの無料比較"],
+        "es": ["Matemáticas, lógica y algoritmos", "Práctica de código sin datos privados", "Ver razonamiento paso a paso gratis"]
+      },
+      "officialWebUrl": "https://chat.deepseek.com",
+      "iosAppStoreUrl": "https://apps.apple.com/app/deepseek-ai-assistant/id6737597349",
+      "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=com.deepseek.chat",
+      "optOutGuide": {
+        "supported": false,
+        "settingPath": {
+          "en": "No guaranteed web opt-out — avoid entering personal/work secrets, or run DeepSeek-R1 locally via Ollama/LM Studio",
+          "ko": "웹 학습 거부 보장 제한적 — 개인·업무 기밀 입력 금지, 보안이 필요하면 로컬(Ollama/LM Studio)로 실행하세요",
+          "ja": "Web版の学習オプトアウト保証なし — 個人情報・機密は入力せず、ローカル版（LM Studio/Ollama）を推奨",
+          "es": "Sin exclusión garantizada en web — no introduzcas secretos ni datos privados; usa la versión local para privacidad"
+        },
+        "steps": {
+          "en": [
+            "Only use DeepSeek Web for public study questions, math, or anonymized code snippets.",
+            "Never paste passwords, contracts, customer data, or private IDs.",
+            "Need private DeepSeek reasoning? Switch to the Local AI tab and run DeepSeek-R1-Distill 100% offline."
+          ],
+          "ko": [
+            "공개된 학습 질문, 수학 풀이, 익명화된 코드 스니펫 용도로만 사용하세요.",
+            "비밀번호, 계약서, 고객 정보, 사내 코드는 절대 붙여넣지 마세요.",
+            "보안이 필요한 추론 작업은 메인 페이지에서 DeepSeek-R1-Distill 로컬 모델을 설치해 오프라인으로 사용하세요."
+          ],
+          "ja": [
+            "公開情報の学習、数学、匿名化したコード検証のみに利用してください。",
+            "パスワード、契約書、個人情報、社内ソースコードは絶対に入力しないでください。",
+            "機密データの推論には、メイン診断からDeepSeek-R1-Distillをローカル実行するのが安全です。"
+          ],
+          "es": [
+            "Úsalo solo para estudio público, matemáticas o código anónimo.",
+            "Nunca pegues contraseñas, contratos ni datos personales.",
+            "Si necesitas privacidad total, instala DeepSeek-R1-Distill en tu propio equipo desde la página principal."
+          ]
+        },
+        "privacyUrl": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
+      },
+      "lastVerified": "2026-12-07"
+    }
+  ],
+  "comparisonMatrix": [
+    {
+      "criterion": {
+        "en": "Privacy & Data Security",
+        "ko": "개인정보·기밀 보안",
+        "ja": "プライバシー・機密保護",
+        "es": "Privacidad y seguridad"
+      },
+      "localAi": {
+        "en": "100% offline on your device — zero data ever leaves your computer.",
+        "ko": "100% 내 기기 오프라인 처리 — 회사 기밀·일기·계약서 외부 유출 0%.",
+        "ja": "100%端末内で完結。機密資料や個人メモが外部サーバーに一切送信されない。",
+        "es": "100% sin conexión en tu equipo: ningún archivo ni texto sale de tu dispositivo."
+      },
+      "cloudAi": {
+        "en": "Processed on vendor servers (requires turning OFF training opt-in).",
+        "ko": "외부 서버 전송 처리 (반드시 설정에서 '모델 학습 끄기' 필요).",
+        "ja": "外部サーバーで処理（必ず設定から「学習オプトアウト」が必要）。",
+        "es": "Procesado en servidores externos (requiere desactivar el entrenamiento)."
+      },
+      "winner": "local"
+    },
+    {
+      "criterion": {
+        "en": "Monthly Cost",
+        "ko": "월 유지 비용",
+        "ja": "月額コスト",
+        "es": "Costo mensual"
+      },
+      "localAi": {
+        "en": "$0/mo unlimited usage (uses existing PC/Mac + minor electricity).",
+        "ko": "월 0원 무제한 사용 (기존 PC/Mac 활용, 토큰 제한 없음).",
+        "ja": "月額0円で無制限利用（既存PC/Macを活用、利用回数制限なし）。",
+        "es": "$0/mes sin límites diarios (usa tu propio PC o móvil)."
+      },
+      "cloudAi": {
+        "en": "Free tiers have daily caps; Pro subscriptions cost ~$20/mo each.",
+        "ko": "무료 플랜은 일일 횟수 제한, 프로 구독은 서비스당 월 약 $20(약 2.8만 원).",
+        "ja": "無料枠は回数制限あり。Proプランは1サービス月額約$20。",
+        "es": "Planes gratis con límites diarios; suscripciones Pro desde ~$20/mes."
+      },
+      "winner": "local"
+    },
+    {
+      "criterion": {
+        "en": "Peak Reasoning Intelligence",
+        "ko": "최고 수준 지능·추론력",
+        "ja": "最高峰の知能・推論精度",
+        "es": "Inteligencia máxima"
+      },
+      "localAi": {
+        "en": "8B–32B models rival GPT-4o mini to mid-tier frontier models.",
+        "ko": "8B~32B 기준 GPT-4o mini ~ 준플래그십 수준 (일상·코딩에 충분).",
+        "ja": "8B〜32BでGPT-4o mini〜中上位クラス相当（日常・開発に十分実用的）。",
+        "es": "Modelos de 8B–32B equivalen a GPT-4o mini o gama media-alta."
+      },
+      "cloudAi": {
+        "en": "Unmatched frontier reasoning on massive multi-hundred-billion parameter clusters.",
+        "ko": "초대형 서버 클러스터 기반 최상위 추론·복합 작업에서 압도적 우위.",
+        "ja": "超大規模クラスタによる最先端の難問推論・最新情報処理で優位。",
+        "es": "Superior en tareas muy complejas gracias a clústeres masivos en la nube."
+      },
+      "winner": "cloud"
+    },
+    {
+      "criterion": {
+        "en": "Hardware Requirements",
+        "ko": "필요 하드웨어 사양",
+        "ja": "必要なハードウェア",
+        "es": "Hardware necesario"
+      },
+      "localAi": {
+        "en": "Needs 8GB+ VRAM or 16GB+ Apple Silicon for smooth chat; 16–24GB+ for large models.",
+        "ko": "원활한 대화에 VRAM 8GB+ 또는 Apple Silicon 16GB+ 권장.",
+        "ja": "快適な動作にはVRAM 8GB以上、またはApple Silicon 16GB以上が目安。",
+        "es": "Requiere GPU con 8GB+ VRAM o Mac con 16GB+ para fluidez."
+      },
+      "cloudAi": {
+        "en": "Runs smoothly on any budget smartphone, Chromebook, or 10-year-old laptop.",
+        "ko": "10년 된 노트북이나 보급형 스마트폰에서도 브라우저만 있으면 쾌적하게 실행.",
+        "ja": "古いノートPCやエントリースマホでもブラウザだけで快適に動作。",
+        "es": "Funciona perfecto en cualquier Android económico o laptop antigua."
+      },
+      "winner": "cloud"
+    },
+    {
+      "criterion": {
+        "en": "Offline & Flight Availability",
+        "ko": "인터넷 없는 환경(비행기·보안망)",
+        "ja": "オフライン・機内・閉域網",
+        "es": "Uso sin internet / vuelos"
+      },
+      "localAi": {
+        "en": "Works anywhere with Wi-Fi off — flights, trains, and air-gapped offices.",
+        "ko": "비행기 모드, KTX, 사내 폐쇄망에서도 100% 동일 속도로 작동.",
+        "ja": "機内モードや新幹線、社内の閉域ネットワークでも完全に動作。",
+        "es": "Funciona sin Wi-Fi ni datos móviles: vuelos, viajes y oficinas cerradas."
+      },
+      "cloudAi": {
+        "en": "Requires constant internet connection; stops working during outages.",
+        "ko": "항상 인터넷 연결 필수, 서버 장애 시 사용 불가.",
+        "ja": "常時インターネット接続が必須。サーバー障害時は利用不可。",
+        "es": "Requiere conexión constante; deja de funcionar si cae el servicio."
+      },
+      "winner": "local"
+    },
+    {
+      "criterion": {
+        "en": "Image & Video Generation",
+        "ko": "이미지·영상 생성 품질",
+        "ja": "画像・動画生成の手軽さ",
+        "es": "Generación de imagen y video"
+      },
+      "localAi": {
+        "en": "Great on NVIDIA RTX 12GB+ GPUs (FLUX/SDXL), slow or hard on Windows AMD/Intel iGPUs.",
+        "ko": "NVIDIA RTX 12GB+에서는 무제한 고화질 가능, 단 보급형·AMD/Intel 윈도우에서는 난이도 높음.",
+        "ja": "NVIDIA RTX 12GB以上なら自由度抜群。内蔵GPUやMacエントリー機では生成に時間がかかる。",
+        "es": "Excelente en RTX 12GB+ sin censura ni créditos; lento en laptops económicas."
+      },
+      "cloudAi": {
+        "en": "Instant high-resolution images & video on any phone or laptop with zero setup.",
+        "ko": "설치 없이 스마트폰·저사양 PC에서도 몇 초 만에 고화질 이미지·영상 생성.",
+        "ja": "環境構築不要でスマホからでも数秒で高品質な画像・動画を生成可能。",
+        "es": "Resultados rápidos y de alta calidad desde cualquier dispositivo sin instalar nada."
+      },
+      "winner": "tie"
+    },
+    {
+      "criterion": {
+        "en": "Best Recommended Strategy",
+        "ko": "가장 똑똑한 실전 활용법",
+        "ja": "最も賢いおすすめ運用",
+        "es": "Mejor estrategia práctica"
+      },
+      "localAi": {
+        "en": "Use Local AI for private docs, offline coding, daily drafts & $0 voice transcription.",
+        "ko": "기밀 문서 요약, 오프라인 코딩, 음성 녹취(Whisper)는 로컬 AI로 무료·안전 처리.",
+        "ja": "機密文書要約・オフライン開発・文字起こし（Whisper）はローカルAIで安全に無料処理。",
+        "es": "Usa IA local para archivos privados, borradores diarios y uso sin conexión."
+      },
+      "cloudAi": {
+        "en": "Pair with Free Cloud AI (NotebookLM + Perplexity + ChatGPT/Claude) for web search & complex tasks.",
+        "ko": "최신 웹 검색·복잡한 추론은 무료 클라우드 조합(NotebookLM+Perplexity+ChatGPT/Claude)과 병행!",
+        "ja": "最新検索や超難問だけ無料クラウド（NotebookLM・Perplexity・Claude等）と併用するハイブリッドが最強。",
+        "es": "Combínala con la fórmula Cloud gratuita (NotebookLM + Perplexity + ChatGPT/Claude) para máximo poder."
+      },
+      "winner": "tie"
+    }
+  ]
+}

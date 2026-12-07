@@ -1,0 +1,383 @@
+{
+  "meta": {
+    "siteTitle": "AIFitCheck — PC・Mac・スマホで動くローカルAI無料診断",
+    "siteDescription": "ブラウザ内完結・データ送信ゼロ！お使いのGPU・Apple Silicon・iPhone/Androidで快適に動くローカルAIモデル、詐欺広告防止の公式リンク、無料クラウドAIガイドを診断します。",
+    "cloudAiTitle": "クラウドAIガイド — 無料黄金セット・月額$20比較・学習オプトアウト",
+    "cloudAiDescription": "ChatGPT無料版・Claude・Gemini・Perplexity・NotebookLMの無料活用術、月額$20プラン比較、ローカルvsクラウド比較表、10秒AI学習オフ設定ガイド。",
+    "aboutTitle": "AIFitCheckについて — 診断ロジックと信頼できる参照元",
+    "aboutDescription": "OS安全メモリマージン、トークン速度（tok/s）算出式、Hugging Face・LMArena・LiveBench・OpenRouterに基づく同等性能マッピングを解説します。",
+    "privacyTitle": "プライバシーポリシー — 100%ブラウザローカル診断保証",
+    "privacyDescription": "AIFitCheckのWebGPU・WebGL2・ディープスキャン解析はすべて端末内メモリで完結し、スペック情報を外部サーバーへ一切送信しません。",
+    "disclaimerTitle": "免責事項 — 推定速度と公式外部リンクについて",
+    "disclaimerDescription": "ローカルAIの速度推定、オープンソースモデルのライセンス、および検証済み公式外部リンクに関するご案内です。",
+    "contactTitle": "お問い合わせ・詐欺広告およびリンク切れ報告",
+    "contactDescription": "偽のAIマルウェア広告、リンク切れの報告、新しいGPU・Mac・スマホ・モデルの追加リクエストを受け付けています。"
+  },
+  "nav": {
+    "home": "AIスペック診断",
+    "cloudAi": "クラウドAIガイド",
+    "about": "概要",
+    "privacy": "プライバシー",
+    "disclaimer": "免責事項",
+    "contact": "お問い合わせ",
+    "darkMode": "ダークモードに切替",
+    "lightMode": "ライトモードに切替",
+    "language": "言語",
+    "openMenu": "メニューを開く",
+    "closeMenu": "メニューを閉じる"
+  },
+  "langBanner": {
+    "suggestion": "ブラウザの言語設定に合わせて日本語版をご覧になりますか？",
+    "switchButton": "日本語に切り替え",
+    "dismissButton": "閉じる"
+  },
+  "hero": {
+    "privacyBadge": "100% ローカルブラウザ診断 · 外部データ送信ゼロ",
+    "title": "あなたのPC・Mac・スマホで動くローカルAIは？",
+    "subtitle": "3秒のWebGPUローカル診断で、OS安全メモリ枠・体感速度・クラウドAI相当性能・詐欺防止の公式インストール手順まで一括表示します。",
+    "scanButton": "スペックを自動診断する",
+    "scanningStatus": "ブラウザ内で2秒WebGPU診断を実行中…",
+    "reScanButton": "再診断"
+  },
+  "scanner": {
+    "scoreLabel": "ローカルAIスコア",
+    "gradeLabel": "ランク",
+    "detectedGpu": "検出ハードウェア",
+    "vramLabel": "専用VRAM",
+    "unifiedMemoryLabel": "ユニファイド / 端末メモリ",
+    "ramLabel": "システムRAM",
+    "usableMemoryLabel": "安全利用可能AIメモリ",
+    "cpuLabel": "CPUスレッド",
+    "multiGpuLabel": "マルチGPU構成",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU 高性能アダプタ自動検出",
+      "webgpu-low-power": "WebGPU 標準アダプタ検出",
+      "webgl2-fallback": "WebGL2 サイレント互換検出",
+      "deep-scan-paste": "読み取り専用ディープスキャン反映済",
+      "manual-selection": "製品名からの手動選択",
+      "url-query": "共有URLスペック復元"
+    },
+    "webglFallbackNote": "お使いのブラウザ（Safari等）はWebGL2互換モードでエラーなく安全に推定しています。下から正確なMac・iPhone・GPU製品名を選ぶこともできます。",
+    "benchmarkCompleteNote": "ブラウザ内での2秒WebGPU演算ベンチマークが正常に完了しました。",
+    "manualOverrideNote": "選択した製品スペックをもとに100%ローカルで計算しています。"
+  },
+  "dualGpuAlert": {
+    "title": "隠れたRTX / 外付けGPUがありませんか？（デュアルGPU省電力アラート）",
+    "body": "WindowsノートPCのブラウザは省電力設定により、搭載されているRTX/Radeonではなく内蔵GPU（Intel UHD / Iris Xe / AMD Radeon）のみを返すことがあります。下のA案またはB案で本来のスペックを反映できます。",
+    "optionAButton": "A案：GPUを手動で選択（1クリック）",
+    "optionBButton": "B案：インストール不要の安全ディープスキャン",
+    "b1Title": "B-1 · タスクマネージャー3ステップ確認（コマンド不要）",
+    "b1Steps": [
+      "Windowsで Ctrl + Shift + Esc キーを押してタスクマネージャーを開きます。",
+      "左メニューの「パフォーマンス」タブ（グラフアイコン）をクリックします。",
+      "GPU 1（例：NVIDIA RTX 4060）と「専用GPUメモリ」を確認し、A案から選択してください。"
+    ],
+    "b2Title": "B-2 · Anti-ClickFix 透明・読み取り専用コマンド（コピー＆貼り付け）",
+    "b2Subtitle": "100%読み取り専用でクリップボードにコピーするだけです。ダウンロード・curl・iwr・iex・Base64は一切含みません。64ビットレジストリ（qwMemorySize）とnvidia-smiを参照し、Windows特有の4GB誤表示バグも正確に回避します。",
+    "b2SafetyBadge": "Anti-ClickFix 検証済 · 読み取り専用 · 通信ゼロ",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS ターミナル",
+    "copyCommand": "読み取り専用コマンドをコピー",
+    "copied": "コピーしました！",
+    "pasteLabel": "コピーしたスペック結果を貼り付け（ブラウザ内で100%ローカル解析）",
+    "pastePlaceholder": "例:\nChip: Apple M4 Pro\nMemory: 24 GB",
+    "parseButton": "正確なスペックを解析して反映",
+    "parseSuccess": "正確なGPU・VRAM・RAMをローカルに反映しました！",
+    "parseError": "GPUまたはメモリ数値を検出できませんでした。出力全文を貼り付けるか「MacBook Air M4 16GB」「RTX 4060 8GB」のように入力してください。"
+  },
+  "devicePicker": {
+    "title": "またはMac・iPhone・GPUの製品名で検索",
+    "searchPlaceholder": "例：「MacBook Air M4」「iPhone 16 Pro」「RTX 4060」「Galaxy S25」…",
+    "quickPopularLabel": "人気の端末・GPU:",
+    "allCategories": "すべて",
+    "categoryLabels": {
+      "desktop-gpu": "デスクトップGPU",
+      "laptop-gpu": "ノートPC GPU",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "内蔵GPU",
+      "smartphone": "スマートフォン"
+    },
+    "noResults": "該当する端末が見つかりません。「MacBook Air M4」や「RTX 4060」などで検索してください。",
+    "customRamLabel": "システムRAM (GB)",
+    "multiGpuHint": "デスクトップ マルチGPU構成 (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "結果URLをコピー",
+    "linkCopied": "共有リンクをコピーしました！",
+    "downloadCard": "PNG診断カードを保存",
+    "generatingCard": "PNG生成中…",
+    "cardDownloaded": "PNGを保存しました！"
+  },
+  "hybridReport": {
+    "sectionTitle": "ローカルAI × クラウドAI ハイブリッド診断レポート",
+    "lowSpecTitle": "時間を節約：軽量オフラインメモ ＋ 完全無料クラウドAI黄金セット",
+    "lowSpecBody": "無理に重いローカルモデルを動かすより、端末内は1B〜3Bの軽量用途に留め、日常作業は100%無料のクラウドAI黄金セット（ChatGPT無料版＋NotebookLM＋Perplexity＋Claude）を活用するのが最も快適です。",
+    "lowSpecCta": "100%無料クラウドAI黄金セットを見る →",
+    "midSpecTitle": "バランスの良いハイブリッド帯 — 7B〜14BローカルAI ＋ 無料クラウド併用",
+    "midSpecBody": "社外秘ドキュメント要約・プライバシー重視の執筆・コーディング・文字起こしは7B〜14BローカルAIで安全に処理し、最新Web検索だけ無料クラウドAIと組み合わせるのが最適です。",
+    "highSpecTitle": "ハイエンド・ローカルAI環境 — 月額$20のサブスク節約が可能！",
+    "highSpecBody": "14B〜32B+の高度な推論・開発支援やFLUX画像生成まで完全オフラインで快適に動作します。機密業務は100%端末内で完結させ、クラウドは最新リサーチのみに絞れます。",
+    "savingsBadge": "月額サブスク節約目安",
+    "usableMemoryNote": "OS安全マージン適用済（外付けVRAM − 1GB · Apple Silicon 70% · スマホ 60%）。",
+    "cloudEquivExplainer": "全モデルに「クラウドAI相当知能バッジ」を表示しているため、ダウンロード前に実力レベルが直感的に分かります。",
+    "runnableSummary": "個の実行可能モデルが適合しました"
+  },
+  "tabs": {
+    "chat": "チャット・文書要約",
+    "coding": "コーディング支援",
+    "image": "画像生成",
+    "voiceVideo": "音声・動画生成",
+    "mobile": "スマホ・オフラインアプリ",
+    "mobileAutoPinnedBadge": "スマホ自動優先表示"
+  },
+  "modelCard": {
+    "statusOptimal": "最適動作",
+    "statusRunnable": "快適動作",
+    "statusPartialOffload": "部分GPUオフロード · 速度低下",
+    "statusTooHeavy": "スペック不足",
+    "speedLightning": "超高速",
+    "speedSmooth": "快適チャット",
+    "speedUsable": "実用可能",
+    "speedTooSlow": "動作が重い",
+    "diskLabel": "必要容量",
+    "downloadTimeLabel": "100Mbps目安",
+    "minUnit": "分",
+    "quantLabel": "量子化",
+    "shortChatOk": "短文チャットは快適",
+    "longPdfWarning": "長文PDF（32K+）は速度低下の可能性あり",
+    "powerAdapterTip": "ノートPCのコツ：ACアダプター接続で最大速度を維持",
+    "closeAppsTip": "スマホのコツ：他の重いアプリを閉じると強制終了を防げます",
+    "amdIntelWindowsTip": "Windows AMD/Intel補足：チャットはLM Studio（Vulkan）で快適ですが、画像・動画生成はクラウドAIが手軽です。",
+    "koreanFluentBadge": "韓国語特化",
+    "cloudEquivPrefix": "相当知能",
+    "installButton": "安全な公式インストール手順",
+    "detailsLink": "モデル詳細",
+    "memoryReqLabel": "安全メモリ要件"
+  },
+  "installModal": {
+    "titlePrefix": "詐欺広告防止・公式ダウンロードガイド",
+    "scamBannerTitle": "偽検索広告マルウェア＆高額課金アプリにご注意ください",
+    "scamBannerBody": "LM StudioやOllamaを装う偽スポンサー広告や、週額1,500円級の偽オフラインAIスマホアプリが横行しています。必ず下の検証済み公式URLのみをご利用ください。",
+    "verifiedSafeBadge": "公式リンク安全確認済",
+    "lastVerifiedLabel": "最終確認日",
+    "guiTabLabel": "かんたんGUIアプリ",
+    "cliTabLabel": "ワンクリックCLI (Ollama)",
+    "mobileTabLabel": "公式モバイルストア",
+    "copyCommand": "コマンドをコピー",
+    "copied": "コピーしました！",
+    "openOfficialLink": "公式サイトを開く",
+    "troubleshootTitle": "3行クイック解決FAQ（困ったときに）",
+    "troubleshootItems": [
+      {
+        "q": "Macで「開発元を検証できないため開けません」と表示される",
+        "a": "上の公式リンクから取得したアプリであれば、「システム設定」→「プライバシーとセキュリティ」下部の「このまま開く」で安全に起動できます。"
+      },
+      {
+        "q": "WindowsでGPU使用率が0%のまま遅い",
+        "a": "最新のNVIDIAドライバへ更新し、AC電源を接続したうえでLM StudioのGPU Offloadを最大に設定してください。"
+      },
+      {
+        "q": "iPhone / Androidでモデル読み込み時にアプリが落ちる（OOM）",
+        "a": "バックグラウンドの重いアプリをすべて閉じ、端末RAMの60%以内に収まる1.5B〜3B（Q4_K_M）モデルを選択してください。"
+      }
+    ],
+    "reportButton": "詐欺広告・リンク切れを報告",
+    "reportPanelTitle": "リンク切れ・偽サイト報告（サーバー不要の静的フォーム）",
+    "reportPlaceholder": "リンク切れや怪しい広告ドメインの詳細をご記入ください…",
+    "reportGitHubButton": "入力済みGitHub Issueを開く",
+    "reportCopyButton": "報告テキストをコピー",
+    "reportCopied": "報告文をコピーしました！",
+    "close": "閉じる"
+  },
+  "cloudAiPage": {
+    "badge": "ハードウェア制限ゼロ · 検証済み公式リンクのみ",
+    "heroTitle": "レベル別クラウドAIガイド＆10秒プライバシー学習オフ設定",
+    "heroSubtitle": "手元のPCやスマホのスペックに関わらず、完全無料の黄金セット・月額$20プラン比較・入力データの学習オプトアウト設定を安全にまとめます。",
+    "freeComboTitle": "100%無料ティア黄金セット",
+    "freeComboSubtitle": "クレジットカード不要。日常相談・文章作成・最新出典リサーチ・50件PDF学習を公式無料枠の組み合わせでカバーできます。",
+    "pro20Title": "月額$20 Proプラン用途別比較",
+    "pro20Subtitle": "有料サブスクリプションを1つだけ選ぶなら、主な用途に合うサービスを見極めましょう。",
+    "perMonth": "/月",
+    "freeForever": "主要機能 100%無料",
+    "matrixTitle": "ローカルAI vs クラウドAI 徹底比較表",
+    "matrixColCriterion": "比較項目",
+    "matrixColLocal": "ローカルAI（端末内オフライン）",
+    "matrixColCloud": "クラウドAI（Web・公式アプリ）",
+    "optOutTitle": "サービス別・10秒「AI学習をオフにする（オプトアウト）」ガイド",
+    "optOutSubtitle": "業務メモや個人情報を入力する前に、各サービスのプライバシー設定をオフにしておきましょう。",
+    "optOutPathLabel": "設定メニュー手順",
+    "optOutPrivacyLink": "公式プライバシーページ",
+    "officialWebButton": "公式Webサイト",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "確認日"
+  },
+  "seoHome": {
+    "guideTitle": "失敗しないローカルAIスペック診断の仕組み",
+    "guideSections": [
+      {
+        "heading": "スペック表のメモリ容量だけでは失敗する理由",
+        "body": "macOS・Windows・iOSはOSや画面描画のために常時メモリを確保します。AIFitCheckは外付けGPU（VRAM − 1GB）、Apple Silicon（ユニファイドメモリの70%）、スマートフォン（RAMの60%）という安全マージンを厳格に計算し、強制終了しにくいモデルを提案します。"
+      },
+      {
+        "heading": "Mac・iPhoneユーザーにローカルAIが人気の理由",
+        "body": "Apple SiliconのユニファイドメモリとMetal/MLX最適化により、MacBook Air/Pro 16GB〜64GBは静音・省電力のまま社内文書要約やプログラミングを完全オフラインでこなせます。iPhone 15/16 ProでもPocketPal AIやDraw Thingsが機内モードで動作します。"
+      },
+      {
+        "heading": "偽のダウンロード広告・詐欺アプリから身を守る",
+        "body": "人気のLM Studio・Ollamaを装う検索広告や、高額課金へ誘導する偽スマホアプリが急増しています。AIFitCheckはすべてのダウンロード導線を公式ドメイン・GitHub・Hugging Face・公式アプリストアに限定して定期検証しています。"
+      }
+    ],
+    "faqTitle": "よくある質問（FAQ）",
+    "faqs": [
+      {
+        "q": "端末のスペック情報や貼り付けたテキストはサーバーへ送信されますか？",
+        "a": "一切送信されません。AIFitCheckはバックエンドを持たない100%静的サイトであり、WebGPU診断・テキスト解析・PNGカード生成まですべてブラウザ内メモリで完結します。"
+      },
+      {
+        "q": "MacBook Air（8GB / 16GB / 24GB）ではどのモデルが快適ですか？",
+        "a": "16GBモデルならQwen 2.5 7BやLlama 3.1 8B（Q4_K_M）が非常に快適です。24GB以上ならDeepSeek-R1 14BやQwen 2.5 Coder 14B、8GBモデルならLlama 3.2 3Bなどの軽量モデルが適しています。"
+      },
+      {
+        "q": "なぜデフォルトでQ4_K_M以上の量子化を推奨するのですか？",
+        "a": "Q2・Q3などの過度な圧縮はハルシネーションや日本語の崩れを引き起こします。Q4_K_Mは元の知能を約97%維持しつつメモリ使用量を大幅に抑えられる最適バランスです。"
+      },
+      {
+        "q": "iPhoneやAndroidスマホでも完全オフラインでAIを使えますか？",
+        "a": "はい。8GB〜16GB RAMの最新スマホなら、PocketPal AI・Private LLM・Draw Thingsなどの公式アプリで1.5B〜3.8Bモデルを機内モードでも動かせます。"
+      },
+      {
+        "q": "ローカルAIスコアが40点未満だった場合はどうすればいいですか？",
+        "a": "無理に高価なPCを買わなくても、「クラウドAIガイド」の100%無料黄金セット（ChatGPT無料版・NotebookLM・Perplexity・Claude）と10秒学習オフ設定を使えば、低スペックPCでも最先端AIを安全に無料で活用できます。"
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "AIスペック診断",
+    "specsTitle": "ハードウェアAI詳細スペック",
+    "architectureTipTitle": "アーキテクチャ別・実用最適化ヒント",
+    "highlightsTitle": "実運用のポイント",
+    "compatibleModelsTitle": "この端末におすすめのローカルAIモデル",
+    "checkYourDeviceCta": "このスペックでライブ診断ダッシュボードを開く",
+    "runnableModelsCount": "動作可能モデル数"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "AIスペック診断",
+    "requirementsTitle": "動作要件と目安スペック",
+    "bestForTitle": "得意な用途",
+    "limitationsTitle": "注意点・制限事項",
+    "installSectionTitle": "詐欺防止・公式インストール手順",
+    "compatibleDevicesTitle": "このモデルが快適に動く人気端末・GPU",
+    "testMyDeviceCta": "自分の端末でこのモデルを診断する"
+  },
+  "trustPages": {
+    "about": {
+      "title": "AIFitCheckについて・測定方法論",
+      "subtitle": "誇張のない現実的なハードウェア計算と検証済み公式リンクで、安心・安全なAI活用をサポートします。",
+      "sections": [
+        {
+          "heading": "私たちのミッション",
+          "paragraphs": [
+            "ローカルAIは急速に進化していますが、一般のPC・Mac・スマホ利用者にとってはVRAMや量子化といった専門用語、そして検索広告を悪用した偽マルウェアが大きな障壁となっています。",
+            "AIFitCheckはブラウザ完結型のローカル診断、保守的なOSメモリ計算、クラウドAI相当知能の表示、さらに無料クラウドAIガイドを1つに統合しました。"
+          ]
+        },
+        {
+          "heading": "速度（tok/s）と安全メモリ枠の算出基準",
+          "paragraphs": [
+            "LLMの生成速度は主にメモリ帯域幅（GB/s）に律速します。AIFitCheckはハードウェアのメモリ帯域幅、モデル稼働サイズ、マルチGPU効率、部分RAMオフロード時の減速係数を加味して現実的な速度帯を推定します。",
+            "さらにOSの安定動作を守るため、外付けGPUはVRAM − 1GB、Apple Siliconはユニファイドメモリの70%、スマートフォンはRAMの60%を安全上限として計算しています。"
+          ]
+        }
+      ],
+      "sourcesTitle": "信頼できるベンチマーク・データ参照元",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "公式モデル重み、パラメータ数、量子化ファイル容量、ライセンス情報", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "人間評価Eloランキングに基づくクラウドAI相当知能の参照", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "データ汚染を排した推論・コーディング・数学ベンチマーク", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "主要クラウドモデルのコンテキスト長・価格動向の参照", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "プライバシーポリシー — 100%ローカル診断保証",
+      "subtitle": "GPU情報、メモリ容量、貼り付けたディープスキャン出力、PNG診断カードは一切外部へ送信されません。",
+      "sections": [
+        {
+          "heading": "サーバー送信ゼロの静的アーキテクチャ",
+          "paragraphs": [
+            "AIFitCheckはバックエンドAPIやデータベースを持たない100%静的サイトとしてCloudflare Pagesで運用されています。WebGPU検出、演算ベンチマーク、WebGL2フォールバック、テキスト解析はすべてクライアント側のブラウザメモリ内でのみ実行されます。",
+            "ダーク/ライトテーマ設定および言語バナーの非表示状態はブラウザのlocalStorage/sessionStorageにのみ保存されます。"
+          ]
+        },
+        {
+          "heading": "Anti-ClickFix安全宣言",
+          "paragraphs": [
+            "任意機能であるWindows PowerShellおよびmacOSターミナル用のディープスキャンコマンドは、通信コマンド（curl・iwr・iex等）やBase64難読化を一切含まない完全読み取り専用の短いコマンドです。"
+          ]
+        },
+        {
+          "heading": "広告および外部公式サイトリンクについて",
+          "paragraphs": [
+            "無料提供を維持するため、レイアウト崩れ（CLS 0.00）を防ぐ固定高さのGoogle AdSense広告枠を設けています。外部の公式ダウンロードリンク先のプライバシー管理は各提供元のポリシーに従います。"
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "免責事項・ご利用上の注意",
+      "subtitle": "推定パフォーマンスおよび外部ソフトウェア利用に関するご注意事項です。",
+      "sections": [
+        {
+          "heading": "推定パフォーマンスについて",
+          "paragraphs": [
+            "当サイトで表示するトークン速度（tok/s）、画像生成秒数、ローカルAIスコアはハードウェア仕様と軽量WebGPU計測に基づく工学的推定値です。実際の速度は冷却性能、電源設定、ドライバ、コンテキスト長により変動します。"
+          ]
+        },
+        {
+          "heading": "商標権と外部リンク",
+          "paragraphs": [
+            "記載されている製品名・商標（NVIDIA、Apple、AMD、Intel、Meta、OpenAI、Anthropic、Google、Qwen、DeepSeek、LM Studio、Ollama等）は各権利者に帰属します。当サイトは独立した互換性診断ツールです。",
+            "公式URLの定期検証を行っていますが、ダウンロード時のURL確認および各モデルのライセンス遵守は利用者ご自身の責任にて行ってください。"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "お問い合わせ・詐欺広告および不具合報告",
+      "subtitle": "偽AIマルウェア広告、リンク切れ、新規ハードウェアやモデルの追加ご要望をお知らせください。",
+      "sections": [
+        {
+          "heading": "報告方法（トラッキングなしの静的受付）",
+          "paragraphs": [
+            "アカウント登録やサーバーフォームを持たないプライバシー重視の静的サイトのため、リンク切れ報告や機種追加リクエストは公開GitHub Issueにて受け付けています。",
+            "機種名・モデル名、該当URL、ご利用のOS・ブラウザをご記載いただくと迅速に確認・反映できます。"
+          ]
+        }
+      ],
+      "reportCtaLabel": "GitHub Issueから報告・リクエストを送る"
+    }
+  },
+  "specCard": {
+    "title": "ローカルAI ハードウェア診断カード",
+    "scoreLabel": "ローカルAIスコア",
+    "gradeLabel": "ランク",
+    "vramRamLabel": "メモリ構成",
+    "topMatchLabel": "おすすめローカルAI",
+    "privacyBadge": "100% ブラウザ内ローカル診断",
+    "watermarkPrefix": "無料診断:"
+  },
+  "footer": {
+    "tagline": "ブラウザ内完結・データ送信ゼロで、PC・Mac・スマホに最適なローカルAIとクラウドAIを安全に診断します。",
+    "privacyNote": "100% ローカル診断 · サーバー送信なし",
+    "productTitle": "ツール",
+    "trustTitle": "信頼性・規約",
+    "languagesTitle": "言語",
+    "copyright": "© 2026 AIFitCheck. ハードウェア診断はすべて端末内で完結します。"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "ページが見つかりませんでした",
+    "description": "お探しの端末またはモデルページは見つかりませんでした。下の言語リンクからホームへお戻りください。",
+    "chooseLanguage": "言語を選択"
+  }
+}

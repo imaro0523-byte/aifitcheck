@@ -1,0 +1,18 @@
+{
+  "name": "AIFitCheck — Local & Cloud AI Hardware Compatibility Checker",
+  "short_name": "AIFitCheck",
+  "description": "Privacy-first browser hardware checker for Local AI models and Cloud AI guides. 100% local scan, zero server upload.",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#2563EB",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
