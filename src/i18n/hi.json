@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "siteTitle": "AIFitCheck — क्या आपका PC, Mac या फोन Local AI चला सकता है?",
+    "siteDescription": "100% लोकल ब्राउज़र हार्डवेयर जांच (सर्वर पर कोई डेटा अपलोड नहीं): जानें Llama, Qwen, DeepSeek, FLUX और Whisper आपके डिवाइस पर कैसे चलेंगे, साथ में सुरक्षित आधिकारिक लिंक और मुफ्त Cloud AI गाइड।",
+    "cloudAiTitle": "Cloud AI गाइड — 100% फ्री गोल्डन कॉम्बो, $20 Pro तुलना और प्राइवेसी सेटिंग",
+    "cloudAiDescription": "ChatGPT Free, Claude, Gemini, Perplexity और NotebookLM का मुफ्त उपयोग, $20/माह Pro प्लान की तुलना, Local vs Cloud तालिका और 10-सेकंड AI ट्रेनिंग बंद करने के चरण।",
+    "guidesTitle": "Local AI गहन गाइड — VRAM/RAM चुनाव, LM Studio vs Ollama और सुरक्षा",
+    "guidesDescription": "GPU/RAM का सही चुनाव, LM Studio और Ollama की तुलना, नकली AI विज्ञापनों से बचाव और सुरक्षित हाइब्रिड वर्कफ़्लो पर व्यावहारिक तकनीकी गाइड।",
+    "aboutTitle": "AIFitCheck के बारे में — गणना पद्धति और विश्वसनीय स्रोत",
+    "aboutDescription": "जानें AIFitCheck सुरक्षित OS मेमोरी मार्जिन, tok/s गति और Hugging Face, LMArena, LiveBench व OpenRouter पर आधारित Cloud AI तुलना कैसे करता है।",
+    "privacyTitle": "गोपनीयता नीति — 100% लोकल ब्राउज़र स्कैन की गारंटी",
+    "privacyDescription": "AIFitCheck सभी WebGPU, WebGL2 और डीप-स्कैन विश्लेषण केवल आपके ब्राउज़र में चलाता है; कोई हार्डवेयर डेटा सर्वर पर नहीं भेजा जाता।",
+    "disclaimerTitle": "अस्वीकरण — प्रदर्शन अनुमान और आधिकारिक तृतीय-पक्ष लिंक",
+    "disclaimerDescription": "लोकल AI गति अनुमान, ओपन-सोर्स लाइसेंस और सत्यापित आधिकारिक डाउनलोड लिंक से संबंधित महत्वपूर्ण जानकारी।",
+    "contactTitle": "संपर्क और नकली विज्ञापन / टूटे लिंक की रिपोर्ट",
+    "contactDescription": "नकली AI मालवेयर विज्ञापन, टूटे आधिकारिक लिंक या नए GPU, लैपटॉप व स्मार्टफोन जोड़ने का अनुरोध भेजें।"
+  },
+  "nav": {
+    "home": "AI स्पेक जांच",
+    "cloudAi": "Cloud AI गाइड",
+    "guides": "AI गाइड्स",
+    "about": "परिचय",
+    "privacy": "गोपनीयता",
+    "disclaimer": "अस्वीकरण",
+    "contact": "संपर्क",
+    "darkMode": "डार्क मोड चालू करें",
+    "lightMode": "लाइट मोड चालू करें",
+    "language": "भाषा",
+    "openMenu": "मेनू खोलें",
+    "closeMenu": "मेनू बंद करें"
+  },
+  "langBanner": {
+    "suggestion": "क्या आप AIFitCheck को हिन्दी में देखना चाहते हैं?",
+    "switchButton": "हिन्दी में बदलें",
+    "dismissButton": "बंद करें"
+  },
+  "hero": {
+    "privacyBadge": "100% लोकल ब्राउज़र स्कैन · ज़ीरो सर्वर अपलोड",
+    "title": "आपका PC, Mac या स्मार्टफोन कौन-सा Local AI चला सकता है?",
+    "subtitle": "तुरंत और सुरक्षित WebGPU हार्डवेयर जांच — वास्तविक OS मेमोरी मार्जिन, Cloud AI समतुल्य बुद्धिमत्ता और एंटी-स्कैम आधिकारिक डाउनलोड लिंक के साथ।",
+    "scanButton": "मेरा हार्डवेयर स्कैन करें",
+    "scanningStatus": "2-सेकंड लोकल WebGPU जांच चल रही है…",
+    "reScanButton": "फिर से स्कैन करें"
+  },
+  "scanner": {
+    "scoreLabel": "Local AI स्कोर",
+    "gradeLabel": "ग्रेड",
+    "detectedGpu": "पता चला हार्डवेयर",
+    "vramLabel": "डेडिकेटेड VRAM",
+    "unifiedMemoryLabel": "यूनिफाइड / डिवाइस मेमोरी",
+    "ramLabel": "सिस्टम RAM",
+    "usableMemoryLabel": "सुरक्षित उपलब्ध AI मेमोरी",
+    "cpuLabel": "CPU थ्रेड्स",
+    "multiGpuLabel": "मल्टी-GPU संख्या",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU हाई-परफॉर्मेंस ऑटो-वेक",
+      "webgpu-low-power": "WebGPU मानक एडाप्टर",
+      "webgl2-fallback": "WebGL2 सुरक्षित फ़ॉलबैक",
+      "deep-scan-paste": "रीड-ओनली डीप स्कैन सत्यापित",
+      "manual-selection": "मैनुअल डिवाइस चयन",
+      "url-query": "शेयर किए गए URL से लोड किया गया"
+    },
+    "webglFallbackNote": "आपका ब्राउज़र WebGL2 संगतता मोड का उपयोग कर रहा है — कोई त्रुटि नहीं। आप नीचे अपना सटीक डिवाइस भी चुन सकते हैं।",
+    "benchmarkCompleteNote": "आपके ब्राउज़र के भीतर 2-सेकंड का लोकल WebGPU बेंचमार्क पूरा हुआ।",
+    "manualOverrideNote": "चुने गए डिवाइस स्पेसिफिकेशन के आधार पर 100% लोकल गणना दिखाई जा रही है।"
+  },
+  "dualGpuAlert": {
+    "title": "क्या आपके लैपटॉप में छिपा हुआ RTX GPU है? पावर-सेविंग चेतावनी",
+    "body": "Windows लैपटॉप ब्राउज़र बैटरी बचाने के लिए अक्सर डेडिकेटेड RTX/Radeon GPU छिपाकर केवल Intel UHD / Iris Xe / AMD Radeon दिखाते हैं। असली स्कोर जानने के लिए विकल्प A या B चुनें।",
+    "optionAButton": "विकल्प A: अपना GPU चुनें (1 क्लिक)",
+    "optionBButton": "विकल्प B: बिना इंस्टॉल सुरक्षित डीप स्कैन",
+    "b1Title": "B-1 · टास्क मैनेजर में 3-चरण जांच (कोई कमांड नहीं)",
+    "b1Steps": [
+      "Windows पर Ctrl + Shift + Esc दबाकर Task Manager खोलें।",
+      "बाईं ओर Performance (प्रदर्शन) टैब पर क्लिक करें।",
+      "GPU 1 (जैसे NVIDIA RTX 4060) और Dedicated GPU Memory देखकर विकल्प A में चुनें।"
+    ],
+    "b2Title": "B-2 · पारदर्शी रीड-ओनली कमांड (Anti-ClickFix सुरक्षित)",
+    "b2Subtitle": "100% रीड-ओनली कमांड जो केवल क्लिपबोर्ड पर कॉपी करता है — कोई डाउनलोड, curl, iwr, iex या Base64 नहीं। यह Windows के 4GB बग से बचने के लिए 64-बिट रजिस्ट्री और nvidia-smi पढ़ता है।",
+    "b2SafetyBadge": "Anti-ClickFix सत्यापित · रीड-ओनली · ज़ीरो नेटवर्क",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS Terminal",
+    "copyCommand": "रीड-ओनली कमांड कॉपी करें",
+    "copied": "कॉपी हो गया!",
+    "pasteLabel": "कॉपी किया गया आउटपुट यहाँ पेस्ट करें (100% लोकल विश्लेषण)",
+    "pastePlaceholder": "उदाहरण:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "असली स्पेक्स लागू करें",
+    "parseSuccess": "आपका वास्तविक GPU, VRAM और RAM सफलतापूर्वक लागू हो गया!",
+    "parseError": "GPU या मेमोरी मान नहीं मिला। पूरा आउटपुट पेस्ट करें या 'RTX 4060 8GB 16GB RAM' लिखें।"
+  },
+  "devicePicker": {
+    "title": "या लोकप्रिय उत्पाद नाम से अपना डिवाइस खोजें",
+    "searchPlaceholder": "\"RTX 4060\", \"MacBook Air M4\", \"iPhone 16 Pro\", \"Galaxy S25\" खोजें…",
+    "quickPopularLabel": "लोकप्रिय डिवाइस:",
+    "allCategories": "सभी",
+    "categoryLabels": {
+      "desktop-gpu": "डेस्कटॉप GPU",
+      "laptop-gpu": "लैपटॉप GPU",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "इंटीग्रेटेड GPU",
+      "smartphone": "स्मार्टफोन"
+    },
+    "noResults": "कोई मिलान नहीं मिला। GPU मॉडल (जैसे RTX 4060) या फोन का नाम खोजें।",
+    "customRamLabel": "सिस्टम RAM (GB)",
+    "multiGpuHint": "डेस्कटॉप मल्टी-GPU पूलिंग (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "शेयर लिंक कॉपी करें",
+    "linkCopied": "लिंक कॉपी हुआ!",
+    "downloadCard": "PNG स्पेक कार्ड डाउनलोड करें",
+    "generatingCard": "PNG बन रहा है…",
+    "cardDownloaded": "PNG सेव हो गया!"
+  },
+  "hybridReport": {
+    "sectionTitle": "हाइब्रिड Local + Cloud AI निदान रिपोर्ट",
+    "lowSpecTitle": "समय बचाएं: हल्के ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI गोल्डन कॉम्बो",
+    "lowSpecBody": "इस डिवाइस पर भारी लोकल मॉडल के बजाय केवल 1B–3B हल्के नोट्स चलाएं, और रोज़ाना के कार्यों के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free + NotebookLM + Perplexity + Claude) का उपयोग करें।",
+    "lowSpecCta": "100% मुफ्त Cloud AI कॉम्बो देखें →",
+    "midSpecTitle": "संतुलित हाइब्रिड स्तर — 7B–14B Local AI + मुफ्त Cloud बैकअप",
+    "midSpecBody": "आपका हार्डवेयर निजी दस्तावेज़ों, कोडिंग और दैनिक चैट के लिए 7B–14B लोकल AI आराम से चलाता है, जबकि लाइव वेब रिसर्च के लिए मुफ्त Cloud AI बेहतरीन जोड़ी है।",
+    "highSpecTitle": "पावरहाउस Local AI वर्कस्टेशन — हर महीने $20 सब्सक्रिप्शन बचाएं!",
+    "highSpecBody": "आपका सिस्टम 14B–32B+ रीजनिंग, कोडिंग और FLUX इमेज मॉडल 100% ऑफ़लाइन चला सकता है। निजी डेटा पूरी तरह लोकल रखें और क्लाउड केवल लाइव खोज के लिए उपयोग करें।",
+    "savingsBadge": "अनुमानित मासिक बचत",
+    "usableMemoryNote": "सख्त OS सुरक्षा मार्जिन के साथ गणना (VRAM − 1GB · Apple Silicon 70% · मोबाइल 60%)।",
+    "cloudEquivExplainer": "डाउनलोड करने से पहले गुणवत्ता जानने के लिए हर मॉडल के साथ उसका Cloud AI समतुल्य स्तर दिखाया गया है।",
+    "runnableSummary": "चलने योग्य मॉडल आपके हार्डवेयर से मेल खाते हैं"
+  },
+  "tabs": {
+    "chat": "चैट और डॉक्स",
+    "coding": "कोडिंग",
+    "image": "इमेज जनरेशन",
+    "voiceVideo": "वॉइस और वीडियो",
+    "mobile": "ऑफ़लाइन मोबाइल ऐप्स",
+    "mobileAutoPinnedBadge": "मोबाइल के लिए पिन"
+  },
+  "modelCard": {
+    "statusOptimal": "सर्वोत्तम",
+    "statusRunnable": "आराम से चलेगा",
+    "statusPartialOffload": "आंशिक GPU ऑफ़लोड · धीमा",
+    "statusTooHeavy": "अधिक भारी",
+    "speedLightning": "बेहद तेज़",
+    "speedSmooth": "सुचारु चैट",
+    "speedUsable": "उपयोग योग्य",
+    "speedTooSlow": "बहुत धीमा",
+    "diskLabel": "डिस्क",
+    "downloadTimeLabel": "100Mbps डाउनलोड",
+    "minUnit": "मिनट",
+    "quantLabel": "क्वांट",
+    "shortChatOk": "छोटी चैट आराम से चलेगी",
+    "longPdfWarning": "लंबी PDF (32K+) धीमी हो सकती है — कॉन्टेक्स्ट छोटा रखें",
+    "powerAdapterTip": "लैपटॉप टिप: पूरी गति के लिए चार्जर लगाकर रखें",
+    "closeAppsTip": "मोबाइल टिप: क्रैश से बचने के लिए बैकग्राउंड ऐप्स बंद करें",
+    "amdIntelWindowsTip": "Windows AMD/Intel नोट: चैट LM Studio (Vulkan) में बढ़िया चलती है; इमेज/वीडियो के लिए Cloud AI आसान है।",
+    "koreanFluentBadge": "कोरियाई विशेषज्ञ",
+    "cloudEquivPrefix": "समकक्ष स्तर",
+    "installButton": "सुरक्षित आधिकारिक इंस्टॉल",
+    "detailsLink": "मॉडल विवरण",
+    "memoryReqLabel": "सुरक्षित मेमोरी आवश्यकता"
+  },
+  "installModal": {
+    "titlePrefix": "सुरक्षित आधिकारिक इंस्टॉल शील्ड",
+    "scamBannerTitle": "एंटी-स्कैम चेतावनी: नकली Google विज्ञापनों और स्कैम ऐप्स से सावधान",
+    "scamBannerBody": "LM Studio और Ollama के नाम से नकली सर्च विज्ञापनों में मालवेयर फैलाया जाता है। हमेशा नीचे दिए गए सत्यापित आधिकारिक डोमेन का ही उपयोग करें।",
+    "verifiedSafeBadge": "सत्यापित आधिकारिक स्रोत",
+    "lastVerifiedLabel": "अंतिम जांच",
+    "guiTabLabel": "आसान GUI सेटअप",
+    "cliTabLabel": "1-क्लिक CLI (Ollama)",
+    "mobileTabLabel": "आधिकारिक मोबाइल स्टोर",
+    "copyCommand": "कमांड कॉपी करें",
+    "copied": "कॉपी हुआ!",
+    "openOfficialLink": "आधिकारिक डाउनलोड खोलें",
+    "troubleshootTitle": "3-पंक्ति त्वरित समस्या समाधान FAQ",
+    "troubleshootItems": [
+      {
+        "q": "macOS कहता है 'डेवलपर सत्यापित नहीं हो सका'",
+        "a": "यदि आपने ऊपर के आधिकारिक लिंक से डाउनलोड किया है, तो System Settings → Privacy & Security में नीचे जाकर 'Open Anyway' पर क्लिक करें।"
+      },
+      {
+        "q": "Windows पर GPU उपयोग 0% है या गति बहुत धीमी है",
+        "a": "नवीनतम NVIDIA ड्राइवर अपडेट करें, लैपटॉप चार्जर लगाएं और LM Studio में GPU Offload अधिकतम करें।"
+      },
+      {
+        "q": "मॉडल लोड करते ही iPhone / Android ऐप बंद हो जाता है (OOM)",
+        "a": "सभी भारी बैकग्राउंड ऐप्स बंद करें और अपने फोन की 60% RAM के भीतर आने वाला 1.5B–3B (Q4_K_M) मॉडल चुनें।"
+      }
+    ],
+    "reportButton": "स्कैम / टूटे लिंक की रिपोर्ट करें",
+    "reportPanelTitle": "टूटे लिंक या नकली विज्ञापन की सूचना (बिना बैकएंड)",
+    "reportPlaceholder": "टूटा हुआ URL या संदिग्ध विज्ञापन डोमेन लिखें…",
+    "reportGitHubButton": "GitHub Issue खोलें",
+    "reportCopyButton": "रिपोर्ट कॉपी करें",
+    "reportCopied": "रिपोर्ट कॉपी हुई!",
+    "close": "बंद करें"
+  },
+  "cloudAiPage": {
+    "badge": "कोई हार्डवेयर सीमा नहीं · केवल सत्यापित आधिकारिक लिंक",
+    "heroTitle": "उपयोगकर्ता स्तर के अनुसार Cloud AI गाइड और 10-सेकंड प्राइवेसी सेटिंग",
+    "heroSubtitle": "चाहे आपका लैपटॉप पुराना हो या बजट Android फोन, 100% मुफ्त Cloud AI कॉम्बो सुरक्षित रूप से इस्तेमाल करें और 10 सेकंड में AI ट्रेनिंग बंद करें।",
+    "freeComboTitle": "100% फ्री टियर गोल्डन कॉम्बो",
+    "freeComboSubtitle": "कोई क्रेडिट कार्ड नहीं — दैनिक चैट, लेखन, लाइव वेब सर्च और 50 PDF अध्ययन के लिए मुफ्त आधिकारिक टूल्स।",
+    "pro20Title": "$20/माह Pro प्लान की तुलना",
+    "pro20Subtitle": "यदि आप केवल एक पेड प्लान चुनते हैं, तो अपने मुख्य कार्य के अनुसार चुनें।",
+    "perMonth": "/माह",
+    "freeForever": "मुख्य सुविधाएं 100% मुफ्त",
+    "matrixTitle": "Local AI बनाम Cloud AI तुलना तालिका",
+    "matrixColCriterion": "मानदंड",
+    "matrixColLocal": "Local AI (आपके डिवाइस पर)",
+    "matrixColCloud": "Cloud AI (वेब / आधिकारिक ऐप)",
+    "optOutTitle": "10-सेकंड 'AI ट्रेनिंग बंद करें (Opt-Out)' प्राइवेसी गाइड",
+    "optOutSubtitle": "ऑफिस या निजी नोट्स पेस्ट करने से पहले इन प्राइवेसी सेटिंग्स को बंद कर दें।",
+    "optOutPathLabel": "सटीक सेटिंग पथ",
+    "optOutPrivacyLink": "आधिकारिक गोपनीयता नीति",
+    "officialWebButton": "आधिकारिक वेब",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "सत्यापित"
+  },
+  "seoHome": {
+    "guideTitle": "वास्तविक Local AI हार्डवेयर मिलान कैसे काम करता है",
+    "guideSections": [
+      {
+        "heading": "सिर्फ VRAM संख्या देखकर मॉडल चुनने से क्रैश क्यों होता है",
+        "body": "OS और ब्राउज़र हमेशा मेमोरी का एक हिस्सा उपयोग करते हैं। AIFitCheck डेडिकेटेड GPU से 1GB घटाता है, Apple Silicon पर 70% और स्मार्टफोन पर 60% सीमा लागू करता है ताकि सुझाए गए मॉडल बिना क्रैश के चलें।"
+      },
+      {
+        "heading": "हाइब्रिड GPU + RAM ऑफ़लोडिंग क्या है",
+        "body": "जब Q4_K_M मॉडल आपकी VRAM से 40% तक अधिक हो लेकिन सिस्टम RAM पर्याप्त हो, तो LM Studio और Ollama बची लेयर्स को RAM पर चलाते हैं। AIFitCheck इसे स्पष्ट रूप से 'आंशिक GPU ऑफ़लोड' के रूप में दिखाता है।"
+      },
+      {
+        "heading": "नकली AI डाउनलोड विज्ञापनों और स्कैम ऐप्स से सुरक्षा",
+        "body": "AIFitCheck का हर डाउनलोड लिंक आधिकारिक वेबसाइट, GitHub, Hugging Face, App Store और Google Play पर नियमित रूप से सत्यापित किया जाता है।"
+      }
+    ],
+    "faqTitle": "अक्सर पूछे जाने वाले प्रश्न (FAQ)",
+    "faqs": [
+      {
+        "q": "क्या AIFitCheck मेरे PC या फोन के स्पेक्स किसी सर्वर पर भेजता है?",
+        "a": "कभी नहीं। यह 100% स्टैटिक वेबसाइट है — WebGPU जांच, डीप-स्कैन पार्सिंग और PNG कार्ड निर्माण पूरी तरह आपके ब्राउज़र में होता है।"
+      },
+      {
+        "q": "मेरे गेमिंग लैपटॉप में RTX के बजाय Intel UHD क्यों दिख रहा है?",
+        "a": "Windows बैटरी बचाने के लिए ब्राउज़र को इंटीग्रेटेड GPU पर चलाता है। ऊपर पीले बैनर में 'विकल्प B: सुरक्षित डीप स्कैन' से असली RTX स्पेक लागू करें।"
+      },
+      {
+        "q": "Q4_K_M क्वांटाइजेशन को न्यूनतम मानक क्यों रखा गया है?",
+        "a": "2-बिट या 3-बिट मॉडल में उत्तर गलत होने लगते हैं, जबकि Q4_K_M लगभग 97% मूल बुद्धिमत्ता बचाते हुए आधी मेमोरी लेता है।"
+      },
+      {
+        "q": "क्या Android या iPhone पर बिना इंटरनेट के AI चल सकता है?",
+        "a": "हाँ! 8GB–16GB RAM वाले फोन में PocketPal AI जैसे मुफ्त ओपन-सोर्स ऐप से 1.5B–3B मॉडल एयरप्लेन मोड में भी चलते हैं।"
+      },
+      {
+        "q": "यदि मेरा स्कोर 40 से कम है तो क्या करें?",
+        "a": "महंगा GPU खरीदने की जल्दी न करें — हमारे Cloud AI गाइड में 100% मुफ्त गोल्डन कॉम्बो (ChatGPT Free + NotebookLM + Perplexity + Claude) का लाभ उठाएं।"
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "AI स्पेक जांच",
+    "specsTitle": "हार्डवेयर AI विनिर्देश",
+    "architectureTipTitle": "आर्किटेक्चर और ऑप्टिमाइज़ेशन टिप",
+    "highlightsTitle": "मुख्य प्रदर्शन निष्कर्ष",
+    "compatibleModelsTitle": "इस डिवाइस के लिए अनुशंसित Local AI मॉडल",
+    "checkYourDeviceCta": "इस डिवाइस के साथ लाइव डैशबोर्ड खोलें",
+    "runnableModelsCount": "चलने योग्य मॉडल"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "AI स्पेक जांच",
+    "requirementsTitle": "हार्डवेयर आवश्यकताएं और बेंचमार्क",
+    "bestForTitle": "सर्वोत्तम उपयोग",
+    "limitationsTitle": "ईमानदार सीमाएं",
+    "installSectionTitle": "सत्यापित एंटी-स्कैम इंस्टॉल गाइड",
+    "compatibleDevicesTitle": "इस मॉडल को सुचारु चलाने वाले लोकप्रिय डिवाइस",
+    "testMyDeviceCta": "अपने डिवाइस की इस मॉडल से जांच करें"
+  },
+  "trustPages": {
+    "about": {
+      "title": "AIFitCheck परिचय और गणना पद्धति",
+      "subtitle": "पारदर्शी हार्डवेयर गणित, सुरक्षित आधिकारिक लिंक और बजट के अनुकूल मुफ्त Cloud AI मार्गदर्शन।",
+      "sections": [
+        {
+          "heading": "हमारा उद्देश्य",
+          "paragraphs": [
+            "AIFitCheck का लक्ष्य हर PC, Mac और स्मार्टफोन उपयोगकर्ता को सेकंडों में सही लोकल AI मॉडल बताना और नकली मालवेयर विज्ञापनों से सुरक्षित रखना है।"
+          ]
+        },
+        {
+          "heading": "गति और सुरक्षित मेमोरी की गणना",
+          "paragraphs": [
+            "LLM गति मुख्य रूप से मेमोरी बैंडविड्थ (GB/s) पर निर्भर करती है। हम OS सुरक्षा मार्जिन (VRAM − 1GB, Apple Silicon 70%, मोबाइल 60%) लागू करके यथार्थवादी परिणाम देते हैं।"
+          ]
+        }
+      ],
+      "sourcesTitle": "विश्वसनीय डेटा और बेंचमार्क स्रोत",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "आधिकारिक मॉडल वेट्स, पैरामीटर और ओपन लाइसेंस", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Cloud AI समकक्ष गुणवत्ता तुलना", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "निष्पक्ष कोडिंग, गणित और रीजनिंग मूल्यांकन", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "क्लाउड मॉडल कॉन्टेक्स्ट और मूल्य संदर्भ", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "गोपनीयता नीति — 100% लोकल ब्राउज़र स्कैन",
+      "subtitle": "आपके GPU, RAM, डीप-स्कैन टेक्स्ट और PNG कार्ड कभी आपके डिवाइस से बाहर नहीं जाते।",
+      "sections": [
+        {
+          "heading": "ज़ीरो हार्डवेयर टेलीमेट्री",
+          "paragraphs": [
+            "AIFitCheck Cloudflare Pages पर 100% स्टैटिक साइट के रूप में चलता है। सभी WebGPU/WebGL2 जांच आपके ब्राउज़र के भीतर ही होती हैं। भाषा चयन के लिए केवल गुमनाम देश कोड और पेज विज़िट काउंटर का उपयोग होता है — कोई हार्डवेयर डेटा या व्यक्तिगत जानकारी संग्रहीत नहीं की जाती।"
+          ]
+        },
+        {
+          "heading": "विज्ञापन और तृतीय-पक्ष लिंक",
+          "paragraphs": [
+            "सेवा को मुफ्त रखने के लिए Google AdSense विज्ञापन दिखाए जा सकते हैं जो आपके क्षेत्रीय कुकी नियमों के अधीन हैं। बाहरी आधिकारिक लिंक संबंधित साइट की गोपनीयता नीति के अंतर्गत आते हैं।"
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "अस्वीकरण और सुरक्षा सूचना",
+      "subtitle": "गति अनुमान और तृतीय-पक्ष सॉफ़्टवेयर लिंक से संबंधित जानकारी।",
+      "sections": [
+        {
+          "heading": "प्रदर्शन अनुमान",
+          "paragraphs": [
+            "tok/s गति और स्कोर तकनीकी अनुमान हैं। वास्तविक गति ड्राइवर, कूलिंग, पावर सेटिंग और कॉन्टेक्स्ट लंबाई के अनुसार बदल सकती है।"
+          ]
+        },
+        {
+          "heading": "ट्रेडमार्क और आधिकारिक लिंक",
+          "paragraphs": [
+            "सभी ब्रांड नाम और ट्रेडमार्क उनके संबंधित स्वामियों के हैं। डाउनलोड से पहले अंतिम URL और मॉडल लाइसेंस की जांच करें।"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "संपर्क और एंटी-स्कैम रिपोर्ट",
+      "subtitle": "नकली विज्ञापन, टूटे लिंक या नए डिवाइस अनुरोध की रिपोर्ट करें।",
+      "sections": [
+        {
+          "heading": "रिपोर्ट कैसे भेजें",
+          "paragraphs": [
+            "हमारा ट्रैकिंग-मुक्त स्टैटिक सिस्टम GitHub Issue ट्रैकर के माध्यम से सभी रिपोर्ट और डिवाइस सुझाव स्वीकार करता है।"
+          ]
+        }
+      ],
+      "reportCtaLabel": "GitHub पर रिपोर्ट या अनुरोध भेजें"
+    }
+  },
+  "specCard": {
+    "title": "Local AI हार्डवेयर रिपोर्ट कार्ड",
+    "scoreLabel": "LOCAL AI SCORE",
+    "gradeLabel": "ग्रेड",
+    "vramRamLabel": "मेमोरी",
+    "topMatchLabel": "सर्वोत्तम लोकल मॉडल",
+    "privacyBadge": "100% लोकल ब्राउज़र स्कैन",
+    "watermarkPrefix": "मुफ्त जांच:"
+  },
+  "footer": {
+    "tagline": "प्राइवेसी-फर्स्ट Local और Cloud AI हार्डवेयर संगतता जांच — सत्यापित आधिकारिक डाउनलोड लिंक के साथ।",
+    "privacyNote": "100% लोकल ब्राउज़र स्कैन · ज़ीरो अपलोड",
+    "productTitle": "उपकरण",
+    "trustTitle": "विश्वास और कानूनी",
+    "languagesTitle": "भाषाएँ",
+    "copyright": "© 2026 AIFitCheck. सभी हार्डवेयर जांच 100% आपके ब्राउज़र में चलती हैं।"
+  },
+  "guidesPage": {
+    "badge": "मौलिक तकनीकी गाइड्स · 2026 अपडेट",
+    "heroTitle": "Local AI और हार्डवेयर गहन गाइड्स",
+    "heroSubtitle": "VRAM/RAM का सही चुनाव, LM Studio बनाम Ollama, स्कैम विज्ञापनों से सुरक्षा और प्राइवेट हाइब्रिड वर्कफ़्लो पर स्पष्ट मार्गदर्शिका।",
+    "readTimeSuffix": "मिनट पठन",
+    "updatedLabel": "अपडेट",
+    "keyTakeawaysTitle": "मुख्य निष्कर्ष",
+    "readGuideCta": "पूरी गाइड पढ़ें",
+    "backToGuides": "सभी गाइड्स पर वापस जाएं",
+    "tryScannerCta": "मेरा हार्डवेयर मुफ्त जांचें"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "पृष्ठ नहीं मिला",
+    "description": "अनुरोधित डिवाइस या मॉडल पृष्ठ उपलब्ध नहीं है। नीचे अपनी भाषा चुनें।",
+    "chooseLanguage": "अपनी भाषा चुनें"
+  }
+}

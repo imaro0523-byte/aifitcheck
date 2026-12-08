@@ -4,6 +4,8 @@
     "siteDescription": "서버 전송 0% 브라우저 로컬 진단! 내 그래픽카드·애플 실리콘·스마트폰에 맞는 EXAONE·Qwen·DeepSeek·FLUX·Whisper 모델과 사기 방지 공식 다운로드, 무료 클라우드 AI 가이드를 확인하세요.",
     "cloudAiTitle": "클라우드 AI 가이드 — 무료 황금 조합 · 월 $20 프로 비교 · 학습 끄기",
     "cloudAiDescription": "ChatGPT 무료·Claude·Gemini·Perplexity·NotebookLM 무료 조합, 월 $20 유료 구독 비교, 로컬 vs 클라우드 비교표 및 10초 AI 학습 거부 프라이버시 가이드를 제공합니다.",
+    "guidesTitle": "로컬 AI 심층 가이드 — VRAM 구매 기준 · LM Studio vs Ollama · 보안",
+    "guidesDescription": "예산별 VRAM/RAM 선택법, LM Studio와 Ollama 초보자 비교, 가짜 AI 광고 악성코드 예방, 로컬+클라우드 하이브리드 프라이버시 실전 전략을 정리한 전문 가이드입니다.",
     "aboutTitle": "AIFitCheck 소개 — 측정 방법론 및 공신력 출처",
     "aboutDescription": "OS 안전 메모리 여유분, 토큰 속도(tok/s) 계산식, Hugging Face·LMArena·LiveBench·OpenRouter 기반 클라우드 AI 동급 매칭 기준을 투명하게 공개합니다.",
     "privacyTitle": "개인정보처리방침 — 100% 브라우저 로컬 진단 보증",
@@ -16,6 +18,7 @@
   "nav": {
     "home": "AI 사양 진단",
     "cloudAi": "클라우드 AI 가이드",
+    "guides": "심층 가이드",
     "about": "소개",
     "privacy": "개인정보",
     "disclaimer": "면책 조항",
@@ -373,6 +376,17 @@
     "trustTitle": "신뢰 및 정책",
     "languagesTitle": "언어",
     "copyright": "© 2026 AIFitCheck. 모든 하드웨어 진단은 사용자 브라우저 내에서만 처리됩니다."
+  },
+  "guidesPage": {
+    "badge": "전문 에디토리얼 가이드 · 2026 최신 기준",
+    "heroTitle": "로컬 AI 하드웨어 · 보안 심층 가이드",
+    "heroSubtitle": "실패 없는 VRAM/RAM 구매 기준부터 LM Studio vs Ollama 비교, 가짜 AI 사기 광고 예방, 기밀을 지키는 하이브리드 워크플로우까지 알기 쉽게 정리했습니다.",
+    "readTimeSuffix": "분 읽기",
+    "updatedLabel": "최종 업데이트",
+    "keyTakeawaysTitle": "핵심 요약",
+    "readGuideCta": "전체 가이드 읽기",
+    "backToGuides": "가이드 목록으로",
+    "tryScannerCta": "내 기기 무료 사양 진단"
   },
   "notFound": {
     "code": "404",

@@ -13,6 +13,7 @@ export interface FooterLabels {
   copyright: string;
   home: string;
   cloudAi: string;
+  guides: string;
   about: string;
   privacy: string;
   disclaimer: string;
@@ -69,6 +70,14 @@ export function Footer({ locale, labels }: FooterProps) {
                   {labels.cloudAi}
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={`/${locale}/guides/`}
+                  className="text-slate-600 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+                >
+                  {labels.guides}
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -116,18 +125,19 @@ export function Footer({ locale, labels }: FooterProps) {
             <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {labels.languagesTitle}
             </h2>
-            <ul className="mt-3 space-y-2 text-sm">
+            <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 text-sm">
               {SUPPORTED_LOCALES.map((loc) => (
                 <li key={loc}>
                   <Link
                     href={`/${loc}/`}
+                    dir={LOCALE_META[loc].dir}
                     className={`transition hover:text-blue-600 dark:hover:text-blue-400 ${
                       loc === locale
                         ? 'font-semibold text-blue-600 dark:text-blue-400'
                         : 'text-slate-600 dark:text-slate-300'
                     }`}
                   >
-                    {LOCALE_META[loc].nativeLabel} ({loc.toUpperCase()})
+                    {LOCALE_META[loc].nativeLabel}
                   </Link>
                 </li>
               ))}

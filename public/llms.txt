@@ -8,15 +8,22 @@
 - **Anti-Scam Official Download Shield:** Protects users from fake Google Ad malware sites and scam mobile wrapper apps by linking exclusively to verified official download pages with GUI (LM Studio / Jan / PocketPal) and CLI (Ollama) guides.
 - **Cloud AI Guide by User Level:** 100% Free Tier Golden Combo (ChatGPT Free, Claude Free, Gemini, Perplexity, NotebookLM), $20/mo Pro comparisons, Local vs Cloud matrix, and 10-second AI training opt-out privacy guides.
 
-## Languages
+## Languages (10 Global Locales with IP Geo Auto-Detection)
 - English (Default): `/en/`
 - Korean: `/ko/`
 - Japanese: `/ja/`
 - Spanish: `/es/`
+- Hindi: `/hi/`
+- Arabic (RTL): `/ar/`
+- French: `/fr/`
+- German: `/de/`
+- Portuguese: `/pt/`
+- Italian: `/it/`
 
 ## Key Routes
 - Home & Live Scanner: `/{lang}/`
 - Cloud AI & Privacy Opt-Out Guide: `/{lang}/cloud-ai/`
+- Deep-Dive Technical Guides: `/{lang}/guides/` and `/{lang}/guides/{slug}/`
 - Device Compatibility Pages: `/{lang}/device/{slug}/`
 - Local AI Model Pages: `/{lang}/model/{slug}/`
 - Methodology & Authoritative Sources: `/{lang}/about/`

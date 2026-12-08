@@ -15,7 +15,7 @@ import {
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
-import { getDictionary } from '@/lib/i18n';
+import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import { CLOUD_AI_CATALOG } from '@/lib/catalog';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -109,11 +109,11 @@ export default async function CloudAiPage({
                 </div>
 
                 <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {svc.freeTierHighlight[lang]}
+                  {pickText(svc.freeTierHighlight, lang)}
                 </p>
 
                 <ul className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-400">
-                  {svc.bestFor[lang].map((item, i) => (
+                  {pickList(svc.bestFor, lang).map((item, i) => (
                     <li key={i} className="flex items-start gap-1.5">
                       <CheckCircle2
                         className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-500"
@@ -202,7 +202,7 @@ export default async function CloudAiPage({
                 </span>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                {svc.proTierHighlight[lang]}
+                {pickText(svc.proTierHighlight, lang)}
               </p>
             </article>
           ))}
@@ -235,7 +235,7 @@ export default async function CloudAiPage({
               {CLOUD_AI_CATALOG.comparisonMatrix.map((row, idx) => (
                 <tr key={idx} className="align-top">
                   <td className="px-5 py-4 font-semibold text-slate-900 dark:text-white">
-                    {row.criterion[lang]}
+                    {pickText(row.criterion, lang)}
                   </td>
                   <td
                     className={`px-5 py-4 text-slate-700 dark:text-slate-300 ${
@@ -244,7 +244,7 @@ export default async function CloudAiPage({
                         : ''
                     }`}
                   >
-                    {row.localAi[lang]}
+                    {pickText(row.localAi, lang)}
                   </td>
                   <td
                     className={`px-5 py-4 text-slate-700 dark:text-slate-300 ${
@@ -253,7 +253,7 @@ export default async function CloudAiPage({
                         : ''
                     }`}
                   >
-                    {row.cloudAi[lang]}
+                    {pickText(row.cloudAi, lang)}
                   </td>
                 </tr>
               ))}
@@ -304,11 +304,11 @@ export default async function CloudAiPage({
                 <span className="mr-1.5 text-blue-600 dark:text-blue-400">
                   {copy.optOutPathLabel}:
                 </span>
-                {svc.optOutGuide.settingPath[lang]}
+                {pickText(svc.optOutGuide.settingPath, lang)}
               </div>
 
               <ol className="mt-3 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                {svc.optOutGuide.steps[lang].map((step, i) => (
+                {pickList(svc.optOutGuide.steps, lang).map((step, i) => (
                   <li key={i} className="flex items-start gap-2">
                     <span className="font-bold text-blue-600 dark:text-blue-400">
                       {i + 1}.

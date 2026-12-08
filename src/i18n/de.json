@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "siteTitle": "AIFitCheck — Welche lokale KI läuft auf Ihrem PC, Mac oder Smartphone?",
+    "siteDescription": "100 % lokaler Browser-Hardware-Check (kein Server-Upload): Prüfen Sie Llama, Qwen, DeepSeek, FLUX & Whisper mit realistischen VRAM-Reserven, sicheren offiziellen Links und kostenlosem Cloud-KI-Guide.",
+    "cloudAiTitle": "Cloud-KI-Guide — Kostenlose Kombi, 20-$-Pro-Vergleich & Datenschutz Opt-Out",
+    "cloudAiDescription": "Die beste kostenlose Cloud-KI-Kombination (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), 20-$/Monat-Vergleich, Lokal-vs-Cloud-Matrix und 10-Sekunden-Opt-Out.",
+    "guidesTitle": "Lokale KI-Ratgeber — VRAM/RAM-Kaufberatung, LM Studio vs. Ollama & Sicherheit",
+    "guidesDescription": "Fundierte Praxis-Ratgeber zu GPU-Speicher, LM Studio vs. Ollama, Schutz vor gefälschten KI-Anzeigen und DSGVO-freundlichen Hybrid-Workflows.",
+    "aboutTitle": "Über AIFitCheck — Methodik & vertrauenswürdige Quellen",
+    "aboutDescription": "So berechnet AIFitCheck sichere OS-Speicherreserven, tok/s-Werte und Cloud-KI-Äquivalente anhand von Hugging Face, LMArena, LiveBench und OpenRouter.",
+    "privacyTitle": "Datenschutz — 100 % lokaler Browser-Scan garantiert",
+    "privacyDescription": "AIFitCheck führt WebGPU, WebGL2 und Deep-Scan-Auswertung ausschließlich lokal im Browser aus — ohne Hardware-Upload.",
+    "disclaimerTitle": "Haftungsausschluss — Schätzwerte & offizielle Drittanbieter-Links",
+    "disclaimerDescription": "Hinweise zu Leistungsschätzungen, Open-Source-Lizenzen und verifizierten offiziellen Download-Links.",
+    "contactTitle": "Kontakt & Meldung gefälschter Werbung oder defekter Links",
+    "contactDescription": "Melden Sie defekte Links, Fake-KI-Werbung oder schlagen Sie neue GPUs, Macs und Smartphones vor."
+  },
+  "nav": {
+    "home": "KI-Hardware-Check",
+    "cloudAi": "Cloud-KI-Guide",
+    "guides": "KI-Ratgeber",
+    "about": "Über uns",
+    "privacy": "Datenschutz",
+    "disclaimer": "Hinweis",
+    "contact": "Kontakt",
+    "darkMode": "Zum Dunkelmodus wechseln",
+    "lightMode": "Zum Hellmodus wechseln",
+    "language": "Sprache",
+    "openMenu": "Menü öffnen",
+    "closeMenu": "Menü schließen"
+  },
+  "langBanner": {
+    "suggestion": "Möchten Sie AIFitCheck auf Deutsch anzeigen?",
+    "switchButton": "Auf Deutsch wechseln",
+    "dismissButton": "Schließen"
+  },
+  "hero": {
+    "privacyBadge": "100 % lokaler Browser-Scan · Kein Server-Upload",
+    "title": "Welche lokale KI läuft wirklich auf Ihrem Gerät?",
+    "subtitle": "Sofortige, DSGVO-freundliche WebGPU-Diagnose mit realistischen OS-Speicherreserven, Cloud-KI-Vergleichen und geprüften offiziellen Download-Links.",
+    "scanButton": "Hardware jetzt prüfen",
+    "scanningStatus": "2-Sekunden lokaler WebGPU-Test läuft…",
+    "reScanButton": "Erneut prüfen"
+  },
+  "scanner": {
+    "scoreLabel": "Lokale KI-Punktzahl",
+    "gradeLabel": "Note",
+    "detectedGpu": "Erkannte Hardware",
+    "vramLabel": "Dedizierter VRAM",
+    "unifiedMemoryLabel": "Unified / Gerätespeicher",
+    "ramLabel": "System-RAM",
+    "usableMemoryLabel": "Sicher nutzbarer KI-Speicher",
+    "cpuLabel": "CPU-Threads",
+    "multiGpuLabel": "Multi-GPU-Anzahl",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU High-Performance Auto-Wake",
+      "webgpu-low-power": "WebGPU Standard-Adapter",
+      "webgl2-fallback": "WebGL2 Kompatibilitätsmodus",
+      "deep-scan-paste": "Per schreibgeschütztem Deep Scan bestätigt",
+      "manual-selection": "Manuelle Geräteauswahl",
+      "url-query": "Aus geteilter URL wiederhergestellt"
+    },
+    "webglFallbackNote": "Ihr Browser nutzt den fehlerfreien WebGL2-Modus. Unten können Sie jederzeit Ihr genaues Gerät auswählen.",
+    "benchmarkCompleteNote": "Lokaler 2-Sekunden-WebGPU-Benchmark direkt im Browser abgeschlossen.",
+    "manualOverrideNote": "Alle Berechnungen laufen 100 % lokal für das gewählte Gerät."
+  },
+  "dualGpuAlert": {
+    "title": "Versteckte RTX-GPU im Laptop? Energiespar-Hinweis",
+    "body": "Windows-Browser nutzen oft die integrierte Grafik (Intel UHD / Iris Xe / AMD Radeon) zum Stromsparen und verstecken Ihre RTX/Radeon. Nutzen Sie Option A oder B für den echten Score.",
+    "optionAButton": "Option A: GPU manuell wählen (1 Klick)",
+    "optionBButton": "Option B: Sicherer Deep Scan ohne Installation",
+    "b1Title": "B-1 · 3-Schritte-Prüfung im Task-Manager (ohne Befehle)",
+    "b1Steps": [
+      "Drücken Sie Strg + Umschalt + Esc unter Windows für den Task-Manager.",
+      "Öffnen Sie links den Tab Leistung.",
+      "Prüfen Sie GPU 1 (z. B. NVIDIA RTX 4060) und den dedizierten GPU-Speicher und wählen Sie sie in Option A."
+    ],
+    "b2Title": "B-2 · Transparenter Nur-Lese-Befehl (Anti-ClickFix sicher)",
+    "b2Subtitle": "100 % schreibgeschützt in die Zwischenablage — kein Download, kein curl/iwr/iex, kein Base64. Liest 64-Bit-Registry (qwMemorySize) & nvidia-smi.",
+    "b2SafetyBadge": "Anti-ClickFix geprüft · Nur Lesen · Kein Netzwerk",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS Terminal",
+    "copyCommand": "Nur-Lese-Befehl kopieren",
+    "copied": "Kopiert!",
+    "pasteLabel": "Kopierte Ausgabe hier einfügen (100 % lokale Auswertung)",
+    "pastePlaceholder": "Beispiel:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "Echte Hardware übernehmen",
+    "parseSuccess": "Echte Hardware lokal übernommen! GPU, VRAM und RAM aktualisiert.",
+    "parseError": "GPU oder Speicher nicht erkannt. Fügen Sie die komplette Ausgabe ein oder tippen Sie z. B. 'RTX 4060 8GB 16GB RAM'."
+  },
+  "devicePicker": {
+    "title": "Oder Gerät nach bekanntem Produktnamen suchen",
+    "searchPlaceholder": "Z. B. „RTX 4060“, „MacBook Air M4“, „iPhone 16 Pro“, „Galaxy S25“…",
+    "quickPopularLabel": "Beliebte Geräte:",
+    "allCategories": "Alle",
+    "categoryLabels": {
+      "desktop-gpu": "Desktop-GPU",
+      "laptop-gpu": "Laptop-GPU",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "Integrierte GPU",
+      "smartphone": "Smartphone"
+    },
+    "noResults": "Kein passendes Gerät gefunden. Suchen Sie nach GPU-Modell (z. B. RTX 4060) oder Smartphone.",
+    "customRamLabel": "System-RAM (GB)",
+    "multiGpuHint": "Desktop Multi-GPU (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "Link kopieren",
+    "linkCopied": "Link kopiert!",
+    "downloadCard": "PNG-Karte laden",
+    "generatingCard": "PNG wird erstellt…",
+    "cardDownloaded": "PNG gespeichert!"
+  },
+  "hybridReport": {
+    "sectionTitle": "Hybride Lokal- + Cloud-KI-Diagnose",
+    "lowSpecTitle": "Zeit sparen: Leichte Offline-Notizen + 100 % kostenlose Cloud-KI-Kombi",
+    "lowSpecBody": "Nutzen Sie lokal nur kompakte 1B–3B-Modelle für Notizen und setzen Sie für Spitzenqualität kostenlos auf die Cloud-KI-Kombi (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecCta": "Kostenlose Cloud-KI-Kombi ansehen →",
+    "midSpecTitle": "Ausgewogene Hybrid-Klasse — 7B–14B lokal + kostenlose Cloud",
+    "midSpecBody": "Ihr Gerät meistert 7B–14B-Modelle für vertrauliche Dokumente und Coding komplett offline, während kostenlose Cloud-KI Live-Webrecherche ergänzt.",
+    "highSpecTitle": "Lokale KI-Workstation — Bis zu 20 $/Monat an Abos sparen!",
+    "highSpecBody": "Ihre Hardware stemmt 14B–32B+ Reasoning-, Coding- und FLUX-Bildmodelle 100 % offline. Sensible Daten verlassen Ihr Gerät nie.",
+    "savingsBadge": "Geschätzte Abo-Ersparnis",
+    "usableMemoryNote": "Mit strikten OS-Sicherheitsreserven berechnet (VRAM − 1 GB · Apple Silicon 70 % · Mobil 60 %).",
+    "cloudEquivExplainer": "Jedes Modell zeigt sein Cloud-KI-Qualitätsäquivalent noch vor dem Download.",
+    "runnableSummary": "lauffähige Modelle für Ihre Hardware"
+  },
+  "tabs": {
+    "chat": "Chat & Dokumente",
+    "coding": "Programmierung",
+    "image": "Bildgenerierung",
+    "voiceVideo": "Sprache & Video",
+    "mobile": "Offline-Smartphone-Apps",
+    "mobileAutoPinnedBadge": "Mobil priorisiert"
+  },
+  "modelCard": {
+    "statusOptimal": "Optimal",
+    "statusRunnable": "Lauffähig",
+    "statusPartialOffload": "Teil-Offload GPU+RAM · Langsamer",
+    "statusTooHeavy": "Zu anspruchsvoll",
+    "speedLightning": "Blitzschnell",
+    "speedSmooth": "Flüssig",
+    "speedUsable": "Nutzbar",
+    "speedTooSlow": "Zu langsam",
+    "diskLabel": "Speicher",
+    "downloadTimeLabel": "100Mbps-DL",
+    "minUnit": "Min.",
+    "quantLabel": "Quant",
+    "shortChatOk": "Kurze Chats laufen flüssig",
+    "longPdfWarning": "Lange PDFs (32K+) können verlangsamen",
+    "powerAdapterTip": "Laptop-Tipp: Netzteil anschließen für volle GPU-Leistung",
+    "closeAppsTip": "Mobil-Tipp: Hintergrund-Apps schließen gegen Speicher-Abstürze",
+    "amdIntelWindowsTip": "Windows AMD/Intel-Hinweis: Chat läuft gut via LM Studio (Vulkan); für Bild/Video ist Cloud-KI einfacher.",
+    "koreanFluentBadge": "Koreanisch-Spezialist",
+    "cloudEquivPrefix": "Niveau",
+    "installButton": "Sichere offizielle Installation",
+    "detailsLink": "Modelldetails",
+    "memoryReqLabel": "Sicherer Speicherbedarf"
+  },
+  "installModal": {
+    "titlePrefix": "Sicherheits-Installationsschild",
+    "scamBannerTitle": "Anti-Scam-Warnung: Vorsicht vor Fake-Google-Anzeigen & Abo-Fallen",
+    "scamBannerBody": "Malware-Anzeigen imitieren häufig LM Studio und Ollama. Nutzen Sie ausschließlich die unten geprüften offiziellen Domains.",
+    "verifiedSafeBadge": "Geprüfte offizielle Quelle",
+    "lastVerifiedLabel": "Zuletzt geprüft",
+    "guiTabLabel": "Einfache GUI-App",
+    "cliTabLabel": "1-Klick-CLI (Ollama)",
+    "mobileTabLabel": "Offizieller App Store",
+    "copyCommand": "Befehl kopieren",
+    "copied": "Kopiert!",
+    "openOfficialLink": "Offizielle Seite öffnen",
+    "troubleshootTitle": "3-Zeilen-Soforthilfe (FAQ)",
+    "troubleshootItems": [
+      {
+        "q": "macOS meldet „Entwickler kann nicht verifiziert werden“",
+        "a": "Bei Downloads vom offiziellen Link oben: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“."
+      },
+      {
+        "q": "GPU-Auslastung bleibt bei 0 % oder Antwort sehr langsam (Windows)",
+        "a": "NVIDIA-Treiber aktualisieren, Laptop-Netzteil einstecken und GPU Offload in LM Studio auf Maximum stellen."
+      },
+      {
+        "q": "iPhone-/Android-App stürzt beim Laden ab (OOM)",
+        "a": "Hintergrund-Apps schließen und ein kleineres Q4_K_M-Modell (1.5B–3B) wählen."
+      }
+    ],
+    "reportButton": "Scam / defekten Link melden",
+    "reportPanelTitle": "Defekten Link oder Fake-Werbung melden (ohne Backend)",
+    "reportPlaceholder": "Beschreiben Sie die defekte URL oder verdächtige Domain…",
+    "reportGitHubButton": "GitHub-Issue öffnen",
+    "reportCopyButton": "Meldung kopieren",
+    "reportCopied": "Meldung kopiert!",
+    "close": "Schließen"
+  },
+  "cloudAiPage": {
+    "badge": "Ohne Hardware-Limit · Nur verifizierte offizielle Links",
+    "heroTitle": "Cloud-KI-Guide nach Bedarf & 10-Sekunden-Datenschutz-Opt-Out",
+    "heroSubtitle": "Kombinieren Sie kostenlose und 20-$/Monat-Cloud-KIs sicher — und deaktivieren Sie das KI-Training mit Ihren Eingaben in 10 Sekunden.",
+    "freeComboTitle": "100 % kostenlose Gold-Kombination",
+    "freeComboSubtitle": "Ohne Kreditkarte: Alltag, Schreiben, Live-Recherche mit Quellen und 50-PDF-Analyse.",
+    "pro20Title": "20-$/Monat Pro-Abo-Vergleich",
+    "pro20Subtitle": "Wenn Sie nur ein Abo buchen, wählen Sie den besten Partner für Ihren Hauptzweck.",
+    "perMonth": "/Monat",
+    "freeForever": "Kernfunktionen 100 % gratis",
+    "matrixTitle": "Vergleichsmatrix: Lokale KI vs. Cloud-KI",
+    "matrixColCriterion": "Kriterium",
+    "matrixColLocal": "Lokale KI (Auf Ihrem Gerät)",
+    "matrixColCloud": "Cloud-KI (Web / Offizielle App)",
+    "optOutTitle": "10-Sekunden-Guide: KI-Training deaktivieren (Opt-Out)",
+    "optOutSubtitle": "Schalten Sie vor dem Einfügen vertraulicher Texte genau diese Optionen aus.",
+    "optOutPathLabel": "Exakter Menüpfad",
+    "optOutPrivacyLink": "Offizielle Datenschutzseite",
+    "officialWebButton": "Offizielle Website",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "Geprüft"
+  },
+  "seoHome": {
+    "guideTitle": "So funktioniert realistisches KI-Hardware-Matching",
+    "guideSections": [
+      {
+        "heading": "Warum reine VRAM-Angaben oft täuschen",
+        "body": "Betriebssystem und Browser belegen stets Speicher. AIFitCheck zieht 1 GB von dediziertem VRAM ab und kalkuliert 70 % auf Apple Silicon sowie 60 % auf Smartphones."
+      },
+      {
+        "heading": "Hybrides GPU + RAM Offloading verstehen",
+        "body": "Überschreitet ein Q4_K_M-Modell den nutzbaren VRAM um bis zu 40 % bei genügend RAM, lagern LM Studio und Ollama restliche Layer zuverlässig in den Arbeitsspeicher aus."
+      },
+      {
+        "heading": "Schutz vor gefälschten KI-Anzeigen & Malware",
+        "body": "Alle Download-Links auf AIFitCheck führen ausschließlich zu offiziellen Entwickler-Domains, GitHub, Hugging Face sowie App Store und Google Play."
+      }
+    ],
+    "faqTitle": "Häufig gestellte Fragen (FAQ)",
+    "faqs": [
+      {
+        "q": "Überträgt AIFitCheck meine Hardware-Daten an einen Server?",
+        "a": "Niemals. Die Seite ist 100 % statisch — WebGPU-Test, Deep-Scan-Parser und PNG-Karte laufen ausschließlich im Browser."
+      },
+      {
+        "q": "Warum zeigt mein Gaming-Laptop Intel UHD statt meiner RTX?",
+        "a": "Windows leitet Browser zum Stromsparen auf die iGPU. Nutzen Sie Option B im gelben Banner, um die echte RTX anzuwenden."
+      },
+      {
+        "q": "Warum empfiehlt AIFitCheck mindestens Q4_K_M?",
+        "a": "Q4_K_M bewahrt ~97 % der Originalqualität bei fast halbiertem Speicherbedarf und vermeidet starke Halluzinationen."
+      },
+      {
+        "q": "Läuft lokale KI auch offline auf iPhone oder Android?",
+        "a": "Ja! Mit 8–16 GB RAM laufen 1.5B–3.8B-Modelle über kostenlose Open-Source-Apps wie PocketPal AI sogar im Flugmodus."
+      },
+      {
+        "q": "Was tun bei weniger als 40 Punkten?",
+        "a": "Nutzen Sie unseren Cloud-KI-Guide mit der 100 % kostenlosen Gold-Kombi (ChatGPT Free + NotebookLM + Perplexity + Claude)."
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "KI-Hardware-Check",
+    "specsTitle": "KI-Hardware-Spezifikationen",
+    "architectureTipTitle": "Architektur- & Optimierungstipp",
+    "highlightsTitle": "Praxis-Erkenntnisse",
+    "compatibleModelsTitle": "Empfohlene lokale KI-Modelle für dieses Gerät",
+    "checkYourDeviceCta": "Live-Dashboard mit diesem Gerät öffnen",
+    "runnableModelsCount": "Lauffähige Modelle"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "KI-Hardware-Check",
+    "requirementsTitle": "Hardware-Anforderungen & Richtwerte",
+    "bestForTitle": "Beste Einsatzbereiche",
+    "limitationsTitle": "Ehrliche Grenzen",
+    "installSectionTitle": "Verifizierter Anti-Scam-Installationsguide",
+    "compatibleDevicesTitle": "Beliebte Geräte für dieses Modell",
+    "testMyDeviceCta": "Mein eigenes Gerät gegen dieses Modell testen"
+  },
+  "trustPages": {
+    "about": {
+      "title": "Über AIFitCheck & Methodik",
+      "subtitle": "Transparente Hardware-Berechnungen, geprüfte offizielle Links und ehrliche Cloud-KI-Alternativen.",
+      "sections": [
+        {
+          "heading": "Unsere Mission",
+          "paragraphs": [
+            "Nutzer von Windows, Mac und Smartphones schnell, privat und ohne Malware-Risiko zu passenden lokalen KI-Modellen führen."
+          ]
+        },
+        {
+          "heading": "Berechnung von Geschwindigkeit & Speicher",
+          "paragraphs": [
+            "Token-Raten basieren auf realer Speicherbandbreite (GB/s) und Q4_K_M-Modellgröße inklusive konservativer OS-Speicherreserven."
+          ]
+        }
+      ],
+      "sourcesTitle": "Referenz-Benchmarks & Quellen",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "Offizielle Gewichte, Parameter und Open-Source-Lizenzen", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Menschliche Elo-Rankings für Cloud-Äquivalente", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "Unabhängige Coding-, Mathe- und Reasoning-Tests", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "Cloud-Modellkontext und Preisvergleiche", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "Datenschutzerklärung — 100 % lokaler Browser-Scan",
+      "subtitle": "GPU, RAM, Deep-Scan-Text und PNG-Karten verlassen niemals Ihr Gerät.",
+      "sections": [
+        {
+          "heading": "Statische Architektur ohne Hardware-Telemetrie",
+          "paragraphs": [
+            "AIFitCheck läuft vollständig statisch auf Cloudflare Pages ohne Benutzerdatenbank. Für Sprachauswahl und Besucherzahl werden ausschließlich der anonyme Ländercode und ein cookie-freier Zähler verwendet."
+          ]
+        },
+        {
+          "heading": "Werbung & DSGVO",
+          "paragraphs": [
+            "Zur kostenlosen Finanzierung können Google-AdSense-Anzeigen gemäß regionaler Einwilligungsregeln eingebunden sein."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Haftungsausschluss & Sicherheitshinweis",
+      "subtitle": "Hinweise zu Leistungsschätzungen und Drittanbieter-Software.",
+      "sections": [
+        {
+          "heading": "Leistungsschätzungen",
+          "paragraphs": [
+            "tok/s-Werte und Scores sind technische Richtwerte, die je nach Kühlung, Netzteil, Treiber und Kontextlänge abweichen können."
+          ]
+        },
+        {
+          "heading": "Markenrechte & Lizenzen",
+          "paragraphs": [
+            "Alle Marken gehören den jeweiligen Rechteinhabern. Prüfen Sie vor kommerzieller Nutzung stets die Modelllizenz."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Kontakt & Anti-Scam-Meldung",
+      "subtitle": "Melden Sie Fake-Werbung, defekte Links oder neue Hardware-Wünsche.",
+      "sections": [
+        {
+          "heading": "Kontaktweg",
+          "paragraphs": [
+            "Als datensparsame statische Website nehmen wir Meldungen transparent über unseren öffentlichen GitHub-Issue-Tracker entgegen."
+          ]
+        }
+      ],
+      "reportCtaLabel": "Meldung oder Gerätewunsch auf GitHub senden"
+    }
+  },
+  "specCard": {
+    "title": "Lokale KI-Hardware-Karte",
+    "scoreLabel": "KI-PUNKTZAHL",
+    "gradeLabel": "NOTE",
+    "vramRamLabel": "SPEICHER",
+    "topMatchLabel": "BESTES LOKALES MODELL",
+    "privacyBadge": "100 % lokaler Browser-Scan",
+    "watermarkPrefix": "Gratis getestet auf"
+  },
+  "footer": {
+    "tagline": "Datenschutzfreundlicher Lokal- & Cloud-KI-Hardware-Check mit geprüften offiziellen Links.",
+    "privacyNote": "100 % lokaler Browser-Scan · Kein Upload",
+    "productTitle": "Werkzeuge",
+    "trustTitle": "Vertrauen & Rechtliches",
+    "languagesTitle": "Sprachen",
+    "copyright": "© 2026 AIFitCheck. Alle Hardware-Checks laufen 100 % lokal im Browser."
+  },
+  "guidesPage": {
+    "badge": "Originale Fachratgeber · Stand 2026",
+    "heroTitle": "Lokale KI & Hardware Praxis-Ratgeber",
+    "heroSubtitle": "Klare Leitfäden zu VRAM/RAM-Kaufberatung, LM Studio vs. Ollama, Schutz vor KI-Malware und DSGVO-sicheren Hybrid-Workflows.",
+    "readTimeSuffix": "Min. Lesezeit",
+    "updatedLabel": "Aktualisiert",
+    "keyTakeawaysTitle": "Wichtigste Erkenntnisse",
+    "readGuideCta": "Vollständigen Ratgeber lesen",
+    "backToGuides": "Zurück zu allen Ratgebern",
+    "tryScannerCta": "Meine Hardware kostenlos prüfen"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Seite nicht gefunden",
+    "description": "Die angeforderte Seite existiert nicht. Wählen Sie unten Ihre Sprache.",
+    "chooseLanguage": "Sprache wählen"
+  }
+}

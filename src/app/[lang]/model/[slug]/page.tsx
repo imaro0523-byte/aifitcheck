@@ -16,7 +16,7 @@ import {
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
-import { getDictionary } from '@/lib/i18n';
+import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import { DEVICES, getModelBySlug, LOCAL_MODELS } from '@/lib/catalog';
 import {
   buildProfileFromDevice,
@@ -50,11 +50,17 @@ export async function generateMetadata({
     ko: `${model.name} 최소 사양 · VRAM 요구량 및 공식 안전 설치 가이드`,
     ja: `${model.name} 推奨スペック・必要VRAMと安全な公式インストール手順`,
     es: `Requisitos de ${model.name}, VRAM y Descarga Oficial Segura`,
+    hi: `${model.name} हार्डवेयर आवश्यकताएं, VRAM और सुरक्षित आधिकारिक डाउनलोड`,
+    ar: `متطلبات ${model.name} وذاكرة VRAM ودليل التثبيت الرسمي الآمن`,
+    fr: `Prérequis ${model.name}, VRAM et Téléchargement Officiel Sûr`,
+    de: `${model.name} Systemanforderungen, VRAM & Sicherer Download`,
+    pt: `Requisitos do ${model.name}, VRAM e Download Oficial Seguro`,
+    it: `Requisiti ${model.name}, VRAM e Download Ufficiale Sicuro`,
   } as const;
 
   return {
     title: titleByLocale[lang],
-    description: model.description[lang],
+    description: pickText(model.description, lang),
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/model/${model.slug}/`),
     },
@@ -118,7 +124,7 @@ export default async function ModelDetailPage({
               {model.name}
             </h1>
             <p className="max-w-3xl text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {model.description[lang]}
+              {pickText(model.description, lang)}
             </p>
           </div>
 
@@ -170,7 +176,7 @@ export default async function ModelDetailPage({
             <span>{dict.modelDetail.bestForTitle}</span>
           </h2>
           <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            {model.bestFor[lang].map((item, idx) => (
+            {pickList(model.bestFor, lang).map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-500" />
                 <span>{item}</span>
@@ -185,7 +191,7 @@ export default async function ModelDetailPage({
             <span>{dict.modelDetail.limitationsTitle}</span>
           </h2>
           <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            {model.limitations[lang].map((item, idx) => (
+            {pickList(model.limitations, lang).map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
                 <span>{item}</span>
@@ -210,12 +216,12 @@ export default async function ModelDetailPage({
         <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-200">
           <p className="flex items-start gap-2">
             <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-red-600 dark:text-red-400" />
-            <span>{model.installGuide.scamWarningExample[lang]}</span>
+            <span>{pickText(model.installGuide.scamWarningExample, lang)}</span>
           </p>
         </div>
 
         <ol className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
-          {model.installGuide.guiSteps[lang].map((step, i) => (
+          {pickList(model.installGuide.guiSteps, lang).map((step, i) => (
             <li key={i} className="flex items-start gap-2.5">
               <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                 {i + 1}

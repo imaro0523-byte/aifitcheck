@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import type { Dictionary, Locale, LocalModelSpec } from '@/types/schema';
 import { REPORT_ISSUE_BASE_URL, SITE_NAME } from '@/lib/site-config';
+import { pickList, pickText } from '@/lib/i18n';
 
 interface SafeInstallModalProps {
   model: LocalModelSpec | null;
@@ -147,7 +148,7 @@ export function SafeInstallModal({
                   {copy.scamBannerTitle}
                 </p>
                 <p className="text-red-700 dark:text-red-300">
-                  {installGuide.scamWarningExample[locale]}
+                  {pickText(installGuide.scamWarningExample, locale)}
                 </p>
               </div>
             </div>
@@ -210,7 +211,7 @@ export function SafeInstallModal({
           {(activeTab === 'gui' || activeTab === 'mobile') && (
             <div className="space-y-4">
               <ol className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
-                {installGuide.guiSteps[locale].map((step, i) => (
+                {pickList(installGuide.guiSteps, locale).map((step, i) => (
                   <li key={i} className="flex items-start gap-3">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                       {i + 1}
@@ -266,7 +267,7 @@ export function SafeInstallModal({
             <div className="space-y-4">
               {installGuide.cliSteps && (
                 <ol className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
-                  {installGuide.cliSteps[locale].map((step, i) => (
+                  {pickList(installGuide.cliSteps, locale).map((step, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
                         {i + 1}

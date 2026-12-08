@@ -9,11 +9,17 @@ interface VisitorCounterProps {
   locale: Locale;
 }
 
-const LABELS: Record<Locale, { today: string; total: string }> = {
-  en: { today: 'Today', total: 'Total' },
-  ko: { today: '오늘 방문자', total: '총 방문자' },
-  ja: { today: '本日', total: '累計' },
-  es: { today: 'Hoy', total: 'Total' },
+const LABELS: Record<Locale, { today: string; total: string; numLocale: string }> = {
+  en: { today: 'Today', total: 'Total', numLocale: 'en-US' },
+  ko: { today: '오늘 방문자', total: '총 방문자', numLocale: 'ko-KR' },
+  ja: { today: '本日', total: '累計', numLocale: 'ja-JP' },
+  es: { today: 'Hoy', total: 'Total', numLocale: 'es-ES' },
+  hi: { today: 'आज', total: 'कुल', numLocale: 'hi-IN' },
+  ar: { today: 'اليوم', total: 'الإجمالي', numLocale: 'ar-SA' },
+  fr: { today: "Aujourd'hui", total: 'Total', numLocale: 'fr-FR' },
+  de: { today: 'Heute', total: 'Gesamt', numLocale: 'de-DE' },
+  pt: { today: 'Hoje', total: 'Total', numLocale: 'pt-BR' },
+  it: { today: 'Oggi', total: 'Totale', numLocale: 'it-IT' },
 };
 
 const API_BASE = 'https://abacus.jasoncameron.dev';
@@ -42,13 +48,6 @@ async function fetchCount(
   }
 }
 
-/**
- * Privacy-first, 100% static Today & Total visitor counter.
- * - Uses zero Cloudflare Workers/KV quota ($0 forever).
- * - Sends zero hardware specs, zero cookies, zero PII.
- * - Deduplicates increments once per browser session per day via sessionStorage.
- * - Strictly client-only inside useEffect for zero React hydration warnings.
- */
 export function VisitorCounter({ locale }: VisitorCounterProps) {
   const [counts, setCounts] = useState<{ today: number; total: number } | null>(
     null
@@ -99,6 +98,8 @@ export function VisitorCounter({ locale }: VisitorCounterProps) {
     };
   }, []);
 
+  const label = LABELS[locale] ?? LABELS.en;
+
   if (!counts) {
     return (
       <div
@@ -107,14 +108,14 @@ export function VisitorCounter({ locale }: VisitorCounterProps) {
         className="inline-flex h-7 items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-3 text-xs text-slate-400 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-500"
       >
         <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>{LABELS[locale].today}: —</span>
+        <span>{label.today}: —</span>
         <span aria-hidden="true">·</span>
-        <span>{LABELS[locale].total}: —</span>
+        <span>{label.total}: —</span>
       </div>
     );
   }
 
-  const fmt = new Intl.NumberFormat(locale === 'ko' ? 'ko-KR' : locale === 'ja' ? 'ja-JP' : locale === 'es' ? 'es-ES' : 'en-US');
+  const fmt = new Intl.NumberFormat(label.numLocale);
 
   return (
     <div
@@ -124,7 +125,7 @@ export function VisitorCounter({ locale }: VisitorCounterProps) {
     >
       <BarChart3 className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
       <span>
-        {LABELS[locale].today}:{' '}
+        {label.today}:{' '}
         <strong data-testid="visitor-today" className="font-bold text-slate-900 dark:text-white">
           {fmt.format(counts.today)}
         </strong>
@@ -133,7 +134,7 @@ export function VisitorCounter({ locale }: VisitorCounterProps) {
         |
       </span>
       <span>
-        {LABELS[locale].total}:{' '}
+        {label.total}:{' '}
         <strong data-testid="visitor-total" className="font-bold text-blue-600 dark:text-blue-400">
           {fmt.format(counts.total)}
         </strong>

@@ -13,7 +13,7 @@ import {
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
-import { getDictionary } from '@/lib/i18n';
+import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import {
   CLOUD_AI_CATALOG,
   DEVICES,
@@ -51,11 +51,17 @@ export async function generateMetadata({
     ko: `${device.name} 로컬 AI 호환성 · VRAM 실행 가능 모델 진단`,
     ja: `${device.name} ローカルAI対応モデル・ベンチマーク診断`,
     es: `Compatibilidad de IA Local para ${device.name} y Benchmark`,
+    hi: `${device.name} Local AI संगतता और बेंचमार्क जांच`,
+    ar: `توافق الذكاء الاصطناعي المحلي لجهاز ${device.name}`,
+    fr: `Compatibilité IA Locale et Benchmark pour ${device.name}`,
+    de: `${device.name} Lokale KI-Kompatibilität & Benchmark`,
+    pt: `Compatibilidade de IA Local e Benchmark para ${device.name}`,
+    it: `Compatibilità IA Locale e Benchmark per ${device.name}`,
   } as const;
 
   return {
     title: titleByLocale[lang],
-    description: device.architectureTip[lang],
+    description: pickText(device.architectureTip, lang),
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/device/${device.slug}/`),
     },
@@ -199,7 +205,7 @@ export default async function DeviceDetailPage({
             <span>{dict.deviceDetail.architectureTipTitle}</span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-            {device.architectureTip[lang]}
+            {pickText(device.architectureTip, lang)}
           </p>
         </section>
 
@@ -209,7 +215,7 @@ export default async function DeviceDetailPage({
             <span>{dict.deviceDetail.highlightsTitle}</span>
           </h2>
           <ul className="mt-3 space-y-2 text-sm text-slate-700 dark:text-slate-300">
-            {device.highlights[lang].map((item, idx) => (
+            {pickList(device.highlights, lang).map((item, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <CheckCircle2
                   className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500"

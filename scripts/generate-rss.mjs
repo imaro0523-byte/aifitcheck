@@ -20,6 +20,9 @@ const models = JSON.parse(
 const devices = JSON.parse(
   fs.readFileSync(path.resolve('src/data/devices.json'), 'utf8')
 );
+const guides = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8')
+);
 
 const pubDate = new Date().toUTCString();
 
@@ -49,25 +52,63 @@ const items = [
       'Diagnóstico 100% local en tu navegador para descubrir qué modelos de IA corren en tu PC, Mac o smartphone.',
   },
   {
-    title: '클라우드 AI 가이드 — 100% 무료 황금 조합 & 10초 학습 끄기',
-    link: `${SITE_URL}/ko/cloud-ai/`,
+    title: 'AIFitCheck — Local AI हार्डवेयर जांच (HI)',
+    link: `${SITE_URL}/hi/`,
     description:
-      'ChatGPT 무료, Claude, Gemini, Perplexity, NotebookLM 무료 조합과 서비스별 AI 학습 거부(Opt-Out) 10초 설정 가이드.',
+      '100% लोकल ब्राउज़र WebGPU जांच और मुफ्त Cloud AI गोल्डन कॉम्बो गाइड।',
   },
   {
-    title: 'Cloud AI Guide — Free Tier Golden Combo & 10-Second Privacy Opt-Out',
-    link: `${SITE_URL}/en/cloud-ai/`,
+    title: 'AIFitCheck — فحص توافق الذكاء الاصطناعي المحلي (AR)',
+    link: `${SITE_URL}/ar/`,
     description:
-      'Compare 100% Free Cloud AI tools, $20/mo Pro plans, Local vs Cloud matrix, and AI training opt-out steps.',
+      'فحص محلي 100% داخل المتصفح لاكتشاف نماذج الذكاء الاصطناعي المناسبة لجهازك.',
+  },
+  {
+    title: 'AIFitCheck — Test Matériel IA Locale (FR)',
+    link: `${SITE_URL}/fr/`,
+    description:
+      'Diagnostic WebGPU 100 % local pour savoir quels modèles IA tournent sur votre PC, Mac ou mobile.',
+  },
+  {
+    title: 'AIFitCheck — Lokaler KI-Hardware-Check (DE)',
+    link: `${SITE_URL}/de/`,
+    description:
+      '100 % lokaler Browser-Check für lokale KI-Modelle mit sicheren offiziellen Download-Links.',
+  },
+  {
+    title: 'AIFitCheck — Teste de Hardware para IA Local (PT)',
+    link: `${SITE_URL}/pt/`,
+    description:
+      'Diagnóstico 100% local no navegador para descobrir quais modelos de IA rodam no seu equipamento.',
+  },
+  {
+    title: 'AIFitCheck — Test Hardware IA Locale (IT)',
+    link: `${SITE_URL}/it/`,
+    description:
+      'Diagnostica WebGPU 100% locale per scoprire quali modelli IA girano sul tuo PC, Mac o smartphone.',
   },
 ];
 
-// Include top 12 popular models (KO + EN) and top 10 popular devices (KO) for Naver/Daum/Google indexing
-for (const model of models.slice(0, 12)) {
+// Include all 4 deep-dive editorial guides (KO + EN)
+for (const guide of guides) {
+  items.push({
+    title: guide.title.ko || guide.title.en,
+    link: `${SITE_URL}/ko/guides/${guide.slug}/`,
+    description: guide.summary.ko || guide.summary.en,
+  });
+  items.push({
+    title: guide.title.en,
+    link: `${SITE_URL}/en/guides/${guide.slug}/`,
+    description: guide.summary.en,
+  });
+}
+
+// Top 10 popular models (KO + EN)
+for (const model of models.slice(0, 10)) {
   items.push({
     title: `${model.name} 요구 사양 · VRAM 및 공식 안전 설치 가이드`,
     link: `${SITE_URL}/ko/model/${model.slug}/`,
-    description: model.description.ko,
+    description: model.description.ko || model.description.en,
   });
   items.push({
     title: `${model.name} Requirements, VRAM & Safe Official Download`,
@@ -76,6 +117,7 @@ for (const model of models.slice(0, 12)) {
   });
 }
 
+// Top 10 popular devices (KO)
 const topDevices = [...devices]
   .sort((a, b) => a.popularityRank - b.popularityRank)
   .slice(0, 10);
@@ -84,7 +126,7 @@ for (const device of topDevices) {
   items.push({
     title: `${device.name} 로컬 AI 호환성 및 추천 모델 진단`,
     link: `${SITE_URL}/ko/device/${device.slug}/`,
-    description: device.architectureTip.ko,
+    description: device.architectureTip.ko || device.architectureTip.en,
   });
 }
 
@@ -103,9 +145,9 @@ const xmlItems = items
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>AIFitCheck — Local &amp; Cloud AI Compatibility</title>
+    <title>AIFitCheck — Local &amp; Cloud AI Compatibility (10 Languages)</title>
     <link>${escapeXml(SITE_URL)}/</link>
-    <description>Privacy-first 100% local browser Local AI hardware checker, Anti-Scam official download guides, and Cloud AI comparisons.</description>
+    <description>Privacy-first 100% local browser Local AI hardware checker, technical guides, Anti-Scam official downloads, and Cloud AI comparisons.</description>
     <language>ko</language>
     <lastBuildDate>${pubDate}</lastBuildDate>
     <atom:link href="${escapeXml(SITE_URL)}/rss.xml" rel="self" type="application/rss+xml" />

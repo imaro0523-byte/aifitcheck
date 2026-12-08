@@ -4,6 +4,8 @@
     "siteDescription": "Free 100% local browser hardware check for Local AI models (Llama, Qwen, DeepSeek, FLUX, Whisper) with realistic VRAM margins, anti-scam official links, and Cloud AI guides.",
     "cloudAiTitle": "Cloud AI Guide — Free Tier Golden Combo, $20 Pro & Privacy Opt-Out",
     "cloudAiDescription": "Compare the best 100% Free Cloud AI combo (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), $20/mo Pro plans, Local vs Cloud matrix, and 10-second AI training opt-out steps.",
+    "guidesTitle": "Local AI Deep-Dive Guides — VRAM Buying, LM Studio vs Ollama & Security",
+    "guidesDescription": "Practical, original engineering guides for running Local AI safely: VRAM/RAM sizing, LM Studio vs Ollama comparison, avoiding fake malware ads, and hybrid privacy workflows.",
     "aboutTitle": "About AIFitCheck — Methodology & Authoritative Sources",
     "aboutDescription": "Learn how AIFitCheck calculates safe OS VRAM margins, tok/s speeds, and Cloud AI intelligence equivalents using Hugging Face, LMArena, LiveBench, and OpenRouter.",
     "privacyTitle": "Privacy Policy — 100% Local Browser Scan Guarantee",
@@ -16,6 +18,7 @@
   "nav": {
     "home": "AI Spec Check",
     "cloudAi": "Cloud AI Guide",
+    "guides": "AI Guides",
     "about": "About",
     "privacy": "Privacy",
     "disclaimer": "Disclaimer",
@@ -373,6 +376,17 @@
     "trustTitle": "Trust & Legal",
     "languagesTitle": "Languages",
     "copyright": "© 2026 AIFitCheck. All hardware checks run 100% locally in your browser."
+  },
+  "guidesPage": {
+    "badge": "Original Technical Guides · Updated for 2026",
+    "heroTitle": "Local AI & Hardware Deep-Dive Guides",
+    "heroSubtitle": "Clear, jargon-free engineering playbooks covering GPU/RAM sizing, safe official setup tools, anti-scam defense, and private hybrid workflows.",
+    "readTimeSuffix": "min read",
+    "updatedLabel": "Updated",
+    "keyTakeawaysTitle": "Key Takeaways",
+    "readGuideCta": "Read Full Guide",
+    "backToGuides": "Back to All Guides",
+    "tryScannerCta": "Scan My Hardware Free"
   },
   "notFound": {
     "code": "404",

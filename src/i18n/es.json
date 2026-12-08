@@ -4,6 +4,8 @@
     "siteDescription": "Diagnóstico 100% local en tu navegador sin subir datos: descubre qué modelos de IA local (Llama, Qwen, DeepSeek, FLUX, Whisper) corren en tu PC o Android, enlaces oficiales anti-estafa y guía Cloud AI gratis.",
     "cloudAiTitle": "Guía Cloud AI — Fórmula 100% Gratis, Planes $20/mes y Privacidad",
     "cloudAiDescription": "Descubre el combo gratuito de IA en la nube (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), comparativa Pro $20/mes, matriz Local vs Nube y cómo desactivar el entrenamiento en 10 segundos.",
+    "guidesTitle": "Guías Técnicas de IA Local — Compra de GPU/RAM, LM Studio vs Ollama y Seguridad",
+    "guidesDescription": "Guías prácticas y originales sobre memoria VRAM/RAM, comparativa LM Studio vs Ollama, defensa contra estafas de IA y flujos híbridos privados.",
     "aboutTitle": "Acerca de AIFitCheck — Metodología y Fuentes Oficiales",
     "aboutDescription": "Conoce cómo calculamos márgenes seguros de VRAM/RAM, velocidad tok/s y equivalencias en la nube usando Hugging Face, LMArena, LiveBench y OpenRouter.",
     "privacyTitle": "Política de Privacidad — Escaneo 100% Local en el Navegador",
@@ -16,6 +18,7 @@
   "nav": {
     "home": "Test de IA Local",
     "cloudAi": "Guía Cloud AI",
+    "guides": "Guías IA",
     "about": "Acerca de",
     "privacy": "Privacidad",
     "disclaimer": "Aviso Legal",
@@ -373,6 +376,17 @@
     "trustTitle": "Confianza y Legal",
     "languagesTitle": "Idiomas",
     "copyright": "© 2026 AIFitCheck. Toda la detección se ejecuta 100% localmente en tu navegador."
+  },
+  "guidesPage": {
+    "badge": "Guías Técnicas Originales · Actualizado 2026",
+    "heroTitle": "Guías a Fondo de IA Local y Hardware",
+    "heroSubtitle": "Manuales claros sin tecnicismos sobre VRAM/RAM, LM Studio vs Ollama, cómo evitar anuncios maliciosos y estrategias híbridas privadas.",
+    "readTimeSuffix": "min de lectura",
+    "updatedLabel": "Actualizado",
+    "keyTakeawaysTitle": "Puntos Clave",
+    "readGuideCta": "Leer Guía Completa",
+    "backToGuides": "Volver a Todas las Guías",
+    "tryScannerCta": "Analizar Mi Equipo Gratis"
   },
   "notFound": {
     "code": "404",

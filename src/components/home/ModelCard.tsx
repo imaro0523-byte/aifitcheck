@@ -24,6 +24,7 @@ import type {
   ModelRecommendation,
   SpeedTier,
 } from '@/types/schema';
+import { pickText } from '@/lib/i18n';
 
 interface ModelCardProps {
   recommendation: ModelRecommendation;
@@ -168,7 +169,7 @@ export function ModelCard({
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          {model.tagline[locale]}
+          {pickText(model.tagline, locale)}
         </p>
 
         {/* Speed & Storage Metrics Grid */}

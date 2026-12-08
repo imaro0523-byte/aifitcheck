@@ -1,0 +1,386 @@
+{
+  "meta": {
+    "siteTitle": "AIFitCheck — Quale IA Locale Può Girare sul Tuo PC, Mac o Smartphone?",
+    "siteDescription": "Diagnostica hardware 100% locale nel browser senza inviare dati: scopri quali modelli Llama, Qwen, DeepSeek, FLUX e Whisper girano sul tuo dispositivo, link ufficiali anti-truffa e guida Cloud AI gratuita.",
+    "cloudAiTitle": "Guida Cloud AI — Combo 100% Gratis, Piani Pro 20 $ e Privacy",
+    "cloudAiDescription": "Confronta il miglior combo gratuito Cloud AI (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), piani 20 $/mese, matrice Locale vs Cloud e disattivazione addestramento in 10 secondi.",
+    "guidesTitle": "Guide IA Locale — Scelta VRAM/RAM, LM Studio vs Ollama e Sicurezza",
+    "guidesDescription": "Guide tecniche originali su memoria GPU/RAM, confronto LM Studio vs Ollama, difesa da annunci truffa e flussi ibridi privati.",
+    "aboutTitle": "Chi Siamo — Metodologia e Fonti Autorevoli",
+    "aboutDescription": "Scopri come AIFitCheck calcola i margini di memoria OS, velocità tok/s ed equivalenze Cloud AI basate su Hugging Face, LMArena, LiveBench e OpenRouter.",
+    "privacyTitle": "Informativa sulla Privacy — Scansione 100% Locale nel Browser",
+    "privacyDescription": "AIFitCheck esegue WebGPU, WebGL2 e Deep Scan esclusivamente nel tuo browser senza caricare dati hardware su server.",
+    "disclaimerTitle": "Note Legali — Stime di Prestazioni e Link Ufficiali",
+    "disclaimerDescription": "Informazioni importanti su stime di velocità IA locale, licenze open source e link ufficiali di terze parti.",
+    "contactTitle": "Contatti e Segnalazione Truffe o Link Non Funzionanti",
+    "contactDescription": "Segnala annunci falsi con malware, link interrotti o richiedi nuovi dispositivi e modelli."
+  },
+  "nav": {
+    "home": "Test Hardware IA",
+    "cloudAi": "Guida Cloud AI",
+    "guides": "Guide IA",
+    "about": "Info",
+    "privacy": "Privacy",
+    "disclaimer": "Note Legali",
+    "contact": "Contatti",
+    "darkMode": "Passa alla modalità scura",
+    "lightMode": "Passa alla modalità chiara",
+    "language": "Lingua",
+    "openMenu": "Apri menu",
+    "closeMenu": "Chiudi menu"
+  },
+  "langBanner": {
+    "suggestion": "Preferisci visualizzare AIFitCheck in italiano?",
+    "switchButton": "Passa a Italiano",
+    "dismissButton": "Chiudi"
+  },
+  "hero": {
+    "privacyBadge": "Scansione 100% Locale nel Browser · Zero Upload",
+    "title": "Quale IA Locale Può Davvero Girare sul Tuo Dispositivo?",
+    "subtitle": "Diagnosi WebGPU istantanea e privata con margini realistici di memoria, equivalenze Cloud AI e link ufficiali verificati anti-truffa.",
+    "scanButton": "Analizza il Mio Hardware",
+    "scanningStatus": "Test WebGPU locale di 2 secondi in corso…",
+    "reScanButton": "Riesegui Test"
+  },
+  "scanner": {
+    "scoreLabel": "Punteggio IA Locale",
+    "gradeLabel": "Voto",
+    "detectedGpu": "Hardware Rilevato",
+    "vramLabel": "VRAM Dedicata",
+    "unifiedMemoryLabel": "Memoria Unificata / Mobile",
+    "ramLabel": "RAM di Sistema",
+    "usableMemoryLabel": "Memoria IA Sicura Disponibile",
+    "cpuLabel": "Thread CPU",
+    "multiGpuLabel": "Numero Multi-GPU",
+    "sourceLabels": {
+      "webgpu-high-perf": "Attivazione WebGPU Alte Prestazioni",
+      "webgpu-low-power": "Adattatore WebGPU Standard",
+      "webgl2-fallback": "Modalità Compatibile WebGL2",
+      "deep-scan-paste": "Verificato tramite Deep Scan Sola Lettura",
+      "manual-selection": "Selezione Manuale Dispositivo",
+      "url-query": "Specifiche Ripristinate da URL"
+    },
+    "webglFallbackNote": "Il browser utilizza la modalità WebGL2 senza errori. Puoi selezionare il tuo modello esatto qui sotto.",
+    "benchmarkCompleteNote": "Benchmark locale WebGPU di 2 secondi completato nel browser.",
+    "manualOverrideNote": "Calcoli 100% locali eseguiti per il dispositivo selezionato."
+  },
+  "dualGpuAlert": {
+    "title": "GPU RTX Nascosta sul Portatile? Avviso Risparmio Energetico",
+    "body": "I browser Windows spesso mostrano solo la grafica integrata (Intel UHD / Iris Xe / AMD Radeon) per risparmiare batteria nascondendo la RTX dedicata. Usa Opzione A o B.",
+    "optionAButton": "Opzione A: Scegli la GPU Manualmente (1 Clic)",
+    "optionBButton": "Opzione B: Deep Scan Sicuro Senza Installazione",
+    "b1Title": "B-1 · Verifica in 3 Passaggi da Gestione Attività",
+    "b1Steps": [
+      "Premi Ctrl + Shift + Esc su Windows per aprire Gestione attività.",
+      "Vai alla scheda Prestazioni (icona grafico).",
+      "Controlla GPU 1 (es. NVIDIA RTX 4060) e Memoria GPU dedicata, poi selezionala in Opzione A."
+    ],
+    "b2Title": "B-2 · Comando Trasparente in Sola Lettura (Anti-ClickFix)",
+    "b2Subtitle": "100% sola lettura verso gli appunti — zero download, zero curl/iwr/iex e zero Base64. Legge Registro 64-bit (qwMemorySize) e nvidia-smi.",
+    "b2SafetyBadge": "Verificato Anti-ClickFix · Sola Lettura · Zero Rete",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "Terminale macOS",
+    "copyCommand": "Copia Comando Sola Lettura",
+    "copied": "Copiato!",
+    "pasteLabel": "Incolla Qui il Testo Copiato (Analisi 100% Locale)",
+    "pastePlaceholder": "Esempio:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "Analizza e Applica Hardware Reale",
+    "parseSuccess": "Hardware reale applicato localmente! GPU, VRAM e RAM aggiornati.",
+    "parseError": "Impossibile rilevare GPU o memoria. Incolla l'intero output o scrivi es. 'RTX 4060 8GB 16GB RAM'."
+  },
+  "devicePicker": {
+    "title": "Oppure Cerca il Dispositivo per Nome Commerciale",
+    "searchPlaceholder": "Prova \"RTX 4060\", \"MacBook Air M4\", \"iPhone 16 Pro\", \"Galaxy S25\"…",
+    "quickPopularLabel": "Dispositivi Popolari:",
+    "allCategories": "Tutti",
+    "categoryLabels": {
+      "desktop-gpu": "GPU Desktop",
+      "laptop-gpu": "GPU Portatile",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "Grafica Integrata",
+      "smartphone": "Smartphone"
+    },
+    "noResults": "Nessun dispositivo trovato. Cerca per modello GPU (es. RTX 4060) o smartphone.",
+    "customRamLabel": "RAM di Sistema (GB)",
+    "multiGpuHint": "Multi-GPU Desktop (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "Copia Link",
+    "linkCopied": "Link Copiato!",
+    "downloadCard": "Scarica Scheda PNG",
+    "generatingCard": "Creazione PNG…",
+    "cardDownloaded": "PNG Salvata!"
+  },
+  "hybridReport": {
+    "sectionTitle": "Diagnosi Ibrida: IA Locale + Cloud AI",
+    "lowSpecTitle": "Risparmia Tempo: Note Offline Leggere + Combo Cloud AI 100% Gratis",
+    "lowSpecBody": "Usa modelli compatti (1B–3B) solo per note veloci senza rete e sfrutta gratis l'intelligenza top con il Combo Cloud AI (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecCta": "Apri Combo Cloud AI 100% Gratis →",
+    "midSpecTitle": "Equilibrio Ibrido Ideale — IA Locale 7B–14B + Cloud Gratuito",
+    "midSpecBody": "Il tuo hardware esegue con fluidità modelli 7B–14B per documenti privati e codice offline, affiancando Cloud AI gratis per ricerche web in tempo reale.",
+    "highSpecTitle": "Workstation IA Locale — Risparmia fino a 20 $/mese!",
+    "highSpecBody": "Il tuo sistema esegue modelli 14B–32B+ di ragionamento, codice e immagini FLUX completamente offline. I tuoi file restano privati al 100%.",
+    "savingsBadge": "Risparmio Mensile St.",
+    "usableMemoryNote": "Calcolato con margini reali di sistema (VRAM − 1 GB · Apple Silicon 70% · Mobile 60%).",
+    "cloudEquivExplainer": "Ogni modello mostra il livello Cloud AI equivalente prima del download.",
+    "runnableSummary": "modelli compatibili con il tuo hardware"
+  },
+  "tabs": {
+    "chat": "Chat e Documenti",
+    "coding": "Programmazione",
+    "image": "Immagini",
+    "voiceVideo": "Voce e Video",
+    "mobile": "App Mobile Offline",
+    "mobileAutoPinnedBadge": "Priorità Mobile"
+  },
+  "modelCard": {
+    "statusOptimal": "Ottimale",
+    "statusRunnable": "Fluido",
+    "statusPartialOffload": "Offload Parziale GPU+RAM · Più Lento",
+    "statusTooHeavy": "Troppo Pesante",
+    "speedLightning": "Fulmineo",
+    "speedSmooth": "Fluido",
+    "speedUsable": "Utilizzabile",
+    "speedTooSlow": "Troppo Lento",
+    "diskLabel": "Disco",
+    "downloadTimeLabel": "DL 100Mbps",
+    "minUnit": "min",
+    "quantLabel": "Quant",
+    "shortChatOk": "Chat brevi fluide",
+    "longPdfWarning": "PDF lunghi (32K+) possono rallentare",
+    "powerAdapterTip": "Consiglio portatile: collega l'alimentatore per massima velocità GPU",
+    "closeAppsTip": "Consiglio mobile: chiudi le app in background per evitare crash (OOM)",
+    "amdIntelWindowsTip": "Nota AMD/Intel Windows: la chat funziona bene via LM Studio (Vulkan); per immagini/video è più semplice Cloud AI.",
+    "koreanFluentBadge": "Specialista Coreano",
+    "cloudEquivPrefix": "Livello",
+    "installButton": "Installazione Ufficiale Sicura",
+    "detailsLink": "Scheda Modello",
+    "memoryReqLabel": "Memoria Sicura Req."
+  },
+  "installModal": {
+    "titlePrefix": "Scudo Anti-Truffa di Installazione Ufficiale",
+    "scamBannerTitle": "Allerta Anti-Truffa: Attenzione ad Annunci Falsi Google e App Clonate",
+    "scamBannerBody": "Annunci sponsorizzati falsi imitano LM Studio e Ollama con malware. Usa solo i domini ufficiali verificati qui sotto.",
+    "verifiedSafeBadge": "Fonte Ufficiale Verificata",
+    "lastVerifiedLabel": "Ultima verifica",
+    "guiTabLabel": "App Grafica Facile (GUI)",
+    "cliTabLabel": "CLI 1-Clic (Ollama)",
+    "mobileTabLabel": "Store Mobile Ufficiale",
+    "copyCommand": "Copia Comando",
+    "copied": "Copiato!",
+    "openOfficialLink": "Apri Sito Ufficiale",
+    "troubleshootTitle": "Risoluzione Rapida in 3 Righe (FAQ)",
+    "troubleshootItems": [
+      {
+        "q": "macOS segnala che lo sviluppatore non può essere verificato",
+        "a": "Se scaricato dal link ufficiale sopra, apri Impostazioni di Sistema → Privacy e sicurezza e fai clic su 'Apri comunque'."
+      },
+      {
+        "q": "La GPU resta allo 0% o le risposte sono lentissime su Windows",
+        "a": "Aggiorna i driver NVIDIA, collega il caricatore e porta GPU Offload al massimo in LM Studio."
+      },
+      {
+        "q": "L'app iPhone / Android si chiude caricando il modello (OOM)",
+        "a": "Chiudi le app pesanti in background e scegli un modello Q4_K_M più piccolo (1.5B–3B)."
+      }
+    ],
+    "reportButton": "Segnala Truffa / Link Rotto",
+    "reportPanelTitle": "Segnala Link Interrotto o Annuncio Falso (Zero Backend)",
+    "reportPlaceholder": "Indica l'URL non funzionante o il dominio sospetto…",
+    "reportGitHubButton": "Apri Issue su GitHub",
+    "reportCopyButton": "Copia Segnalazione",
+    "reportCopied": "Segnalazione Copiata!",
+    "close": "Chiudi"
+  },
+  "cloudAiPage": {
+    "badge": "Zero Limiti Hardware · Solo Link Ufficiali Verificati",
+    "heroTitle": "Guida Cloud AI per Livello e Privacy in 10 Secondi",
+    "heroSubtitle": "Combina le migliori IA gratuite o da 20 $/mese in sicurezza e disattiva l'addestramento sui tuoi dati in 10 secondi.",
+    "freeComboTitle": "Combo d'Oro 100% Gratuito",
+    "freeComboSubtitle": "Nessuna carta richiesta: chat, scrittura, ricerca web con fonti e analisi di 50 PDF.",
+    "pro20Title": "Confronto Piani Pro da 20 $/mese",
+    "pro20Subtitle": "Se scegli un solo abbonamento, abbinalo al tuo lavoro principale.",
+    "perMonth": "/mese",
+    "freeForever": "Base 100% Gratis",
+    "matrixTitle": "Confronto: IA Locale vs Cloud AI",
+    "matrixColCriterion": "Criterio",
+    "matrixColLocal": "IA Locale (Sul Tuo Dispositivo)",
+    "matrixColCloud": "Cloud AI (Web / App Ufficiale)",
+    "optOutTitle": "Guida 10 Secondi: Disattivare l'Addestramento IA (Opt-Out)",
+    "optOutSubtitle": "Prima di incollare appunti riservati, disattiva queste impostazioni esatte.",
+    "optOutPathLabel": "Percorso esatto",
+    "optOutPrivacyLink": "Informativa privacy ufficiale",
+    "officialWebButton": "Sito Ufficiale",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "Verificato"
+  },
+  "seoHome": {
+    "guideTitle": "Come Funziona il Calcolo Realistico per IA Locale",
+    "guideSections": [
+      {
+        "heading": "Perché la VRAM Grezza Inganna i Principianti",
+        "body": "Sistema operativo e browser occupano sempre memoria. AIFitCheck sottrae 1 GB dalle GPU dedicate, applica il 70% su Apple Silicon e il 60% sugli smartphone."
+      },
+      {
+        "heading": "Cos'è l'Offload Ibrido GPU + RAM",
+        "body": "Se un modello Q4_K_M supera la VRAM fino al 40% con sufficiente RAM, LM Studio e Ollama caricano i layer residui in RAM senza bloccare l'avvio."
+      },
+      {
+        "heading": "Difendersi da Annunci IA Falsi e Malware",
+        "body": "Ogni pulsante di AIFitCheck punta esclusivamente a domini ufficiali, GitHub, Hugging Face, App Store e Google Play."
+      }
+    ],
+    "faqTitle": "Domande Frequenti (FAQ)",
+    "faqs": [
+      {
+        "q": "AIFitCheck invia le mie specifiche hardware a qualche server?",
+        "a": "Mai. È un sito statico al 100%: WebGPU, Deep Scan e scheda PNG vengono elaborati solo nel tuo browser."
+      },
+      {
+        "q": "Perché il mio portatile gaming mostra Intel UHD invece della RTX?",
+        "a": "Windows usa la grafica integrata nei browser per risparmiare batteria. Apri Opzione B nel banner ambra per applicare la vera RTX."
+      },
+      {
+        "q": "Perché consigliate la quantizzazione Q4_K_M come minimo?",
+        "a": "Q4_K_M conserva ~97% della qualità originale quasi dimezzando la memoria richiesta."
+      },
+      {
+        "q": "Posso usare IA offline su iPhone o Android?",
+        "a": "Sì, con 8–16 GB di RAM app gratuite open source come PocketPal AI eseguono modelli 1.5B–3.8B anche in modalità aereo."
+      },
+      {
+        "q": "Cosa fare se il mio dispositivo ottiene meno di 40 punti?",
+        "a": "Apri la nostra Guida Cloud AI per il Combo 100% Gratis (ChatGPT Free + NotebookLM + Perplexity + Claude)."
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "Test Hardware IA",
+    "specsTitle": "Specifiche Hardware IA",
+    "architectureTipTitle": "Consiglio Architettura e Ottimizzazione",
+    "highlightsTitle": "Sintesi Pratica",
+    "compatibleModelsTitle": "Modelli IA Locali Consigliati per Questo Dispositivo",
+    "checkYourDeviceCta": "Apri Dashboard Interattiva con Questo Dispositivo",
+    "runnableModelsCount": "Modelli Eseguibili"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "Test Hardware IA",
+    "requirementsTitle": "Requisiti Hardware e Benchmark",
+    "bestForTitle": "Migliori Usi",
+    "limitationsTitle": "Limiti Reali",
+    "installSectionTitle": "Guida di Installazione Ufficiale Anti-Truffa",
+    "compatibleDevicesTitle": "Dispositivi Popolari Che Eseguono Bene Questo Modello",
+    "testMyDeviceCta": "Testa il Mio Dispositivo con Questo Modello"
+  },
+  "trustPages": {
+    "about": {
+      "title": "Chi Siamo & Metodologia AIFitCheck",
+      "subtitle": "Calcoli trasparenti sull'hardware, link ufficiali verificati e alternative gratuite.",
+      "sections": [
+        {
+          "heading": "La Nostra Missione",
+          "paragraphs": [
+            "Aiutare gli utenti Windows, Mac e smartphone a scoprire in pochi secondi quali modelli IA locali girano sul proprio dispositivo in totale sicurezza."
+          ]
+        },
+        {
+          "heading": "Calcolo Velocità e Margini di Memoria",
+          "paragraphs": [
+            "Stimiamo i tok/s dalla banda di memoria reale (GB/s) e dalle dimensioni Q4_K_M con margini conservativi di sistema."
+          ]
+        }
+      ],
+      "sourcesTitle": "Fonti e Benchmark Autorevoli",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "Pesi ufficiali, parametri e licenze open source", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Classifiche Elo umane per equivalenze Cloud AI", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "Valutazioni oggettive di codice, matematica e logica", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "Riferimento contesti e prezzi Cloud AI", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "Informativa Privacy — Scansione 100% Locale",
+      "subtitle": "GPU, RAM, testo incollato e schede PNG non lasciano mai il tuo dispositivo.",
+      "sections": [
+        {
+          "heading": "Architettura Statica Zero Telemetria Hardware",
+          "paragraphs": [
+            "AIFitCheck è un sito statico su Cloudflare Pages senza database utenti. Solo il codice paese anonimo e un contatore senza cookie gestiscono lingua e visite."
+          ]
+        },
+        {
+          "heading": "Pubblicità e GDPR",
+          "paragraphs": [
+            "Per restare 100% gratuito, il sito può mostrare annunci Google AdSense nel rispetto del consenso regionale GDPR."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Note Legali e Sicurezza",
+      "subtitle": "Chiarimenti su stime prestazionali e software di terze parti.",
+      "sections": [
+        {
+          "heading": "Stime di Prestazioni",
+          "paragraphs": [
+            "Velocità tok/s e punteggi sono stime tecniche che variano con raffreddamento, alimentazione, driver e lunghezza del contesto."
+          ]
+        },
+        {
+          "heading": "Marchi e Licenze",
+          "paragraphs": [
+            "Tutti i marchi appartengono ai legittimi proprietari. Verifica sempre la licenza di ogni modello prima dell'uso commerciale."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Contatti e Segnalazione Anti-Truffa",
+      "subtitle": "Segnala annunci falsi, link interrotti o richiedi nuovi dispositivi.",
+      "sections": [
+        {
+          "heading": "Come Contattarci",
+          "paragraphs": [
+            "Raccogliamo segnalazioni e richieste di nuovi dispositivi in modo trasparente tramite GitHub Issues senza tracciamento."
+          ]
+        }
+      ],
+      "reportCtaLabel": "Invia Segnalazione o Richiesta su GitHub"
+    }
+  },
+  "specCard": {
+    "title": "Scheda Hardware IA Locale",
+    "scoreLabel": "PUNTEGGIO IA",
+    "gradeLabel": "VOTO",
+    "vramRamLabel": "MEMORIA",
+    "topMatchLabel": "MIGLIOR MODELLO LOCALE",
+    "privacyBadge": "Scansione 100% Locale Browser",
+    "watermarkPrefix": "Testato gratis su"
+  },
+  "footer": {
+    "tagline": "Verificatore di compatibilità IA Locale e Cloud 100% nel browser con link ufficiali anti-truffa.",
+    "privacyNote": "Scansione 100% Locale · Zero Upload",
+    "productTitle": "Strumenti",
+    "trustTitle": "Fiducia e Note Legali",
+    "languagesTitle": "Lingue",
+    "copyright": "© 2026 AIFitCheck. Tutti i controlli hardware girano 100% localmente nel browser."
+  },
+  "guidesPage": {
+    "badge": "Guide Tecniche Originali · Edizione 2026",
+    "heroTitle": "Guide Approfondite su IA Locale e Hardware",
+    "heroSubtitle": "Manuali pratici su scelta VRAM/RAM, LM Studio vs Ollama, difesa da annunci truffa e flussi ibridi privati.",
+    "readTimeSuffix": "min di lettura",
+    "updatedLabel": "Aggiornato",
+    "keyTakeawaysTitle": "Punti Chiave",
+    "readGuideCta": "Leggi Guida Completa",
+    "backToGuides": "Torna a Tutte le Guide",
+    "tryScannerCta": "Analizza il Mio Hardware Gratis"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Pagina Non Trovata",
+    "description": "La pagina richiesta non esiste. Scegli la tua lingua qui sotto.",
+    "chooseLanguage": "Scegli la lingua"
+  }
+}

@@ -31,18 +31,42 @@ export const ADSENSE_CLIENT_ID =
 export const VISITOR_COUNTER_NAMESPACE =
   process.env.NEXT_PUBLIC_COUNTER_NAMESPACE || 'aifitcheck-pages-live';
 
-export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'ko', 'ja', 'es'] as const;
+export const SUPPORTED_LOCALES: readonly Locale[] = [
+  'en',
+  'ko',
+  'ja',
+  'es',
+  'hi',
+  'ar',
+  'fr',
+  'de',
+  'pt',
+  'it',
+] as const;
 
 export const DEFAULT_LOCALE: Locale = 'en';
 
 export const LOCALE_META: Record<
   Locale,
-  { label: string; nativeLabel: string; htmlLang: string; ogLocale: string }
+  {
+    label: string;
+    nativeLabel: string;
+    htmlLang: string;
+    ogLocale: string;
+    dir: 'ltr' | 'rtl';
+    regionHint: string;
+  }
 > = {
-  en: { label: 'English', nativeLabel: 'English', htmlLang: 'en', ogLocale: 'en_US' },
-  ko: { label: 'Korean', nativeLabel: '한국어', htmlLang: 'ko', ogLocale: 'ko_KR' },
-  ja: { label: 'Japanese', nativeLabel: '日本語', htmlLang: 'ja', ogLocale: 'ja_JP' },
-  es: { label: 'Spanish', nativeLabel: 'Español', htmlLang: 'es', ogLocale: 'es_ES' },
+  en: { label: 'English', nativeLabel: 'English', htmlLang: 'en', ogLocale: 'en_US', dir: 'ltr', regionHint: 'Global' },
+  ko: { label: 'Korean', nativeLabel: '한국어', htmlLang: 'ko', ogLocale: 'ko_KR', dir: 'ltr', regionHint: 'KR' },
+  ja: { label: 'Japanese', nativeLabel: '日本語', htmlLang: 'ja', ogLocale: 'ja_JP', dir: 'ltr', regionHint: 'JP' },
+  es: { label: 'Spanish', nativeLabel: 'Español', htmlLang: 'es', ogLocale: 'es_ES', dir: 'ltr', regionHint: 'ES / LATAM' },
+  hi: { label: 'Hindi', nativeLabel: 'हिन्दी', htmlLang: 'hi', ogLocale: 'hi_IN', dir: 'ltr', regionHint: 'IN' },
+  ar: { label: 'Arabic', nativeLabel: 'العربية', htmlLang: 'ar', ogLocale: 'ar_SA', dir: 'rtl', regionHint: 'MENA' },
+  fr: { label: 'French', nativeLabel: 'Français', htmlLang: 'fr', ogLocale: 'fr_FR', dir: 'ltr', regionHint: 'FR' },
+  de: { label: 'German', nativeLabel: 'Deutsch', htmlLang: 'de', ogLocale: 'de_DE', dir: 'ltr', regionHint: 'DACH' },
+  pt: { label: 'Portuguese', nativeLabel: 'Português', htmlLang: 'pt', ogLocale: 'pt_BR', dir: 'ltr', regionHint: 'BR / PT' },
+  it: { label: 'Italian', nativeLabel: 'Italiano', htmlLang: 'it', ogLocale: 'it_IT', dir: 'ltr', regionHint: 'IT' },
 };
 
 export function isValidLocale(value: string): value is Locale {

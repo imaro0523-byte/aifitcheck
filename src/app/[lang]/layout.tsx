@@ -68,9 +68,10 @@ export default async function LocaleLayout({
   }
 
   const dict = getDictionary(lang);
+  const dir = LOCALE_META[lang].dir;
 
   return (
-    <div className="flex min-h-screen flex-col" data-locale={lang}>
+    <div className="flex min-h-screen flex-col" data-locale={lang} dir={dir}>
       <LocaleHtmlLang locale={lang} />
       <LanguageBanner currentLocale={lang} />
       <Header
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
         labels={{
           home: dict.nav.home,
           cloudAi: dict.nav.cloudAi,
+          guides: dict.nav.guides,
           about: dict.nav.about,
           privacy: dict.nav.privacy,
           darkMode: dict.nav.darkMode,
@@ -100,6 +102,7 @@ export default async function LocaleLayout({
           copyright: dict.footer.copyright,
           home: dict.nav.home,
           cloudAi: dict.nav.cloudAi,
+          guides: dict.nav.guides,
           about: dict.nav.about,
           privacy: dict.nav.privacy,
           disclaimer: dict.nav.disclaimer,

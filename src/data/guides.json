@@ -1,0 +1,488 @@
+[
+  {
+    "slug": "vram-ram-local-ai-buying-guide",
+    "publishedAt": "2026-12-07",
+    "updatedAt": "2026-12-08",
+    "readMinutes": 6,
+    "badge": {
+      "en": "Hardware Buying Guide",
+      "ko": "하드웨어 구매 가이드",
+      "ja": "ハードウェア選び方",
+      "es": "Guía de Compra Hardware",
+      "hi": "हार्डवेयर खरीद गाइड",
+      "ar": "دليل شراء العتاد",
+      "fr": "Guide d'Achat Matériel",
+      "de": "Hardware-Kaufberatung",
+      "pt": "Guia de Compra de Hardware",
+      "it": "Guida Acquisto Hardware"
+    },
+    "title": {
+      "en": "2026 Local AI Hardware Guide: How Much VRAM or Unified Memory Do You Really Need?",
+      "ko": "2026 로컬 AI 하드웨어 구매 가이드: VRAM 8GB vs 12GB vs 16GB vs 24GB & 애플 실리콘",
+      "ja": "2026年ローカルAI PC選び方完全ガイド：VRAM 8GB/12GB/16GB/24GBとMac比較",
+      "es": "Guía de Hardware IA Local 2026: ¿Cuánta VRAM o Memoria Unificada Necesitas Realmente?",
+      "hi": "2026 Local AI हार्डवेयर गाइड: वास्तव में कितनी VRAM या Unified Memory चाहिए?",
+      "ar": "دليل عتاد الذكاء الاصطناعي المحلي 2026: كم تحتاج فعلياً من VRAM أو الذاكرة الموحدة؟",
+      "fr": "Guide Matériel IA Locale 2026 : Combien de VRAM ou Mémoire Unifiée Faut-il Vraiment ?",
+      "de": "Lokale KI-Hardware-Kaufberatung 2026: Wie viel VRAM oder Unified Memory brauchen Sie?",
+      "pt": "Guia de Hardware para IA Local 2026: Quanta VRAM ou Memória Unificada Você Precisa?",
+      "it": "Guida Hardware IA Locale 2026: Quanta VRAM o Memoria Unificata Serve Davvero?"
+    },
+    "summary": {
+      "en": "Stop overspending on CPU cores while underbuying GPU memory. Learn the exact memory thresholds for 7B, 14B, 32B, and 70B local LLMs and FLUX image models.",
+      "ko": "CPU 코어에만 돈을 쓰고 VRAM이 부족해 로컬 AI를 못 돌리는 실수를 막아드립니다. 7B·14B·32B·70B 모델별 현실 메모리 기준선과 가성비 조합을 정리했습니다.",
+      "ja": "ローカルAIではCPUよりメモリ容量と帯域幅が命です。7B・14B・32B・70BモデルとFLUX画像生成に必要な現実的なVRAM/Macメモリ基準を解説します。",
+      "es": "Evita gastar de más en CPU y quedarte corto en VRAM. Conoce los umbrales reales de memoria para modelos 7B, 14B, 32B, 70B y FLUX.",
+      "hi": "सिर्फ CPU कोर पर खर्च करने के बजाय सही VRAM और मेमोरी बैंडविड्थ चुनें — 7B, 14B, 32B और 70B मॉडल के सटीक मेमोरी स्तर जानें।",
+      "ar": "لا تُنفق ميزانيتك على أنوية المعالج بينما تنقصك ذاكرة GPU. تعرّف على الحدود الدقيقة لذاكرة نماذج 7B و14B و32B و70B.",
+      "fr": "Pour l'IA locale, la capacité VRAM et la bande passante comptent plus que le CPU. Découvrez les seuils exacts pour les modèles 7B, 14B, 32B et 70B.",
+      "de": "Bei lokaler KI entscheiden VRAM-Größe und Speicherbandbreite, nicht die CPU-Kerne. Alle realistischen Schwellenwerte für 7B-, 14B-, 32B- und 70B-Modelle.",
+      "pt": "Na IA local, VRAM e largura de banda importam mais que núcleos de CPU. Veja os limites exatos para modelos 7B, 14B, 32B, 70B e FLUX.",
+      "it": "Nell'IA locale contano VRAM e banda di memoria più della CPU. Scopri le soglie realistiche per modelli 7B, 14B, 32B, 70B e FLUX."
+    },
+    "keyTakeaways": {
+      "en": [
+        "Memory capacity determines WHICH models load; memory bandwidth (GB/s) determines HOW FAST tokens stream.",
+        "Always subtract OS overhead: Discrete GPU = VRAM − 1 GB, Apple Silicon = 70% Unified Memory, Smartphones = 60% RAM.",
+        "Best value sweet spots in 2026: RTX 3060 12GB / 4070 12GB for 14B, RTX 4060 Ti 16GB / Mac 24GB for 14B–22B, RTX 3090/4090 24GB or Mac 36GB+ for 32B."
+      ],
+      "ko": [
+        "메모리 '용량(GB)'이 어떤 모델을 띄울 수 있는지 결정하고, 메모리 '대역폭(GB/s)'이 출력 속도(tok/s)를 결정합니다.",
+        "OS 여유분을 반드시 빼고 계산하세요: 외장 GPU = VRAM − 1GB, 애플 실리콘 = 통합 메모리 70%, 스마트폰 = RAM 60%.",
+        "2026년 가성비 구간: 8B 입문(RTX 4060 8GB / 맥 16GB), 14B 실속(RTX 3060 12GB / 4070 / 맥 24GB), 32B 전문가(RTX 3090·4090 24GB / 맥 36GB+)."
+      ],
+      "ja": [
+        "メモリ容量（GB）が「動かせるモデル」を決め、メモリ帯域幅（GB/s）が「生成速度（tok/s）」を決めます。",
+        "OS安全枠を差し引いて計算：外付けGPU＝VRAM−1GB、Apple Silicon＝70%、スマホ＝60%。",
+        "2026年のおすすめ帯：8B入門（RTX 4060 / Mac 16GB）、14B実用（12GB GPU / Mac 24GB）、32B本格派（24GB GPU / Mac 36GB+）。"
+      ],
+      "es": [
+        "La capacidad de memoria (GB) decide qué modelos caben; el ancho de banda (GB/s) decide la velocidad en tok/s.",
+        "Aplica siempre márgenes reales del SO: GPU dedicada = VRAM − 1 GB, Apple Silicon = 70%, Smartphone = 60%.",
+        "Mejores puntos calidad/precio: 8GB para 7B–8B, 12GB–16GB para 14B, y 24GB VRAM o Mac 36GB+ para 32B."
+      ],
+      "hi": [
+        "मेमोरी क्षमता (GB) तय करती है कौन-सा मॉडल चलेगा, और बैंडविड्थ (GB/s) तय करती है कितनी तेज़ी से उत्तर आएंगे।",
+        "हमेशा OS मार्जिन घटाएं: डेडिकेटेड GPU = VRAM − 1GB, Apple Silicon = 70%, स्मार्टफोन = 60%।",
+        "2026 के सर्वश्रेष्ठ विकल्प: 7B–8B के लिए 8GB VRAM / 16GB Mac, 14B के लिए 12–16GB, और 32B के लिए 24GB VRAM या 36GB+ Mac।"
+      ],
+      "ar": [
+        "سعة الذاكرة (GB) تحدد النماذج القابلة للتشغيل، وعرض النطاق (GB/s) يحدد سرعة التوليد (tok/s).",
+        "اطرح دائماً هامش النظام: GPU منفصل = VRAM − 1GB، أجهزة Apple Silicon = 70%، الهواتف = 60%.",
+        "أفضل نقاط القيمة: 8GB لنماذج 7B–8B، و12GB–16GB لنماذج 14B، و24GB أو Mac 36GB+ لنماذج 32B."
+      ],
+      "fr": [
+        "La capacité mémoire (Go) détermine les modèles compatibles ; la bande passante (Go/s) détermine la vitesse tok/s.",
+        "Appliquez toujours les marges OS : GPU dédié = VRAM − 1 Go, Apple Silicon = 70 %, Smartphone = 60 %.",
+        "Meilleurs compromis 2026 : 8 Go pour 7B–8B, 12–16 Go pour 14B, 24 Go VRAM ou Mac 36 Go+ pour 32B."
+      ],
+      "de": [
+        "Speicherkapazität (GB) bestimmt, welche Modelle laden; Bandbreite (GB/s) bestimmt die tok/s-Geschwindigkeit.",
+        "OS-Reserve stets abziehen: Dedizierte GPU = VRAM − 1 GB, Apple Silicon = 70 %, Smartphone = 60 %.",
+        "Beste Preis-Leistung 2026: 8 GB für 7B–8B, 12–16 GB für 14B, 24 GB VRAM oder Mac 36 GB+ für 32B."
+      ],
+      "pt": [
+        "A capacidade (GB) define quais modelos cabem; a largura de banda (GB/s) define a velocidade em tok/s.",
+        "Desconte sempre a margem do SO: GPU dedicada = VRAM − 1 GB, Apple Silicon = 70%, Smartphone = 60%.",
+        "Melhores faixas em 2026: 8GB para 7B–8B, 12–16GB para 14B e 24GB VRAM ou Mac 36GB+ para 32B."
+      ],
+      "it": [
+        "La capacità (GB) decide quali modelli puoi caricare; la banda (GB/s) decide la velocità tok/s.",
+        "Sottrai sempre il margine OS: GPU dedicata = VRAM − 1 GB, Apple Silicon = 70%, Smartphone = 60%.",
+        "Migliori fasce 2026: 8GB per 7B–8B, 12–16GB per 14B, 24GB VRAM o Mac 36GB+ per 32B."
+      ]
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "1. The Two Numbers That Actually Matter: Usable Memory & Bandwidth",
+          "ko": "1. 로컬 AI 성능을 결정하는 단 두 가지 숫자: 가용 메모리와 대역폭",
+          "ja": "1. ローカルAIを決める2大指標：安全メモリ容量とメモリ帯域幅",
+          "es": "1. Las Dos Cifras Que Importan: Memoria Útil y Ancho de Banda",
+          "hi": "1. दो सबसे महत्वपूर्ण संख्याएँ: उपलब्ध मेमोरी और बैंडविड्थ",
+          "ar": "1. الرقمان اللذان يحددان الأداء فعلياً: الذاكرة المتاحة وعرض النطاق",
+          "fr": "1. Les deux chiffres clés : mémoire utile et bande passante",
+          "de": "1. Die zwei entscheidenden Kennzahlen: Nutzbarer Speicher & Bandbreite",
+          "pt": "1. Os Dois Números Que Importam: Memória Útil e Largura de Banda",
+          "it": "1. I Due Numeri Decisivi: Memoria Utile e Banda Passante"
+        },
+        "paragraphs": {
+          "en": [
+            "Every time an AI assistant writes a single token (roughly three-quarters of a word), your GPU has to read the entire active model weights from memory once. That makes local LLM chat strictly memory-bandwidth bound rather than CPU bound.",
+            "For example, an RTX 4060 (272 GB/s) reading a 4.9 GB Q4_K_M 8B model achieves ~40+ tok/s — faster than any human can read. Meanwhile, a MacBook Air M4 (120 GB/s) runs the exact same model quietly at ~18–20 tok/s while sipping a fraction of the power."
+          ],
+          "ko": [
+            "언어 모델(LLM)이 글자(토큰) 1개를 생성할 때마다 GPU는 모델 전체 가중치 파일을 메모리에서 한 번씩 읽어 들여야 합니다. 그래서 로컬 AI 체감 속도는 CPU 클럭보다 메모리 대역폭(GB/s)에 절대적으로 비례합니다.",
+            "예를 들어 RTX 4060(272 GB/s)으로 4.9GB 크기 8B(Q4_K_M) 모델을 돌리면 초당 40토큰 이상으로 사람이 읽는 속도보다 훨씬 빠르게 출력됩니다. MacBook Air M4(120 GB/s)도 저발열·무소음으로 초당 18~20토큰의 쾌적한 대화를 유지합니다."
+          ],
+          "ja": [
+            "LLMが1トークンを生成するたび、GPUはモデルの重み全体をメモリから読み出します。そのため生成速度はCPU性能よりもメモリ帯域幅（GB/s）に大きく左右されます。",
+            "例えば4.9GBの8Bモデル（Q4_K_M）なら、RTX 4060（272 GB/s）では毎秒40トークン超、MacBook Air M4（120 GB/s）でも静音のまま毎秒18〜20トークンで快適に動作します。"
+          ],
+          "es": [
+            "Cada token que genera un LLM requiere leer los pesos activos del modelo desde la memoria. Por eso la velocidad depende principalmente del ancho de banda (GB/s) y no del procesador CPU.",
+            "Una RTX 4060 (272 GB/s) leyendo un modelo 8B de 4.9 GB supera los 40 tok/s, mientras un MacBook Air M4 (120 GB/s) ofrece 18–20 tok/s silenciosos y fluidos."
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "2. Tier-by-Tier Memory Breakdown (8GB → 12GB → 16GB → 24GB+)",
+          "ko": "2. 메모리 용량별 실전 티어 정리 (8GB → 12GB → 16GB → 24GB+)",
+          "ja": "2. メモリ容量別・実用ティア比較（8GB → 12GB → 16GB → 24GB+）",
+          "es": "2. Qué Puedes Correr por Cada Nivel de Memoria (8GB → 24GB+)",
+          "hi": "2. मेमोरी स्तर के अनुसार मॉडल क्षमता (8GB → 12GB → 16GB → 24GB+)",
+          "ar": "2. مقارنة مستويات الذاكرة (8GB → 12GB → 16GB → 24GB+)",
+          "fr": "2. Guide par palier mémoire (8 Go → 12 Go → 16 Go → 24 Go+)",
+          "de": "2. Speicherklassen im Praxis-Check (8 GB → 12 GB → 16 GB → 24 GB+)",
+          "pt": "2. O Que Roda em Cada Faixa de Memória (8GB → 12GB → 16GB → 24GB+)",
+          "it": "2. Fasce di Memoria a Confronto (8GB → 12GB → 16GB → 24GB+)"
+        },
+        "paragraphs": {
+          "en": [
+            "8GB VRAM / 16GB Apple Silicon: The reliable entry tier for Llama 3.1 8B, Qwen 2.5 7B, EXAONE 3.5 7.8B, Qwen 2.5 Coder 7B, Whisper Large v3 Turbo, and SDXL 1.0.",
+            "12GB–16GB VRAM / 24GB Apple Silicon: Unlocks 14B reasoning models like DeepSeek-R1-Distill 14B, Phi-4 14B, Qwen 2.5 Coder 14B, Codestral 22B (on 16GB), and FLUX.1 Schnell/Dev.",
+            "24GB VRAM (RTX 3090/4090) or 36GB–64GB+ Mac: Enters true subscription-replacement territory with Qwen 2.5 32B and Qwen 2.5 Coder 32B running completely offline at ChatGPT-4o / Claude 3.5 Sonnet coding quality."
+          ],
+          "ko": [
+            "8GB VRAM / 맥 16GB: Llama 3.1 8B, Qwen 2.5 7B, EXAONE 3.5 7.8B(한국어 1순위), Qwen 2.5 Coder 7B, Whisper 녹취, SDXL 이미지 생성의 탄탄한 입문 구간입니다.",
+            "12GB~16GB VRAM / 맥 24GB: DeepSeek-R1-Distill 14B 추론 모델, Phi-4 14B, Qwen 2.5 Coder 14B, FLUX.1 이미지 생성이 쾌적하게 열립니다.",
+            "24GB VRAM(RTX 3090/4090) / 맥 36GB~64GB+: Qwen 2.5 32B와 Qwen 2.5 Coder 32B를 오프라인으로 실행해 월 $20 클라우드 구독을 실질적으로 대체할 수 있습니다."
+          ],
+          "ja": [
+            "8GB VRAM / Mac 16GB：Qwen 2.5 7B、Llama 3.1 8B、Qwen 2.5 Coder 7B、Whisper文字起こしの快適な入門帯です。",
+            "12GB〜16GB VRAM / Mac 24GB：DeepSeek-R1 14B、Phi-4 14B、Coder 14B、FLUX.1画像生成が実用レベルになります。",
+            "24GB VRAM / Mac 36GB+：Qwen 2.5 32B・Coder 32Bにより月額$20クラウドAIの代替も現実的です。"
+          ],
+          "es": [
+            "8GB VRAM / Mac 16GB: Nivel sólido para Qwen 2.5 7B, Llama 3.1 8B, Coder 7B, Whisper y SDXL.",
+            "12GB–16GB VRAM / Mac 24GB: Desbloquea DeepSeek-R1 14B, Phi-4 14B, Coder 14B y FLUX.1.",
+            "24GB VRAM / Mac 36GB+: Permite Qwen 2.5 32B y Coder 32B offline compitiendo con suscripciones pagas."
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "3. Why Quantization Floor Q4_K_M Protects You From Broken AI",
+          "ko": "3. 왜 최소 양자화 기준을 Q4_K_M으로 지켜야 할까?",
+          "ja": "3. 量子化の下限をQ4_K_Mにすべき理由",
+          "es": "3. Por Qué el Mínimo Q4_K_M Evita Respuestas Rotas",
+          "hi": "3. Q4_K_M क्वांटाइजेशन को न्यूनतम मानक क्यों रखें",
+          "ar": "3. لماذا يحميك معيار التكميم Q4_K_M من الأخطاء الفادحة",
+          "fr": "3. Pourquoi le seuil Q4_K_M évite les modèles dégradés",
+          "de": "3. Warum mindestens Q4_K_M vor Halluzinationen schützt",
+          "pt": "3. Por Que o Piso Q4_K_M Evita Alucinações Graves",
+          "it": "3. Perché la Soglia Q4_K_M Evita Risposte Degradate"
+        },
+        "paragraphs": {
+          "en": [
+            "Compressing a huge 32B model down to 2-bit (Q2_K) to cram it into 8GB VRAM usually performs WORSE than running a clean 8B model at Q4_K_M. Aggressive 2-bit/3-bit quantization introduces repetition loops, broken JSON/code syntax, and awkward multilingual phrasing.",
+            "AIFitCheck enforces Q4_K_M or higher as the baseline recommendation across every category so your first local AI experience feels sharp, accurate, and dependable."
+          ],
+          "ko": [
+            "큰 모델을 8GB GPU에 억지로 우겨넣으려고 2비트(Q2_K)까지 과도하게 압축하면, 오히려 깔끔한 8B(Q4_K_M) 모델보다 한국어 문장력과 코드 정확도가 크게 떨어집니다.",
+            "AIFitCheck는 모든 추천 모델에 Q4_K_M 이상을 기본 하한선으로 적용해 환각과 문장 깨짐을 방지합니다."
+          ],
+          "ja": [
+            "大型モデルを無理やり2bit（Q2_K）まで圧縮すると、日本語の破綻やコード構文エラーが急増します。それよりもQ4_K_Mの7B〜14Bの方が実用性は遥かに高いです。"
+          ],
+          "es": [
+            "Comprimir un modelo grande a 2 bits (Q2_K) suele rendir peor que un modelo 8B limpio en Q4_K_M, generando bucles y errores de código. Por eso AIFitCheck exige Q4_K_M como mínimo."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "lm-studio-vs-ollama-beginner-guide",
+    "publishedAt": "2026-12-07",
+    "updatedAt": "2026-12-08",
+    "readMinutes": 5,
+    "badge": {
+      "en": "Software Comparison",
+      "ko": "도구 비교 가이드",
+      "ja": "ツール比較ガイド",
+      "es": "Comparativa de Apps",
+      "hi": "सॉफ़्टवेयर तुलना",
+      "ar": "مقارنة الأدوات",
+      "fr": "Comparatif Logiciels",
+      "de": "Software-Vergleich",
+      "pt": "Comparativo de Apps",
+      "it": "Confronto Software"
+    },
+    "title": {
+      "en": "LM Studio vs. Ollama vs. PocketPal AI: Which Free Local AI App Should You Choose?",
+      "ko": "LM Studio vs Ollama vs PocketPal AI: 초보자·개발자·모바일별 최고의 로컬 AI 앱 비교",
+      "ja": "LM Studio vs Ollama vs PocketPal AI：初心者・開発者・スマホ別の最適な選び方",
+      "es": "LM Studio vs. Ollama vs. PocketPal AI: ¿Qué App Gratuita de IA Local Elegir?",
+      "hi": "LM Studio बनाम Ollama बनाम PocketPal AI: आपके लिए कौन-सा मुफ्त लोकल AI ऐप सबसे अच्छा है?",
+      "ar": "LM Studio مقابل Ollama مقابل PocketPal AI: أي تطبيق ذكاء محلي مجاني تختار؟",
+      "fr": "LM Studio vs Ollama vs PocketPal AI : Quelle App d'IA Locale Choisir ?",
+      "de": "LM Studio vs. Ollama vs. PocketPal AI: Welche kostenlose KI-App passt zu Ihnen?",
+      "pt": "LM Studio vs. Ollama vs. PocketPal AI: Qual App Gratuito de IA Local Escolher?",
+      "it": "LM Studio vs Ollama vs PocketPal AI: Quale App Gratuita di IA Locale Scegliere?"
+    },
+    "summary": {
+      "en": "Compare visual ease of use, Apple MLX & Windows Vulkan support, VS Code integration, and offline smartphone apps in 5 minutes.",
+      "ko": "클릭만으로 끝내는 LM Studio, 개발자 자동화 최강 Ollama, 스마트폰 무료 오픈소스 PocketPal AI의 장단점과 공식 설치 경로를 5분 만에 정리합니다.",
+      "ja": "GUIで直感的なLM Studio、開発・CLI連携のOllama、スマホ無料のPocketPal AIを初心者向けにわかりやすく比較します。",
+      "es": "Compara facilidad visual, soporte Apple MLX/Vulkan, integración con VS Code y apps móviles 100% gratuitas en 5 minutos.",
+      "hi": "GUI आसानी, Apple MLX / Windows Vulkan सपोर्ट, VS Code इंटीग्रेशन और ऑफ़लाइन स्मार्टफोन ऐप्स की 5 मिनट में तुलना।",
+      "ar": "قارن بين سهولة الواجهة، دعم Apple MLX وVulkan، التكامل مع VS Code وتطبيقات الهواتف دون إنترنت.",
+      "fr": "Comparez l'interface visuelle, le support Apple MLX / Vulkan, l'intégration VS Code et les apps mobiles hors ligne.",
+      "de": "Vergleichen Sie Benutzerfreundlichkeit, Apple MLX/Vulkan, VS-Code-Integration und kostenlose Offline-Smartphone-Apps.",
+      "pt": "Compare facilidade visual, suporte Apple MLX/Vulkan, integração com VS Code e apps móveis offline gratuitos.",
+      "it": "Confronta semplicità grafica, supporto Apple MLX/Vulkan, integrazione VS Code e app mobile offline."
+    },
+    "keyTakeaways": {
+      "en": [
+        "Pick LM Studio (lmstudio.ai) if you want a clean ChatGPT-like visual app with instant model search, PDF drag-and-drop, and built-in Apple MLX + Windows Vulkan support.",
+        "Pick Ollama (ollama.com) if you prefer 1-line terminal commands (`ollama run qwen2.5:7b`), VS Code Continue autocomplete, or background local API servers.",
+        "Pick PocketPal AI (iOS/Android) for 100% free, open-source, zero-subscription offline AI on your smartphone."
+      ],
+      "ko": [
+        "초보자·일반 직장인은 ChatGPT처럼 클릭만으로 PDF 요약·채팅이 가능한 LM Studio(lmstudio.ai)가 가장 쉽습니다.",
+        "개발자·VS Code 코딩 자동완성(Continue)·자동화 서버가 필요하다면 1줄 명령어의 Ollama(ollama.com)가 최고입니다.",
+        "아이폰·안드로이드 오프라인 AI는 사기 구독 없는 100% 무료 오픈소스 PocketPal AI를 추천합니다."
+      ],
+      "ja": [
+        "初心者・一般利用は直感的なGUIとApple MLX対応のLM Studio（lmstudio.ai）が最も簡単です。",
+        "開発者・VS Code連携・API運用には1行コマンドのOllama（ollama.com）が最適です。",
+        "スマホのオフラインAIは完全無料オープンソースのPocketPal AIが安心です。"
+      ],
+      "es": [
+        "Elige LM Studio (lmstudio.ai) si buscas una interfaz visual tipo ChatGPT con búsqueda integrada de modelos y soporte Vulkan/MLX.",
+        "Elige Ollama (ollama.com) para comandos rápidos en terminal, autocompletado en VS Code y API local.",
+        "Elige PocketPal AI en iOS/Android para IA offline 100% gratis y sin suscripciones."
+      ]
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "1. LM Studio — Best for Beginners, PDF Chat & AMD/Intel Vulkan",
+          "ko": "1. LM Studio — 입문자 · PDF 문서 요약 · AMD/Intel 윈도우 최강",
+          "ja": "1. LM Studio — 初心者・PDF要約・Mac MLXに最適",
+          "es": "1. LM Studio — La Mejor Opción Visual para Principiantes"
+        },
+        "paragraphs": {
+          "en": [
+            "LM Studio removes every barrier to local AI: search models directly inside the app, see automatic hardware fit indicators, drag-and-drop PDFs into chat, and switch cleanly between CUDA, Apple MLX, and Windows Vulkan.",
+            "It is ideal for journalists, students, researchers, and office workers who never want to open a command prompt."
+          ],
+          "ko": [
+            "LM Studio는 터미널을 한 번도 열어본 적 없는 초보자도 3분 안에 로컬 AI를 쓸 수 있게 해줍니다. 앱 내 검색창에서 EXAONE·Qwen을 바로 받고 PDF를 끌어다 놓아 요약할 수 있으며, Apple MLX와 윈도우 Vulkan(AMD/Intel) 지원도 뛰어납니다."
+          ],
+          "ja": [
+            "LM Studioはコマンド不要でモデル検索・ダウンロード・PDF要約まで完結します。Apple Silicon向けのMLX最適化も標準サポートしておりMacユーザーに特に人気です。"
+          ],
+          "es": [
+            "LM Studio elimina cualquier barrera técnica: busca modelos dentro de la app, arrastra PDFs al chat y aprovecha CUDA, Apple MLX o Vulkan sin usar consola."
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "2. Ollama — Best for Developers, VS Code & Automation",
+          "ko": "2. Ollama — 개발자 · VS Code 코딩 자동완성 · 백그라운드 API",
+          "ja": "2. Ollama — 開発者・VS Code補完・ローカルAPI向け",
+          "es": "2. Ollama — Ideal para Programadores y VS Code"
+        },
+        "paragraphs": {
+          "en": [
+            "Ollama runs silently as a lightweight background engine exposing an OpenAI-compatible local endpoint at http://localhost:11434. Running `ollama run qwen2.5-coder:7b` downloads and starts chatting in a single line.",
+            "Pair Ollama with the free VS Code Continue extension or Open WebUI to build a completely private, zero-cost coding and team knowledge assistant."
+          ],
+          "ko": [
+            "Ollama는 `ollama run qwen2.5-coder:7b` 한 줄로 모델 다운로드와 실행을 끝내는 개발자 표준 엔진입니다. VS Code의 무료 Continue 확장이나 Open WebUI와 연결하면 사내 코드 유출 0% 로컬 코딩 환경이 완성됩니다."
+          ],
+          "ja": [
+            "Ollamaは `ollama run qwen2.5-coder:7b` の1行で起動でき、VS CodeのContinue拡張やOpen WebUIと組み合わせることで完全プライベートな開発環境を構築できます。"
+          ],
+          "es": [
+            "Ollama expone una API local ligera compatible con OpenAI y se integra en minutos con VS Code (extensión Continue) para programar sin enviar código a la nube."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "anti-scam-local-ai-security-guide",
+    "publishedAt": "2026-12-07",
+    "updatedAt": "2026-12-08",
+    "readMinutes": 5,
+    "badge": {
+      "en": "Cybersecurity & Anti-Scam",
+      "ko": "보안 · 사기 예방 가이드",
+      "ja": "セキュリティ・詐欺対策",
+      "es": "Seguridad Anti-Estafa",
+      "hi": "साइबर सुरक्षा और एंटी-स्कैम",
+      "ar": "الأمن السيبراني ومكافحة الاحتيال",
+      "fr": "Cybersécurité & Anti-Arnaque",
+      "de": "Sicherheit & Anti-Scam",
+      "pt": "Segurança e Anti-Golpe",
+      "it": "Sicurezza e Anti-Truffa"
+    },
+    "title": {
+      "en": "How to Spot Fake Local AI Malware Ads, ClickFix Traps & Scam Mobile Wrapper Apps",
+      "ko": "가짜 로컬 AI 검색 광고 악성코드 · ClickFix 사기 · 주간 결제 스캠 앱 구별 완벽 가이드",
+      "ja": "偽ローカルAI検索広告マルウェア・ClickFix罠・高額詐欺アプリを見抜く方法",
+      "es": "Cómo Detectar Anuncios Falsos con Malware, Trampas ClickFix y Apps Móviles Estafa",
+      "hi": "नकली Local AI मालवेयर विज्ञापनों, ClickFix जाल और स्कैम मोबाइल ऐप्स की पहचान कैसे करें",
+      "ar": "كيف تكتشف إعلانات الذكاء الاصطناعي المزيفة وهجمات ClickFix والتطبيقات الاحتيالية",
+      "fr": "Comment Repérer les Fausses Pubs Malware IA, Pièges ClickFix et Apps Arnaques",
+      "de": "Gefälschte KI-Malware-Anzeigen, ClickFix-Fallen & Abo-Abzock-Apps sicher erkennen",
+      "pt": "Como Identificar Anúncios Falsos com Malware, Golpes ClickFix e Apps Fraudulentos",
+      "it": "Come Riconoscere Annunci IA Falsi con Malware, Trappole ClickFix e App Truffa"
+    },
+    "summary": {
+      "en": "Three real-world attack patterns targeting AI beginners in 2026 — and the 10-second verification habit that keeps your PC, wallet, and phone safe.",
+      "ko": "2026년 로컬 AI 입문자를 노리는 3가지 대표 해킹·사기 수법(스폰서 사칭 광고, 원격 실행 PowerShell ClickFix, 앱스토어 주간 구독 사기)과 10초 검증 습관을 공개합니다.",
+      "ja": "ローカルAI初心者を狙う偽広告・ClickFixコマンド罠・週額課金詐欺アプリの3大リスクと安全な確認手順を解説します。",
+      "es": "Conoce las 3 estafas más comunes contra principiantes de IA local y el hábito de 10 segundos para mantener seguros tu PC y tu teléfono.",
+      "hi": "2026 में लोकल AI उपयोगकर्ताओं को निशाना बनाने वाले 3 प्रमुख मालवेयर और स्कैम पैटर्न से बचने के आसान नियम।",
+      "ar": "تعرّف على أبرز 3 أساليب احتيال تستهدف مبتدئي الذكاء المحلي في 2026 وكيفية حماية جهازك في 10 ثوانٍ.",
+      "fr": "Trois attaques réelles visant les débutants en IA locale et les réflexes simples pour protéger votre PC et smartphone.",
+      "de": "Drei reale Angriffsmuster gegen KI-Einsteiger 2026 und der 10-Sekunden-Sicherheitscheck vor jedem Download.",
+      "pt": "Três golpes reais que miram iniciantes em IA local e o hábito de 10 segundos para proteger seu PC e celular.",
+      "it": "Tre attacchi reali rivolti ai principianti di IA locale e le regole rapide per proteggere PC e smartphone."
+    },
+    "keyTakeaways": {
+      "en": [
+        "Never click 'Sponsored' top search ads for free open-source tools like LM Studio, Ollama, ComfyUI, or Whisper.",
+        "Never paste PowerShell/Terminal commands containing `curl | sh`, `iwr`, `Invoke-WebRequest`, `iex`, or Base64 strings — this is the notorious ClickFix malware attack.",
+        "Genuine offline mobile AI tools like PocketPal AI and Draw Things do NOT force $9.99/week subscriptions."
+      ],
+      "ko": [
+        "LM Studio·Ollama·ComfyUI·Whisper 같은 무료 오픈소스 도구를 검색할 때 최상단 [스폰서/광고] 링크는 절대 누르지 마세요.",
+        "PowerShell/터미널에 `curl`, `iwr`, `iex`, Base64 문자열이 포함된 명령어를 붙여넣으라고 요구하면 100% ClickFix 악성코드 공격입니다.",
+        "PocketPal AI·Draw Things 등 검증된 모바일 오프라인 AI는 주간 1만 원대 강제 구독 결제를 요구하지 않습니다."
+      ],
+      "ja": [
+        "LM Studio・Ollama・ComfyUI・Whisperなどの無料ツールは、検索最上部の「スポンサー広告」から絶対に落とさないでください。",
+        "`curl`・`iwr`・`iex`・Base64を含むコマンドを貼り付けさせるのはClickFix攻撃の典型です。",
+        "本物の無料オフラインスマホAI（PocketPal AI等）は高額な週額課金を強制しません。"
+      ],
+      "es": [
+        "Nunca hagas clic en anuncios patrocinados para descargar herramientas gratuitas como LM Studio, Ollama o ComfyUI.",
+        "Jamás ejecutes comandos con `curl`, `iwr`, `iex` o cadenas Base64 (ataque ClickFix).",
+        "Apps oficiales como PocketPal AI y Draw Things no cobran suscripciones semanales abusivas."
+      ]
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "1. Malvertising Clones & ClickFix PowerShell Traps",
+          "ko": "1. 구글 사칭 광고 & ClickFix 원격 실행 명령어 함정",
+          "ja": "1. 偽検索広告とClickFixコマンド実行の罠",
+          "es": "1. Anuncios Clonados y Trampas ClickFix en PowerShell"
+        },
+        "paragraphs": {
+          "en": [
+            "Security researchers regularly uncover lookalike domains such as 'lm-studio-pro.org' or 'ollama-windows-free.com' buying top Google Ads to drop credential-stealing trojans.",
+            "Similarly, ClickFix scams trick users into pasting hidden `iwr ... | iex` PowerShell commands. That is why AIFitCheck's optional Deep Scan command is strictly short, transparent, read-only text that only copies hardware info to your local clipboard with ZERO network calls."
+          ],
+          "ko": [
+            "보안 업계에서는 `lm-studio-pro`, `ollama-free-download` 같은 유사 도메인으로 검색 광고를 집행해 브라우저 비밀번호와 지갑을 탈취하는 사례가 계속 보고되고 있습니다.",
+            "AIFitCheck의 선택형 딥스캔 명령어가 `curl`·`iwr`·`iex`·Base64 없이 100% 읽기 전용 텍스트만 클립보드에 복사하도록 설계된 이유도 바로 ClickFix 악성코드와 완전히 구분되는 투명한 보안 기준을 지키기 위함입니다."
+          ],
+          "ja": [
+            "偽ドメインの検索広告や、`iwr ... | iex` を実行させるClickFix攻撃が急増しています。AIFitCheckのディープスキャンコマンドは通信や難読化を一切含まない完全読み取り専用に限定しています。"
+          ],
+          "es": [
+            "Dominios falsos en anuncios patrocinados distribuyen ladrones de contraseñas, y los ataques ClickFix ocultan descargas con `iwr | iex`. Por eso el Deep Scan de AIFitCheck es 100% de solo lectura y sin red."
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "slug": "hybrid-local-cloud-ai-privacy-workflow",
+    "publishedAt": "2026-12-07",
+    "updatedAt": "2026-12-08",
+    "readMinutes": 5,
+    "badge": {
+      "en": "Privacy & Productivity",
+      "ko": "프라이버시 · 생산성 전략",
+      "ja": "プライバシー・生産性",
+      "es": "Privacidad y Productividad",
+      "hi": "गोपनीयता और उत्पादकता",
+      "ar": "الخصوصية والإنتاجية",
+      "fr": "Confidentialité & Productivité",
+      "de": "Datenschutz & Produktivität",
+      "pt": "Privacidade e Produtividade",
+      "it": "Privacy e Produttività"
+    },
+    "title": {
+      "en": "The $0/mo Hybrid AI Workflow: Keeping Private Files Local While Using Free Cloud AI Safely",
+      "ko": "월 0원 하이브리드 AI 실전 워크플로우: 기밀은 로컬 AI로, 최신 검색·공부는 무료 클라우드로",
+      "ja": "月額0円のハイブリッドAI仕事術：機密はローカルAI、最新調査は無料クラウドで安全に使い分け",
+      "es": "Flujo Híbrido de $0/mes: Archivos Privados en IA Local + Cloud AI Gratis con Seguridad",
+      "hi": "$0/माह हाइब्रिड AI वर्कफ़्लो: निजी फाइलें लोकल रखें और मुफ्त Cloud AI सुरक्षित उपयोग करें",
+      "ar": "سير العمل الهجين بـ $0 شهرياً: ملفاتك الخاصة محلياً والبحث المباشر عبر Cloud AI المجاني",
+      "fr": "Workflow Hybride à 0 $/mois : Garder vos Fichiers Privés en Local + Cloud AI Gratuit",
+      "de": "Der 0-€-Hybrid-KI-Workflow: Vertrauliches lokal verarbeiten & kostenlose Cloud-KI sicher nutzen",
+      "pt": "Fluxo Híbrido de $0/mês: Arquivos Privados na IA Local + Cloud AI Grátis com Segurança",
+      "it": "Workflow Ibrido a 0 €/mese: File Privati in Locale + Cloud AI Gratis in Sicurezza"
+    },
+    "summary": {
+      "en": "You do not have to choose exclusively between Local AI and Cloud AI. Learn the practical 2-tier split that maximizes intelligence, privacy, and $0 monthly cost.",
+      "ko": "로컬 AI와 클라우드 AI 중 하나만 고를 필요가 없습니다. 기밀 보호와 최상위 지능, 월 구독료 0원을 동시에 잡는 2단계 하이브리드 실전 조합을 소개합니다.",
+      "ja": "ローカルAIかクラウドAIかの二択ではありません。機密保護・最高品質・月額0円を両立する賢いハイブリッド運用を紹介します。",
+      "es": "No tienes que elegir solo uno: combina IA local privada con el combo Cloud gratuito para máxima inteligencia por $0/mes.",
+      "hi": "लोकल AI और क्लाउड AI के बीच चुनने की ज़रूरत नहीं — दोनों को मिलाकर ज़ीरो लागत और अधिकतम प्राइवेसी पाएं।",
+      "ar": "لا داعي للاختيار بين الذكاء المحلي أو السحابي فقط — اجمع بينهما بذكاء لأعلى خصوصية وتكلفة $0 شهرياً.",
+      "fr": "Inutile de choisir un seul camp : combinez IA locale privée et Cloud AI gratuit pour un coût mensuel de 0 $.",
+      "de": "Sie müssen sich nicht für eine Seite entscheiden: So kombinieren Sie DSGVO-sichere lokale KI mit kostenloser Cloud-KI.",
+      "pt": "Não precisa escolher apenas um: combine IA local privada com o combo Cloud gratuito por $0/mês.",
+      "it": "Non devi scegliere un solo approccio: combina IA locale privata e Cloud AI gratuita a costo zero."
+    },
+    "keyTakeaways": {
+      "en": [
+        "Tier 1 (Local AI, 100% Offline): Confidential contracts, meeting audio (Whisper), private journals, proprietary source code, and flight/travel notes.",
+        "Tier 2 (Free Cloud AI with Opt-Out ON): Live news & citations (Perplexity), non-confidential 50-PDF study (NotebookLM), and complex public brainstorming (ChatGPT Free / Claude Free).",
+        "Always flip each cloud service's 10-second AI training opt-out switch before entering daily work drafts."
+      ],
+      "ko": [
+        "1단계(로컬 AI · 100% 오프라인): 사내 계약서·회의 녹음(Whisper)·개인 일기·비공개 소스코드·비행기 오프라인 메모.",
+        "2단계(무료 클라우드 AI · 학습 끄기 적용): 최신 팩트체크(Perplexity)·전공 PDF 공부(NotebookLM)·일반 아이디어 브레인스토밍(ChatGPT/Claude 무료).",
+        "클라우드 서비스 사용 전에는 반드시 '모델 학습 끄기(Opt-Out)' 10초 설정을 켜두세요."
+      ],
+      "ja": [
+        "第1層（ローカルAI・完全オフライン）：社外秘資料、会議文字起こし（Whisper）、機密ソースコード、機内メモ。",
+        "第2層（無料クラウドAI・学習オフ設定済）：最新出典調査（Perplexity）、一般資料PDF学習（NotebookLM）、アイデア出し（ChatGPT/Claude無料版）。"
+      ],
+      "es": [
+        "Nivel 1 (IA Local 100% offline): contratos privados, audios con Whisper, diarios personales y código propio.",
+        "Nivel 2 (Cloud AI Gratis con Opt-Out): búsqueda en vivo (Perplexity), estudio de 50 PDFs (NotebookLM) y redacción general (ChatGPT/Claude Free)."
+      ]
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "1. The Privacy Traffic-Light Rule",
+          "ko": "1. 3초 만에 판단하는 프라이버시 신호등 원칙",
+          "ja": "1. 3秒で判断できるプライバシー信号機ルール",
+          "es": "1. La Regla del Semáforo de Privacidad"
+        },
+        "paragraphs": {
+          "en": [
+            "Red Data (Passwords, client contracts, medical records, unreleased source code) stays 100% on Local AI inside LM Studio, Ollama, or Whisper with Wi-Fi optional.",
+            "Yellow Data (Anonymized drafts, general outlines) can use Cloud AI only AFTER turning OFF model training in Settings → Data Controls / Privacy.",
+            "Green Data (Public research, textbook concepts, travel planning) runs fastest on Free Cloud AIs like Perplexity, NotebookLM, ChatGPT Free, and Claude Free."
+          ],
+          "ko": [
+            "🔴 빨간불 데이터(고객 개인정보, 계약서, 미공개 소스코드, 의료·재무 기록)는 인터넷이 끊겨도 작동하는 로컬 AI(LM Studio·Ollama·Whisper)에서만 처리합니다.",
+            "🟡 노란불 데이터(익명화한 초안·일반 기획서)는 클라우드 설정에서 '모델 학습 끄기'를 적용한 뒤 활용합니다.",
+            "🟢 초록불 데이터(공개 논문, 자격증 공부, 여행 계획, 최신 뉴스 조사)는 Perplexity·NotebookLM·ChatGPT/Claude 무료 티어에서 가장 빠르고 정확하게 해결하세요."
+          ],
+          "ja": [
+            "🔴 機密データ（個人情報・契約書・社内コード）はローカルAI限定、🟡 匿名化下書きは学習オプトアウト済みクラウド、🟢 公開リサーチは無料クラウドAIという3層分けが最も安全で効率的です。"
+          ],
+          "es": [
+            "🔴 Datos sensibles (contratos, contraseñas, código propio) van solo a IA local. 🟡 Borradores anónimos van a Cloud solo tras desactivar el entrenamiento. 🟢 Estudio y búsqueda pública aprovechan el Combo Cloud 100% gratis."
+          ]
+        }
+      }
+    ]
+  }
+]

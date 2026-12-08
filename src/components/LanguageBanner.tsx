@@ -6,6 +6,11 @@ import { usePathname } from 'next/navigation';
 import { Globe, X } from 'lucide-react';
 import type { Locale } from '@/types/schema';
 import { LOCALE_META } from '@/lib/site-config';
+import {
+  getSavedUserLocale,
+  resolvePreferredLocale,
+  saveUserPreferredLocale,
+} from '@/lib/geo-locale';
 
 interface LanguageBannerProps {
   currentLocale: Locale;
@@ -21,38 +26,53 @@ const BANNER_COPY: Record<
     dismiss: 'Dismiss language suggestion',
   },
   ko: {
-    message: '브라우저 언어가 한국어입니다. 한국어 페이지로 보시겠어요?',
+    message: '접속 지역/브라우저 설정에 맞춰 한국어로 보시겠어요?',
     button: '한국어로 보기',
     dismiss: '언어 안내 닫기',
   },
   ja: {
-    message: 'ブラウザの言語設定に合わせて日本語版をご覧になりますか？',
+    message: '地域・ブラウザ設定に合わせて日本語版をご覧になりますか？',
     button: '日本語に切り替え',
     dismiss: '言語バナーを閉じる',
   },
   es: {
-    message: '¿Prefieres ver AIFitCheck en español?',
+    message: '¿Prefieres ver AIFitCheck en español según tu región?',
     button: 'Cambiar a Español',
     dismiss: 'Cerrar sugerencia de idioma',
   },
+  hi: {
+    message: 'क्या आप अपने क्षेत्र के अनुसार AIFitCheck को हिन्दी में देखना चाहते हैं?',
+    button: 'हिन्दी में देखें',
+    dismiss: 'भाषा सुझाव बंद करें',
+  },
+  ar: {
+    message: 'هل تفضّل عرض AIFitCheck باللغة العربية حسب منطقتك؟',
+    button: 'التبديل إلى العربية',
+    dismiss: 'إغلاق اقتراح اللغة',
+  },
+  fr: {
+    message: 'Souhaitez-vous afficher AIFitCheck en français selon votre région ?',
+    button: 'Passer en Français',
+    dismiss: 'Fermer la suggestion de langue',
+  },
+  de: {
+    message: 'Möchten Sie AIFitCheck passend zu Ihrer Region auf Deutsch anzeigen?',
+    button: 'Auf Deutsch wechseln',
+    dismiss: 'Sprachhinweis schließen',
+  },
+  pt: {
+    message: 'Prefere visualizar o AIFitCheck em português para sua região?',
+    button: 'Mudar para Português',
+    dismiss: 'Fechar sugestão de idioma',
+  },
+  it: {
+    message: 'Preferisci visualizzare AIFitCheck in italiano per la tua regione?',
+    button: 'Passa a Italiano',
+    dismiss: 'Chiudi suggerimento lingua',
+  },
 };
 
-function detectPreferredLocale(): Locale | null {
-  if (typeof navigator === 'undefined') return null;
-  const candidates =
-    navigator.languages && navigator.languages.length > 0
-      ? navigator.languages
-      : [navigator.language];
-
-  for (const raw of candidates) {
-    if (!raw) continue;
-    const prefix = raw.toLowerCase().split('-')[0];
-    if (prefix === 'ko' || prefix === 'ja' || prefix === 'es' || prefix === 'en') {
-      return prefix;
-    }
-  }
-  return null;
-}
+const LOCALE_PATH_REGEX = /^\/(en|ko|ja|es|hi|ar|fr|de|pt|it)(\/|$)/;
 
 export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
   const pathname = usePathname() || `/${currentLocale}/`;
@@ -65,13 +85,25 @@ export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
         return;
       }
     } catch {
-      // Ignore storage access errors
+      // Ignore storage restrictions
     }
 
-    const detected = detectPreferredLocale();
-    if (detected && detected !== currentLocale) {
-      setSuggestedLocale(detected);
+    // If the user explicitly selected a language, do not nag them
+    if (getSavedUserLocale() === currentLocale) {
+      return;
     }
+
+    let active = true;
+    void resolvePreferredLocale().then((resolved) => {
+      if (!active) return;
+      if (resolved.locale && resolved.locale !== currentLocale) {
+        setSuggestedLocale(resolved.locale);
+      }
+    });
+
+    return () => {
+      active = false;
+    };
   }, [currentLocale]);
 
   if (!suggestedLocale || dismissed) {
@@ -79,7 +111,7 @@ export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
   }
 
   const copy = BANNER_COPY[suggestedLocale];
-  const restPath = pathname.replace(/^\/(en|ko|ja|es)(\/|$)/, '/');
+  const restPath = pathname.replace(LOCALE_PATH_REGEX, '/');
   const targetHref = `/${suggestedLocale}${restPath === '/' ? '/' : restPath}`;
 
   const handleDismiss = () => {
@@ -95,6 +127,7 @@ export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
     <div
       role="region"
       aria-label="Language suggestion"
+      dir={LOCALE_META[suggestedLocale].dir}
       className="border-b border-blue-200 bg-blue-50/90 px-4 py-2 text-sm text-blue-950 dark:border-blue-900/60 dark:bg-blue-950/60 dark:text-blue-100"
     >
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2">
@@ -105,6 +138,7 @@ export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
         <div className="flex items-center gap-2">
           <Link
             href={targetHref}
+            onClick={() => saveUserPreferredLocale(suggestedLocale)}
             className="rounded-md bg-blue-600 px-3 py-1 text-xs font-semibold text-white transition hover:bg-blue-700"
           >
             {copy.button} ({LOCALE_META[suggestedLocale].nativeLabel})

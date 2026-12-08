@@ -10,11 +10,42 @@
    1. Locales & Multilingual Primitives
    ========================================================================== */
 
-export type Locale = 'en' | 'ko' | 'ja' | 'es';
+export type Locale =
+  | 'en'
+  | 'ko'
+  | 'ja'
+  | 'es'
+  | 'hi'
+  | 'ar'
+  | 'fr'
+  | 'de'
+  | 'pt'
+  | 'it';
 
-export type LocalizedString = Record<Locale, string>;
+export type LocalizedString = Partial<Record<Locale, string>> & { en: string };
 
-export type LocalizedStringArray = Record<Locale, string[]>;
+export type LocalizedStringArray = Partial<Record<Locale, string[]>> & { en: string[] };
+
+/* ==========================================================================
+   Editorial Guides Catalog (`src/data/guides.json` -> GuideArticle[])
+   ========================================================================== */
+
+export interface GuideArticleSection {
+  heading: LocalizedString;
+  paragraphs: LocalizedStringArray;
+}
+
+export interface GuideArticle {
+  slug: string;
+  publishedAt: string;
+  updatedAt: string;
+  readMinutes: number;
+  badge: LocalizedString;
+  title: LocalizedString;
+  summary: LocalizedString;
+  keyTakeaways: LocalizedStringArray;
+  sections: GuideArticleSection[];
+}
 
 /* ==========================================================================
    2. Hardware / Device Catalog (`src/data/devices.json` -> DeviceSpec[])
@@ -408,6 +439,8 @@ export interface Dictionary {
     siteDescription: string;
     cloudAiTitle: string;
     cloudAiDescription: string;
+    guidesTitle: string;
+    guidesDescription: string;
     aboutTitle: string;
     aboutDescription: string;
     privacyTitle: string;
@@ -420,6 +453,7 @@ export interface Dictionary {
   nav: {
     home: string;
     cloudAi: string;
+    guides: string;
     about: string;
     privacy: string;
     disclaimer: string;
@@ -651,6 +685,17 @@ export interface Dictionary {
     trustTitle: string;
     languagesTitle: string;
     copyright: string;
+  };
+  guidesPage: {
+    badge: string;
+    heroTitle: string;
+    heroSubtitle: string;
+    readTimeSuffix: string;
+    updatedLabel: string;
+    keyTakeawaysTitle: string;
+    readGuideCta: string;
+    backToGuides: string;
+    tryScannerCta: string;
   };
   notFound: {
     code: string;

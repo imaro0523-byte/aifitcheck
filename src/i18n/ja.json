@@ -4,6 +4,8 @@
     "siteDescription": "ブラウザ内完結・データ送信ゼロ！お使いのGPU・Apple Silicon・iPhone/Androidで快適に動くローカルAIモデル、詐欺広告防止の公式リンク、無料クラウドAIガイドを診断します。",
     "cloudAiTitle": "クラウドAIガイド — 無料黄金セット・月額$20比較・学習オプトアウト",
     "cloudAiDescription": "ChatGPT無料版・Claude・Gemini・Perplexity・NotebookLMの無料活用術、月額$20プラン比較、ローカルvsクラウド比較表、10秒AI学習オフ設定ガイド。",
+    "guidesTitle": "ローカルAI徹底ガイド — VRAM選び方・LM Studio vs Ollama・詐欺対策",
+    "guidesDescription": "VRAM・ユニファイドメモリの選び方、LM StudioとOllamaの比較、偽AI広告マルウェア対策、プライバシー重視のハイブリッド運用を解説する専門ガイド集。",
     "aboutTitle": "AIFitCheckについて — 診断ロジックと信頼できる参照元",
     "aboutDescription": "OS安全メモリマージン、トークン速度（tok/s）算出式、Hugging Face・LMArena・LiveBench・OpenRouterに基づく同等性能マッピングを解説します。",
     "privacyTitle": "プライバシーポリシー — 100%ブラウザローカル診断保証",
@@ -16,6 +18,7 @@
   "nav": {
     "home": "AIスペック診断",
     "cloudAi": "クラウドAIガイド",
+    "guides": "徹底ガイド",
     "about": "概要",
     "privacy": "プライバシー",
     "disclaimer": "免責事項",
@@ -373,6 +376,17 @@
     "trustTitle": "信頼性・規約",
     "languagesTitle": "言語",
     "copyright": "© 2026 AIFitCheck. ハードウェア診断はすべて端末内で完結します。"
+  },
+  "guidesPage": {
+    "badge": "オリジナル技術ガイド · 2026年最新版",
+    "heroTitle": "ローカルAI・ハードウェア徹底解説ガイド",
+    "heroSubtitle": "失敗しないVRAM/RAMの選び方、LM StudioとOllamaの違い、偽検索広告マルウェア対策、機密保護ハイブリッド運用を分かりやすく解説します。",
+    "readTimeSuffix": "分で読了",
+    "updatedLabel": "更新日",
+    "keyTakeawaysTitle": "この記事のポイント",
+    "readGuideCta": "ガイドを読む",
+    "backToGuides": "ガイド一覧へ戻る",
+    "tryScannerCta": "自分の端末を無料診断する"
   },
   "notFound": {
     "code": "404",
