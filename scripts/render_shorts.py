@@ -38,6 +38,31 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def load_local_env_files() -> None:
+    """Load local gitignored .env files (.env.shorts.local > .env.local > .env) without overwriting set shell vars."""
+    for name in (".env.shorts.local", ".env.local", ".env"):
+        env_path = ROOT / name
+        if not env_path.exists():
+            continue
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, val = line.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if not key or not val:
+                continue
+            existing = os.environ.get(key, "").strip()
+            # Prefer valid ASCII env-file value if shell var is unset or still a non-ASCII placeholder
+            if not existing or not existing.isascii():
+                os.environ[key] = val
+
+
+load_local_env_files()
+
 PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
 OUT_DIR = ROOT / "shorts-videos"
 BROLL_DIR = ROOT / "shorts-assets" / "broll"
@@ -46,7 +71,7 @@ VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
 SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
-DEFAULT_MAX_VEO_MONTHLY = 30  # 30 x ~$0.28 (4s 720p Gemini Omni 1.2 Flash) = ~$8.40 (~KRW 11,300 < KRW 13,000 alert & $10 Pro credit)
+DEFAULT_MAX_VEO_MONTHLY = int(os.environ.get("MAX_VEO_MONTHLY", "30") or "30")  # 30 x ~$0.28 (4s 720p Gemini Omni 1.2 Flash) = ~$8.40 (~KRW 11,300 < KRW 13,000 alert & $10 Pro credit)
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -403,7 +428,14 @@ def maybe_generate_veo_hook(
     """
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[video:A] GEMINI_API_KEY not set -> checking Method B (Google Flow pool).")
+        print(
+            "[video:A] GEMINI_API_KEY not set (put it in .env.shorts.local) -> switching to Method B (Google Flow pool)."
+        )
+        return None
+    if not api_key.isascii() or api_key.upper().startswith("YOUR_") or len(api_key) < 20:
+        print(
+            "[video:A] GEMINI_API_KEY looks like a placeholder (not a real AIza... key) -> switching to Method B (Google Flow pool)."
+        )
         return None
 
     usage = load_veo_usage()
