@@ -23,6 +23,7 @@ import path from 'node:path';
 const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'
 ).replace(/\/+$/, '');
+const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//i, '');
 
 const devices = JSON.parse(
   fs.readFileSync(path.resolve('src/data/devices.json'), 'utf8')
@@ -169,7 +170,7 @@ function buildDeviceCheckShort(device, lang) {
         `#${device.shortName.replace(/[^a-zA-Z0-9가-힣]/g, '')}`,
         '#무료AI',
       ],
-      pinnedCommentText: `내 PC·맥북·폰 점수도 3초 만에 무료 확인 👉 관련 동영상 설명란 링크 또는 구글에 "AIFitCheck" 검색! 다음으로 검증해 보고 싶은 그래픽카드·노트북 모델명을 댓글로 남겨주세요.`,
+      pinnedCommentText: `내 PC·맥북·폰 점수도 3초 만에 무료 확인 👉 채널 프로필 링크 / 아래 관련 동영상 링크 (${SITE_DOMAIN})! 다음으로 검증해 보고 싶은 그래픽카드·노트북 모델명을 댓글로 남겨주세요.`,
       loopBridgeNote:
         '마지막 단어("진짜 중요한 건—")가 0초 첫 문장으로 바로 연결되도록 무음 없이 컷 편집',
       beats: [
@@ -198,15 +199,15 @@ function buildDeviceCheckShort(device, lang) {
           time: '0:24-0:32',
           phase: '명확한 결론 & 0원 대안',
           centerCaption: `기밀은 로컬 · 무거운 작업은 0원 황금조합`,
-          visual: `PNG AI 전투력 카드 풀스크린 팝업 + 하단 고정 배지 [구글 검색: AIFitCheck]`,
+          visual: `PNG AI 전투력 카드 풀스크린 팝업 + 하단 고정 주소 [${SITE_DOMAIN}]`,
           narration: `결론! 보안 문서는 내 기기에서 무료 로컬 AI로 돌리고, 무거운 작업은 Perplexity와 NotebookLM 0원 황금 조합을 섞어 쓰는 게 정답입니다.`,
         },
         {
           time: '0:32-0:36',
           phase: '진짜 댓글 유도 + 심리스 루프',
-          centerCaption: `내 기기 모델명 댓글 👇 (구글: AIFitCheck)`,
-          visual: `하단 화살표로 '관련 동영상' 버튼 가리키기 + 검색창 "AIFitCheck" 타이핑 1초 컷`,
-          narration: `내 PC 점수는 관련 영상이나 구글에 AIFitCheck 검색! 다음 검증할 모델 댓글로 남겨주세요. 그런데 진짜 중요한 건—`,
+          centerCaption: `내 기기 모델명 댓글 · 프로필 링크 클릭`,
+          visual: `하단 화살표로 '관련 동영상' 및 프로필 링크 가리키기 (${SITE_DOMAIN})`,
+          narration: `내 PC 무료 진단은 채널 프로필 링크나 아래 관련 동영상에서 3초 만에 확인하세요! 다음 검증할 모델 댓글로 남겨주세요. 그런데 진짜 중요한 건—`,
         },
       ],
     };
@@ -226,7 +227,7 @@ function buildDeviceCheckShort(device, lang) {
       `#${device.shortName.replace(/[^a-zA-Z0-9]/g, '')}`,
       '#PCBuild',
     ],
-    pinnedCommentText: `Check your own GPU/Mac/Phone in 3 seconds (100% browser local, zero uploads) 👉 Tap the Related Video link or search "AIFitCheck" on Google! Drop your GPU/Mac model below for the next test.`,
+    pinnedCommentText: `Check your own GPU/Mac/Phone in 3 seconds (100% browser local, zero uploads) 👉 Tap our channel profile link or the Related Video below (${SITE_DOMAIN})! Drop your GPU/Mac model below for the next test.`,
     loopBridgeNote:
       'Cut cleanly on the last beat so the spoken cadence loops right back into 0:00.',
     beats: [
@@ -255,15 +256,15 @@ function buildDeviceCheckShort(device, lang) {
         time: '0:24-0:32',
         phase: 'Clear Verdict & $0 Combo',
         centerCaption: `Private Docs Local · Heavy Tasks $0 Cloud Combo`,
-        visual: `Full-screen PNG AI Power Card + persistent footer badge [Google: AIFitCheck]`,
+        visual: `Full-screen PNG AI Power Card + persistent direct URL bar [${SITE_DOMAIN}]`,
         narration: `Bottom line: keep private files offline with local AI, and pair it with Perplexity plus NotebookLM for a zero-dollar setup.`,
       },
       {
         time: '0:32-0:36',
         phase: 'Comment Trigger + Loop',
-        centerCaption: `Comment Your GPU/Mac 👇 (Search: AIFitCheck)`,
-        visual: `Arrow pointing to YouTube Related Video button + Google search bar typing "AIFitCheck"`,
-        narration: `Test your rig via the related video or search AIFitCheck—and drop your GPU below so we test it next. Because the real question is—`,
+        centerCaption: `Comment Your GPU/Mac · Link in Profile`,
+        visual: `Arrow pointing to YouTube Related Video & Channel Profile Link (${SITE_DOMAIN})`,
+        narration: `Test your rig in 3 seconds via our profile link or the related video below—and drop your GPU in the comments for the next test. Because the real question is—`,
       },
     ],
   };
@@ -327,7 +328,7 @@ function buildGuideShort(guide, lang, archetypeOverride) {
       title: shortTitle,
       targetUrl,
       hashtags: ['#AI비교', '#로컬AI', '#AIFitCheck', '#챗GPT대체', '#IT꿀팁'],
-      pinnedCommentText: `전체 비교표와 실사용자 장단점 원문 👉 관련 동영상 설명란 링크 또는 구글에 "AIFitCheck" 검색 후 [심층 가이드]에서 바로 보세요!`,
+      pinnedCommentText: `전체 비교표와 실사용자 장단점 원문 👉 채널 프로필 링크 또는 아래 관련 동영상 링크(${SITE_DOMAIN})에서 바로 확인하세요!`,
       loopBridgeNote: '마지막 질문에서 호흡을 끊지 않고 0초 첫 문장으로 연결',
       beats: [
         {
@@ -361,9 +362,9 @@ function buildGuideShort(guide, lang, archetypeOverride) {
         {
           time: '0:33-0:38',
           phase: '토론 댓글 유도 + 유입 CTA',
-          centerCaption: `전체 비교표 👉 구글 "AIFitCheck"`,
-          visual: `관련 동영상 화살표 표시 + 하단 검색 바 [AIFitCheck]`,
-          narration: `전체 비교표와 내 PC 3초 진단은 관련 영상이나 구글에 AIFitCheck 검색! 여러분은 어떤 선택이 더 낫다고 보시나요?`,
+          centerCaption: `전체 비교표 · 프로필 & 관련영상 링크`,
+          visual: `관련 동영상 화살표 표시 + 하단 직접 주소 [${SITE_DOMAIN}]`,
+          narration: `전체 비교표와 내 PC 3초 진단은 프로필 링크나 아래 관련 동영상에서 바로 확인하세요! 여러분은 어떤 선택이 더 낫다고 보시나요?`,
         },
       ],
     };
@@ -377,7 +378,7 @@ function buildGuideShort(guide, lang, archetypeOverride) {
     title: shortTitle,
     targetUrl,
     hashtags: ['#LocalAI', '#AIComparison', '#AIFitCheck', '#TechShorts', '#AIHardware'],
-    pinnedCommentText: `Full comparison table + hardware calculator 👉 Tap the Related Video link or search "AIFitCheck" on Google! Which side do you pick?`,
+    pinnedCommentText: `Full comparison table + hardware calculator 👉 Tap our channel profile link or the Related Video below (${SITE_DOMAIN})! Which side do you pick?`,
     loopBridgeNote: 'Trim silence at end so final hook loops smoothly back to 0:00.',
     beats: [
       {
@@ -411,9 +412,9 @@ function buildGuideShort(guide, lang, archetypeOverride) {
       {
         time: '0:33-0:38',
         phase: 'Debate Comment + Funnel CTA',
-        centerCaption: `Full Table 👉 Google "AIFitCheck"`,
-        visual: `Arrow pointing to Related Video + Google search bar typing "AIFitCheck"`,
-        narration: `Grab the full table and test your own PC in 3 seconds via the related video or Google AIFitCheck. Which one would you pick?`,
+        centerCaption: `Full Table · Link in Profile & Video`,
+        visual: `Arrow pointing to Related Video & Channel Profile Link (${SITE_DOMAIN})`,
+        narration: `Grab the full table and test your own PC in 3 seconds via our profile link or the related video below. Which one would you pick?`,
       },
     ],
   };
@@ -431,7 +432,7 @@ function buildDec2026RankingsShort(lang) {
       targetUrl,
       hashtags: ['#AI순위', '#클로드페이블', '#GPT62', '#제미나이4', '#AIFitCheck'],
       pinnedCommentText:
-        '6개 분야(대화·추론·코딩·이미지·음성·영상) 로컬+클라우드 통합 랭킹 매주 자동 업데이트 👉 관련 동영상 링크 또는 구글에 "AIFitCheck" 검색! 지금 주로 쓰시는 AI는 무엇인가요?',
+        `6개 분야(대화·추론·코딩·이미지·음성·영상) 로컬+클라우드 통합 랭킹 매주 자동 업데이트 👉 채널 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})에서 바로 보세요! 지금 주로 쓰시는 AI는 무엇인가요?`,
       loopBridgeNote: '마지막 문장에서 호흡 없이 0초 첫 문장으로 자연 루프',
       beats: [
         {
@@ -465,9 +466,9 @@ function buildDec2026RankingsShort(lang) {
         {
           time: '0:31-0:36',
           phase: '토론 댓글 + 유입 CTA',
-          centerCaption: '최신 AI 랭킹 👉 구글 "AIFitCheck"',
-          visual: '하단 관련 동영상 안내 + 구글 검색 바 AIFitCheck',
-          narration: '전체 순위와 내 PC 무료 진단은 구글에 AIFitCheck 검색! 여러분이 뽑는 올해 최고의 AI는 무엇인가요?',
+          centerCaption: '전체 AI 랭킹 · 프로필 & 관련영상 링크',
+          visual: `하단 관련 동영상 및 프로필 링크 안내 (${SITE_DOMAIN})`,
+          narration: '전체 통합 순위와 내 PC 무료 진단은 채널 프로필 링크나 아래 관련 동영상에서 바로 확인하세요! 여러분이 뽑는 올해 최고의 AI는 무엇인가요?',
         },
       ],
     };
@@ -482,7 +483,7 @@ function buildDec2026RankingsShort(lang) {
     targetUrl,
     hashtags: ['#AIRankings', '#ClaudeFable', '#Gemini4', '#GPT62', '#AIFitCheck'],
     pinnedCommentText:
-      'Live weekly auto-synced Local + Cloud + Combined Top 5 rankings across all 6 AI categories 👉 Tap Related Video or search "AIFitCheck" on Google! Which model is your daily driver?',
+      `Live weekly auto-synced Local + Cloud + Combined Top 5 rankings across all 6 AI categories 👉 Tap our channel profile link or Related Video below (${SITE_DOMAIN})! Which model is your daily driver?`,
     loopBridgeNote: 'Cut cleanly at the end so the final question loops right back to 0:00.',
     beats: [
       {
@@ -516,9 +517,9 @@ function buildDec2026RankingsShort(lang) {
       {
         time: '0:31-0:36',
         phase: 'Comment Debate + Funnel CTA',
-        centerCaption: 'Full Rankings 👉 Google "AIFitCheck"',
-        visual: 'Arrow to Related Video + Google Search bar typing AIFitCheck',
-        narration: 'Check the full Combined Top 5 and test your own PC via Google AIFitCheck. Which AI wins for your daily workflow?',
+        centerCaption: 'Full Rankings · Link in Profile & Video',
+        visual: `Arrow to Related Video & Channel Profile Link (${SITE_DOMAIN})`,
+        narration: 'Check the full Combined Top 5 and test your own PC via our profile link or the related video below. Which AI wins for your daily workflow?',
       },
     ],
   };

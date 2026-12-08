@@ -28,6 +28,7 @@ import sys
 import tempfile
 import textwrap
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -39,6 +40,12 @@ ROOT = Path(__file__).resolve().parent.parent
 PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
 OUT_DIR = ROOT / "shorts-videos"
 BROLL_DIR = ROOT / "shorts-assets" / "broll"
+FLOW_BROLL_DIR = BROLL_DIR / "flow"
+VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
+
+SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
+SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
+DEFAULT_MAX_VEO_MONTHLY = 38  # 38 x $0.25 (5s Veo 3.1 Lite) = $9.50 < $10 Pro credit cap
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -261,20 +268,23 @@ def build_caption_overlay(
             draw.text((card_x0 + 34, cur_y), sl, font=f_sub, fill=(241, 245, 249, 255))
             cur_y += line_h_sub
 
-    # 3. Persistent Bottom Brand Search Funnel Bar (y=1430..1520, safely above YT bottom UI)
+    # 3. Persistent Bottom Direct URL & Profile/Related Video CTA Bar (y=1435..1517, safely above YT bottom UI)
     cta_text = (
-        '구글 검색: "AIFitCheck"  |  관련 동영상 링크 클릭'
+        f"{SITE_DOMAIN}  |  프로필·관련영상 링크"
         if lang == "ko"
-        else 'Search Google: "AIFitCheck"  |  Tap Related Video'
+        else f"{SITE_DOMAIN}  |  Link in Profile & Video"
     )
-    f_cta = get_font(lang, 34, bold=True)
+    f_cta = get_font(lang, 31 if lang == "ko" else 30, bold=True)
     cta_y0 = 1435
     draw.rounded_rectangle(
-        [56, cta_y0, WIDTH - 132, cta_y0 + 82],
+        [56, cta_y0, WIDTH - 132, cta_y0 + 84],
         radius=20,
-        fill=(16, 185, 129, 238),
+        fill=(16, 185, 129, 240),
     )
-    draw.text((88, cta_y0 + 20), cta_text, font=f_cta, fill=(255, 255, 255, 255))
+    tb = draw.textbbox((0, 0), cta_text, font=f_cta)
+    tw = tb[2] - tb[0]
+    cta_x = 56 + max(24, int(((WIDTH - 132 - 56) - tw) / 2))
+    draw.text((cta_x, cta_y0 + 23), cta_text, font=f_cta, fill=(255, 255, 255, 255))
 
     overlay.save(out_png, "PNG")
 
@@ -316,15 +326,56 @@ def get_audio_duration(ffmpeg_exe: str, media_path: Path) -> float:
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
-def maybe_generate_veo_hook(script: dict, out_mp4: Path) -> Path | None:
+def load_veo_usage() -> dict:
+    ym = time.strftime("%Y-%m")
+    if VEO_USAGE_PATH.exists():
+        try:
+            data = json.loads(VEO_USAGE_PATH.read_text(encoding="utf-8"))
+            if data.get("month") == ym:
+                return data
+        except Exception:
+            pass
+    return {"month": ym, "count": 0, "estimatedUsd": 0.0, "exhausted": False}
+
+
+def save_veo_usage(data: dict) -> None:
+    VEO_USAGE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    VEO_USAGE_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def pick_method_b_flow_clip(script_id: str) -> Path | None:
+    """Method B fallback: rotate deterministically across Google Flow clips in shorts-assets/broll/flow/*.mp4."""
+    FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
+    pool = sorted(FLOW_BROLL_DIR.glob("*.mp4"))
+    if pool:
+        idx = sum(ord(ch) for ch in script_id) % len(pool)
+        return pool[idx]
+    default_broll = BROLL_DIR / "default-hook.mp4"
+    if default_broll.exists():
+        return default_broll
+    return None
+
+
+def maybe_generate_veo_hook(
+    script: dict, out_mp4: Path, max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY
+) -> Path | None:
     """
-    Optional Google AI Pro Veo 3.1 API hook generator.
-    Uses GEMINI_API_KEY (eligible for Google AI Pro's included $10/mo AI Studio credit;
-    Veo 3.1 Lite costs ~$0.05/sec -> ~$0.25 for a 5-second vertical 9:16 hook).
+    Method A: Google AI Pro Veo 3.1 Lite API hook generator with automatic safety cap.
+    Uses GEMINI_API_KEY (single key covers both Gemini & Veo on billing-linked AI Studio
+    project with Google AI Pro's included $10/mo credit; Veo 3.1 Lite ~$0.05/s = ~$0.25/hook).
+    Automatically marks exhausted & returns None on cap/429/quota so caller falls back to Method B.
     """
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[veo] GEMINI_API_KEY not set — skipping live Veo API call.")
+        print("[veo:A] GEMINI_API_KEY not set -> checking Method B (Google Flow pool).")
+        return None
+
+    usage = load_veo_usage()
+    if usage.get("exhausted") or usage.get("count", 0) >= max_veo_monthly:
+        print(
+            f"[veo:A] Monthly safety cap reached ({usage.get('count', 0)}/{max_veo_monthly} clips, "
+            f"~${usage.get('estimatedUsd', 0.0):.2f}) -> auto-switching to Method B (Google Flow pool)!"
+        )
         return None
 
     model = os.environ.get("VEO_MODEL", "veo-3.1-fast-generate-preview")
@@ -348,12 +399,15 @@ def maybe_generate_veo_hook(script: dict, out_mp4: Path) -> Path | None:
         method="POST",
     )
     try:
-        print(f"[veo] Requesting 5s 9:16 hook via {model}…")
+        print(
+            f"[veo:A] Requesting 5s 9:16 hook via {model} "
+            f"({usage['count'] + 1}/{max_veo_monthly} this month)…"
+        )
         with urllib.request.urlopen(req, timeout=30) as resp:
             op = json.loads(resp.read().decode("utf-8"))
         op_name = op.get("name")
         if not op_name:
-            print("[veo] Unexpected response without operation name; falling back to Chrome capture.")
+            print("[veo:A] Unexpected response without operation name -> switching to Method B.")
             return None
 
         poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
@@ -374,35 +428,79 @@ def maybe_generate_veo_hook(script: dict, out_mp4: Path) -> Path | None:
                     dreq = urllib.request.Request(uri, headers={"x-goog-api-key": api_key})
                     with urllib.request.urlopen(dreq, timeout=60) as dresp:
                         out_mp4.write_bytes(dresp.read())
-                    print(f"[veo] Saved Veo hook clip -> {out_mp4}")
+                    usage["count"] = int(usage.get("count", 0)) + 1
+                    usage["estimatedUsd"] = round(usage["count"] * 0.25, 2)
+                    save_veo_usage(usage)
+                    print(
+                        f"[veo:A] Saved Veo hook -> {out_mp4.name} "
+                        f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
+                    )
                     return out_mp4
                 break
+    except urllib.error.HTTPError as exc:
+        body = ""
+        try:
+            body = exc.read().decode("utf-8", errors="ignore")
+        except Exception:
+            pass
+        if exc.code in (403, 429) or "RESOURCE_EXHAUSTED" in body or "quota" in body.lower():
+            usage["exhausted"] = True
+            save_veo_usage(usage)
+            print(
+                f"[veo:A] Quota/Credit exhausted (HTTP {exc.code}) -> auto-switching to Method B (Google Flow pool)!"
+            )
+        else:
+            print(f"[veo:A] HTTP {exc.code} -> falling back to Method B.")
     except Exception as exc:
-        print(f"[veo] API call failed ({exc}); falling back cleanly to live Chrome capture.")
+        print(f"[veo:A] API call failed ({exc}) -> falling back to Method B.")
+    return None
+
+
+def resolve_hook_broll(
+    script: dict, use_veo: bool, max_veo_monthly: int
+) -> Path | None:
+    """
+    3-Tier Automatic Hook Cascade:
+      0. Cached per-script clip (shorts-assets/broll/<id>.mp4) -> $0 reuse
+      1. Method A: Google Veo 3.1 API (auto-capped at max_veo_monthly, ~$9.50 < $10 credit)
+      2. Method B: Google Flow drop-in pool (shorts-assets/broll/flow/*.mp4 or default-hook.mp4)
+      3. Method C: None -> live Chrome 1080x1920 Retina capture of AIFitCheck
+    """
+    sid = script["id"]
+    specific_broll = BROLL_DIR / f"{sid}.mp4"
+    if specific_broll.exists():
+        print(f"[hook:cache] Reusing saved clip: {specific_broll.name}")
+        return specific_broll
+
+    if use_veo:
+        clip = maybe_generate_veo_hook(script, specific_broll, max_veo_monthly=max_veo_monthly)
+        if clip is not None:
+            return clip
+
+    flow_clip = pick_method_b_flow_clip(sid)
+    if flow_clip is not None:
+        print(f"[hook:B-flow] Using Google Flow B-roll clip: {flow_clip.name}")
+        return flow_clip
+
+    print("[hook:C-live] Using live headless-Chrome capture of AIFitCheck.")
     return None
 
 
 def render_script_to_mp4(
-    script: dict, browser_exe: str, ffmpeg_exe: str, use_veo: bool = False
+    script: dict,
+    browser_exe: str,
+    ffmpeg_exe: str,
+    use_veo: bool = False,
+    max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY,
 ) -> Path:
     sid = script["id"]
     lang = script.get("lang", "ko")
     beats = script.get("beats", [])
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     BROLL_DIR.mkdir(parents=True, exist_ok=True)
+    FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Check if user dropped a Google Flow / Veo B-roll clip for Beat 1
-    veo_clip = None
-    specific_broll = BROLL_DIR / f"{sid}.mp4"
-    default_broll = BROLL_DIR / "default-hook.mp4"
-    if specific_broll.exists():
-        veo_clip = specific_broll
-        print(f"[render] Using Google Flow/Veo B-roll hook: {veo_clip.name}")
-    elif use_veo:
-        veo_clip = maybe_generate_veo_hook(script, specific_broll)
-    elif default_broll.exists():
-        veo_clip = default_broll
-        print(f"[render] Using default Veo B-roll hook: {default_broll.name}")
+    veo_clip = resolve_hook_broll(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
 
     with tempfile.TemporaryDirectory(prefix=f"aifit_{sid}_") as tmp:
         work = Path(tmp)
@@ -571,8 +669,8 @@ def render_script_to_mp4(
                 "",
                 "DESCRIPTION:",
                 f"{script['title']}",
-                f"URL: {script.get('targetUrl', 'https://aifitcheck.pages.dev/')}",
-                "(※ 쇼츠 설명란 링크는 클릭이 제한되므로, 채널 관련 동영상 또는 프로필 링크 / 구글 'AIFitCheck' 검색을 안내하세요!)",
+                f"URL: {script.get('targetUrl', SITE_URL_RAW + '/')}",
+                "(※ 쇼츠 설명란 링크는 모바일에서 클릭이 제한되므로, 채널 프로필 상단 링크 및 1분 소개 '관련 동영상'을 반드시 연결해 주세요!)",
                 "",
                 hashtags,
                 "",
@@ -595,7 +693,17 @@ def main() -> None:
     parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
     parser.add_argument("--lang", choices=["ko", "en", "all"], default="all", help="Filter by language")
-    parser.add_argument("--veo", action="store_true", help="Generate Beat 1 cinematic hook via Google Veo 3.1 API (requires GEMINI_API_KEY)")
+    parser.add_argument(
+        "--veo",
+        action="store_true",
+        help="Method A -> B auto-cascade: generate Beat 1 via Veo 3.1 API until monthly cap/quota, then auto-rotate Method B Google Flow clips",
+    )
+    parser.add_argument(
+        "--max-veo-monthly",
+        type=int,
+        default=DEFAULT_MAX_VEO_MONTHLY,
+        help=f"Monthly Veo API clip cap before auto-switching to Method B (default {DEFAULT_MAX_VEO_MONTHLY} ~= $9.50 < $10 credit)",
+    )
     args = parser.parse_args()
 
     if not PACK_PATH.exists():
@@ -624,7 +732,15 @@ def main() -> None:
 
     rendered = []
     for s in selected:
-        rendered.append(render_script_to_mp4(s, browser_exe, ffmpeg_exe, use_veo=args.veo))
+        rendered.append(
+            render_script_to_mp4(
+                s,
+                browser_exe,
+                ffmpeg_exe,
+                use_veo=args.veo,
+                max_veo_monthly=args.max_veo_monthly,
+            )
+        )
 
     print("\n=== RENDER COMPLETE ===")
     for p in rendered:

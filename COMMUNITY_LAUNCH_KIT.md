@@ -121,16 +121,20 @@
 
 ---
 
-## 🎬 보너스: Google AI Pro (Veo 3.1 Lite & Flow) 쇼츠 자동화 연동 가이드
+## 🎬 보너스: Google AI Pro (Veo 3.1 Lite & Flow) 쇼츠 3단 자동 폴백 연동 가이드
 
-보유하신 **Google AI Pro (\$19.99/월)** 구독에는 아래 두 가지가 모두 포함되어 있어 **추가 비용 \$0**으로 고퀄리티 Veo 시네마틱 훅을 쇼츠 자동화 파이프라인에 바로 결합할 수 있습니다:
+보유하신 **Google AI Pro (\$19.99/월)** 구독의 **AI Studio 월 \$10 API 크레딧(방식 A)**과 **Google Flow 월 1,000 크레딧(방식 B)**을 하나로 연결해, **초과 과금 0원으로 자동 전환**되도록 [render_shorts.py](file:///c:/projects/aifitcheck/scripts/render_shorts.py)에 구현해 두었습니다.
 
-1. **방법 A — 완전 자동 API 모드 (Google AI Pro 포함 월 \$10 AI Studio 크레딧 활용):**
-   - `Veo 3.1 Lite` API 단가는 약 **\$0.05/초** (5초 세로 9:16 훅 = 약 **\$0.25** → 월 \$10 포함 크레딧만으로 **매달 ~40편 완전 자동 생성 가능!**).
-   - 실행 명령어:
-     ```powershell
-     $env:GEMINI_API_KEY="여기에_AI_Studio_API키"
-     .\.venv-shorts\Scripts\python.exe scripts/render_shorts.py --id rankings-dec-2026-ko --veo
-     ```
-2. **방법 B — Google Flow 무료 크레딧(월 1,000 크레딧) 드롭인 모드:**
-   - Google Flow에서 마음에 드는 5초 세로(9:16) Veo 클립을 1~2개 뽑아 `shorts-assets/broll/default-hook.mp4` (또는 `shorts-assets/broll/<스크립트ID>.mp4`)에 넣어두기만 하면, `npm run shorts:render` 실행 시 **첫 3초 훅 배경으로 Veo 영상이 자동 합성**되고 3초 이후에는 실제 `AIFitCheck` 라이브 화면 캡처 + 무료 Edge-TTS 음성 + 중앙 자막으로 자동 전환됩니다!
+### 자주 묻는 질문: 영상용 API 키를 따로 발급받아야 하나요?
+- **아니요!** Google AI Studio에서 **결제 계정이 연결된 프로젝트의 `GEMINI_API_KEY` 1개**로 텍스트(Gemini)와 영상(Veo 3.1)을 모두 호출할 수 있습니다. (단, 결제 미연동 무료 티어 키는 Veo 호출이 제한되며, Google AI Pro 월 \$10 크레딧이 적용된 프로젝트의 키를 사용하시면 됩니다.)
+
+### 3단 자동 폴백 실행 흐름 (`--veo` 옵션)
+1. **1순위 — 방식 A (Veo 3.1 Lite API 자동 생성):** `shorts-assets/.veo-usage.json`에서 월 사용량을 자동 추적하며 기본 안전 상한선(**월 38편 ≈ \$9.50 < \$10 무료 크레딧**) 또는 `429/quota` 도달 전까지 5초 9:16 훅을 자동 생성합니다.
+2. **2순위 — 방식 B 자동 전환 (Google Flow 클립 풀 순환):** 월 38편 상한 도달 또는 API 크레딧 소진 시 **자동으로 `shorts-assets/broll/flow/*.mp4` 폴더**의 Flow 클립들을 쇼츠별로 순환 삽입합니다! (월 1,000 Flow 크레딧으로 미리 5~10개 5초 세로 클립을 받아 이 폴더에 넣어두세요.)
+3. **3순위 — 방식 C (라이브 화면 캡처):** Flow 폴더가 비어 있어도 오류 없이 실제 `AIFitCheck` 1080×1920 라이브 화면 캡처로 렌더링됩니다.
+
+```powershell
+$env:GEMINI_API_KEY="여기에_결제연동_AI_Studio_API키"
+# 기본 안전 상한선 월 38편(~$9.50) 도달 시 자동으로 방식 B(shorts-assets/broll/flow/*.mp4)로 전환!
+.\.venv-shorts\Scripts\python.exe scripts/render_shorts.py --id rankings-dec-2026-ko --veo
+```
