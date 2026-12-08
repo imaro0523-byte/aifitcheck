@@ -1,22 +1,37 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { Cpu, Layers, Search, Smartphone, Laptop, Monitor } from 'lucide-react';
+import {
+  Cpu,
+  Layers,
+  Laptop,
+  Monitor,
+  RotateCcw,
+  Search,
+  Smartphone,
+  X,
+} from 'lucide-react';
 import type {
   DeviceCategory,
   DeviceSpec,
   Dictionary,
+  Locale,
   MultiGpuCount,
 } from '@/types/schema';
+import { getUiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
 
 interface DevicePickerProps {
+  locale: Locale;
   devices: DeviceSpec[];
   selectedSlug: string | null;
+  isPresetActive: boolean;
+  detectedDeviceName: string | null;
   ramGB: number;
   gpuCount: MultiGpuCount;
   supportsMultiGpu: boolean;
   dict: Dictionary;
   onSelectDevice: (device: DeviceSpec) => void;
+  onResetToDetected: () => void;
   onChangeRam: (ramGB: number) => void;
   onChangeGpuCount: (count: MultiGpuCount) => void;
 }
@@ -43,13 +58,17 @@ const CATEGORIES: Array<'all' | DeviceCategory> = [
 ];
 
 export function DevicePicker({
+  locale,
   devices,
   selectedSlug,
+  isPresetActive,
+  detectedDeviceName,
   ramGB,
   gpuCount,
   supportsMultiGpu,
   dict,
   onSelectDevice,
+  onResetToDetected,
   onChangeRam,
   onChangeGpuCount,
 }: DevicePickerProps) {
@@ -58,6 +77,7 @@ export function DevicePicker({
   const [listOpen, setListOpen] = useState(false);
 
   const copy = dict.devicePicker;
+  const uiCopy = getUiEnhancementsCopy(locale).picker;
 
   const popularDevices = useMemo(() => {
     const map = new Map(devices.map((d) => [d.slug, d]));
@@ -219,19 +239,23 @@ export function DevicePicker({
           ) : (
             <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
               {filteredDevices.map((d) => {
-                const isSelected = d.slug === selectedSlug;
+                const isSelectedPreset = isPresetActive && d.slug === selectedSlug;
                 return (
                   <button
                     key={d.slug}
                     type="button"
                     data-testid={`device-option-${d.slug}`}
                     onClick={() => {
-                      onSelectDevice(d);
+                      if (isSelectedPreset) {
+                        onResetToDetected();
+                      } else {
+                        onSelectDevice(d);
+                      }
                       setQuery('');
                       setListOpen(false);
                     }}
                     className={`flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-xs transition ${
-                      isSelected
+                      isSelectedPreset
                         ? 'border-blue-500 bg-blue-50 text-blue-900 dark:border-blue-500 dark:bg-blue-950/60 dark:text-blue-100'
                         : 'border-transparent bg-white text-slate-800 hover:border-blue-300 hover:bg-blue-50/40 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-700'
                     }`}
@@ -258,28 +282,67 @@ export function DevicePicker({
         </div>
       )}
 
-      {/* Quick Popular Presets */}
+      {/* Quick Popular Presets (click active chip again to restore detected PC specs) */}
       <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800">
         <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
           {copy.quickPopularLabel}
         </span>
-        {popularDevices.map((d) => (
+        {popularDevices.map((d) => {
+          const isActivePreset = isPresetActive && d.slug === selectedSlug;
+          const isDetectedOwnPc = !isPresetActive && d.slug === selectedSlug;
+          return (
+            <button
+              key={d.slug}
+              type="button"
+              data-testid={`popular-chip-${d.slug}`}
+              aria-pressed={isActivePreset}
+              title={isActivePreset ? uiCopy.clickAgainToResetHint : d.name}
+              onClick={() => {
+                if (isActivePreset) {
+                  onResetToDetected();
+                } else {
+                  onSelectDevice(d);
+                }
+                setListOpen(false);
+              }}
+              className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
+                isActivePreset
+                  ? 'border-blue-600 bg-blue-600 text-white shadow-xs hover:bg-blue-700'
+                  : isDetectedOwnPc
+                  ? 'border-emerald-400 bg-emerald-50 font-semibold text-emerald-800 dark:border-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              }`}
+            >
+              <span>{d.shortName}</span>
+              {isActivePreset && (
+                <X className="h-3 w-3 opacity-90" aria-hidden="true" />
+              )}
+              {isDetectedOwnPc && (
+                <span className="rounded bg-emerald-600/15 px-1 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                  {uiCopy.myPcDetectedTag}
+                </span>
+              )}
+            </button>
+          );
+        })}
+
+        {isPresetActive && (
           <button
-            key={d.slug}
             type="button"
+            data-testid="reset-to-my-pc-btn"
             onClick={() => {
-              onSelectDevice(d);
+              onResetToDetected();
               setListOpen(false);
             }}
-            className={`rounded-full border px-2.5 py-1 text-xs font-medium transition ${
-              d.slug === selectedSlug
-                ? 'border-blue-600 bg-blue-600 text-white'
-                : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
-            }`}
+            className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
           >
-            {d.shortName}
+            <RotateCcw className="h-3 w-3" aria-hidden="true" />
+            <span>
+              {uiCopy.resetToMyPc}
+              {detectedDeviceName ? ` (${detectedDeviceName})` : ''}
+            </span>
           </button>
-        ))}
+        )}
       </div>
     </section>
   );

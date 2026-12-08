@@ -1,0 +1,569 @@
+import type { Locale } from '@/types/schema';
+
+export type ModelSortOption =
+  | 'popularity'
+  | 'status-best'
+  | 'status-heavy'
+  | 'disk-asc'
+  | 'disk-desc'
+  | 'speed-best';
+
+export type ModelStatusFilter =
+  | 'all'
+  | 'runnable-only'
+  | 'optimal-only'
+  | 'too-heavy-only';
+
+export interface GoldenComboStep {
+  tool: string;
+  role: string;
+}
+
+export interface GoldenComboRecipe {
+  id: string;
+  badge: string;
+  title: string;
+  whyItWorks: string;
+  steps: GoldenComboStep[];
+}
+
+export interface UiEnhancementsCopy {
+  picker: {
+    resetToMyPc: string;
+    presetActiveBadge: string;
+    clickAgainToResetHint: string;
+    myPcDetectedTag: string;
+  };
+  modelControls: {
+    filterLabel: string;
+    sortLabel: string;
+    filters: Record<ModelStatusFilter, string>;
+    sorts: Record<ModelSortOption, string>;
+    showingCount: (shown: number, total: number) => string;
+    emptyTitle: string;
+    emptyBody: string;
+    resetFilterButton: string;
+  };
+  homeComboPreview: {
+    label: string;
+    summary: string;
+    steps: GoldenComboStep[];
+  };
+  cloudCombo: {
+    whyTitle: string;
+    whyBody: string;
+    recipesTitle: string;
+    recipes: GoldenComboRecipe[];
+    roleBadgePrefix: string;
+    serviceRoles: Record<string, string>;
+  };
+}
+
+const EN_COPY: UiEnhancementsCopy = {
+  picker: {
+    resetToMyPc: 'Return to My PC',
+    presetActiveBadge: 'Simulating Preset',
+    clickAgainToResetHint: 'Click again to deselect and return to your PC specs',
+    myPcDetectedTag: 'My PC',
+  },
+  modelControls: {
+    filterLabel: 'Compatibility Filter',
+    sortLabel: 'Sort by',
+    filters: {
+      all: 'All',
+      'runnable-only': 'Runnable Only',
+      'optimal-only': 'Optimal Only',
+      'too-heavy-only': 'Too Heavy',
+    },
+    sorts: {
+      popularity: 'Recommended (Popular)',
+      'status-best': 'Best Fit (Optimal → Too Heavy)',
+      'status-heavy': 'Needs Upgrade First (Too Heavy → Optimal)',
+      'disk-asc': 'Smallest Storage / Lightest First',
+      'disk-desc': 'Largest Storage / Heaviest First',
+      'speed-best': 'Fastest Estimated Speed',
+    },
+    showingCount: (shown, total) => `Showing ${shown} of ${total} models`,
+    emptyTitle: 'No models match this filter in the selected category',
+    emptyBody:
+      'Reset the filter to view all models, or try the 100% Free Cloud AI Golden Combo.',
+    resetFilterButton: 'Show All Models',
+  },
+  homeComboPreview: {
+    label: 'Recommended $0 Golden Combo Flow',
+    summary:
+      'Split tasks across free specialized AIs to bypass single-service daily limits:',
+    steps: [
+      { tool: 'Perplexity', role: 'Live Web Citations' },
+      { tool: 'NotebookLM', role: '50-PDF Grounded Study' },
+      { tool: 'Claude + ChatGPT', role: 'Writing & Coding Rotation' },
+      { tool: 'Local AI', role: 'Private Offline Docs' },
+    ],
+  },
+  cloudCombo: {
+    whyTitle: 'Why a "Golden Combo" instead of just one free AI?',
+    whyBody:
+      'Using a single free AI quickly hits daily message caps or hallucinates on long PDFs and live news. By combining 3–4 specialized free AIs by task step—and pairing them with local offline AI for sensitive files—you get near-$20 Pro productivity for $0/month.',
+    recipesTitle: '3 Proven $0 Golden Combo Workflows (Pick Your Use Case)',
+    recipes: [
+      {
+        id: 'work-study',
+        badge: 'Combo 1 · Reports & Study',
+        title: 'Research → Grounded PDF Notes → Polished Draft ($0/mo)',
+        whyItWorks:
+          'Avoids hallucinations with NotebookLM citations and doubles your daily free quota by rotating Claude & ChatGPT.',
+        steps: [
+          { tool: '① Perplexity Free', role: 'Gather latest stats & web sources' },
+          { tool: '② NotebookLM (Free)', role: 'Upload PDFs & transcripts for grounded Q&A' },
+          { tool: '③ Claude / ChatGPT Free', role: 'Polish structure, tone & slides' },
+        ],
+      },
+      {
+        id: 'coding',
+        badge: 'Combo 2 · Developers',
+        title: 'Unlimited Local Autocomplete + Frontier Debugging ($0/mo)',
+        whyItWorks:
+          'Keep routine autocomplete 100% free & unlimited on your PC, and save cloud free prompts for tough architecture bugs.',
+        steps: [
+          { tool: '① Local Qwen 2.5 Coder', role: 'Unlimited offline autocomplete in VS Code' },
+          { tool: '② Claude Free', role: 'Complex refactoring & architecture review' },
+          { tool: '③ Gemini / ChatGPT Free', role: 'Error logs, docs & long context checks' },
+        ],
+      },
+      {
+        id: 'privacy-hybrid',
+        badge: 'Combo 3 · Confidential Work',
+        title: 'Offline Meetings & Sensitive Docs + Public Web Research ($0/mo)',
+        whyItWorks:
+          'Private audio and internal drafts never leave your disk, while public research still gets real-time web accuracy.',
+        steps: [
+          { tool: '① Local Whisper Turbo', role: 'Unlimited offline meeting transcription' },
+          { tool: '② Local EXAONE / Qwen', role: 'Summarize confidential notes offline' },
+          { tool: '③ Perplexity + NotebookLM', role: 'Verify public facts & external PDFs' },
+        ],
+      },
+    ],
+    roleBadgePrefix: 'Combo Role',
+    serviceRoles: {
+      chatgpt: 'Everyday Q&A · Voice · Daily Limit Rotation',
+      claude: 'Natural Writing · Coding · Refactoring',
+      gemini: 'Long Video/PDF · Google Workspace · Multimodal',
+      perplexity: 'Real-Time Web Search & Source Citations',
+      notebooklm: '50-PDF Grounded Analysis & Audio Overview',
+      'deepseek-web': 'Free Frontier Math & Reasoning (Public Data Only)',
+    },
+  },
+};
+
+const KO_COPY: UiEnhancementsCopy = {
+  picker: {
+    resetToMyPc: '내 PC 사양으로 복귀',
+    presetActiveBadge: '가상 기기 체험 중',
+    clickAgainToResetHint: '다시 클릭하면 선택이 해제되고 내 PC 사양으로 돌아옵니다',
+    myPcDetectedTag: '내 PC',
+  },
+  modelControls: {
+    filterLabel: '실행 상태 필터',
+    sortLabel: '정렬 기준',
+    filters: {
+      all: '전체',
+      'runnable-only': '실행 가능만',
+      'optimal-only': '최적 실행만',
+      'too-heavy-only': '사양 부족',
+    },
+    sorts: {
+      popularity: '기본 추천순 (인기순)',
+      'status-best': '쾌적도순 (최적 실행 → 사양 부족)',
+      'status-heavy': '사양 부족 우선 (업그레이드 비교)',
+      'disk-asc': '필요 용량 적은순 (가벼운 모델 우선)',
+      'disk-desc': '필요 용량 큰순 (대형·고성능 우선)',
+      'speed-best': '예상 속도 빠른순',
+    },
+    showingCount: (shown, total) => `총 ${total}개 중 ${shown}개 표시`,
+    emptyTitle: '현재 필터 조건에 해당하는 모델이 없습니다',
+    emptyBody:
+      '필터를 [전체]로 되돌리거나, 사양 제한 없는 100% 무료 클라우드 AI 황금 조합을 확인해 보세요.',
+    resetFilterButton: '전체 모델 보기',
+  },
+  homeComboPreview: {
+    label: '0원 무료 AI 황금 조합 흐름 (역할 분업)',
+    summary:
+      '무료 AI 1개만 쓰면 금방 일일 한도에 걸립니다. 작업 단계별로 강점이 다른 무료 AI를 조합해 보세요:',
+    steps: [
+      { tool: 'Perplexity', role: '최신 검색·출처' },
+      { tool: 'NotebookLM', role: 'PDF·녹취록 분석' },
+      { tool: 'Claude + ChatGPT', role: '글쓰기·코딩 교차' },
+      { tool: '내 PC 로컬 AI', role: '기밀 문서 오프라인' },
+    ],
+  },
+  cloudCombo: {
+    whyTitle: '왜 단독 사용이 아니라 "황금 조합"인가요?',
+    whyBody:
+      '무료 AI를 1개만 쓰면 하루 몇 번 만에 사용량 한도에 걸리거나, 긴 PDF·최신 정보에서 환각(거짓 답변)이 생깁니다. 검색·문서 분석·글쓰기/코딩·보안 문서처럼 단계별로 가장 강한 무료 AI 3~4개를 분업 조합하면 월 $0로도 월 $20 유료 구독 못지않은 작업 환경을 만들 수 있습니다.',
+    recipesTitle: '바로 따라 쓰는 목적별 0원 황금 조합 레시피 3종',
+    recipes: [
+      {
+        id: 'work-study',
+        badge: '조합 1 · 직장인 보고서 · 대학생 시험',
+        title: '최신 자료조사 → PDF·강의록 분석 → 보고서 완성 (월 0원)',
+        whyItWorks:
+          'NotebookLM으로 환각 없는 근거를 뽑고, ChatGPT와 Claude 무료 한도를 번갈아 써서 끊김 없이 마감할 수 있습니다.',
+        steps: [
+          { tool: '① Perplexity 무료', role: '최신 통계·뉴스·출처 링크 수집' },
+          { tool: '② NotebookLM (완전 무료)', role: 'PDF·전공서·클로바노트 녹취록 50개 근거 정리' },
+          { tool: '③ Claude + ChatGPT 무료', role: '자연스러운 보고서 문장 다듬기(한도 교차 사용)' },
+        ],
+      },
+      {
+        id: 'coding',
+        badge: '조합 2 · 개발자 · 사이드 프로젝트',
+        title: '로컬 무제한 자동완성 + 클라우드 심층 디버깅 (월 0원)',
+        whyItWorks:
+          '단순 코드 보완은 내 PC 로컬 모델로 무제한 무료 처리하고, 아껴둔 클라우드 무료 횟수는 어려운 버그·설계에만 집중합니다.',
+        steps: [
+          { tool: '① 로컬 Qwen 2.5 Coder', role: 'VS Code 무제한 오프라인 코드 자동완성' },
+          { tool: '② Claude 무료', role: '복잡한 코드 구조 설계 및 리팩토링' },
+          { tool: '③ Gemini / ChatGPT 무료', role: '긴 에러 로그 분석 및 문서 검색' },
+        ],
+      },
+      {
+        id: 'privacy-hybrid',
+        badge: '조합 3 · 기밀 회의록 · 프라이버시 최우선',
+        title: '민감 녹취·내부 문서는 오프라인 + 공개 리서치만 클라우드 (월 0원)',
+        whyItWorks:
+          '외부 유출이 안 되는 회의 음성과 사내 문서는 내 PC 밖으로 단 1바이트도 나가지 않게 지키면서 무료 클라우드 장점만 취합니다.',
+        steps: [
+          { tool: '① 로컬 Whisper Turbo', role: '오프라인 무제한 무료 회의 녹음 받아쓰기' },
+          { tool: '② 로컬 EXAONE 3.5 / Qwen', role: '민감 내용 1차 요약·한국어 정리(오프라인)' },
+          { tool: '③ Perplexity + NotebookLM', role: '공개 시장 조사·외부 백서 보완' },
+        ],
+      },
+    ],
+    roleBadgePrefix: '조합 내 역할',
+    serviceRoles: {
+      chatgpt: '만능 일상 질문 · 음성 대화 · 무료 한도 분산',
+      claude: '자연스러운 한국어 보고서 · 정밀 코딩',
+      gemini: '긴 유튜브·대용량 PDF · 구글 드라이브 연동',
+      perplexity: '실시간 웹 검색 · 출처 링크 팩트체크',
+      notebooklm: 'PDF·녹취록 최대 50개 환각 없는 근거 분석',
+      'deepseek-web': '무료 고난도 수학·추론 (공개 데이터 전용)',
+    },
+  },
+};
+
+const JA_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: '自分のPCスペックに戻る',
+    presetActiveBadge: 'プリセット体験中',
+    clickAgainToResetHint: 'もう一度クリックすると解除され、自分のPCに戻ります',
+    myPcDetectedTag: '自分のPC',
+  },
+  modelControls: {
+    filterLabel: '実行状態フィルター',
+    sortLabel: '並び替え',
+    filters: {
+      all: 'すべて',
+      'runnable-only': '実行可能のみ',
+      'optimal-only': '最適実行のみ',
+      'too-heavy-only': 'スペック不足',
+    },
+    sorts: {
+      popularity: 'おすすめ順（人気順）',
+      'status-best': '快適度順（最適 → スペック不足）',
+      'status-heavy': 'スペック不足優先（アップグレード比較）',
+      'disk-asc': '必要容量が少ない順（軽量優先）',
+      'disk-desc': '必要容量が大きい順（大型モデル優先）',
+      'speed-best': '推定速度が速い順',
+    },
+    showingCount: (shown, total) => `${total}件中 ${shown}件を表示`,
+    emptyTitle: 'この条件に一致するモデルがありません',
+    emptyBody: 'フィルターを「すべて」に戻すか、無料クラウドAI黄金コンボをご覧ください。',
+    resetFilterButton: 'すべてのモデルを表示',
+  },
+  homeComboPreview: {
+    label: '0円無料AI 黄金コンボ連携フロー',
+    summary: '1つの無料AIではすぐ上限に達するため、役割別に3〜4個を組み合わせるのが最適です：',
+    steps: [
+      { tool: 'Perplexity', role: '最新Web出典検索' },
+      { tool: 'NotebookLM', role: 'PDF・議事録整理' },
+      { tool: 'Claude + ChatGPT', role: '文章・コード交互利用' },
+      { tool: 'ローカルAI', role: '機密データオフライン' },
+    ],
+  },
+  cloudCombo: {
+    ...EN_COPY.cloudCombo,
+    whyTitle: 'なぜ単独ではなく「黄金コンボ（組み合わせ）」なのか？',
+    whyBody:
+      '無料プランは1サービスだけだとすぐ利用上限に達します。検索・PDF精読・文章作成/コーディング・機密処理の4役割を最も得意な無料AIで分担することで、月額0円でも有料プランに迫る実用性を実現できます。',
+    recipesTitle: '目的別 0円黄金コンボ実践レシピ3選',
+    roleBadgePrefix: 'コンボでの役割',
+    serviceRoles: {
+      chatgpt: '万能チャット・音声会話・上限分散',
+      claude: '自然な日本語文書・高精度コーディング',
+      gemini: '長文PDF・動画要約・Google連携',
+      perplexity: '最新Web検索と出典リンク確認',
+      notebooklm: '最大50件のPDF・議事録の根拠付き分析',
+      'deepseek-web': '無料推論・数学（公開データのみ推奨）',
+    },
+  },
+};
+
+const ES_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Volver a mi PC',
+    presetActiveBadge: 'Simulando equipo',
+    clickAgainToResetHint: 'Haz clic de nuevo para volver a tu equipo real',
+    myPcDetectedTag: 'Mi PC',
+  },
+  modelControls: {
+    filterLabel: 'Filtro de compatibilidad',
+    sortLabel: 'Ordenar por',
+    filters: {
+      all: 'Todos',
+      'runnable-only': 'Solo ejecutables',
+      'optimal-only': 'Solo óptimos',
+      'too-heavy-only': 'Hardware insuficiente',
+    },
+    sorts: {
+      popularity: 'Recomendados (Popularidad)',
+      'status-best': 'Mejor compatibilidad (Óptimo → Insuficiente)',
+      'status-heavy': 'Más exigentes primero (Insuficiente → Óptimo)',
+      'disk-asc': 'Menor espacio requerido primero',
+      'disk-desc': 'Mayor espacio requerido primero',
+      'speed-best': 'Mayor velocidad estimada',
+    },
+    showingCount: (shown, total) => `Mostrando ${shown} de ${total} modelos`,
+    emptyTitle: 'No hay modelos con este filtro en esta categoría',
+    emptyBody: 'Restablece el filtro o prueba el Combo Dorado 100% Gratis en la nube.',
+    resetFilterButton: 'Ver todos los modelos',
+  },
+  homeComboPreview: {
+    label: 'Flujo del Combo Dorado $0 (Trabajo en equipo)',
+    summary: 'Combina varias IA gratuitas por tarea para evitar límites diarios:',
+    steps: [
+      { tool: 'Perplexity', role: 'Búsqueda con fuentes' },
+      { tool: 'NotebookLM', role: 'Estudio de 50 PDF' },
+      { tool: 'Claude + ChatGPT', role: 'Redacción y código' },
+      { tool: 'IA Local', role: 'Archivos privados' },
+    ],
+  },
+  cloudCombo: {
+    ...EN_COPY.cloudCombo,
+    whyTitle: '¿Por qué un "Combo Dorado" y no una sola IA gratis?',
+    whyBody:
+      'Una sola IA gratuita agota rápido su límite diario. Al combinar 3 o 4 herramientas especializadas (búsqueda, PDFs, redacción/código e IA local offline), logras calidad casi profesional pagando $0/mes.',
+    recipesTitle: '3 Recetas del Combo Dorado $0 listas para usar',
+    roleBadgePrefix: 'Rol en el Combo',
+  },
+};
+
+const HI_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'मेरे PC स्पेक्स पर लौटें',
+    presetActiveBadge: 'प्रीसेट सिमुलेशन सक्रिय',
+    clickAgainToResetHint: 'हटाने और अपने PC पर लौटने के लिए फिर क्लिक करें',
+    myPcDetectedTag: 'मेरा PC',
+  },
+  modelControls: {
+    filterLabel: 'संगतता फ़िल्टर',
+    sortLabel: 'क्रमबद्ध करें',
+    filters: {
+      all: 'सभी',
+      'runnable-only': 'केवल चलने योग्य',
+      'optimal-only': 'केवल सर्वोत्तम',
+      'too-heavy-only': 'अधिक भारी',
+    },
+    sorts: {
+      popularity: 'अनुशंसित (लोकप्रिय)',
+      'status-best': 'सर्वोत्तम फिट (उत्कृष्ट → भारी)',
+      'status-heavy': 'भारी मॉडल पहले',
+      'disk-asc': 'कम स्टोरेज पहले (हल्के मॉडल)',
+      'disk-desc': 'अधिक स्टोरेज पहले (बड़े मॉडल)',
+      'speed-best': 'सबसे तेज़ अनुमानित गति',
+    },
+    showingCount: (shown, total) => `${total} में से ${shown} मॉडल दिख रहे हैं`,
+    emptyTitle: 'इस फ़िल्टर से कोई मॉडल मेल नहीं खाता',
+    emptyBody: 'सभी मॉडल देखने के लिए फ़िल्टर रीसेट करें या मुफ्त क्लाउड AI गोल्डन कॉम्बो देखें।',
+    resetFilterButton: 'सभी मॉडल दिखाएं',
+  },
+};
+
+const AR_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'العودة إلى مواصفات جهازي',
+    presetActiveBadge: 'معاينة جهاز افتراضي',
+    clickAgainToResetHint: 'انقر مرة أخرى لإلغاء التحديد والعودة إلى جهازك',
+    myPcDetectedTag: 'جهازي',
+  },
+  modelControls: {
+    filterLabel: 'تصفية التوافق',
+    sortLabel: 'ترتيب حسب',
+    filters: {
+      all: 'الكل',
+      'runnable-only': 'القابلة للتشغيل فقط',
+      'optimal-only': 'الأمثل فقط',
+      'too-heavy-only': 'المواصفات غير كافية',
+    },
+    sorts: {
+      popularity: 'الموصى به (الأكثر شيوعاً)',
+      'status-best': 'الأفضل توافقاً (أمثل ← غير كافٍ)',
+      'status-heavy': 'الأثقل أولاً',
+      'disk-asc': 'الأقل حجماً أولاً',
+      'disk-desc': 'الأكبر حجماً أولاً',
+      'speed-best': 'الأسرع تقديرياً',
+    },
+    showingCount: (shown, total) => `عرض ${shown} من أصل ${total} نماذج`,
+    emptyTitle: 'لا توجد نماذج تطابق هذا التصفية في هذا القسم',
+    emptyBody: 'أعد ضبط التصفية أو استخدم التوليفة الذهبية المجانية للذكاء الاصطناعي السحابي.',
+    resetFilterButton: 'عرض جميع النماذج',
+  },
+};
+
+const FR_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Revenir à mon PC',
+    presetActiveBadge: 'Simulation active',
+    clickAgainToResetHint: 'Cliquez à nouveau pour revenir à votre matériel',
+    myPcDetectedTag: 'Mon PC',
+  },
+  modelControls: {
+    filterLabel: 'Filtre de compatibilité',
+    sortLabel: 'Trier par',
+    filters: {
+      all: 'Tous',
+      'runnable-only': 'Exécutables uniquement',
+      'optimal-only': 'Optimal uniquement',
+      'too-heavy-only': 'Matériel insuffisant',
+    },
+    sorts: {
+      popularity: 'Recommandés (Populaires)',
+      'status-best': 'Meilleure compatibilité (Optimal → Trop lourd)',
+      'status-heavy': 'Trop lourds en premier',
+      'disk-asc': 'Stockage requis croissant (Légers)',
+      'disk-desc': 'Stockage requis décroissant (Grands)',
+      'speed-best': 'Vitesse estimée la plus rapide',
+    },
+    showingCount: (shown, total) => `${shown} sur ${total} modèles affichés`,
+    emptyTitle: 'Aucun modèle ne correspond à ce filtre',
+    emptyBody: 'Réinitialisez le filtre ou essayez le Combo Or 100 % gratuit dans le cloud.',
+    resetFilterButton: 'Afficher tous les modèles',
+  },
+};
+
+const DE_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Zurück zu meinem PC',
+    presetActiveBadge: 'Preset-Simulation aktiv',
+    clickAgainToResetHint: 'Erneut klicken, um zu deiner eigenen Hardware zurückzukehren',
+    myPcDetectedTag: 'Mein PC',
+  },
+  modelControls: {
+    filterLabel: 'Kompatibilitätsfilter',
+    sortLabel: 'Sortieren nach',
+    filters: {
+      all: 'Alle',
+      'runnable-only': 'Nur lauffähige',
+      'optimal-only': 'Nur optimal',
+      'too-heavy-only': 'Zu anspruchsvoll',
+    },
+    sorts: {
+      popularity: 'Empfohlen (Beliebt)',
+      'status-best': 'Beste Eignung (Optimal → Zu schwer)',
+      'status-heavy': 'Anspruchsvollste zuerst',
+      'disk-asc': 'Kleinster Speicherbedarf zuerst',
+      'disk-desc': 'Größter Speicherbedarf zuerst',
+      'speed-best': 'Schnellste geschätzte Leistung',
+    },
+    showingCount: (shown, total) => `${shown} von ${total} Modellen angezeigt`,
+    emptyTitle: 'Keine Modelle entsprechen diesem Filter',
+    emptyBody: 'Setze den Filter zurück oder nutze die 100 % kostenlose Cloud-KI-Kombi.',
+    resetFilterButton: 'Alle Modelle anzeigen',
+  },
+};
+
+const PT_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Voltar para meu PC',
+    presetActiveBadge: 'Simulando dispositivo',
+    clickAgainToResetHint: 'Clique novamente para desmarcar e voltar ao seu PC',
+    myPcDetectedTag: 'Meu PC',
+  },
+  modelControls: {
+    filterLabel: 'Filtro de compatibilidade',
+    sortLabel: 'Ordenar por',
+    filters: {
+      all: 'Todos',
+      'runnable-only': 'Apenas executáveis',
+      'optimal-only': 'Apenas ótimos',
+      'too-heavy-only': 'Hardware insuficiente',
+    },
+    sorts: {
+      popularity: 'Recomendados (Populares)',
+      'status-best': 'Melhor ajuste (Ótimo → Pesado)',
+      'status-heavy': 'Mais pesados primeiro',
+      'disk-asc': 'Menor espaço em disco primeiro',
+      'disk-desc': 'Maior espaço em disco primeiro',
+      'speed-best': 'Maior velocidade estimada',
+    },
+    showingCount: (shown, total) => `Mostrando ${shown} de ${total} modelos`,
+    emptyTitle: 'Nenhum modelo corresponde a este filtro',
+    emptyBody: 'Redefina o filtro ou confira o Combo de Ouro 100% Gratuito na nuvem.',
+    resetFilterButton: 'Mostrar todos os modelos',
+  },
+};
+
+const IT_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Torna al mio PC',
+    presetActiveBadge: 'Simulazione preset attiva',
+    clickAgainToResetHint: 'Clicca di nuovo per deselezionare e tornare al tuo PC',
+    myPcDetectedTag: 'Il mio PC',
+  },
+  modelControls: {
+    filterLabel: 'Filtro compatibilità',
+    sortLabel: 'Ordina per',
+    filters: {
+      all: 'Tutti',
+      'runnable-only': 'Solo eseguibili',
+      'optimal-only': 'Solo ottimali',
+      'too-heavy-only': 'Troppo pesanti',
+    },
+    sorts: {
+      popularity: 'Consigliati (Popolari)',
+      'status-best': 'Migliore compatibilità (Ottimale → Pesante)',
+      'status-heavy': 'Più pesanti prima',
+      'disk-asc': 'Spazio richiesto crescente (Leggeri)',
+      'disk-desc': 'Spazio richiesto decrescente (Grandi)',
+      'speed-best': 'Velocità stimata più alta',
+    },
+    showingCount: (shown, total) => `Visualizzati ${shown} di ${total} modelli`,
+    emptyTitle: 'Nessun modello corrisponde a questo filtro',
+    emptyBody: 'Reimposta il filtro o prova la Combo d’Oro Cloud AI 100% gratuita.',
+    resetFilterButton: 'Mostra tutti i modelli',
+  },
+};
+
+const COPY_BY_LOCALE: Record<Locale, UiEnhancementsCopy> = {
+  en: EN_COPY,
+  ko: KO_COPY,
+  ja: JA_COPY,
+  es: ES_COPY,
+  hi: HI_COPY,
+  ar: AR_COPY,
+  fr: FR_COPY,
+  de: DE_COPY,
+  pt: PT_COPY,
+  it: IT_COPY,
+};
+
+export function getUiEnhancementsCopy(locale: Locale): UiEnhancementsCopy {
+  return COPY_BY_LOCALE[locale] ?? EN_COPY;
+}

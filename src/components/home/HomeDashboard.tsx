@@ -4,17 +4,21 @@ import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
+  ArrowRight,
+  ArrowUpDown,
   Check,
   Cloud,
   Code2,
   Cpu,
   Download,
+  Filter,
   HardDrive,
   Image as ImageIcon,
   Lock,
   MessageSquare,
   Mic,
   RefreshCw,
+  RotateCcw,
   Share2,
   ShieldCheck,
   Smartphone,
@@ -23,6 +27,7 @@ import {
 import type {
   AiGrade,
   CloudAiService,
+  CompatibilityStatus,
   DeepScanParseResult,
   DeviceSpec,
   Dictionary,
@@ -30,10 +35,17 @@ import type {
   Locale,
   LocalModelSpec,
   ModelCategory,
+  ModelRecommendation,
   MultiGpuCount,
   SpecCardPayload,
+  SpeedTier,
 } from '@/types/schema';
 import { SITE_URL } from '@/lib/site-config';
+import {
+  getUiEnhancementsCopy,
+  type ModelSortOption,
+  type ModelStatusFilter,
+} from '@/lib/ui-enhancements-i18n';
 import {
   buildHybridDiagnosisReport,
   buildProfileFromDevice,
@@ -111,6 +123,39 @@ function UrlQuerySync({
   return null;
 }
 
+const STATUS_RANK: Record<CompatibilityStatus, number> = {
+  optimal: 0,
+  runnable: 1,
+  'partial-offload': 2,
+  'too-heavy': 3,
+};
+
+const SPEED_TIER_RANK: Record<SpeedTier, number> = {
+  lightning: 0,
+  smooth: 1,
+  usable: 2,
+  'too-slow': 3,
+};
+
+function compareBySpeedBest(a: ModelRecommendation, b: ModelRecommendation): number {
+  const runnableDiff =
+    (a.status === 'too-heavy' ? 1 : 0) - (b.status === 'too-heavy' ? 1 : 0);
+  if (runnableDiff !== 0) return runnableDiff;
+
+  const tierDiff = SPEED_TIER_RANK[a.speedTier] - SPEED_TIER_RANK[b.speedTier];
+  if (tierDiff !== 0) return tierDiff;
+
+  const lowerIsBetter =
+    a.model.speedUnit === 'sec/img' || a.model.speedUnit === 'sec/clip';
+  if (a.model.speedUnit === b.model.speedUnit) {
+    const valDiff = lowerIsBetter
+      ? a.estimatedSpeed - b.estimatedSpeed
+      : b.estimatedSpeed - a.estimatedSpeed;
+    if (valDiff !== 0) return valDiff;
+  }
+  return a.model.popularityRank - b.model.popularityRank;
+}
+
 function gradeBadgeColor(grade: AiGrade): string {
   switch (grade) {
     case 'S':
@@ -142,8 +187,12 @@ export function HomeDashboard({
   const [profile, setProfile] = useState<HardwareProfile>(() =>
     buildProfileFromDevice(initialDevice, { source: 'manual-selection' })
   );
+  const [detectedProfile, setDetectedProfile] = useState<HardwareProfile | null>(null);
+  const [isPresetActive, setIsPresetActive] = useState(false);
   const [scanning, setScanning] = useState(false);
   const [activeTab, setActiveTab] = useState<ModelCategory>('chat');
+  const [statusFilter, setStatusFilter] = useState<ModelStatusFilter>('all');
+  const [sortBy, setSortBy] = useState<ModelSortOption>('popularity');
   const [isMobileClient, setIsMobileClient] = useState(false);
   const [selectedInstallModel, setSelectedInstallModel] =
     useState<LocalModelSpec | null>(null);
@@ -151,11 +200,15 @@ export function HomeDashboard({
   const [cardStatus, setCardStatus] = useState<'idle' | 'generating' | 'done'>('idle');
   const [lastCardPreview, setLastCardPreview] = useState<string | null>(null);
 
+  const uiCopy = useMemo(() => getUiEnhancementsCopy(locale), [locale]);
+
   const runLiveScan = useCallback(async () => {
     setScanning(true);
     try {
       const detected = await detectHardwareProfile(devices, { runBenchmark: true });
+      setDetectedProfile(detected);
       setProfile(detected);
+      setIsPresetActive(false);
     } finally {
       setScanning(false);
     }
@@ -172,6 +225,7 @@ export function HomeDashboard({
 
   const handleRestoreFromQuery = useCallback((restored: HardwareProfile) => {
     setProfile(restored);
+    setIsPresetActive(true);
     setScanning(false);
   }, []);
 
@@ -208,7 +262,17 @@ export function HomeDashboard({
         source: 'manual-selection',
       })
     );
+    setIsPresetActive(true);
   };
+
+  const handleResetToDetected = useCallback(() => {
+    if (detectedProfile) {
+      setProfile(detectedProfile);
+      setIsPresetActive(false);
+    } else {
+      void runLiveScan();
+    }
+  }, [detectedProfile, runLiveScan]);
 
   const handleChangeRam = (newRam: number) => {
     setProfile((prev) => ({
@@ -226,7 +290,12 @@ export function HomeDashboard({
   };
 
   const handleApplyDeepScan = (parsed: DeepScanParseResult) => {
-    setProfile((prev) => applyDeepScanToProfile(prev, parsed, devices));
+    setProfile((prev) => {
+      const updated = applyDeepScanToProfile(prev, parsed, devices);
+      setDetectedProfile(updated);
+      return updated;
+    });
+    setIsPresetActive(false);
   };
 
   const handleCopyShareUrl = async () => {
@@ -300,7 +369,79 @@ export function HomeDashboard({
     if (input instanceof HTMLInputElement) input.focus();
   };
 
-  const activeRecommendations = report.recommendationsByCategory[activeTab] ?? [];
+  const activeRecommendations = useMemo(
+    () => report.recommendationsByCategory[activeTab] ?? [],
+    [report.recommendationsByCategory, activeTab]
+  );
+
+  const filterCounts = useMemo(() => {
+    let runnable = 0;
+    let optimal = 0;
+    let tooHeavy = 0;
+    for (const r of activeRecommendations) {
+      if (r.status === 'optimal') optimal++;
+      if (r.status === 'too-heavy') tooHeavy++;
+      else runnable++;
+    }
+    return {
+      all: activeRecommendations.length,
+      'runnable-only': runnable,
+      'optimal-only': optimal,
+      'too-heavy-only': tooHeavy,
+    };
+  }, [activeRecommendations]);
+
+  const displayedRecommendations = useMemo(() => {
+    const filtered = activeRecommendations.filter((rec) => {
+      if (statusFilter === 'runnable-only') return rec.status !== 'too-heavy';
+      if (statusFilter === 'optimal-only') return rec.status === 'optimal';
+      if (statusFilter === 'too-heavy-only') return rec.status === 'too-heavy';
+      return true;
+    });
+
+    const sorted = [...filtered];
+    switch (sortBy) {
+      case 'status-best':
+        sorted.sort(
+          (a, b) =>
+            STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+            a.model.popularityRank - b.model.popularityRank
+        );
+        break;
+      case 'status-heavy':
+        sorted.sort(
+          (a, b) =>
+            STATUS_RANK[b.status] - STATUS_RANK[a.status] ||
+            b.model.minMemoryGB - a.model.minMemoryGB
+        );
+        break;
+      case 'disk-asc':
+        sorted.sort(
+          (a, b) =>
+            a.model.diskSizeGB - b.model.diskSizeGB ||
+            a.model.minMemoryGB - b.model.minMemoryGB
+        );
+        break;
+      case 'disk-desc':
+        sorted.sort(
+          (a, b) =>
+            b.model.diskSizeGB - a.model.diskSizeGB ||
+            b.model.minMemoryGB - a.model.minMemoryGB
+        );
+        break;
+      case 'speed-best':
+        sorted.sort(compareBySpeedBest);
+        break;
+      case 'popularity':
+      default:
+        break;
+    }
+    return sorted;
+  }, [activeRecommendations, statusFilter, sortBy]);
+
+  const detectedShortName =
+    detectedProfile?.matchedDevice?.shortName ??
+    (detectedProfile ? detectedProfile.gpuName : null);
 
   return (
     <div className="space-y-6">
@@ -384,6 +525,16 @@ export function HomeDashboard({
               <p className="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400">
                 {dict.scanner.sourceLabels[profile.detectionSource]}
               </p>
+              {isPresetActive && (
+                <button
+                  type="button"
+                  onClick={handleResetToDetected}
+                  className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 transition hover:bg-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300"
+                >
+                  <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                  <span>{uiCopy.picker.resetToMyPc}</span>
+                </button>
+              )}
             </div>
           </div>
 
@@ -505,8 +656,11 @@ export function HomeDashboard({
 
       {/* Consumer Device Picker + RAM + Multi-GPU */}
       <DevicePicker
+        locale={locale}
         devices={devices}
         selectedSlug={profile.deviceSlug}
+        isPresetActive={isPresetActive}
+        detectedDeviceName={detectedShortName}
         ramGB={profile.ramGB}
         gpuCount={profile.gpuCount}
         supportsMultiGpu={
@@ -515,6 +669,7 @@ export function HomeDashboard({
         }
         dict={dict}
         onSelectDevice={handleSelectDevice}
+        onResetToDetected={handleResetToDetected}
         onChangeRam={handleChangeRam}
         onChangeGpuCount={handleChangeGpuCount}
       />
@@ -572,6 +727,38 @@ export function HomeDashboard({
             <span>{dict.hybridReport.lowSpecCta}</span>
           </Link>
         </div>
+
+        {/* Visual $0 Golden Combo Workflow Preview */}
+        <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+              ✨ {uiCopy.homeComboPreview.label}
+            </p>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              {uiCopy.homeComboPreview.summary}
+            </p>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            {uiCopy.homeComboPreview.steps.map((step, idx) => (
+              <div key={idx} className="inline-flex items-center gap-1.5">
+                <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1.5 text-xs shadow-2xs dark:border-slate-700 dark:bg-slate-900/90">
+                  <strong className="font-bold text-blue-700 dark:text-blue-300">
+                    {step.tool}
+                  </strong>
+                  <span className="text-slate-600 dark:text-slate-300">
+                    ({step.role})
+                  </span>
+                </span>
+                {idx < uiCopy.homeComboPreview.steps.length - 1 && (
+                  <ArrowRight
+                    className="h-3.5 w-3.5 shrink-0 text-slate-400"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* Popularity-Ordered 5 Category Tabs */}
@@ -621,23 +808,138 @@ export function HomeDashboard({
           })}
         </div>
 
-        <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-          <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-          <span>{dict.hybridReport.cloudEquivExplainer}</span>
-        </p>
+        {/* Compatibility Status Filter + Sort Controls */}
+        <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3.5 shadow-2xs sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-1 inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400">
+              <Filter className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{uiCopy.modelControls.filterLabel}:</span>
+            </span>
+            {(
+              [
+                'all',
+                'runnable-only',
+                'optimal-only',
+                'too-heavy-only',
+              ] as ModelStatusFilter[]
+            ).map((fKey) => {
+              const active = statusFilter === fKey;
+              const count = filterCounts[fKey];
+              return (
+                <button
+                  key={fKey}
+                  type="button"
+                  data-testid={`status-filter-${fKey}`}
+                  onClick={() => setStatusFilter(fKey)}
+                  className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition ${
+                    active
+                      ? fKey === 'optimal-only'
+                        ? 'bg-emerald-600 text-white'
+                        : fKey === 'too-heavy-only'
+                        ? 'bg-red-600 text-white'
+                        : 'bg-blue-600 text-white'
+                      : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
+                  }`}
+                >
+                  <span>{uiCopy.modelControls.filters[fKey]}</span>
+                  <span
+                    className={`rounded-full px-1.5 text-[10px] font-bold ${
+                      active
+                        ? 'bg-white/20 text-white'
+                        : 'bg-white text-slate-500 dark:bg-slate-900 dark:text-slate-400'
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label
+              htmlFor="model-sort-select"
+              className="inline-flex items-center gap-1 text-xs font-bold text-slate-500 dark:text-slate-400"
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{uiCopy.modelControls.sortLabel}:</span>
+            </label>
+            <select
+              id="model-sort-select"
+              data-testid="model-sort-select"
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as ModelSortOption)}
+              className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-800 focus:border-blue-500 focus:outline-hidden dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+            >
+              {(
+                [
+                  'popularity',
+                  'status-best',
+                  'status-heavy',
+                  'disk-asc',
+                  'disk-desc',
+                  'speed-best',
+                ] as ModelSortOption[]
+              ).map((opt) => (
+                <option key={opt} value={opt}>
+                  {uiCopy.modelControls.sorts[opt]}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+          <p className="flex items-center gap-1.5">
+            <ShieldCheck className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+            <span>{dict.hybridReport.cloudEquivExplainer}</span>
+          </p>
+          <span className="font-semibold text-slate-600 dark:text-slate-300">
+            {uiCopy.modelControls.showingCount(
+              displayedRecommendations.length,
+              activeRecommendations.length
+            )}
+          </span>
+        </div>
 
         {/* Model Cards Grid */}
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {activeRecommendations.map((rec) => (
-            <ModelCard
-              key={rec.model.slug}
-              recommendation={rec}
-              locale={locale}
-              dict={dict}
-              onOpenInstall={setSelectedInstallModel}
-            />
-          ))}
-        </div>
+        {displayedRecommendations.length === 0 ? (
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center dark:border-slate-700 dark:bg-slate-900">
+            <p className="text-sm font-bold text-slate-800 dark:text-white">
+              {uiCopy.modelControls.emptyTitle}
+            </p>
+            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+              {uiCopy.modelControls.emptyBody}
+            </p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+              <button
+                type="button"
+                onClick={() => setStatusFilter('all')}
+                className="rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
+              >
+                {uiCopy.modelControls.resetFilterButton}
+              </button>
+              <Link
+                href={`/${locale}/cloud-ai/`}
+                className="rounded-lg border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+              >
+                {dict.hybridReport.lowSpecCta}
+              </Link>
+            </div>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {displayedRecommendations.map((rec) => (
+              <ModelCard
+                key={rec.model.slug}
+                recommendation={rec}
+                locale={locale}
+                dict={dict}
+                onOpenInstall={setSelectedInstallModel}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Disk & Quantization reminder strip */}
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">

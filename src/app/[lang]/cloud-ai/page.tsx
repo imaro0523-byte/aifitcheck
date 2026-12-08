@@ -2,9 +2,11 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
   AlertTriangle,
+  ArrowDown,
   CheckCircle2,
   Cloud,
   ExternalLink,
+  Layers,
   Lock,
   Scale,
   ShieldCheck,
@@ -17,6 +19,7 @@ import {
 } from '@/lib/site-config';
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import { CLOUD_AI_CATALOG } from '@/lib/catalog';
+import { getUiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -52,6 +55,7 @@ export default async function CloudAiPage({
 
   const dict = getDictionary(lang);
   const copy = dict.cloudAiPage;
+  const comboCopy = getUiEnhancementsCopy(lang).cloudCombo;
   const freeServices = CLOUD_AI_CATALOG.services.filter((s) =>
     s.tiers.includes('free-combo')
   );
@@ -76,7 +80,7 @@ export default async function CloudAiPage({
       </section>
 
       {/* Section 1: 100% Free Tier Golden Combo */}
-      <section className="space-y-4">
+      <section className="space-y-6">
         <div>
           <h2 className="flex items-center gap-2 text-2xl font-extrabold text-slate-900 dark:text-white">
             <span>🌱</span>
@@ -85,6 +89,72 @@ export default async function CloudAiPage({
           <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
             {copy.freeComboSubtitle}
           </p>
+        </div>
+
+        {/* Why "Golden Combo"? + 3 Practical Workflow Recipes */}
+        <div
+          data-testid="golden-combo-recipes"
+          className="space-y-5 rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 sm:p-6 dark:border-emerald-900/60 dark:bg-emerald-950/25"
+        >
+          <div>
+            <h3 className="flex items-center gap-2 text-base font-extrabold text-emerald-900 dark:text-emerald-200">
+              <Layers className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              <span>{comboCopy.whyTitle}</span>
+            </h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+              {comboCopy.whyBody}
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800 dark:text-emerald-300">
+              {comboCopy.recipesTitle}
+            </p>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {comboCopy.recipes.map((recipe) => (
+                <div
+                  key={recipe.id}
+                  className="flex flex-col justify-between rounded-xl border border-emerald-200/80 bg-white p-4 shadow-2xs dark:border-emerald-900/60 dark:bg-slate-900"
+                >
+                  <div>
+                    <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                      {recipe.badge}
+                    </span>
+                    <h4 className="mt-2 text-sm font-extrabold text-slate-900 dark:text-white">
+                      {recipe.title}
+                    </h4>
+
+                    <ol className="mt-3 space-y-1.5">
+                      {recipe.steps.map((st, sIdx) => (
+                        <li key={sIdx} className="space-y-1">
+                          <div className="rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-xs dark:border-slate-800 dark:bg-slate-950">
+                            <p className="font-bold text-blue-700 dark:text-blue-300">
+                              {st.tool}
+                            </p>
+                            <p className="mt-0.5 text-slate-600 dark:text-slate-300">
+                              {st.role}
+                            </p>
+                          </div>
+                          {sIdx < recipe.steps.length - 1 && (
+                            <div className="flex justify-center">
+                              <ArrowDown
+                                className="h-3.5 w-3.5 text-emerald-500"
+                                aria-hidden="true"
+                              />
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+
+                  <p className="mt-3 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-emerald-800 dark:border-slate-800 dark:text-emerald-300">
+                    💡 {recipe.whyItWorks}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -107,6 +177,15 @@ export default async function CloudAiPage({
                     {svc.proPriceMonthlyUsd === null ? copy.freeForever : '$0 Free'}
                   </span>
                 </div>
+
+                {comboCopy.serviceRoles[svc.id] && (
+                  <div className="mt-3 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-blue-800 dark:border-blue-900/60 dark:bg-blue-950/40 dark:text-blue-200">
+                    <span className="mr-1 font-extrabold">
+                      {comboCopy.roleBadgePrefix}:
+                    </span>
+                    <span>{comboCopy.serviceRoles[svc.id]}</span>
+                  </div>
+                )}
 
                 <p className="mt-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
                   {pickText(svc.freeTierHighlight, lang)}
