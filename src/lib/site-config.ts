@@ -8,7 +8,7 @@ export const SITE_URL = (
 
 export const REPORT_ISSUE_BASE_URL =
   process.env.NEXT_PUBLIC_REPORT_URL ||
-  'https://github.com/aifitcheck/aifitcheck/issues/new';
+  'https://github.com/imaro0523-byte/aifitcheck/issues/new';
 
 export const SUPPORTED_LOCALES: readonly Locale[] = ['en', 'ko', 'ja', 'es'] as const;
 
