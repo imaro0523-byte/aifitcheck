@@ -1,4 +1,7 @@
-import React from 'react';
+'use client';
+
+import { useEffect } from 'react';
+import { ADSENSE_CLIENT_ID } from '@/lib/site-config';
 
 interface AdSlotProps {
   slotId: string;
@@ -6,14 +9,38 @@ interface AdSlotProps {
   className?: string;
 }
 
+declare global {
+  interface Window {
+    adsbygoogle?: unknown[];
+  }
+}
+
 /**
- * CLS = 0.00 reserved AdSense slot with strict fixed minimum heights.
+ * CLS = 0.00 Google AdSense container.
+ * - Pre-approval (when NEXT_PUBLIC_ADSENSE_CLIENT_ID is unset): renders null so
+ *   AdSense reviewers never see empty placeholder boxes.
+ * - Post-approval (when NEXT_PUBLIC_ADSENSE_CLIENT_ID is configured): reserves
+ *   strict minimum heights (100px horizontal / 250px rectangle) and loads AdSense.
  */
 export function AdSlot({
   slotId,
   variant = 'horizontal',
   className = '',
 }: AdSlotProps) {
+  useEffect(() => {
+    if (!ADSENSE_CLIENT_ID) return;
+    try {
+      window.adsbygoogle = window.adsbygoogle || [];
+      window.adsbygoogle.push({});
+    } catch {
+      // Ignore AdSense push errors when blocked by extensions
+    }
+  }, [slotId]);
+
+  if (!ADSENSE_CLIENT_ID) {
+    return null;
+  }
+
   const heightClass =
     variant === 'rectangle' ? 'min-h-[250px]' : 'min-h-[100px]';
 
@@ -21,14 +48,16 @@ export function AdSlot({
     <aside
       aria-label="Advertisement"
       data-ad-slot={slotId}
-      className={`my-6 flex w-full items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-100/70 px-4 text-center dark:border-slate-800 dark:bg-slate-900/50 ${heightClass} ${className}`}
+      className={`my-6 flex w-full items-center justify-center overflow-hidden rounded-xl ${heightClass} ${className}`}
     >
-      <div className="flex flex-col items-center gap-1 text-xs text-slate-400 dark:text-slate-500">
-        <span className="font-medium uppercase tracking-wider">Sponsored Slot</span>
-        <span className="text-[11px] opacity-75">
-          Reserved Layout Area · Zero Layout Shift (CLS 0.00)
-        </span>
-      </div>
+      <ins
+        className="adsbygoogle block w-full"
+        style={{ display: 'block' }}
+        data-ad-client={ADSENSE_CLIENT_ID}
+        data-ad-slot={slotId}
+        data-ad-format={variant === 'rectangle' ? 'rectangle' : 'horizontal'}
+        data-full-width-responsive="true"
+      />
     </aside>
   );
 }

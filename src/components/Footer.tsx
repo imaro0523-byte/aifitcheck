@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { Lock, ShieldCheck } from 'lucide-react';
 import type { Locale } from '@/types/schema';
 import { LOCALE_META, SITE_NAME, SUPPORTED_LOCALES } from '@/lib/site-config';
+import { VisitorCounter } from '@/components/VisitorCounter';
 
 export interface FooterLabels {
   tagline: string;
@@ -134,8 +135,9 @@ export function Footer({ locale, labels }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-slate-200 pt-6 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
-          {labels.copyright}
+        <div className="mt-10 flex flex-col gap-3 border-t border-slate-200 pt-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between dark:border-slate-800 dark:text-slate-400">
+          <span>{labels.copyright}</span>
+          <VisitorCounter locale={locale} />
         </div>
       </div>
     </footer>

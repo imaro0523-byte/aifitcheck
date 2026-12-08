@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
-import { SITE_NAME, SITE_URL } from '@/lib/site-config';
+import {
+  ADSENSE_CLIENT_ID,
+  BING_SITE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION,
+  NAVER_SITE_VERIFICATION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site-config';
 import './globals.css';
 
 const inter = Inter({
@@ -8,6 +15,17 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-inter',
 });
+
+const verificationOther: Record<string, string> = {};
+if (NAVER_SITE_VERIFICATION) {
+  verificationOther['naver-site-verification'] = NAVER_SITE_VERIFICATION;
+}
+if (BING_SITE_VERIFICATION) {
+  verificationOther['msvalidate.01'] = BING_SITE_VERIFICATION;
+}
+if (ADSENSE_CLIENT_ID) {
+  verificationOther['google-adsense-account'] = ADSENSE_CLIENT_ID;
+}
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -22,6 +40,31 @@ export const metadata: Metadata = {
     icon: '/icon.svg',
     shortcut: '/icon.svg',
     apple: '/icon.svg',
+  },
+  alternates: {
+    types: {
+      'application/rss+xml': `${SITE_URL}/rss.xml`,
+    },
+  },
+  openGraph: {
+    siteName: SITE_NAME,
+    type: 'website',
+    images: [
+      {
+        url: '/og-image.svg',
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — Local & Cloud AI Hardware Compatibility Checker`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og-image.svg'],
+  },
+  verification: {
+    google: GOOGLE_SITE_VERIFICATION || undefined,
+    other: Object.keys(verificationOther).length > 0 ? verificationOther : undefined,
   },
   robots: {
     index: true,
@@ -49,6 +92,13 @@ export default function RootLayout({
     <html lang="en" className={inter.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        {ADSENSE_CLIENT_ID && (
+          <script
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT_ID}`}
+            crossOrigin="anonymous"
+          />
+        )}
       </head>
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased transition-colors duration-150 dark:bg-slate-950 dark:text-slate-100">
         {children}
