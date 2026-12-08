@@ -784,7 +784,7 @@
       "lastVerified": "2026-12-08",
       "liveMetrics": {
         "hfDownloads": 857271,
-        "hfLikes": 4332,
+        "hfLikes": 4334,
         "lastApiCheck": "2026-12-08"
       }
     },
@@ -1213,7 +1213,7 @@
       "lastVerified": "2026-12-08",
       "liveMetrics": {
         "hfDownloads": 3132479,
-        "hfLikes": 14669,
+        "hfLikes": 14670,
         "lastApiCheck": "2026-12-08"
       }
     },
@@ -1278,7 +1278,7 @@
       },
       {
         "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-        "likes": 888,
+        "likes": 887,
         "downloads": 277656,
         "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
       },
