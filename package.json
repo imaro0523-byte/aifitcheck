@@ -9,7 +9,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "sync-data": "node scripts/sync-ai-data.mjs",
-    "shorts:generate": "node scripts/generate-shorts-scripts.mjs"
+    "shorts:generate": "node scripts/generate-shorts-scripts.mjs",
+    "shorts:render": ".venv-shorts/Scripts/python.exe scripts/render_shorts.py"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

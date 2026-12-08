@@ -30,5 +30,8 @@ Thumbs.db
 # Weekly sync transient report
 sync-report.md
 
-# Generated YouTube Shorts script batches
+# Generated YouTube Shorts script batches & rendered videos
 /shorts-scripts/
+/shorts-videos/
+/shorts-assets/
+/.venv-shorts/

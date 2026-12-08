@@ -419,6 +419,111 @@ function buildGuideShort(guide, lang, archetypeOverride) {
   };
 }
 
+function buildDec2026RankingsShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/rankings/`;
+  if (lang === 'ko') {
+    return {
+      id: 'rankings-dec-2026-ko',
+      lang: 'ko',
+      archetype: '공식 ①/⑤ · 2026년 12월 최신 AI 종합 랭킹 (트렌드 선점)',
+      durationSec: 36,
+      title: '2026년 12월 AI 순위 총정리! 클로드 페이블 vs GPT-6.2 vs 제미나이4',
+      targetUrl,
+      hashtags: ['#AI순위', '#클로드페이블', '#GPT62', '#제미나이4', '#AIFitCheck'],
+      pinnedCommentText:
+        '6개 분야(대화·추론·코딩·이미지·음성·영상) 로컬+클라우드 통합 랭킹 매주 자동 업데이트 👉 관련 동영상 링크 또는 구글에 "AIFitCheck" 검색! 지금 주로 쓰시는 AI는 무엇인가요?',
+      loopBridgeNote: '마지막 문장에서 호흡 없이 0초 첫 문장으로 자연 루프',
+      beats: [
+        {
+          time: '0:00-0:03',
+          phase: '3중 훅 (최신 트렌드)',
+          centerCaption: '2026년 12월 AI 진짜 1위는? 🏆',
+          visual: 'AIFitCheck /ko/rankings/ 통합 TOP 5 화면 0.3초 줌인',
+          narration: '아직도 옛날 챗GPT 순위 보고 계신가요? 2026년 12월 최신 글로벌 AI 순위가 완전히 뒤집혔습니다.',
+        },
+        {
+          time: '0:03-0:12',
+          phase: '클라우드 AI 3강 대결',
+          centerCaption: '페이블 5.2 vs 제미나이 4 vs GPT-6.2',
+          visual: 'Artificial Analysis · LMArena 배지 + 통합 1~3위 줌인',
+          narration: '종합 지능과 코딩 에이전트는 클로드 페이블 5.2가 1위, 블라인드 선호도는 제미나이 4 카본과 네온이 최상위, 정밀 수학은 GPT-6.2 아스트라가 바짝 쫓고 있습니다.',
+        },
+        {
+          time: '0:12-0:23',
+          phase: '오픈웨이트 로컬 AI 반전',
+          centerCaption: '무료 오픈 AI: Kimi K3.1 · DeepSeek V4 · Qwen4',
+          visual: '로컬 AI TOP 3 카드 + 실시간 HF 다운로드 지표 강조',
+          narration: '더 놀라운 건 오픈웨이트 로컬 AI입니다. Kimi K3.1 프로와 DeepSeek V4, 그리고 12월에 나온 Qwen4가 100만 컨텍스트로 상용 모델을 턱밑까지 추격했습니다.',
+        },
+        {
+          time: '0:23-0:31',
+          phase: '이미지 · 영상 · 음성까지 한눈에',
+          centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 매주 자동 갱신',
+          visual: '이미지/영상 탭 전환 + 주간 자동 동기화 배지 줌인',
+          narration: '이미지 FLUX 3.1, 영상 Wan 2.2와 LTX-2.5까지! 6개 분야 로컬·클라우드 통합 순위를 매주 자동으로 업데이트해 정리했습니다.',
+        },
+        {
+          time: '0:31-0:36',
+          phase: '토론 댓글 + 유입 CTA',
+          centerCaption: '최신 AI 랭킹 👉 구글 "AIFitCheck"',
+          visual: '하단 관련 동영상 안내 + 구글 검색 바 AIFitCheck',
+          narration: '전체 순위와 내 PC 무료 진단은 구글에 AIFitCheck 검색! 여러분이 뽑는 올해 최고의 AI는 무엇인가요?',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: 'rankings-dec-2026-en',
+    lang: 'en',
+    archetype: 'Formula 1/5 · December 2026 Global AI Leaderboard Update',
+    durationSec: 36,
+    title: 'Dec 2026 AI Rankings: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2',
+    targetUrl,
+    hashtags: ['#AIRankings', '#ClaudeFable', '#Gemini4', '#GPT62', '#AIFitCheck'],
+    pinnedCommentText:
+      'Live weekly auto-synced Local + Cloud + Combined Top 5 rankings across all 6 AI categories 👉 Tap Related Video or search "AIFitCheck" on Google! Which model is your daily driver?',
+    loopBridgeNote: 'Cut cleanly at the end so the final question loops right back to 0:00.',
+    beats: [
+      {
+        time: '0:00-0:03',
+        phase: 'Triple-Layer Trend Hook',
+        centerCaption: 'Dec 2026 Real #1 AI Models 🏆',
+        visual: 'Instant zoom onto AIFitCheck /en/rankings/ Combined Top 5',
+        narration: 'Still looking at outdated AI rankings? The December 2026 global leaderboards just got completely shaken up.',
+      },
+      {
+        time: '0:03-0:12',
+        phase: 'Cloud Frontier 3-Way Clash',
+        centerCaption: 'Fable 5.2 vs Gemini 4 vs GPT-6.2 Astra',
+        visual: 'Highlight Artificial Analysis & LMArena Combined #1-#3 rows',
+        narration: 'Claude Fable 5.2 leads the Intelligence Index and coding agents, Gemini 4 Carbon and Neon top LMArena human preference, and GPT-6.2 Astra dominates structured math.',
+      },
+      {
+        time: '0:12-0:23',
+        phase: 'Open-Weight Local Surge',
+        centerCaption: 'Open Weights: Kimi K3.1 · DeepSeek V4 · Qwen4',
+        visual: 'Zoom onto Local AI Champions cards with live HF download badges',
+        narration: 'Even crazier: open-weight Kimi K3.1 Pro, MIT-licensed DeepSeek V4, and brand-new Qwen4 35B A3B all pack one-million-token contexts right behind closed flagships.',
+      },
+      {
+        time: '0:23-0:31',
+        phase: 'Image, Video & Audio Auto-Synced',
+        centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 Weekly Sync',
+        visual: 'Cut across Image & Video tabs + GitHub Actions Weekly Auto-Sync panel',
+        narration: 'From FLUX 3.1 to Wan 2.2 and LTX-2.5, all six categories update automatically every week from live benchmarks and APIs.',
+      },
+      {
+        time: '0:31-0:36',
+        phase: 'Comment Debate + Funnel CTA',
+        centerCaption: 'Full Rankings 👉 Google "AIFitCheck"',
+        visual: 'Arrow to Related Video + Google Search bar typing AIFitCheck',
+        narration: 'Check the full Combined Top 5 and test your own PC via Google AIFitCheck. Which AI wins for your daily workflow?',
+      },
+    ],
+  };
+}
+
 function buildStarterViralPack() {
   const findGuide = (slug) => guides.find((g) => g.slug === slug);
   const findDevice = (slug) => devices.find((d) => d.slug === slug);
@@ -431,6 +536,7 @@ function buildStarterViralPack() {
 
   const scripts = [];
   for (const lang of ['ko', 'en']) {
+    scripts.push(buildDec2026RankingsShort(lang));
     if (gRtx)
       scripts.push(
         buildGuideShort(

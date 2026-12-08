@@ -1,0 +1,635 @@
+#!/usr/bin/env python3
+"""
+AIFitCheck — 1-Click 1080x1920 YouTube Shorts MP4 Renderer
+Supports:
+  1. 100% Free Auto Mode: Live headless Chrome captures of AIFitCheck + Ken Burns
+     motion + Pillow kinetic captions + Edge-TTS Neural Voice + FFmpeg MP4.
+  2. Google AI Pro Veo Hybrid Mode:
+     - Drop any Veo clip from Google Flow (1,000 monthly credits) into
+       shorts-assets/broll/<script-id>.mp4 (or default-hook.mp4) and it
+       automatically becomes Beat 1 (the 0-3s cinematic hook)!
+     - Or pass --veo with GEMINI_API_KEY set (covered by Google AI Pro's
+       $10/mo AI Studio credit; Veo 3.1 Lite ~$0.05/s = ~$0.25/hook).
+
+Usage:
+  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --limit 3
+  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --id guide-rtx-4060-8gb-vs-rtx-3060-12gb-local-ai-ko
+  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --id rankings-dec-2026-ko --veo
+"""
+
+import argparse
+import asyncio
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import textwrap
+import time
+import urllib.request
+from pathlib import Path
+
+import edge_tts
+import imageio_ffmpeg
+from PIL import Image, ImageDraw, ImageFont
+
+ROOT = Path(__file__).resolve().parent.parent
+PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
+OUT_DIR = ROOT / "shorts-videos"
+BROLL_DIR = ROOT / "shorts-assets" / "broll"
+
+WIDTH = 1080
+HEIGHT = 1920
+FPS = 30
+
+CHROME_CANDIDATES = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+]
+
+FONT_KO_BOLD = r"C:\Windows\Fonts\malgunbd.ttf"
+FONT_KO_REG = r"C:\Windows\Fonts\malgun.ttf"
+FONT_EN_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
+FONT_EN_REG = r"C:\Windows\Fonts\segoeui.ttf"
+
+
+def find_browser() -> str:
+    for p in CHROME_CANDIDATES:
+        if os.path.exists(p):
+            return p
+    raise RuntimeError("No Chrome or Edge executable found for live page capture.")
+
+
+def get_font(lang: str, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
+    candidates = (
+        [FONT_KO_BOLD, FONT_KO_REG, FONT_EN_BOLD]
+        if lang == "ko"
+        else [FONT_EN_BOLD, FONT_KO_BOLD, FONT_EN_REG]
+    )
+    if not bold:
+        candidates = (
+            [FONT_KO_REG, FONT_KO_BOLD, FONT_EN_REG]
+            if lang == "ko"
+            else [FONT_EN_REG, FONT_KO_REG, FONT_EN_BOLD]
+        )
+    for fp in candidates:
+        if os.path.exists(fp):
+            return ImageFont.truetype(fp, size)
+    return ImageFont.load_default()
+
+
+def clean_caption_text(text: str) -> str:
+    # Strip emoji glyphs that Malgun/Segoe UI cannot render cleanly as color
+    return re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf]", "", text).strip()
+
+
+def wrap_text_pixels(
+    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_width: int
+) -> list[str]:
+    text = clean_caption_text(text)
+    if not text:
+        return []
+    words = text.split(" ")
+    lines: list[str] = []
+    current = ""
+    for word in words:
+        candidate = f"{current} {word}".strip()
+        bbox = draw.textbbox((0, 0), candidate, font=font)
+        if bbox[2] - bbox[0] <= max_width or not current:
+            current = candidate
+        else:
+            lines.append(current)
+            current = word
+    if current:
+        lines.append(current)
+    # Fallback hard wrap if any single token is still too wide
+    final: list[str] = []
+    for line in lines:
+        bbox = draw.textbbox((0, 0), line, font=font)
+        if bbox[2] - bbox[0] <= max_width:
+            final.append(line)
+        else:
+            final.extend(textwrap.wrap(line, width=max(10, len(line) // 2)))
+    return final
+
+
+def capture_live_tall_screenshot(browser_exe: str, url: str, out_png: Path) -> bool:
+    """Capture a crisp 1080x3600 mobile retina tall screenshot of the live AIFitCheck URL."""
+    cmd = [
+        browser_exe,
+        "--headless=new",
+        "--disable-gpu",
+        "--hide-scrollbars",
+        "--no-sandbox",
+        "--force-device-scale-factor=2",
+        "--window-size=540,1800",
+        "--virtual-time-budget=7000",
+        f"--screenshot={out_png}",
+        url,
+    ]
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
+    return res.returncode == 0 and out_png.exists() and out_png.stat().st_size > 10_000
+
+
+def slice_beat_backgrounds(tall_png: Path, beat_count: int, work_dir: Path) -> list[Path]:
+    """Slice distinct vertical crops from the tall live screenshot for visual variety across beats."""
+    img = Image.open(tall_png).convert("RGB")
+    w, h = img.size
+    if w != WIDTH:
+        scale = WIDTH / float(w)
+        img = img.resize((WIDTH, max(HEIGHT, int(h * scale))), Image.Resampling.LANCZOS)
+        w, h = img.size
+
+    if h < HEIGHT:
+        canvas = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
+        canvas.paste(img, (0, 0))
+        img = canvas
+        h = HEIGHT
+
+    max_y = max(0, h - HEIGHT)
+    paths: list[Path] = []
+    for i in range(beat_count):
+        frac = 0.0 if beat_count <= 1 else i / float(beat_count - 1)
+        y0 = int(max_y * min(1.0, frac * 0.92))
+        crop = img.crop((0, y0, WIDTH, y0 + HEIGHT))
+        # Subtle dark gradient vignette so center kinetic captions pop with high contrast
+        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+        d = ImageDraw.Draw(overlay)
+        d.rectangle([0, 0, WIDTH, 260], fill=(15, 23, 42, 165))
+        d.rectangle([0, HEIGHT - 560, WIDTH, HEIGHT], fill=(15, 23, 42, 195))
+        merged = Image.alpha_composite(crop.convert("RGBA"), overlay).convert("RGB")
+        p = work_dir / f"bg_{i}.png"
+        merged.save(p, "PNG")
+        paths.append(p)
+    return paths
+
+
+def create_fallback_background(title: str, lang: str, out_png: Path) -> None:
+    img = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
+    draw = ImageDraw.Draw(img)
+    for y in range(HEIGHT):
+        ratio = y / HEIGHT
+        r = int(15 + 18 * ratio)
+        g = int(23 + 45 * ratio)
+        b = int(42 + 95 * (1 - abs(ratio - 0.5)))
+        draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
+    f_brand = get_font(lang, 56, bold=True)
+    draw.text((80, 140), "AIFitCheck", font=f_brand, fill=(255, 255, 255))
+    img.save(out_png, "PNG")
+
+
+def build_caption_overlay(
+    lang: str,
+    beat_idx: int,
+    beat_count: int,
+    phase: str,
+    center_caption: str,
+    narration: str,
+    out_png: Path,
+) -> None:
+    """Create a 1080x1920 transparent RGBA overlay with YouTube Shorts safe-zone captions."""
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # 1. Top progress bar & brand pill (safe area y=90..180)
+    bar_x0, bar_x1, bar_y = 64, WIDTH - 64, 92
+    draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 12], radius=6, fill=(255, 255, 255, 65))
+    prog_w = int((bar_x1 - bar_x0) * ((beat_idx + 1) / float(beat_count)))
+    draw.rounded_rectangle(
+        [bar_x0, bar_y, bar_x0 + max(24, prog_w), bar_y + 12],
+        radius=6,
+        fill=(250, 204, 21, 255),
+    )
+
+    f_top = get_font(lang, 34, bold=True)
+    brand_text = "AIFitCheck  |  2026.12 LIVE"
+    draw.rounded_rectangle([64, 124, 585, 190], radius=22, fill=(37, 99, 235, 235))
+    draw.text((92, 136), brand_text, font=f_top, fill=(255, 255, 255, 255))
+
+    # Step indicator badge on top right
+    step_label = f"{beat_idx + 1} / {beat_count}"
+    draw.rounded_rectangle([WIDTH - 190, 124, WIDTH - 64, 190], radius=22, fill=(15, 23, 42, 220))
+    draw.text((WIDTH - 160, 136), step_label, font=f_top, fill=(250, 204, 21, 255))
+
+    # 2. Center Kinetic Caption Card (safe zone y=780..1280, leaves right 140px clear for YT buttons)
+    card_x0 = 56
+    card_x1 = WIDTH - 132
+    max_text_w = (card_x1 - card_x0) - 68
+
+    f_phase = get_font(lang, 30, bold=True)
+    f_headline = get_font(lang, 56 if lang == "ko" else 52, bold=True)
+    f_sub = get_font(lang, 38 if lang == "ko" else 36, bold=False)
+
+    phase_clean = clean_caption_text(phase)
+    headline_lines = wrap_text_pixels(draw, center_caption, f_headline, max_text_w)[:3]
+    # Show concise punchy narration excerpt (first ~90 chars) for mute viewers
+    narr_short = clean_caption_text(narration)
+    if len(narr_short) > 105:
+        narr_short = narr_short[:102].rstrip() + "..."
+    sub_lines = wrap_text_pixels(draw, narr_short, f_sub, max_text_w)[:3]
+
+    line_h_head = 72
+    line_h_sub = 52
+    card_h = 84 + len(headline_lines) * line_h_head + (len(sub_lines) * line_h_sub + 24 if sub_lines else 0)
+    card_y0 = max(680, int(1020 - card_h / 2))
+    card_y1 = card_y0 + card_h
+
+    # High-contrast card with bright accent border
+    border_col = (250, 204, 21, 245) if beat_idx == 0 else (59, 130, 246, 235)
+    draw.rounded_rectangle(
+        [card_x0, card_y0, card_x1, card_y1],
+        radius=30,
+        fill=(15, 23, 42, 232),
+        outline=border_col,
+        width=5,
+    )
+
+    cur_y = card_y0 + 26
+    draw.text((card_x0 + 34, cur_y), phase_clean, font=f_phase, fill=(147, 197, 253, 255))
+    cur_y += 48
+
+    for hl in headline_lines:
+        draw.text((card_x0 + 34, cur_y), hl, font=f_headline, fill=(250, 204, 21, 255))
+        cur_y += line_h_head
+
+    if sub_lines:
+        cur_y += 10
+        for sl in sub_lines:
+            draw.text((card_x0 + 34, cur_y), sl, font=f_sub, fill=(241, 245, 249, 255))
+            cur_y += line_h_sub
+
+    # 3. Persistent Bottom Brand Search Funnel Bar (y=1430..1520, safely above YT bottom UI)
+    cta_text = (
+        '구글 검색: "AIFitCheck"  |  관련 동영상 링크 클릭'
+        if lang == "ko"
+        else 'Search Google: "AIFitCheck"  |  Tap Related Video'
+    )
+    f_cta = get_font(lang, 34, bold=True)
+    cta_y0 = 1435
+    draw.rounded_rectangle(
+        [56, cta_y0, WIDTH - 132, cta_y0 + 82],
+        radius=20,
+        fill=(16, 185, 129, 238),
+    )
+    draw.text((88, cta_y0 + 20), cta_text, font=f_cta, fill=(255, 255, 255, 255))
+
+    overlay.save(out_png, "PNG")
+
+
+async def synth_beat_tts(text: str, lang: str, out_mp3: Path) -> None:
+    voices = (
+        ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural"]
+        if lang == "ko"
+        else ["en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural"]
+    )
+    rate = "+16%" if lang == "ko" else "+12%"
+    last_err = None
+    for attempt in range(4):
+        voice = voices[attempt % len(voices)]
+        try:
+            comm = edge_tts.Communicate(text, voice=voice, rate=rate)
+            await comm.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                return
+        except Exception as exc:
+            last_err = exc
+            print(f"[tts] Retry {attempt + 1}/4 ({voice}) after error: {exc}")
+            await asyncio.sleep(1.5 * (attempt + 1))
+    raise RuntimeError(f"Edge-TTS failed after retries: {last_err}")
+
+
+def get_audio_duration(ffmpeg_exe: str, media_path: Path) -> float:
+    res = subprocess.run(
+        [ffmpeg_exe, "-i", str(media_path)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        encoding="utf-8",
+        errors="ignore",
+    )
+    m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr)
+    if not m:
+        return 4.0
+    return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
+
+
+def maybe_generate_veo_hook(script: dict, out_mp4: Path) -> Path | None:
+    """
+    Optional Google AI Pro Veo 3.1 API hook generator.
+    Uses GEMINI_API_KEY (eligible for Google AI Pro's included $10/mo AI Studio credit;
+    Veo 3.1 Lite costs ~$0.05/sec -> ~$0.25 for a 5-second vertical 9:16 hook).
+    """
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key:
+        print("[veo] GEMINI_API_KEY not set — skipping live Veo API call.")
+        return None
+
+    model = os.environ.get("VEO_MODEL", "veo-3.1-fast-generate-preview")
+    prompt = (
+        f"Sleek modern tech studio vertical 9:16 shot illustrating AI hardware and "
+        f"futuristic glowing GPU benchmarks for '{script['title']}', crisp cinematic "
+        f"lighting, dark blue and emerald neon accents, no text watermark."
+    )
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:predictLongRunning"
+    payload = json.dumps(
+        {
+            "instances": [{"prompt": prompt}],
+            "parameters": {"aspectRatio": "9:16", "durationSeconds": 5},
+        }
+    ).encode("utf-8")
+
+    req = urllib.request.Request(
+        endpoint,
+        data=payload,
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+        method="POST",
+    )
+    try:
+        print(f"[veo] Requesting 5s 9:16 hook via {model}…")
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            op = json.loads(resp.read().decode("utf-8"))
+        op_name = op.get("name")
+        if not op_name:
+            print("[veo] Unexpected response without operation name; falling back to Chrome capture.")
+            return None
+
+        poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
+        for _ in range(36):
+            time.sleep(5)
+            preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
+            with urllib.request.urlopen(preq, timeout=20) as presp:
+                status = json.loads(presp.read().decode("utf-8"))
+            if status.get("done"):
+                samples = (
+                    status.get("response", {})
+                    .get("generateVideoResponse", {})
+                    .get("generatedSamples", [])
+                )
+                uri = samples[0].get("video", {}).get("uri") if samples else None
+                if uri:
+                    BROLL_DIR.mkdir(parents=True, exist_ok=True)
+                    dreq = urllib.request.Request(uri, headers={"x-goog-api-key": api_key})
+                    with urllib.request.urlopen(dreq, timeout=60) as dresp:
+                        out_mp4.write_bytes(dresp.read())
+                    print(f"[veo] Saved Veo hook clip -> {out_mp4}")
+                    return out_mp4
+                break
+    except Exception as exc:
+        print(f"[veo] API call failed ({exc}); falling back cleanly to live Chrome capture.")
+    return None
+
+
+def render_script_to_mp4(
+    script: dict, browser_exe: str, ffmpeg_exe: str, use_veo: bool = False
+) -> Path:
+    sid = script["id"]
+    lang = script.get("lang", "ko")
+    beats = script.get("beats", [])
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    BROLL_DIR.mkdir(parents=True, exist_ok=True)
+
+    # Check if user dropped a Google Flow / Veo B-roll clip for Beat 1
+    veo_clip = None
+    specific_broll = BROLL_DIR / f"{sid}.mp4"
+    default_broll = BROLL_DIR / "default-hook.mp4"
+    if specific_broll.exists():
+        veo_clip = specific_broll
+        print(f"[render] Using Google Flow/Veo B-roll hook: {veo_clip.name}")
+    elif use_veo:
+        veo_clip = maybe_generate_veo_hook(script, specific_broll)
+    elif default_broll.exists():
+        veo_clip = default_broll
+        print(f"[render] Using default Veo B-roll hook: {default_broll.name}")
+
+    with tempfile.TemporaryDirectory(prefix=f"aifit_{sid}_") as tmp:
+        work = Path(tmp)
+
+        # 1. Capture live AIFitCheck mobile retina screenshot
+        tall_png = work / "live_tall.png"
+        target_url = script.get("targetUrl", f"https://aifitcheck.pages.dev/{lang}/")
+        print(f"[render] Capturing live page: {target_url}")
+        ok = capture_live_tall_screenshot(browser_exe, target_url, tall_png)
+        if ok:
+            bg_paths = slice_beat_backgrounds(tall_png, len(beats), work)
+        else:
+            print("[render] Live capture fallback triggered; generating branded backdrop.")
+            fb = work / "fallback.png"
+            create_fallback_background(script["title"], lang, fb)
+            bg_paths = [fb] * len(beats)
+
+        # 2. Generate TTS audio + transparent RGBA overlays + individual beat MP4 segments
+        seg_paths: list[Path] = []
+        for idx, beat in enumerate(beats):
+            mp3_path = work / f"beat_{idx}.mp3"
+            asyncio.run(synth_beat_tts(beat["narration"], lang, mp3_path))
+            dur = max(1.8, get_audio_duration(ffmpeg_exe, mp3_path) + 0.12)
+
+            ov_path = work / f"overlay_{idx}.png"
+            build_caption_overlay(
+                lang=lang,
+                beat_idx=idx,
+                beat_count=len(beats),
+                phase=beat["phase"],
+                center_caption=beat["centerCaption"],
+                narration=beat["narration"],
+                out_png=ov_path,
+            )
+
+            seg_mp4 = work / f"seg_{idx}.mp4"
+            frames = int(dur * FPS)
+
+            if idx == 0 and veo_clip is not None:
+                # Composite kinetic hook caption over user's Veo 3.1 / Google Flow clip
+                cmd = [
+                    ffmpeg_exe,
+                    "-y",
+                    "-stream_loop",
+                    "-1",
+                    "-i",
+                    str(veo_clip),
+                    "-i",
+                    str(ov_path),
+                    "-i",
+                    str(mp3_path),
+                    "-filter_complex",
+                    (
+                        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+                        f"crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1[bg];"
+                        f"[bg][1:v]overlay=0:0:format=auto[v]"
+                    ),
+                    "-map",
+                    "[v]",
+                    "-map",
+                    "2:a",
+                    "-t",
+                    f"{dur:.3f}",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "fast",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "160k",
+                    "-ar",
+                    "44100",
+                    "-ac",
+                    "2",
+                    str(seg_mp4),
+                ]
+            else:
+                # Smooth Ken Burns subtle zoom on live AIFitCheck screenshot + kinetic overlay
+                zoom_expr = (
+                    "min(zoom+0.0007,1.08)" if idx % 2 == 0 else "if(eq(on,1),1.08,max(zoom-0.0007,1.0))"
+                )
+                cmd = [
+                    ffmpeg_exe,
+                    "-y",
+                    "-loop",
+                    "1",
+                    "-i",
+                    str(bg_paths[idx]),
+                    "-i",
+                    str(ov_path),
+                    "-i",
+                    str(mp3_path),
+                    "-filter_complex",
+                    (
+                        f"[0:v]scale={WIDTH}:{HEIGHT},zoompan=z='{zoom_expr}':"
+                        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}[bg];"
+                        f"[bg][1:v]overlay=0:0:format=auto[v]"
+                    ),
+                    "-map",
+                    "[v]",
+                    "-map",
+                    "2:a",
+                    "-t",
+                    f"{dur:.3f}",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "fast",
+                    "-pix_fmt",
+                    "yuv420p",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "160k",
+                    "-ar",
+                    "44100",
+                    "-ac",
+                    "2",
+                    str(seg_mp4),
+                ]
+
+            proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            if proc.returncode != 0:
+                raise RuntimeError(
+                    f"FFmpeg beat {idx} failed:\n{proc.stderr.decode('utf-8', errors='ignore')[-800:]}"
+                )
+            seg_paths.append(seg_mp4)
+
+        # 3. Concatenate all beats seamlessly (jump-cut pacing, zero dead silence)
+        concat_txt = work / "concat.txt"
+        concat_txt.write_text(
+            "\n".join(f"file '{p.as_posix()}'" for p in seg_paths), encoding="utf-8"
+        )
+        final_mp4 = OUT_DIR / f"{sid}.mp4"
+        concat_cmd = [
+            ffmpeg_exe,
+            "-y",
+            "-f",
+            "concat",
+            "-safe",
+            "0",
+            "-i",
+            str(concat_txt),
+            "-c",
+            "copy",
+            "-movflags",
+            "+faststart",
+            str(final_mp4),
+        ]
+        cproc = subprocess.run(concat_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if cproc.returncode != 0:
+            raise RuntimeError(
+                f"FFmpeg concat failed:\n{cproc.stderr.decode('utf-8', errors='ignore')[-800:]}"
+            )
+
+    # 4. Write ready-to-paste YouTube upload metadata card
+    meta_txt = OUT_DIR / f"{sid}-upload.txt"
+    hashtags = " ".join(script.get("hashtags", []))
+    meta_txt.write_text(
+        "\n".join(
+            [
+                f"TITLE:\n{script['title']} #Shorts",
+                "",
+                "DESCRIPTION:",
+                f"{script['title']}",
+                f"URL: {script.get('targetUrl', 'https://aifitcheck.pages.dev/')}",
+                "(※ 쇼츠 설명란 링크는 클릭이 제한되므로, 채널 관련 동영상 또는 프로필 링크 / 구글 'AIFitCheck' 검색을 안내하세요!)",
+                "",
+                hashtags,
+                "",
+                "PINNED COMMENT:",
+                script.get("pinnedCommentText", ""),
+            ]
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+
+    final_dur = get_audio_duration(ffmpeg_exe, final_mp4)
+    size_mb = final_mp4.stat().st_size / (1024 * 1024)
+    print(f"[OK] Rendered {final_mp4.name} ({final_dur:.1f}s, {size_mb:.2f} MB)")
+    return final_mp4
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Render AIFitCheck 1080x1920 YouTube Shorts MP4s")
+    parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
+    parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
+    parser.add_argument("--lang", choices=["ko", "en", "all"], default="all", help="Filter by language")
+    parser.add_argument("--veo", action="store_true", help="Generate Beat 1 cinematic hook via Google Veo 3.1 API (requires GEMINI_API_KEY)")
+    args = parser.parse_args()
+
+    if not PACK_PATH.exists():
+        print(f"Missing {PACK_PATH}. Run `npm run shorts:generate` first.")
+        sys.exit(1)
+
+    pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+    scripts = pack.get("scripts", [])
+
+    if args.id:
+        selected = [s for s in scripts if s["id"] == args.id]
+        if not selected:
+            print(f"Script id not found: {args.id}")
+            print("Available:", ", ".join(s["id"] for s in scripts))
+            sys.exit(1)
+    else:
+        if args.lang != "all":
+            scripts = [s for s in scripts if s.get("lang") == args.lang]
+        selected = scripts[: args.limit]
+
+    browser_exe = find_browser()
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    print(f"[init] Browser: {browser_exe}")
+    print(f"[init] FFmpeg:  {ffmpeg_exe}")
+    print(f"[init] Rendering {len(selected)} Short(s)…")
+
+    rendered = []
+    for s in selected:
+        rendered.append(render_script_to_mp4(s, browser_exe, ffmpeg_exe, use_veo=args.veo))
+
+    print("\n=== RENDER COMPLETE ===")
+    for p in rendered:
+        print(f"  -> {p}")
+
+
+if __name__ == "__main__":
+    main()
