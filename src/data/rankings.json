@@ -1,22 +1,22 @@
 {
   "lastSynced": "2026-12-08",
   "methodologyNote": {
-    "en": "Rankings reflect global state-of-the-art performance across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining LMArena, Artificial Analysis, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR, and VBench. Live Hugging Face downloads, OpenRouter frontier releases, and official URLs are auto-synced every Monday via GitHub Actions.",
-    "ko": "본 랭킹은 개인 PC 사양 기준이 아닌 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 기준입니다. LMArena(챗봇 아레나), Artificial Analysis, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR, VBench를 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 라이브 지표와 공식 URL을 자동 갱신합니다.",
-    "ja": "本ランキングは個人のPCスペックではなく、現存する全クラウドAIおよびオープンウェイトモデルの客観的性能基準です。LMArena・Artificial Analysis・SWE-bench・LiveCodeBench・HF Open ASR・VBenchを総合し、毎週月曜日に自動同期します。",
-    "es": "Este ranking refleja el rendimiento global real de todos los modelos existentes de IA Cloud y Local (pesos abiertos), combinando LMArena, Artificial Analysis, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR y VBench con sincronización semanal automática."
+    "en": "December 2026 global rankings across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR. Live Hugging Face downloads, OpenRouter frontier model contexts/releases, and official URLs are auto-synced every Monday via GitHub Actions.",
+    "ko": "2026년 12월 기준 개인 PC 사양 제한 없이 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 순위입니다. Artificial Analysis(Intelligence · Image · Video · Speech Arena), LMArena, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR을 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 공식 API와 출처 링크를 자동 동기화합니다.",
+    "ja": "2026年12月時点の現存クラウドAIおよびオープンウェイトモデルの客観的ランキングです。Artificial Analysis・LMArena・SWE-bench Verified・LiveCodeBench・HF Open ASRを総合し、毎週月曜日に自動同期します。",
+    "es": "Ranking global actualizado a diciembre de 2026 de todos los modelos Cloud y Locales (pesos abiertos) existentes según Artificial Analysis, LMArena, SWE-bench Verified, LiveCodeBench y Hugging Face Open ASR."
   },
   "sources": {
     "chat": [
       {
+        "name": "Artificial Analysis Intelligence",
+        "url": "https://artificialanalysis.ai/leaderboards/models",
+        "metric": "Composite Intelligence Index (Dec 2026)"
+      },
+      {
         "name": "LMArena (Chatbot Arena)",
         "url": "https://lmarena.ai/",
         "metric": "Blind Human Preference Elo"
-      },
-      {
-        "name": "Artificial Analysis",
-        "url": "https://artificialanalysis.ai/leaderboards/models",
-        "metric": "Intelligence Index & Speed"
       },
       {
         "name": "LiveBench",
@@ -28,12 +28,12 @@
       {
         "name": "Artificial Analysis Intelligence",
         "url": "https://artificialanalysis.ai/leaderboards/models",
-        "metric": "Reasoning, GPQA & Math Composite"
+        "metric": "Reasoning, GPQA & Math Index"
       },
       {
         "name": "LiveBench Reasoning",
         "url": "https://livebench.ai/",
-        "metric": "Monthly Fresh Math & Logic"
+        "metric": "Fresh Monthly Math & Logic"
       },
       {
         "name": "LMArena Hard Prompts",
@@ -53,16 +53,16 @@
         "metric": "Fresh Competitive Coding Pass@1"
       },
       {
-        "name": "Aider Polyglot Leaderboard",
-        "url": "https://aider.chat/docs/leaderboards/",
-        "metric": "Multi-Language Refactoring Accuracy"
+        "name": "Artificial Analysis Coding Index",
+        "url": "https://artificialanalysis.ai/leaderboards/models",
+        "metric": "Agentic & Multi-File Coding Score"
       }
     ],
     "image": [
       {
         "name": "Artificial Analysis Image Arena",
         "url": "https://artificialanalysis.ai/text-to-image/arena",
-        "metric": "Blind Pairwise Image Elo"
+        "metric": "AA-Image-T2I v2.1 Blind Elo"
       },
       {
         "name": "LMArena Image Leaderboard",
@@ -74,24 +74,24 @@
       {
         "name": "Hugging Face Open ASR Leaderboard",
         "url": "https://huggingface.co/spaces/hf-audio/open_asr_leaderboard",
-        "metric": "Word Error Rate (WER) & Speed (RTFx)"
+        "metric": "WER Accuracy & Speed (RTFx)"
       },
       {
         "name": "Artificial Analysis Speech Arena",
         "url": "https://artificialanalysis.ai/text-to-speech/arena",
-        "metric": "TTS Naturalness & Latency Elo"
+        "metric": "TTS & Live Voice Agent Elo"
       }
     ],
     "video": [
       {
         "name": "Artificial Analysis Video Arena",
         "url": "https://artificialanalysis.ai/text-to-video/arena",
-        "metric": "Blind Video Generation Elo"
+        "metric": "AA-Video-T2V v2.1 Blind Elo"
       },
       {
         "name": "VBench Leaderboard",
         "url": "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard",
-        "metric": "Motion Consistency & Quality Suite"
+        "metric": "Open-Weight Video Quality Suite"
       }
     ]
   },
@@ -99,589 +99,630 @@
     {
       "rank": 1,
       "combinedRank": 1,
-      "id": "cloud-chat-gemini",
-      "name": "Google Gemini 2.5 Pro",
-      "provider": "Google DeepMind",
-      "track": "cloud",
-      "category": "chat",
-      "primaryBenchmark": "LMArena Overall & Multimodal",
-      "scoreDisplay": "Top Elo Tier · 1M Context",
-      "highlight": {
-        "en": "Consistently ranks at the top of LMArena overall and long-context evaluations with native PDF, video, and audio understanding.",
-        "ko": "LMArena 종합·멀티모달 최상위권 모델. 100만 토큰 컨텍스트로 긴 PDF·영상·다국어 문서를 한 번에 처리하는 종합 올라운더입니다.",
-        "ja": "LMArena総合・長文処理の最上位。100万トークンの巨大コンテキストとマルチモーダル性能が圧倒的。",
-        "es": "Líder constante en LMArena con ventana de 1M de tokens y análisis nativo de PDF, video y audio."
-      },
-      "bestFor": {
-        "en": "Long documents, multimodal research & everyday chat",
-        "ko": "긴 PDF·영상 분석, 다국어 대화, 종합 업무",
-        "ja": "長文PDF・動画要約、日常会話から専門調査まで",
-        "es": "Documentos largos, investigación multimodal y chat diario"
-      },
-      "minVramOrPrice": "Free / $19.99 mo",
-      "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://gemini.google.com",
-      "openRouterId": "google/gemini-2.5-pro",
-      "lastVerified": "2026-12-08"
-    },
-    {
-      "rank": 2,
-      "combinedRank": 2,
-      "id": "cloud-chat-chatgpt",
-      "name": "OpenAI ChatGPT (GPT-4o / Frontier)",
-      "provider": "OpenAI",
-      "track": "cloud",
-      "category": "chat",
-      "primaryBenchmark": "LMArena Overall & Voice",
-      "scoreDisplay": "Top Elo Tier · All-Round",
-      "highlight": {
-        "en": "Benchmark leader for conversational fluidity, real-time web search, Advanced Voice Mode, and broad consumer tool integrations.",
-        "ko": "자연스러운 대화 흐름, 실시간 웹 검색, 고급 음성 대화, 이미지·파일 분석을 통합한 글로벌 표준 만능 클라우드 AI입니다.",
-        "ja": "自然な音声会話・Web検索・画像解析を統合した万能クラウドAIの定番。",
-        "es": "Referente global por su fluidez conversacional, voz avanzada, búsqueda web e integración de herramientas."
-      },
-      "bestFor": {
-        "en": "All-round brainstorming, voice chat & live search",
-        "ko": "만능 브레인스토밍, 모바일 음성 회화, 일반 업무",
-        "ja": "万能ブレインストーミング・音声会話・日常業務",
-        "es": "Lluvia de ideas, voz en móvil y tareas diarias"
-      },
-      "minVramOrPrice": "Free / $20 mo",
-      "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/gpt-4o",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "contextLength": 128000,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
-      "rank": 3,
-      "combinedRank": 3,
-      "id": "cloud-chat-claude",
-      "name": "Anthropic Claude (Sonnet / Opus)",
+      "id": "cloud-chat-claude-fable",
+      "name": "Anthropic Claude Fable 5.2 (Max)",
       "provider": "Anthropic",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "LMArena Writing & Instruction",
-      "scoreDisplay": "#1 Preferred Writing Tone",
+      "primaryBenchmark": "Artificial Analysis Intelligence #1",
+      "scoreDisplay": "AA Index ~65 · 1M Context",
       "highlight": {
-        "en": "Top-ranked by human evaluators for nuanced, non-robotic prose, complex instruction following, and clean structured reports.",
-        "ko": "기계적인 말투가 가장 적은 자연스러운 한국어·영어 문장력과 정밀한 지시 이행으로 보고서·기획서 작성 선호도 최상위입니다.",
-        "ja": "AI臭さの少ない極めて自然な文章力と指示追従性で、ビジネス文書作成の最高峰。",
-        "es": "Favorito en redacción natural, seguimiento preciso de instrucciones y documentos estructurados."
+        "en": "Ranks #1 on the December 2026 Artificial Analysis Intelligence Index (~65), leading long-horizon knowledge work, nuanced instruction following, and agentic execution.",
+        "ko": "2026년 12월 기준 Artificial Analysis 지능 지수 1위(~65점)! 장기 복합 지식 업무, 자연스러운 문장력, 에이전트 실행 능력 전반에서 최정상에 오른 프론티어 모델입니다.",
+        "ja": "2026年12月時点でArtificial Analysis知能指数トップ（約65）。長時間の複合業務・自然な文章力・エージェント実行で首位。",
+        "es": "Número 1 en el Índice de Inteligencia de Artificial Analysis (~65) en diciembre de 2026 para tareas complejas y agentes."
       },
       "bestFor": {
-        "en": "Executive writing, nuanced editing & structured analysis",
-        "ko": "자연스러운 보고서·이메일·기획서 작성 및 정밀 편집",
-        "ja": "自然なビジネス文書・メール・長文編集",
-        "es": "Redacción profesional, ensayos y edición fina"
+        "en": "Complex long-horizon knowledge work, writing & agents",
+        "ko": "고난도 지식 업무, 전문 보고서, 장기 에이전트 작업",
+        "ja": "高度な知識業務・専門文書・自律エージェント",
+        "es": "Trabajo intelectual complejo, redacción y agentes"
       },
-      "minVramOrPrice": "Free / $20 mo",
+      "minVramOrPrice": "Claude Pro / Max · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-3.7-sonnet",
-      "lastVerified": "2026-12-08"
-    },
-    {
-      "rank": 1,
-      "combinedRank": 4,
-      "id": "local-chat-deepseek-v3",
-      "name": "DeepSeek-V3 (671B MoE)",
-      "provider": "DeepSeek AI",
-      "track": "local",
-      "category": "chat",
-      "primaryBenchmark": "LMArena Open-Weight Overall #1",
-      "scoreDisplay": "671B MoE (37B Active) · MIT",
-      "highlight": {
-        "en": "Highest-ranking open-weight general chat model globally—activating 37B parameters per token to match top proprietary cloud models.",
-        "ko": "현존 오픈웨이트 종합 대화 부문 최상위 모델. 671B MoE(토큰당 37B 활성) 구조로 상용 클라우드 최상위권에 육박하는 성능을 제공합니다.",
-        "ja": "現存するオープンウェイト総合チャット最上位。671B MoE（活性37B）で商用フロンティアに迫る実力。",
-        "es": "Modelo abierto líder global en chat general: arquitectura MoE de 671B (37B activos) al nivel de la nube."
-      },
-      "bestFor": {
-        "en": "Enterprise/server self-hosting & top open-weight quality",
-        "ko": "사내 서버·멀티 GPU 자체 구축 (개인 PC는 증류/경량 모델 권장)",
-        "ja": "サーバー・マルチGPUでの最高峰オープンAI自社運用",
-        "es": "Servidores propios y máxima calidad open-weight"
-      },
-      "minVramOrPrice": "Server / Multi-GPU (Full 671B)",
-      "licenseOrAccess": "MIT (Open-Weight)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
-      "localModelSlug": "deepseek-r1-distill-qwen-14b",
-      "hfRepoId": "deepseek-ai/DeepSeek-V3",
+      "openRouterId": "anthropic/claude-fable-5.2",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 921959,
-        "hfLikes": 4087,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
-      "rank": 2,
-      "combinedRank": 5,
-      "id": "local-chat-qwen-72b",
-      "name": "Qwen 2.5 72B Instruct",
-      "provider": "Alibaba Qwen",
-      "track": "local",
-      "category": "chat",
-      "primaryBenchmark": "Open-Weight Multilingual & LiveBench",
-      "scoreDisplay": "Top Dense Open-Weight · 128K",
-      "highlight": {
-        "en": "Leading dense open-weight model for multilingual fluency (29+ languages including Korean/Japanese), structured JSON, and long context.",
-        "ko": "단일 밀집(Dense) 오픈웨이트 중 한국어·다국어·구조화 출력과 128K 장문 처리에서 최상위 평가를 받는 대표 모델입니다.",
-        "ja": "多言語・日本語性能と128K長文構造化でトップ評価の72B密（Dense）オープンモデル。",
-        "es": "Líder denso de pesos abiertos en precisión multilingüe (29+ idiomas) y contexto de 128K."
-      },
-      "bestFor": {
-        "en": "64GB+ Macs, dual-GPU rigs (32B/7B variants for PC)",
-        "ko": "64GB+ 맥·듀얼 GPU (일반 PC는 Qwen 2.5 32B/7B 지원)",
-        "ja": "64GB+ Mac・マルチGPU（一般PCは32B/7B版あり）",
-        "es": "Macs 64GB+ y estaciones multi-GPU (versiones 32B/7B para PC)"
-      },
-      "minVramOrPrice": "44 GB VRAM (Full 72B) · 21GB (32B)",
-      "licenseOrAccess": "Qwen Open License",
-      "officialUrl": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct",
-      "localModelSlug": "qwen-2-5-32b",
-      "hfRepoId": "Qwen/Qwen2.5-72B-Instruct",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "hfDownloads": 162155,
-        "hfLikes": 1053,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
-      "rank": 3,
-      "id": "local-chat-llama-70b",
-      "name": "Llama 3.3 70B Instruct",
-      "provider": "Meta AI",
-      "track": "local",
-      "category": "chat",
-      "primaryBenchmark": "Open-Weight Global Standard",
-      "scoreDisplay": "405B-Class Fluency at 70B",
-      "highlight": {
-        "en": "Delivers 405B-class English dialogue and knowledge accuracy at 70B scale—the global open-weight standard across enterprise & Mac Studio.",
-        "ko": "70B 크기에서 기존 405B급 영어·지식 품질을 구현한 글로벌 오픈소스 표준 모델입니다.",
-        "ja": "70Bサイズで405B級に迫る英語・知識性能を誇るグローバルオープン標準。",
-        "es": "Estándar abierto global de 70B con fluidez de nivel 405B en inglés y conocimiento general."
-      },
-      "bestFor": {
-        "en": "64GB+ Mac Studios & multi-GPU private deployments",
-        "ko": "64GB+ 맥 스튜디오·워크스테이션 프라이빗 구축",
-        "ja": "64GB+ Mac Studio・ワークステーション構築",
-        "es": "Mac Studio 64GB+ y despliegues privados multi-GPU"
-      },
-      "minVramOrPrice": "43 GB VRAM (Q4_K_M)",
-      "licenseOrAccess": "Llama 3.3 Community",
-      "officialUrl": "https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct",
-      "localModelSlug": "llama-3-3-70b",
-      "hfRepoId": "meta-llama/Llama-3.3-70B-Instruct",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "hfDownloads": 294795,
-        "hfLikes": 3188,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
-      "rank": 1,
-      "combinedRank": 1,
-      "id": "cloud-reasoning-o3",
-      "name": "OpenAI o3 / o4-mini",
-      "provider": "OpenAI",
-      "track": "cloud",
-      "category": "reasoning",
-      "primaryBenchmark": "Artificial Analysis & LiveBench Math",
-      "scoreDisplay": "#1 Competition Math & Logic",
-      "highlight": {
-        "en": "Industry leader for multi-step test-time reasoning, PhD-level science (GPQA), and complex algorithmic problem solving.",
-        "ko": "고난도 수학(AIME)·박사급 과학(GPQA)·복잡한 다단계 논리 추론에서 최상위 정답률을 기록하는 추론 특화 모델입니다.",
-        "ja": "難関数学・科学・多段階論理推論で最高峰の正答率を誇る推論特化フロンティア。",
-        "es": "Líder en razonamiento paso a paso, matemáticas de competición y ciencia avanzada (GPQA)."
-      },
-      "bestFor": {
-        "en": "Hard STEM research, math proofs & strategic logic",
-        "ko": "고난도 수학·과학·알고리즘·복잡한 의사결정 검증",
-        "ja": "高度STEM研究・数学証明・難問ロジック",
-        "es": "Investigación STEM, demostraciones y lógica compleja"
-      },
-      "minVramOrPrice": "Free Limited / $20 mo",
-      "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/o3",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "contextLength": 200000,
+        "contextLength": 1000000,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-reasoning-gemini",
-      "name": "Google Gemini 2.5 Pro (Thinking)",
+      "id": "cloud-chat-gemini-4",
+      "name": "Google Gemini 4 (Carbon / Neon)",
       "provider": "Google DeepMind",
       "track": "cloud",
-      "category": "reasoning",
-      "primaryBenchmark": "Artificial Analysis Intelligence Index",
-      "scoreDisplay": "Top Composite Reasoning · 1M",
+      "category": "chat",
+      "primaryBenchmark": "LMArena Text #1 (1,515–1,525+ Elo)",
+      "scoreDisplay": "LMArena #1 Elo · 1M Native Multimodal",
       "highlight": {
-        "en": "Combines native step-by-step thinking with a 1M-token context window to reason across entire books, codebases, or legal filings.",
-        "ko": "내장 사고(Thinking) 엔진과 100만 토큰 컨텍스트를 결합해 대규모 논문 묶음이나 전체 코드베이스를 한 번에 추론합니다.",
-        "ja": "思考エンジンと100万トークンを融合し、論文群や大規模コードベース全体を横断推論。",
-        "es": "Combina pensamiento paso a paso con 1M de contexto para razonar sobre repositorios o libros completos."
+        "en": "Commands the top of LMArena blind human preference (1,510–1,525+ Elo) with native 1M-token audio, video, and codebase processing plus fast time-to-first-token.",
+        "ko": "LMArena 블라인드 선호도 최상위권(1,510~1,525+ Elo)! Gemini 4 Carbon과 Neon 라인업이 100만 토큰 네이티브 멀티모달과 빠른 응답 속도로 종합 최상위를 다툽니다.",
+        "ja": "LMArenaブラインド評価で1510〜1525+ Eloの最上位。100万トークンのネイティブマルチモーダル処理と高速応答が強み。",
+        "es": "Líder en LMArena (1,510–1,525+ Elo) con procesamiento nativo multimodal de 1M de tokens y respuesta veloz."
       },
       "bestFor": {
-        "en": "Cross-document synthesis & large codebase reasoning",
-        "ko": "대규모 문서 교차 분석·논문 비교·복합 추론",
-        "ja": "複数資料の横断分析・大規模リサーチ推論",
-        "es": "Síntesis entre muchos documentos y razonamiento largo"
+        "en": "1M-token multimedia, fast chat & top human preference",
+        "ko": "100만 토큰 PDF·영상 분석, 빠른 대화, 종합 멀티모달",
+        "ja": "100万トークン資料・動画解析と高速チャット",
+        "es": "Contexto de 1M multimodal y conversación rápida"
       },
-      "minVramOrPrice": "Free / $19.99 mo",
+      "minVramOrPrice": "Free Tier / Google AI Pro · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://gemini.google.com",
-      "openRouterId": "google/gemini-2.5-pro",
-      "lastVerified": "2026-12-08"
-    },
-    {
-      "rank": 1,
-      "combinedRank": 3,
-      "id": "local-reasoning-deepseek-r1",
-      "name": "DeepSeek-R1 (671B Full Open-Weight)",
-      "provider": "DeepSeek AI",
-      "track": "local",
-      "category": "reasoning",
-      "primaryBenchmark": "Open-Weight Reasoning #1 (AIME · GPQA)",
-      "scoreDisplay": "Frontier Reasoning · MIT",
-      "highlight": {
-        "en": "Breakthrough open-weight reasoning champion rivaling closed frontier models under a permissive MIT license—with 14B/32B distillations for personal PCs.",
-        "ko": "오픈웨이트 최초로 최상위 클라우드 추론 모델과 대등하게 겨루는 MIT 라이선스 대표 추론 모델입니다. 개인 PC용 14B·32B 증류 버전도 제공합니다.",
-        "ja": "商用フロンティアに匹敵するMITライセンスの最強オープン推論モデル。個人PC向け14B/32B蒸留版も展開。",
-        "es": "Campeón de razonamiento abierto con licencia MIT que compite directamente con modelos cerrados; incluye versiones 14B/32B."
-      },
-      "bestFor": {
-        "en": "Full 671B on server / Distill 14B–32B on 12–24GB PCs",
-        "ko": "서버 풀버전(671B) · 개인 PC 12~24GB용 Distill 14B/32B",
-        "ja": "サーバー完全版（671B）・個人PC向け14B/32B蒸留版",
-        "es": "671B en servidor / Distill 14B–32B en PCs de 12–24GB"
-      },
-      "minVramOrPrice": "Server (671B) · 9.8 GB (Distill 14B)",
-      "licenseOrAccess": "MIT (100% Free)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-R1",
-      "localModelSlug": "deepseek-r1-distill-qwen-14b",
-      "hfRepoId": "deepseek-ai/DeepSeek-R1",
+      "openRouterId": "google/gemini-4-neon",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 1991650,
-        "hfLikes": 13712,
+        "contextLength": 1048576,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 3,
-      "combinedRank": 4,
-      "id": "cloud-reasoning-claude",
-      "name": "Claude Extended Thinking",
-      "provider": "Anthropic",
+      "combinedRank": 3,
+      "id": "cloud-chat-gpt62",
+      "name": "OpenAI GPT-6.2 Astra / Sol",
+      "provider": "OpenAI",
       "track": "cloud",
-      "category": "reasoning",
-      "primaryBenchmark": "LMArena Hard Prompts",
-      "scoreDisplay": "Top Analytical Transparency",
+      "category": "chat",
+      "primaryBenchmark": "Artificial Analysis & LMArena Top 3",
+      "scoreDisplay": "AA Index ~62 · 1.05M Context",
       "highlight": {
-        "en": "Produces clear, inspectable thinking chains prized for software architecture trade-offs, legal/policy review, and careful verification.",
-        "ko": "명확하고 논리적인 사고 전개로 소프트웨어 아키텍처 설계, 계약서·약관 검토, 기획 논리 검증에서 높은 평가를 받습니다.",
-        "ja": "明快な思考プロセスで設計レビュー・契約書精査・論理検証に絶大な信頼。",
-        "es": "Cadenas de pensamiento transparentes ideales para arquitectura, revisión técnica y análisis cuidadoso."
+        "en": "OpenAI's flagship GPT-6.2 Astra (precision/reasoning) and Sol (high-efficiency) pair a 1.05M context window with top-tier structured logic and tool execution.",
+        "ko": "OpenAI의 최신 플래그십 GPT-6.2 Astra(정밀 추론)와 Sol(고효율) 라인업! 105만 토큰 컨텍스트와 정교한 구조화·도구 실행 능력으로 최상위 3강을 형성합니다.",
+        "ja": "105万トークン対応の最新フラッグシップGPT-6.2 Astra／高効率Sol。緻密な論理とツール実行でトップ3。",
+        "es": "Buque insignia de OpenAI con 1.05M de contexto, destacando en precisión lógica (Astra) y eficiencia (Sol)."
       },
       "bestFor": {
-        "en": "System design trade-offs & careful policy/doc review",
-        "ko": "시스템 설계 판단, 기획서·계약서 논리 허점 검토",
-        "ja": "アーキテクチャ判断・仕様書レビュー",
-        "es": "Diseño de sistemas y revisión detallada de documentos"
+        "en": "All-round enterprise tasks, precise logic & tool calling",
+        "ko": "정밀 업무, 구조화 분석, 전천후 ChatGPT 도구 활용",
+        "ja": "精密業務・構造化分析・万能ツール活用",
+        "es": "Precisión lógica, empresa y uso avanzado de herramientas"
       },
-      "minVramOrPrice": "$20 mo Pro",
+      "minVramOrPrice": "Free Tier / ChatGPT Plus · Pro",
       "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-3.7-sonnet",
-      "lastVerified": "2026-12-08"
+      "officialUrl": "https://chatgpt.com",
+      "openRouterId": "openai/gpt-6.2-astra",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1050000,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 1,
+      "combinedRank": 4,
+      "id": "local-chat-kimi-k31",
+      "name": "Moonshot Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "track": "local",
+      "category": "chat",
+      "primaryBenchmark": "Artificial Analysis Open-Weight #1",
+      "scoreDisplay": "Open-Weight #1 (~47 Index) · 1M",
+      "highlight": {
+        "en": "Holds the #1 open-weight intelligence score on independent December 2026 leaderboards, closely trailing closed frontier models with a 1M-token context.",
+        "ko": "2026년 12월 기준 독립 벤치마크(Artificial Analysis) 오픈웨이트 종합 지능 1위! 100만 토큰 컨텍스트로 상용 프론티어를 가장 바짝 추격하는 현존 최강 오픈 모델입니다.",
+        "ja": "2026年12月時点で独立ベンチマークのオープンウェイト知能指数1位。100万トークン対応で商用最上位に肉薄。",
+        "es": "Número 1 en inteligencia open-weight en diciembre de 2026 con ventana de 1M de tokens."
+      },
+      "bestFor": {
+        "en": "Cluster self-hosting seeking #1 open-weight intelligence",
+        "ko": "멀티 GPU·서버 클러스터 환경의 최상위 오픈웨이트 자체 구축",
+        "ja": "マルチGPUサーバーでの最高峰オープンAI自社運用",
+        "es": "Clústeres multi-GPU buscando el máximo nivel open-weight"
+      },
+      "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
+      "licenseOrAccess": "Open-Weight (1M Context)",
+      "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
+      "openRouterId": "moonshotai/kimi-k3.1-pro",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 143598,
+        "hfLikes": 1939,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
+      }
     },
     {
       "rank": 2,
       "combinedRank": 5,
-      "id": "local-reasoning-qwq-32b",
-      "name": "Alibaba QwQ-32B",
-      "provider": "Alibaba Qwen",
+      "id": "local-chat-deepseek-v4",
+      "name": "DeepSeek V4.1 Flash / V4 Pro",
+      "provider": "DeepSeek AI",
       "track": "local",
-      "category": "reasoning",
-      "primaryBenchmark": "LiveBench & AIME Compact Reasoning",
-      "scoreDisplay": "RL Reasoning at 32B · Apache 2.0",
+      "category": "chat",
+      "primaryBenchmark": "Open-Weight Multimodal MoE & MIT",
+      "scoreDisplay": "MIT License · 1M Sparse Attention",
       "highlight": {
-        "en": "Reinforcement-learned 32B reasoning powerhouse achieving near-671B math & logic scores while fitting on a single 24GB GPU or 32GB Mac.",
-        "ko": "32B 단일 크기로 대규모 추론 모델에 근접한 수학·논리 성능을 달성한 강화학습(RL) 기반 오픈웨이트 추론 모델입니다.",
-        "ja": "32Bサイズで大規模推論モデルに肉薄する強化学習（RL）オープン推論モデル。24GB GPU単体で動作。",
-        "es": "Modelo de razonamiento por RL de 32B que compite con gigantes de 671B cabiendo en una sola GPU de 24GB."
+        "en": "Enterprise favorite pairing native multimodal vision, 1M sparse-attention context, and permissive MIT licensing for unrestricted self-hosting.",
+        "ko": "네이티브 멀티모달과 100만 토큰 희소 어텐션을 자유로운 MIT 라이선스로 공개한 오픈웨이트 핵심 강자입니다.",
+        "ja": "ネイティブマルチモーダル・100万トークン対応を自由なMITライセンスで提供するオープンAIの筆頭。",
+        "es": "Favorito empresarial con visión nativa, 1M de contexto y licencia MIT sin restricciones."
       },
       "bestFor": {
-        "en": "Single 24GB GPU / 32GB+ Mac high-accuracy reasoning",
-        "ko": "단일 24GB GPU·32GB+ 맥북에서 최상급 오프라인 추론",
-        "ja": "単体24GB GPU・32GB+ Macでの高精度オフライン推論",
-        "es": "Razonamiento de élite en una sola GPU de 24GB o Mac 32GB+"
+        "en": "MIT-licensed self-hosting, multimodal & long context",
+        "ko": "MIT 상업 자유 자체 구축, 장문·멀티모달 오픈웨이트",
+        "ja": "MITライセンスでの商用自社ホスティング・長文処理",
+        "es": "Autoalojamiento comercial bajo licencia MIT y 1M de contexto"
       },
-      "minVramOrPrice": "21 GB VRAM (Q4_K_M)",
+      "minVramOrPrice": "Multi-GPU Server (MoE)",
+      "licenseOrAccess": "MIT (100% Open)",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "localModelSlug": "deepseek-r1-distill-qwen-14b",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "openRouterId": "deepseek/deepseek-v4.1-flash-1017",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 520102,
+        "hfLikes": 5498,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
+      }
+    },
+    {
+      "rank": 3,
+      "id": "local-chat-qwen4",
+      "name": "Alibaba Qwen4-35B-A3B / Qwen3.8-27B",
+      "provider": "Alibaba Qwen",
+      "track": "local",
+      "category": "chat",
+      "primaryBenchmark": "Top Workstation Open-Weight (Dec 2026)",
+      "scoreDisplay": "35B MoE (3B Active) · Apache 2.0",
+      "highlight": {
+        "en": "Fresh December 2026 Qwen4-35B-A3B (1M context, only 3B active params) and Qwen3.8-27B dominate single-workstation local deployments with Apache 2.0 licensing.",
+        "ko": "2026년 12월 출시된 Qwen4-35B-A3B(토큰당 3B 활성 · 100만 컨텍스트)와 Qwen3.8-27B는 단일 24~32GB 워크스테이션·맥북에서 가장 폭발적 인기를 끄는 Apache 2.0 모델입니다.",
+        "ja": "2026年12月登場のQwen4-35B-A3B（活性3B・100万コンテキスト）とQwen3.8-27B。単体GPU／Mac最強クラスのApache 2.0モデル。",
+        "es": "Lanzado en dic. 2026: Qwen4-35B-A3B (3B activos, 1M ctx) y Qwen3.8-27B lideran estaciones locales con Apache 2.0."
+      },
+      "bestFor": {
+        "en": "24GB–32GB local desktops & Macs (blazing 3B-active speed)",
+        "ko": "24~32GB 개인 PC·맥북에서 초고속 구동 가능한 최신 다국어 로컬 AI",
+        "ja": "24〜32GBデスクトップ・Macでの超高速ローカル運用",
+        "es": "Desktops y Macs de 24–32GB a velocidad extrema"
+      },
+      "minVramOrPrice": "20–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
-      "officialUrl": "https://huggingface.co/Qwen/QwQ-32B",
+      "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
       "localModelSlug": "qwen-2-5-32b",
-      "hfRepoId": "Qwen/QwQ-32B",
+      "hfRepoId": "Qwen/Qwen4-35B-A3B",
+      "openRouterId": "qwen/qwen4-35b-a3b",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 30440,
-        "hfLikes": 2921,
+        "hfDownloads": 155467,
+        "hfLikes": 6709,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
+      }
+    },
+    {
+      "rank": 1,
+      "combinedRank": 1,
+      "id": "cloud-reasoning-claude-fable",
+      "name": "Anthropic Claude Fable 5.2 (Max)",
+      "provider": "Anthropic",
+      "track": "cloud",
+      "category": "reasoning",
+      "primaryBenchmark": "Artificial Analysis Reasoning #1",
+      "scoreDisplay": "Top Multi-Step & Deep Reasoning",
+      "highlight": {
+        "en": "At Max effort, Claude Fable 5.2 sets the December 2026 ceiling on composite reasoning, complex multi-step problem breakdown, and deep analytical accuracy.",
+        "ko": "Max 추론 모드 기준 2026년 12월 복합 추론·다단계 논리 분해·장기 문제 해결 벤치마크 최정상 모델입니다.",
+        "ja": "Max推論設定で2026年12月の複合推論・多段階問題解決ベンチマーク首位。",
+        "es": "En modo Max, marca el techo de diciembre de 2026 en razonamiento compuesto y problemas de largo horizonte."
+      },
+      "bestFor": {
+        "en": "Deep analytical reasoning, architecture & research",
+        "ko": "심층 논리 분석, 복잡한 설계 판단, 전문 리서치",
+        "ja": "深層論理分析・アーキテクチャ設計・高度リサーチ",
+        "es": "Razonamiento profundo, arquitectura e investigación"
+      },
+      "minVramOrPrice": "Claude Pro / Max · API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://claude.ai",
+      "openRouterId": "anthropic/claude-fable-5.2",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1000000,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 2,
+      "combinedRank": 2,
+      "id": "cloud-reasoning-gpt62-astra",
+      "name": "OpenAI GPT-6.2 Astra Pro (Max)",
+      "provider": "OpenAI",
+      "track": "cloud",
+      "category": "reasoning",
+      "primaryBenchmark": "AA Intelligence & Competition Math",
+      "scoreDisplay": "Top Formal Math & Science · 1.05M",
+      "highlight": {
+        "en": "Excels at rigorous competition mathematics, scientific derivations, and formal step-by-step verification across high-effort test-time compute.",
+        "ko": "고난도 경시 수학, 과학적 증명, 정밀한 단계별 검증이 필요한 이공계·논리 추론에서 최상위 정답률을 기록합니다.",
+        "ja": "難関数学・科学証明・厳密な段階検証で最上位の正答率を誇る推論モデル。",
+        "es": "Sobresale en matemáticas de competición, ciencia rigurosa y verificación paso a paso."
+      },
+      "bestFor": {
+        "en": "Hard STEM proofs, math & formal verification",
+        "ko": "고난도 수학·과학 증명, 알고리즘·정밀 논리 검증",
+        "ja": "高度STEM証明・数学・厳密ロジック検証",
+        "es": "Demostraciones STEM, matemáticas y verificación formal"
+      },
+      "minVramOrPrice": "ChatGPT Plus / Pro · API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://chatgpt.com",
+      "openRouterId": "openai/gpt-6.2-astra-pro",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1050000,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 3,
-      "id": "local-reasoning-phi4",
-      "name": "Microsoft Phi-4 14B",
-      "provider": "Microsoft",
-      "track": "local",
+      "combinedRank": 3,
+      "id": "cloud-reasoning-gemini-4",
+      "name": "Google Gemini 4 Carbon / Neon (High)",
+      "provider": "Google DeepMind",
+      "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "Dense 14B STEM & Math Efficiency",
-      "scoreDisplay": "Top Compact STEM · MIT",
+      "primaryBenchmark": "LMArena Hard Prompts & 1M Context",
+      "scoreDisplay": "AA ~60–62 · 1M Cross-Doc Logic",
       "highlight": {
-        "en": "Trained on high-quality synthetic STEM reasoning data—delivers crisp math & science accuracy without long thinking-token latency.",
-        "ko": "긴 사고 토큰 지연 없이 14B 체급에서 뛰어난 수학·과학·논리 정확도를 빠르게 도출하는 MIT 라이선스 경량 추론 모델입니다.",
-        "ja": "長い思考待ちなしで14B級トップの数学・科学精度を誇る高効率MITモデル。",
-        "es": "Gran precisión en STEM y matemáticas sin el retraso de tokens de pensamiento largos."
+        "en": "Combines high-effort thinking with 1M-token native multimodal inputs to reason across entire repositories, video lectures, or dozens of research papers at once.",
+        "ko": "고강도 추론(High)과 100만 토큰 멀티모달을 결합해 논문 수십 편, 영상 강의, 거대 코드 전체를 한 번에 교차 추론합니다.",
+        "ja": "高強度推論と100万トークンマルチモーダルを組み合わせ、複数論文や動画全体を横断推論。",
+        "es": "Une razonamiento profundo con 1M de tokens multimodales para cruzar libros, videos y repositorios."
       },
       "bestFor": {
-        "en": "Fast STEM reasoning on 12GB–16GB GPUs",
-        "ko": "지연 시간 적은 빠른 수학·이공계 로컬 추론(12~16GB)",
-        "ja": "待ち時間なしの高速STEM推論（12〜16GB GPU）",
-        "es": "Consultas STEM rápidas en GPUs de 12–16GB"
+        "en": "Cross-document synthesis & multimodal reasoning",
+        "ko": "대규모 자료 교차 추론, 논문·영상 통합 분석",
+        "ja": "大量資料の横断推論・論文／動画の統合分析",
+        "es": "Síntesis entre muchos documentos y razonamiento multimodal"
       },
-      "minVramOrPrice": "9.8 GB VRAM (Q4_K_M)",
-      "licenseOrAccess": "MIT (100% Free)",
-      "officialUrl": "https://huggingface.co/microsoft/phi-4",
-      "localModelSlug": "phi-4-14b",
-      "hfRepoId": "microsoft/phi-4",
+      "minVramOrPrice": "Free Tier / Google AI Pro · API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://gemini.google.com",
+      "openRouterId": "google/gemini-4-carbon",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 193363,
-        "hfLikes": 2332,
+        "contextLength": 1048576,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 1,
+      "combinedRank": 4,
+      "id": "local-reasoning-kimi-k31",
+      "name": "Moonshot Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
+      "track": "local",
+      "category": "reasoning",
+      "primaryBenchmark": "Artificial Analysis Open-Weight #1",
+      "scoreDisplay": "Top Open-Weight Reasoning · 1M",
+      "highlight": {
+        "en": "Leads independent open-weight reasoning and agentic problem-solving benchmarks as of December 2026.",
+        "ko": "2026년 12월 기준 오픈웨이트 추론·복합 문제 해결 지표 최상위 모델로, 서버 자체 구축 환경에서 가장 높은 추론 성능을 제공합니다.",
+        "ja": "2026年12月時点でオープンウェイト推論・問題解決ベンチマークの首位。",
+        "es": "Líder en benchmarks independientes de razonamiento open-weight en diciembre de 2026."
+      },
+      "bestFor": {
+        "en": "Maximum open-weight reasoning on server clusters",
+        "ko": "서버 클러스터 환경의 최상급 오픈웨이트 추론",
+        "ja": "サーバー環境での最高水準オープン推論",
+        "es": "Máximo razonamiento open-weight en clústeres"
+      },
+      "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
+      "licenseOrAccess": "Open-Weight (1M Context)",
+      "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
+      "openRouterId": "moonshotai/kimi-k3.1-pro",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 143598,
+        "hfLikes": 1939,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
+      }
+    },
+    {
+      "rank": 2,
+      "combinedRank": 5,
+      "id": "local-reasoning-deepseek-v4",
+      "name": "DeepSeek V4 Pro / V4.1 Flash",
+      "provider": "DeepSeek AI",
+      "track": "local",
+      "category": "reasoning",
+      "primaryBenchmark": "Open-Weight Math & Logic · MIT",
+      "scoreDisplay": "MIT Open Reasoning · 1M Context",
+      "highlight": {
+        "en": "Successor to DeepSeek-R1 pushing open-weight math, algorithmic reasoning, and enterprise MIT deployment even closer to closed flagships.",
+        "ko": "DeepSeek-R1의 계보를 잇는 V4 세대 오픈웨이트 추론 강자! 수학·알고리즘 추론에서 상용 모델과의 격차를 크게 좁혔습니다.",
+        "ja": "DeepSeek-R1の後継となるV4世代のオープン推論モデル。数学・アルゴリズムで商用級に迫る。",
+        "es": "Sucesor de DeepSeek-R1 con licencia MIT liderando matemáticas y lógica en pesos abiertos."
+      },
+      "bestFor": {
+        "en": "MIT-licensed open math, logic & private reasoning",
+        "ko": "MIT 오픈소스 수학·논리 추론 (개인 PC는 R1 Distill 14B 지원)",
+        "ja": "MITオープン数学・論理推論（個人PCは蒸留版あり）",
+        "es": "Razonamiento matemático abierto bajo licencia MIT"
+      },
+      "minVramOrPrice": "Server (Full V4) · 9.8GB (R1 Distill 14B)",
+      "licenseOrAccess": "MIT (100% Free)",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "localModelSlug": "deepseek-r1-distill-qwen-14b",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "openRouterId": "deepseek/deepseek-v4-pro-0813",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 520102,
+        "hfLikes": 5498,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
+      }
+    },
+    {
+      "rank": 3,
+      "id": "local-reasoning-qwen38",
+      "name": "Alibaba Qwen3.8-27B & Qwen4-35B-A3B",
+      "provider": "Alibaba Qwen",
+      "track": "local",
+      "category": "reasoning",
+      "primaryBenchmark": "Best Single-GPU Open Reasoning",
+      "scoreDisplay": "4.2M+ HF Downloads · Apache 2.0",
+      "highlight": {
+        "en": "Strongest reasoning density that actually fits on a single 24GB GPU or 32GB Mac Studio without needing a server rack.",
+        "ko": "대형 서버 없이 단일 24GB GPU·32GB+ 맥북에서 바로 돌릴 수 있는 현존 최강 워크스테이션급 오픈 추론 모델입니다.",
+        "ja": "サーバー不要で単体24GB GPU／32GB+ Macで動く現存最強クラスのワークステーション推論モデル。",
+        "es": "Máxima potencia de razonamiento abierto que cabe en una sola GPU de 24GB o Mac de 32GB."
+      },
+      "bestFor": {
+        "en": "Single 24GB–32GB personal workstation reasoning",
+        "ko": "단일 24~32GB 개인 PC·맥북의 고성능 오프라인 추론",
+        "ja": "単体24〜32GB個人PC・Macでの高精度オフライン推論",
+        "es": "Razonamiento local de élite en una sola GPU de 24–32GB"
+      },
+      "minVramOrPrice": "18–24 GB VRAM (Q4 GGUF)",
+      "licenseOrAccess": "Apache 2.0 (100% Free)",
+      "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "localModelSlug": "qwen-2-5-32b",
+      "hfRepoId": "Qwen/Qwen3.8-27B",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 4260079,
+        "hfLikes": 21128,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 1,
       "combinedRank": 1,
-      "id": "cloud-coding-claude",
-      "name": "Anthropic Claude (Sonnet / Opus)",
+      "id": "cloud-coding-claude-fable",
+      "name": "Anthropic Claude Fable 5.2 / Mythos 5.2",
       "provider": "Anthropic",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "SWE-bench Verified & Aider",
-      "scoreDisplay": "#1 Agentic Coding Leader",
+      "primaryBenchmark": "Agent Arena & SWE-bench Verified (92–95%+)",
+      "scoreDisplay": "#1 Coding Agent & Multi-File Edits",
       "highlight": {
-        "en": "Top developer choice on SWE-bench Verified and agentic coding workflows (Claude Code, Cursor) for reliable multi-file software engineering.",
-        "ko": "SWE-bench Verified와 실무 개발자 평가 최상위권. 여러 파일을 넘나드는 리팩토링·버그 수정·에이전트 코딩 정확도에서 선두입니다.",
-        "ja": "SWE-bench Verifiedと実務開発者の支持率トップ。複数ファイル横断のリファクタリングが圧倒的。",
-        "es": "Favorito #1 de desarrolladores en SWE-bench Verified para ingeniería de software multi-archivo."
+        "en": "Dominates developer agentic coding indexes and SWE-bench Verified multi-file patching—top choice inside Claude Code and enterprise IDEs.",
+        "ko": "Agent Arena·Coding Index 최상위 및 SWE-bench Verified 92~95%+ 기록! 멀티파일 리팩토링과 자율 코딩 에이전트 실무 1위 모델입니다.",
+        "ja": "Agent Arena・Coding Index首位、SWE-bench Verified 92〜95%+。実務エージェント開発の圧倒的王者。",
+        "es": "Domina Agent Arena y SWE-bench Verified (92–95%+) en ingeniería de software multi-archivo."
       },
       "bestFor": {
-        "en": "Full-stack refactoring, agentic coding & debugging",
-        "ko": "풀스택 개발, 멀티파일 리팩토링, 실무 에이전트 코딩",
-        "ja": "フルスタック開発・リファクタリング・エージェント開発",
-        "es": "Desarrollo full-stack, refactorización y agentes de código"
+        "en": "Autonomous coding agents, refactoring & full-stack dev",
+        "ko": "자율 코딩 에이전트, 대규모 리팩토링, 풀스택 개발",
+        "ja": "自律コーディングエージェント・大規模リファクタリング",
+        "es": "Agentes de código autónomos y desarrollo full-stack"
       },
-      "minVramOrPrice": "Free / $20 mo",
+      "minVramOrPrice": "Claude Pro / Max · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-3.7-sonnet",
-      "lastVerified": "2026-12-08"
+      "openRouterId": "anthropic/claude-fable-5.2",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1000000,
+        "lastApiCheck": "2026-12-08"
+      }
     },
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-coding-openai",
-      "name": "OpenAI o4-mini / o3 / GPT",
+      "id": "cloud-coding-gpt62",
+      "name": "OpenAI GPT-6.2 Astra / Sol",
       "provider": "OpenAI",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "LiveCodeBench & SWE-bench",
-      "scoreDisplay": "Top Competitive Coding Pass@1",
+      "primaryBenchmark": "SWE-bench Verified (~95%+) & LiveCodeBench",
+      "scoreDisplay": "Top SWE-bench & Contest Pass@1",
       "highlight": {
-        "en": "Dominates contamination-free competitive programming (LiveCodeBench) and deep algorithmic debugging with high-effort reasoning.",
-        "ko": "LiveCodeBench 알고리즘 코딩 최상위권. 까다로운 자료구조·동시성 버그·성능 최적화 문제 해결에 강점을 보입니다.",
-        "ja": "LiveCodeBench競技プログラミング最上位。難解なアルゴリズムやバグ解析に圧倒的な強さ。",
-        "es": "Domina LiveCodeBench en programación competitiva y depuración algorítmica difícil."
+        "en": "Trades #1 on SWE-bench Verified and LiveCodeBench algorithmic execution, with GPT-6.2 Sol delivering fast, cost-efficient daily coding.",
+        "ko": "SWE-bench Verified 최상위권과 LiveCodeBench 고난도 알고리즘 코딩에서 최강급 성능을 보이며, Sol 모델은 빠른 실무 가성비까지 잡았습니다.",
+        "ja": "SWE-bench Verified最上位・LiveCodeBench難問コードでトップ級。Solは高速コスパも優秀。",
+        "es": "Compite por el #1 en SWE-bench Verified y LiveCodeBench, con Sol optimizado para costo-eficiencia."
       },
       "bestFor": {
-        "en": "Hard algorithms, root-cause debugging & code tests",
-        "ko": "고난도 알고리즘, 버그 원인 추적, 테스트 설계",
-        "ja": "難関アルゴリズム・バグ原因特定・テスト設計",
-        "es": "Algoritmos difíciles, depuración profunda y pruebas"
+        "en": "Hard algorithms, deep bug fixes & scalable coding APIs",
+        "ko": "고난도 알고리즘, 정밀 버그 추적, 고효율 코딩 API",
+        "ja": "難関アルゴリズム・精密デバッグ・高効率開発API",
+        "es": "Algoritmos difíciles, depuración profunda y APIs rápidas"
       },
-      "minVramOrPrice": "Free Limited / $20 mo",
+      "minVramOrPrice": "ChatGPT Plus / Pro · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/o4-mini",
-      "lastVerified": "2026-12-08"
+      "openRouterId": "openai/gpt-6.2-astra",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1050000,
+        "lastApiCheck": "2026-12-08"
+      }
     },
     {
       "rank": 3,
       "combinedRank": 3,
-      "id": "cloud-coding-gemini",
-      "name": "Google Gemini 2.5 Pro",
+      "id": "cloud-coding-gemini-4",
+      "name": "Google Gemini 4 Neon / Carbon",
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "WebDev Arena & Long-Repo Eval",
-      "scoreDisplay": "#1 WebDev Arena · 1M Repo",
+      "primaryBenchmark": "Long-Repo SWE & WebDev Arena",
+      "scoreDisplay": "1M Full-Repo Comprehension",
       "highlight": {
-        "en": "Leads WebDev UI generation and lets you pass an entire repository (up to 1M tokens) to trace cross-module issues in one prompt.",
-        "ko": "WebDev Arena UI 구현 최상위권이며, 100만 토큰으로 프로젝트 저장소 전체를 한 번에 넣고 구조를 분석할 수 있습니다.",
-        "ja": "WebDev UI生成トップクラス。100万トークンでリポジトリ丸ごとの解析・修正に対応。",
-        "es": "Líder en WebDev Arena y único por analizar repositorios enteros de hasta 1M de tokens de una vez."
+        "en": "Excels in full-repository comprehension (1M native context) and rapid frontend/full-stack generation with low latency.",
+        "ko": "100만 토큰 컨텍스트로 거대한 코드 저장소 전체를 한 번에 이해하며 프론트엔드·풀스택 구현 속도와 품질이 뛰어납니다.",
+        "ja": "100万トークンでリポジトリ丸ごとの理解と高速なフロントエンド・フルスタック実装に強み。",
+        "es": "Sobresale en comprensión de repositorios completos (1M ctx) y generación rápida de UI."
       },
       "bestFor": {
-        "en": "Frontend UI builds & full-repository code audits",
-        "ko": "프론트엔드 UI 구현, 대규모 저장소 전체 구조 분석",
-        "ja": "フロントエンドUI構築・大規模コード監査",
-        "es": "Interfaces frontend y auditorías de repositorios enteros"
+        "en": "Whole-repo audits, UI builds & fast coding iteration",
+        "ko": "대규모 저장소 전체 분석, UI 구현, 빠른 개발 반복",
+        "ja": "大規模リポジトリ監査・UI実装・高速反復開発",
+        "es": "Auditoría de repositorios completos y creación de interfaces"
       },
-      "minVramOrPrice": "Free / $19.99 mo",
+      "minVramOrPrice": "Free Tier / Google AI Pro · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://gemini.google.com",
-      "openRouterId": "google/gemini-2.5-pro",
-      "lastVerified": "2026-12-08"
+      "openRouterId": "google/gemini-4-neon",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 1048576,
+        "lastApiCheck": "2026-12-08"
+      }
     },
     {
       "rank": 1,
       "combinedRank": 4,
-      "id": "local-coding-deepseek-r1-v3",
-      "name": "DeepSeek-R1 / V3 (671B MoE)",
+      "id": "local-coding-deepseek-v4",
+      "name": "DeepSeek V4 Pro / V4.1 Flash",
       "provider": "DeepSeek AI",
       "track": "local",
       "category": "coding",
       "primaryBenchmark": "SWE-bench & LiveCodeBench Open #1",
-      "scoreDisplay": "Top Open-Weight Coding · MIT",
+      "scoreDisplay": "#1 Open-Weight Coding · MIT",
       "highlight": {
-        "en": "Highest-scoring open-weight models on SWE-bench Verified and LiveCodeBench—narrowing the gap with closed cloud coding leaders.",
-        "ko": "SWE-bench Verified와 LiveCodeBench에서 현존 오픈웨이트 중 최고 점수를 기록하는 대형 코딩·추론 모델입니다.",
-        "ja": "SWE-bench VerifiedとLiveCodeBenchでオープンウェイト最高スコアを記録するフラッグシップ。",
-        "es": "Máxima puntuación open-weight en SWE-bench Verified y LiveCodeBench, muy cerca de los modelos cerrados."
+        "en": "Dominates open-weight SWE-bench and LiveCodeBench coding tasks under an MIT license—top enterprise self-hosted coding engine.",
+        "ko": "SWE-bench와 LiveCodeBench 오픈웨이트 코딩 부문 최상위! MIT 라이선스로 사내 보안 코딩 에이전트 구축 1순위로 꼽힙니다.",
+        "ja": "SWE-bench・LiveCodeBenchオープンウェイト首位。MITライセンスで自社コーディング基盤に最適。",
+        "es": "Domina SWE-bench y LiveCodeBench en pesos abiertos bajo licencia MIT para empresas."
       },
       "bestFor": {
-        "en": "Enterprise self-hosted code agents & complex algorithms",
-        "ko": "기업 자체 서버 코딩 에이전트 및 고난도 알고리즘 해결",
-        "ja": "自社サーバーでの高度コーディングエージェント構築",
+        "en": "Self-hosted enterprise coding agents & algorithms",
+        "ko": "기업 자체 서버 코딩 에이전트 및 고난도 알고리즘",
+        "ja": "自社サーバーでの高度コーディングエージェント",
         "es": "Agentes de código autoalojados y algoritmos complejos"
       },
-      "minVramOrPrice": "Server / Multi-GPU (Full 671B)",
+      "minVramOrPrice": "Multi-GPU Server (MoE)",
       "licenseOrAccess": "MIT (100% Free)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V3",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
       "localModelSlug": "deepseek-coder-v2-lite",
-      "hfRepoId": "deepseek-ai/DeepSeek-V3",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "openRouterId": "deepseek/deepseek-v4-pro-0813",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 921959,
-        "hfLikes": 4087,
-        "lastApiCheck": "2026-12-08"
+        "hfDownloads": 520102,
+        "hfLikes": 5498,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
       }
     },
     {
       "rank": 2,
       "combinedRank": 5,
-      "id": "local-coding-qwen32b",
-      "name": "Qwen 2.5 Coder 32B Instruct",
-      "provider": "Alibaba Qwen",
+      "id": "local-coding-kimi-k31",
+      "name": "Moonshot Kimi K3.1 Pro",
+      "provider": "Moonshot AI",
       "track": "local",
       "category": "coding",
-      "primaryBenchmark": "Aider & Consumer Open Coding #1",
-      "scoreDisplay": "Best Single-GPU Coding · Apache 2.0",
+      "primaryBenchmark": "Open-Weight Terminal & Frontend Arena",
+      "scoreDisplay": "Top Open Agentic Coding · 1M",
       "highlight": {
-        "en": "Strongest dedicated open-weight coding model runnable on a single 24GB GPU or 32GB Mac, rivaling GPT-4o across 90+ languages.",
-        "ko": "단일 24GB GPU나 32GB+ 맥에서 사내 보안 코드를 외부 전송 없이 GPT-4o급으로 작성하는 코딩 전용 오픈웨이트 대표 모델입니다.",
-        "ja": "単体24GB GPU・32GB+ MacでGPT-4o級のコーディングを実現するApache 2.0専用モデル。",
-        "es": "Mejor modelo abierto dedicado a código para una sola GPU de 24GB, con calidad cercana a GPT-4o."
+        "en": "Excels at terminal tool-calling, frontend UI generation, and long-context repository patching across open-weight coding leaderboards.",
+        "ko": "터미널 명령 실행, 프론트엔드 UI 코딩, 100만 토큰 저장소 수정에서 최상위 평가를 받는 오픈웨이트 코딩 강자입니다.",
+        "ja": "ターミナル操作・フロントエンドUI・100万トークン修正でトップ級のオープンコーディングモデル。",
+        "es": "Destaca en agentes de terminal, código frontend y parches de repositorios largos en pesos abiertos."
       },
       "bestFor": {
-        "en": "24GB GPUs & 32GB+ Macs replacing paid coding chats",
-        "ko": "24GB GPU·32GB+ 맥북의 보안 코딩 & 유료 구독 대체",
-        "ja": "24GB GPU・32GB+ Macでの本格ローカル開発",
-        "es": "GPUs de 24GB y Macs 32GB+ para reemplazar Copilot"
+        "en": "Frontend engineering & agentic terminal workflows",
+        "ko": "프론트엔드 UI 개발 및 터미널 기반 코딩 에이전트",
+        "ja": "フロントエンド開発・ターミナル型エージェント",
+        "es": "Desarrollo frontend y flujos de terminal autónomos"
       },
-      "minVramOrPrice": "21 GB VRAM (Q4_K_M) · 9.8GB (14B)",
-      "licenseOrAccess": "Apache 2.0 (100% Free)",
-      "officialUrl": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
-      "localModelSlug": "qwen-2-5-coder-32b",
-      "hfRepoId": "Qwen/Qwen2.5-Coder-32B-Instruct",
+      "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
+      "licenseOrAccess": "Open-Weight (1M Context)",
+      "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
+      "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
+      "openRouterId": "moonshotai/kimi-k3.1-pro",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 406959,
-        "hfLikes": 2214,
-        "lastApiCheck": "2026-12-08"
+        "hfDownloads": 143598,
+        "hfLikes": 1939,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
       }
     },
     {
       "rank": 3,
-      "id": "local-coding-deepseek-v2",
-      "name": "DeepSeek-Coder-V2 (236B MoE / Lite)",
-      "provider": "DeepSeek AI",
+      "id": "local-coding-glm-qwen",
+      "name": "Z.ai GLM-5.3-Flash & Qwen3.8-27B",
+      "provider": "Z.ai / Alibaba Qwen",
       "track": "local",
       "category": "coding",
-      "primaryBenchmark": "338 Languages & Fast FIM",
-      "scoreDisplay": "MoE Architecture · Ultra-Fast FIM",
+      "primaryBenchmark": "Top Local Desktop Dev Agents",
+      "scoreDisplay": "5.4M+ HF Downloads · Desktop Ready",
       "highlight": {
-        "en": "Dedicated coding MoE family supporting 338 programming languages with ultra-low latency Fill-in-the-Middle IDE autocomplete.",
-        "ko": "338개 프로그래밍 언어를 지원하는 코딩 전용 MoE 라인업으로, IDE 실시간 자동완성(FIM) 속도와 정확도가 뛰어납니다.",
-        "ja": "338言語対応のコーディング専用MoEファミリー。超低遅延のIDEコード補完に強み。",
-        "es": "Familia MoE dedicada a código con soporte para 338 lenguajes y autocompletado instantáneo FIM."
+        "en": "Most popular open-weight coding models for single-workstation local IDE workflows—high throughput, tool calling, and strong TypeScript/Python accuracy.",
+        "ko": "단일 PC·워크스테이션 로컬 IDE 환경에서 가장 많이 다운로드되는 최신 코딩 오픈웨이트! 빠른 자동완성과 에이전트 도구 호출을 지원합니다.",
+        "ja": "単体PC・ワークステーションのローカルIDEで最も人気の最新オープンコーディングモデル。",
+        "es": "Los modelos abiertos de código más descargados para estaciones locales e IDEs con agentes."
       },
       "bestFor": {
-        "en": "High-speed IDE inline tab completion & multi-language repos",
-        "ko": "실시간 IDE 자동완성 및 다언어 코드베이스 지원",
-        "ja": "リアルタイムIDEインライン補完・多言語開発",
-        "es": "Autocompletado rápido en IDE y proyectos multilingües"
+        "en": "Local VS Code / Continue / OpenCode workstations",
+        "ko": "개인 PC·워크스테이션 VS Code 무료 로컬 코딩 에이전트",
+        "ja": "個人PCでのVS Code無料ローカル開発エージェント",
+        "es": "Estaciones locales con VS Code, Continue y OpenCode"
       },
-      "minVramOrPrice": "Multi-GPU (236B) · 10.5 GB (Lite 16B)",
-      "licenseOrAccess": "DeepSeek Open License",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
-      "localModelSlug": "deepseek-coder-v2-lite",
-      "hfRepoId": "deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct",
+      "minVramOrPrice": "16–24 GB VRAM (Q4 GGUF)",
+      "licenseOrAccess": "Open-Weight (Apache / MIT)",
+      "officialUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash",
+      "localModelSlug": "qwen-2-5-coder-32b",
+      "hfRepoId": "zai-org/GLM-5.3-Flash",
+      "openRouterId": "z-ai/glm-5.3-flash",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 68176,
-        "hfLikes": 689,
-        "lastApiCheck": "2026-12-08"
+        "hfDownloads": 5453920,
+        "hfLikes": 3242,
+        "lastApiCheck": "2026-12-08",
+        "contextLength": 1048576
       }
     },
     {
       "rank": 1,
       "combinedRank": 1,
-      "id": "cloud-image-gpt",
-      "name": "OpenAI GPT Image (ChatGPT)",
+      "id": "cloud-image-gpt26",
+      "name": "OpenAI GPT Image 2.6 (Sunburst / Flare)",
       "provider": "OpenAI",
       "track": "cloud",
       "category": "image",
-      "primaryBenchmark": "Artificial Analysis Image Arena",
-      "scoreDisplay": "#1 Prompt Adherence & Text",
+      "primaryBenchmark": "Artificial Analysis Image Arena v2.1 #1",
+      "scoreDisplay": "~1,265 Elo (#1 Overall)",
       "highlight": {
-        "en": "Top Elo leader on Image Arena for following multi-object instructions, legible posters/infographics, and iterative chat edits.",
-        "ko": "Image Arena 최상위권 모델. 복잡한 한국어·영어 텍스트 삽입, 인포그래픽, 대화형 부분 수정 정확도에서 선두입니다.",
-        "ja": "Image Arena最上位。複雑な指示追従、正確な文字入れ、会話での連続修正が圧倒的。",
-        "es": "Líder Elo en fidelidad al prompt, texto legible en pósters y edición conversacional."
+        "en": "Sits at #1 on the December 2026 Artificial Analysis Text-to-Image Arena (~1,265 Elo) with unmatched multi-object adherence, typography, and iterative edits.",
+        "ko": "2026년 12월 Artificial Analysis Text-to-Image Arena 1위(~1,265 Elo)! 정교한 다중 객체 지시 이행, 완벽한 텍스트 렌더링, 대화형 편집 최강자입니다.",
+        "ja": "2026年12月AA Image Arena首位（約1,265 Elo）。複雑な指示追従・文字描写・連続編集で圧倒的。",
+        "es": "Número 1 en AA Image Arena v2.1 (~1,265 Elo) en diciembre de 2026 por fidelidad al prompt y texto."
       },
       "bestFor": {
-        "en": "Infographics, marketing text & multi-turn image edits",
-        "ko": "포스터·썸네일 텍스트 삽입, 대화형 이미지 수정",
-        "ja": "インフォグラフィック・文字入りバナー・対話修正",
-        "es": "Infografías, texto exacto y edición paso a paso"
+        "en": "Commercial posters, typography & iterative chat edits",
+        "ko": "광고 포스터·정확한 텍스트 삽입·대화형 이미지 수정",
+        "ja": "広告ポスター・正確な文字入れ・対話ベース編集",
+        "es": "Pósters comerciales, tipografía y edición conversacional"
       },
-      "minVramOrPrice": "Free Limited / $20 mo",
+      "minVramOrPrice": "ChatGPT Plus / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "lastVerified": "2026-12-08"
@@ -689,54 +730,148 @@
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-image-imagen",
-      "name": "Google Imagen 3 / Gemini Image",
-      "provider": "Google DeepMind",
+      "id": "cloud-image-mai27",
+      "name": "Microsoft MAI-Image-2.7",
+      "provider": "Microsoft AI",
       "track": "cloud",
       "category": "image",
-      "primaryBenchmark": "Artificial Analysis Image Arena",
-      "scoreDisplay": "Top Photorealism · Free Tier",
+      "primaryBenchmark": "Artificial Analysis Image Arena Top Tier",
+      "scoreDisplay": "Top Proprietary Photorealism",
       "highlight": {
-        "en": "Clean photorealistic textures, natural lighting, and crisp typography available directly inside Gemini's free tier.",
-        "ko": "자연스러운 실사 질감, 깔끔한 조명, 정확한 프롬프트 이해력을 Gemini 무료 티어에서도 바로 활용할 수 있습니다.",
-        "ja": "Gemini無料枠でも使える自然な実写表現と高いプロンプト理解度。",
-        "es": "Fotorrealismo limpio, iluminación natural y acceso gratuito directo dentro de Gemini."
+        "en": "Ranks right behind OpenAI's flagship on AA-Image-T2I v2.1 for clean photorealistic textures, lighting fidelity, and commercial prompt accuracy.",
+        "ko": "AA Image Arena v2.1 최상위권에 오른 Microsoft의 최신 이미지 모델! 깔끔한 실사 질감, 조명 정확도, 프롬프트 충실도가 탁월합니다.",
+        "ja": "AA Image Arena上位に食い込むMicrosoftの最新モデル。自然な実写質感とプロンプト忠実度が高評価。",
+        "es": "En la cima de AA Image Arena por su fotorrealismo limpio y fidelidad comercial al prompt."
       },
       "bestFor": {
-        "en": "Free photorealistic assets & clean product mockups",
-        "ko": "무료 실사 이미지·제품 목업·블로그 대표 이미지",
-        "ja": "無料の実写素材・商品モックアップ制作",
-        "es": "Imágenes fotorrealistas gratuitas y mockups limpios"
+        "en": "Photorealistic marketing visuals & clean product shots",
+        "ko": "실사 마케팅 에셋, 깔끔한 제품·상업 비주얼",
+        "ja": "実写マーケティング素材・クリーンな商品画像",
+        "es": "Activos fotorrealistas de marketing y producto"
       },
-      "minVramOrPrice": "Free / $19.99 mo",
+      "minVramOrPrice": "Copilot / Azure API",
       "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://gemini.google.com",
+      "officialUrl": "https://copilot.microsoft.com",
       "lastVerified": "2026-12-08"
     },
     {
       "rank": 1,
       "combinedRank": 3,
-      "id": "local-image-flux-dev",
-      "name": "FLUX.1 Dev (Black Forest Labs)",
+      "id": "local-image-flux3",
+      "name": "Black Forest Labs FLUX 3.1 / FLUX 3 Klein",
       "provider": "Black Forest Labs",
       "track": "local",
       "category": "image",
-      "primaryBenchmark": "Open-Weight Image Arena #1",
-      "scoreDisplay": "#1 Open-Weight Image Fidelity",
+      "primaryBenchmark": "AA Image Arena Open-Weight #1",
+      "scoreDisplay": "~1,185 Elo · #1 Open Image",
       "highlight": {
-        "en": "Highest visual fidelity, human anatomy accuracy, and legible typography among all open-weight image models—rivaling commercial cloud tools.",
-        "ko": "손가락 왜곡 최소화, 정확한 영어 텍스트 렌더링, 실사 디테일에서 상용 클라우드와 어깨를 나란히 하는 오픈웨이트 이미지 1위입니다.",
-        "ja": "手の破綻が少なく文字描写も正確な、オープンウェイト画像生成の不動のNo.1。",
-        "es": "Máxima fidelidad visual, anatomía realista y texto legible entre todos los modelos de imagen locales."
+        "en": "Leads all open-weight image models on Artificial Analysis (~1,183–1,185 Elo), with FLUX 3 Klein optimized directly for local ComfyUI & FP8/GGUF GPUs.",
+        "ko": "Artificial Analysis 오픈웨이트 이미지 1위(~1,185 Elo)! 상용 최상위권을 바짝 추격하며 FLUX 3 Klein은 로컬 ComfyUI·FP8/GGUF 환경에 최적화되어 있습니다.",
+        "ja": "AA Image Arenaオープンウェイト首位（約1,185 Elo）。FLUX 3 KleinはローカルComfyUI・FP8/GGUFに最適化。",
+        "es": "Líder open-weight en Image Arena (~1,185 Elo), con FLUX 3 Klein optimizado para ComfyUI local."
       },
       "bestFor": {
-        "en": "High-detail unlimited offline generation (ComfyUI / Forge)",
-        "ko": "12GB~24GB GPU에서 ComfyUI·Forge로 고화질 무제한 생성",
-        "ja": "12〜24GB GPUでのComfyUI高品質ローカル生成",
-        "es": "GPUs de 12–24GB con ComfyUI para máxima calidad local"
+        "en": "Top open-weight fidelity & unlimited ComfyUI workflows",
+        "ko": "최고 화질 무제한 로컬 이미지 생성(ComfyUI · FP8/GGUF)",
+        "ja": "最高画質の無制限ローカル画像生成（ComfyUI）",
+        "es": "Máxima calidad local ilimitada en ComfyUI"
       },
-      "minVramOrPrice": "10.5 GB VRAM (FP8) · 24GB (BF16)",
-      "licenseOrAccess": "Non-Commercial Open",
+      "minVramOrPrice": "12–24 GB VRAM (FP8 / GGUF)",
+      "licenseOrAccess": "Open-Weight (BFL License)",
+      "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "localModelSlug": "flux-1-dev",
+      "hfRepoId": "black-forest-labs/flux-3-image-klein-comfy",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 857271,
+        "hfLikes": 4332,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 3,
+      "combinedRank": 4,
+      "id": "cloud-image-kling4",
+      "name": "Kling Image 4.0 / Midjourney",
+      "provider": "Kuaishou / Midjourney",
+      "track": "cloud",
+      "category": "image",
+      "primaryBenchmark": "AA Image Arena & Visual Aesthetics",
+      "scoreDisplay": "Top Cinematic & Character Aesthetics",
+      "highlight": {
+        "en": "Kling Image 4.0 surges into the top Image Arena tier alongside Midjourney for cinematic lighting, portrait aesthetics, and visual style consistency.",
+        "ko": "Kling Image 4.0과 Midjourney가 시네마틱 조명, 인물 표현, 일관된 화보 스타일 분야에서 최상위 상용 이미지 서비스로 자리 잡았습니다.",
+        "ja": "Kling Image 4.0とMidjourneyがシネマティック照明・人物美・スタイル統一で上位を牽引。",
+        "es": "Kling Image 4.0 junto a Midjourney dominan estética cinematográfica y consistencia de estilo."
+      },
+      "bestFor": {
+        "en": "Cinematic portraits, concept art & stylized campaigns",
+        "ko": "시네마틱 인물, 컨셉 아트, 고품질 스타일 디자인",
+        "ja": "シネマティック人物・コンセプトアート・デザイン",
+        "es": "Retratos cinematográficos, arte conceptual y campañas"
+      },
+      "minVramOrPrice": "Free Credits / $10–$30 mo",
+      "licenseOrAccess": "Cloud Web",
+      "officialUrl": "https://klingai.com",
+      "lastVerified": "2026-12-08"
+    },
+    {
+      "rank": 2,
+      "combinedRank": 5,
+      "id": "local-image-qwen21",
+      "name": "Alibaba Qwen-Image 2.1",
+      "provider": "Alibaba Qwen / Comfy-Org",
+      "track": "local",
+      "category": "image",
+      "primaryBenchmark": "Open Multilingual Text & Image Editing",
+      "scoreDisplay": "9.2M+ HF Downloads · Top Editing",
+      "highlight": {
+        "en": "Exploded past 9M Hugging Face downloads for crisp multilingual text rendering (including CJK/Korean), native image editing, and fast Turbo GGUF variants.",
+        "ko": "Hugging Face 900만 회 이상 다운로드! 한글·영문 다국어 텍스트 삽입과 정밀 이미지 편집에서 압도적인 최신 오픈웨이트 이미지 모델입니다.",
+        "ja": "Hugging Face 900万DL突破！日本語・英語の文字描写と精密な画像編集で圧倒的評価。",
+        "es": "Más de 9M de descargas en Hugging Face por su renderizado multilingüe de texto y edición nativa."
+      },
+      "bestFor": {
+        "en": "Multilingual posters, thumbnails & local image editing",
+        "ko": "한글·다국어 텍스트 포스터, 썸네일, 로컬 이미지 편집",
+        "ja": "多言語文字入りサムネイル・ローカル画像編集",
+        "es": "Pósters multilingües, miniaturas y edición local"
+      },
+      "minVramOrPrice": "12–16 GB VRAM (Turbo GGUF)",
+      "licenseOrAccess": "Apache 2.0 (100% Free)",
+      "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
+      "localModelSlug": "flux-1-schnell",
+      "hfRepoId": "Comfy-Org/Qwen-Image-2.1",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 9266696,
+        "hfLikes": 1352,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 3,
+      "id": "local-image-flux1-sdxl",
+      "name": "FLUX.1 Dev / SDXL (LoRA Ecosystem)",
+      "provider": "Black Forest Labs / Stability AI",
+      "track": "local",
+      "category": "image",
+      "primaryBenchmark": "Mature LoRA & ControlNet Ecosystem",
+      "scoreDisplay": "8GB–12GB Consumer Standard",
+      "highlight": {
+        "en": "Still the largest community library of custom character LoRAs, ControlNets, and lightweight checkpoints that run smoothly on 8GB consumer GPUs.",
+        "ko": "수만 개의 커스텀 LoRA·ControlNet 생태계와 8~12GB 일반 게이밍 GPU 호환성 면에서 여전히 가장 실용적인 로컬 표준입니다.",
+        "ja": "膨大なLoRA・ControlNetエコシステムと8〜12GB一般GPUでの安定稼働が強みの定番。",
+        "es": "Sigue siendo el mayor ecosistema de LoRAs y ControlNet para GPUs domésticas de 8–12GB."
+      },
+      "bestFor": {
+        "en": "8GB–12GB GPUs, custom character LoRAs & ControlNet",
+        "ko": "8~12GB 일반 GPU, 캐릭터 LoRA·포즈 제어 워크플로우",
+        "ja": "8〜12GB GPU・キャラLoRA・ポーズ制御",
+        "es": "GPUs de 8–12GB, LoRAs de personajes y ControlNet"
+      },
+      "minVramOrPrice": "6.0–10.5 GB VRAM",
+      "licenseOrAccess": "Open-Weight",
       "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "localModelSlug": "flux-1-dev",
       "hfRepoId": "black-forest-labs/FLUX.1-dev",
@@ -748,120 +883,26 @@
       }
     },
     {
-      "rank": 3,
-      "combinedRank": 4,
-      "id": "cloud-image-midjourney",
-      "name": "Midjourney",
-      "provider": "Midjourney",
-      "track": "cloud",
-      "category": "image",
-      "primaryBenchmark": "Artistic Aesthetics Benchmark",
-      "scoreDisplay": "#1 Cinematic Art & Lighting",
-      "highlight": {
-        "en": "Remains the gold standard among designers for painterly aesthetics, cinematic lighting, and style-reference consistency.",
-        "ko": "디자이너와 아티스트들이 가장 신뢰하는 뛰어난 색감·시네마틱 조명·스타일 일관성의 예술 이미지 대표 서비스입니다.",
-        "ja": "デザイナー支持率No.1の圧倒的な芸術性・シネマティックな光表現とスタイル統一。",
-        "es": "Estándar de oro para artistas y diseñadores por su estética cinematográfica e iluminación."
-      },
-      "bestFor": {
-        "en": "Concept art, editorial illustration & brand aesthetics",
-        "ko": "컨셉 아트, 화보풍 일러스트, 고품질 디자인 시안",
-        "ja": "コンセプトアート・エディトリアル表現・デザイン案",
-        "es": "Arte conceptual, ilustración editorial y estética de marca"
-      },
-      "minVramOrPrice": "$10–$30 mo",
-      "licenseOrAccess": "Cloud Web",
-      "officialUrl": "https://www.midjourney.com",
-      "lastVerified": "2026-12-08"
-    },
-    {
-      "rank": 2,
-      "combinedRank": 5,
-      "id": "local-image-flux-schnell",
-      "name": "FLUX.1 Schnell (4-Step)",
-      "provider": "Black Forest Labs",
-      "track": "local",
-      "category": "image",
-      "primaryBenchmark": "Speed-to-Quality Open Image",
-      "scoreDisplay": "4-Step Fast · Apache 2.0",
-      "highlight": {
-        "en": "Commercial-friendly Apache 2.0 license with 4-step generation—delivers near-Dev sharpness in 3–8 seconds locally.",
-        "ko": "상업적 이용 가능한 Apache 2.0 라이선스와 단 4스텝 초고속 생성으로 실무 효율성이 가장 뛰어난 오픈웨이트 모델입니다.",
-        "ja": "商用可能なApache 2.0ライセンスでわずか4ステップ高速生成。実用性抜群。",
-        "es": "Licencia comercial Apache 2.0 en solo 4 pasos: rapidísimo incluso en GPUs domésticas."
-      },
-      "bestFor": {
-        "en": "Commercial projects, thumbnails & rapid local batches",
-        "ko": "상업용 썸네일·블로그 이미지·대량 초고속 로컬 생성",
-        "ja": "商用サムネイル・高速ローカル量産",
-        "es": "Proyectos comerciales y generación rápida en lotes"
-      },
-      "minVramOrPrice": "7.5 GB VRAM (GGUF/FP8)",
-      "licenseOrAccess": "Apache 2.0 (Commercial OK)",
-      "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-schnell",
-      "localModelSlug": "flux-1-schnell",
-      "hfRepoId": "black-forest-labs/FLUX.1-schnell",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "hfDownloads": 290642,
-        "hfLikes": 7010,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
-      "rank": 3,
-      "id": "local-image-sdxl",
-      "name": "Stable Diffusion 3.5 / SDXL 1.0",
-      "provider": "Stability AI",
-      "track": "local",
-      "category": "image",
-      "primaryBenchmark": "Ecosystem, LoRA & ControlNet",
-      "scoreDisplay": "#1 LoRA & ControlNet Ecosystem",
-      "highlight": {
-        "en": "Unmatched library of thousands of community LoRAs, anime/character checkpoints, and precise ControlNet pose tools.",
-        "ko": "방대한 커뮤니티 LoRA·애니메이션 체크포인트·ControlNet 포즈 제어 생태계에서 독보적인 확장성을 유지하는 오픈 표준입니다.",
-        "ja": "膨大なLoRA・アニメ系モデル・ControlNetエコシステムで不動の拡張性を誇る定番。",
-        "es": "Ecosistema insuperable de miles de LoRAs, estilos anime y ControlNet preciso."
-      },
-      "bestFor": {
-        "en": "Custom character LoRAs, ControlNet & workflow automation",
-        "ko": "캐릭터 LoRA·애니메이션 화풍·정밀 포즈 제어 워크플로우",
-        "ja": "キャラLoRA・アニメ画風・精密ポーズ制御",
-        "es": "LoRAs de personajes, estilo anime y ControlNet"
-      },
-      "minVramOrPrice": "6.0–12 GB VRAM",
-      "licenseOrAccess": "OpenRAIL++ / Stability Community",
-      "officialUrl": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0",
-      "localModelSlug": "sdxl-1-0",
-      "hfRepoId": "stabilityai/stable-diffusion-xl-base-1.0",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "hfDownloads": 4748230,
-        "hfLikes": 8431,
-        "lastApiCheck": "2026-12-08"
-      }
-    },
-    {
       "rank": 1,
       "combinedRank": 1,
-      "id": "cloud-audio-elevenlabs",
-      "name": "ElevenLabs (TTS & Scribe ASR)",
+      "id": "cloud-audio-eleven-v4",
+      "name": "ElevenLabs Eleven v4 / v4 Turbo",
       "provider": "ElevenLabs",
       "track": "cloud",
       "category": "audio",
-      "primaryBenchmark": "Artificial Analysis Speech Arena",
-      "scoreDisplay": "#1 Human-Like Voice & Dubbing",
+      "primaryBenchmark": "Artificial Analysis Speech Arena #1",
+      "scoreDisplay": "#1 Expressive TTS & Voice Agents",
       "highlight": {
-        "en": "Leads global speech naturalness arenas for realistic YouTube narration, multilingual dubbing, and high-accuracy Scribe transcription.",
-        "ko": "자연스러운 감정 표현 TTS, 다국어 더빙, 고정밀 Scribe 받아쓰기 분야에서 글로벌 최상위 평가를 받는 음성 전문 플랫폼입니다.",
-        "ja": "自然な感情表現TTS・多言語吹き替え・高精度文字起こしScribeで世界トップ評価。",
-        "es": "Líder absoluto en naturalidad de voz para YouTube, doblaje multilingüe y transcripción Scribe."
+        "en": "Leads the December 2026 Artificial Analysis Speech Arena for human-like emotional nuance, multilingual dubbing, and real-time voice agents.",
+        "ko": "2026년 12월 Artificial Analysis Speech Arena 1위! 감정 표현이 자연스러운 TTS, 다국어 더빙, 실시간 음성 에이전트 분야 최강자입니다.",
+        "ja": "2026年12月AA Speech Arena首位。豊かな感情表現TTS・多言語吹き替え・音声エージェントの王者。",
+        "es": "Número 1 en AA Speech Arena en diciembre de 2026 en expresividad vocal, doblaje y agentes de voz."
       },
       "bestFor": {
-        "en": "YouTube voiceovers, podcasts & multilingual dubbing",
-        "ko": "유튜브 나레이션, 다국어 더빙, 스튜디오급 음성",
-        "ja": "YouTubeナレーション・多言語吹き替え",
-        "es": "Locuciones de YouTube, podcasts y doblaje"
+        "en": "YouTube narration, multilingual dubbing & voice agents",
+        "ko": "유튜브 나레이션, 다국어 더빙, 실시간 AI 음성 에이전트",
+        "ja": "YouTubeナレーション・多言語吹き替え・音声エージェント",
+        "es": "Locución de YouTube, doblaje y agentes de voz"
       },
       "minVramOrPrice": "Free Tier / $5+ mo",
       "licenseOrAccess": "Cloud Web · API",
@@ -871,87 +912,87 @@
     {
       "rank": 1,
       "combinedRank": 2,
-      "id": "local-audio-parakeet",
-      "name": "NVIDIA Parakeet TDT 0.6B v2",
+      "id": "local-audio-nvidia-asr",
+      "name": "NVIDIA Nemotron-3.5-Transcribe / Canary & Parakeet v3",
       "provider": "NVIDIA NeMo",
       "track": "local",
       "category": "audio",
-      "primaryBenchmark": "HF Open ASR Leaderboard #1 EN",
-      "scoreDisplay": "Top Open ASR WER & 3000x RTFx",
+      "primaryBenchmark": "HF Open ASR Leaderboard #1",
+      "scoreDisplay": "#1 Open ASR Accuracy & Speed",
       "highlight": {
-        "en": "Sits at the very top of Hugging Face's Open ASR Leaderboard for English accuracy and blistering real-time transcription throughput.",
-        "ko": "Hugging Face Open ASR 리더보드 영어 정확도·처리 속도 최상위권 모델로, 대용량 영어 강의·팟캐스트를 초고속으로 전사합니다.",
-        "ja": "Hugging Face Open ASR英語部門の精度・速度トップ。英語講義やポッドキャスト処理に最強。",
-        "es": "Líder absoluto del Open ASR Leaderboard de Hugging Face en precisión y velocidad para inglés."
+        "en": "Conformer+LLM (Nemotron-3.5-Transcribe / Canary) and TDT (Parakeet v3) architectures dominate Hugging Face's Open ASR Leaderboard for WER accuracy and speed.",
+        "ko": "Hugging Face Open ASR 리더보드 정확도·속도 최정상! Conformer+LLM 기반 Nemotron-3.5-Transcribe와 초고속 Parakeet v3가 오픈 음성 인식을 선도합니다.",
+        "ja": "HF Open ASRリーダーボード精度・速度トップ。Nemotron-3.5-Transcribeと超高速Parakeet v3が独走。",
+        "es": "Líder absoluto del HF Open ASR Leaderboard en precisión (WER) y velocidad extrema."
       },
       "bestFor": {
-        "en": "Ultra-fast English podcasts, lectures & batch ASR",
-        "ko": "영어 강의·유튜브·팟캐스트 초고속 고정밀 로컬 자막",
-        "ja": "英語ポッドキャスト・講義の超高速文字起こし",
-        "es": "Podcasts y conferencias en inglés a velocidad extrema"
+        "en": "Ultra-accurate & blisteringly fast offline ASR batches",
+        "ko": "최고 정확도·초고속 오프라인 음성 전사 및 대량 자막 생성",
+        "ja": "最高精度・超高速オフライン文字起こし・大量字幕生成",
+        "es": "Transcripción offline de máxima precisión y velocidad"
       },
-      "minVramOrPrice": "2.0 GB VRAM",
-      "licenseOrAccess": "CC-BY-4.0 (Commercial OK)",
-      "officialUrl": "https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2",
-      "hfRepoId": "nvidia/parakeet-tdt-0.6b-v2",
+      "minVramOrPrice": "2.0 GB (Parakeet) · 16GB (Nemotron 30B)",
+      "licenseOrAccess": "CC-BY-4.0 / NVIDIA Open",
+      "officialUrl": "https://huggingface.co/nvidia/canary-1b-v2",
+      "hfRepoId": "nvidia/canary-1b-v2",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 125804,
-        "hfLikes": 1590,
+        "hfDownloads": 241226,
+        "hfLikes": 445,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 2,
       "combinedRank": 3,
-      "id": "cloud-audio-openai",
-      "name": "OpenAI Whisper / GPT-4o Transcribe",
-      "provider": "OpenAI",
+      "id": "cloud-audio-cartesia",
+      "name": "Cartesia Sonic 3.6 & Managed Agents",
+      "provider": "Cartesia",
       "track": "cloud",
       "category": "audio",
-      "primaryBenchmark": "Multilingual STT Accuracy",
-      "scoreDisplay": "99+ Languages · Low API Cost",
+      "primaryBenchmark": "AA Speech & Live Voice Agent Arena",
+      "scoreDisplay": "#1 Ultra-Low Latency Live Voice",
       "highlight": {
-        "en": "High multilingual accuracy across noisy calls, mixed Korean/English jargon, and fast pay-as-you-go API pricing.",
-        "ko": "한영 혼용 전문 용어와 소음 있는 녹음에서도 높은 인식률을 유지하는 99개 언어 지원 클라우드 STT API입니다.",
-        "ja": "雑音環境や多言語混在音声にも強い99言語対応の高精度クラウド文字起こしAPI。",
-        "es": "Alta precisión en 99+ idiomas incluso con ruido ambiental y precios económicos por minuto."
+        "en": "Top-ranked alongside ElevenLabs for ultra-low-latency streaming speech synthesis and natural real-time conversational voice agents.",
+        "ko": "초저지연 실시간 스트리밍 음성과 자연스러운 대화형 보이스 에이전트 부문에서 ElevenLabs와 양대 산맥을 이루는 최상위 서비스입니다.",
+        "ja": "超低遅延ストリーミング音声とリアルタイム会話エージェントでElevenLabsと双璧をなす最上位。",
+        "es": "Junto a ElevenLabs, lidera en latencia ultrabaja y agentes de voz conversacionales en vivo."
       },
       "bestFor": {
-        "en": "Developer pipelines & noisy multilingual audio",
-        "ko": "자동화 파이프라인·한영 혼용 회의 녹음 처리",
-        "ja": "自動化パイプライン・多言語音声の文字起こし",
-        "es": "Automatización de audio multilingüe y llamadas"
+        "en": "Real-time phone/web voice agents & instant TTS",
+        "ko": "실시간 전화·웹 AI 보이스 에이전트 및 즉각 응답 TTS",
+        "ja": "リアルタイム音声エージェント・即時応答TTS",
+        "es": "Agentes de voz en tiempo real y síntesis instantánea"
       },
-      "minVramOrPrice": "Pay-as-you-go API",
-      "licenseOrAccess": "Cloud API",
-      "officialUrl": "https://platform.openai.com",
+      "minVramOrPrice": "Free Tier / Usage API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://cartesia.ai",
       "lastVerified": "2026-12-08"
     },
     {
       "rank": 2,
       "combinedRank": 4,
-      "id": "local-audio-whisper-turbo",
-      "name": "Whisper Large v3 Turbo",
-      "provider": "OpenAI (Open Weights)",
+      "id": "local-audio-whisper-cohere",
+      "name": "Whisper Large v3 Turbo & Cohere Transcribe 2.0",
+      "provider": "OpenAI / Cohere Labs",
       "track": "local",
       "category": "audio",
       "primaryBenchmark": "HF Open ASR Multilingual Standard",
-      "scoreDisplay": "6x Faster · 99+ Langs · MIT",
+      "scoreDisplay": "99+ Languages · Offline Free",
       "highlight": {
-        "en": "Transcribes 1-hour confidential meetings offline in 1–2 minutes across 99+ languages with zero monthly minutes cap.",
-        "ko": "한국어 포함 99개 언어를 오프라인에서 무제한 무료 전사하는 다국어 로컬 음성 인식의 글로벌 표준 모델입니다.",
-        "ja": "1時間の機密会議をオフライン1〜2分で無料文字起こし。99言語対応のMIT標準モデル。",
-        "es": "Transcribe 1 hora de audio confidencial offline en 1–2 minutos sin límites mensuales (MIT)."
+        "en": "Whisper Large v3 Turbo (4.3M+ monthly downloads) and the newly released Cohere Transcribe 2.0 lead offline multilingual transcription including Korean.",
+        "ko": "월 430만+ 다운로드의 Whisper Large v3 Turbo와 최신 Cohere Transcribe 2.0이 한국어 포함 다국어 오프라인 무제한 회의록 받아쓰기를 선도합니다.",
+        "ja": "月430万DL超のWhisper Large v3 Turboと最新Cohere Transcribe 2.0が多言語オフライン文字起こしの標準。",
+        "es": "Whisper Large v3 Turbo y el nuevo Cohere Transcribe 2.0 lideran la transcripción multilingüe offline."
       },
       "bestFor": {
-        "en": "Unlimited offline Korean/multilingual meeting transcripts",
-        "ko": "월 한도 없는 기밀 회의록·강의·유튜브 자막 무료 추출",
-        "ja": "回数無制限の機密議事録・動画字幕の自動生成",
-        "es": "Transcripciones ilimitadas de reuniones y subtítulos offline"
+        "en": "Unlimited offline Korean & 99-language meeting transcripts",
+        "ko": "월 한도 없는 기밀 한국어·다국어 회의록 및 유튜브 자막 추출",
+        "ja": "無制限の機密議事録・多言語字幕生成",
+        "es": "Actas confidenciales ilimitadas y subtítulos en 99+ idiomas"
       },
-      "minVramOrPrice": "2.5 GB VRAM",
-      "licenseOrAccess": "MIT (100% Free)",
+      "minVramOrPrice": "2.5 GB VRAM (MIT / Open)",
+      "licenseOrAccess": "MIT / Apache 2.0",
       "officialUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
       "localModelSlug": "whisper-large-v3-turbo",
       "hfRepoId": "openai/whisper-large-v3-turbo",
@@ -965,50 +1006,55 @@
     {
       "rank": 3,
       "combinedRank": 5,
-      "id": "cloud-audio-clovanote",
-      "name": "Naver ClovaNote",
-      "provider": "NAVER Cloud",
+      "id": "cloud-audio-gemini-clova",
+      "name": "Google Gemini Omni Live & Naver ClovaNote",
+      "provider": "Google / NAVER Cloud",
       "track": "cloud",
       "category": "audio",
-      "primaryBenchmark": "Korean Speaker Diarization",
-      "scoreDisplay": "300 Min/Mo Free · Best KR Diarization",
+      "primaryBenchmark": "Live Voice Arena & KR Diarization",
+      "scoreDisplay": "Multimodal Live + 300m Free KR Notes",
       "highlight": {
-        "en": "Top consumer favorite in Korea for multi-speaker Korean meeting separation and instant mobile recording sync.",
-        "ko": "한국어 다자간 회의 화자 분리(참석자 구분)와 모바일 녹음 연동 편의성에서 가장 널리 쓰이는 월 300분 무료 서비스입니다.",
-        "ja": "韓国語会議の話者分離とスマホ録音連携で圧倒的な使いやすさを誇る無料枠付きツール。",
-        "es": "Favorito para reuniones en coreano con excelente separación de hablantes y 300 min/mes gratis."
+        "en": "Gemini Omni Flash Live leads native multimodal voice interaction, while Naver ClovaNote remains unmatched for Korean multi-speaker meeting diarization.",
+        "ko": "Gemini Omni Live가 실시간 멀티모달 음성 대화를 선도하며, 한국어 다자간 회의 화자 분리에서는 월 300분 무료인 클로바노트가 독보적입니다.",
+        "ja": "Gemini Omni Liveのネイティブ音声対話と、韓国語話者分離に強いClovaNoteが実務で人気。",
+        "es": "Gemini Omni Live destaca en voz multimodal nativa junto a herramientas especializadas de actas."
       },
       "bestFor": {
-        "en": "Korean multi-speaker meetings under 300 min/month",
-        "ko": "월 300분 이내 한국어 다자간 회의 화자 분리 녹취",
-        "ja": "月300分以内の韓国語会議・話者分離",
-        "es": "Reuniones en coreano con varios participantes"
+        "en": "Live screen+voice chat & Korean multi-speaker meetings",
+        "ko": "실시간 화면+음성 대화 및 한국어 다자간 회의 화자 분리",
+        "ja": "ライブ画面＋音声対話・多人数会議の記録",
+        "es": "Voz multimodal en vivo y reuniones con múltiples hablantes"
       },
-      "minVramOrPrice": "Free (300 min/mo)",
+      "minVramOrPrice": "Free Tier (300 min/mo ClovaNote)",
       "licenseOrAccess": "Cloud Web · App",
       "officialUrl": "https://clovanote.naver.com",
-      "lastVerified": "2026-12-08"
+      "openRouterId": "google/gemini-omni-1.2-flash",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "contextLength": 131072,
+        "lastApiCheck": "2026-12-08"
+      }
     },
     {
       "rank": 3,
-      "id": "local-audio-kokoro",
-      "name": "Kokoro-82M TTS",
-      "provider": "Hexgrad (Open Weights)",
+      "id": "local-audio-kokoro-qwen",
+      "name": "Kokoro-82M & Qwen-Audio TTS",
+      "provider": "Hexgrad / Alibaba Qwen",
       "track": "local",
       "category": "audio",
-      "primaryBenchmark": "Open-Weight Lightweight TTS",
-      "scoreDisplay": "82M Params · Apache 2.0",
+      "primaryBenchmark": "Open-Weight TTS & Controlled Voice",
+      "scoreDisplay": "13.6M+ HF Downloads · Apache 2.0",
       "highlight": {
-        "en": "Tiny 82M-parameter open TTS model delivering surprisingly natural voiceover quality even on CPU-only laptops for $0.",
-        "ko": "8,200만 파라미터(VRAM 1GB 미만·CPU 구동 가능)로 자연스러운 무료 나레이션을 생성하는 대표적인 초경량 오픈소스 TTS입니다.",
-        "ja": "わずか82MパラメータでCPUでも動く自然な無料オープンソースTTS。",
-        "es": "Modelo TTS ultracompacto de 82M que genera voces naturales incluso solo con CPU gratis."
+        "en": "Kokoro-82M (13.6M+ monthly downloads, runs on CPU) and Qwen-Audio 3.1 TTS bring expressive open-weight voice synthesis for $0.",
+        "ko": "월 1,360만+ 다운로드로 CPU에서도 돌아가는 초경량 Kokoro-82M과 제어형 음성에 강한 Qwen-Audio TTS가 무료 오픈 TTS를 주도합니다.",
+        "ja": "月1,360万DL超でCPUでも動くKokoro-82MとQwen-Audio TTSが無料オープンTTSを牽引。",
+        "es": "Kokoro-82M (13.6M+ descargas, corre en CPU) y Qwen-Audio TTS lideran la síntesis vocal abierta."
       },
       "bestFor": {
-        "en": "Free offline YouTube narration & voice assistants",
-        "ko": "무료 오프라인 쇼츠 나레이션·음성 비서 제작",
+        "en": "Free offline Shorts voiceovers & local voice assistants",
+        "ko": "0원 오프라인 쇼츠 나레이션·음성 비서 제작",
         "ja": "無料オフライン動画ナレーション・音声アシスタント",
-        "es": "Locución offline gratuita para videos cortos y asistentes"
+        "es": "Locución offline gratuita para Shorts y asistentes"
       },
       "minVramOrPrice": "1.0 GB VRAM / CPU",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -1025,139 +1071,172 @@
     {
       "rank": 1,
       "combinedRank": 1,
-      "id": "cloud-video-veo",
-      "name": "Google Veo 2 / Veo 3",
-      "provider": "Google DeepMind",
+      "id": "cloud-video-wan3",
+      "name": "Alibaba Wan 3.0 & Utopai X",
+      "provider": "Alibaba / Utopai",
       "track": "cloud",
       "category": "video",
-      "primaryBenchmark": "Artificial Analysis Video Arena",
-      "scoreDisplay": "Top Video Elo · Physics & Audio",
+      "primaryBenchmark": "Artificial Analysis Video Arena v2.1 #1",
+      "scoreDisplay": "~1,172 Elo (#1 Overall T2V)",
       "highlight": {
-        "en": "Top-ranked in blind Video Arena tests for realistic real-world physics, camera control, and synchronized native audio.",
-        "ko": "Artificial Analysis Video Arena 최상위권 모델. 현실적인 물리 움직임, 카메라 워크, 동기화된 오디오 생성까지 선도합니다.",
-        "ja": "Video Arena最上位。自然な物理挙動・カメラワーク・同期音声生成で圧倒的評価。",
-        "es": "Líder en Video Arena por su física realista, control de cámara y audio nativo sincronizado."
+        "en": "Lead the December 2026 Artificial Analysis Text-to-Video Arena (~1,172 Elo) for physical realism, camera fidelity, and audio-synced video generation.",
+        "ko": "2026년 12월 Artificial Analysis Text-to-Video Arena 최정상(~1,172 Elo)! 물리적 사실감, 카메라 워크, 오디오 동기화 영상 품질에서 1위를 다툽니다.",
+        "ja": "2026年12月AA Video Arena首位（約1,172 Elo）。物理リアリズム・カメラワーク・音声同期で最高峰。",
+        "es": "Líderes en AA Video Arena v2.1 (~1,172 Elo) en dic. 2026 por realismo físico y audio sincronizado."
       },
       "bestFor": {
-        "en": "Cinematic B-roll, realistic physics & audio-synced clips",
-        "ko": "시네마틱 B-roll, 자연스러운 물리 영상 및 사운드 클립",
-        "ja": "シネマティック映像・リアルな物理表現・音声付きクリップ",
-        "es": "Clips cinematográficos realistas con audio sincronizado"
+        "en": "Flagship text-to-video realism & audio-synced clips",
+        "ko": "최고 화질 텍스트→영상(T2V) 및 오디오 동기화 시네마틱 클립",
+        "ja": "最高画質テキスト動画生成・音声同期クリップ",
+        "es": "Máximo realismo texto-a-video y clips con audio"
       },
-      "minVramOrPrice": "Google AI Pro / API",
+      "minVramOrPrice": "Cloud Credits / API",
       "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://deepmind.google/models/veo/",
+      "officialUrl": "https://wan.video",
       "lastVerified": "2026-12-08"
     },
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-video-kling",
-      "name": "Kling AI Video",
-      "provider": "Kuaishou",
+      "id": "cloud-video-minimax-h3",
+      "name": "MiniMax H3 / H3 Max",
+      "provider": "MiniMax (Hailuo AI)",
       "track": "cloud",
       "category": "video",
-      "primaryBenchmark": "Artificial Analysis Image-to-Video",
-      "scoreDisplay": "Top Motion Smoothness · Free Credits",
+      "primaryBenchmark": "Artificial Analysis Video Arena Top 3",
+      "scoreDisplay": "Top Motion & Temporal Coherence",
       "highlight": {
-        "en": "Creator favorite on Image-to-Video leaderboards for smooth human motion, facial consistency, and accessible daily free credits.",
-        "ko": "이미지→영상(I2V) 리더보드 최상위권 모델. 자연스러운 인물 움직임과 일일 무료 크레딧으로 크리에이터 활용도가 높습니다.",
-        "ja": "Image-to-Video上位常連。自然な人物動作と無料クレジットでショート動画制作者に大人気。",
-        "es": "Favorito de creadores en Imagen-a-Video por su movimiento fluido y créditos diarios gratuitos."
+        "en": "Praised across December 2026 blind video evaluations for fluid human motion, consistent subject identity, and dramatic lighting.",
+        "ko": "부드러운 인물 움직임, 프레임 간 일관성, 역동적인 카메라 연출로 2026년 12월 Video Arena 최상위권을 기록 중인 모델입니다.",
+        "ja": "滑らかな人物動作・高いフレーム一貫性・ドラマチックな光表現でAA Video Arena上位。",
+        "es": "Destacado en evaluaciones ciegas por su movimiento fluido y gran coherencia temporal."
       },
       "bestFor": {
-        "en": "Animating generated images into smooth Shorts clips",
-        "ko": "생성된 이미지를 자연스러운 쇼츠 영상으로 변환(I2V)",
-        "ja": "静止画からの自然なショート動画生成（I2V）",
-        "es": "Animar imágenes generadas en clips fluidos para Shorts"
+        "en": "Expressive character motion & dramatic short clips",
+        "ko": "자연스러운 인물 동작·스토리텔링 쇼츠 영상 생성",
+        "ja": "自然な人物表現・ストーリー系ショート動画",
+        "es": "Movimiento expresivo de personajes y clips dramáticos"
       },
-      "minVramOrPrice": "Free Credits / Paid",
-      "licenseOrAccess": "Cloud Web",
-      "officialUrl": "https://klingai.com",
+      "minVramOrPrice": "Free Tier / Paid Credits",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://hailuoai.video",
       "lastVerified": "2026-12-08"
     },
     {
       "rank": 3,
       "combinedRank": 3,
-      "id": "cloud-video-runway",
-      "name": "Runway Gen-3 / Gen-4 & Sora",
-      "provider": "Runway / OpenAI",
+      "id": "cloud-video-seedance-kling4",
+      "name": "Dreamina Seedance 2.5 & Kling Video 4.0",
+      "provider": "ByteDance / Kuaishou",
       "track": "cloud",
       "category": "video",
-      "primaryBenchmark": "Commercial Filmmaking Controls",
-      "scoreDisplay": "Director Camera & Character Control",
+      "primaryBenchmark": "AA Video Arena T2V & I2V Leaders",
+      "scoreDisplay": "Top I2V Control & Multi-Shot",
       "highlight": {
-        "en": "Precision motion brushes, consistent character storytelling, and professional timeline editing tools for commercial creators.",
-        "ko": "정밀 카메라 제어·캐릭터 일관성·모션 브러시 등 상업 영상 편집 워크플로우에 최적화된 전문 크리에이터 도구입니다.",
-        "ja": "カメラ制御・キャラクター一貫性・モーションブラシなど商用映像制作向けの定番。",
-        "es": "Controles precisos de cámara, consistencia de personajes y flujo profesional para creadores."
+        "en": "Dominate creator Image-to-Video pipelines with smooth multi-shot continuity, precise physics, and accessible daily credits.",
+        "ko": "이미지→영상(I2V)과 멀티샷 연속 연출에서 크리에이터 활용도 최상위권을 기록하는 최신 상용 영상 모델들입니다.",
+        "ja": "画像→動画（I2V）とマルチショット連続演出でクリエイター支持率トップクラス。",
+        "es": "Dominan Imagen-a-Video con continuidad multi-toma y física precisa para creadores."
       },
       "bestFor": {
-        "en": "Commercial ads, storyboards & directed camera moves",
-        "ko": "상업 광고, 스토리보드, 정밀 카메라 무빙 연출",
-        "ja": "商用CM・ストーリーボード・精密カメラ演出",
-        "es": "Anuncios comerciales, storyboards y dirección de cámara"
+        "en": "Image-to-Video Shorts pipelines & multi-shot ads",
+        "ko": "이미지→쇼츠 영상 변환(I2V) 및 상업 멀티샷 연출",
+        "ja": "静止画からのショート動画化（I2V）・広告制作",
+        "es": "Flujos Imagen-a-Video para Shorts y anuncios"
       },
-      "minVramOrPrice": "$15–$20+ mo",
+      "minVramOrPrice": "Free Daily Credits / Paid",
       "licenseOrAccess": "Cloud Web",
-      "officialUrl": "https://runwayml.com",
+      "officialUrl": "https://klingai.com",
       "lastVerified": "2026-12-08"
     },
     {
       "rank": 1,
       "combinedRank": 4,
-      "id": "local-video-wan21",
-      "name": "Alibaba Wan 2.1 (14B / 1.3B)",
-      "provider": "Alibaba Wan-AI",
+      "id": "local-video-wan22",
+      "name": "Alibaba Wan 2.2 (14B MoE / TI2V-5B)",
+      "provider": "Alibaba Wan-AI / Comfy-Org",
       "track": "local",
       "category": "video",
-      "primaryBenchmark": "VBench Open-Source Video #1",
+      "primaryBenchmark": "Open-Weight Video #1 (12.4M+ HF DL)",
       "scoreDisplay": "#1 Open Video · Apache 2.0",
       "highlight": {
-        "en": "Dominates VBench open-source video rankings with its flagship 14B model, while also offering a lightweight 1.3B variant for 8GB–12GB PCs.",
-        "ko": "VBench 오픈소스 영상 생성 1위 모델. 14B 플래그십이 오픈웨이트 최고 화질을 보여주며, 개인 PC용 경량 1.3B 버전도 제공합니다.",
-        "ja": "VBenchオープン動画生成No.1。14Bフラッグシップで最高画質を誇り、個人PC向け1.3B版も提供。",
-        "es": "Líder #1 en VBench de video abierto con su versión 14B, además de una variante 1.3B para PCs de 8–12GB."
+        "en": "Massive 12.4M+ Hugging Face downloads—Wan 2.2 brings MoE A14B flagship quality and a compact 5B TI2V model directly to local ComfyUI rigs.",
+        "ko": "Hugging Face 1,240만+ 다운로드! Wan 2.2 A14B(MoE)와 경량 5B 버전으로 현존 오픈웨이트 로컬 영상 생성 분야 압도적 1위입니다.",
+        "ja": "HF 1,240万DL超！A14B（MoE）と軽量5B版で現存オープンウェイト動画生成の圧倒的No.1。",
+        "es": "Más de 12.4M de descargas en Hugging Face: Wan 2.2 lidera el video open-weight en ComfyUI."
       },
       "bestFor": {
-        "en": "Workstation 14B quality or consumer 1.3B offline video",
-        "ko": "워크스테이션 고화질(14B) 및 일반 PC 무료 영상 생성(1.3B)",
-        "ja": "ワークステーション高画質（14B）・一般PC無料生成（1.3B）",
-        "es": "Calidad 14B en workstation o clips offline 1.3B en PC"
+        "en": "Highest-quality offline T2V & I2V in ComfyUI",
+        "ko": "ComfyUI 최고 화질 오프라인 영상 생성(T2V·I2V)",
+        "ja": "ComfyUI最高画質のオフラインT2V・I2V制作",
+        "es": "Máxima calidad offline T2V e I2V en ComfyUI"
       },
-      "minVramOrPrice": "24 GB (14B) · 7.5 GB (1.3B)",
+      "minVramOrPrice": "12–24 GB VRAM (GGUF / FP8)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
-      "officialUrl": "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B",
+      "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "localModelSlug": "wan-2-1-t2v-1-3b",
-      "hfRepoId": "Wan-AI/Wan2.1-T2V-14B",
+      "hfRepoId": "Comfy-Org/Wan-2.2",
       "lastVerified": "2026-12-08",
       "liveMetrics": {
-        "hfDownloads": 142069,
-        "hfLikes": 1604,
+        "hfDownloads": 12494783,
+        "hfLikes": 1070,
         "lastApiCheck": "2026-12-08"
       }
     },
     {
       "rank": 2,
       "combinedRank": 5,
+      "id": "local-video-ltx25",
+      "name": "Lightricks LTX-2.5 (22B / Fast DiT)",
+      "provider": "Lightricks",
+      "track": "local",
+      "category": "video",
+      "primaryBenchmark": "Fastest High-Res Open Video (3.1M+ DL)",
+      "scoreDisplay": "3.1M+ HF DL · IC-LoRA Control",
+      "highlight": {
+        "en": "Trending #1 open video engine with 3.1M+ downloads and 14.6K likes—combining blistering generation speed with Layout-to-Render IC-LoRA control.",
+        "ko": "310만+ 다운로드·14,600+ 좋아요를 기록 중인 초고속 최신 오픈 영상 엔진! Layout-to-Render IC-LoRA 정밀 제어와 공간 업스케일러까지 지원합니다.",
+        "ja": "310万DL・1.4万いいね突破の超高速最新オープン動画エンジン。IC-LoRA精密制御にも対応。",
+        "es": "Motor de video abierto con 3.1M+ descargas: velocidad extrema y control IC-LoRA preciso."
+      },
+      "bestFor": {
+        "en": "Rapid local B-roll, layout control & fast iteration",
+        "ko": "초고속 로컬 B-roll, 레이아웃 제어 및 빠른 영상 프로토타이핑",
+        "ja": "超高速ローカルB-roll・レイアウト制御・試作",
+        "es": "B-roll local ultrarrápido y control preciso de escena"
+      },
+      "minVramOrPrice": "12–24 GB VRAM (FP8 / GGUF)",
+      "licenseOrAccess": "Open-Weight",
+      "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
+      "localModelSlug": "ltx-video-2b",
+      "hfRepoId": "Lightricks/LTX-2.5",
+      "lastVerified": "2026-12-08",
+      "liveMetrics": {
+        "hfDownloads": 3132479,
+        "hfLikes": 14669,
+        "lastApiCheck": "2026-12-08"
+      }
+    },
+    {
+      "rank": 3,
       "id": "local-video-hunyuan",
-      "name": "Tencent HunyuanVideo 13B",
+      "name": "Tencent HunyuanVideo",
       "provider": "Tencent",
       "track": "local",
       "category": "video",
-      "primaryBenchmark": "Open Cinematic Video Realism",
-      "scoreDisplay": "13B Open Cinematic Realism",
+      "primaryBenchmark": "Open Cinematic Video & LoRA Ecosystem",
+      "scoreDisplay": "13B Cinematic Lighting & LoRAs",
       "highlight": {
-        "en": "High-parameter open-weight cinema model prized on 16GB–24GB+ GPUs for natural lighting coherence and rich community LoRA support.",
-        "ko": "16~24GB+ GPU 환경에서 자연스러운 영화적 조명 일관성과 풍부한 커뮤니티 LoRA 지원으로 높게 평가받는 13B 오픈웨이트 모델입니다.",
-        "ja": "16〜24GB+ GPUでの自然な映画的ライティングと豊富なLoRA対応で高評価の13Bオープンモデル。",
-        "es": "Modelo abierto de 13B muy valorado por su iluminación cinematográfica natural y soporte LoRA."
+        "en": "Remains a top open-weight choice for cinematic lighting coherence and extensive community character/style LoRA support on 16GB–24GB GPUs.",
+        "ko": "시네마틱 조명 일관성과 방대한 커뮤니티 캐릭터·스타일 LoRA 생태계로 16~24GB 로컬 GPU에서 꾸준히 사랑받는 오픈 모델입니다.",
+        "ja": "シネマティックな光表現と豊富なコミュニティLoRA資産で16〜24GB GPUで人気の定番。",
+        "es": "Destacado por su iluminación cinematográfica y amplio ecosistema comunitario de LoRAs."
       },
       "bestFor": {
-        "en": "High-detail local video rendering & custom LoRAs",
-        "ko": "고사양 GPU의 고화질 로컬 영상 렌더링 및 커스텀 LoRA",
-        "ja": "高性能GPUでの高精細ローカル動画制作・LoRA",
-        "es": "Renderizado local de alta calidad y LoRAs personalizadas"
+        "en": "16GB–24GB GPUs doing custom LoRA cinematic clips",
+        "ko": "16~24GB GPU 커스텀 LoRA 시네마틱 영상 렌더링",
+        "ja": "16〜24GB GPUでのカスタムLoRA映像制作",
+        "es": "GPUs de 16–24GB con LoRAs cinematográficas"
       },
       "minVramOrPrice": "16–24 GB VRAM (FP8)",
       "licenseOrAccess": "Tencent Open License",
@@ -1169,52 +1248,19 @@
         "hfLikes": 2368,
         "lastApiCheck": "2026-12-08"
       }
-    },
-    {
-      "rank": 3,
-      "id": "local-video-ltx",
-      "name": "LTX-Video 2B",
-      "provider": "Lightricks",
-      "track": "local",
-      "category": "video",
-      "primaryBenchmark": "Fastest Local Video Generation",
-      "scoreDisplay": "Near-Realtime Local Previews",
-      "highlight": {
-        "en": "Optimized DiT video architecture generating crisp 24fps clips faster than real-time on RTX 4090 and cleanly on 12GB+ GPUs.",
-        "ko": "고속 DiT 아키텍처로 로컬 영상 생성 중 가장 빠른 생성 속도를 구현해 신속한 아이디어 검증과 B-roll 제작에 적합합니다.",
-        "ja": "圧倒的な生成速度を誇る高速ローカル動画モデル。素早いアイデア検証やB-rollに最適。",
-        "es": "Arquitectura DiT ultrarrápida para generar vistas previas de video en tiempo casi real localmente."
-      },
-      "bestFor": {
-        "en": "Rapid local prototyping & fast B-roll clips (12GB+)",
-        "ko": "빠른 로컬 영상 프로토타이핑 및 쇼츠 배경 클립(12GB+)",
-        "ja": "高速プロトタイピング・ショート用背景クリップ",
-        "es": "Prototipado rápido de video y clips B-roll locales"
-      },
-      "minVramOrPrice": "10.5 GB VRAM",
-      "licenseOrAccess": "Open Source",
-      "officialUrl": "https://huggingface.co/Lightricks/LTX-Video",
-      "localModelSlug": "ltx-video-2b",
-      "hfRepoId": "Lightricks/LTX-Video",
-      "lastVerified": "2026-12-08",
-      "liveMetrics": {
-        "hfDownloads": 1731452,
-        "hfLikes": 2438,
-        "lastApiCheck": "2026-12-08"
-      }
     }
   ],
   "trendingFromApis": {
     "hfTrendingLocal": [
       {
         "id": "Amazon-FMR/Ergo",
-        "likes": 2669,
+        "likes": 2671,
         "downloads": 31798,
         "url": "https://huggingface.co/Amazon-FMR/Ergo"
       },
       {
         "id": "google/cellgemma-e4b",
-        "likes": 699,
+        "likes": 700,
         "downloads": 18170,
         "url": "https://huggingface.co/google/cellgemma-e4b"
       },
@@ -1232,13 +1278,13 @@
       },
       {
         "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-        "likes": 887,
+        "likes": 888,
         "downloads": 277656,
         "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
       },
       {
         "id": "strata-engine/Qwen4-35B-A3B-Strata",
-        "likes": 556,
+        "likes": 557,
         "downloads": 1024642,
         "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
       }
@@ -1254,6 +1300,30 @@
         "id": "qwen/qwen4-35b-a3b:tee",
         "name": "Qwen: Qwen4 35B A3B (TEE)",
         "created": "2026-12-04",
+        "contextLength": 1048576
+      },
+      {
+        "id": "minimax/minimax-m4",
+        "name": "MiniMax: MiniMax M4",
+        "created": "2026-12-03",
+        "contextLength": 1000000
+      },
+      {
+        "id": "z-ai/glm-5.4",
+        "name": "Z.ai: GLM 5.4",
+        "created": "2026-12-02",
+        "contextLength": 1048576
+      },
+      {
+        "id": "amazon/ergo-1.0",
+        "name": "Amazon Ergo",
+        "created": "2026-12-01",
+        "contextLength": 1048576
+      },
+      {
+        "id": "amazon/ergo-1.0:tee",
+        "name": "Amazon Ergo (TEE)",
+        "created": "2026-12-01",
         "contextLength": 1048576
       }
     ]

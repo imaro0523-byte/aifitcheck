@@ -49,13 +49,18 @@ const FRONTIER_PROVIDERS = [
   'openai',
   'anthropic',
   'google',
+  'meta',
   'meta-llama',
   'mistralai',
   'qwen',
   'deepseek',
+  'moonshotai',
+  'z-ai',
+  'minimax',
   'x-ai',
   'microsoft',
   'nvidia',
+  'amazon',
 ];
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
