@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "sync-data": "node scripts/sync-ai-data.mjs"
+    "sync-data": "node scripts/sync-ai-data.mjs",
+    "shorts:generate": "node scripts/generate-shorts-scripts.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",

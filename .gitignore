@@ -29,3 +29,6 @@ Thumbs.db
 
 # Weekly sync transient report
 sync-report.md
+
+# Generated YouTube Shorts script batches
+/shorts-scripts/
