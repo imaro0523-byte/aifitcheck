@@ -19,6 +19,7 @@ Usage:
 
 import argparse
 import asyncio
+import base64
 import json
 import os
 import re
@@ -45,7 +46,7 @@ VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
 SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
-DEFAULT_MAX_VEO_MONTHLY = 38  # 38 x $0.25 (5s Veo 3.1 Lite) = $9.50 < $10 Pro credit cap
+DEFAULT_MAX_VEO_MONTHLY = 30  # 30 x ~$0.28 (4s 720p Gemini Omni 1.2 Flash) = ~$8.40 (~KRW 11,300 < KRW 13,000 alert & $10 Pro credit)
 
 WIDTH = 1080
 HEIGHT = 1920
@@ -356,87 +357,182 @@ def pick_method_b_flow_clip(script_id: str) -> Path | None:
     return None
 
 
+def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
+    """Extract inline base64 bytes or downloadable URI from a Gemini Interactions API response."""
+    outputs = data.get("outputs") or []
+    for item in outputs:
+        if not isinstance(item, dict):
+            continue
+        itype = str(item.get("type", "")).lower()
+        mime = str(item.get("mime_type") or item.get("mimeType") or "").lower()
+        if itype == "video" or mime.startswith("video/"):
+            if item.get("data"):
+                return base64.b64decode(item["data"]), None
+            if item.get("uri"):
+                return None, str(item["uri"])
+        # Nested parts fallback
+        for part in item.get("parts") or []:
+            if not isinstance(part, dict):
+                continue
+            inline = part.get("inline_data") or part.get("inlineData") or {}
+            if str(inline.get("mime_type") or inline.get("mimeType") or "").startswith("video/") and inline.get("data"):
+                return base64.b64decode(inline["data"]), None
+            fdata = part.get("file_data") or part.get("fileData") or {}
+            if str(fdata.get("mime_type") or fdata.get("mimeType") or "").startswith("video/") and fdata.get("file_uri"):
+                return None, str(fdata["file_uri"])
+    out_vid = data.get("output_video") or data.get("outputVideo")
+    if isinstance(out_vid, dict):
+        if out_vid.get("data"):
+            return base64.b64decode(out_vid["data"]), None
+        if out_vid.get("uri"):
+            return None, str(out_vid["uri"])
+    return None, None
+
+
 def maybe_generate_veo_hook(
     script: dict, out_mp4: Path, max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY
 ) -> Path | None:
     """
-    Method A: Google AI Pro Veo 3.1 Lite API hook generator with automatic safety cap.
-    Uses GEMINI_API_KEY (single key covers both Gemini & Veo on billing-linked AI Studio
-    project with Google AI Pro's included $10/mo credit; Veo 3.1 Lite ~$0.05/s = ~$0.25/hook).
-    Automatically marks exhausted & returns None on cap/429/quota so caller falls back to Method B.
+    Method A: Google AI Pro Video Hook Generator with automatic safety cap.
+    Uses GEMINI_API_KEY on the billing-linked AI Studio project (covered by Google AI Pro's
+    $10/mo = KRW 13,436 developer credit).
+    Default model (Dec 2026): `gemini-omni-1.2-flash` via `/v1beta/interactions`
+      - 4s 720p vertical 9:16 hook ~= $0.28 (~KRW 380) -> 30 clips/mo ~= $8.40 < $10 credit.
+    Also supports legacy/GA `veo-*` via `predictLongRunning` if VEO_MODEL starts with `veo-`.
+    Automatically marks exhausted & switches to Method B (Google Flow pool) on cap or 403/429/quota.
     """
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        print("[veo:A] GEMINI_API_KEY not set -> checking Method B (Google Flow pool).")
+        print("[video:A] GEMINI_API_KEY not set -> checking Method B (Google Flow pool).")
         return None
 
     usage = load_veo_usage()
     if usage.get("exhausted") or usage.get("count", 0) >= max_veo_monthly:
         print(
-            f"[veo:A] Monthly safety cap reached ({usage.get('count', 0)}/{max_veo_monthly} clips, "
+            f"[video:A] Monthly safety cap reached ({usage.get('count', 0)}/{max_veo_monthly} clips, "
             f"~${usage.get('estimatedUsd', 0.0):.2f}) -> auto-switching to Method B (Google Flow pool)!"
         )
         return None
 
-    model = os.environ.get("VEO_MODEL", "veo-3.1-fast-generate-preview")
+    model = os.environ.get("VEO_MODEL", "gemini-omni-1.2-flash").strip()
     prompt = (
-        f"Sleek modern tech studio vertical 9:16 shot illustrating AI hardware and "
-        f"futuristic glowing GPU benchmarks for '{script['title']}', crisp cinematic "
-        f"lighting, dark blue and emerald neon accents, no text watermark."
+        f"Create a crisp 4-second vertical 9:16 720p cinematic tech B-roll clip (no text or watermarks) "
+        f"showing glowing modern AI workstation GPU hardware and futuristic dark-blue and emerald neon "
+        f"data streams illustrating '{script['title']}'."
     )
-    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:predictLongRunning"
-    payload = json.dumps(
-        {
-            "instances": [{"prompt": prompt}],
-            "parameters": {"aspectRatio": "9:16", "durationSeconds": 5},
-        }
-    ).encode("utf-8")
 
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
-    )
     try:
         print(
-            f"[veo:A] Requesting 5s 9:16 hook via {model} "
-            f"({usage['count'] + 1}/{max_veo_monthly} this month)…"
+            f"[video:A] Requesting 4s 9:16 720p hook via {model} "
+            f"({usage['count'] + 1}/{max_veo_monthly} this month)..."
         )
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            op = json.loads(resp.read().decode("utf-8"))
-        op_name = op.get("name")
-        if not op_name:
-            print("[veo:A] Unexpected response without operation name -> switching to Method B.")
-            return None
+        if model.startswith("veo-"):
+            # Legacy / GA Veo predictLongRunning path (4s/6s/8s)
+            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:predictLongRunning"
+            payload = json.dumps(
+                {
+                    "instances": [{"prompt": prompt}],
+                    "parameters": {"aspectRatio": "9:16", "durationSeconds": 4},
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                op = json.loads(resp.read().decode("utf-8"))
+            op_name = op.get("name")
+            if not op_name:
+                print("[video:A] Unexpected response without operation name -> switching to Method B.")
+                return None
 
-        poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
-        for _ in range(36):
-            time.sleep(5)
-            preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
-            with urllib.request.urlopen(preq, timeout=20) as presp:
-                status = json.loads(presp.read().decode("utf-8"))
-            if status.get("done"):
-                samples = (
-                    status.get("response", {})
-                    .get("generateVideoResponse", {})
-                    .get("generatedSamples", [])
-                )
-                uri = samples[0].get("video", {}).get("uri") if samples else None
-                if uri:
-                    BROLL_DIR.mkdir(parents=True, exist_ok=True)
-                    dreq = urllib.request.Request(uri, headers={"x-goog-api-key": api_key})
-                    with urllib.request.urlopen(dreq, timeout=60) as dresp:
-                        out_mp4.write_bytes(dresp.read())
-                    usage["count"] = int(usage.get("count", 0)) + 1
-                    usage["estimatedUsd"] = round(usage["count"] * 0.25, 2)
-                    save_veo_usage(usage)
-                    print(
-                        f"[veo:A] Saved Veo hook -> {out_mp4.name} "
-                        f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
+            poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
+            for _ in range(36):
+                time.sleep(5)
+                preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
+                with urllib.request.urlopen(preq, timeout=20) as presp:
+                    status = json.loads(presp.read().decode("utf-8"))
+                if status.get("done"):
+                    samples = (
+                        status.get("response", {})
+                        .get("generateVideoResponse", {})
+                        .get("generatedSamples", [])
                     )
-                    return out_mp4
-                break
+                    uri = samples[0].get("video", {}).get("uri") if samples else None
+                    if uri:
+                        BROLL_DIR.mkdir(parents=True, exist_ok=True)
+                        dreq = urllib.request.Request(uri, headers={"x-goog-api-key": api_key})
+                        with urllib.request.urlopen(dreq, timeout=60) as dresp:
+                            out_mp4.write_bytes(dresp.read())
+                        usage["count"] = int(usage.get("count", 0)) + 1
+                        usage["estimatedUsd"] = round(usage["count"] * 0.28, 2)
+                        save_veo_usage(usage)
+                        print(
+                            f"[video:A] Saved hook -> {out_mp4.name} "
+                            f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
+                        )
+                        return out_mp4
+                    break
+        else:
+            # Official Dec 2026 Gemini Omni Flash Interactions API (/v1beta/interactions)
+            endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
+            payload = json.dumps(
+                {
+                    "model": model,
+                    "input": prompt,
+                    "background": True,
+                    "generation_config": {
+                        "response_modalities": ["video"],
+                    },
+                }
+            ).encode("utf-8")
+            req = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                inter = json.loads(resp.read().decode("utf-8"))
+
+            inter_id = inter.get("id")
+            raw_bytes, vid_uri = _extract_interaction_video(inter)
+            if raw_bytes is None and vid_uri is None and inter_id:
+                poll_url = f"https://generativelanguage.googleapis.com/v1beta/interactions/{inter_id}"
+                for _ in range(48):
+                    state = str(inter.get("status", "")).lower()
+                    if state in ("completed", "failed", "cancelled", "error"):
+                        break
+                    time.sleep(5)
+                    preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
+                    with urllib.request.urlopen(preq, timeout=25) as presp:
+                        inter = json.loads(presp.read().decode("utf-8"))
+                    raw_bytes, vid_uri = _extract_interaction_video(inter)
+                    if raw_bytes is not None or vid_uri is not None:
+                        break
+
+            if raw_bytes is None and vid_uri:
+                dreq = urllib.request.Request(vid_uri, headers={"x-goog-api-key": api_key})
+                with urllib.request.urlopen(dreq, timeout=90) as dresp:
+                    raw_bytes = dresp.read()
+
+            if raw_bytes and len(raw_bytes) > 10_000:
+                BROLL_DIR.mkdir(parents=True, exist_ok=True)
+                out_mp4.write_bytes(raw_bytes)
+                usage["count"] = int(usage.get("count", 0)) + 1
+                usage["estimatedUsd"] = round(usage["count"] * 0.28, 2)
+                save_veo_usage(usage)
+                print(
+                    f"[video:A] Saved Gemini Omni hook -> {out_mp4.name} "
+                    f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
+                )
+                return out_mp4
+            print(
+                f"[video:A] Interaction finished without video output "
+                f"(status={inter.get('status')}) -> falling back to Method B."
+            )
     except urllib.error.HTTPError as exc:
         body = ""
         try:
@@ -447,12 +543,12 @@ def maybe_generate_veo_hook(
             usage["exhausted"] = True
             save_veo_usage(usage)
             print(
-                f"[veo:A] Quota/Credit exhausted (HTTP {exc.code}) -> auto-switching to Method B (Google Flow pool)!"
+                f"[video:A] Quota/Credit exhausted (HTTP {exc.code}) -> auto-switching to Method B (Google Flow pool)!"
             )
         else:
-            print(f"[veo:A] HTTP {exc.code} -> falling back to Method B.")
+            print(f"[video:A] HTTP {exc.code} ({body[:220]}) -> falling back to Method B.")
     except Exception as exc:
-        print(f"[veo:A] API call failed ({exc}) -> falling back to Method B.")
+        print(f"[video:A] API call failed ({exc}) -> falling back to Method B.")
     return None
 
 
