@@ -92,16 +92,16 @@ const items = [
 // Include Local & Cloud AI Rankings (KO + EN)
 items.push(
   {
-    title: 'AIFitCheck — 로컬 AI · 클라우드 AI 기능별 일짱 랭킹 (매주 자동 업데이트)',
+    title: 'AIFitCheck — 로컬 AI · 클라우드 AI 기능별 종합 랭킹 (매주 자동 업데이트)',
     link: `${SITE_URL}/ko/rankings/`,
     description:
-      'LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 기반 채팅·추론·코딩·이미지·음성·영상 분야별 1위 AI 비교.',
+      'LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 기반 채팅·추론·코딩·이미지·음성·영상 분야별 로컬·클라우드·통합 순위 비교.',
   },
   {
-    title: 'AIFitCheck — Local AI vs Cloud AI #1 Category Rankings (Auto-Synced Weekly)',
+    title: 'AIFitCheck — Local AI, Cloud AI & Combined Category Rankings (Auto-Synced Weekly)',
     link: `${SITE_URL}/en/rankings/`,
     description:
-      'Compare top Local Open-Weight and Frontier Cloud AI models across Chat, Reasoning, Coding, Image, Speech/ASR, and Video.',
+      'Compare top Local Open-Weight, Frontier Cloud AI, and Unified Combined rankings across Chat, Reasoning, Coding, Image, Speech/ASR, and Video.',
   }
 );
 

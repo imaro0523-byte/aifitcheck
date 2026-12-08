@@ -89,6 +89,9 @@ export default async function RankingsPage({
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
           {copy.heroSubtitle}
         </p>
+        <p className="mt-3 inline-block rounded-lg bg-white/10 px-3 py-1.5 text-xs font-medium text-blue-100">
+          {copy.scopeNote}
+        </p>
       </section>
 
       {/* Interactive Local vs Cloud Rankings Explorer */}

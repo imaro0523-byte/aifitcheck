@@ -759,7 +759,10 @@ export interface RankingLiveMetrics {
 }
 
 export interface RankedAiEntry {
+  /** Rank within its own track (local or cloud): 1, 2, 3 */
   rank: number;
+  /** Optional head-to-head rank (1..5) when Local + Cloud AI are combined in this category */
+  combinedRank?: number;
   id: string;
   name: string;
   provider: string;

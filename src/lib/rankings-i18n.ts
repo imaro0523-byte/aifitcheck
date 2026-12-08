@@ -1,5 +1,7 @@
 import type { Locale, RankingCategory } from '@/types/schema';
 
+export type RankingViewMode = 'all' | 'combined' | 'local' | 'cloud';
+
 export interface RankingsUiCopy {
   navLabel: string;
   metaTitle: string;
@@ -7,19 +9,22 @@ export interface RankingsUiCopy {
   badge: string;
   heroTitle: string;
   heroSubtitle: string;
+  scopeNote: string;
   lastSyncedLabel: string;
   autoUpdateBadge: string;
   viewModeLabel: string;
-  viewModes: {
-    both: string;
-    local: string;
-    cloud: string;
-  };
+  viewModes: Record<RankingViewMode, string>;
   trackHeaders: {
+    combinedTitle: string;
+    combinedSubtitle: string;
     localTitle: string;
     localSubtitle: string;
     cloudTitle: string;
     cloudSubtitle: string;
+  };
+  trackBadges: {
+    local: string;
+    cloud: string;
   };
   categories: Record<RankingCategory, string>;
   sourcesLabel: string;
@@ -43,26 +48,38 @@ export interface RankingsUiCopy {
 
 const EN_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI Rankings',
-  metaTitle: 'Local AI & Cloud AI Category Rankings — Verified Benchmarks',
+  metaTitle: 'Local AI, Cloud AI & Combined Category Rankings — Global Benchmarks',
   metaDescription:
-    'Live-synced Top Local AI (Open-Weight) vs Cloud AI rankings by category: Chat, Reasoning, Coding, Image, Speech/ASR, and Video from LMArena, Artificial Analysis, SWE-bench, and Hugging Face.',
-  badge: 'Verified Benchmarks · Auto-Synced Weekly',
-  heroTitle: 'Local AI vs Cloud AI — #1 Rankings by Category',
+    'Objective rankings of the strongest existing Local (Open-Weight) AI models, Cloud AI models, and Combined Top 5 leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video.',
+  badge: 'Global Benchmarks · Auto-Synced Weekly',
+  heroTitle: 'Local AI, Cloud AI & Combined Rankings by Category',
   heroSubtitle:
-    'See who leads each AI task right now—side-by-side for Local Open-Weight models you can run on your own PC and Frontier Cloud AIs—grounded in LMArena, Artificial Analysis, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR.',
+    'Objective global rankings across all existing AI models—not limited to your current PC. Compare the strongest Open-Weight Local AIs, Frontier Cloud AIs, and the Unified Combined Top 5 side-by-side based on LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face Open ASR.',
+  scopeNote:
+    'Ranked by global benchmark performance across all existing models (including full server-scale open weights), independent of your current PC specs.',
   lastSyncedLabel: 'Last Auto-Synced',
   autoUpdateBadge: 'GitHub Actions Weekly Auto-Sync',
-  viewModeLabel: 'Display Mode',
+  viewModeLabel: 'Ranking View',
   viewModes: {
-    both: 'Side-by-Side (Local vs Cloud)',
+    all: 'All (Combined + Separate)',
+    combined: 'Combined Top 5 (Local + Cloud)',
     local: 'Local AI Only (Open-Weight)',
     cloud: 'Cloud AI Only (Web / API)',
   },
   trackHeaders: {
-    localTitle: 'Local AI Champions (Open-Weight)',
-    localSubtitle: 'Download & run privately on your PC, Mac, or workstation ($0/mo)',
-    cloudTitle: 'Cloud AI Champions (Frontier Web/API)',
-    cloudSubtitle: 'Zero hardware required — instant access via official web/apps',
+    combinedTitle: 'Combined Overall Ranking (Local + Cloud Top 5)',
+    combinedSubtitle:
+      'Head-to-head unified ranking merging proprietary Cloud AI and Open-Weight Local AI on one leaderboard',
+    localTitle: 'Existing Local AI Top 3 (Open-Weight Models)',
+    localSubtitle:
+      'Strongest open-weight models available worldwide (from full multi-GPU flagships to consumer-PC versions)',
+    cloudTitle: 'Existing Cloud AI Top 3 (Frontier Web / API)',
+    cloudSubtitle:
+      'Leading closed-weight frontier services accessible via official web apps & APIs',
+  },
+  trackBadges: {
+    local: 'Local · Open-Weight',
+    cloud: 'Cloud AI',
   },
   categories: {
     chat: 'General Chat',
@@ -73,48 +90,60 @@ const EN_RANKINGS: RankingsUiCopy = {
     video: 'Video Gen',
   },
   sourcesLabel: 'Authoritative Benchmark Sources',
-  checkMyPcCta: 'Check on My PC →',
+  checkMyPcCta: 'PC Compatibility →',
   officialSiteCta: 'Official Site',
-  cloudGuideCta: 'Compare $0 / $20 Plans',
+  cloudGuideCta: 'Cloud AI Guide',
   vramOrPriceLabel: {
-    local: 'Min VRAM / Hardware',
+    local: 'Hardware / Weights Scale',
     cloud: 'Pricing / Free Tier',
   },
   liveDownloadsLabel: 'HF 30d Downloads',
   liveContextLabel: 'Context',
   autoSyncPanelTitle: 'How This Ranking Stays Automatically Updated',
   autoSyncPanelBody:
-    'Every Monday (04:00 UTC), our open GitHub Actions pipeline queries the Hugging Face Hub API and OpenRouter public catalog, verifies every official benchmark/model link, refreshes live download/context signals, and opens an automated Pull Request for review.',
+    'Every Monday (04:00 UTC), our GitHub Actions pipeline queries the Hugging Face Hub API and OpenRouter public model API, verifies every official leaderboard and model URL, refreshes live download and context metrics, and opens a validated Pull Request.',
   hfTrendingTitle: 'Trending Open-Weight Local Models (Hugging Face API)',
   openRouterNewTitle: 'Newest Frontier Releases (OpenRouter API)',
-  scannerBannerTitle: 'Can Your PC Actually Run These #1 Local AI Models?',
+  scannerBannerTitle: 'Want to Check Which Local AI Runs on Your Own PC?',
   scannerBannerSubtitle:
-    'Run a 100% browser-local WebGPU scan in 3 seconds — zero data uploaded.',
-  scannerBannerCta: 'Scan My PC Now →',
+    'Run a 100% browser-local WebGPU scan in 3 seconds — zero hardware data uploaded.',
+  scannerBannerCta: 'Check My PC Specs →',
 };
 
 const KO_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI 랭킹',
-  metaTitle: '로컬 AI · 클라우드 AI 기능별 랭킹 — 공신력 벤치마크 총정리',
+  metaTitle: '로컬 AI · 클라우드 AI 기능별 종합 랭킹 — 글로벌 벤치마크 순위',
   metaDescription:
-    'LMArena, Artificial Analysis, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR 등 공신력 있는 글로벌 리더보드를 바탕으로 채팅·추론·코딩·이미지·음성·영상 분야별 로컬 AI와 클라우드 AI 1위 모델을 자동 업데이트로 비교합니다.',
+    '내 PC 사양 기준이 아닌 현존하는 최강 로컬 AI(오픈웨이트), 클라우드 AI, 그리고 두 진영을 합친 통합 TOP 5 순위를 LMArena·Artificial Analysis·SWE-bench·Hugging Face Open ASR 기준으로 매주 자동 업데이트합니다.',
   badge: '공신력 글로벌 리더보드 · 주간 자동 업데이트',
-  heroTitle: '로컬 AI · 클라우드 AI 기능별 일짱 랭킹',
+  heroTitle: '로컬 AI · 클라우드 AI 기능별 종합 랭킹',
   heroSubtitle:
-    '지금 각 분야에서 가장 뛰어난 AI는 무엇일까요? LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 등 검증된 공신력 출처를 바탕으로 내 PC에서 돌리는 로컬 AI와 클라우드 AI 순위를 한눈에 비교합니다.',
+    '내 PC 사양 제한 없이 현존하는 전 세계 AI 모델 중 각 분야 최상위 순위를 정리했습니다. LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 등 공신력 있는 리더보드를 바탕으로 로컬 AI 단독, 클라우드 AI 단독, 그리고 두 진영을 합친 통합 TOP 5 순위를 한눈에 비교해 보세요.',
+  scopeNote:
+    '※ 본 순위는 접속한 기기 사양이 아닌, 서버급 대형 오픈웨이트를 포함한 현존 글로벌 AI 모델의 객관적 성능 벤치마크 기준입니다.',
   lastSyncedLabel: '최근 자동 동기화',
   autoUpdateBadge: 'GitHub Actions 매주 자동 갱신',
-  viewModeLabel: '보기 방식',
+  viewModeLabel: '랭킹 보기',
   viewModes: {
-    both: '로컬 vs 클라우드 나란히 비교',
-    local: '로컬 AI만 보기 (오픈웨이트)',
-    cloud: '클라우드 AI만 보기 (웹·API)',
+    all: '전체 보기 (통합 + 개별 비교)',
+    combined: '통합 랭킹 (로컬 + 클라우드 TOP 5)',
+    local: '로컬 AI 단독 (현존 오픈웨이트)',
+    cloud: '클라우드 AI 단독 (웹 · API)',
   },
   trackHeaders: {
-    localTitle: '로컬 AI 분야별 TOP 3 (내 PC 오프라인)',
-    localSubtitle: '구독료 0원 · 개인정보 유출 없이 내 PC/맥북에서 직접 실행',
-    cloudTitle: '클라우드 AI 분야별 TOP 3 (웹 · API)',
-    cloudSubtitle: '사양 제한 0% · 초고성능 프론티어 모델 즉시 사용',
+    combinedTitle: '통합 종합 순위 TOP 5 (로컬 AI + 클라우드 AI 합산)',
+    combinedSubtitle:
+      '로컬 오픈웨이트 모델과 상용 클라우드 AI를 하나의 기준으로 합쳤을 때의 분야별 종합 순위',
+    localTitle: '현존 로컬 AI TOP 3 (오픈웨이트 최상위)',
+    localSubtitle:
+      '풀 파라미터 대형 오픈웨이트부터 개인 PC 실행 가능 버전까지, 현존 최강 오픈소스 모델 순위',
+    cloudTitle: '현존 클라우드 AI TOP 3 (프론티어 웹 · API)',
+    cloudSubtitle:
+      '하드웨어 제약 없이 공식 웹·API로 바로 이용하는 최상위 상용 프론티어 모델 순위',
+  },
+  trackBadges: {
+    local: '로컬 AI · 오픈웨이트',
+    cloud: '클라우드 AI',
   },
   categories: {
     chat: '종합 대화·지식',
@@ -124,42 +153,57 @@ const KO_RANKINGS: RankingsUiCopy = {
     audio: '음성(녹취·TTS)',
     video: '영상 생성',
   },
-  sourcesLabel: '참고 공신력 리더보드 출처 (직접 확인)',
-  checkMyPcCta: '내 PC 실행 가능 확인 →',
+  sourcesLabel: '공신력 리더보드 출처 (직접 확인)',
+  checkMyPcCta: '개인 PC 호환 확인 →',
   officialSiteCta: '공식 사이트',
-  cloudGuideCta: '무료·$20 비교 가이드',
+  cloudGuideCta: '클라우드 AI 가이드',
   vramOrPriceLabel: {
-    local: '최소 VRAM / 사양',
+    local: '구동 규모 / 권장 사양',
     cloud: '요금 / 무료 티어',
   },
   liveDownloadsLabel: 'HF 최근 30일 다운로드',
   liveContextLabel: '컨텍스트',
   autoSyncPanelTitle: '이 랭킹 페이지가 자동으로 최신 상태를 유지하는 원리',
   autoSyncPanelBody:
-    '매주 월요일(UTC 04:00) GitHub Actions 자동화 봇이 Hugging Face Hub 공식 API와 OpenRouter 공개 모델 API를 조회해 다운로드·인기 급상승 오픈소스 모델, 신규 프론티어 출시 모델, 그리고 모든 공식 출처 링크 유효성을 자동 검증한 뒤 Pull Request로 안전하게 갱신합니다.',
+    '매주 월요일(UTC 04:00) GitHub Actions 자동화 봇이 Hugging Face Hub 공식 API와 OpenRouter 공개 모델 API를 조회해 다운로드·인기 급상승 오픈웨이트 모델, 신규 프론티어 출시 모델, 그리고 모든 공식 출처 링크 유효성을 자동 검증한 뒤 Pull Request로 안전하게 갱신합니다.',
   hfTrendingTitle: '이번 주 허깅페이스 급상승 오픈웨이트 모델 (자동 수집)',
   openRouterNewTitle: '최근 출시 주요 프론티어 모델 (OpenRouter 자동 수집)',
-  scannerBannerTitle: '이 1위 로컬 AI 모델들, 내 PC에서도 돌아갈까요?',
+  scannerBannerTitle: '내 PC에서 직접 돌릴 수 있는 로컬 AI를 찾고 계신가요?',
   scannerBannerSubtitle:
-    '서버 전송 0% 브라우저 WebGPU 진단으로 3초 만에 내 기기 호환성을 확인하세요.',
+    '서버 전송 0% 브라우저 WebGPU 진단으로 내 PC·맥북·스마트폰에 딱 맞는 모델을 3초 만에 확인하세요.',
   scannerBannerCta: '내 PC 3초 무료 진단 →',
 };
 
 const JA_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'AIランキング',
-  metaTitle: 'ローカルAI・クラウドAI機能別ランキング — 信頼ベンチマーク比較',
+  metaTitle: 'ローカルAI・クラウドAI・統合 機能別ランキング — 信頼ベンチマーク比較',
   metaDescription:
-    'LMArena、Artificial Analysis、SWE-bench、Hugging Face Open ASRに基づき、チャット・推論・コーディング・画像・音声・動画の各分野TOPモデルを毎週自動更新で比較。',
+    '現存する最強のローカルAI（オープンウェイト）、クラウドAI、および両者を統合したTOP 5ランキングを毎週自動更新で比較。',
   badge: '信頼ベンチマーク基準・毎週自動更新',
-  heroTitle: 'ローカルAI vs クラウドAI 機能別No.1ランキング',
+  heroTitle: 'ローカルAI・クラウドAI・統合 機能別ランキング',
   heroSubtitle:
-    'LMArena・Artificial Analysis・SWE-bench・Hugging Face Open ASRなど公信力あるベンチマークをもとに、各分野の最強モデルをローカルとクラウドで並べて比較します。',
+    '手元のPCスペックに縛られず、現存する全AIモデルの客観的ベンチマーク順位をローカル単独・クラウド単独・統合TOP 5で比較します。',
+  scopeNote:
+    '※ 本ランキングはご自身のPC基準ではなく、サーバー級モデルを含む現存AIの客観的ベンチマーク順位です。',
   lastSyncedLabel: '最終自動同期',
   viewModes: {
-    both: 'ローカル vs クラウド並列比較',
-    local: 'ローカルAIのみ',
-    cloud: 'クラウドAIのみ',
+    all: 'すべて表示（統合＋個別比較）',
+    combined: '統合ランキング（ローカル＋クラウド TOP 5）',
+    local: 'ローカルAI単独（オープンウェイト）',
+    cloud: 'クラウドAI単独（Web・API）',
+  },
+  trackHeaders: {
+    combinedTitle: '統合総合ランキング TOP 5（ローカル＋クラウド合算）',
+    combinedSubtitle: 'オープンウェイトと商用クラウドを同一基準で比較した総合順位',
+    localTitle: '現存ローカルAI TOP 3（オープンウェイト最強）',
+    localSubtitle: '現存する世界トップクラスのオープンウェイトモデル',
+    cloudTitle: '現存クラウドAI TOP 3（フロンティアWeb・API）',
+    cloudSubtitle: 'ハードウェア制限なしで利用できる最上位クラウドモデル',
+  },
+  trackBadges: {
+    local: 'ローカルAI・オープン',
+    cloud: 'クラウドAI',
   },
   categories: {
     chat: '総合チャット',
@@ -169,7 +213,7 @@ const JA_RANKINGS: RankingsUiCopy = {
     audio: '音声・文字起こし',
     video: '動画生成',
   },
-  checkMyPcCta: '自分のPCで診断 →',
+  checkMyPcCta: 'PC互換性を診断 →',
   officialSiteCta: '公式サイト',
   scannerBannerCta: '自分のPCを3秒診断 →',
 };
@@ -177,18 +221,25 @@ const JA_RANKINGS: RankingsUiCopy = {
 const ES_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'Ranking IA',
-  metaTitle: 'Ranking IA Local vs Cloud IA por Categoría — Benchmarks Oficiales',
+  metaTitle: 'Ranking IA Local, Cloud IA y Combinado por Categoría',
   metaDescription:
-    'Compara los mejores modelos de IA local y en la nube en chat, razonamiento, programación, imagen, audio y video con actualización semanal automática.',
-  badge: 'Benchmarks Verificados · Actualización Semanal',
-  heroTitle: 'Ranking #1 de IA Local vs Cloud IA por Función',
+    'Rankings globales de los mejores modelos de IA Local (pesos abiertos), Cloud IA y Top 5 combinado en chat, razonamiento, código, imagen, audio y video.',
+  badge: 'Benchmarks Globales · Actualización Semanal',
+  heroTitle: 'Ranking Global: IA Local, Cloud IA y Clasificación Combinada',
   heroSubtitle:
-    'Descubre qué modelo lidera cada categoría según LMArena, Artificial Analysis, SWE-bench Verified y Hugging Face Open ASR.',
+    'Clasificación objetiva de todos los modelos actuales (independiente de tu PC): IA Local de pesos abiertos, Cloud IA y Top 5 unificado.',
+  scopeNote:
+    '※ Basado en benchmarks globales de todos los modelos existentes, sin limitarse al hardware de tu PC.',
   lastSyncedLabel: 'Última sincronización',
   viewModes: {
-    both: 'Lado a lado (Local vs Cloud)',
-    local: 'Solo IA Local',
+    all: 'Todo (Combinado + Separado)',
+    combined: 'Ranking Combinado (Top 5)',
+    local: 'Solo IA Local (Abierta)',
     cloud: 'Solo Cloud IA',
+  },
+  trackBadges: {
+    local: 'IA Local · Abierta',
+    cloud: 'Cloud IA',
   },
   categories: {
     chat: 'Chat General',
@@ -198,14 +249,14 @@ const ES_RANKINGS: RankingsUiCopy = {
     audio: 'Voz y Audio',
     video: 'Video',
   },
-  checkMyPcCta: 'Probar en mi PC →',
+  checkMyPcCta: 'Ver compatibilidad PC →',
   officialSiteCta: 'Sitio Oficial',
 };
 
 const HI_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'AI रैंकिंग',
-  heroTitle: 'Local AI बनाम Cloud AI — श्रेणी अनुसार #1 रैंकिंग',
+  heroTitle: 'Local AI, Cloud AI और संयुक्त (Combined) श्रेणी रैंकिंग',
   categories: {
     chat: 'सामान्य चैट',
     reasoning: 'तर्क और गणित',
@@ -214,13 +265,13 @@ const HI_RANKINGS: RankingsUiCopy = {
     audio: 'ऑडियो और वॉइस',
     video: 'वीडियो जनरेशन',
   },
-  checkMyPcCta: 'मेरे PC पर जांचें →',
+  checkMyPcCta: 'PC संगतता जांचें →',
 };
 
 const AR_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'تصنيف AI',
-  heroTitle: 'أفضل نماذج الذكاء الاصطناعي المحلي والسحابي حسب الفئة',
+  heroTitle: 'تصنيف نماذج الذكاء الاصطناعي المحلي والسحابي والترتيب الموحد',
   categories: {
     chat: 'الدردشة العامة',
     reasoning: 'الاستدلال والرياضيات',
@@ -229,13 +280,13 @@ const AR_RANKINGS: RankingsUiCopy = {
     audio: 'الصوت والتفريغ',
     video: 'توليد الفيديو',
   },
-  checkMyPcCta: 'فحص التوافق مع جهازي ←',
+  checkMyPcCta: 'فحص توافق الجهاز ←',
 };
 
 const FR_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'Classement IA',
-  heroTitle: 'Classement #1 IA Locale vs Cloud IA par Catégorie',
+  heroTitle: 'Classement IA Locale, Cloud IA et Classement Combiné',
   categories: {
     chat: 'Chat Général',
     reasoning: 'Raisonnement',
@@ -244,13 +295,13 @@ const FR_RANKINGS: RankingsUiCopy = {
     audio: 'Audio & Voix',
     video: 'Vidéo',
   },
-  checkMyPcCta: 'Tester sur mon PC →',
+  checkMyPcCta: 'Compatibilité PC →',
 };
 
 const DE_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'KI-Ranking',
-  heroTitle: 'Lokale KI vs. Cloud-KI — Top-Rankings nach Kategorie',
+  heroTitle: 'Lokale KI, Cloud-KI & Kombiniertes Gesamtranking',
   categories: {
     chat: 'Allgemeiner Chat',
     reasoning: 'Logik & Mathe',
@@ -259,13 +310,13 @@ const DE_RANKINGS: RankingsUiCopy = {
     audio: 'Sprache & Audio',
     video: 'Videogenerierung',
   },
-  checkMyPcCta: 'Auf meinem PC prüfen →',
+  checkMyPcCta: 'PC-Kompatibilität →',
 };
 
 const PT_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'Ranking IA',
-  heroTitle: 'Ranking #1 IA Local vs Cloud IA por Categoria',
+  heroTitle: 'Ranking Global: IA Local, Cloud IA e Classificação Combinada',
   categories: {
     chat: 'Chat Geral',
     reasoning: 'Raciocínio',
@@ -274,13 +325,13 @@ const PT_RANKINGS: RankingsUiCopy = {
     audio: 'Áudio e Voz',
     video: 'Vídeo',
   },
-  checkMyPcCta: 'Testar no meu PC →',
+  checkMyPcCta: 'Compatibilidade PC →',
 };
 
 const IT_RANKINGS: RankingsUiCopy = {
   ...EN_RANKINGS,
   navLabel: 'Classifica IA',
-  heroTitle: 'Classifica #1 IA Locale vs Cloud IA per Categoria',
+  heroTitle: 'Classifica Globale: IA Locale, Cloud IA e Classifica Combinata',
   categories: {
     chat: 'Chat Generale',
     reasoning: 'Ragionamento',
@@ -289,7 +340,7 @@ const IT_RANKINGS: RankingsUiCopy = {
     audio: 'Audio e Voce',
     video: 'Video',
   },
-  checkMyPcCta: 'Verifica sul mio PC →',
+  checkMyPcCta: 'Compatibilità PC →',
 };
 
 const RANKINGS_UI_BY_LOCALE: Record<Locale, RankingsUiCopy> = {
