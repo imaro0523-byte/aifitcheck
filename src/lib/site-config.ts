@@ -10,12 +10,14 @@ export const REPORT_ISSUE_BASE_URL =
   process.env.NEXT_PUBLIC_REPORT_URL ||
   'https://github.com/imaro0523-byte/aifitcheck/issues/new';
 
-/** Search engine ownership verification tokens (set via Cloudflare Pages env vars) */
+/** Search engine ownership verification tokens (public HTML meta tags; overridable via env vars) */
 export const GOOGLE_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '';
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  '33ES4J1NQdbwNlOFD8UXbknjpDF-GZE4oOKyWvUQqO8';
 
 export const NAVER_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION || '';
+  process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ||
+  '5b752f291b88df0c761e2540569afb70f370b210';
 
 /** Bing Webmaster Tools verification (also indexes global Yahoo! Search) */
 export const BING_SITE_VERIFICATION =
