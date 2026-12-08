@@ -1,11 +1,14 @@
 {
-  "lastSynced": "2026-12-07",
+  "lastSynced": "2026-12-08",
   "services": [
     {
       "id": "chatgpt",
       "name": "ChatGPT",
       "provider": "OpenAI",
-      "tiers": ["free-combo", "pro-20"],
+      "tiers": [
+        "free-combo",
+        "pro-20"
+      ],
       "bestForCategory": "all-round",
       "freeTierHighlight": {
         "en": "Generous free access to GPT-4o mini, limited GPT-4o messages, web search, voice mode, and file uploads.",
@@ -21,10 +24,26 @@
         "es": "ChatGPT Plus ($20/mes): Límites ampliados en modelos avanzados, Deep Research, imágenes y voz avanzada."
       },
       "bestFor": {
-        "en": ["Everyday Q&A & brainstorming", "Voice conversation on mobile", "Image & PDF analysis"],
-        "ko": ["일상 질문·브레인스토밍 만능", "모바일 실시간 음성 회화", "이미지·PDF 문서 빠른 요약"],
-        "ja": ["日常の相談やアイデア出し", "スマホでの自然な音声会話", "画像やPDF資料の素早い要約"],
-        "es": ["Preguntas diarias e ideas", "Conversación por voz en el móvil", "Análisis rápido de fotos y PDF"]
+        "en": [
+          "Everyday Q&A & brainstorming",
+          "Voice conversation on mobile",
+          "Image & PDF analysis"
+        ],
+        "ko": [
+          "일상 질문·브레인스토밍 만능",
+          "모바일 실시간 음성 회화",
+          "이미지·PDF 문서 빠른 요약"
+        ],
+        "ja": [
+          "日常の相談やアイデア出し",
+          "スマホでの自然な音声会話",
+          "画像やPDF資料の素早い要約"
+        ],
+        "es": [
+          "Preguntas diarias e ideas",
+          "Conversación por voz en el móvil",
+          "Análisis rápido de fotos y PDF"
+        ]
       },
       "officialWebUrl": "https://chatgpt.com",
       "iosAppStoreUrl": "https://apps.apple.com/app/chatgpt/id6448311069",
@@ -61,13 +80,16 @@
         },
         "privacyUrl": "https://privacy.openai.com/"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "claude",
       "name": "Claude",
       "provider": "Anthropic",
-      "tiers": ["free-combo", "pro-20"],
+      "tiers": [
+        "free-combo",
+        "pro-20"
+      ],
       "bestForCategory": "writing-coding",
       "freeTierHighlight": {
         "en": "Best-in-class natural writing, Artifacts live previews, and strong coding help even on the free tier.",
@@ -83,10 +105,26 @@
         "es": "Claude Pro ($20/mes): 5x más capacidad, Projects para documentos propios y razonamiento avanzado en código."
       },
       "bestFor": {
-        "en": ["Natural essays & business emails", "Full-stack coding & refactoring", "Long structured document analysis"],
-        "ko": ["어색하지 않은 보고서·이메일 작성", "풀스택 코딩 및 리팩토링", "긴 기획서·계약서 구조 분석"],
-        "ja": ["自然で丁寧なビジネス文書・メール", "設計からリファクタリングまでの開発支援", "長文仕様書の精緻な整理"],
-        "es": ["Redacción profesional y correos", "Programación y depuración", "Análisis profundo de documentos largos"]
+        "en": [
+          "Natural essays & business emails",
+          "Full-stack coding & refactoring",
+          "Long structured document analysis"
+        ],
+        "ko": [
+          "어색하지 않은 보고서·이메일 작성",
+          "풀스택 코딩 및 리팩토링",
+          "긴 기획서·계약서 구조 분석"
+        ],
+        "ja": [
+          "自然で丁寧なビジネス文書・メール",
+          "設計からリファクタリングまでの開発支援",
+          "長文仕様書の精緻な整理"
+        ],
+        "es": [
+          "Redacción profesional y correos",
+          "Programación y depuración",
+          "Análisis profundo de documentos largos"
+        ]
       },
       "officialWebUrl": "https://claude.ai",
       "iosAppStoreUrl": "https://apps.apple.com/app/claude-by-anthropic/id6473753684",
@@ -123,13 +161,16 @@
         },
         "privacyUrl": "https://privacy.anthropic.com/"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "gemini",
       "name": "Google Gemini",
       "provider": "Google",
-      "tiers": ["free-combo", "pro-20"],
+      "tiers": [
+        "free-combo",
+        "pro-20"
+      ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
         "en": "Fast multimodal chat, YouTube & Google Workspace integration, and huge context via Google AI Studio.",
@@ -145,10 +186,26 @@
         "es": "Google One AI Premium ($19.99/mes): Gemini avanzado + 2TB de almacenamiento en la nube + Gmail/Docs."
       },
       "bestFor": {
-        "en": ["Huge PDF, video & audio files", "Android & Google Workspace users", "2TB storage + AI bundle value"],
-        "ko": ["대용량 PDF·유튜브 영상 요약", "구글 드라이브·안드로이드 생태계 연동", "2TB 클라우드 용량까지 함께 필요한 분"],
-        "ja": ["長尺動画・音声・大容量PDFの要約", "Google Workspace連携とAndroid活用", "2TBストレージ込みのコスパ重視"],
-        "es": ["PDF enormes, videos y audios", "Usuarios de Android y Google Drive", "Mejor paquete con 2TB de nube"]
+        "en": [
+          "Huge PDF, video & audio files",
+          "Android & Google Workspace users",
+          "2TB storage + AI bundle value"
+        ],
+        "ko": [
+          "대용량 PDF·유튜브 영상 요약",
+          "구글 드라이브·안드로이드 생태계 연동",
+          "2TB 클라우드 용량까지 함께 필요한 분"
+        ],
+        "ja": [
+          "長尺動画・音声・大容量PDFの要約",
+          "Google Workspace連携とAndroid活用",
+          "2TBストレージ込みのコスパ重視"
+        ],
+        "es": [
+          "PDF enormes, videos y audios",
+          "Usuarios de Android y Google Drive",
+          "Mejor paquete con 2TB de nube"
+        ]
       },
       "officialWebUrl": "https://gemini.google.com",
       "iosAppStoreUrl": "https://apps.apple.com/app/google-gemini/id6477489729",
@@ -191,7 +248,10 @@
       "id": "perplexity",
       "name": "Perplexity",
       "provider": "Perplexity AI",
-      "tiers": ["free-combo", "pro-20"],
+      "tiers": [
+        "free-combo",
+        "pro-20"
+      ],
       "bestForCategory": "research",
       "freeTierHighlight": {
         "en": "Instant real-time web answers with clickable source citations — ideal replacement for noisy search tabs.",
@@ -207,10 +267,26 @@
         "es": "Perplexity Pro ($20/mes): Búsqueda Pro ilimitada, reportes profundos y cambio entre varios modelos."
       },
       "bestFor": {
-        "en": ["Fact-checking with inline citations", "Product & market research", "Up-to-date news synthesis"],
-        "ko": ["출처 기반 팩트체크 및 자료조사", "제품 비교·시장 리서치", "최신 뉴스·논문 동향 빠른 파악"],
-        "ja": ["出典付きの事実確認・論文調査", "製品比較や市場リサーチ", "最新ニュースの要点整理"],
-        "es": ["Verificación de datos con fuentes", "Comparar precios y productos", "Resumen de noticias actuales"]
+        "en": [
+          "Fact-checking with inline citations",
+          "Product & market research",
+          "Up-to-date news synthesis"
+        ],
+        "ko": [
+          "출처 기반 팩트체크 및 자료조사",
+          "제품 비교·시장 리서치",
+          "최신 뉴스·논문 동향 빠른 파악"
+        ],
+        "ja": [
+          "出典付きの事実確認・論文調査",
+          "製品比較や市場リサーチ",
+          "最新ニュースの要点整理"
+        ],
+        "es": [
+          "Verificación de datos con fuentes",
+          "Comparar precios y productos",
+          "Resumen de noticias actuales"
+        ]
       },
       "officialWebUrl": "https://www.perplexity.ai",
       "iosAppStoreUrl": "https://apps.apple.com/app/perplexity-ask-anything/id1668000334",
@@ -247,13 +323,16 @@
         },
         "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-policy"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "notebooklm",
       "name": "Google NotebookLM",
       "provider": "Google",
-      "tiers": ["free-combo", "specialized"],
+      "tiers": [
+        "free-combo",
+        "specialized"
+      ],
       "bestForCategory": "docs-study",
       "freeTierHighlight": {
         "en": "100% Free grounded Q&A over up to 50 PDFs, lecture notes, YouTube links, and Audio Overview podcasts — zero hallucination outside your sources.",
@@ -269,10 +348,26 @@
         "es": "Totalmente gratis con cuenta personal de Google, y tus documentos subidos no se usan para entrenar modelos por defecto."
       },
       "bestFor": {
-        "en": ["Exam study & textbook PDFs", "Meeting transcripts & research papers", "Zero-GPU low-spec laptops & phones"],
-        "ko": ["전공 PDF·자격증 시험 공부", "회의 녹취록·논문 근거 기반 정리", "저사양 노트북·스마트폰에서도 초고속 문서 분석"],
-        "ja": ["資格試験や論文PDFの精読", "議事録や社内資料の横断検索", "低スペックPC・スマホでの長文学習"],
-        "es": ["Estudiar apuntes y PDF universitarios", "Resumir actas y libros sin GPU potente", "Ideal para laptops modestas y móviles"]
+        "en": [
+          "Exam study & textbook PDFs",
+          "Meeting transcripts & research papers",
+          "Zero-GPU low-spec laptops & phones"
+        ],
+        "ko": [
+          "전공 PDF·자격증 시험 공부",
+          "회의 녹취록·논문 근거 기반 정리",
+          "저사양 노트북·스마트폰에서도 초고속 문서 분석"
+        ],
+        "ja": [
+          "資格試験や論文PDFの精読",
+          "議事録や社内資料の横断検索",
+          "低スペックPC・スマホでの長文学習"
+        ],
+        "es": [
+          "Estudiar apuntes y PDF universitarios",
+          "Resumir actas y libros sin GPU potente",
+          "Ideal para laptops modestas y móviles"
+        ]
       },
       "officialWebUrl": "https://notebooklm.google.com",
       "optOutGuide": {
@@ -307,13 +402,16 @@
         },
         "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-08"
     },
     {
       "id": "deepseek-web",
       "name": "DeepSeek Chat",
       "provider": "DeepSeek",
-      "tiers": ["free-combo", "specialized"],
+      "tiers": [
+        "free-combo",
+        "specialized"
+      ],
       "bestForCategory": "writing-coding",
       "freeTierHighlight": {
         "en": "Free access to frontier reasoning (DeepSeek-R1) & coding models — best paired with strict privacy hygiene (no confidential data on web).",
@@ -329,10 +427,26 @@
         "es": "Gratis en web y móvil. Si necesitas privacidad total, ejecuta DeepSeek-R1-Distill en local desde la pestaña principal."
       },
       "bestFor": {
-        "en": ["Math, logic & algorithm puzzles", "Non-sensitive coding practice", "Comparing reasoning steps for free"],
-        "ko": ["수학·알고리즘·논리 문제 풀이", "비민감 코딩 학습 및 디버깅", "무료로 단계별 추론 과정 확인"],
-        "ja": ["数学・アルゴリズムの推論検証", "機密を含まないコード学習", "思考プロセスの無料比較"],
-        "es": ["Matemáticas, lógica y algoritmos", "Práctica de código sin datos privados", "Ver razonamiento paso a paso gratis"]
+        "en": [
+          "Math, logic & algorithm puzzles",
+          "Non-sensitive coding practice",
+          "Comparing reasoning steps for free"
+        ],
+        "ko": [
+          "수학·알고리즘·논리 문제 풀이",
+          "비민감 코딩 학습 및 디버깅",
+          "무료로 단계별 추론 과정 확인"
+        ],
+        "ja": [
+          "数学・アルゴリズムの推論検証",
+          "機密を含まないコード学習",
+          "思考プロセスの無料比較"
+        ],
+        "es": [
+          "Matemáticas, lógica y algoritmos",
+          "Práctica de código sin datos privados",
+          "Ver razonamiento paso a paso gratis"
+        ]
       },
       "officialWebUrl": "https://chat.deepseek.com",
       "iosAppStoreUrl": "https://apps.apple.com/app/deepseek-ai-assistant/id6737597349",
@@ -369,7 +483,7 @@
         },
         "privacyUrl": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-08"
     }
   ],
   "comparisonMatrix": [

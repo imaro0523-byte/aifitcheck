@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from 'react';
 import {
+  ChevronDown,
   Cpu,
   Layers,
   Laptop,
@@ -24,11 +25,14 @@ interface DevicePickerProps {
   locale: Locale;
   devices: DeviceSpec[];
   selectedSlug: string | null;
+  selectedDeviceName?: string | null;
   isPresetActive: boolean;
   detectedDeviceName: string | null;
   ramGB: number;
   gpuCount: MultiGpuCount;
   supportsMultiGpu: boolean;
+  isOpen: boolean;
+  onToggleOpen: () => void;
   dict: Dictionary;
   onSelectDevice: (device: DeviceSpec) => void;
   onResetToDetected: () => void;
@@ -61,11 +65,14 @@ export function DevicePicker({
   locale,
   devices,
   selectedSlug,
+  selectedDeviceName,
   isPresetActive,
   detectedDeviceName,
   ramGB,
   gpuCount,
   supportsMultiGpu,
+  isOpen,
+  onToggleOpen,
   dict,
   onSelectDevice,
   onResetToDetected,
@@ -114,17 +121,85 @@ export function DevicePicker({
     <section
       id="device-picker"
       aria-label="Consumer Device Picker"
-      className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+      className="rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900"
     >
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="flex-1">
-          <label
-            htmlFor="device-search-input"
-            className="block text-sm font-bold text-slate-900 dark:text-white"
+      {/* Collapsible Toggle Header (Collapsed by default so Local AI results sit right above the fold) */}
+      <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+        <button
+          type="button"
+          data-testid="device-picker-toggle"
+          aria-expanded={isOpen}
+          aria-controls="device-picker-body"
+          onClick={onToggleOpen}
+          className="flex min-w-0 flex-1 items-center gap-3 text-left"
+        >
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
+            <Search className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-bold text-slate-900 dark:text-white">
+                {copy.title}
+              </span>
+              {isPresetActive && selectedDeviceName && (
+                <span className="rounded-full bg-blue-100 px-2 py-0.5 text-[11px] font-bold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
+                  {selectedDeviceName}
+                </span>
+              )}
+            </div>
+            <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">
+              {uiCopy.collapsedHint} · RAM {ramGB}GB
+              {gpuCount > 1 ? ` · ${gpuCount}x GPU` : ''}
+            </p>
+          </div>
+        </button>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {isPresetActive && !isOpen && (
+            <button
+              type="button"
+              data-testid="reset-to-my-pc-collapsed-btn"
+              onClick={onResetToDetected}
+              className="inline-flex items-center gap-1 rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+            >
+              <RotateCcw className="h-3 w-3" aria-hidden="true" />
+              <span>{uiCopy.resetToMyPc}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onToggleOpen}
+            aria-expanded={isOpen}
+            aria-controls="device-picker-body"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
           >
-            {copy.title}
-          </label>
-          <div className="relative mt-2">
+            <span>{isOpen ? uiCopy.toggleCloseLabel : uiCopy.toggleOpenLabel}</span>
+            <ChevronDown
+              className={`h-4 w-4 transition-transform duration-200 ${
+                isOpen ? 'rotate-180' : ''
+              }`}
+              aria-hidden="true"
+            />
+          </button>
+        </div>
+      </div>
+
+      {/* Expandable Picker Body */}
+      {isOpen && (
+        <div
+          id="device-picker-body"
+          data-testid="device-picker-body"
+          className="border-t border-slate-100 px-5 pt-4 pb-5 dark:border-slate-800"
+        >
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex-1">
+              <label
+                htmlFor="device-search-input"
+                className="block text-xs font-semibold text-slate-600 dark:text-slate-400"
+              >
+                {copy.title}
+              </label>
+              <div className="relative mt-1.5">
             <Search
               className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400"
               aria-hidden="true"
@@ -344,6 +419,8 @@ export function DevicePicker({
           </button>
         )}
       </div>
+        </div>
+      )}
     </section>
   );
 }

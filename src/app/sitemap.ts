@@ -17,6 +17,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     entries.push({
+      url: `${SITE_URL}/${locale}/rankings/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+
+    entries.push({
       url: `${SITE_URL}/${locale}/cloud-ai/`,
       lastModified: now,
       changeFrequency: 'weekly',

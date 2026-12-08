@@ -8,6 +8,7 @@ import {
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary } from '@/lib/i18n';
+import { getRankingsUiCopy } from '@/lib/rankings-i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { LanguageBanner } from '@/components/LanguageBanner';
@@ -68,6 +69,7 @@ export default async function LocaleLayout({
   }
 
   const dict = getDictionary(lang);
+  const rankingsNavLabel = getRankingsUiCopy(lang).navLabel;
   const dir = LOCALE_META[lang].dir;
 
   return (
@@ -78,6 +80,7 @@ export default async function LocaleLayout({
         locale={lang}
         labels={{
           home: dict.nav.home,
+          rankings: rankingsNavLabel,
           cloudAi: dict.nav.cloudAi,
           guides: dict.nav.guides,
           about: dict.nav.about,
@@ -101,6 +104,7 @@ export default async function LocaleLayout({
           languagesTitle: dict.footer.languagesTitle,
           copyright: dict.footer.copyright,
           home: dict.nav.home,
+          rankings: rankingsNavLabel,
           cloudAi: dict.nav.cloudAi,
           guides: dict.nav.guides,
           about: dict.nav.about,

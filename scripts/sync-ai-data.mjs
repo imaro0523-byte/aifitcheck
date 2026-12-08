@@ -31,6 +31,7 @@ import path from 'node:path';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOCAL_MODELS_PATH = path.join(ROOT, 'src', 'data', 'local-models.json');
 const CLOUD_AI_PATH = path.join(ROOT, 'src', 'data', 'cloud-ai.json');
+const RANKINGS_PATH = path.join(ROOT, 'src', 'data', 'rankings.json');
 const REPORT_PATH = path.join(ROOT, 'sync-report.md');
 
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -139,6 +140,8 @@ const SPEED_UNITS = ['tok/s', 'sec/img', 'realtime-x', 'sec/clip'];
 const LINK_TYPES = ['website', 'github', 'huggingface', 'app-store', 'play-store', 'docs'];
 const CLOUD_TIERS = ['free-combo', 'pro-20', 'specialized'];
 const CLOUD_CATEGORIES = ['all-round', 'writing-coding', 'research', 'docs-study', 'multimodal'];
+const RANKING_CATEGORIES = ['chat', 'reasoning', 'coding', 'image', 'audio', 'video'];
+const RANKING_TRACKS = ['cloud', 'local'];
 
 function validateLocalModels(models) {
   const errors = [];
@@ -248,6 +251,64 @@ function validateCloudCatalog(catalog) {
       if (!ok) errors.push(`cloud-ai.json comparisonMatrix[${i}]: invalid row`);
     });
   return errors;
+}
+
+function validateRankingsCatalog(rankings) {
+  const errors = [];
+  if (!isObj(rankings)) return ['rankings.json: root must be an object (RankingsCatalog)'];
+  if (!isIsoDate(rankings.lastSynced)) errors.push('rankings.json: lastSynced must be YYYY-MM-DD');
+  if (!isLocalizedString(rankings.methodologyNote)) errors.push('rankings.json: methodologyNote invalid');
+  if (!isObj(rankings.sources)) errors.push('rankings.json: sources must be an object');
+  else {
+    for (const cat of RANKING_CATEGORIES) {
+      const list = rankings.sources[cat];
+      if (!Array.isArray(list) || list.length === 0) {
+        errors.push(`rankings.json: sources.${cat} must be a non-empty array`);
+      } else {
+        list.forEach((s, j) => {
+          if (!isObj(s) || !isNonEmptyString(s.name) || !isHttpsUrl(s.url) || !isNonEmptyString(s.metric)) {
+            errors.push(`rankings.json: invalid sources.${cat}[${j}]`);
+          }
+        });
+      }
+    }
+  }
+  if (!Array.isArray(rankings.entries)) errors.push('rankings.json: entries must be an array');
+  else {
+    const ids = new Set();
+    rankings.entries.forEach((e, i) => {
+      const where = `rankings.json entries[${i}]${e && e.id ? ` (${e.id})` : ''}`;
+      if (!isObj(e)) return errors.push(`${where}: must be object`);
+      if (!isNonEmptyString(e.id)) errors.push(`${where}: missing id`);
+      if (ids.has(e.id)) errors.push(`${where}: duplicate id`);
+      ids.add(e.id);
+      if (typeof e.rank !== 'number' || e.rank < 1) errors.push(`${where}: invalid rank`);
+      if (!RANKING_TRACKS.includes(e.track)) errors.push(`${where}: invalid track`);
+      if (!RANKING_CATEGORIES.includes(e.category)) errors.push(`${where}: invalid category`);
+      for (const k of ['name', 'provider', 'primaryBenchmark', 'scoreDisplay', 'minVramOrPrice', 'licenseOrAccess']) {
+        if (!isNonEmptyString(e[k])) errors.push(`${where}: missing "${k}"`);
+      }
+      if (!isLocalizedString(e.highlight)) errors.push(`${where}: invalid highlight`);
+      if (!isLocalizedString(e.bestFor)) errors.push(`${where}: invalid bestFor`);
+      if (!isHttpsUrl(e.officialUrl)) errors.push(`${where}: officialUrl must be https`);
+      if (!isIsoDate(e.lastVerified)) errors.push(`${where}: lastVerified must be YYYY-MM-DD`);
+    });
+  }
+  return errors;
+}
+
+function collectRankingUrls(rankings) {
+  const urls = [];
+  if (!isObj(rankings)) return urls;
+  if (isObj(rankings.sources)) {
+    for (const list of Object.values(rankings.sources)) {
+      if (Array.isArray(list)) for (const s of list) if (s && s.url) urls.push(s.url);
+    }
+  }
+  if (Array.isArray(rankings.entries)) {
+    for (const e of rankings.entries) if (e && e.officialUrl) urls.push(e.officialUrl);
+  }
+  return urls;
 }
 
 /* ==========================================================================
@@ -375,9 +436,10 @@ async function queryOpenRouter(models) {
     const missingTracked = models
       .filter((m) => isNonEmptyString(m.openRouterId) && !ids.has(m.openRouterId))
       .map((m) => ({ slug: m.slug, openRouterId: m.openRouterId }));
-    return { ok: true, total: list.length, newFrontier, missingTracked };
+    const byId = new Map(list.map((m) => [m.id, m]));
+    return { ok: true, total: list.length, newFrontier, missingTracked, byId };
   } catch (error) {
-    return { ok: false, total: 0, newFrontier: [], missingTracked: [], error: String(error?.message || error) };
+    return { ok: false, total: 0, newFrontier: [], missingTracked: [], byId: new Map(), error: String(error?.message || error) };
   }
 }
 
@@ -443,6 +505,7 @@ function buildReport(ctx) {
   L.push(`- Mode: ${DRY_RUN ? '**dry run** (no files written)' : 'write'}`);
   L.push(`- Local models: ${ctx.models ? ctx.models.length : 'n/a (file missing)'}`);
   L.push(`- Cloud services: ${ctx.catalog ? ctx.catalog.services.length : 'n/a (file missing)'}`);
+  L.push(`- Ranked AI entries: ${ctx.rankings ? ctx.rankings.entries.length : 'n/a (file missing)'}`);
   L.push(`- Links checked: ${ctx.linkResults.length} (✅ ${ctx.linkStats.ok} · 🛡️ ${ctx.linkStats.restricted} restricted · ❌ ${ctx.linkStats.broken} broken)`);
   L.push(`- Entries re-verified (lastVerified → ${TODAY}): ${ctx.reverified.length}`);
   L.push(`- Files changed: ${ctx.changedFiles.length ? ctx.changedFiles.map((f) => `\`${f}\``).join(', ') : 'none'}`);
@@ -544,6 +607,7 @@ async function main() {
   // 1. Read data
   let models = null;
   let catalog = null;
+  let rankings = null;
   if (await fileExists(LOCAL_MODELS_PATH)) {
     try {
       models = await readJson(LOCAL_MODELS_PATH);
@@ -560,16 +624,54 @@ async function main() {
     }
   } else warnings.push('src/data/cloud-ai.json not found — cloud checks skipped.');
 
+  if (await fileExists(RANKINGS_PATH)) {
+    try {
+      rankings = await readJson(RANKINGS_PATH);
+    } catch (error) {
+      validationErrors.push(`rankings.json: invalid JSON (${error.message})`);
+    }
+  } else warnings.push('src/data/rankings.json not found — rankings checks skipped.');
+
   if (models !== null) validationErrors.push(...validateLocalModels(models));
   if (catalog !== null) validationErrors.push(...validateCloudCatalog(catalog));
+  if (rankings !== null) validationErrors.push(...validateRankingsCatalog(rankings));
   const inputValid = validationErrors.length === 0;
   const modelList = inputValid && Array.isArray(models) ? models : [];
   const serviceList = inputValid && catalog && Array.isArray(catalog.services) ? catalog.services : [];
+  const rankingList = inputValid && rankings && Array.isArray(rankings.entries) ? rankings.entries : [];
 
   // 2-3. Remote metadata (error-isolated)
   log(`Querying Hugging Face for ${modelList.filter((m) => m.hfRepoId).length} repos…`);
   const hf = await queryHuggingFace(modelList);
   for (const h of hf) if (!h.ok) warnings.push(`Hugging Face repo "${h.repoId}" (${h.slug}) unreachable: ${h.error}`);
+
+  // Also query any extra Hugging Face repos referenced exclusively in rankings.json
+  const hfByRepo = new Map(hf.filter((h) => h.ok).map((h) => [h.repoId.toLowerCase(), h]));
+  const extraRankingRepos = [...new Set(
+    rankingList
+      .map((e) => e.hfRepoId)
+      .filter((id) => isNonEmptyString(id) && !hfByRepo.has(id.toLowerCase()))
+  )];
+  if (extraRankingRepos.length > 0) {
+    log(`Querying Hugging Face for ${extraRankingRepos.length} extra ranking repos…`);
+    const extraHf = await mapLimit(extraRankingRepos, HF_CONCURRENCY, async (repoId) => {
+      try {
+        const data = await fetchJson(hfApiUrl(repoId));
+        return {
+          repoId,
+          ok: true,
+          downloads: typeof data.downloads === 'number' ? data.downloads : null,
+          likes: typeof data.likes === 'number' ? data.likes : null,
+        };
+      } catch (error) {
+        return { repoId, ok: false, error: String(error?.message || error) };
+      }
+    });
+    for (const h of extraHf) {
+      if (h.ok) hfByRepo.set(h.repoId.toLowerCase(), h);
+    }
+  }
+
   const trending = await queryHuggingFaceTrending(new Set(modelList.map((m) => m.hfRepoId).filter(Boolean)));
   log('Querying OpenRouter public model list…');
   const openRouter = await queryOpenRouter(modelList);
@@ -582,6 +684,7 @@ async function main() {
   };
   for (const m of modelList) for (const u of collectModelUrls(m)) own(u, `model:${m.slug}`);
   for (const s of serviceList) for (const u of collectServiceUrls(s)) own(u, `cloud:${s.id}`);
+  for (const u of collectRankingUrls(rankings)) own(u, 'rankings');
   const urls = [...urlOwners.keys()];
   log(`Verifying ${urls.length} official URLs…`);
   const linkResults = await mapLimit(urls, LINK_CONCURRENCY, checkUrl);
@@ -598,6 +701,7 @@ async function main() {
   const hfBySlug = new Map(hf.map((h) => [h.slug, h]));
   let modelsChanged = false;
   let catalogChanged = false;
+  let rankingsChanged = false;
 
   if (inputValid && Array.isArray(models)) {
     for (const m of models) {
@@ -628,6 +732,64 @@ async function main() {
     }
     if (catalogChanged && catalog.lastSynced !== TODAY) catalog.lastSynced = TODAY;
   }
+  if (inputValid && rankings) {
+    for (const entry of rankings.entries) {
+      if (byUrl.get(entry.officialUrl)?.kind !== 'broken' && entry.lastVerified !== TODAY) {
+        entry.lastVerified = TODAY;
+        rankingsChanged = true;
+      }
+      if (isNonEmptyString(entry.hfRepoId)) {
+        const hfMeta = hfByRepo.get(entry.hfRepoId.toLowerCase());
+        if (hfMeta && hfMeta.ok) {
+          const nextMetrics = {
+            ...(entry.liveMetrics || {}),
+            hfDownloads: hfMeta.downloads ?? null,
+            hfLikes: hfMeta.likes ?? null,
+            lastApiCheck: TODAY,
+          };
+          if (JSON.stringify(entry.liveMetrics || {}) !== JSON.stringify(nextMetrics)) {
+            entry.liveMetrics = nextMetrics;
+            rankingsChanged = true;
+          }
+        }
+      }
+      if (isNonEmptyString(entry.openRouterId) && openRouter.ok) {
+        const orMeta = openRouter.byId.get(entry.openRouterId);
+        if (orMeta) {
+          const nextMetrics = {
+            ...(entry.liveMetrics || {}),
+            contextLength: orMeta.context_length ?? null,
+            lastApiCheck: TODAY,
+          };
+          if (JSON.stringify(entry.liveMetrics || {}) !== JSON.stringify(nextMetrics)) {
+            entry.liveMetrics = nextMetrics;
+            rankingsChanged = true;
+          }
+        }
+      }
+    }
+
+    const nextTrendingFeed = {
+      hfTrendingLocal: trending.ok
+        ? trending.items.slice(0, 6).map((t) => ({
+            id: t.id,
+            likes: t.likes ?? null,
+            downloads: t.downloads ?? null,
+            url: `https://huggingface.co/${t.id}`,
+          }))
+        : rankings.trendingFromApis?.hfTrendingLocal || [],
+      openRouterNewest: openRouter.ok
+        ? openRouter.newFrontier.slice(0, 6)
+        : rankings.trendingFromApis?.openRouterNewest || [],
+    };
+    if (JSON.stringify(rankings.trendingFromApis || {}) !== JSON.stringify(nextTrendingFeed)) {
+      rankings.trendingFromApis = nextTrendingFeed;
+      rankingsChanged = true;
+    }
+    if (rankingsChanged && rankings.lastSynced !== TODAY) {
+      rankings.lastSynced = TODAY;
+    }
+  }
 
   // 5. Optional Gemini drafts
   const gemini = await draftGeminiNotes(trending.items, openRouter.newFrontier);
@@ -637,6 +799,7 @@ async function main() {
   if (inputValid) {
     if (modelsChanged) validationErrors.push(...validateLocalModels(models));
     if (catalogChanged) validationErrors.push(...validateCloudCatalog(catalog));
+    if (rankingsChanged) validationErrors.push(...validateRankingsCatalog(rankings));
   }
 
   const changedFiles = [];
@@ -649,14 +812,20 @@ async function main() {
     await writeFile(CLOUD_AI_PATH, `${JSON.stringify(catalog, null, 2)}\n`, 'utf8');
     changedFiles.push('src/data/cloud-ai.json');
   }
+  if (canWrite && rankingsChanged) {
+    await writeFile(RANKINGS_PATH, `${JSON.stringify(rankings, null, 2)}\n`, 'utf8');
+    changedFiles.push('src/data/rankings.json');
+  }
   if (DRY_RUN) {
     if (modelsChanged) changedFiles.push('src/data/local-models.json (would change)');
     if (catalogChanged) changedFiles.push('src/data/cloud-ai.json (would change)');
+    if (rankingsChanged) changedFiles.push('src/data/rankings.json (would change)');
   }
 
   const report = buildReport({
     models: Array.isArray(models) ? models : null,
     catalog: isObj(catalog) && Array.isArray(catalog.services) ? catalog : null,
+    rankings: isObj(rankings) && Array.isArray(rankings.entries) ? rankings : null,
     linkResults,
     linkStats,
     urlOwners,

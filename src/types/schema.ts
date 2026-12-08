@@ -721,3 +721,83 @@ export interface Dictionary {
     chooseLanguage: string;
   };
 }
+
+/* ==========================================================================
+   8. Authoritative Local & Cloud AI Rankings (`src/data/rankings.json`)
+   ========================================================================== */
+
+export type RankingCategory =
+  | 'chat'
+  | 'reasoning'
+  | 'coding'
+  | 'image'
+  | 'audio'
+  | 'video';
+
+export const RANKING_CATEGORIES: readonly RankingCategory[] = [
+  'chat',
+  'reasoning',
+  'coding',
+  'image',
+  'audio',
+  'video',
+] as const;
+
+export type RankingTrack = 'cloud' | 'local';
+
+export interface RankingSourceBadge {
+  name: string;
+  url: string;
+  metric: string;
+}
+
+export interface RankingLiveMetrics {
+  hfDownloads?: number | null;
+  hfLikes?: number | null;
+  contextLength?: number | null;
+  lastApiCheck?: string;
+}
+
+export interface RankedAiEntry {
+  rank: number;
+  id: string;
+  name: string;
+  provider: string;
+  track: RankingTrack;
+  category: RankingCategory;
+  primaryBenchmark: string;
+  scoreDisplay: string;
+  highlight: LocalizedString;
+  bestFor: LocalizedString;
+  minVramOrPrice: string;
+  licenseOrAccess: string;
+  officialUrl: string;
+  localModelSlug?: string;
+  hfRepoId?: string;
+  openRouterId?: string;
+  liveMetrics?: RankingLiveMetrics;
+  lastVerified: string;
+}
+
+export interface RankingTrendingFeed {
+  hfTrendingLocal: Array<{
+    id: string;
+    likes: number | null;
+    downloads: number | null;
+    url: string;
+  }>;
+  openRouterNewest: Array<{
+    id: string;
+    name: string;
+    created: string;
+    contextLength: number | null;
+  }>;
+}
+
+export interface RankingsCatalog {
+  lastSynced: string;
+  methodologyNote: LocalizedString;
+  sources: Record<RankingCategory, RankingSourceBadge[]>;
+  entries: RankedAiEntry[];
+  trendingFromApis: RankingTrendingFeed;
+}

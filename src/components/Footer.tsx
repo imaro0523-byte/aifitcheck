@@ -12,6 +12,7 @@ export interface FooterLabels {
   languagesTitle: string;
   copyright: string;
   home: string;
+  rankings: string;
   cloudAi: string;
   guides: string;
   about: string;
@@ -60,6 +61,14 @@ export function Footer({ locale, labels }: FooterProps) {
                   className="text-slate-600 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
                 >
                   {labels.home}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href={`/${locale}/rankings/`}
+                  className="text-slate-600 transition hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400"
+                >
+                  {labels.rankings}
                 </Link>
               </li>
               <li>

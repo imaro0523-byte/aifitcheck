@@ -33,6 +33,9 @@ export interface UiEnhancementsCopy {
     presetActiveBadge: string;
     clickAgainToResetHint: string;
     myPcDetectedTag: string;
+    toggleOpenLabel: string;
+    toggleCloseLabel: string;
+    collapsedHint: string;
   };
   modelControls: {
     filterLabel: string;
@@ -65,6 +68,9 @@ const EN_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Simulating Preset',
     clickAgainToResetHint: 'Click again to deselect and return to your PC specs',
     myPcDetectedTag: 'My PC',
+    toggleOpenLabel: 'Search / Change Device',
+    toggleCloseLabel: 'Collapse',
+    collapsedHint: '78 GPUs, Macs & Phones · Custom RAM / Multi-GPU',
   },
   modelControls: {
     filterLabel: 'Compatibility Filter',
@@ -161,6 +167,9 @@ const KO_COPY: UiEnhancementsCopy = {
     presetActiveBadge: '가상 기기 체험 중',
     clickAgainToResetHint: '다시 클릭하면 선택이 해제되고 내 PC 사양으로 돌아옵니다',
     myPcDetectedTag: '내 PC',
+    toggleOpenLabel: '기기 검색 열기',
+    toggleCloseLabel: '접기',
+    collapsedHint: '78종 GPU·맥북·스마트폰 검색 · RAM/멀티GPU 수동 설정',
   },
   modelControls: {
     filterLabel: '실행 상태 필터',
@@ -258,6 +267,9 @@ const JA_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'プリセット体験中',
     clickAgainToResetHint: 'もう一度クリックすると解除され、自分のPCに戻ります',
     myPcDetectedTag: '自分のPC',
+    toggleOpenLabel: '機種検索を開く',
+    toggleCloseLabel: '閉じる',
+    collapsedHint: '78機種のGPU・Mac・スマホ検索 / RAM・マルチGPU調整',
   },
   modelControls: {
     filterLabel: '実行状態フィルター',
@@ -316,6 +328,9 @@ const ES_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Simulando equipo',
     clickAgainToResetHint: 'Haz clic de nuevo para volver a tu equipo real',
     myPcDetectedTag: 'Mi PC',
+    toggleOpenLabel: 'Buscar dispositivo',
+    toggleCloseLabel: 'Ocultar',
+    collapsedHint: '78 GPUs, Macs y móviles · RAM y Multi-GPU manual',
   },
   modelControls: {
     filterLabel: 'Filtro de compatibilidad',
@@ -366,6 +381,9 @@ const HI_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'प्रीसेट सिमुलेशन सक्रिय',
     clickAgainToResetHint: 'हटाने और अपने PC पर लौटने के लिए फिर क्लिक करें',
     myPcDetectedTag: 'मेरा PC',
+    toggleOpenLabel: 'डिवाइस खोजें',
+    toggleCloseLabel: 'बंद करें',
+    collapsedHint: '78 GPU, Mac और फोन · RAM/Multi-GPU सेटिंग',
   },
   modelControls: {
     filterLabel: 'संगतता फ़िल्टर',
@@ -398,6 +416,9 @@ const AR_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'معاينة جهاز افتراضي',
     clickAgainToResetHint: 'انقر مرة أخرى لإلغاء التحديد والعودة إلى جهازك',
     myPcDetectedTag: 'جهازي',
+    toggleOpenLabel: 'بحث عن جهاز',
+    toggleCloseLabel: 'إخفاء',
+    collapsedHint: '78 جهازاً وبطاقة رسومات · تعديل RAM و Multi-GPU',
   },
   modelControls: {
     filterLabel: 'تصفية التوافق',
@@ -430,6 +451,9 @@ const FR_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Simulation active',
     clickAgainToResetHint: 'Cliquez à nouveau pour revenir à votre matériel',
     myPcDetectedTag: 'Mon PC',
+    toggleOpenLabel: 'Rechercher un appareil',
+    toggleCloseLabel: 'Réduire',
+    collapsedHint: '78 GPU, Mac et mobiles · RAM / Multi-GPU manuel',
   },
   modelControls: {
     filterLabel: 'Filtre de compatibilité',
@@ -462,6 +486,9 @@ const DE_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Preset-Simulation aktiv',
     clickAgainToResetHint: 'Erneut klicken, um zu deiner eigenen Hardware zurückzukehren',
     myPcDetectedTag: 'Mein PC',
+    toggleOpenLabel: 'Gerät suchen',
+    toggleCloseLabel: 'Einklappen',
+    collapsedHint: '78 GPUs, Macs & Handys · RAM / Multi-GPU anpassen',
   },
   modelControls: {
     filterLabel: 'Kompatibilitätsfilter',
@@ -494,6 +521,9 @@ const PT_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Simulando dispositivo',
     clickAgainToResetHint: 'Clique novamente para desmarcar e voltar ao seu PC',
     myPcDetectedTag: 'Meu PC',
+    toggleOpenLabel: 'Buscar dispositivo',
+    toggleCloseLabel: 'Recolher',
+    collapsedHint: '78 GPUs, Macs e celulares · RAM / Multi-GPU manual',
   },
   modelControls: {
     filterLabel: 'Filtro de compatibilidade',
@@ -526,6 +556,9 @@ const IT_COPY: UiEnhancementsCopy = {
     presetActiveBadge: 'Simulazione preset attiva',
     clickAgainToResetHint: 'Clicca di nuovo per deselezionare e tornare al tuo PC',
     myPcDetectedTag: 'Il mio PC',
+    toggleOpenLabel: 'Cerca dispositivo',
+    toggleCloseLabel: 'Comprimi',
+    collapsedHint: '78 GPU, Mac e smartphone · RAM / Multi-GPU manuale',
   },
   modelControls: {
     filterLabel: 'Filtro compatibilità',
