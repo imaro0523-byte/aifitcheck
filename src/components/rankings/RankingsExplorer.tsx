@@ -16,7 +16,6 @@ import {
   Layers,
   MessageSquare,
   Mic,
-  RefreshCw,
   ShieldCheck,
   Sparkles,
   Trophy,
@@ -558,25 +557,6 @@ export function RankingsExplorer({ locale, catalog }: RankingsExplorerProps) {
           )}
         </section>
       )}
-
-      {/* Auto-Update Transparency Box */}
-      <section className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6 dark:border-slate-800 dark:bg-slate-900/70">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
-            <RefreshCw className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <span>{copy.autoSyncPanelTitle}</span>
-          </h2>
-          <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/70 dark:text-emerald-300">
-            {copy.lastSyncedLabel}: {catalog.lastSynced}
-          </span>
-        </div>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-          {copy.autoSyncPanelBody}
-        </p>
-        <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-          {pickText(catalog.methodologyNote, locale)}
-        </p>
-      </section>
     </div>
   );
 }

@@ -98,7 +98,7 @@ export default async function LocaleHomePage({
         models={LOCAL_MODELS}
         cloudServices={CLOUD_AI_CATALOG.services}
         midEditorialSlot={
-          <div className="space-y-8 pt-2">
+          <div className="space-y-6">
             {/* CLS = 0.00 AdSense Leaderboard */}
             <AdSlot slotId="home-mid-leaderboard" variant="horizontal" />
 

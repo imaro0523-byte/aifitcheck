@@ -871,95 +871,101 @@ export function HomeDashboard({
         </div>
       </section>
 
-      {/* Editorial Guides & Calculation Principles Slot */}
-      {midEditorialSlot}
+      {/* Responsive Order Wrapper:
+          - PC (md+): Hybrid Prescription ABOVE Core Calculation Principles & Editorial Guides
+          - Mobile (<md): Core Calculation Principles & Editorial Guides first, then Hybrid Prescription right above FAQ */}
+      <div className="flex flex-col gap-6">
+        {midEditorialSlot && (
+          <div className="order-1 md:order-2">{midEditorialSlot}</div>
+        )}
 
-      {/* Hybrid Local + Cloud AI Diagnosis Box (Positioned directly above FAQ) */}
-      <section
-        aria-label={dict.hybridReport.sectionTitle}
-        data-testid="hybrid-diagnosis-box"
-        className={`rounded-2xl border p-6 shadow-xs ${
-          report.tier === 'high-spec'
-            ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30'
-            : report.tier === 'mid-spec'
-            ? 'border-blue-200 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30'
-            : 'border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/30'
-        }`}
-      >
-        <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-          <div className="space-y-1.5">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                {dict.hybridReport.sectionTitle}
-              </span>
-              {report.estimatedMonthlySavingsUsd > 0 && (
-                <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">
-                  {dict.hybridReport.savingsBadge}: ~${report.estimatedMonthlySavingsUsd}/mo
+        {/* Hybrid Local + Cloud AI Diagnosis Box */}
+        <section
+          aria-label={dict.hybridReport.sectionTitle}
+          data-testid="hybrid-diagnosis-box"
+          className={`order-2 md:order-1 rounded-2xl border p-6 shadow-xs ${
+            report.tier === 'high-spec'
+              ? 'border-emerald-200 bg-emerald-50/70 dark:border-emerald-900/60 dark:bg-emerald-950/30'
+              : report.tier === 'mid-spec'
+              ? 'border-blue-200 bg-blue-50/70 dark:border-blue-900/60 dark:bg-blue-950/30'
+              : 'border-amber-200 bg-amber-50/70 dark:border-amber-900/60 dark:bg-amber-950/30'
+          }`}
+        >
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">
+                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  {dict.hybridReport.sectionTitle}
                 </span>
-              )}
-            </div>
-
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              {report.tier === 'high-spec'
-                ? dict.hybridReport.highSpecTitle
-                : report.tier === 'mid-spec'
-                ? dict.hybridReport.midSpecTitle
-                : dict.hybridReport.lowSpecTitle}
-            </h2>
-            <p className="max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-              {report.tier === 'high-spec'
-                ? dict.hybridReport.highSpecBody
-                : report.tier === 'mid-spec'
-                ? dict.hybridReport.midSpecBody
-                : dict.hybridReport.lowSpecBody}
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              {dict.hybridReport.usableMemoryNote}
-            </p>
-          </div>
-
-          <Link
-            href={`/${locale}/cloud-ai/`}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-blue-700"
-          >
-            <Cloud className="h-4 w-4" aria-hidden="true" />
-            <span>{dict.hybridReport.lowSpecCta}</span>
-          </Link>
-        </div>
-
-        {/* Visual $0 Golden Combo Workflow Preview */}
-        <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
-              ✨ {uiCopy.homeComboPreview.label}
-            </p>
-            <p className="text-xs text-slate-600 dark:text-slate-300">
-              {uiCopy.homeComboPreview.summary}
-            </p>
-          </div>
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-            {uiCopy.homeComboPreview.steps.map((step, idx) => (
-              <div key={idx} className="inline-flex items-center gap-1.5">
-                <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1.5 text-xs shadow-2xs dark:border-slate-700 dark:bg-slate-900/90">
-                  <strong className="font-bold text-blue-700 dark:text-blue-300">
-                    {step.tool}
-                  </strong>
-                  <span className="text-slate-600 dark:text-slate-300">
-                    ({step.role})
+                {report.estimatedMonthlySavingsUsd > 0 && (
+                  <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                    {dict.hybridReport.savingsBadge}: ~${report.estimatedMonthlySavingsUsd}/mo
                   </span>
-                </span>
-                {idx < uiCopy.homeComboPreview.steps.length - 1 && (
-                  <ArrowRight
-                    className="h-3.5 w-3.5 shrink-0 text-slate-400"
-                    aria-hidden="true"
-                  />
                 )}
               </div>
-            ))}
+
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                {report.tier === 'high-spec'
+                  ? dict.hybridReport.highSpecTitle
+                  : report.tier === 'mid-spec'
+                  ? dict.hybridReport.midSpecTitle
+                  : dict.hybridReport.lowSpecTitle}
+              </h2>
+              <p className="max-w-3xl text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                {report.tier === 'high-spec'
+                  ? dict.hybridReport.highSpecBody
+                  : report.tier === 'mid-spec'
+                  ? dict.hybridReport.midSpecBody
+                  : dict.hybridReport.lowSpecBody}
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                {dict.hybridReport.usableMemoryNote}
+              </p>
+            </div>
+
+            <Link
+              href={`/${locale}/cloud-ai/`}
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-blue-700"
+            >
+              <Cloud className="h-4 w-4" aria-hidden="true" />
+              <span>{dict.hybridReport.lowSpecCta}</span>
+            </Link>
           </div>
-        </div>
-      </section>
+
+          {/* Visual $0 Golden Combo Workflow Preview */}
+          <div className="mt-4 border-t border-slate-200/80 pt-4 dark:border-slate-700/70">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                ✨ {uiCopy.homeComboPreview.label}
+              </p>
+              <p className="text-xs text-slate-600 dark:text-slate-300">
+                {uiCopy.homeComboPreview.summary}
+              </p>
+            </div>
+            <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+              {uiCopy.homeComboPreview.steps.map((step, idx) => (
+                <div key={idx} className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white/90 px-2.5 py-1.5 text-xs shadow-2xs dark:border-slate-700 dark:bg-slate-900/90">
+                    <strong className="font-bold text-blue-700 dark:text-blue-300">
+                      {step.tool}
+                    </strong>
+                    <span className="text-slate-600 dark:text-slate-300">
+                      ({step.role})
+                    </span>
+                  </span>
+                  {idx < uiCopy.homeComboPreview.steps.length - 1 && (
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 text-slate-400"
+                      aria-hidden="true"
+                    />
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </div>
 
       {/* Anti-Scam Safe Official Install Modal */}
       <SafeInstallModal
