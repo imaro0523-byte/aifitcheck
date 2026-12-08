@@ -89,7 +89,7 @@ const items = [
   },
 ];
 
-// Include all 4 deep-dive editorial guides (KO + EN)
+// Include all deep-dive editorial guides (KO + EN)
 for (const guide of guides) {
   items.push({
     title: guide.title.ko || guide.title.en,

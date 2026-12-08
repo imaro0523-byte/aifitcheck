@@ -2,11 +2,16 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
+  AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Clock,
+  Cpu,
+  MessageSquareQuote,
   ShieldCheck,
+  Table as TableIcon,
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
@@ -15,7 +20,12 @@ import {
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
-import { getGuideBySlug, GUIDES } from '@/lib/catalog';
+import {
+  getDeviceBySlug,
+  getGuideBySlug,
+  getModelBySlug,
+  GUIDES,
+} from '@/lib/catalog';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -62,6 +72,73 @@ export default async function GuideDetailPage({
   const title = pickText(guide.title, lang);
   const summary = pickText(guide.summary, lang);
   const takeaways = pickList(guide.keyTakeaways, lang);
+
+  const relatedDevices = (guide.relatedDeviceSlugs ?? [])
+    .map((s) => getDeviceBySlug(s))
+    .filter((d): d is NonNullable<typeof d> => Boolean(d));
+
+  const relatedModels = (guide.relatedModelSlugs ?? [])
+    .map((s) => getModelBySlug(s))
+    .filter((m): m is NonNullable<typeof m> => Boolean(m));
+
+  const verdictLabels: Record<
+    typeof lang,
+    { pros: string; cons: string; related: string }
+  > = {
+    en: {
+      pros: 'Community Strengths (Pros)',
+      cons: 'Real-World Watchouts (Cons)',
+      related: 'Inspect Related Hardware & AI Models',
+    },
+    ko: {
+      pros: '실사용자 장점 (Pros)',
+      cons: '실사용 주의점·단점 (Cons)',
+      related: '관련 기기 · AI 모델 바로 진단하기',
+    },
+    ja: {
+      pros: '実ユーザーの好評点 (Pros)',
+      cons: '注意点・デメリット (Cons)',
+      related: '関連ハードウェア・AIモデルを診断',
+    },
+    es: {
+      pros: 'Puntos Fuertes de la Comunidad (Pros)',
+      cons: 'Precauciones Reales (Contras)',
+      related: 'Probar Hardware y Modelos Relacionados',
+    },
+    hi: {
+      pros: 'समुदाय के सकारात्मक अनुभव (Pros)',
+      cons: 'वास्तविक सीमाएं और सावधानियां (Cons)',
+      related: 'संबंधित हार्डवेयर और AI मॉडल जांचें',
+    },
+    ar: {
+      pros: 'نقاط القوة من تجارب المستخدمين (Pros)',
+      cons: 'القيود والملاحظات الواقعية (Cons)',
+      related: 'فحص الأجهزة ونماذج الذكاء الاصطناعي المرتبطة',
+    },
+    fr: {
+      pros: 'Points forts rapportés (Pros)',
+      cons: 'Limites et précautions (Cons)',
+      related: 'Tester le matériel et les modèles associés',
+    },
+    de: {
+      pros: 'Praxis-Stärken laut Community (Pros)',
+      cons: 'Reale Grenzen & Hinweise (Cons)',
+      related: 'Zugehörige Hardware & KI-Modelle prüfen',
+    },
+    pt: {
+      pros: 'Pontos Fortes da Comunidade (Prós)',
+      cons: 'Pontos de Atenção Reais (Contras)',
+      related: 'Diagnosticar Hardware e Modelos Relacionados',
+    },
+    it: {
+      pros: 'Punti di Forza dalla Community (Pro)',
+      cons: 'Limiti e Attenzioni Reali (Contro)',
+      related: 'Verifica Hardware e Modelli Correlati',
+    },
+  };
+  const labels = verdictLabels[lang];
+
+  const moreGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
   const articleJsonLd = {
     '@context': 'https://schema.org',
@@ -131,6 +208,50 @@ export default async function GuideDetailPage({
         </ul>
       </section>
 
+      {/* Structured Comparison Table */}
+      {guide.comparisonTable && (
+        <section className="space-y-3">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+            <TableIcon className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span>{pickText(guide.comparisonTable.caption, lang)}</span>
+          </h2>
+          <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
+            <table className="w-full min-w-[540px] border-collapse text-left text-sm">
+              <thead>
+                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-bold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                  {pickList(guide.comparisonTable.headers, lang).map((h, i) => (
+                    <th key={i} className="px-4 py-3">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+                {guide.comparisonTable.rows.map((row, rIdx) => (
+                  <tr
+                    key={rIdx}
+                    className="align-top hover:bg-slate-50/60 dark:hover:bg-slate-800/40"
+                  >
+                    {pickList(row, lang).map((cell, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`px-4 py-3 ${
+                          cIdx === 0
+                            ? 'font-semibold text-slate-900 dark:text-white'
+                            : 'text-slate-700 dark:text-slate-300'
+                        }`}
+                      >
+                        {cell}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
       <AdSlot slotId="guide-article-top" variant="horizontal" />
 
       {/* Body Sections */}
@@ -152,6 +273,80 @@ export default async function GuideDetailPage({
         ))}
       </div>
 
+      {/* Real-World Community Verdict Card */}
+      {guide.communityVerdict && (
+        <section className="rounded-2xl border border-blue-200 bg-blue-50/50 p-6 sm:p-7 dark:border-blue-900/60 dark:bg-blue-950/25">
+          <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
+            <MessageSquareQuote className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span>{pickText(guide.communityVerdict.title, lang)}</span>
+          </h2>
+
+          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="rounded-xl border border-emerald-200 bg-white p-4 dark:border-emerald-900/50 dark:bg-slate-900">
+              <p className="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+                {labels.pros}
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                {pickList(guide.communityVerdict.pros, lang).map((pro, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                    <span>{pro}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-amber-200 bg-white p-4 dark:border-amber-900/50 dark:bg-slate-900">
+              <p className="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                {labels.cons}
+              </p>
+              <ul className="mt-2.5 space-y-1.5 text-sm text-slate-700 dark:text-slate-300">
+                {pickList(guide.communityVerdict.cons, lang).map((con, i) => (
+                  <li key={i} className="flex items-start gap-2">
+                    <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+                    <span>{con}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <p className="mt-4 rounded-xl bg-white/90 px-4 py-3 text-sm font-semibold leading-relaxed text-slate-900 dark:bg-slate-900/90 dark:text-slate-100">
+            {pickText(guide.communityVerdict.bottomLine, lang)}
+          </p>
+        </section>
+      )}
+
+      {/* Related Devices & Models Internal Links */}
+      {(relatedDevices.length > 0 || relatedModels.length > 0) && (
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h2 className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <Cpu className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+            <span>{labels.related}</span>
+          </h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {relatedDevices.map((d) => (
+              <Link
+                key={d.slug}
+                href={`/${lang}/device/${d.slug}/`}
+                className="rounded-lg border border-blue-200 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-blue-800 transition hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-200"
+              >
+                {d.shortName} →
+              </Link>
+            ))}
+            {relatedModels.map((m) => (
+              <Link
+                key={m.slug}
+                href={`/${lang}/model/${m.slug}/`}
+                className="rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/50 dark:text-emerald-200"
+              >
+                {m.name} →
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
       {/* Scanner CTA */}
       <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:p-8">
         <div>
@@ -165,6 +360,30 @@ export default async function GuideDetailPage({
           <span>{copy.tryScannerCta}</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+      </section>
+
+      {/* More Guides Navigation */}
+      <section className="space-y-3">
+        <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
+          <BookOpen className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <span>{copy.heroTitle}</span>
+        </h2>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {moreGuides.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/${lang}/guides/${g.slug}/`}
+              className="rounded-xl border border-slate-200 bg-white p-4 transition hover:border-blue-500 dark:border-slate-800 dark:bg-slate-900"
+            >
+              <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                {pickText(g.badge, lang)}
+              </span>
+              <p className="mt-1 line-clamp-2 text-sm font-bold text-slate-900 dark:text-white">
+                {pickText(g.title, lang)}
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <AdSlot slotId="guide-article-bottom" variant="rectangle" />

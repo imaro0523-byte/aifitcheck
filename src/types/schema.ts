@@ -35,6 +35,19 @@ export interface GuideArticleSection {
   paragraphs: LocalizedStringArray;
 }
 
+export interface GuideComparisonTable {
+  caption: LocalizedString;
+  headers: LocalizedStringArray;
+  rows: LocalizedStringArray[];
+}
+
+export interface GuideCommunityVerdict {
+  title: LocalizedString;
+  pros: LocalizedStringArray;
+  cons: LocalizedStringArray;
+  bottomLine: LocalizedString;
+}
+
 export interface GuideArticle {
   slug: string;
   publishedAt: string;
@@ -44,7 +57,11 @@ export interface GuideArticle {
   title: LocalizedString;
   summary: LocalizedString;
   keyTakeaways: LocalizedStringArray;
+  comparisonTable?: GuideComparisonTable;
   sections: GuideArticleSection[];
+  communityVerdict?: GuideCommunityVerdict;
+  relatedDeviceSlugs?: string[];
+  relatedModelSlugs?: string[];
 }
 
 /* ==========================================================================

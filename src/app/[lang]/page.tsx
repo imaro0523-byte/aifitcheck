@@ -1,18 +1,19 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
 import {
   buildCanonicalUrl,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
-import { getDictionary } from '@/lib/i18n';
+import { getDictionary, pickText } from '@/lib/i18n';
 import {
   CLOUD_AI_CATALOG,
   DEVICES,
   getPopularDevices,
+  GUIDES,
   LOCAL_MODELS,
 } from '@/lib/catalog';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
@@ -123,6 +124,51 @@ export default async function LocaleHomePage({
                 {sec.body}
               </p>
             </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Editorial Guides Strip (E-E-A-T & Internal Discovery) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+            <BookOpen className="h-5 w-5" aria-hidden="true" />
+            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+              {dict.guidesPage.heroTitle}
+            </h2>
+          </div>
+          <Link
+            href={`/${lang}/guides/`}
+            className="inline-flex items-center gap-1 text-xs font-bold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            <span>{dict.guidesPage.readGuideCta} ({GUIDES.length})</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {GUIDES.slice(0, 4).map((g) => (
+            <Link
+              key={g.slug}
+              href={`/${lang}/guides/${g.slug}/`}
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 transition hover:border-blue-500 hover:bg-white dark:border-slate-800 dark:bg-slate-950/60 dark:hover:bg-slate-900"
+            >
+              <div>
+                <span className="text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                  {pickText(g.badge, lang)}
+                </span>
+                <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-slate-900 dark:text-white">
+                  {pickText(g.title, lang)}
+                </h3>
+                <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {pickText(g.summary, lang)}
+                </p>
+              </div>
+              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                <span>{dict.guidesPage.readGuideCta}</span>
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
+              </span>
+            </Link>
           ))}
         </div>
       </section>
