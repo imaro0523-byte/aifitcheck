@@ -340,7 +340,7 @@ export function HomeDashboard({
       grade: report.grade,
       tier: report.tier,
       topModelName: topRec ? topRec.model.name : 'Free Cloud AI Combo',
-      topModelCloudEquiv: topRec ? topRec.model.cloudEquivalent : 'ChatGPT Free + NotebookLM',
+      topModelCloudEquiv: topRec ? topRec.model.cloudEquivalent : 'Gemini + Gemini Notebook Free',
       topSpeedLabel: speedLabel,
       siteUrl: SITE_URL,
       labels: dict.specCard,

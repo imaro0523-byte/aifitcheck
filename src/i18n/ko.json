@@ -3,7 +3,7 @@
     "siteTitle": "AIFitCheck — 내 PC·맥북·스마트폰에서 돌아가는 로컬 AI 무료 진단",
     "siteDescription": "서버 전송 0% 브라우저 로컬 진단! 내 그래픽카드·애플 실리콘·스마트폰에 맞는 EXAONE·Qwen·DeepSeek·FLUX·Whisper 모델과 사기 방지 공식 다운로드, 무료 클라우드 AI 가이드를 확인하세요.",
     "cloudAiTitle": "클라우드 AI 가이드 — 무료 황금 조합 · 월 $20 프로 비교 · 학습 끄기",
-    "cloudAiDescription": "ChatGPT 무료·Claude·Gemini·Perplexity·NotebookLM 무료 조합, 월 $20 유료 구독 비교, 로컬 vs 클라우드 비교표 및 10초 AI 학습 거부 프라이버시 가이드를 제공합니다.",
+    "cloudAiDescription": "Gemini 무료(구글 검색)·ChatGPT Search·Claude·Gemini Notebook(구 NotebookLM) 0원 황금 조합, 월 $20 유료 구독 비교, 로컬 vs 클라우드 비교표 및 10초 AI 학습 거부 프라이버시 가이드를 제공합니다.",
     "guidesTitle": "로컬 AI 심층 가이드 — VRAM 구매 기준 · LM Studio vs Ollama · 보안",
     "guidesDescription": "예산별 VRAM/RAM 선택법, LM Studio와 Ollama 초보자 비교, 가짜 AI 광고 악성코드 예방, 로컬+클라우드 하이브리드 프라이버시 실전 전략을 정리한 전문 가이드입니다.",
     "aboutTitle": "AIFitCheck 소개 — 측정 방법론 및 공신력 출처",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "하이브리드 로컬 + 클라우드 AI 맞춤 처방",
     "lowSpecTitle": "시간을 아끼세요! 가벼운 오프라인 메모 + 100% 무료 클라우드 황금 조합",
-    "lowSpecBody": "현재 사양에서는 무거운 로컬 모델보다 1B~3B 경량 메모용만 가볍게 쓰고, 일상·학습·업무는 100% 무료 클라우드 AI 조합(ChatGPT 무료 + NotebookLM + Perplexity + Claude)을 활용하는 것이 압도적으로 쾌적합니다.",
+    "lowSpecBody": "현재 사양에서는 무거운 로컬 모델보다 1B~3B 경량 메모용만 가볍게 쓰고, 일상·학습·업무는 100% 무료 클라우드 AI 조합(Gemini 무료 + Gemini Notebook(구 NotebookLM) + ChatGPT Search + Claude)을 활용하는 것이 압도적으로 쾌적합니다.",
     "lowSpecCta": "100% 무료 클라우드 AI 황금 조합 보러가기 →",
     "midSpecTitle": "실속 하이브리드 최적 구간 — 7B~14B 로컬 AI + 무료 클라우드 병행",
     "midSpecBody": "기밀 문서 요약·한국어 보고서(EXAONE/Qwen)·코딩·Whisper 녹취(클로바노트 대체)는 로컬에서 보안 걱정 없이 무료로 쓰고, 최신 웹 검색만 무료 클라우드와 조합하세요.",

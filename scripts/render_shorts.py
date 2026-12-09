@@ -1,20 +1,26 @@
 #!/usr/bin/env python3
 """
-AIFitCheck — 1-Click 1080x1920 YouTube Shorts MP4 Renderer
-Supports:
-  1. 100% Free Auto Mode: Live headless Chrome captures of AIFitCheck + Ken Burns
-     motion + Pillow kinetic captions + Edge-TTS Neural Voice + FFmpeg MP4.
-  2. Google AI Pro Veo Hybrid Mode:
-     - Drop any Veo clip from Google Flow (1,000 monthly credits) into
-       shorts-assets/broll/<script-id>.mp4 (or default-hook.mp4) and it
-       automatically becomes Beat 1 (the 0-3s cinematic hook)!
-     - Or pass --veo with GEMINI_API_KEY set (covered by Google AI Pro's
-       $10/mo AI Studio credit; Veo 3.1 Lite ~$0.05/s = ~$0.25/hook).
+AIFitCheck / AISpecLab — V2 Broadcast-Grade 1080x1920 YouTube Shorts Renderer
+
+Major V2 Upgrades (based on real high-retention AI/Tech Shorts format):
+  1. Studio Natural Voice (`--tts auto|elevenlabs|gemini|edge`):
+     - Priority 1: ElevenLabs (`ELEVENLABS_API_KEY` in .env.shorts.local — 10k free chars/mo)
+     - Priority 2: Google Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`, uses existing GEMINI_API_KEY!)
+     - Priority 3: Edge-TTS neural voice fallback
+  2. Korean Tech Pronunciation Dictionary:
+     - Separates clean on-screen captions (`RTX 4060`, `VRAM`, `Qwen4`) from natural Korean
+       phonetic reading (`알티엑스 사공육공`, `브이램`, `큐웬 포`)!
+  3. Zero Static Webpage Walls & Zero `...` Truncated Text Boxes:
+     - ALL scenes run over live moving 9:16 B-roll (Method A Gemini Omni / Method B Google Flow pool)
+       combined with crisp broadcast infographic overlays (`vs`, `podium`, `metrics`, `checklist`, `verdict`)!
+  4. Real-Time Phrase-by-Phrase Kinetic Subtitles (CapCut/Vrew style):
+     - Splits each beat's narration into crisp 5-12 char phrases timed dynamically across the exact
+       spoken audio duration with thick black stroke outlines — zero cutoffs, 1.1-1.5s visual rhythm!
 
 Usage:
-  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --limit 3
   .venv-shorts/Scripts/python.exe scripts/render_shorts.py --id guide-rtx-4060-8gb-vs-rtx-3060-12gb-local-ai-ko
-  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --id rankings-dec-2026-ko --veo
+  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --id rankings-dec-2026-ko --tts gemini
+  .venv-shorts/Scripts/python.exe scripts/render_shorts.py --limit 3 --veo --tts auto
 """
 
 import argparse
@@ -23,7 +29,6 @@ import base64
 import json
 import os
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
@@ -41,7 +46,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def load_local_env_files() -> None:
-    """Load local gitignored .env files (.env.shorts.local > .env.local > .env) without overwriting set shell vars."""
+    """Load local gitignored .env files (.env.shorts.local > .env.local > .env)."""
     for name in (".env.shorts.local", ".env.local", ".env"):
         env_path = ROOT / name
         if not env_path.exists():
@@ -56,7 +61,6 @@ def load_local_env_files() -> None:
             if not key or not val:
                 continue
             existing = os.environ.get(key, "").strip()
-            # Prefer valid ASCII env-file value if shell var is unset or still a non-ASCII placeholder
             if not existing or not existing.isascii():
                 os.environ[key] = val
 
@@ -71,29 +75,16 @@ VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
 SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
-DEFAULT_MAX_VEO_MONTHLY = int(os.environ.get("MAX_VEO_MONTHLY", "30") or "30")  # 30 x ~$0.28 (4s 720p Gemini Omni 1.2 Flash) = ~$8.40 (~KRW 11,300 < KRW 13,000 alert & $10 Pro credit)
+DEFAULT_MAX_VEO_MONTHLY = int(os.environ.get("MAX_VEO_MONTHLY", "30") or "30")
 
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 
-CHROME_CANDIDATES = [
-    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
-    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
-    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
-]
-
 FONT_KO_BOLD = r"C:\Windows\Fonts\malgunbd.ttf"
 FONT_KO_REG = r"C:\Windows\Fonts\malgun.ttf"
 FONT_EN_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
 FONT_EN_REG = r"C:\Windows\Fonts\segoeui.ttf"
-
-
-def find_browser() -> str:
-    for p in CHROME_CANDIDATES:
-        if os.path.exists(p):
-            return p
-    raise RuntimeError("No Chrome or Edge executable found for live page capture.")
 
 
 def get_font(lang: str, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
@@ -115,242 +106,315 @@ def get_font(lang: str, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
 
 
 def clean_caption_text(text: str) -> str:
-    # Strip emoji glyphs, variation selectors (U+FE0E/U+FE0F), and ZWJ so Windows fonts never draw empty tofu boxes
-    cleaned = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0e\ufe0f\u200d]", "", text)
+    """Strip emoji/variation selectors so Windows fonts never draw empty tofu boxes."""
+    cleaned = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0e\ufe0f\u200d]", "", str(text or ""))
     return re.sub(r"\s{2,}", " ", cleaned).strip()
 
 
-def format_viewer_phase_badge(phase: str, beat_idx: int, beat_count: int, lang: str) -> str:
-    """Ensure viewers see crisp editorial chapter tags rather than internal scriptwriting notes."""
-    p = clean_caption_text(phase)
-    internal_markers = ("3중 훅", "Triple-Layer", "유입 CTA", "Funnel CTA", "심리스 루프", "1.5초 컷", "Payoff")
-    if any(m in p for m in internal_markers):
-        if lang == "ko":
-            defaults = ["핵심 이슈", "실사용 팩트", "핵심 비교", "1줄 결론", "3초 무료 진단"]
-        else:
-            defaults = ["KEY TAKEAWAY", "REAL BENCHMARK", "PROS vs CONS", "FINAL VERDICT", "FREE 3s SCAN"]
-        if beat_idx == beat_count - 1:
-            return defaults[-1]
-        return defaults[min(beat_idx, len(defaults) - 1)]
-    return p
+# ============================================================================
+# 1. Korean Tech Pronunciation Normalizer (Display stays clean, TTS reads right)
+# ============================================================================
+KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
+    # Specific model / product compounds first (longest-match priority)
+    (r"\bRTX\s*5090\b", "알티엑스 오공구공"),
+    (r"\bRTX\s*5080\b", "알티엑스 오공팔공"),
+    (r"\bRTX\s*5070\s*Ti\b", "알티엑스 오공칠공 티아이"),
+    (r"\bRTX\s*4090\b", "알티엑스 사공구공"),
+    (r"\bRTX\s*4070\b", "알티엑스 사공칠공"),
+    (r"\bRTX\s*4060\b", "알티엑스 사공육공"),
+    (r"\bRTX\s*3090\b", "알티엑스 삼공구공"),
+    (r"\bRTX\s*3060\b", "알티엑스 삼공육공"),
+    (r"\b4060\b", "사공육공"),
+    (r"\b3060\b", "삼공육공"),
+    (r"\b4090\b", "사공구공"),
+    (r"\b5090\b", "오공구공"),
+    (r"\bRTX\b", "알티엑스"),
+    (r"\bMacBook\s*Air\s*M4\b", "맥북 에어 엠포"),
+    (r"\bMacBook\b", "맥북"),
+    (r"\bM4\b", "엠포"),
+    (r"\bGPT[-\s]?6\.2\b", "지피티 육점이"),
+    (r"\bChatGPT\s*Search\b", "챗지피티 서치"),
+    (r"\bChatGPT\b", "챗지피티"),
+    (r"\bGPT\b", "지피티"),
+    (r"\bGemini\s*Notebook\b", "제미나이 노트북"),
+    (r"\bNotebookLM\b", "노트북 엘엠"),
+    (r"\bGemini\s*4\b", "제미나이 포"),
+    (r"\bGemini\b", "제미나이"),
+    (r"\bClaude\s*Fable\s*5\.2\b", "클로드 페이블 오점이"),
+    (r"\bClaude\b", "클로드"),
+    (r"\bPerplexity\b", "퍼플렉시티"),
+    (r"\bQwen\s*4\b", "큐웬 포"),
+    (r"\bQwen4\b", "큐웬 포"),
+    (r"\bQwen\s*2\.5\b", "큐웬 이점오"),
+    (r"\bQwen\b", "큐웬"),
+    (r"\bEXAONE\s*3\.5\b", "엑사원 삼점오"),
+    (r"\bEXAONE\b", "엑사원"),
+    (r"\bDeepSeek[-\s]?V4\b", "딥시크 브이포"),
+    (r"\bDeepSeek[-\s]?R1\b", "딥시크 알원"),
+    (r"\bDeepSeek\b", "딥시크"),
+    (r"\bKimi\s*K3\.1\b", "키미 케이 삼점일"),
+    (r"\bKimi\b", "키미"),
+    (r"\bGemma\s*2\b", "젬마 투"),
+    (r"\bGemma\b", "젬마"),
+    (r"\bFLUX\s*3\.1\b", "플럭스 삼점일"),
+    (r"\bFLUX\b", "플럭스"),
+    (r"\bWan\s*2\.2\b", "완 이점이"),
+    (r"\bLTX[-\s]?2\.5\b", "엘티엑스 이점오"),
+    (r"\bWhisper\b", "위스퍼"),
+    (r"\bOllama\b", "올라마"),
+    (r"\bLM\s*Studio\b", "엘엠 스튜디오"),
+    (r"\bClickFix\b", "클릭픽스"),
+    (r"\bAIFitCheck\b", "에이아이 핏체크"),
+    (r"\bAISpecLab\b", "에이아이 스펙랩"),
+    (r"\bGoogle\s*Flow\b", "구글 플로우"),
+    (r"\bQ4_K_M\b", "큐포 양자화"),
+    (r"\bFP8\b", "에프피팔"),
+    (r"\bVRAM\b", "브이램"),
+    (r"\bRAM\b", "램"),
+    (r"\bGPU\b", "지피유"),
+    (r"\bCPU\b", "씨피유"),
+    (r"\bLLM\b", "엘엘엠"),
+    (r"\bOOM\b", "메모리 부족 튕김"),
+    (r"\bPCIe\b", "피씨아이이"),
+    (r"\bMoE\b", "엠오이"),
+    (r"\bPDF\b", "피디에프"),
+    (r"\bAPI\b", "에이피아이"),
+    (r"\bOS\b", "오에스"),
+    (r"\bPC\b", "피씨"),
+    (r"\bAI\b", "에이아이"),
+    (r"\btok/s\b", "초당 토큰"),
+    (r"\b32B\b", "삼십이비"),
+    (r"\b14B\b", "십사비"),
+    (r"\b8B\b", "팔비"),
+    (r"\b7B\b", "칠비"),
+    (r"\b3B\b", "삼비"),
+    (r"(\d+)\s*GB\b", r"\1기가"),
+    (r"(\d+)\s*TB\b", r"\1테라"),
+    (r"\$0\b", "0원"),
+    (r"\$20\b", "20달러"),
+]
 
 
-def wrap_text_pixels(
-    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_width: int
-) -> list[str]:
-    text = clean_caption_text(text)
-    if not text:
+def prepare_tts_text(text: str, lang: str) -> str:
+    clean = clean_caption_text(text)
+    if lang != "ko":
+        return clean
+    out = clean
+    for pattern, repl in KO_PRONUNCIATION_RULES:
+        out = re.sub(pattern, repl, out, flags=re.IGNORECASE)
+    return out
+
+
+# ============================================================================
+# 2. Phrase-by-Phrase Kinetic Subtitle Slicer (Zero `...` Truncation!)
+# ============================================================================
+def split_into_kinetic_phrases(text: str, lang: str) -> list[str]:
+    """Split a beat's full narration into crisp 1.1-1.6s readable CapCut-style subtitle chunks."""
+    clean = clean_caption_text(text)
+    if not clean:
         return []
-    words = text.split(" ")
-    lines: list[str] = []
-    current = ""
-    for word in words:
-        candidate = f"{current} {word}".strip()
-        bbox = draw.textbbox((0, 0), candidate, font=font)
-        if bbox[2] - bbox[0] <= max_width or not current:
-            current = candidate
+
+    # First split on strong punctuation while keeping natural meaning intact
+    raw_clauses = [c.strip() for c in re.split(r"(?<=[.!?·,:;—])\s+", clean) if c.strip()]
+    max_chars = 14 if lang == "ko" else 24
+
+    phrases: list[str] = []
+    for clause in raw_clauses:
+        words = clause.split(" ")
+        cur = ""
+        for w in words:
+            cand = f"{cur} {w}".strip()
+            if len(cand) <= max_chars or not cur:
+                cur = cand
+            else:
+                phrases.append(cur)
+                cur = w
+        if cur:
+            phrases.append(cur)
+
+    # Merge tiny trailing orphans (e.g., 1 short word) into previous phrase if room allows
+    merged: list[str] = []
+    for ph in phrases:
+        if merged and len(ph) <= (4 if lang == "ko" else 7) and len(merged[-1]) + 1 + len(ph) <= max_chars + 4:
+            merged[-1] = f"{merged[-1]} {ph}"
         else:
-            lines.append(current)
-            current = word
-    if current:
-        lines.append(current)
-    # Fallback hard wrap if any single token is still too wide
-    final: list[str] = []
-    for line in lines:
-        bbox = draw.textbbox((0, 0), line, font=font)
-        if bbox[2] - bbox[0] <= max_width:
-            final.append(line)
-        else:
-            final.extend(textwrap.wrap(line, width=max(10, len(line) // 2)))
-    return final
+            merged.append(ph)
+    return merged or [clean]
 
 
-def capture_live_tall_screenshot(browser_exe: str, url: str, out_png: Path) -> bool:
-    """Capture a crisp 1080x3600 mobile retina tall screenshot of the live AIFitCheck URL."""
+# ============================================================================
+# 3. Multi-Engine Studio TTS (ElevenLabs > Gemini 3.8 Flash TTS > Edge-TTS)
+# ============================================================================
+def trim_silence_and_convert(ffmpeg_exe: str, raw_in: Path, out_wav: Path) -> None:
+    """Trim dead leading/trailing silence & normalize volume for crisp jump-cut YouTube Shorts pacing."""
     cmd = [
-        browser_exe,
-        "--headless=new",
-        "--disable-gpu",
-        "--hide-scrollbars",
-        "--no-sandbox",
-        "--force-device-scale-factor=2",
-        "--window-size=540,1800",
-        "--virtual-time-budget=7000",
-        f"--screenshot={out_png}",
-        url,
+        ffmpeg_exe,
+        "-y",
+        "-i",
+        str(raw_in),
+        "-af",
+        "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,"
+        "areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,areverse,"
+        "loudnorm=I=-15:TP=-1.5:LRA=9",
+        "-ar",
+        "44100",
+        "-ac",
+        "2",
+        str(out_wav),
     ]
-    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=45)
-    return res.returncode == 0 and out_png.exists() and out_png.stat().st_size > 10_000
+    res = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if res.returncode != 0 or not out_wav.exists() or out_wav.stat().st_size < 1000:
+        # Fallback plain conversion without silenceremove
+        subprocess.run(
+            [ffmpeg_exe, "-y", "-i", str(raw_in), "-ar", "44100", "-ac", "2", str(out_wav)],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            check=True,
+        )
 
 
-def slice_beat_backgrounds(tall_png: Path, beat_count: int, work_dir: Path) -> list[Path]:
-    """Slice distinct vertical crops from the tall live screenshot for visual variety across beats."""
-    img = Image.open(tall_png).convert("RGB")
-    w, h = img.size
-    if w != WIDTH:
-        scale = WIDTH / float(w)
-        img = img.resize((WIDTH, max(HEIGHT, int(h * scale))), Image.Resampling.LANCZOS)
-        w, h = img.size
+def synth_tts_elevenlabs(text: str, lang: str, out_raw: Path) -> bool:
+    api_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    if not api_key or not api_key.isascii() or len(api_key) < 16:
+        return False
 
-    if h < HEIGHT:
-        canvas = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
-        canvas.paste(img, (0, 0))
-        img = canvas
-        h = HEIGHT
-
-    max_y = max(0, h - HEIGHT)
-    paths: list[Path] = []
-    for i in range(beat_count):
-        frac = 0.0 if beat_count <= 1 else i / float(beat_count - 1)
-        y0 = int(max_y * min(1.0, frac * 0.92))
-        crop = img.crop((0, y0, WIDTH, y0 + HEIGHT))
-        # Subtle dark gradient vignette so center kinetic captions pop with high contrast
-        overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-        d = ImageDraw.Draw(overlay)
-        d.rectangle([0, 0, WIDTH, 260], fill=(15, 23, 42, 165))
-        d.rectangle([0, HEIGHT - 560, WIDTH, HEIGHT], fill=(15, 23, 42, 195))
-        merged = Image.alpha_composite(crop.convert("RGBA"), overlay).convert("RGB")
-        p = work_dir / f"bg_{i}.png"
-        merged.save(p, "PNG")
-        paths.append(p)
-    return paths
-
-
-def create_fallback_background(title: str, lang: str, out_png: Path) -> None:
-    img = Image.new("RGB", (WIDTH, HEIGHT), (15, 23, 42))
-    draw = ImageDraw.Draw(img)
-    for y in range(HEIGHT):
-        ratio = y / HEIGHT
-        r = int(15 + 18 * ratio)
-        g = int(23 + 45 * ratio)
-        b = int(42 + 95 * (1 - abs(ratio - 0.5)))
-        draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
-    f_brand = get_font(lang, 56, bold=True)
-    draw.text((80, 140), "AIFitCheck", font=f_brand, fill=(255, 255, 255))
-    img.save(out_png, "PNG")
-
-
-def build_caption_overlay(
-    lang: str,
-    beat_idx: int,
-    beat_count: int,
-    phase: str,
-    center_caption: str,
-    narration: str,
-    out_png: Path,
-) -> None:
-    """Create a 1080x1920 transparent RGBA overlay with YouTube Shorts safe-zone captions."""
-    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
-
-    # 1. Top progress bar & brand pill (safe area y=90..180)
-    bar_x0, bar_x1, bar_y = 64, WIDTH - 64, 92
-    draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 12], radius=6, fill=(255, 255, 255, 65))
-    prog_w = int((bar_x1 - bar_x0) * ((beat_idx + 1) / float(beat_count)))
-    draw.rounded_rectangle(
-        [bar_x0, bar_y, bar_x0 + max(24, prog_w), bar_y + 12],
-        radius=6,
-        fill=(250, 204, 21, 255),
+    # Default energetic multilingual voice (Adam/Brian or user override via ELEVENLABS_VOICE_ID)
+    voice_id = os.environ.get("ELEVENLABS_VOICE_ID", "nPczCjzI2devNBz1zQrb").strip()
+    model_id = os.environ.get("ELEVENLABS_MODEL", "eleven_multilingual_v2").strip()
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}?output_format=mp3_44100_128"
+    payload = json.dumps(
+        {
+            "text": text,
+            "model_id": model_id,
+            "voice_settings": {
+                "stability": 0.45,
+                "similarity_boost": 0.78,
+                "style": 0.35,
+                "use_speaker_boost": True,
+            },
+        }
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=payload,
+        headers={
+            "Content-Type": "application/json",
+            "xi-api-key": api_key,
+            "Accept": "audio/mpeg",
+        },
+        method="POST",
     )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            raw = resp.read()
+        if len(raw) > 1500:
+            out_raw.write_bytes(raw)
+            return True
+    except Exception as exc:
+        print(f"[tts:elevenlabs] Fallback after error: {exc}")
+    return False
 
-    f_top = get_font(lang, 34, bold=True)
-    brand_text = "AIFitCheck  |  2026.12 LIVE"
-    draw.rounded_rectangle([64, 124, 585, 190], radius=22, fill=(37, 99, 235, 235))
-    draw.text((92, 136), brand_text, font=f_top, fill=(255, 255, 255, 255))
 
-    # Step indicator badge on top right
-    step_label = f"{beat_idx + 1} / {beat_count}"
-    draw.rounded_rectangle([WIDTH - 190, 124, WIDTH - 64, 190], radius=22, fill=(15, 23, 42, 220))
-    draw.text((WIDTH - 160, 136), step_label, font=f_top, fill=(250, 204, 21, 255))
+def synth_tts_gemini(text: str, lang: str, out_raw: Path) -> bool:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not api_key.isascii() or len(api_key) < 20:
+        return False
 
-    # 2. Center Kinetic Caption Card (safe zone y=780..1280, leaves right 140px clear for YT buttons)
-    card_x0 = 56
-    card_x1 = WIDTH - 132
-    max_text_w = (card_x1 - card_x0) - 68
-
-    f_phase = get_font(lang, 30, bold=True)
-    f_headline = get_font(lang, 56 if lang == "ko" else 52, bold=True)
-    f_sub = get_font(lang, 38 if lang == "ko" else 36, bold=False)
-
-    phase_clean = format_viewer_phase_badge(phase, beat_idx, beat_count, lang)
-    headline_lines = wrap_text_pixels(draw, center_caption, f_headline, max_text_w)[:3]
-    # Show concise punchy narration excerpt (first ~90 chars) for mute viewers
-    narr_short = clean_caption_text(narration)
-    if len(narr_short) > 105:
-        narr_short = narr_short[:102].rstrip() + "..."
-    sub_lines = wrap_text_pixels(draw, narr_short, f_sub, max_text_w)[:3]
-
-    line_h_head = 72
-    line_h_sub = 52
-    card_h = 84 + len(headline_lines) * line_h_head + (len(sub_lines) * line_h_sub + 24 if sub_lines else 0)
-    card_y0 = max(680, int(1020 - card_h / 2))
-    card_y1 = card_y0 + card_h
-
-    # High-contrast card with bright accent border
-    border_col = (250, 204, 21, 245) if beat_idx == 0 else (59, 130, 246, 235)
-    draw.rounded_rectangle(
-        [card_x0, card_y0, card_x1, card_y1],
-        radius=30,
-        fill=(15, 23, 42, 232),
-        outline=border_col,
-        width=5,
-    )
-
-    cur_y = card_y0 + 26
-    draw.text((card_x0 + 34, cur_y), phase_clean, font=f_phase, fill=(147, 197, 253, 255))
-    cur_y += 48
-
-    for hl in headline_lines:
-        draw.text((card_x0 + 34, cur_y), hl, font=f_headline, fill=(250, 204, 21, 255))
-        cur_y += line_h_head
-
-    if sub_lines:
-        cur_y += 10
-        for sl in sub_lines:
-            draw.text((card_x0 + 34, cur_y), sl, font=f_sub, fill=(241, 245, 249, 255))
-            cur_y += line_h_sub
-
-    # 3. Persistent Bottom Direct URL & Profile/Related Video CTA Bar (y=1435..1517, safely above YT bottom UI)
-    cta_text = (
-        f"{SITE_DOMAIN}  |  프로필·관련영상 링크"
+    model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts").strip()
+    voice_name = os.environ.get("GEMINI_TTS_VOICE", "Puck" if lang == "ko" else "Fenrir").strip()
+    director_prompt = (
+        f"Speak ONLY the exact Korean text below in a lively, crisp, natural Korean YouTube tech creator voice "
+        f"(broadcast clarity, energetic pacing, natural intonation, zero extra words):\n{text}"
         if lang == "ko"
-        else f"{SITE_DOMAIN}  |  Link in Profile & Video"
+        else f"Speak ONLY the exact English text below in a lively, crisp, natural YouTube tech creator voice "
+        f"(energetic pacing, clear pronunciation, zero extra words):\n{text}"
     )
-    f_cta = get_font(lang, 31 if lang == "ko" else 30, bold=True)
-    cta_y0 = 1435
-    draw.rounded_rectangle(
-        [56, cta_y0, WIDTH - 132, cta_y0 + 84],
-        radius=20,
-        fill=(16, 185, 129, 240),
-    )
-    tb = draw.textbbox((0, 0), cta_text, font=f_cta)
-    tw = tb[2] - tb[0]
-    cta_x = 56 + max(24, int(((WIDTH - 132 - 56) - tw) / 2))
-    draw.text((cta_x, cta_y0 + 23), cta_text, font=f_cta, fill=(255, 255, 255, 255))
 
-    overlay.save(out_png, "PNG")
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = json.dumps(
+        {
+            "contents": [{"role": "user", "parts": [{"text": director_prompt}]}],
+            "generationConfig": {
+                "responseModalities": ["AUDIO"],
+                "speechConfig": {
+                    "voiceConfig": {
+                        "prebuiltVoiceConfig": {"voiceName": voice_name},
+                    }
+                },
+            },
+        }
+    ).encode("utf-8")
+
+    for attempt in range(3):
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            for part in parts:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    raw_audio = base64.b64decode(inline["data"])
+                    if len(raw_audio) > 2000:
+                        out_raw.write_bytes(raw_audio)
+                        return True
+        except Exception as exc:
+            print(f"[tts:gemini] Retry {attempt + 1}/3 after error: {exc}")
+            time.sleep(1.5 * (attempt + 1))
+    return False
 
 
-async def synth_beat_tts(text: str, lang: str, out_mp3: Path) -> None:
+async def synth_tts_edge(text: str, lang: str, out_raw: Path) -> None:
     voices = (
-        ["ko-KR-InJoonNeural", "ko-KR-SunHiNeural"]
+        ["ko-KR-HyunsuMultilingualNeural", "ko-KR-InJoonNeural", "ko-KR-SunHiNeural"]
         if lang == "ko"
-        else ["en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-AriaNeural"]
+        else ["en-US-AndrewMultilingualNeural", "en-US-GuyNeural", "en-US-AriaNeural"]
     )
-    rate = "+16%" if lang == "ko" else "+12%"
+    rate = "+14%" if lang == "ko" else "+10%"
     last_err = None
     for attempt in range(4):
         voice = voices[attempt % len(voices)]
         try:
             comm = edge_tts.Communicate(text, voice=voice, rate=rate)
-            await comm.save(str(out_mp3))
-            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+            await comm.save(str(out_raw))
+            if out_raw.exists() and out_raw.stat().st_size > 1000:
                 return
         except Exception as exc:
             last_err = exc
-            print(f"[tts] Retry {attempt + 1}/4 ({voice}) after error: {exc}")
-            await asyncio.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"Edge-TTS failed after retries: {last_err}")
+            await asyncio.sleep(1.2 * (attempt + 1))
+    raise RuntimeError(f"Edge-TTS failed: {last_err}")
+
+
+def synthesize_voice(
+    raw_narration: str, lang: str, tts_mode: str, ffmpeg_exe: str, out_wav: Path, work_dir: Path, tag: str
+) -> str:
+    """Synthesize beat audio with pronunciation rules and silence trimming; returns engine used."""
+    spoken = prepare_tts_text(raw_narration, lang)
+    tmp_mp3 = work_dir / f"{tag}_raw.mp3"
+    tmp_wav = work_dir / f"{tag}_raw.wav"
+
+    if tts_mode in ("auto", "elevenlabs"):
+        if synth_tts_elevenlabs(spoken, lang, tmp_mp3):
+            trim_silence_and_convert(ffmpeg_exe, tmp_mp3, out_wav)
+            return "elevenlabs"
+        if tts_mode == "elevenlabs":
+            print("[tts] ELEVENLABS_API_KEY not valid -> falling back to Gemini / Edge.")
+
+    if tts_mode in ("auto", "gemini"):
+        if synth_tts_gemini(spoken, lang, tmp_wav):
+            trim_silence_and_convert(ffmpeg_exe, tmp_wav, out_wav)
+            return "gemini-3.8-flash-tts"
+        if tts_mode == "gemini":
+            print("[tts] Gemini TTS unavailable -> falling back to Edge-TTS.")
+
+    asyncio.run(synth_tts_edge(spoken, lang, tmp_mp3))
+    trim_silence_and_convert(ffmpeg_exe, tmp_mp3, out_wav)
+    return "edge-tts"
 
 
 def get_audio_duration(ffmpeg_exe: str, media_path: Path) -> float:
@@ -364,10 +428,303 @@ def get_audio_duration(ffmpeg_exe: str, media_path: Path) -> float:
     )
     m = re.search(r"Duration:\s*(\d+):(\d+):(\d+(?:\.\d+)?)", res.stderr)
     if not m:
-        return 4.0
+        return 3.5
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3))
 
 
+# ============================================================================
+# 4. Broadcast Infographic & Phrase-Synced Kinetic Subtitle Compositor
+# ============================================================================
+def wrap_text_pixels(
+    draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, max_width: int
+) -> list[str]:
+    text = clean_caption_text(text)
+    if not text:
+        return []
+    words = text.split(" ")
+    lines: list[str] = []
+    cur = ""
+    for w in words:
+        cand = f"{cur} {w}".strip()
+        box = draw.textbbox((0, 0), cand, font=font)
+        if box[2] - box[0] <= max_width or not cur:
+            cur = cand
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    final: list[str] = []
+    for line in lines:
+        box = draw.textbbox((0, 0), line, font=font)
+        if box[2] - box[0] <= max_width:
+            final.append(line)
+        else:
+            final.extend(textwrap.wrap(line, width=max(8, len(line) // 2)))
+    return final
+
+
+def draw_centered_stroked_text(
+    draw: ImageDraw.ImageDraw,
+    y: int,
+    text: str,
+    font: ImageFont.FreeTypeFont,
+    fill: tuple[int, int, int, int],
+    stroke_fill: tuple[int, int, int, int] = (5, 10, 20, 255),
+    stroke_width: int = 8,
+    center_x: int = WIDTH // 2,
+) -> int:
+    box = draw.textbbox((0, 0), text, font=font, stroke_width=stroke_width)
+    tw = box[2] - box[0]
+    th = box[3] - box[1]
+    x = int(center_x - tw / 2)
+    draw.text(
+        (x, y),
+        text,
+        font=font,
+        fill=fill,
+        stroke_width=stroke_width,
+        stroke_fill=stroke_fill,
+    )
+    return th
+
+
+def render_visual_card(
+    draw: ImageDraw.ImageDraw,
+    lang: str,
+    beat: dict,
+    beat_idx: int,
+) -> None:
+    """
+    Draw a broadcast-grade infographic card in the upper-center safe zone (y=250..1080)
+    so every scene has crisp visual proof instead of tiny website screenshots or truncated prose.
+    """
+    card = beat.get("visualCard") or {}
+    ctype = card.get("type", "hook" if beat_idx == 0 else "headline")
+    x0, x1 = 56, WIDTH - 116  # keeps YouTube right action column 100% clear
+    cx = (x0 + x1) // 2
+    card_w = x1 - x0
+
+    f_tag = get_font(lang, 30, bold=True)
+    f_big = get_font(lang, 68 if lang == "ko" else 62, bold=True)
+    f_med = get_font(lang, 44 if lang == "ko" else 40, bold=True)
+    f_sm = get_font(lang, 34 if lang == "ko" else 31, bold=False)
+    f_num = get_font(lang, 96, bold=True)
+
+    tag = clean_caption_text(card.get("tag") or beat.get("phase") or "")
+
+    if ctype == "hook":
+        # Ultra-clean high-impact hook headline floating over crisp cinematic B-roll!
+        headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
+        sub = clean_caption_text(card.get("sub") or "")
+        if tag:
+            tb = draw.textbbox((0, 0), tag, font=f_tag)
+            tw = (tb[2] - tb[0]) + 48
+            draw.rounded_rectangle([cx - tw // 2, 310, cx + tw // 2, 372], radius=24, fill=(239, 68, 68, 240))
+            draw_centered_stroked_text(draw, 320, tag, f_tag, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+
+        lines = wrap_text_pixels(draw, headline, f_big, card_w - 20)[:3]
+        cur_y = 410
+        for idx, line in enumerate(lines):
+            col = (250, 204, 21, 255) if idx == 0 else (255, 255, 255, 255)
+            draw_centered_stroked_text(draw, cur_y, line, f_big, col, stroke_width=10, center_x=cx)
+            cur_y += 92
+        if sub:
+            sb = draw.textbbox((0, 0), sub, font=f_sm)
+            sw = min(card_w, (sb[2] - sb[0]) + 56)
+            draw.rounded_rectangle(
+                [cx - sw // 2, cur_y + 20, cx + sw // 2, cur_y + 84],
+                radius=20,
+                fill=(15, 23, 42, 220),
+                outline=(250, 204, 21, 240),
+                width=3,
+            )
+            draw_centered_stroked_text(draw, cur_y + 32, sub, f_sm, (241, 245, 249, 255), stroke_width=0, center_x=cx)
+        return
+
+    if ctype == "vs":
+        # Broadcast VS Battle Card (Red Loser/Trap vs Emerald Winner)
+        left = card.get("left") or {}
+        right = card.get("right") or {}
+        draw.rounded_rectangle([x0, 270, x1, 1020], radius=32, fill=(10, 15, 30, 222), outline=(59, 130, 246, 220), width=4)
+        if tag:
+            draw_centered_stroked_text(draw, 298, tag, f_tag, (147, 197, 253, 255), stroke_width=0, center_x=cx)
+
+        # Top Red card
+        draw.rounded_rectangle([x0 + 28, 360, x1 - 28, 635], radius=24, fill=(127, 29, 29, 215), outline=(239, 68, 68, 255), width=4)
+        draw.text((x0 + 58, 385), clean_caption_text(left.get("label", "")), font=f_med, fill=(254, 202, 202, 255))
+        draw.text((x0 + 58, 452), clean_caption_text(left.get("stat", "")), font=f_big, fill=(255, 255, 255, 255))
+        draw.text((x0 + 58, 550), clean_caption_text(left.get("note", "")), font=f_sm, fill=(254, 226, 226, 255))
+
+        # Center VS badge
+        draw.ellipse([cx - 52, 612, cx + 52, 716], fill=(250, 204, 21, 255), outline=(15, 23, 42, 255), width=6)
+        draw_centered_stroked_text(draw, 638, "VS", f_med, (15, 23, 42, 255), stroke_width=0, center_x=cx)
+
+        # Bottom Emerald winner card
+        draw.rounded_rectangle([x0 + 28, 690, x1 - 28, 980], radius=24, fill=(6, 78, 59, 220), outline=(16, 185, 129, 255), width=4)
+        draw.text((x0 + 58, 722), clean_caption_text(right.get("label", "")), font=f_med, fill=(167, 243, 208, 255))
+        draw.text((x0 + 58, 790), clean_caption_text(right.get("stat", "")), font=f_big, fill=(250, 204, 21, 255))
+        draw.text((x0 + 58, 892), clean_caption_text(right.get("note", "")), font=f_sm, fill=(236, 253, 245, 255))
+        return
+
+    if ctype == "podium":
+        # Broadcast Top 3 Leaderboard Bars
+        rows = card.get("rows") or []
+        draw.rounded_rectangle([x0, 270, x1, 1020], radius=32, fill=(10, 15, 30, 228), outline=(59, 130, 246, 230), width=4)
+        if tag:
+            draw_centered_stroked_text(draw, 300, tag, f_tag, (250, 204, 21, 255), stroke_width=0, center_x=cx)
+        title = clean_caption_text(card.get("title") or beat.get("centerCaption") or "")
+        draw_centered_stroked_text(draw, 350, title, f_med, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+
+        medal_colors = [
+            ((250, 204, 21, 255), (15, 23, 42, 255), (37, 99, 235, 235)),
+            ((203, 213, 225, 255), (15, 23, 42, 255), (16, 185, 129, 220)),
+            ((251, 146, 60, 255), (15, 23, 42, 255), (99, 102, 241, 220)),
+        ]
+        cur_y = 445
+        for i, row in enumerate(rows[:3]):
+            m_bg, m_fg, bar_col = medal_colors[i % 3]
+            draw.rounded_rectangle([x0 + 28, cur_y, x1 - 28, cur_y + 162], radius=22, fill=(30, 41, 59, 225), outline=bar_col, width=3)
+            draw.rounded_rectangle([x0 + 48, cur_y + 26, x0 + 132, cur_y + 110], radius=18, fill=m_bg)
+            draw.text((x0 + 68, cur_y + 42), f"#{i + 1}", font=f_med, fill=m_fg)
+            draw.text((x0 + 156, cur_y + 24), clean_caption_text(row.get("name", "")), font=f_med, fill=(255, 255, 255, 255))
+            draw.text((x0 + 156, cur_y + 84), clean_caption_text(row.get("desc", "")), font=f_sm, fill=(203, 213, 225, 255))
+            # Accent score bar
+            bar_w = int((card_w - 220) * (1.0 - i * 0.14))
+            draw.rounded_rectangle([x0 + 156, cur_y + 134, x0 + 156 + bar_w, cur_y + 146], radius=6, fill=bar_col)
+            cur_y += 184
+        return
+
+    if ctype == "metrics":
+        # Big Shock Number + 2-3 Crisp Proof Lines
+        draw.rounded_rectangle([x0, 290, x1, 990], radius=32, fill=(10, 15, 30, 226), outline=(250, 204, 21, 235), width=4)
+        if tag:
+            draw_centered_stroked_text(draw, 322, tag, f_tag, (147, 197, 253, 255), stroke_width=0, center_x=cx)
+        big_num = clean_caption_text(card.get("heroNumber") or beat.get("centerCaption") or "")
+        draw_centered_stroked_text(draw, 385, big_num, f_num, (250, 204, 21, 255), stroke_width=6, center_x=cx)
+        subtitle = clean_caption_text(card.get("subtitle") or "")
+        if subtitle:
+            draw_centered_stroked_text(draw, 520, subtitle, f_med, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+        items = card.get("items") or []
+        cur_y = 615
+        for item in items[:3]:
+            draw.rounded_rectangle([x0 + 36, cur_y, x1 - 36, cur_y + 98], radius=20, fill=(30, 41, 59, 230), outline=(59, 130, 246, 180), width=2)
+            draw.text((x0 + 68, cur_y + 26), clean_caption_text(item), font=f_sm, fill=(241, 245, 249, 255))
+            cur_y += 116
+        return
+
+    if ctype == "checklist":
+        # 3-Step Workflow / Security Guard Card
+        steps = card.get("steps") or []
+        draw.rounded_rectangle([x0, 275, x1, 1015], radius=32, fill=(10, 15, 30, 228), outline=(16, 185, 129, 235), width=4)
+        if tag:
+            draw_centered_stroked_text(draw, 305, tag, f_tag, (167, 243, 208, 255), stroke_width=0, center_x=cx)
+        title = clean_caption_text(card.get("title") or beat.get("centerCaption") or "")
+        draw_centered_stroked_text(draw, 355, title, f_med, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+        cur_y = 450
+        for i, st in enumerate(steps[:3]):
+            draw.rounded_rectangle([x0 + 32, cur_y, x1 - 32, cur_y + 150], radius=22, fill=(15, 23, 42, 235), outline=(16, 185, 129, 210), width=3)
+            draw.ellipse([x0 + 54, cur_y + 38, x0 + 126, cur_y + 110], fill=(16, 185, 129, 255))
+            draw_centered_stroked_text(draw, cur_y + 48, str(i + 1), f_med, (255, 255, 255, 255), stroke_width=0, center_x=x0 + 90)
+            draw.text((x0 + 150, cur_y + 26), clean_caption_text(st.get("tool", "")), font=f_med, fill=(250, 204, 21, 255))
+            draw.text((x0 + 150, cur_y + 84), clean_caption_text(st.get("role", "")), font=f_sm, fill=(241, 245, 249, 255))
+            cur_y += 178
+        return
+
+    # Default / Verdict Card
+    headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
+    sub = clean_caption_text(card.get("sub") or "")
+    draw.rounded_rectangle([x0, 340, x1, 900], radius=32, fill=(10, 15, 30, 228), outline=(16, 185, 129, 245), width=5)
+    if tag:
+        draw_centered_stroked_text(draw, 380, tag, f_tag, (167, 243, 208, 255), stroke_width=0, center_x=cx)
+    lines = wrap_text_pixels(draw, headline, f_big, card_w - 64)[:3]
+    cur_y = 455
+    for line in lines:
+        draw_centered_stroked_text(draw, cur_y, line, f_big, (250, 204, 21, 255), stroke_width=6, center_x=cx)
+        cur_y += 88
+    if sub:
+        sub_lines = wrap_text_pixels(draw, sub, f_sm, card_w - 80)[:2]
+        cur_y += 16
+        for sl in sub_lines:
+            draw_centered_stroked_text(draw, cur_y, sl, f_sm, (241, 245, 249, 255), stroke_width=0, center_x=cx)
+            cur_y += 50
+
+
+def build_frame_overlay(
+    lang: str,
+    beat_idx: int,
+    beat_count: int,
+    beat: dict,
+    phrase_text: str,
+    phrase_idx: int,
+    phrase_count: int,
+    out_png: Path,
+) -> None:
+    """Create a 1080x1920 RGBA overlay: top progress + broadcast visual card + CapCut-style kinetic phrase subtitle."""
+    overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(overlay)
+
+    # Subtle cinematic vignette top & bottom for 100% readability over moving video
+    draw.rectangle([0, 0, WIDTH, 230], fill=(8, 12, 24, 150))
+    draw.rectangle([0, 1140, WIDTH, HEIGHT], fill=(8, 12, 24, 175))
+
+    # 1. Top smooth progress bar (advances per phrase!)
+    bar_x0, bar_x1, bar_y = 56, WIDTH - 56, 86
+    draw.rounded_rectangle([bar_x0, bar_y, bar_x1, bar_y + 12], radius=6, fill=(255, 255, 255, 65))
+    sub_frac = (phrase_idx + 1) / float(max(1, phrase_count))
+    total_frac = (beat_idx + sub_frac) / float(max(1, beat_count))
+    prog_w = int((bar_x1 - bar_x0) * min(1.0, total_frac))
+    draw.rounded_rectangle([bar_x0, bar_y, bar_x0 + max(24, prog_w), bar_y + 12], radius=6, fill=(250, 204, 21, 255))
+
+    # Top Brand Pill (AISpecLab)
+    f_top = get_font(lang, 32, bold=True)
+    draw.rounded_rectangle([56, 118, 495, 182], radius=20, fill=(37, 99, 235, 235))
+    draw.text((84, 130), "AISpecLab  |  2026.12", font=f_top, fill=(255, 255, 255, 255))
+
+    # Step counter pill
+    draw.rounded_rectangle([WIDTH - 178, 118, WIDTH - 56, 182], radius=20, fill=(15, 23, 42, 225))
+    draw.text((WIDTH - 148, 130), f"{beat_idx + 1} / {beat_count}", font=f_top, fill=(250, 204, 21, 255))
+
+    # 2. Broadcast Visual Proof Card (upper-center y=270..1020)
+    render_visual_card(draw, lang, beat, beat_idx)
+
+    # 3. CapCut/Vrew-Style Real-Time Phrase Subtitle (y=1175..1375 — HUGE, punchy, zero cutoff!)
+    cx = (56 + (WIDTH - 116)) // 2
+    f_sub = get_font(lang, 62 if lang == "ko" else 56, bold=True)
+    sub_lines = wrap_text_pixels(draw, phrase_text, f_sub, (WIDTH - 180))[:2]
+    if sub_lines:
+        pill_h = 34 + len(sub_lines) * 78
+        py0 = 1230 - pill_h // 2
+        # Subtle glow backdrop behind live spoken caption
+        draw.rounded_rectangle(
+            [56, py0, WIDTH - 116, py0 + pill_h],
+            radius=24,
+            fill=(10, 15, 30, 185),
+        )
+        cur_y = py0 + 18
+        # Alternate highlight color per phrase for dynamic kinetic energy
+        col = (250, 204, 21, 255) if (phrase_idx % 2 == 1) else (255, 255, 255, 255)
+        for sl in sub_lines:
+            draw_centered_stroked_text(draw, cur_y, sl, f_sub, col, stroke_width=8, center_x=cx)
+            cur_y += 78
+
+    # 4. Persistent Bottom CTA Bar (y=1445..1525, safely above YouTube bottom captions/title UI)
+    cta_text = (
+        f"{SITE_DOMAIN}  |  프로필 · 관련영상 링크"
+        if lang == "ko"
+        else f"{SITE_DOMAIN}  |  Link in Profile & Video"
+    )
+    f_cta = get_font(lang, 30, bold=True)
+    cta_y0 = 1445
+    draw.rounded_rectangle([56, cta_y0, WIDTH - 116, cta_y0 + 80], radius=20, fill=(16, 185, 129, 240))
+    draw_centered_stroked_text(draw, cta_y0 + 21, cta_text, f_cta, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+
+    overlay.save(out_png, "PNG")
+
+
+# ============================================================================
+# 5. Method A (Gemini Omni API) -> Method B (Google Flow Pool) B-Roll Resolver
+# ============================================================================
 def load_veo_usage() -> dict:
     ym = time.strftime("%Y-%m")
     if VEO_USAGE_PATH.exists():
@@ -385,33 +742,43 @@ def save_veo_usage(data: dict) -> None:
     VEO_USAGE_PATH.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
-def pick_method_b_flow_clip(script_id: str) -> Path | None:
-    """Method B fallback: topic-match first (gpu/macbook/rankings), then deterministic rotation across shorts-assets/broll/flow/*.mp4."""
+def list_flow_pool() -> list[Path]:
     FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
-    pool = sorted(FLOW_BROLL_DIR.glob("*.mp4"))
-    if pool:
-        sid = script_id.lower()
-        keyword_groups = [
-            (("rtx", "gpu", "radeon", "vram"), ("gpu", "rtx")),
-            (("macbook", "mac-", "laptop", "notebook"), ("macbook", "laptop")),
-            (("ranking", "leaderboard", "chatgpt", "claude"), ("ranking", "podium")),
-        ]
-        for id_keys, file_keys in keyword_groups:
-            if any(k in sid for k in id_keys):
-                matched = [p for p in pool if any(fk in p.name.lower() for fk in file_keys)]
-                if matched:
-                    return matched[sum(ord(ch) for ch in sid) % len(matched)]
-        idx = sum(ord(ch) for ch in script_id) % len(pool)
-        return pool[idx]
-    default_broll = BROLL_DIR / "default-hook.mp4"
-    if default_broll.exists():
-        return default_broll
-    return None
+    return sorted(FLOW_BROLL_DIR.glob("*.mp4"))
+
+
+def pick_scene_broll(script_id: str, beat_idx: int, primary_hook: Path | None) -> Path | None:
+    """Give EVERY beat a real moving 9:16 B-roll clip (rotating cleanly across Flow clips so visuals never freeze!)."""
+    if beat_idx == 0 and primary_hook is not None and primary_hook.exists():
+        return primary_hook
+
+    pool = list_flow_pool()
+    if not pool:
+        return primary_hook
+
+    sid = script_id.lower()
+    # Topic-matched ordering so GPU topics start with GPU fans, MacBook with laptop, Rankings with podium
+    ordered = list(pool)
+    keyword_groups = [
+        (("rtx", "gpu", "radeon", "vram"), ("gpu", "rtx")),
+        (("macbook", "mac-", "laptop", "notebook"), ("macbook", "laptop")),
+        (("ranking", "leaderboard", "chatgpt", "claude"), ("ranking", "podium")),
+    ]
+    for id_keys, file_keys in keyword_groups:
+        if any(k in sid for k in id_keys):
+            preferred = [p for p in pool if any(fk in p.name.lower() for fk in file_keys)]
+            others = [p for p in pool if p not in preferred]
+            if preferred:
+                ordered = preferred + others
+                break
+
+    if primary_hook is not None and primary_hook not in ordered:
+        ordered = [primary_hook] + ordered
+
+    return ordered[beat_idx % len(ordered)]
 
 
 def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
-    """Recursively extract inline base64 MP4 bytes or downloadable video URI from any Gemini Interactions response."""
-
     def walk(node: object, video_hint: bool = False) -> tuple[bytes | None, str | None]:
         if isinstance(node, list):
             for elem in node:
@@ -421,11 +788,9 @@ def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
             return None, None
         if not isinstance(node, dict):
             return None, None
-
         itype = str(node.get("type", "")).lower()
         mime = str(node.get("mime_type") or node.get("mimeType") or "").lower()
         is_vid = video_hint or itype == "video" or mime.startswith("video/")
-
         if is_vid:
             for key in ("data", "bytes", "video_bytes", "videoBytes"):
                 val = node.get(key)
@@ -438,17 +803,6 @@ def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
                 val = node.get(key)
                 if isinstance(val, str) and (val.startswith("http") or val.startswith("files/")):
                     return None, val
-
-        # Also detect raw base64 MP4 headers anywhere in large string values
-        for key, val in node.items():
-            if isinstance(val, str) and len(val) > 20_000 and key in ("data", "bytes", "content"):
-                try:
-                    decoded = base64.b64decode(val[:64])
-                    if b"ftyp" in decoded or b"webm" in decoded.lower():
-                        return base64.b64decode(val), None
-                except Exception:
-                    pass
-
         for key, val in node.items():
             if isinstance(val, (dict, list)):
                 b, u = walk(val, is_vid or "video" in key.lower())
@@ -459,231 +813,100 @@ def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
     return walk(data, False)
 
 
-def maybe_generate_veo_hook(
-    script: dict, out_mp4: Path, max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY
-) -> Path | None:
-    """
-    Method A: Google AI Pro Video Hook Generator with automatic safety cap.
-    Uses GEMINI_API_KEY on the billing-linked AI Studio project (covered by Google AI Pro's
-    $10/mo = KRW 13,436 developer credit).
-    Default model (Dec 2026): `gemini-omni-1.2-flash` via `/v1beta/interactions`
-      - 4s 720p vertical 9:16 hook ~= $0.28 (~KRW 380) -> 30 clips/mo ~= $8.40 < $10 credit.
-    Also supports legacy/GA `veo-*` via `predictLongRunning` if VEO_MODEL starts with `veo-`.
-    Automatically marks exhausted & switches to Method B (Google Flow pool) on cap or 403/429/quota.
-    """
+def maybe_generate_veo_hook(script: dict, out_mp4: Path, max_veo_monthly: int) -> Path | None:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        print(
-            "[video:A] GEMINI_API_KEY not set (put it in .env.shorts.local) -> switching to Method B (Google Flow pool)."
-        )
+    if not api_key or not api_key.isascii() or len(api_key) < 20:
         return None
-    if not api_key.isascii() or api_key.upper().startswith("YOUR_") or len(api_key) < 20:
-        print(
-            "[video:A] GEMINI_API_KEY looks like a placeholder (not a real AIza... key) -> switching to Method B (Google Flow pool)."
-        )
-        return None
-
     usage = load_veo_usage()
     if usage.get("exhausted") or usage.get("count", 0) >= max_veo_monthly:
-        print(
-            f"[video:A] Monthly safety cap reached ({usage.get('count', 0)}/{max_veo_monthly} clips, "
-            f"~${usage.get('estimatedUsd', 0.0):.2f}) -> auto-switching to Method B (Google Flow pool)!"
-        )
+        print(f"[video:A] Monthly cap reached ({usage.get('count')}/{max_veo_monthly}) -> Method B Flow pool.")
         return None
 
     model = os.environ.get("VEO_MODEL", "gemini-omni-1.2-flash").strip()
     prompt = (
         f"Create a crisp 4-second vertical 9:16 720p cinematic tech B-roll clip (no text or watermarks) "
-        f"showing glowing modern AI workstation GPU hardware and futuristic dark-blue and emerald neon "
-        f"data streams illustrating '{script['title']}'."
+        f"showing sleek glowing AI hardware and futuristic dark-blue and emerald lighting illustrating '{script['title']}'."
     )
-
     try:
-        print(
-            f"[video:A] Requesting 4s 9:16 720p hook via {model} "
-            f"({usage['count'] + 1}/{max_veo_monthly} this month)..."
+        print(f"[video:A] Requesting 4s 9:16 hook via {model} ({usage['count'] + 1}/{max_veo_monthly})...")
+        endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
+        payload = json.dumps(
+            {"model": model, "input": prompt, "background": True, "response_modalities": ["video"]}
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint, data=payload, headers={"Content-Type": "application/json", "x-goog-api-key": api_key}, method="POST"
         )
-        if model.startswith("veo-"):
-            # Legacy / GA Veo predictLongRunning path (4s/6s/8s)
-            endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:predictLongRunning"
-            payload = json.dumps(
-                {
-                    "instances": [{"prompt": prompt}],
-                    "parameters": {"aspectRatio": "9:16", "durationSeconds": 4},
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=30) as resp:
-                op = json.loads(resp.read().decode("utf-8"))
-            op_name = op.get("name")
-            if not op_name:
-                print("[video:A] Unexpected response without operation name -> switching to Method B.")
-                return None
-
-            poll_url = f"https://generativelanguage.googleapis.com/v1beta/{op_name}"
-            for _ in range(36):
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            inter = json.loads(resp.read().decode("utf-8"))
+        inter_id = inter.get("id")
+        raw_bytes, vid_uri = _extract_interaction_video(inter)
+        if raw_bytes is None and vid_uri is None and inter_id:
+            poll_url = f"https://generativelanguage.googleapis.com/v1beta/interactions/{inter_id}"
+            for _ in range(48):
+                if str(inter.get("status", "")).lower() in ("completed", "failed", "cancelled", "error"):
+                    break
                 time.sleep(5)
                 preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
-                with urllib.request.urlopen(preq, timeout=20) as presp:
-                    status = json.loads(presp.read().decode("utf-8"))
-                if status.get("done"):
-                    samples = (
-                        status.get("response", {})
-                        .get("generateVideoResponse", {})
-                        .get("generatedSamples", [])
-                    )
-                    uri = samples[0].get("video", {}).get("uri") if samples else None
-                    if uri:
-                        BROLL_DIR.mkdir(parents=True, exist_ok=True)
-                        dreq = urllib.request.Request(uri, headers={"x-goog-api-key": api_key})
-                        with urllib.request.urlopen(dreq, timeout=60) as dresp:
-                            out_mp4.write_bytes(dresp.read())
-                        usage["count"] = int(usage.get("count", 0)) + 1
-                        usage["estimatedUsd"] = round(usage["count"] * 0.28, 2)
-                        save_veo_usage(usage)
-                        print(
-                            f"[video:A] Saved hook -> {out_mp4.name} "
-                            f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
-                        )
-                        return out_mp4
+                with urllib.request.urlopen(preq, timeout=25) as presp:
+                    inter = json.loads(presp.read().decode("utf-8"))
+                raw_bytes, vid_uri = _extract_interaction_video(inter)
+                if raw_bytes is not None or vid_uri is not None:
                     break
-        else:
-            # Official Dec 2026 Gemini Omni Flash Interactions API (/v1beta/interactions)
-            endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
-            payload = json.dumps(
-                {
-                    "model": model,
-                    "input": prompt,
-                    "background": True,
-                    "response_modalities": ["video"],
-                }
-            ).encode("utf-8")
-            req = urllib.request.Request(
-                endpoint,
-                data=payload,
-                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-                method="POST",
-            )
-            with urllib.request.urlopen(req, timeout=45) as resp:
-                inter = json.loads(resp.read().decode("utf-8"))
-
-            inter_id = inter.get("id")
-            raw_bytes, vid_uri = _extract_interaction_video(inter)
-            if raw_bytes is None and vid_uri is None and inter_id:
-                poll_url = f"https://generativelanguage.googleapis.com/v1beta/interactions/{inter_id}"
-                for _ in range(48):
-                    state = str(inter.get("status", "")).lower()
-                    if state in ("completed", "failed", "cancelled", "error"):
-                        break
-                    time.sleep(5)
-                    preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
-                    with urllib.request.urlopen(preq, timeout=25) as presp:
-                        inter = json.loads(presp.read().decode("utf-8"))
-                    raw_bytes, vid_uri = _extract_interaction_video(inter)
-                    if raw_bytes is not None or vid_uri is not None:
-                        break
-
-            if raw_bytes is None and vid_uri:
-                dl_url = (
-                    vid_uri
-                    if vid_uri.startswith("http")
-                    else f"https://generativelanguage.googleapis.com/v1beta/{vid_uri.lstrip('/')}?alt=media"
-                )
-                dreq = urllib.request.Request(dl_url, headers={"x-goog-api-key": api_key})
-                with urllib.request.urlopen(dreq, timeout=90) as dresp:
-                    raw_bytes = dresp.read()
-
-            if raw_bytes and len(raw_bytes) > 10_000:
-                BROLL_DIR.mkdir(parents=True, exist_ok=True)
-                out_mp4.write_bytes(raw_bytes)
-                usage["count"] = int(usage.get("count", 0)) + 1
-                usage["estimatedUsd"] = round(usage["count"] * 0.28, 2)
-                save_veo_usage(usage)
-                print(
-                    f"[video:A] Saved Gemini Omni hook -> {out_mp4.name} "
-                    f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
-                )
-                return out_mp4
-
-            # Save sanitized schema snapshot (truncate long strings, never log keys) for troubleshooting
-            def _scrub(obj: object) -> object:
-                if isinstance(obj, dict):
-                    return {k: _scrub(v) for k, v in obj.items()}
-                if isinstance(obj, list):
-                    return [_scrub(v) for v in obj[:5]]
-                if isinstance(obj, str) and len(obj) > 180:
-                    return f"{obj[:120]}... <len={len(obj)}>"
-                return obj
-
-            debug_path = ROOT / "shorts-assets" / ".last-interaction-debug.json"
-            debug_path.parent.mkdir(parents=True, exist_ok=True)
-            debug_path.write_text(
-                json.dumps(_scrub(inter), ensure_ascii=False, indent=2), encoding="utf-8"
-            )
-            print(
-                f"[video:A] Interaction finished without video output "
-                f"(status={inter.get('status')}, saved debug schema -> {debug_path.name}) -> falling back to Method B."
-            )
+        if raw_bytes is None and vid_uri:
+            dl_url = vid_uri if vid_uri.startswith("http") else f"https://generativelanguage.googleapis.com/v1beta/{vid_uri.lstrip('/')}?alt=media"
+            with urllib.request.urlopen(urllib.request.Request(dl_url, headers={"x-goog-api-key": api_key}), timeout=90) as dresp:
+                raw_bytes = dresp.read()
+        if raw_bytes and len(raw_bytes) > 10_000:
+            BROLL_DIR.mkdir(parents=True, exist_ok=True)
+            out_mp4.write_bytes(raw_bytes)
+            usage["count"] = int(usage.get("count", 0)) + 1
+            usage["estimatedUsd"] = round(usage["count"] * 0.28, 2)
+            save_veo_usage(usage)
+            print(f"[video:A] Saved Gemini Omni hook -> {out_mp4.name} ({usage['count']}/{max_veo_monthly})")
+            return out_mp4
     except urllib.error.HTTPError as exc:
-        body = ""
-        try:
-            body = exc.read().decode("utf-8", errors="ignore")
-        except Exception:
-            pass
-        if exc.code in (403, 429) or "RESOURCE_EXHAUSTED" in body or "quota" in body.lower():
+        if exc.code in (403, 429):
             usage["exhausted"] = True
             save_veo_usage(usage)
-            print(
-                f"[video:A] Quota/Credit exhausted (HTTP {exc.code}) -> auto-switching to Method B (Google Flow pool)!"
-            )
-        else:
-            print(f"[video:A] HTTP {exc.code} ({body[:220]}) -> falling back to Method B.")
+        print(f"[video:A] HTTP {exc.code} -> switching to Method B Flow pool.")
     except Exception as exc:
-        print(f"[video:A] API call failed ({exc}) -> falling back to Method B.")
+        print(f"[video:A] Failed ({exc}) -> switching to Method B Flow pool.")
     return None
 
 
-def resolve_hook_broll(
-    script: dict, use_veo: bool, max_veo_monthly: int
-) -> Path | None:
-    """
-    3-Tier Automatic Hook Cascade:
-      0. Cached per-script clip (shorts-assets/broll/<id>.mp4) -> $0 reuse
-      1. Method A: Google Veo 3.1 API (auto-capped at max_veo_monthly, ~$9.50 < $10 credit)
-      2. Method B: Google Flow drop-in pool (shorts-assets/broll/flow/*.mp4 or default-hook.mp4)
-      3. Method C: None -> live Chrome 1080x1920 Retina capture of AIFitCheck
-    """
+def resolve_primary_hook(script: dict, use_veo: bool, max_veo_monthly: int) -> Path | None:
     sid = script["id"]
-    specific_broll = BROLL_DIR / f"{sid}.mp4"
-    if specific_broll.exists():
-        print(f"[hook:cache] Reusing saved clip: {specific_broll.name}")
-        return specific_broll
-
+    cached = BROLL_DIR / f"{sid}.mp4"
+    if cached.exists():
+        print(f"[hook:cache] Reusing cached Method A clip: {cached.name}")
+        return cached
     if use_veo:
-        clip = maybe_generate_veo_hook(script, specific_broll, max_veo_monthly=max_veo_monthly)
+        clip = maybe_generate_veo_hook(script, cached, max_veo_monthly)
         if clip is not None:
             return clip
-
-    flow_clip = pick_method_b_flow_clip(sid)
-    if flow_clip is not None:
-        print(f"[hook:B-flow] Using Google Flow B-roll clip: {flow_clip.name}")
-        return flow_clip
-
-    print("[hook:C-live] Using live headless-Chrome capture of AIFitCheck.")
     return None
 
 
+def create_fallback_backdrop(out_png: Path) -> None:
+    img = Image.new("RGB", (WIDTH, HEIGHT), (10, 15, 30))
+    draw = ImageDraw.Draw(img)
+    for y in range(HEIGHT):
+        r = int(10 + 18 * (y / HEIGHT))
+        g = int(16 + 38 * (y / HEIGHT))
+        b = int(34 + 80 * (1 - abs(y / HEIGHT - 0.5)))
+        draw.line([(0, y), (WIDTH, y)], fill=(r, g, b))
+    img.save(out_png, "PNG")
+
+
+# ============================================================================
+# 6. V2 Segment & Final MP4 Compositor (Phrase-Synced Subtitles over Moving Video!)
+# ============================================================================
 def render_script_to_mp4(
     script: dict,
-    browser_exe: str,
     ffmpeg_exe: str,
     use_veo: bool = False,
     max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY,
+    tts_mode: str = "auto",
 ) -> Path:
     sid = script["id"]
     lang = script.get("lang", "ko")
@@ -692,76 +915,90 @@ def render_script_to_mp4(
     BROLL_DIR.mkdir(parents=True, exist_ok=True)
     FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
 
-    veo_clip = resolve_hook_broll(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
+    primary_hook = resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
+    used_engines: set[str] = set()
 
-    with tempfile.TemporaryDirectory(prefix=f"aifit_{sid}_") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"aifit_v2_{sid}_") as tmp:
         work = Path(tmp)
+        fallback_bg = work / "fallback_bg.png"
+        create_fallback_backdrop(fallback_bg)
 
-        # 1. Capture live AIFitCheck mobile retina screenshot
-        tall_png = work / "live_tall.png"
-        target_url = script.get("targetUrl", f"https://aifitcheck.pages.dev/{lang}/")
-        print(f"[render] Capturing live page: {target_url}")
-        ok = capture_live_tall_screenshot(browser_exe, target_url, tall_png)
-        if ok:
-            bg_paths = slice_beat_backgrounds(tall_png, len(beats), work)
-        else:
-            print("[render] Live capture fallback triggered; generating branded backdrop.")
-            fb = work / "fallback.png"
-            create_fallback_background(script["title"], lang, fb)
-            bg_paths = [fb] * len(beats)
-
-        # 2. Generate TTS audio + transparent RGBA overlays + individual beat MP4 segments
         seg_paths: list[Path] = []
         for idx, beat in enumerate(beats):
-            mp3_path = work / f"beat_{idx}.mp3"
-            asyncio.run(synth_beat_tts(beat["narration"], lang, mp3_path))
-            dur = max(1.8, get_audio_duration(ffmpeg_exe, mp3_path) + 0.12)
-
-            ov_path = work / f"overlay_{idx}.png"
-            build_caption_overlay(
-                lang=lang,
-                beat_idx=idx,
-                beat_count=len(beats),
-                phase=beat["phase"],
-                center_caption=beat["centerCaption"],
-                narration=beat["narration"],
-                out_png=ov_path,
+            wav_path = work / f"beat_{idx}.wav"
+            engine = synthesize_voice(
+                beat["narration"], lang, tts_mode, ffmpeg_exe, wav_path, work, f"b{idx}"
             )
+            used_engines.add(engine)
+            dur = max(1.6, get_audio_duration(ffmpeg_exe, wav_path) + 0.08)
 
+            # Build real-time phrase-synced subtitle overlay sequence for this beat!
+            phrases = beat.get("subtitles") or split_into_kinetic_phrases(beat["narration"], lang)
+            weights = [max(3, len(clean_caption_text(p))) for p in phrases]
+            total_w = float(sum(weights))
+
+            ov_concat_lines: list[str] = []
+            last_ov: Path | None = None
+            for p_idx, phrase in enumerate(phrases):
+                p_dur = max(0.45, dur * (weights[p_idx] / total_w))
+                ov_png = work / f"ov_{idx}_{p_idx}.png"
+                build_frame_overlay(
+                    lang=lang,
+                    beat_idx=idx,
+                    beat_count=len(beats),
+                    beat=beat,
+                    phrase_text=phrase,
+                    phrase_idx=p_idx,
+                    phrase_count=len(phrases),
+                    out_png=ov_png,
+                )
+                ov_concat_lines.append(f"file '{ov_png.as_posix()}'")
+                ov_concat_lines.append(f"duration {p_dur:.3f}")
+                last_ov = ov_png
+            if last_ov is not None:
+                ov_concat_lines.append(f"file '{last_ov.as_posix()}'")
+
+            ov_list = work / f"ov_list_{idx}.txt"
+            ov_list.write_text("\n".join(ov_concat_lines) + "\n", encoding="utf-8")
+
+            broll_clip = pick_scene_broll(sid, idx, primary_hook)
             seg_mp4 = work / f"seg_{idx}.mp4"
-            frames = int(dur * FPS)
 
-            if idx == 0 and veo_clip is not None:
-                # Composite kinetic hook caption over user's Veo 3.1 / Google Flow clip
+            if broll_clip is not None and broll_clip.exists():
+                # Darken B-roll slightly on infographic scenes (idx >= 1) so broadcast cards pop cleanly!
+                eq_filter = "eq=brightness=-0.04:contrast=1.06" if idx == 0 else "eq=brightness=-0.22:contrast=1.05:saturation=0.9"
                 cmd = [
                     ffmpeg_exe,
                     "-y",
                     "-stream_loop",
                     "-1",
                     "-i",
-                    str(veo_clip),
+                    str(broll_clip),
+                    "-f",
+                    "concat",
+                    "-safe",
+                    "0",
                     "-i",
-                    str(ov_path),
+                    str(ov_list),
                     "-i",
-                    str(mp3_path),
+                    str(wav_path),
                     "-filter_complex",
-                    (
-                        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
-                        f"crop={WIDTH}:{HEIGHT},fps={FPS},setsar=1[bg];"
-                        f"[bg][1:v]overlay=0:0:format=auto[v]"
-                    ),
+                    f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
+                    f"crop={WIDTH}:{HEIGHT},fps={FPS},{eq_filter},format=rgba[bg];"
+                    f"[1:v]fps={FPS},format=rgba[ov];"
+                    f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
                     "-map",
                     "[v]",
                     "-map",
                     "2:a",
                     "-t",
-                    f"{dur:.3f}",
+                    f"{dur:.2f}",
                     "-c:v",
                     "libx264",
                     "-preset",
-                    "fast",
-                    "-pix_fmt",
-                    "yuv420p",
+                    "medium",
+                    "-crf",
+                    "20",
                     "-c:a",
                     "aac",
                     "-b:a",
@@ -770,42 +1007,41 @@ def render_script_to_mp4(
                     "44100",
                     "-ac",
                     "2",
+                    "-shortest",
                     str(seg_mp4),
                 ]
             else:
-                # Smooth Ken Burns subtle zoom on live AIFitCheck screenshot + kinetic overlay
-                zoom_expr = (
-                    "min(zoom+0.0007,1.08)" if idx % 2 == 0 else "if(eq(on,1),1.08,max(zoom-0.0007,1.0))"
-                )
                 cmd = [
                     ffmpeg_exe,
                     "-y",
                     "-loop",
                     "1",
                     "-i",
-                    str(bg_paths[idx]),
+                    str(fallback_bg),
+                    "-f",
+                    "concat",
+                    "-safe",
+                    "0",
                     "-i",
-                    str(ov_path),
+                    str(ov_list),
                     "-i",
-                    str(mp3_path),
+                    str(wav_path),
                     "-filter_complex",
-                    (
-                        f"[0:v]scale={WIDTH}:{HEIGHT},zoompan=z='{zoom_expr}':"
-                        f"x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}[bg];"
-                        f"[bg][1:v]overlay=0:0:format=auto[v]"
-                    ),
+                    f"[0:v]fps={FPS},format=rgba[bg];"
+                    f"[1:v]fps={FPS},format=rgba[ov];"
+                    f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
                     "-map",
                     "[v]",
                     "-map",
                     "2:a",
                     "-t",
-                    f"{dur:.3f}",
+                    f"{dur:.2f}",
                     "-c:v",
                     "libx264",
                     "-preset",
-                    "fast",
-                    "-pix_fmt",
-                    "yuv420p",
+                    "medium",
+                    "-crf",
+                    "20",
                     "-c:a",
                     "aac",
                     "-b:a",
@@ -814,44 +1050,43 @@ def render_script_to_mp4(
                     "44100",
                     "-ac",
                     "2",
+                    "-shortest",
                     str(seg_mp4),
                 ]
 
             proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
             if proc.returncode != 0:
                 raise RuntimeError(
-                    f"FFmpeg beat {idx} failed:\n{proc.stderr.decode('utf-8', errors='ignore')[-800:]}"
+                    f"FFmpeg segment {idx} failed:\n{proc.stderr.decode('utf-8', errors='ignore')[-900:]}"
                 )
             seg_paths.append(seg_mp4)
 
-        # 3. Concatenate all beats seamlessly (jump-cut pacing, zero dead silence)
         concat_txt = work / "concat.txt"
-        concat_txt.write_text(
-            "\n".join(f"file '{p.as_posix()}'" for p in seg_paths), encoding="utf-8"
-        )
+        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in seg_paths), encoding="utf-8")
         final_mp4 = OUT_DIR / f"{sid}.mp4"
-        concat_cmd = [
-            ffmpeg_exe,
-            "-y",
-            "-f",
-            "concat",
-            "-safe",
-            "0",
-            "-i",
-            str(concat_txt),
-            "-c",
-            "copy",
-            "-movflags",
-            "+faststart",
-            str(final_mp4),
-        ]
-        cproc = subprocess.run(concat_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        cproc = subprocess.run(
+            [
+                ffmpeg_exe,
+                "-y",
+                "-f",
+                "concat",
+                "-safe",
+                "0",
+                "-i",
+                str(concat_txt),
+                "-c",
+                "copy",
+                "-movflags",
+                "+faststart",
+                str(final_mp4),
+            ],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
         if cproc.returncode != 0:
-            raise RuntimeError(
-                f"FFmpeg concat failed:\n{cproc.stderr.decode('utf-8', errors='ignore')[-800:]}"
-            )
+            raise RuntimeError(cproc.stderr.decode("utf-8", errors="ignore")[-900:])
 
-    # 4. Write ready-to-paste YouTube upload metadata card (clean public copy, no internal notes)
+    # Write clean public upload metadata card
     meta_txt = OUT_DIR / f"{sid}-upload.txt"
     hashtags = " ".join(script.get("hashtags", [])) + " #AISpecLab #Shorts"
     cta_line = (
@@ -881,26 +1116,18 @@ def render_script_to_mp4(
 
     final_dur = get_audio_duration(ffmpeg_exe, final_mp4)
     size_mb = final_mp4.stat().st_size / (1024 * 1024)
-    print(f"[OK] Rendered {final_mp4.name} ({final_dur:.1f}s, {size_mb:.2f} MB)")
+    print(f"[OK] Rendered V2 {final_mp4.name} ({final_dur:.1f}s, {size_mb:.2f} MB, TTS={','.join(sorted(used_engines))})")
     return final_mp4
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render AIFitCheck 1080x1920 YouTube Shorts MP4s")
+    parser = argparse.ArgumentParser(description="Render AIFitCheck/AISpecLab V2 1080x1920 YouTube Shorts MP4s")
     parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
-    parser.add_argument("--lang", choices=["ko", "en", "all"], default="all", help="Filter by language")
-    parser.add_argument(
-        "--veo",
-        action="store_true",
-        help="Method A -> B auto-cascade: generate Beat 1 via Veo 3.1 API until monthly cap/quota, then auto-rotate Method B Google Flow clips",
-    )
-    parser.add_argument(
-        "--max-veo-monthly",
-        type=int,
-        default=DEFAULT_MAX_VEO_MONTHLY,
-        help=f"Monthly Veo API clip cap before auto-switching to Method B (default {DEFAULT_MAX_VEO_MONTHLY} ~= $9.50 < $10 credit)",
-    )
+    parser.add_argument("--lang", choices=["ko", "en", "all"], default="all")
+    parser.add_argument("--veo", action="store_true", help="Enable Method A (Gemini Omni API) -> Method B (Flow) cascade")
+    parser.add_argument("--max-veo-monthly", type=int, default=DEFAULT_MAX_VEO_MONTHLY)
+    parser.add_argument("--tts", choices=["auto", "elevenlabs", "gemini", "edge"], default="auto")
     args = parser.parse_args()
 
     if not PACK_PATH.exists():
@@ -914,32 +1141,19 @@ def main() -> None:
         selected = [s for s in scripts if s["id"] == args.id]
         if not selected:
             print(f"Script id not found: {args.id}")
-            print("Available:", ", ".join(s["id"] for s in scripts))
             sys.exit(1)
     else:
         if args.lang != "all":
             scripts = [s for s in scripts if s.get("lang") == args.lang]
         selected = scripts[: args.limit]
 
-    browser_exe = find_browser()
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    print(f"[init] Browser: {browser_exe}")
-    print(f"[init] FFmpeg:  {ffmpeg_exe}")
-    print(f"[init] Rendering {len(selected)} Short(s)…")
-
-    rendered = []
-    for s in selected:
-        rendered.append(
-            render_script_to_mp4(
-                s,
-                browser_exe,
-                ffmpeg_exe,
-                use_veo=args.veo,
-                max_veo_monthly=args.max_veo_monthly,
-            )
-        )
-
-    print("\n=== RENDER COMPLETE ===")
+    print(f"[init] V2 Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | FlowPool={len(list_flow_pool())} clips")
+    rendered = [
+        render_script_to_mp4(s, ffmpeg_exe, use_veo=args.veo, max_veo_monthly=args.max_veo_monthly, tts_mode=args.tts)
+        for s in selected
+    ]
+    print("\n=== V2 RENDER COMPLETE ===")
     for p in rendered:
         print(f"  -> {p}")
 

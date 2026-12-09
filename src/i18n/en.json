@@ -3,7 +3,7 @@
     "siteTitle": "AIFitCheck — Can Your PC, Mac or Phone Run Local AI?",
     "siteDescription": "Free 100% local browser hardware check for Local AI models (Llama, Qwen, DeepSeek, FLUX, Whisper) with realistic VRAM margins, anti-scam official links, and Cloud AI guides.",
     "cloudAiTitle": "Cloud AI Guide — Free Tier Golden Combo, $20 Pro & Privacy Opt-Out",
-    "cloudAiDescription": "Compare the best 100% Free Cloud AI combo (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), $20/mo Pro plans, Local vs Cloud matrix, and 10-second AI training opt-out steps.",
+    "cloudAiDescription": "Compare the best 100% Free Cloud AI combo (Gemini Free, Gemini Notebook, ChatGPT Search, Claude), $20/mo Pro plans, Local vs Cloud matrix, and 10-second AI training opt-out steps.",
     "guidesTitle": "Local AI Deep-Dive Guides — VRAM Buying, LM Studio vs Ollama & Security",
     "guidesDescription": "Practical, original engineering guides for running Local AI safely: VRAM/RAM sizing, LM Studio vs Ollama comparison, avoiding fake malware ads, and hybrid privacy workflows.",
     "aboutTitle": "About AIFitCheck — Methodology & Authoritative Sources",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Hybrid Local + Cloud AI Diagnosis",
     "lowSpecTitle": "Save Time: Pair Light Offline Notes with 100% Free Cloud AI",
-    "lowSpecBody": "Your device is best kept light — run tiny 1B–3B models offline only for quick notes, and unlock flagship intelligence today for $0/mo using the Free Cloud AI Golden Combo (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "Your device is best kept light — run tiny 1B–3B models offline only for quick notes, and unlock flagship intelligence today for $0/mo using the Free Cloud AI Golden Combo (Gemini Free + Gemini Notebook + ChatGPT Search + Claude).",
     "lowSpecCta": "Open 100% Free Cloud AI Golden Combo →",
     "midSpecTitle": "Balanced Hybrid Sweet Spot — Great 7B–14B Local AI + Free Cloud Backup",
     "midSpecBody": "Your hardware runs smooth 7B–14B Local AI for private docs, daily chat, and coding with zero cloud uploads, while Free Cloud AI covers real-time web research and heavy tasks.",

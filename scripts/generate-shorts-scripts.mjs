@@ -1,20 +1,14 @@
 #!/usr/bin/env node
 /**
- * AIFitCheck — Viral AI YouTube Shorts Script & Automation Pack Generator
+ * AIFitCheck / AISpecLab — V2 Punchy 30-36s Viral AI Shorts Script & Broadcast Card Generator
  *
- * Reads real hardware (`src/data/devices.json`), models (`src/data/local-models.json`),
- * and community guides (`src/data/guides.json`) to produce ready-to-shoot 30–40s
- * YouTube Shorts scripts applying the 5 proven high-retention formulas:
- *   1. Contrarian Hardware Rivalry (댓글 폭발)
- *   2. Cost Shock / $0 Alternative (저장·공유 폭발)
- *   3. Loss Aversion / Anti-Scam Warning (이탈 방어 70%+)
- *   4. 3-Second Device Spec Check (78종 무한 시리즈)
- *   5. Reality Check vs Benchmark (구독 전환)
+ * Produces creator-grade conversational scripts (zero chopped DB strings!) paired with
+ * explicit `visualCard` specs (`hook`, `vs`, `podium`, `metrics`, `checklist`, `verdict`)
+ * for `scripts/render_shorts.py` V2 (Gemini 3.8 Flash TTS / ElevenLabs + phrase-synced captions).
  *
  * Usage:
  *   node scripts/generate-shorts-scripts.mjs
  *   node scripts/generate-shorts-scripts.mjs --device rtx-4060-8gb --lang ko
- *   node scripts/generate-shorts-scripts.mjs --guide macbook-air-m4-16gb-vs-24gb-local-ai-review --lang en
  */
 
 import fs from 'node:fs';
@@ -25,20 +19,13 @@ const SITE_URL = (
 ).replace(/\/+$/, '');
 const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//i, '');
 
-const devices = JSON.parse(
-  fs.readFileSync(path.resolve('src/data/devices.json'), 'utf8')
-);
-const models = JSON.parse(
-  fs.readFileSync(path.resolve('src/data/local-models.json'), 'utf8')
-);
-const guides = JSON.parse(
-  fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8')
-);
+const devices = JSON.parse(fs.readFileSync(path.resolve('src/data/devices.json'), 'utf8'));
+const models = JSON.parse(fs.readFileSync(path.resolve('src/data/local-models.json'), 'utf8'));
+const guides = JSON.parse(fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8'));
 
 /* --------------------------------------------------------------------------
    Exact OS-Safe Memory & Speed Math (mirrors src/lib/calculator.ts)
    -------------------------------------------------------------------------- */
-
 function calcUsableMemoryGB(device) {
   const vram = Number(device.vramGB) || 0;
   const ram = Number(device.defaultRamGB) || 0;
@@ -93,25 +80,18 @@ function estimateDeviceModels(device) {
     ) {
       status = 'partial-offload';
     }
-
     const workload = Math.max(0.8, Number(m.workloadFactor) || 4);
-    let estTokS = Math.round(((bw / workload) * eff) * 10) / 10;
+    let estTokS = Math.round((bw / workload) * eff * 10) / 10;
     if (status === 'partial-offload') estTokS = Math.round(estTokS * 0.45 * 10) / 10;
     if (status === 'too-heavy') estTokS = Math.min(3.5, Math.round(estTokS * 0.1 * 10) / 10);
-
     return { model: m, status, estTokS };
   });
 
   const runnable = evaluated.filter((e) => e.status !== 'too-heavy');
-  const optimal = evaluated.filter((e) => e.status === 'optimal');
   const statusOrder = { optimal: 0, runnable: 1, 'partial-offload': 2, 'too-heavy': 3 };
   const chatRunnable = runnable
     .filter((e) => e.model.category === 'chat' || e.model.category === 'mobile')
-    .sort(
-      (a, b) =>
-        statusOrder[a.status] - statusOrder[b.status] ||
-        b.model.parameterCountB - a.model.parameterCountB
-    );
+    .sort((a, b) => statusOrder[a.status] - statusOrder[b.status] || b.model.parameterCountB - a.model.parameterCountB);
   const chatTooHeavy = evaluated
     .filter((e) => e.model.category === 'chat' && e.status === 'too-heavy')
     .sort((a, b) => a.model.minMemoryGB - b.model.minMemoryGB);
@@ -121,372 +101,94 @@ function estimateDeviceModels(device) {
     grade: scoreToGrade(device.benchmarkScore),
     totalModels: evaluated.length,
     runnableCount: runnable.length,
-    optimalCount: optimal.length,
     bestModel: chatRunnable[0] || runnable[0] || null,
     bottleneckModel: chatTooHeavy[0] || null,
   };
 }
 
 /* --------------------------------------------------------------------------
-   Script Builders (5 Viral Archetypes)
+   1. Hand-Crafted High-Retention Viral Scripts (30-36s Natural Spoken Copy)
    -------------------------------------------------------------------------- */
-
-function buildDeviceCheckShort(device, lang) {
-  const stats = estimateDeviceModels(device);
-  const targetUrl = `${SITE_URL}/${lang}/device/${device.slug}/`;
-  const bestName = stats.bestModel ? stats.bestModel.model.name : 'Llama 3.2 3B';
-  const bestTok = stats.bestModel ? Math.round(stats.bestModel.estTokS) : 0;
-  const bestSpeedBadge = stats.bestModel ? `${bestTok} tok/s` : 'Cloud AI';
-  const wallName = stats.bottleneckModel
-    ? stats.bottleneckModel.model.name
-    : 'Qwen 2.5 32B';
-
-  const osReasonKo =
-    device.memoryType === 'unified-memory'
-      ? `맥OS와 열려 있는 앱들이 통합 메모리를 함께 쓰기 때문에 안전하게 쓸 수 있는 용량은 70%인 ${stats.usable}기가입니다.`
-      : device.memoryType === 'mobile-ram'
-      ? `스마트폰 OS와 백그라운드 앱이 RAM을 점유하기 때문에 튕기지 않는 안전 용량은 60%인 ${stats.usable}기가뿐입니다.`
-      : `윈도우와 화면 출력이 VRAM을 먼저 점유하기 때문에 실제 AI에 쓸 수 있는 안전 용량은 ${stats.usable}기가뿐이거든요.`;
-
-  const osReasonEn =
-    device.memoryType === 'unified-memory'
-      ? `macOS and open apps share your Unified Memory, leaving about 70%—just ${stats.usable} gigabytes—safely usable for AI.`
-      : device.memoryType === 'mobile-ram'
-      ? `iOS and Android kill heavy apps aggressively, leaving roughly 60%—just ${stats.usable} gigabytes—safe before crashing.`
-      : `Windows and your display eat VRAM first, so your real safe AI headroom here is only ${stats.usable} gigabytes.`;
-
-  if (lang === 'ko') {
-    return {
-      id: `device-${device.slug}-ko`,
-      lang: 'ko',
-      archetype: '공식 ④ 내 기기 3초 검증 시리즈 (Interactive Spec Check)',
-      durationSec: 36,
-      title: `${device.shortName}로 로컬 AI 진짜 돌아갈까? 3초 팩트체크 (${stats.grade}등급)`,
-      targetUrl,
-      hashtags: [
-        '#로컬AI',
-        '#AI사양',
-        '#AIFitCheck',
-        `#${device.shortName.replace(/[^a-zA-Z0-9가-힣]/g, '')}`,
-        '#무료AI',
-      ],
-      pinnedCommentText: `내 PC·맥북·폰 점수도 3초 만에 무료 확인 👉 채널 프로필 링크 / 아래 관련 동영상 링크 (${SITE_DOMAIN})! 다음으로 검증해 보고 싶은 그래픽카드·노트북 모델명을 댓글로 남겨주세요.`,
-      loopBridgeNote:
-        '마지막 단어("진짜 중요한 건—")가 0초 첫 문장으로 바로 연결되도록 무음 없이 컷 편집',
-      beats: [
-        {
-          time: '0:00-0:03',
-          phase: '3중 훅 (Hook)',
-          centerCaption: `${device.shortName} AI 가능할까? ⚡ ${stats.grade}등급`,
-          visual: `AIFitCheck 점수 게이지(${device.benchmarkScore}점 · ${stats.grade}등급) 0.3초 만에 줌인 + 빨간/초록 판정 배지 팝업`,
-          narration: `${device.shortName}로 최신 무료 로컬 AI, 진짜 안 튕기고 돌아갈까요? 딱 3초 만에 검증했습니다.`,
-        },
-        {
-          time: '0:03-0:10',
-          phase: '현실 수치 (OS 안전 여유분)',
-          centerCaption: `표기 ${device.vramGB}GB ≠ 실가용 ${stats.usable}GB!`,
-          visual: `OS 안전 여유분 계산 그래픽: ${device.vramGB}GB → 실가용 ${stats.usable}GB 강조 (노란색 하이라이트)`,
-          narration: `대부분 스펙표만 보고 설치했다가 바로 튕깁니다. ${osReasonKo}`,
-        },
-        {
-          time: '0:10-0:24',
-          phase: '팩트 검증 (1.5초 컷 전환)',
-          centerCaption: `실행 가능 ${stats.runnableCount}개 · 최적 추천 ${bestName}`,
-          visual: `1.5초 간격 컷: ① ${device.shortName} 진단 페이지 스크롤 ② ${bestName} 초록 배지(${bestSpeedBadge}) 줌인 ③ ${wallName} 빨간 사양 부족 경고`,
-          narration: `계산해 보니 ${stats.totalModels}개 인기 모델 중 ${stats.runnableCount}개가 실행됩니다. ${bestName} 모델은 초당 약 ${bestTok}토큰으로 아주 쾌적하지만, ${wallName}부터는 메모리가 모자라 급격히 느려집니다.`,
-        },
-        {
-          time: '0:24-0:32',
-          phase: '명확한 결론 & 0원 대안',
-          centerCaption: `기밀은 로컬 · 무거운 작업은 0원 황금조합`,
-          visual: `PNG AI 전투력 카드 풀스크린 팝업 + 하단 고정 주소 [${SITE_DOMAIN}]`,
-          narration: `결론! 보안 문서는 내 기기에서 무료 로컬 AI로 돌리고, 무거운 작업은 Perplexity와 NotebookLM 0원 황금 조합을 섞어 쓰는 게 정답입니다.`,
-        },
-        {
-          time: '0:32-0:36',
-          phase: '진짜 댓글 유도 + 심리스 루프',
-          centerCaption: `내 기기 모델명 댓글 · 프로필 링크 클릭`,
-          visual: `하단 화살표로 '관련 동영상' 및 프로필 링크 가리키기 (${SITE_DOMAIN})`,
-          narration: `내 PC 무료 진단은 채널 프로필 링크나 아래 관련 동영상에서 3초 만에 확인하세요! 다음 검증할 모델 댓글로 남겨주세요. 그런데 진짜 중요한 건—`,
-        },
-      ],
-    };
-  }
-
-  return {
-    id: `device-${device.slug}-en`,
-    lang: 'en',
-    archetype: 'Formula 4 · 3-Second Device Spec Check (Scalable Series)',
-    durationSec: 36,
-    title: `Can ${device.shortName} Actually Run Local AI? (${stats.grade} Tier Proof)`,
-    targetUrl,
-    hashtags: [
-      '#LocalAI',
-      '#LocalLLM',
-      '#AIFitCheck',
-      `#${device.shortName.replace(/[^a-zA-Z0-9]/g, '')}`,
-      '#PCBuild',
-    ],
-    pinnedCommentText: `Check your own GPU/Mac/Phone in 3 seconds (100% browser local, zero uploads) 👉 Tap our channel profile link or the Related Video below (${SITE_DOMAIN})! Drop your GPU/Mac model below for the next test.`,
-    loopBridgeNote:
-      'Cut cleanly on the last beat so the spoken cadence loops right back into 0:00.',
-    beats: [
-      {
-        time: '0:00-0:03',
-        phase: 'Triple-Layer Hook',
-        centerCaption: `${device.shortName} Local AI Test ⚡ Grade ${stats.grade}`,
-        visual: `Instant zoom onto AIFitCheck score gauge (${device.benchmarkScore}/100 · Grade ${stats.grade}) with green/red badge flash`,
-        narration: `Can a ${device.shortName} actually run modern AI offline without crashing? Let's test the real numbers in 3 seconds.`,
-      },
-      {
-        time: '0:03-0:10',
-        phase: 'Hardware Reality (OS Margin)',
-        centerCaption: `${device.vramGB}GB Spec ≠ ${stats.usable}GB Usable!`,
-        visual: `Memory bar graphic subtracting OS overhead down to ${stats.usable}GB usable AI memory`,
-        narration: `Most people crash on launch because ${osReasonEn}`,
-      },
-      {
-        time: '0:10-0:24',
-        phase: 'Rapid Proof (1.5s Cuts)',
-        centerCaption: `${stats.runnableCount}/${stats.totalModels} Models Run · Best: ${bestName}`,
-        visual: `1.5s rapid cuts: ① AIFitCheck device page scroll ② ${bestName} green badge (${bestSpeedBadge}) zoom ③ ${wallName} red Too-Heavy warning`,
-        narration: `Out of ${stats.totalModels} top models, ${stats.runnableCount} actually run. ${bestName} hits roughly ${bestTok} tokens per second, while jumping up to ${wallName} hits the memory wall hard.`,
-      },
-      {
-        time: '0:24-0:32',
-        phase: 'Clear Verdict & $0 Combo',
-        centerCaption: `Private Docs Local · Heavy Tasks $0 Cloud Combo`,
-        visual: `Full-screen PNG AI Power Card + persistent direct URL bar [${SITE_DOMAIN}]`,
-        narration: `Bottom line: keep private files offline with local AI, and pair it with Perplexity plus NotebookLM for a zero-dollar setup.`,
-      },
-      {
-        time: '0:32-0:36',
-        phase: 'Comment Trigger + Loop',
-        centerCaption: `Comment Your GPU/Mac · Link in Profile`,
-        visual: `Arrow pointing to YouTube Related Video & Channel Profile Link (${SITE_DOMAIN})`,
-        narration: `Test your rig in 3 seconds via our profile link or the related video below—and drop your GPU in the comments for the next test. Because the real question is—`,
-      },
-    ],
-  };
-}
-
-const VIRAL_GUIDE_TITLES = {
-  'rtx-4060-8gb-vs-rtx-3060-12gb-local-ai': {
-    ko: 'RTX 4060이 구형 3060한테 AI에서 발리는 진짜 이유',
-    en: 'Why Old RTX 3060 12GB Destroys RTX 4060 8GB in Local AI',
-  },
-  'chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review': {
-    ko: '챗GPT 월 3만원 결제 전 필독! 0원 무료 AI 황금 조합',
-    en: 'Stop Paying $20/mo for AI? The $0 Free Combo Test',
-  },
-  'anti-scam-local-ai-security-guide': {
-    ko: '구글에 Ollama 검색해 맨 위 눌렀다가 PC 털립니다 ⚠️',
-    en: 'STOP! Fake Local AI Ads & ClickFix Scams Stealing PCs',
-  },
-  'exaone-3-5-vs-qwen-2-5-korean-multilingual-review': {
-    ko: '한국어 로컬 AI 3대장, 벤치마크만 믿고 깔면 망하는 이유',
-    en: 'EXAONE 3.5 vs Qwen 2.5 vs Gemma 2: Real Multilingual Test',
-  },
-};
-
-function cleanShortTitle(rawTitle, maxChars) {
-  const head = rawTitle.split(':')[0].trim();
-  if (head.length <= maxChars) return head;
-  const words = head.split(/\s+/);
-  let out = '';
-  for (const w of words) {
-    if ((out + ' ' + w).trim().length > maxChars) break;
-    out = (out + ' ' + w).trim();
-  }
-  return out || head.slice(0, maxChars);
-}
-
-function clipSentence(text, maxChars) {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
-  if (clean.length <= maxChars) return clean;
-  const cut = clean.slice(0, maxChars);
-  const lastBreak = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('—'), cut.lastIndexOf(','), cut.lastIndexOf(' '));
-  return (lastBreak > maxChars * 0.55 ? cut.slice(0, lastBreak) : cut).trim().replace(/[,:;-]+$/, '');
-}
-
-function buildGuideShort(guide, lang, archetypeOverride) {
-  const isKo = lang === 'ko';
-  const rawTitle = (isKo ? guide.title.ko : guide.title.en) || guide.title.en;
-  const viralOverride = VIRAL_GUIDE_TITLES[guide.slug]?.[lang];
-  const shortTitle = viralOverride || cleanShortTitle(rawTitle, isKo ? 42 : 54);
-  const takeaways = (isKo ? guide.keyTakeaways.ko : guide.keyTakeaways.en) || guide.keyTakeaways.en;
-  const verdict = guide.communityVerdict;
-  const bottomLine = clipSentence(
-    verdict
-      ? (isKo ? verdict.bottomLine.ko : verdict.bottomLine.en) || verdict.bottomLine.en
-      : takeaways[takeaways.length - 1],
-    isKo ? 68 : 110
-  );
-  const pro0 = clipSentence(
-    verdict
-      ? ((isKo ? verdict.pros.ko : verdict.pros.en) || verdict.pros.en)[0]
-      : takeaways[0],
-    isKo ? 48 : 85
-  );
-  const con0 = clipSentence(
-    verdict
-      ? ((isKo ? verdict.cons.ko : verdict.cons.en) || verdict.cons.en)[0]
-      : takeaways[1] || takeaways[0],
-    isKo ? 48 : 85
-  );
-  const coreFact = clipSentence(takeaways[0], isKo ? 64 : 105);
-  const targetUrl = `${SITE_URL}/${lang}/guides/${guide.slug}/`;
-
-  if (isKo) {
-    return {
-      id: `guide-${guide.slug}-ko`,
-      lang: 'ko',
-      archetype: archetypeOverride || '공식 ①/⑤ · 실사용 후기 반전 비교 (Guide to Short)',
-      durationSec: 36,
-      title: shortTitle,
-      targetUrl,
-      hashtags: ['#AI비교', '#로컬AI', '#AIFitCheck', '#챗GPT대체', '#IT꿀팁'],
-      pinnedCommentText: `전체 비교표와 실사용자 장단점 원문 👉 채널 프로필 링크 또는 아래 관련 동영상 링크(${SITE_DOMAIN})에서 바로 확인하세요!`,
-      loopBridgeNote: '마지막 질문에서 호흡을 끊지 않고 0초 첫 문장으로 연결',
-      beats: [
-        {
-          time: '0:00-0:04',
-          phase: '핵심 반전',
-          centerCaption: `스펙표만 믿고 샀다가 후회합니다!`,
-          visual: `가이드 비교표 핵심 행 0.3초 줌인 + 빨간 경고 아이콘 플래시`,
-          narration: `${shortTitle}, 스펙표만 보고 고르면 진짜 후회합니다.`,
-        },
-        {
-          time: '0:04-0:13',
-          phase: '실사용자 팩트',
-          centerCaption: `실사용 테스트 핵심 1줄`,
-          visual: `AIFitCheck 가이드 비교표 하이라이트 스크롤 (1.5초 컷 전환)`,
-          narration: `실사용 후기의 핵심은 딱 하나입니다. ${coreFact}.`,
-        },
-        {
-          time: '0:13-0:23',
-          phase: '장단점 대결',
-          centerCaption: `확실한 강점 vs 치명적 함정`,
-          visual: `화면 좌우 분할: 초록 체크(장점) → 빨간 경고(단점) 순차 팝업`,
-          narration: `장점은 ${pro0}. 반대로 단점은 ${con0}.`,
-        },
-        {
-          time: '0:23-0:31',
-          phase: '1줄 최종 결론',
-          centerCaption: `선택 기준 딱 1줄 정리`,
-          visual: `AIFitCheck 최종 결론 카드 줌인 + 관련 기기 바로 진단 버튼 노출`,
-          narration: `결론입니다. ${bottomLine}.`,
-        },
-        {
-          time: '0:31-0:37',
-          phase: '3초 무료 진단',
-          centerCaption: `전체 비교표 · 프로필 & 관련영상 링크`,
-          visual: `관련 동영상 화살표 표시 + 하단 직접 주소 [${SITE_DOMAIN}]`,
-          narration: `전체 비교표와 내 PC 3초 진단은 프로필이나 아래 관련 영상에서 바로 보세요! 여러분의 선택은요?`,
-        },
-      ],
-    };
-  }
-
-  return {
-    id: `guide-${guide.slug}-en`,
-    lang: 'en',
-    archetype: archetypeOverride || 'Formula 1/5 · Community Reality Check (Guide to Short)',
-    durationSec: 36,
-    title: shortTitle,
-    targetUrl,
-    hashtags: ['#LocalAI', '#AIComparison', '#AIFitCheck', '#TechShorts', '#AIHardware'],
-    pinnedCommentText: `Full comparison table + hardware calculator 👉 Tap our channel profile link or the Related Video below (${SITE_DOMAIN})! Which side do you pick?`,
-    loopBridgeNote: 'Trim silence at end so final hook loops smoothly back to 0:00.',
-    beats: [
-      {
-        time: '0:00-0:04',
-        phase: 'KEY TAKEAWAY',
-        centerCaption: `Stop Buying Based on Spec Sheets!`,
-        visual: `Zoom directly into the red/green comparison row on AIFitCheck guide page`,
-        narration: `${shortTitle}—trusting spec sheets alone costs you big.`,
-      },
-      {
-        time: '0:04-0:13',
-        phase: 'REAL BENCHMARK',
-        centerCaption: `Real User Consensus #1`,
-        visual: `1.5s cuts across the AIFitCheck comparison table highlighting numbers in yellow`,
-        narration: `Real community tests prove one thing fast: ${coreFact}.`,
-      },
-      {
-        time: '0:13-0:23',
-        phase: 'PROS vs CONS',
-        centerCaption: `Big Win vs Hidden Trap`,
-        visual: `Split overlay: Green Pros card flashes in, then Amber/Red Watchout card zooms`,
-        narration: `Big win: ${pro0}. Hidden catch: ${con0}.`,
-      },
-      {
-        time: '0:23-0:31',
-        phase: 'FINAL VERDICT',
-        centerCaption: `Bottom Line Verdict`,
-        visual: `AIFitCheck Community Verdict card + clickable hardware links highlight`,
-        narration: `Bottom line: ${bottomLine}.`,
-      },
-      {
-        time: '0:31-0:37',
-        phase: 'FREE 3s SCAN',
-        centerCaption: `Full Table · Link in Profile & Video`,
-        visual: `Arrow pointing to Related Video & Channel Profile Link (${SITE_DOMAIN})`,
-        narration: `Get the full table and test your PC in 3 seconds via our profile or related video below. Which one wins for you?`,
-      },
-    ],
-  };
-}
-
 function buildDec2026RankingsShort(lang) {
   const targetUrl = `${SITE_URL}/${lang}/rankings/`;
   if (lang === 'ko') {
     return {
       id: 'rankings-dec-2026-ko',
       lang: 'ko',
-      archetype: '공식 ①/⑤ · 2026년 12월 최신 AI 종합 랭킹 (트렌드 선점)',
-      durationSec: 36,
+      archetype: '공식 ①/⑤ · 2026.12 최신 AI 종합 랭킹',
+      durationSec: 33,
       title: '2026년 12월 AI 순위 총정리! 클로드 페이블 vs GPT-6.2 vs 제미나이4',
       targetUrl,
-      hashtags: ['#AI순위', '#클로드페이블', '#GPT62', '#제미나이4', '#AIFitCheck'],
-      pinnedCommentText:
-        `6개 분야(대화·추론·코딩·이미지·음성·영상) 로컬+클라우드 통합 랭킹 매주 자동 업데이트 👉 채널 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})에서 바로 보세요! 지금 주로 쓰시는 AI는 무엇인가요?`,
-      loopBridgeNote: '마지막 문장에서 호흡 없이 0초 첫 문장으로 자연 루프',
+      hashtags: ['#AI순위', '#클로드페이블', '#GPT62', '#제미나이4', '#로컬AI'],
+      pinnedCommentText: `6개 분야 로컬+클라우드 통합 랭킹 매주 자동 갱신 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})에서 바로 확인하세요! 여러분이 꼽는 1위 AI는 무엇인가요?`,
       beats: [
         {
-          time: '0:00-0:05',
-          phase: '2026.12 최신 AI 랭킹',
+          phase: '2026.12 최신 랭킹',
           centerCaption: '2026년 12월 AI 진짜 1위는?',
-          visual: 'AIFitCheck /ko/rankings/ 통합 TOP 5 화면 0.3초 줌인',
-          narration: '아직도 옛날 AI 순위 보시나요? 12월 최신 글로벌 판도가 완전히 뒤집혔습니다.',
+          visualCard: {
+            type: 'hook',
+            tag: '2026.12 글로벌 AI 랭킹',
+            headline: 'AI 순위가 완전히 뒤집혔습니다!',
+            sub: '클라우드 3강 vs 무료 오픈 AI',
+          },
+          narration: '아직도 옛날 AI 순위 보시나요? 2026년 12월 글로벌 AI 판도가 완전히 뒤집혔습니다!',
         },
         {
-          time: '0:05-0:14',
-          phase: '클라우드 AI 3강 대결',
-          centerCaption: '페이블 5.2 vs 제미나이 4 vs GPT-6.2',
-          visual: 'Artificial Analysis · LMArena 배지 + 통합 1~3위 줌인',
-          narration: '코딩·지능 1위는 클로드 페이블 5.2, 블라인드 선호도는 제미나이 4, 정밀 수학은 GPT-6.2 아스트라가 3강입니다.',
+          phase: '클라우드 3강',
+          centerCaption: '클라우드 AI TOP 3',
+          visualCard: {
+            type: 'podium',
+            tag: '클라우드 AI TOP 3',
+            title: '2026.12 최상위 3강 대결',
+            rows: [
+              { name: '클로드 페이블 5.2', desc: '종합 지능 · 코딩 에이전트 1위' },
+              { name: '제미나이 4 (카본·네온)', desc: 'LMArena 블라인드 선호도 최상위' },
+              { name: 'GPT-6.2 아스트라', desc: '정밀 수학 · 논리 추론 최강' },
+            ],
+          },
+          narration: '클라우드 3강입니다! 종합 지능과 코딩 1위는 클로드 페이블 5.2, 블라인드 선호도는 제미나이 4, 정밀 수학은 GPT-6.2 아스트라입니다.',
         },
         {
-          time: '0:14-0:23',
-          phase: '로컬 오픈 AI 반전',
-          centerCaption: '무료 오픈 AI: Kimi K3.1 · DeepSeek V4 · Qwen4',
-          visual: '로컬 AI TOP 3 카드 + 실시간 HF 다운로드 지표 강조',
-          narration: '더 놀라운 건 무료 오픈 AI! Kimi K3.1, DeepSeek V4, 신작 Qwen4가 100만 컨텍스트로 상용 모델을 추격했습니다.',
+          phase: '오픈 AI 반전',
+          centerCaption: '무료 오픈 AI TOP 3',
+          visualCard: {
+            type: 'podium',
+            tag: '무료 오픈웨이트 로컬 AI TOP 3',
+            title: '100만 컨텍스트 오픈 AI 돌풍',
+            rows: [
+              { name: 'Kimi K3.1 Pro', desc: '오픈웨이트 최상위 추론·에이전트' },
+              { name: 'DeepSeek V4.1 Flash', desc: 'MIT 라이선스 · 압도적 가성비' },
+              { name: 'Qwen4-35B-A3B', desc: '12월 신작 MoE · 24GB PC 고속 실행' },
+            ],
+          },
+          narration: '더 놀라운 건 무료 오픈 AI입니다. Kimi K3.1, DeepSeek V4, 신작 Qwen4가 100만 컨텍스트로 유료 모델을 턱밑까지 추격했죠.',
         },
         {
-          time: '0:23-0:31',
-          phase: '이미지 · 영상 · 음성까지',
-          centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 매주 갱신',
-          visual: '이미지/영상 탭 전환 + 주간 자동 동기화 배지 줌인',
-          narration: '이미지 FLUX 3.1, 영상 Wan 2.2와 LTX-2.5까지 6개 분야 통합 순위를 매주 자동 정리합니다.',
+          phase: '6개 분야 통합',
+          centerCaption: '이미지 · 영상 · 음성까지',
+          visualCard: {
+            type: 'metrics',
+            tag: '매주 자동 업데이트',
+            heroNumber: '6개 분야',
+            subtitle: '로컬 · 클라우드 통합 TOP 5',
+            items: [
+              '이미지 생성: GPT Image 2.6 · FLUX 3.1',
+              '영상 생성: Wan 3.0 · 로컬 Wan 2.2 · LTX-2.5',
+              '음성·녹취: Eleven v4 · 무료 Whisper Turbo',
+            ],
+          },
+          narration: '이미지 FLUX 3.1, 영상 Wan 2.2와 LTX-2.5까지! 6개 분야 통합 순위를 매주 자동 업데이트해 정리했습니다.',
         },
         {
-          time: '0:31-0:37',
-          phase: '전체 순위 & 3초 진단',
-          centerCaption: '전체 AI 랭킹 · 프로필 & 관련영상 링크',
-          visual: `하단 관련 동영상 및 프로필 링크 안내 (${SITE_DOMAIN})`,
-          narration: '전체 순위와 내 PC 무료 진단은 프로필이나 아래 관련 영상에서 바로 확인하세요! 여러분의 1위 AI는요?',
+          phase: '전체 순위 확인',
+          centerCaption: '프로필 · 관련영상 링크',
+          visualCard: {
+            type: 'verdict',
+            tag: '무료 확인 · 서버 전송 0%',
+            headline: '전체 순위 & 내 PC 3초 진단',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '전체 순위와 내 PC 무료 진단은 프로필과 아래 관련 영상에서 바로 확인하세요! 여러분이 꼽는 올해 1위 AI는 무엇인가요?',
         },
       ],
     };
@@ -495,161 +197,829 @@ function buildDec2026RankingsShort(lang) {
   return {
     id: 'rankings-dec-2026-en',
     lang: 'en',
-    archetype: 'Formula 1/5 · December 2026 Global AI Leaderboard Update',
-    durationSec: 36,
+    archetype: 'Formula 1/5 · Dec 2026 Global AI Rankings',
+    durationSec: 32,
     title: 'Dec 2026 AI Rankings: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2',
     targetUrl,
-    hashtags: ['#AIRankings', '#ClaudeFable', '#Gemini4', '#GPT62', '#AIFitCheck'],
-    pinnedCommentText:
-      `Live weekly auto-synced Local + Cloud + Combined Top 5 rankings across all 6 AI categories 👉 Tap our channel profile link or Related Video below (${SITE_DOMAIN})! Which model is your daily driver?`,
-    loopBridgeNote: 'Cut cleanly at the end so the final question loops right back to 0:00.',
+    hashtags: ['#AIRankings', '#ClaudeFable', '#Gemini4', '#GPT62', '#LocalAI'],
+    pinnedCommentText: `Weekly auto-synced Local + Cloud Combined Top 5 across 6 categories 👉 Tap our profile link or Related Video (${SITE_DOMAIN})! Which AI is your daily driver?`,
     beats: [
       {
-        time: '0:00-0:03',
-        phase: 'Triple-Layer Trend Hook',
-        centerCaption: 'Dec 2026 Real #1 AI Models 🏆',
-        visual: 'Instant zoom onto AIFitCheck /en/rankings/ Combined Top 5',
-        narration: 'Still looking at outdated AI rankings? The December 2026 global leaderboards just got completely shaken up.',
+        phase: 'DEC 2026 RANKINGS',
+        centerCaption: 'Real #1 AI Models Right Now',
+        visualCard: {
+          type: 'hook',
+          tag: 'DEC 2026 LEADERBOARD',
+          headline: 'AI Rankings Just Got Shaken Up!',
+          sub: 'Cloud Top 3 vs Open-Weight Surge',
+        },
+        narration: 'Still checking old AI rankings? December 2026 leaderboards just flipped completely!',
       },
       {
-        time: '0:03-0:12',
-        phase: 'Cloud Frontier 3-Way Clash',
-        centerCaption: 'Fable 5.2 vs Gemini 4 vs GPT-6.2 Astra',
-        visual: 'Highlight Artificial Analysis & LMArena Combined #1-#3 rows',
-        narration: 'Claude Fable 5.2 leads the Intelligence Index and coding agents, Gemini 4 Carbon and Neon top LMArena human preference, and GPT-6.2 Astra dominates structured math.',
+        phase: 'CLOUD TOP 3',
+        centerCaption: 'Cloud Frontier Top 3',
+        visualCard: {
+          type: 'podium',
+          tag: 'CLOUD AI TOP 3',
+          title: 'Closed Frontier Clash',
+          rows: [
+            { name: 'Claude Fable 5.2', desc: '#1 Intelligence & Coding Agents' },
+            { name: 'Gemini 4 (Carbon/Neon)', desc: 'Top LMArena Blind Preference' },
+            { name: 'GPT-6.2 Astra', desc: 'Dominates Hard Math & Logic' },
+          ],
+        },
+        narration: 'On the cloud side: Claude Fable 5.2 leads coding and intelligence, Gemini 4 tops human preference, and GPT-6.2 Astra crushes math.',
       },
       {
-        time: '0:12-0:23',
-        phase: 'Open-Weight Local Surge',
-        centerCaption: 'Open Weights: Kimi K3.1 · DeepSeek V4 · Qwen4',
-        visual: 'Zoom onto Local AI Champions cards with live HF download badges',
-        narration: 'Even crazier: open-weight Kimi K3.1 Pro, MIT-licensed DeepSeek V4, and brand-new Qwen4 35B A3B all pack one-million-token contexts right behind closed flagships.',
+        phase: 'OPEN-WEIGHT TOP 3',
+        centerCaption: 'Open-Weight Local Top 3',
+        visualCard: {
+          type: 'podium',
+          tag: 'OPEN-WEIGHT TOP 3',
+          title: '1M-Context Open Models',
+          rows: [
+            { name: 'Kimi K3.1 Pro', desc: 'Flagship Open Reasoning & Agents' },
+            { name: 'DeepSeek V4.1 Flash', desc: 'MIT License · Massive Efficiency' },
+            { name: 'Qwen4-35B-A3B', desc: 'New Sparse MoE · Fast on 24GB' },
+          ],
+        },
+        narration: 'Even crazier: open-weight Kimi K3.1, DeepSeek V4, and brand-new Qwen4 all pack one-million-token contexts right behind closed flagships.',
       },
       {
-        time: '0:23-0:31',
-        phase: 'Image, Video & Audio Auto-Synced',
-        centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 Weekly Sync',
-        visual: 'Cut across Image & Video tabs + GitHub Actions Weekly Auto-Sync panel',
-        narration: 'From FLUX 3.1 to Wan 2.2 and LTX-2.5, all six categories update automatically every week from live benchmarks and APIs.',
+        phase: 'ALL 6 CATEGORIES',
+        centerCaption: 'Image, Video & Audio',
+        visualCard: {
+          type: 'metrics',
+          tag: 'AUTO-SYNCED WEEKLY',
+          heroNumber: '6 TRACKS',
+          subtitle: 'Combined Local + Cloud Top 5',
+          items: [
+            'Image: GPT Image 2.6 · FLUX 3.1',
+            'Video: Wan 3.0 · Local Wan 2.2 · LTX-2.5',
+            'Audio: Eleven v4 · Whisper Turbo',
+          ],
+        },
+        narration: 'From FLUX 3.1 to Wan 2.2 and LTX-2.5, all six categories sync automatically every week.',
       },
       {
-        time: '0:31-0:36',
-        phase: 'Comment Debate + Funnel CTA',
-        centerCaption: 'Full Rankings · Link in Profile & Video',
-        visual: `Arrow to Related Video & Channel Profile Link (${SITE_DOMAIN})`,
-        narration: 'Check the full Combined Top 5 and test your own PC via our profile link or the related video below. Which AI wins for your daily workflow?',
+        phase: 'CHECK YOUR PC',
+        centerCaption: 'Link in Profile & Video',
+        visualCard: {
+          type: 'verdict',
+          tag: '100% FREE · ZERO UPLOADS',
+          headline: 'Full Top 5 & 3s PC Scan',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'Check the full leaderboard and scan your PC in 3 seconds via our profile or related video below. Which AI wins for you?',
+      },
+    ],
+  };
+}
+
+function buildRtx4060vs3060Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/`;
+  if (lang === 'ko') {
+    return {
+      id: 'guide-rtx-4060-8gb-vs-rtx-3060-12gb-local-ai-ko',
+      lang: 'ko',
+      archetype: '공식 ① · 반전 스펙 대결형 (댓글 폭발 1위)',
+      durationSec: 32,
+      title: 'RTX 4060이 구형 3060한테 AI에서 발리는 진짜 이유',
+      targetUrl,
+      hashtags: ['#RTX4060', '#RTX3060', '#로컬AI', '#그래픽카드', '#VRAM'],
+      pinnedCommentText: `RTX 4060 vs 3060 전체 비교표 & 내 GPU 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분이라면 4060 8GB vs 3060 12GB 중 뭘 고르시겠어요?`,
+      beats: [
+        {
+          phase: '핵심 반전',
+          centerCaption: '신형 4060이 AI에서 지는 이유!',
+          visualCard: {
+            type: 'hook',
+            tag: '로컬 AI 그래픽카드 함정',
+            headline: '신형 RTX 4060이 구형한테 발립니다!',
+            sub: '이유는 딱 하나: VRAM 용량',
+          },
+          narration: '신형 RTX 4060 샀는데 로컬 AI가 자꾸 튕기시나요? 이유는 딱 하나, 바로 VRAM 용량 때문입니다!',
+        },
+        {
+          phase: 'OS 안전 여유분',
+          centerCaption: '표기 8GB ≠ 실가용 7GB',
+          visualCard: {
+            type: 'metrics',
+            tag: '초보자가 꼭 놓치는 함정',
+            heroNumber: '실가용 7GB',
+            subtitle: 'VRAM 8GB - 윈도우 1GB = 7GB 한계',
+            items: [
+              '7B~8B 가벼운 채팅 모델: 원활 실행',
+              '14B 추론·코딩 모델: 메모리 부족 속도 급락',
+              'FLUX 고화질 이미지 생성: 오프로딩 튕김',
+            ],
+          },
+          narration: '스펙표엔 8GB라고 적혀있지만, 윈도우가 1GB를 먼저 써서 실제 AI 용량은 7GB뿐이거든요.',
+        },
+        {
+          phase: '실전 스펙 대결',
+          centerCaption: 'RTX 4060 vs RTX 3060',
+          visualCard: {
+            type: 'vs',
+            tag: '로컬 AI 실전 비교 (14B · FLUX)',
+            left: { label: 'RTX 4060 (8GB)', stat: '실가용 7GB', note: '14B · FLUX 적재 불가 · PCIe 속도 절벽' },
+            right: { label: 'RTX 3060 (12GB)', stat: '실가용 11GB', note: '14B 추론·FLUX 완전 적재 · 대역폭 360GB/s' },
+          },
+          narration: '반면 3년 된 구형 RTX 3060은 12GB라 실가용이 11GB입니다. 14B 추론 모델과 FLUX 이미지가 쌩쌩 돌아가죠.',
+        },
+        {
+          phase: '1줄 최종 결론',
+          centerCaption: '용도별 정답 정리',
+          visualCard: {
+            type: 'verdict',
+            tag: '딱 1줄 최종 결론',
+            headline: '게임은 4060 · 로컬 AI는 3060 12GB!',
+            sub: 'AI에서는 칩 세대보다 VRAM 용량이 무조건 우선',
+          },
+          narration: '결론! 게임 위주라면 4060, 로컬 AI와 이미지 생성이 목적이라면 구형 3060 12GB가 압승입니다!',
+        },
+        {
+          phase: '3초 무료 진단',
+          centerCaption: '내 그래픽카드 점수 확인',
+          visualCard: {
+            type: 'verdict',
+            tag: '설치 없음 · 서버 전송 0%',
+            headline: '내 PC AI 등급 3초 무료 확인',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '내 그래픽카드 AI 점수는 프로필과 아래 관련 영상에서 3초 만에 확인하세요! 여러분이라면 4060과 3060 중 어떤 선택을 하시겠어요?',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: 'guide-rtx-4060-8gb-vs-rtx-3060-12gb-local-ai-en',
+    lang: 'en',
+    archetype: 'Formula 1 · Contrarian Hardware Rivalry',
+    durationSec: 32,
+    title: 'Why Old RTX 3060 12GB Destroys RTX 4060 8GB in Local AI',
+    targetUrl,
+    hashtags: ['#RTX4060', '#RTX3060', '#LocalAI', '#PCBuild', '#VRAM'],
+    pinnedCommentText: `Full comparison table + 3-second GPU test 👉 Tap our profile link or Related Video (${SITE_DOMAIN})! Team 4060 8GB or Team 3060 12GB?`,
+    beats: [
+      {
+        phase: 'HARDWARE TRAP',
+        centerCaption: 'New RTX 4060 Loses in AI!',
+        visualCard: {
+          type: 'hook',
+          tag: 'LOCAL AI BUYING TRAP',
+          headline: 'Old RTX 3060 Beats RTX 4060!',
+          sub: 'One Number Decides Everything: VRAM',
+        },
+        narration: 'Bought a brand-new RTX 4060 and your local AI keeps crashing? One spec decides everything: VRAM.',
+      },
+      {
+        phase: 'REAL HEADROOM',
+        centerCaption: '8GB Spec = 7GB Usable',
+        visualCard: {
+          type: 'metrics',
+          tag: 'WINDOWS VRAM OVERHEAD',
+          heroNumber: '7GB MAX',
+          subtitle: '8GB Card minus 1GB Windows = 7GB',
+          items: [
+            '7B–8B Models: Runs smoothly',
+            '14B Reasoning & Coding: Spills to slow RAM',
+            'FLUX Image Gen: Hits instant bottleneck',
+          ],
+        },
+        narration: 'Windows eats a gigabyte immediately, leaving an 8-gig card with only 7 gigabytes for AI.',
+      },
+      {
+        phase: 'HEAD-TO-HEAD',
+        centerCaption: '4060 8GB vs 3060 12GB',
+        visualCard: {
+          type: 'vs',
+          tag: 'LOCAL AI REALITY CHECK',
+          left: { label: 'RTX 4060 (8GB)', stat: '7GB Usable', note: 'Stalls on 14B & FLUX · Slow Offload' },
+          right: { label: 'RTX 3060 (12GB)', stat: '11GB Usable', note: 'Fits 14B & FLUX · 360 GB/s Bandwidth' },
+        },
+        narration: 'Meanwhile, the older 12-gig RTX 3060 gives 11 usable gigabytes—loading 14B models and FLUX cleanly.',
+      },
+      {
+        phase: 'FINAL VERDICT',
+        centerCaption: 'VRAM Beats Generation',
+        visualCard: {
+          type: 'verdict',
+          tag: 'BOTTOM LINE',
+          headline: 'Gaming: 4060 · Local AI: 3060 12GB!',
+          sub: 'Capacity beats raw compute when models cannot fit',
+        },
+        narration: 'Bottom line: pick the 4060 for pure gaming, but for local AI, the 3060 12-gig wins hands down.',
+      },
+      {
+        phase: 'TEST YOUR GPU',
+        centerCaption: '3s Free GPU Scan',
+        visualCard: {
+          type: 'verdict',
+          tag: '100% BROWSER LOCAL',
+          headline: 'Scan Your GPU in 3 Seconds',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'Scan your own GPU in 3 seconds via our profile or related video below! Which card would you buy?',
+      },
+    ],
+  };
+}
+
+function buildFreeGoldenComboShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/cloud-ai/`;
+  if (lang === 'ko') {
+    return {
+      id: 'guide-chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review-ko',
+      lang: 'ko',
+      archetype: '공식 ② · 돈 아끼기 충격형 (2026.12 최신 0원 황금 조합)',
+      durationSec: 33,
+      title: '챗GPT 월 3만원 결제 전 필독! 2026 최신 0원 무료 AI 황금 조합',
+      targetUrl,
+      hashtags: ['#무료AI', '#챗GPT대체', '#제미나이나트북', '#클로드', '#AI꿀팁'],
+      pinnedCommentText: `2026.12 최신 0원 무료 AI 황금 조합 + 10초 AI 학습 끄기 가이드 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 지금 유료 구독 중인 AI가 있으신가요?`,
+      beats: [
+        {
+          phase: '구독료 절약',
+          centerCaption: '월 3만 원 결제 전에 멈추세요!',
+          visualCard: {
+            type: 'hook',
+            tag: '2026.12 최신 0원 공식',
+            headline: '월 3만 원 AI 결제, 아직 이릅니다!',
+            sub: '카드 없이 쓰는 0원 무료 황금 조합',
+          },
+          narration: '매달 3만 원씩 AI 구독료 내고 계신가요? 결제 전에 2026년 최신 0원 황금 조합부터 꼭 써보세요!',
+        },
+        {
+          phase: '단독 사용 함정',
+          centerCaption: '1개만 쓰면 바로 한도 초과',
+          visualCard: {
+            type: 'metrics',
+            tag: '왜 꼭 조합해야 할까?',
+            heroNumber: '월 0원',
+            subtitle: '무료 AI 1개 = 일일 한도 + 성능 편차',
+            items: [
+              'Perplexity 무료: Pro 검색 하루 3회 제한',
+              '단일 챗봇 의존: 긴 PDF에서 환각 급증',
+              '역할 분업 조합: 유료 못지않은 실전 효율!',
+            ],
+          },
+          narration: '무료 AI 하나만 쓰면 금방 한도에 걸리고, Perplexity 무료도 Pro 검색이 하루 3회뿐입니다. 역할별로 나눠 쓰는 게 핵심이죠.',
+        },
+        {
+          phase: '3단계 황금 조합',
+          centerCaption: '최신 무료 AI 3대장 분업',
+          visualCard: {
+            type: 'checklist',
+            tag: '2026.12 검증 0원 레시피',
+            title: '역할별 무료 AI 황금 조합',
+            steps: [
+              { tool: 'Gemini 무료 · ChatGPT Search', role: '실시간 구글 웹 검색 · 유튜브 · 긴 문서' },
+              { tool: 'Gemini Notebook (구 NotebookLM)', role: 'PDF · 녹취록 50개 환각 없는 근거 정리' },
+              { tool: 'Claude + ChatGPT 무료 교차', role: '자연스러운 한국어 보고서 · 정밀 코딩' },
+            ],
+          },
+          narration: '실시간 검색과 긴 문서는 Gemini 무료, PDF와 녹취록은 Gemini Notebook, 보고서와 코딩은 Claude와 ChatGPT를 번갈아 쓰세요!',
+        },
+        {
+          phase: '보안 마무리',
+          centerCaption: '기밀 문서는 내 PC 로컬 AI!',
+          visualCard: {
+            type: 'verdict',
+            tag: '하이브리드 완성',
+            headline: '공개 작업은 0원 조합 · 기밀은 로컬 AI',
+            sub: '설정에서 10초 AI 학습 끄기까지 필수 적용',
+          },
+          narration: '여기에 유출되면 안 되는 기밀 문서만 내 PC 로컬 AI로 돌리면, 월 0원으로 완벽한 작업 환경이 완성됩니다.',
+        },
+        {
+          phase: '무료 가이드 확인',
+          centerCaption: '10초 학습 끄기 & PC 진단',
+          visualCard: {
+            type: 'verdict',
+            tag: '무료 가이드 바로가기',
+            headline: '0원 조합 + 10초 학습 끄기 가이드',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '서비스별 10초 학습 끄기 방법과 내 PC 로컬 AI 진단은 프로필과 관련 영상에서 바로 확인하세요! 지금 유료 구독 중이신가요?',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: 'guide-chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review-en',
+    lang: 'en',
+    archetype: 'Formula 2 · Cost Shock ($0 Golden Combo 2026)',
+    durationSec: 32,
+    title: 'Stop Paying $20/mo for AI? The Real Dec 2026 $0 Free Combo',
+    targetUrl,
+    hashtags: ['#FreeAI', '#GeminiNotebook', '#Claude', '#ChatGPT', '#LocalAI'],
+    pinnedCommentText: `Full $0 Cloud AI Golden Combo + 10-second AI training opt-out guide 👉 Tap our profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'SAVE $20/MO',
+        centerCaption: 'Stop Paying $20/mo Too Soon!',
+        visualCard: {
+          type: 'hook',
+          tag: 'DEC 2026 $0 BLUEPRINT',
+          headline: 'Skip the $20 AI Bill With This Combo!',
+          sub: 'Updated for Gemini Notebook & Search',
+        },
+        narration: 'Still paying twenty bucks a month for AI? Try this updated December 2026 zero-dollar combo first!',
+      },
+      {
+        phase: 'WHY COMBO',
+        centerCaption: 'Single Free AIs Hit Caps Fast',
+        visualCard: {
+          type: 'metrics',
+          tag: 'THE FREE TIER SECRET',
+          heroNumber: '$0 / MO',
+          subtitle: 'Split Tasks Across Specialized Tools',
+          items: [
+            'Perplexity Free caps Pro Search at ~3/day',
+            'Single chatbots hallucinate on giant PDFs',
+            'Role-based rotation multiplies free limits',
+          ],
+        },
+        narration: 'One free chatbot hits daily caps fast, and Perplexity Free caps Pro Search at just three a day.',
+      },
+      {
+        phase: '3-STEP COMBO',
+        centerCaption: '2026 Free AI Stack',
+        visualCard: {
+          type: 'checklist',
+          tag: 'PROVEN $0 WORKFLOW',
+          title: '3-Step Free AI Golden Combo',
+          steps: [
+            { tool: 'Gemini Free / ChatGPT Search', role: 'Fast live web research & long context' },
+            { tool: 'Gemini Notebook (ex-NotebookLM)', role: '50-PDF grounded notes, zero hallucinations' },
+            { tool: 'Claude + ChatGPT Rotation', role: 'Polished writing & coding without limits' },
+          ],
+        },
+        narration: 'Use Gemini Free for live web search, Gemini Notebook for grounded PDF study, and rotate Claude and ChatGPT for drafts.',
+      },
+      {
+        phase: 'PRIVACY BOOST',
+        centerCaption: 'Private Files Stay Local',
+        visualCard: {
+          type: 'verdict',
+          tag: 'HYBRID PERFECTION',
+          headline: 'Public Tasks Cloud · Secrets Local AI',
+          sub: 'Plus 10-Second Training Opt-Out Guide',
+        },
+        narration: 'Keep private docs offline on your own PC with local AI, and your zero-dollar setup rivals paid plans.',
+      },
+      {
+        phase: 'GRAB GUIDE',
+        centerCaption: 'Link in Profile & Video',
+        visualCard: {
+          type: 'verdict',
+          tag: '100% FREE GUIDE',
+          headline: '$0 Combo + 10s Opt-Out Steps',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'Grab the full workflow and 10-second privacy opt-out steps via our profile or related video below!',
+      },
+    ],
+  };
+}
+
+function buildAntiScamShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/guides/anti-scam-local-ai-security-guide/`;
+  if (lang === 'ko') {
+    return {
+      id: 'guide-anti-scam-local-ai-security-guide-ko',
+      lang: 'ko',
+      archetype: '공식 ③ · 손실 회피 / 보안 경고형',
+      durationSec: 31,
+      title: '구글에 Ollama 검색해 맨 위 눌렀다가 PC 털립니다',
+      targetUrl,
+      hashtags: ['#Ollama', '#LMStudio', '#로컬AI', '#보안주의', '#IT꿀팁'],
+      pinnedCommentText: `100% 검증된 공식 안전 다운로드 모음 & 내 PC 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})에서 안전하게 확인하세요!`,
+      beats: [
+        {
+          phase: '보안 경고',
+          centerCaption: '구글 맨 위 링크 누르면 PC 털립니다!',
+          visualCard: {
+            type: 'hook',
+            tag: '긴급 보안 경고',
+            headline: 'Ollama 맨 위 광고 누르지 마세요!',
+            sub: '가짜 AI 사이트 · ClickFix 악성코드 급증',
+          },
+          narration: '구글에 Ollama나 LM Studio 검색해서 맨 위 링크 눌렀다가 PC 통째로 털리는 분들 급증했습니다!',
+        },
+        {
+          phase: '사기 수법',
+          centerCaption: '스폰서 가짜 사이트의 함정',
+          visualCard: {
+            type: 'metrics',
+            tag: '초보자 노리는 2대 악성 수법',
+            heroNumber: '주의!',
+            subtitle: '공식 디자인 100% 복제한 사칭 광고',
+            items: [
+              '검색 맨 위 [스폰서] 가짜 다운로드 링크',
+              '복붙 유도하는 ClickFix 가짜 터미널 명령어',
+              '주간 1만 원대 정기결제 사기 모바일 앱',
+            ],
+          },
+          narration: '검색 맨 위 스폰서 광고로 공식 사이트를 똑같이 베낀 가짜 설치 파일과, 악성 명령어 복붙을 유도하는 ClickFix 사기 때문입니다.',
+        },
+        {
+          phase: '3초 구별법',
+          centerCaption: '안전 설치 3원칙',
+          visualCard: {
+            type: 'checklist',
+            tag: '초보자 3초 안전 방어',
+            title: '절대 안 털리는 3가지 체크',
+            steps: [
+              { tool: '공식 도메인 2곳만 기억', role: 'ollama.com · lmstudio.ai (광고 제외!)' },
+              { tool: '의심 명령어 실행 금지', role: '출처 불명 다운로드·압축해제 명령어 절대 금지' },
+              { tool: '모바일 공식 무료 앱 확인', role: 'PocketPal AI 등 검증된 오픈소스 앱 사용' },
+            ],
+          },
+          narration: '딱 3가지만 기억하세요! 광고 없는 ollama.com과 lmstudio.ai만 접속, 의심 명령어 복붙 금지, 사기 결제 앱 주의입니다.',
+        },
+        {
+          phase: '안전 다운로드',
+          centerCaption: '검증된 공식 링크 모음',
+          visualCard: {
+            type: 'verdict',
+            tag: '사기 방지 공식 방패',
+            headline: '100% 검증 공식 링크 + 3초 PC 진단',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '100% 검증된 공식 다운로드 링크와 내 PC 무료 진단은 프로필과 아래 관련 영상에서 안전하게 확인하세요!',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: 'guide-anti-scam-local-ai-security-guide-en',
+    lang: 'en',
+    archetype: 'Formula 3 · Loss Aversion / Anti-Scam Warning',
+    durationSec: 30,
+    title: 'STOP! Clicking the Top Google Result for Ollama Can Hack Your PC',
+    targetUrl,
+    hashtags: ['#Ollama', '#LMStudio', '#CyberSecurity', '#LocalAI', '#TechWarning'],
+    pinnedCommentText: `100% verified official download links + 3-second local hardware check 👉 Tap our profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'SECURITY ALERT',
+        centerCaption: 'Fake AI Ads Are Stealing PCs!',
+        visualCard: {
+          type: 'hook',
+          tag: 'SECURITY WARNING',
+          headline: 'NEVER Click Top AI Search Ads!',
+          sub: 'Fake Ollama & LM Studio Malware Alert',
+        },
+        narration: 'Stop! Searching Ollama or LM Studio and clicking the top link can infect your entire PC!',
+      },
+      {
+        phase: 'THE SCAM',
+        centerCaption: 'Clone Sites & ClickFix Malware',
+        visualCard: {
+          type: 'metrics',
+          tag: 'HOW ATTACKERS TRICK BEGINNERS',
+          heroNumber: 'WATCH OUT',
+          subtitle: 'Pixel-Perfect Clones in Sponsored Ads',
+          items: [
+            'Fake sponsored ads above real results',
+            'ClickFix pages tricking terminal pastes',
+            'Weekly-charge scam offline mobile apps',
+          ],
+        },
+        narration: 'Attackers buy top sponsored search ads hosting malware clones and fake ClickFix terminal commands.',
+      },
+      {
+        phase: '3-SECOND CHECK',
+        centerCaption: '3 Rules to Stay 100% Safe',
+        visualCard: {
+          type: 'checklist',
+          tag: '3-SECOND SAFETY SHIELD',
+          title: 'Stay Safe Installing Local AI',
+          steps: [
+            { tool: 'Verify Official Domains', role: 'Only ollama.com and lmstudio.ai' },
+            { tool: 'Zero Unknown Scripts', role: 'Never paste obfuscated download commands' },
+            { tool: 'Use Verified Free Apps', role: 'Skip weekly-subscription wrapper scams' },
+          ],
+        },
+        narration: 'Stick to three rules: only trust ollama.com and lmstudio.ai, never paste unknown scripts, and skip scam phone apps.',
+      },
+      {
+        phase: 'SAFE LINKS',
+        centerCaption: 'Verified Official Links Only',
+        visualCard: {
+          type: 'verdict',
+          tag: 'ANTI-SCAM DIRECTORY',
+          headline: 'Verified Official Links + 3s PC Scan',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'Get verified official download links and test your PC safely via our profile or related video below!',
+      },
+    ],
+  };
+}
+
+function buildKoreanLocalAiTop3Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/`;
+  if (lang === 'ko') {
+    return {
+      id: 'guide-exaone-3-5-vs-qwen-2-5-korean-multilingual-review-ko',
+      lang: 'ko',
+      archetype: '공식 ⑤ · 한국어 로컬 AI 실사용 팩트체크',
+      durationSec: 32,
+      title: '한국어 로컬 AI 3대장, 벤치마크만 믿고 깔면 망하는 이유',
+      targetUrl,
+      hashtags: ['#EXAONE', '#Qwen', '#한국어AI', '#로컬AI', '#AI추천'],
+      pinnedCommentText: `한국어 로컬 AI 상세 비교 & 내 PC 필요 VRAM 3초 확인 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 가장 자연스러웠던 로컬 모델은 무엇인가요?`,
+      beats: [
+        {
+          phase: '실사용 팩트체크',
+          centerCaption: '벤치마크 1위인데 한국어가 어색하다?',
+          visualCard: {
+            type: 'hook',
+            tag: '한국어 로컬 AI 실사용 비교',
+            headline: '벤치마크만 믿고 깔면 후회합니다!',
+            sub: '번역투 없는 진짜 한국어 1위는?',
+          },
+          narration: '글로벌 벤치마크 1위라길래 깔았는데 한국어가 번역투라 당황하셨나요? 실사용 기준 한국어 3대장을 정리했습니다!',
+        },
+        {
+          phase: '한국어 TOP 3',
+          centerCaption: 'EXAONE vs Qwen vs Gemma',
+          visualCard: {
+            type: 'podium',
+            tag: '내 PC 한국어 로컬 AI 3대장',
+            title: '실사용 목적별 TOP 3',
+            rows: [
+              { name: 'EXAONE 3.5 7.8B', desc: 'LG 개발 · 보고서·문서 번역투 최소 1위' },
+              { name: 'Qwen 2.5 / Qwen4', desc: '코딩·추론·다국어 균형 최강 만능형' },
+              { name: 'Gemma 2 / 3 경량', desc: '저사양 노트북·스마트폰 초경량 대화' },
+            ],
+          },
+          narration: '1위 LG EXAONE 3.5는 보고서와 요약에서 번역투가 가장 적고, Qwen은 코딩과 추론 밸런스 최강, Gemma는 초경량 기기용입니다.',
+        },
+        {
+          phase: '필요 사양 현실',
+          centerCaption: '8GB PC에서도 쾌적하게!',
+          visualCard: {
+            type: 'metrics',
+            tag: '내 PC 필요 메모리 기준 (Q4_K_M)',
+            heroNumber: '7~8GB',
+            subtitle: 'RTX 4060 · 맥북 16GB에서 쾌적 실행!',
+            items: [
+              'EXAONE 3.5 7.8B: 실가용 약 5.5GB 필요',
+              'Qwen 2.5 7B: 실가용 약 5.2GB 필요',
+              'Whisper Turbo 추가 시: 무료 회의 녹취 완성!',
+            ],
+          },
+          narration: '7B~8B 모델은 실가용 6GB만 있어도 RTX 4060이나 맥북 16GB에서 초고속으로 돌아갑니다.',
+        },
+        {
+          phase: '3초 무료 진단',
+          centerCaption: '내 PC 호환 모델 바로 확인',
+          visualCard: {
+            type: 'verdict',
+            tag: '설치 없음 · 무료 진단',
+            headline: '내 PC 최적 한국어 AI 3초 확인',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '내 PC에서 EXAONE과 Qwen이 몇 토큰 속도로 도는지 프로필과 관련 영상에서 바로 확인하세요! 여러분이 뽑는 1위 모델은요?',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: 'guide-exaone-3-5-vs-qwen-2-5-korean-multilingual-review-en',
+    lang: 'en',
+    archetype: 'Formula 5 · Real Multilingual Local AI Check',
+    durationSec: 31,
+    title: 'Benchmarks Lie! Best Real-World Multilingual Local AI Models',
+    targetUrl,
+    hashtags: ['#EXAONE', '#Qwen', '#LocalAI', '#LocalLLM', '#OpenWeights'],
+    pinnedCommentText: `Full multilingual local AI guide + 3s hardware test 👉 Tap our profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'REALITY CHECK',
+        centerCaption: 'Top Benchmarks Still Sound Robotic!',
+        visualCard: {
+          type: 'hook',
+          tag: 'REAL-WORLD TEST',
+          headline: 'Benchmarks Lie on Non-English AI!',
+          sub: '3 Models That Actually Sound Natural',
+        },
+        narration: 'Installed a top benchmark model only to get stiff, unnatural non-English writing? Here are the real winners.',
+      },
+      {
+        phase: 'TOP 3 MULTILINGUAL',
+        centerCaption: 'EXAONE vs Qwen vs Gemma',
+        visualCard: {
+          type: 'podium',
+          tag: 'MULTILINGUAL LOCAL TOP 3',
+          title: 'Best Consumer-PC Models',
+          rows: [
+            { name: 'EXAONE 3.5 7.8B', desc: 'LG AI · Best Korean & Bilingual Prose' },
+            { name: 'Qwen 2.5 / Qwen4', desc: 'Strongest Coding + Asian Languages' },
+            { name: 'Gemma Lightweight', desc: 'Fastest on Low-RAM Laptops & Phones' },
+          ],
+        },
+        narration: 'EXAONE 3.5 nails natural bilingual writing, Qwen dominates multilingual coding, and Gemma flies on low-memory laptops.',
+      },
+      {
+        phase: 'PC SPECS',
+        centerCaption: 'Runs Smoothly on 8GB GPU / 16GB Mac',
+        visualCard: {
+          type: 'metrics',
+          tag: 'Q4_K_M MEMORY FOOTPRINT',
+          heroNumber: '~5.5GB',
+          subtitle: 'Fits Easily on RTX 4060 & 16GB Macs',
+          items: [
+            'No cloud uploads — 100% private offline',
+            'Pair with Whisper Turbo for free transcripts',
+            'Zero monthly fees forever',
+          ],
+        },
+        narration: 'All three need under six gigabytes of usable memory, running smoothly on an RTX 4060 or 16-gig Mac.',
+      },
+      {
+        phase: 'CHECK YOUR PC',
+        centerCaption: 'Test Your Speed in 3s',
+        visualCard: {
+          type: 'verdict',
+          tag: 'FREE 3-SECOND CHECK',
+          headline: 'Check Your Exact tok/s Speed',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'See your exact speed for every model via our profile or related video below!',
+      },
+    ],
+  };
+}
+
+function buildDeviceCheckShort(device, lang) {
+  const stats = estimateDeviceModels(device);
+  const targetUrl = `${SITE_URL}/${lang}/device/${device.slug}/`;
+  const bestName = stats.bestModel ? stats.bestModel.model.name : 'Qwen 2.5 7B';
+  const bestTok = stats.bestModel ? Math.round(stats.bestModel.estTokS) : 25;
+  const wallName = stats.bottleneckModel ? stats.bottleneckModel.model.name : 'Qwen 2.5 32B';
+
+  if (lang === 'ko') {
+    const osExplain =
+      device.memoryType === 'unified-memory'
+        ? `맥 OS와 앱이 메모리를 나눠 써서 실가용은 70%인 ${stats.usable}GB뿐입니다.`
+        : device.memoryType === 'mobile-ram'
+        ? `스마트폰은 60%를 넘기면 앱이 튕겨서 실가용은 ${stats.usable}GB뿐입니다.`
+        : `윈도우가 1GB를 먼저 점유해 실제 AI 가용 메모리는 ${stats.usable}GB뿐입니다.`;
+
+    return {
+      id: `device-${device.slug}-ko`,
+      lang: 'ko',
+      archetype: '공식 ④ · 내 기기 3초 검증 시리즈',
+      durationSec: 32,
+      title: `${device.shortName}로 로컬 AI 진짜 돌아갈까? 3초 팩트체크 (${stats.grade}등급)`,
+      targetUrl,
+      hashtags: ['#로컬AI', '#AI사양', `#${device.shortName.replace(/[^a-zA-Z0-9가-힣]/g, '')}`, '#무료AI'],
+      pinnedCommentText: `내 PC·맥북·폰 점수도 3초 만에 무료 확인 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 다음으로 검증할 기기 모델명을 댓글로 남겨주세요.`,
+      beats: [
+        {
+          phase: '3초 기기 검증',
+          centerCaption: `${device.shortName} AI 가능할까?`,
+          visualCard: {
+            type: 'hook',
+            tag: `AI 등급 ${stats.grade} (${device.benchmarkScore}점)`,
+            headline: `${device.shortName} 로컬 AI 3초 검증!`,
+            sub: '진짜 안 튕기고 돌아갈까?',
+          },
+          narration: `${device.shortName}로 무료 로컬 AI, 진짜 안 튕기고 돌아갈까요? 3초 만에 팩트체크했습니다!`,
+        },
+        {
+          phase: '실가용 메모리',
+          centerCaption: `실가용 ${stats.usable}GB`,
+          visualCard: {
+            type: 'metrics',
+            tag: 'OS 안전 여유분 반영',
+            heroNumber: `${stats.usable}GB`,
+            subtitle: `표기 ${device.vramGB}GB → 실제 AI 안전 용량`,
+            items: [
+              `전체 인기 모델 ${stats.totalModels}개 중 ${stats.runnableCount}개 실행 가능!`,
+              `최적 추천: ${bestName} (약 ${bestTok} tok/s)`,
+              `한계선: ${wallName} 이상은 메모리 부족`,
+            ],
+          },
+          narration: `${osExplain} 계산해 보니 인기 모델 중 ${stats.runnableCount}개가 돌아가고, ${bestName}은 초당 약 ${bestTok}토큰으로 아주 쾌적합니다!`,
+        },
+        {
+          phase: '최적 활용법',
+          centerCaption: '로컬 + 무료 클라우드 조합',
+          visualCard: {
+            type: 'verdict',
+            tag: '가장 똑똑한 사용법',
+            headline: '기밀은 로컬 AI · 무거운 작업은 0원 조합',
+            sub: `EXAONE/Qwen 로컬 + Gemini 무료 & Gemini Notebook`,
+          },
+          narration: `반면 ${wallName}부터는 버겁습니다. 보안 문서는 내 기기 로컬 AI로, 무거운 작업은 Gemini 무료와 Gemini Notebook으로 쓰는 게 정답입니다.`,
+        },
+        {
+          phase: '내 기기 테스트',
+          centerCaption: '댓글로 기기명 남기기!',
+          visualCard: {
+            type: 'verdict',
+            tag: '설치 없음 · 서버 전송 0%',
+            headline: '내 PC·맥북·폰 3초 무료 확인',
+            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+          },
+          narration: '내 기기 점수는 프로필과 아래 관련 영상에서 바로 확인하세요! 다음으로 검증해 보고 싶은 기기 모델명을 댓글로 남겨주세요!',
+        },
+      ],
+    };
+  }
+
+  return {
+    id: `device-${device.slug}-en`,
+    lang: 'en',
+    archetype: 'Formula 4 · 3-Second Device Spec Check',
+    durationSec: 31,
+    title: `Can ${device.shortName} Actually Run Local AI? (${stats.grade} Tier Proof)`,
+    targetUrl,
+    hashtags: ['#LocalAI', '#LocalLLM', `#${device.shortName.replace(/[^a-zA-Z0-9]/g, '')}`, '#TechShorts'],
+    pinnedCommentText: `Test your own PC, Mac, or Phone in 3 seconds 👉 Tap our profile link or Related Video (${SITE_DOMAIN})! Drop your device below for our next test.`,
+    beats: [
+      {
+        phase: '3-SECOND TEST',
+        centerCaption: `${device.shortName} Local AI Test`,
+        visualCard: {
+          type: 'hook',
+          tag: `GRADE ${stats.grade} · ${device.benchmarkScore}/100`,
+          headline: `Can ${device.shortName} Run Local AI?`,
+          sub: 'Real Numbers With OS Safety Margin',
+        },
+        narration: `Can a ${device.shortName} actually run local AI smoothly? Let's check the real numbers in 3 seconds!`,
+      },
+      {
+        phase: 'USABLE MEMORY',
+        centerCaption: `${stats.usable}GB Safe Headroom`,
+        visualCard: {
+          type: 'metrics',
+          tag: 'REAL USABLE AI MEMORY',
+          heroNumber: `${stats.usable}GB`,
+          subtitle: `${stats.runnableCount} of ${stats.totalModels} Top Models Run`,
+          items: [
+            `Best Fit: ${bestName} (~${bestTok} tok/s)`,
+            `Memory Wall: ${wallName} & heavier`,
+            'Zero cloud uploads — 100% offline capable',
+          ],
+        },
+        narration: `After OS overhead, you get ${stats.usable} usable gigabytes—running ${stats.runnableCount} models, with ${bestName} flying at roughly ${bestTok} tokens per second.`,
+      },
+      {
+        phase: 'SMART SETUP',
+        centerCaption: 'Hybrid Local + $0 Cloud',
+        visualCard: {
+          type: 'verdict',
+          tag: 'BEST DAILY WORKFLOW',
+          headline: 'Private Docs Local · Heavy Tasks Free Cloud',
+          sub: 'Pair With Gemini Free & Gemini Notebook',
+        },
+        narration: `Jumping to ${wallName} hits the wall, so keep private docs offline and pair with Gemini Free and Gemini Notebook for heavy jobs.`,
+      },
+      {
+        phase: 'SCAN YOUR RIG',
+        centerCaption: 'Comment Your Device!',
+        visualCard: {
+          type: 'verdict',
+          tag: '100% BROWSER LOCAL',
+          headline: 'Check Your AI Score in 3 Seconds',
+          sub: 'Tap Profile Link or Related Video Below',
+        },
+        narration: 'Check your own score via our profile or related video below, and comment your GPU or Mac for the next test!',
       },
     ],
   };
 }
 
 function buildStarterViralPack() {
-  const findGuide = (slug) => guides.find((g) => g.slug === slug);
-  const findDevice = (slug) => devices.find((d) => d.slug === slug);
-
-  const gRtx = findGuide('rtx-4060-8gb-vs-rtx-3060-12gb-local-ai');
-  const gCloud = findGuide('chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review');
-  const gScam = findGuide('anti-scam-local-ai-security-guide');
-  const gKorean = findGuide('exaone-3-5-vs-qwen-2-5-korean-multilingual-review');
-  const dMacM4 = findDevice('macbook-air-m4-16gb');
-
+  const dMacM4 = devices.find((d) => d.slug === 'macbook-air-m4-16gb');
   const scripts = [];
   for (const lang of ['ko', 'en']) {
     scripts.push(buildDec2026RankingsShort(lang));
-    if (gRtx)
-      scripts.push(
-        buildGuideShort(
-          gRtx,
-          lang,
-          lang === 'ko'
-            ? '공식 ① 반전 스펙 대결형 (댓글 폭발 1위)'
-            : 'Formula 1 · Contrarian Hardware Rivalry'
-        )
-      );
-    if (gCloud)
-      scripts.push(
-        buildGuideShort(
-          gCloud,
-          lang,
-          lang === 'ko'
-            ? '공식 ② 돈 아끼기 충격형 ($0 황금 조합 · 저장 1위)'
-            : 'Formula 2 · Cost Shock ($0 Alternative)'
-        )
-      );
-    if (gScam)
-      scripts.push(
-        buildGuideShort(
-          gScam,
-          lang,
-          lang === 'ko'
-            ? '공식 ③ 손실 회피 · 사기 경고형 (이탈 방어 1위)'
-            : 'Formula 3 · Loss Aversion / Anti-Scam Warning'
-        )
-      );
+    scripts.push(buildRtx4060vs3060Short(lang));
+    scripts.push(buildFreeGoldenComboShort(lang));
+    scripts.push(buildAntiScamShort(lang));
     if (dMacM4) scripts.push(buildDeviceCheckShort(dMacM4, lang));
-    if (gKorean)
-      scripts.push(
-        buildGuideShort(
-          gKorean,
-          lang,
-          lang === 'ko'
-            ? '공식 ⑤ 실사용 팩트체크형 (구독 전환 1위)'
-            : 'Formula 5 · Benchmark vs Reality Check'
-        )
-      );
+    scripts.push(buildKoreanLocalAiTop3Short(lang));
   }
   return scripts;
 }
 
-function renderMarkdown(script) {
-  const lines = [
-    `# ${script.title}`,
-    '',
-    `- **ID:** \`${script.id}\``,
-    `- **공식 유형 / Formula:** ${script.archetype}`,
-    `- **목표 길이:** ~${script.durationSec}초 (1.1x 템포 · 무음 제거 점프컷)`,
-    `- **타깃 랜딩 페이지:** ${script.targetUrl}`,
-    `- **해시태그:** ${script.hashtags.join(' ')}`,
-    `- **루프 편집 팁:** ${script.loopBridgeNote}`,
-    '',
-    '## 초 단위 컷 & 나레이션 대본',
-    '',
-    '| 시간 | 구간 | 화면 중앙 대형 자막 | 화면 연출 (1.5초 전환) | TTS / 나레이션 대사 |',
-    '| --- | --- | --- | --- | --- |',
-  ];
-
-  for (const b of script.beats) {
-    lines.push(
-      `| \`${b.time}\` | ${b.phase} | **${b.centerCaption}** | ${b.visual} | "${b.narration}" |`
-    );
-  }
-
-  lines.push(
-    '',
-    '## TTS 복붙용 전체 나레이션 (원문)',
-    '',
-    '```text',
-    script.beats.map((b) => b.narration).join('\n'),
-    '```',
-    '',
-    '## 고정 댓글 & 관련 동영상 유입 문구',
-    '',
-    `> ${script.pinnedCommentText}`,
-    ''
-  );
-  return lines.join('\n');
-}
-
-/* --------------------------------------------------------------------------
-   CLI Entrypoint
-   -------------------------------------------------------------------------- */
-
 function parseArgs(argv) {
-  const opts = { device: null, guide: null, lang: 'ko', outDir: 'shorts-scripts' };
+  const opts = { device: null, lang: 'ko', outDir: 'shorts-scripts' };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--device' && argv[i + 1]) opts.device = argv[++i];
-    else if (a === '--guide' && argv[i + 1]) opts.guide = argv[++i];
     else if (a === '--lang' && argv[i + 1]) opts.lang = argv[++i] === 'en' ? 'en' : 'ko';
     else if (a === '--out' && argv[i + 1]) opts.outDir = argv[++i];
   }
@@ -661,7 +1031,6 @@ const outDirPath = path.resolve(opts.outDir);
 fs.mkdirSync(outDirPath, { recursive: true });
 
 let generated = [];
-
 if (opts.device) {
   const dev = devices.find(
     (d) =>
@@ -669,34 +1038,22 @@ if (opts.device) {
       d.shortName.toLowerCase() === opts.device.toLowerCase()
   );
   if (!dev) {
-    console.error(`Device not found: "${opts.device}". Try e.g. rtx-4060-8gb, macbook-air-m4-16gb, iphone-16-pro`);
+    console.error(`Device not found: "${opts.device}"`);
     process.exit(1);
   }
   generated = [buildDeviceCheckShort(dev, opts.lang)];
-} else if (opts.guide) {
-  const gd = guides.find((g) => g.slug.toLowerCase() === opts.guide.toLowerCase());
-  if (!gd) {
-    console.error(`Guide not found: "${opts.guide}". Available: ${guides.map((g) => g.slug).join(', ')}`);
-    process.exit(1);
-  }
-  generated = [buildGuideShort(gd, opts.lang)];
 } else {
   generated = buildStarterViralPack();
-}
-
-for (const s of generated) {
-  const mdPath = path.join(outDirPath, `${s.id}.md`);
-  fs.writeFileSync(mdPath, renderMarkdown(s), 'utf8');
 }
 
 const jsonPath = path.join(outDirPath, 'shorts-pack.json');
 fs.writeFileSync(
   jsonPath,
-  JSON.stringify({ generatedAt: new Date().toISOString(), count: generated.length, scripts: generated }, null, 2),
+  JSON.stringify({ generatedAt: new Date().toISOString(), version: 2, count: generated.length, scripts: generated }, null, 2),
   'utf8'
 );
 
-console.log(`Generated ${generated.length} viral Shorts scripts in ${outDirPath}:`);
+console.log(`Generated ${generated.length} V2 viral Shorts scripts in ${outDirPath}:`);
 for (const s of generated) {
-  console.log(`  - [${s.lang.toUpperCase()}] ${s.id}.md -> ${s.title}`);
+  console.log(`  - [${s.lang.toUpperCase()}] ${s.id} (~${s.durationSec}s) -> ${s.title}`);
 }

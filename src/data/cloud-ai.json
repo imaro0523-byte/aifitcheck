@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-08",
+  "lastSynced": "2026-12-10",
   "services": [
     {
       "id": "chatgpt",
@@ -11,17 +11,17 @@
       ],
       "bestForCategory": "all-round",
       "freeTierHighlight": {
-        "en": "Generous free access to GPT-4o mini, limited GPT-4o messages, web search, voice mode, and file uploads.",
-        "ko": "GPT-4o mini 무제한급 무료 사용 + GPT-4o 일일 무료 한도, 웹 검색, 음성 대화, 파일 분석 지원.",
-        "ja": "GPT-4o miniの無料利用に加え、GPT-4oの無料枠・Web検索・音声会話・ファイル解析に対応。",
-        "es": "Acceso gratuito generoso a GPT-4o mini, mensajes limitados de GPT-4o, búsqueda web, voz y archivos."
+        "en": "Generous free access with built-in ChatGPT Search (live web answers), voice mode, image generation, and file uploads.",
+        "ko": "실시간 웹 검색(ChatGPT Search) 기본 내장! 일상 대화·아이디어·음성 대화·이미지·파일 분석을 무료로 폭넓게 지원.",
+        "ja": "リアルタイムWeb検索（ChatGPT Search）標準搭載。日常会話・音声モード・画像・ファイル解析まで無料で幅広く対応。",
+        "es": "Acceso gratuito con búsqueda web integrada (ChatGPT Search), modo de voz, imágenes y carga de archivos."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "ChatGPT Plus ($20/mo): Higher frontier model limits, Deep Research, image generation, and Advanced Voice.",
-        "ko": "ChatGPT Plus ($20/월): 고성능 모델 넉넉한 한도, 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
-        "ja": "ChatGPT Plus（月額$20）：上位モデルの高上限、Deep Research、画像生成、高度な音声モード対応。",
-        "es": "ChatGPT Plus ($20/mes): Límites ampliados en modelos avanzados, Deep Research, imágenes y voz avanzada."
+        "en": "ChatGPT Plus ($20/mo): Higher GPT-6.2 / reasoning limits, Deep Research, image generation, and Advanced Voice.",
+        "ko": "ChatGPT Plus ($20/월): GPT-6.2 등 상위 추론 모델 넉넉한 한도, 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
+        "ja": "ChatGPT Plus（月額$20）：GPT-6.2など上位モデルの高上限、Deep Research、画像生成、高度な音声モード対応。",
+        "es": "ChatGPT Plus ($20/mes): Límites ampliados en modelos GPT-6.2, Deep Research, imágenes y voz avanzada."
       },
       "bestFor": {
         "en": [
@@ -173,17 +173,17 @@
       ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
-        "en": "Fast multimodal chat, YouTube & Google Workspace integration, and huge context via Google AI Studio.",
-        "ko": "빠른 멀티모달 대화, 유튜브·구글 드라이브 연동, AI Studio에서 초대형 컨텍스트 무료 활용 가능.",
-        "ja": "高速なマルチモーダル処理、YouTube・Googleドライブ連携、AI Studioでの長文処理が強力。",
-        "es": "Chat multimodal rápido, integración con YouTube/Drive y enorme contexto gratuito en móviles Android."
+        "en": "Native Google Search grounding, fast multimodal chat (YouTube/PDF/images), and huge context window — strongest free live-search all-rounder in 2026.",
+        "ko": "구글 실시간 검색 기본 연동 + 대용량 PDF·유튜브·이미지 멀티모달 분석 — 2026년 무료 실시간 검색·긴 문서 최강 메인 도구.",
+        "ja": "Google検索ネイティブ連携・大容量PDF/YouTube/画像解析に対応。2026年の無料リアルタイム検索・長文処理の主力ツール。",
+        "es": "Búsqueda de Google nativa, análisis multimodal (YouTube/PDF/imágenes) y enorme contexto: el líder gratuito para búsqueda en 2026."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "Google One AI Premium ($19.99/mo): Frontier Gemini Pro + 2TB Google One cloud storage + Gmail/Docs integration.",
-        "ko": "Google One AI Premium (월 $19.99): 최상위 Gemini 모델 + 구글 드라이브 2TB + Gmail/문서 직접 통합.",
-        "ja": "Google One AI プレミアム（月額$19.99相当）：最上位Gemini＋2TBクラウド容量＋Gmail/ドキュメント連携。",
-        "es": "Google One AI Premium ($19.99/mes): Gemini avanzado + 2TB de almacenamiento en la nube + Gmail/Docs."
+        "en": "Google AI Pro ($19.99/mo): Frontier Gemini 4, 2TB cloud storage, Gemini Notebook cloud compute, Google Flow (1,000 credits) & Vids.",
+        "ko": "Google AI Pro (월 $19.99 / ₩29,000): 최상위 제미나이 4 + 구글 드라이브 2TB + Gemini Notebook 고급 기능 + Google Flow(월 1,000 크레딧)·Vids.",
+        "ja": "Google AI Pro（月額$19.99相当）：最上位Gemini 4＋2TBクラウド容量＋Gemini Notebook拡張＋Google Flow/Vids。",
+        "es": "Google AI Pro ($19.99/mes): Gemini 4 avanzado + 2TB en la nube + funciones avanzadas de Gemini Notebook + Google Flow y Vids."
       },
       "bestFor": {
         "en": [
@@ -254,10 +254,10 @@
       ],
       "bestForCategory": "research",
       "freeTierHighlight": {
-        "en": "Instant real-time web answers with clickable source citations — ideal replacement for noisy search tabs.",
-        "ko": "실시간 웹 검색 결과를 출처 링크와 함께 즉시 정리 — 광고 많은 검색 대신 팩트체크 필수 무료 도구.",
-        "ja": "最新のWeb情報を出典リンク付きで即座に要約。リサーチや事実確認に最適な無料検索AI。",
-        "es": "Respuestas en tiempo real de la web con fuentes verificables: reemplazo ideal del buscador tradicional."
+        "en": "Clean inline footnote citations for quick fact-checking—note that Free tier limits Pro Searches to ~3/day, so use Gemini/ChatGPT Search for heavy daily queries.",
+        "ko": "출처 각주 링크 정리에 특화된 보조 팩트체크 도구 (※ 무료 플랜은 심층 Pro 검색 하루 약 3회 제한이 있어, 일상 검색은 Gemini·ChatGPT Search를 메인으로 두고 출처 교차 검증용으로 쓰는 것을 권장합니다).",
+        "ja": "出典リンク付きの事実確認に特化した補助ツール（※無料枠のPro検索は1日約3回制限のため、日常検索はGemini/ChatGPT Searchと併用推奨）。",
+        "es": "Citas limpias para verificar fuentes rápidas (la capa gratuita limita Pro Search a ~3/día; úsalo junto a Gemini y ChatGPT Search)."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
@@ -327,7 +327,7 @@
     },
     {
       "id": "notebooklm",
-      "name": "Google NotebookLM",
+      "name": "Gemini Notebook (구 NotebookLM)",
       "provider": "Google",
       "tiers": [
         "free-combo",
@@ -335,17 +335,17 @@
       ],
       "bestForCategory": "docs-study",
       "freeTierHighlight": {
-        "en": "100% Free grounded Q&A over up to 50 PDFs, lecture notes, YouTube links, and Audio Overview podcasts — zero hallucination outside your sources.",
-        "ko": "100% 무료! PDF·강의록·유튜브 최대 50개 소스를 기반으로 환각 없이 정확히 답변 + 음성 요약 팟캐스트 생성 (클로바노트 녹취록 정리와 궁합 최고).",
-        "ja": "完全無料で最大50件のPDF・講義ノート・YouTubeを根拠にハルシネーションを抑えて回答。音声概要ポッドキャストも作成可能。",
-        "es": "100% Gratis: analiza hasta 50 PDF, apuntes y videos de YouTube con citas exactas y genera resúmenes en audio."
+        "en": "Formerly NotebookLM (rebranded July 2026). 100% Free grounded Q&A over up to 50 PDFs, lecture notes, YouTube links, and Audio Overview podcasts—zero hallucination outside your sources.",
+        "ko": "구 NotebookLM(2026년 7월 공식 리브랜딩)! 100% 무료로 PDF·강의록·유튜브·녹취록 최대 50개 소스를 근거 기반으로 환각 없이 정리하고 음성 요약까지 생성합니다.",
+        "ja": "旧NotebookLM（2026年7月リブランド）。完全無料で最大50件のPDF・講義ノート・YouTubeを根拠にハルシネーションを抑えて回答・音声概要生成。",
+        "es": "Antes NotebookLM (renombrado en julio 2026). 100% Gratis: analiza hasta 50 PDF, apuntes y YouTube con citas exactas y resúmenes en audio."
       },
       "proPriceMonthlyUsd": null,
       "proTierHighlight": {
-        "en": "Core NotebookLM is completely free for personal Google accounts, with private source isolation by default.",
-        "ko": "개인 구글 계정으로 핵심 기능 전면 무료 제공! 업로드한 자료는 기본적으로 모델 학습에 사용하지 않습니다.",
-        "ja": "個人向けGoogleアカウントで主要機能が完全無料。アップロードした資料はデフォルトで学習に使われません。",
-        "es": "Totalmente gratis con cuenta personal de Google, y tus documentos subidos no se usan para entrenar modelos por defecto."
+        "en": "Core Gemini Notebook is completely free for personal Google accounts (Google AI Pro unlocks cloud Python data execution & higher limits).",
+        "ko": "개인 구글 계정으로 핵심 기능 전면 무료! (Google AI Pro 구독 시 클라우드 Python 데이터 분석·대용량 한도 확장 추가). 업로드 자료는 기본 학습 제외.",
+        "ja": "個人Googleアカウントで主要機能は完全無料（Google AI ProでPythonデータ解析や上限拡張が解放）。資料はデフォルトで学習除外。",
+        "es": "Funciones principales gratis con cuenta de Google (Google AI Pro añade ejecución Python en la nube y mayores límites)."
       },
       "bestFor": {
         "en": [
@@ -369,40 +369,40 @@
           "Ideal para laptops modestas y móviles"
         ]
       },
-      "officialWebUrl": "https://notebooklm.google.com",
+      "officialWebUrl": "https://notebook.google.com",
       "optOutGuide": {
         "supported": true,
         "settingPath": {
-          "en": "Protected by default — Google does not train models on your uploaded NotebookLM sources",
-          "ko": "기본 보호 적용 — 업로드한 NotebookLM 소스·질문은 기본적으로 모델 학습에 사용되지 않음",
-          "ja": "デフォルト保護 — NotebookLMにアップロードした資料はモデルの学習に使用されません",
-          "es": "Protegido por defecto — Google no entrena sus modelos con tus fuentes subidas a NotebookLM"
+          "en": "Protected by default — Google does not train models on your uploaded Gemini Notebook sources",
+          "ko": "기본 보호 적용 — 업로드한 Gemini Notebook(구 NotebookLM) 소스·질문은 기본적으로 모델 학습에 사용되지 않음",
+          "ja": "デフォルト保護 — Gemini Notebook（旧NotebookLM）にアップロードした資料は学習に使用されません",
+          "es": "Protegido por defecto — Google no entrena sus modelos con tus fuentes subidas a Gemini Notebook"
         },
         "steps": {
           "en": [
-            "No opt-out toggle required: personal sources and queries in NotebookLM are excluded from training by default.",
+            "No opt-out toggle required: personal sources and queries in Gemini Notebook are excluded from training by default.",
             "Avoid submitting optional thumbs-up/down feedback attachments if a document contains confidential data.",
-            "Delete notebooks anytime from the dashboard to permanently remove uploaded files."
+            "Delete notebooks anytime from notebook.google.com to permanently remove uploaded files."
           ],
           "ko": [
             "별도 설정 없이도 업로드한 PDF·노트·질문은 기본적으로 AI 학습에서 제외됩니다.",
             "기밀 문서 작업 시 선택형 피드백(좋아요/싫어요 신고 첨부) 전송만 피하시면 됩니다.",
-            "작업 완료 후 대시보드에서 노트북을 삭제하면 업로드 소스도 함께 제거됩니다."
+            "작업 완료 후 notebook.google.com 대시보드에서 노트북을 삭제하면 업로드 소스도 함께 제거됩니다."
           ],
           "ja": [
             "追加設定なしで、アップロードした資料や質問はAI学習から除外されています。",
             "機密資料を扱う際は、任意のフィードバック送信（問題報告添付）を行わないようにしてください。",
-            "不要になったノートブックはダッシュボードからいつでも完全削除できます。"
+            "不要になったノートブックは notebook.google.com からいつでも完全削除できます。"
           ],
           "es": [
             "No hace falta configuración extra: tus documentos y consultas quedan excluidos del entrenamiento por defecto.",
             "Evita enviar reportes de feedback manuales con fragmentos sensibles.",
-            "Elimina el cuaderno desde el panel cuando termines para borrar los archivos."
+            "Elimina el cuaderno desde notebook.google.com cuando termines para borrar los archivos."
           ]
         },
         "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
       },
-      "lastVerified": "2026-12-08"
+      "lastVerified": "2026-12-10"
     },
     {
       "id": "deepseek-web",
