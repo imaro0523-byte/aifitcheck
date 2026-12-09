@@ -1,5 +1,5 @@
 /**
- * AIFitCheck — Single Source of Truth Type Contract
+ * AISpecLab — Single Source of Truth Type Contract
  *
  * ALL agents (Antigravity, Codex, Claude Code) MUST import and strictly obey
  * every interface and union defined in this file.

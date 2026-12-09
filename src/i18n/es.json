@@ -1,15 +1,15 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — ¿Qué IA Local Puede Correr Tu PC, Mac o Móvil?",
+    "siteTitle": "AISpecLab — ¿Qué IA Local Puede Correr Tu PC, Mac o Móvil?",
     "siteDescription": "Diagnóstico 100% local en tu navegador sin subir datos: descubre qué modelos de IA local (Llama, Qwen, DeepSeek, FLUX, Whisper) corren en tu PC o Android, enlaces oficiales anti-estafa y guía Cloud AI gratis.",
     "cloudAiTitle": "Guía Cloud AI — Fórmula 100% Gratis, Planes $20/mes y Privacidad",
     "cloudAiDescription": "Descubre el combo gratuito de IA en la nube (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), comparativa Pro $20/mes, matriz Local vs Nube y cómo desactivar el entrenamiento en 10 segundos.",
     "guidesTitle": "Guías Técnicas de IA Local — Compra de GPU/RAM, LM Studio vs Ollama y Seguridad",
     "guidesDescription": "Guías prácticas y originales sobre memoria VRAM/RAM, comparativa LM Studio vs Ollama, defensa contra estafas de IA y flujos híbridos privados.",
-    "aboutTitle": "Acerca de AIFitCheck — Metodología y Fuentes Oficiales",
+    "aboutTitle": "Acerca de AISpecLab — Metodología y Fuentes Oficiales",
     "aboutDescription": "Conoce cómo calculamos márgenes seguros de VRAM/RAM, velocidad tok/s y equivalencias en la nube usando Hugging Face, LMArena, LiveBench y OpenRouter.",
     "privacyTitle": "Política de Privacidad — Escaneo 100% Local en el Navegador",
-    "privacyDescription": "AIFitCheck ejecuta la detección WebGPU, WebGL2 y el análisis de texto únicamente en tu navegador sin enviar datos de hardware a servidores.",
+    "privacyDescription": "AISpecLab ejecuta la detección WebGPU, WebGL2 y el análisis de texto únicamente en tu navegador sin enviar datos de hardware a servidores.",
     "disclaimerTitle": "Aviso Legal — Estimaciones de Rendimiento y Enlaces Oficiales",
     "disclaimerDescription": "Información importante sobre estimaciones de velocidad local, licencias open source y enlaces verificados de terceros.",
     "contactTitle": "Contacto y Reporte de Enlaces Rotos o Estafas",
@@ -30,7 +30,7 @@
     "closeMenu": "Cerrar menú"
   },
   "langBanner": {
-    "suggestion": "¿Prefieres ver AIFitCheck en español?",
+    "suggestion": "¿Prefieres ver AISpecLab en español?",
     "switchButton": "Cambiar a Español",
     "dismissButton": "Cerrar"
   },
@@ -220,7 +220,7 @@
     "guideSections": [
       {
         "heading": "Por Qué el Margen de Memoria del SO Evita Cierres",
-        "body": "El sistema operativo y la pantalla siempre consumen memoria antes de cargar un modelo. AIFitCheck resta 1.0 GB en GPUs dedicadas, usa máximo 70% en Mac Apple Silicon y 60% en smartphones para darte recomendaciones realistas que realmente funcionen."
+        "body": "El sistema operativo y la pantalla siempre consumen memoria antes de cargar un modelo. AISpecLab resta 1.0 GB en GPUs dedicadas, usa máximo 70% en Mac Apple Silicon y 60% en smartphones para darte recomendaciones realistas que realmente funcionen."
       },
       {
         "heading": "¿Laptop Económica o Android de 8GB? Aprovecha el Enfoque Híbrido",
@@ -228,13 +228,13 @@
       },
       {
         "heading": "Protégete de Estafas y Anuncios Falsos de IA",
-        "body": "Nunca descargues instaladores de IA desde enlaces patrocinados desconocidos ni pagues suscripciones semanales en apps clonadas. Todos los botones de AIFitCheck apuntan a dominios oficiales, GitHub, Hugging Face, App Store y Google Play."
+        "body": "Nunca descargues instaladores de IA desde enlaces patrocinados desconocidos ni pagues suscripciones semanales en apps clonadas. Todos los botones de AISpecLab apuntan a dominios oficiales, GitHub, Hugging Face, App Store y Google Play."
       }
     ],
     "faqTitle": "Preguntas Frecuentes (FAQ)",
     "faqs": [
       {
-        "q": "¿AIFitCheck envía datos de mi PC o celular a algún servidor?",
+        "q": "¿AISpecLab envía datos de mi PC o celular a algún servidor?",
         "a": "Nunca. Es un sitio 100% estático: la detección WebGPU/WebGL2, el análisis del texto pegado y la tarjeta PNG se procesan exclusivamente dentro de tu navegador."
       },
       {
@@ -275,7 +275,7 @@
   },
   "trustPages": {
     "about": {
-      "title": "Acerca de AIFitCheck y Metodología",
+      "title": "Acerca de AISpecLab y Metodología",
       "subtitle": "Cálculos transparentes de hardware, enlaces oficiales verificados y alternativas gratuitas para todos los bolsillos.",
       "sections": [
         {
@@ -308,7 +308,7 @@
         {
           "heading": "Arquitectura Estática sin Telemetría",
           "paragraphs": [
-            "AIFitCheck se aloja como sitio 100% estático en Cloudflare Pages sin APIs de servidor ni bases de datos de hardware. Todo el escaneo WebGPU/WebGL2 y el análisis de texto ocurren únicamente en la memoria de tu navegador.",
+            "AISpecLab se aloja como sitio 100% estático en Cloudflare Pages sin APIs de servidor ni bases de datos de hardware. Todo el escaneo WebGPU/WebGL2 y el análisis de texto ocurren únicamente en la memoria de tu navegador.",
             "Solo guardamos en localStorage/sessionStorage tu preferencia de tema claro/oscuro y si cerraste el aviso de idioma."
           ]
         },
@@ -339,7 +339,7 @@
         {
           "heading": "Marcas Registradas y Enlaces Oficiales",
           "paragraphs": [
-            "Todas las marcas mencionadas pertenecen a sus propietarios legítimos (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LM Studio, Ollama, etc.). AIFitCheck es una herramienta independiente de compatibilidad.",
+            "Todas las marcas mencionadas pertenecen a sus propietarios legítimos (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LM Studio, Ollama, etc.). AISpecLab es una herramienta independiente de compatibilidad.",
             "Aunque verificamos periódicamente los enlaces oficiales, el usuario es responsable de revisar el dominio final y respetar las licencias de cada modelo."
           ]
         }
@@ -352,7 +352,7 @@
         {
           "heading": "Cómo Contactarnos (Flujo Estático sin Rastreo)",
           "paragraphs": [
-            "Como AIFitCheck no almacena cuentas ni formularios en servidor, recibimos reportes de enlaces rotos, alertas de estafas y solicitudes de nuevos dispositivos mediante nuestro rastreador público de incidencias.",
+            "Como AISpecLab no almacena cuentas ni formularios en servidor, recibimos reportes de enlaces rotos, alertas de estafas y solicitudes de nuevos dispositivos mediante nuestro rastreador público de incidencias.",
             "Incluye el nombre del equipo o modelo, el enlace afectado y tu sistema operativo/navegador para resolverlo rápido."
           ]
         }
@@ -375,7 +375,7 @@
     "productTitle": "Herramientas",
     "trustTitle": "Confianza y Legal",
     "languagesTitle": "Idiomas",
-    "copyright": "© 2026 AIFitCheck. Toda la detección se ejecuta 100% localmente en tu navegador."
+    "copyright": "© 2026 AISpecLab. Toda la detección se ejecuta 100% localmente en tu navegador."
   },
   "guidesPage": {
     "badge": "Guías Técnicas Originales · Actualizado 2026",

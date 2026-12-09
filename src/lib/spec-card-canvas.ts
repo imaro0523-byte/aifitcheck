@@ -1,5 +1,5 @@
 /**
- * AIFitCheck — Pure Vector Spec Card Renderer (1200 × 630 PNG)
+ * AISpecLab — Pure Vector Spec Card Renderer (1200 × 630 PNG)
  *
  * Draws 100% vector shapes & text on an HTML5 2D canvas. ZERO external images,
  * fonts or network requests -> the canvas is never CORS-tainted, so
@@ -441,7 +441,7 @@ export function downloadSpecCardPng(payload: SpecCardPayload, filename?: string)
     const dataUrl = generateSpecCardDataUrl(payload);
     if (!dataUrl || !dataUrl.startsWith('data:image/png')) return false;
 
-    const name = filename && filename.trim() ? filename.trim() : `aifitcheck-${slugify(payload.deviceName)}.png`;
+    const name = filename && filename.trim() ? filename.trim() : `aispeclab-${slugify(payload.deviceName)}.png`;
     const link = document.createElement('a');
     link.href = dataUrl;
     link.download = name.toLowerCase().endsWith('.png') ? name : `${name}.png`;

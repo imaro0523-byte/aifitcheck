@@ -21,7 +21,7 @@ const BANNER_COPY: Record<
   { message: string; button: string; dismiss: string }
 > = {
   en: {
-    message: 'Prefer viewing AIFitCheck in English?',
+    message: 'Prefer viewing AISpecLab in English?',
     button: 'Switch to English',
     dismiss: 'Dismiss language suggestion',
   },
@@ -36,37 +36,37 @@ const BANNER_COPY: Record<
     dismiss: '言語バナーを閉じる',
   },
   es: {
-    message: '¿Prefieres ver AIFitCheck en español según tu región?',
+    message: '¿Prefieres ver AISpecLab en español según tu región?',
     button: 'Cambiar a Español',
     dismiss: 'Cerrar sugerencia de idioma',
   },
   hi: {
-    message: 'क्या आप अपने क्षेत्र के अनुसार AIFitCheck को हिन्दी में देखना चाहते हैं?',
+    message: 'क्या आप अपने क्षेत्र के अनुसार AISpecLab को हिन्दी में देखना चाहते हैं?',
     button: 'हिन्दी में देखें',
     dismiss: 'भाषा सुझाव बंद करें',
   },
   ar: {
-    message: 'هل تفضّل عرض AIFitCheck باللغة العربية حسب منطقتك؟',
+    message: 'هل تفضّل عرض AISpecLab باللغة العربية حسب منطقتك؟',
     button: 'التبديل إلى العربية',
     dismiss: 'إغلاق اقتراح اللغة',
   },
   fr: {
-    message: 'Souhaitez-vous afficher AIFitCheck en français selon votre région ?',
+    message: 'Souhaitez-vous afficher AISpecLab en français selon votre région ?',
     button: 'Passer en Français',
     dismiss: 'Fermer la suggestion de langue',
   },
   de: {
-    message: 'Möchten Sie AIFitCheck passend zu Ihrer Region auf Deutsch anzeigen?',
+    message: 'Möchten Sie AISpecLab passend zu Ihrer Region auf Deutsch anzeigen?',
     button: 'Auf Deutsch wechseln',
     dismiss: 'Sprachhinweis schließen',
   },
   pt: {
-    message: 'Prefere visualizar o AIFitCheck em português para sua região?',
+    message: 'Prefere visualizar o AISpecLab em português para sua região?',
     button: 'Mudar para Português',
     dismiss: 'Fechar sugestão de idioma',
   },
   it: {
-    message: 'Preferisci visualizzare AIFitCheck in italiano per la tua regione?',
+    message: 'Preferisci visualizzare AISpecLab in italiano per la tua regione?',
     button: 'Passa a Italiano',
     dismiss: 'Chiudi suggerimento lingua',
   },

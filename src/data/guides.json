@@ -1618,10 +1618,10 @@
         },
         "paragraphs": {
           "en": [
-            "Searching \"Offline AI\" on mobile app stores returns dozens of copycat wrapper apps demanding $9.99/week subscriptions just to repackage free open-source llama.cpp models. Stick exclusively to verified free open-source apps like PocketPal AI, MLC Chat, or Draw Things via official store links inside AIFitCheck."
+            "Searching \"Offline AI\" on mobile app stores returns dozens of copycat wrapper apps demanding $9.99/week subscriptions just to repackage free open-source llama.cpp models. Stick exclusively to verified free open-source apps like PocketPal AI, MLC Chat, or Draw Things via official store links inside AISpecLab."
           ],
           "ko": [
-            "앱스토어·구글 플레이에 \"오프라인 AI\"를 검색하면 무료 오픈소스 llama.cpp에 껍데기만 씌워 주당 1만 원대 자동 결제를 유도하는 스캠 앱이 수십 개 뜹니다. 반드시 AIFitCheck의 검증된 공식 링크(PocketPal AI, MLC Chat, Draw Things)로만 설치하세요."
+            "앱스토어·구글 플레이에 \"오프라인 AI\"를 검색하면 무료 오픈소스 llama.cpp에 껍데기만 씌워 주당 1만 원대 자동 결제를 유도하는 스캠 앱이 수십 개 뜹니다. 반드시 AISpecLab의 검증된 공식 링크(PocketPal AI, MLC Chat, Draw Things)로만 설치하세요."
           ]
         }
       }
@@ -1823,7 +1823,7 @@
             "Whether you choose Free or $20 Pro, default consumer accounts on ChatGPT, Claude, Gemini, and Perplexity often opt your chats into future model training. Visit our dedicated Cloud AI Guide to follow the exact 10-second opt-out toggle path for every service — and keep truly confidential contracts strictly on Local AI."
           ],
           "ko": [
-            "무료 플랜이든 월 $20 유료 플랜이든 개인 계정은 기본적으로 대화 내용이 모델 개선 학습에 활용되도록 켜져 있는 경우가 많습니다. AIFitCheck의 [클라우드 AI 가이드] 페이지에 정리된 서비스별 10초 학습 끄기(Opt-Out) 경로를 먼저 적용하시고, 대외비 문서는 반드시 로컬 AI로 처리하세요."
+            "무료 플랜이든 월 $20 유료 플랜이든 개인 계정은 기본적으로 대화 내용이 모델 개선 학습에 활용되도록 켜져 있는 경우가 많습니다. AISpecLab의 [클라우드 AI 가이드] 페이지에 정리된 서비스별 10초 학습 끄기(Opt-Out) 경로를 먼저 적용하시고, 대외비 문서는 반드시 로컬 AI로 처리하세요."
           ]
         }
       }
@@ -2294,17 +2294,17 @@
     "sections": [
       {
         "heading": {
-          "en": "1. Why AIFitCheck Built an Anti-ClickFix Deep Scan Standard",
-          "ko": "1. AIFitCheck가 Anti-ClickFix 투명 읽기 전용 원칙을 고수하는 이유"
+          "en": "1. Why AISpecLab Built an Anti-ClickFix Deep Scan Standard",
+          "ko": "1. AISpecLab이 Anti-ClickFix 투명 읽기 전용 원칙을 고수하는 이유"
         },
         "paragraphs": {
           "en": [
             "ClickFix has become one of the fastest-growing social-engineering attacks against Windows users, tricking visitors into pasting obfuscated downloaders into PowerShell or Win+R. Any trustworthy developer tool should make every character of a command auditable in 3 seconds.",
-            "AIFitCheck’s optional Deep Scan command contains zero network calls (`curl`/`iwr`/`iex`), zero file writes, and zero Base64 — it purely queries local `nvidia-smi`, 64-bit Registry VRAM, and RAM and copies plain text to your clipboard so you can inspect every word before pasting it locally."
+            "AISpecLab’s optional Deep Scan command contains zero network calls (`curl`/`iwr`/`iex`), zero file writes, and zero Base64 — it purely queries local `nvidia-smi`, 64-bit Registry VRAM, and RAM and copies plain text to your clipboard so you can inspect every word before pasting it locally."
           ],
           "ko": [
             "최근 Windows 사용자를 노리는 ClickFix 공격은 \"보안 확인\" 또는 \"드라이버 점검\"을 빙자해 PowerShell에 난독화된 원격 실행 스크립트(`iwr ... | iex`)를 붙여넣게 만듭니다.",
-            "AIFitCheck의 선택형 딥스캔 명령어는 단 1개의 네트워크 호출이나 파일 다운로드·Base64 없이 로컬 `nvidia-smi`와 64비트 레지스트리 VRAM만 읽어 클립보드에 복사하므로, 사용자가 붙여넣기 전에 내용을 눈으로 직접 확인하고 100% 안심하고 사용할 수 있습니다."
+            "AISpecLab의 선택형 딥스캔 명령어는 단 1개의 네트워크 호출이나 파일 다운로드·Base64 없이 로컬 `nvidia-smi`와 64비트 레지스트리 VRAM만 읽어 클립보드에 복사하므로, 사용자가 붙여넣기 전에 내용을 눈으로 직접 확인하고 100% 안심하고 사용할 수 있습니다."
           ]
         }
       }

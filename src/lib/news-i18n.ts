@@ -135,7 +135,7 @@ const KO_NEWS: NewsUiCopy = {
   scannerBannerSubtitle: '서버 전송 0% 브라우저 WebGPU 진단으로 3초 만에 확인해 보세요.',
   scannerBannerCta: '내 PC 3초 무료 진단 →',
   editorialNote:
-    '모든 데일리 브리핑은 공개된 공식 발표·커뮤니티 화제를 바탕으로 AIFitCheck가 독자적으로 요약·재구성한 편집 콘텐츠이며, 원문 기사나 영상 대본을 그대로 복제하지 않습니다.',
+    '모든 데일리 브리핑은 공개된 공식 발표·커뮤니티 화제를 바탕으로 AISpecLab이 독자적으로 요약·재구성한 편집 콘텐츠이며, 원문 기사나 영상 대본을 그대로 복제하지 않습니다.',
 };
 
 const JA_NEWS: NewsUiCopy = {

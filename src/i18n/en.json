@@ -1,19 +1,19 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — Can Your PC, Mac or Phone Run Local AI?",
+    "siteTitle": "AISpecLab — Can Your PC, Mac or Phone Run Local AI?",
     "siteDescription": "Free 100% local browser hardware check for Local AI models (Llama, Qwen, DeepSeek, FLUX, Whisper) with realistic VRAM margins, anti-scam official links, and Cloud AI guides.",
     "cloudAiTitle": "Cloud AI Guide — Free Tier Golden Combo, $20 Pro & Privacy Opt-Out",
     "cloudAiDescription": "Compare the best 100% Free Cloud AI combo (Gemini Free, Gemini Notebook, ChatGPT Search, Claude), $20/mo Pro plans, Local vs Cloud matrix, and 10-second AI training opt-out steps.",
     "guidesTitle": "Local AI Deep-Dive Guides — VRAM Buying, LM Studio vs Ollama & Security",
     "guidesDescription": "Practical, original engineering guides for running Local AI safely: VRAM/RAM sizing, LM Studio vs Ollama comparison, avoiding fake malware ads, and hybrid privacy workflows.",
-    "aboutTitle": "About AIFitCheck — Methodology & Authoritative Sources",
-    "aboutDescription": "Learn how AIFitCheck calculates safe OS VRAM margins, tok/s speeds, and Cloud AI intelligence equivalents using Hugging Face, LMArena, LiveBench, and OpenRouter.",
+    "aboutTitle": "About AISpecLab — Methodology & Authoritative Sources",
+    "aboutDescription": "Learn how AISpecLab calculates safe OS VRAM margins, tok/s speeds, and Cloud AI intelligence equivalents using Hugging Face, LMArena, LiveBench, and OpenRouter.",
     "privacyTitle": "Privacy Policy — 100% Local Browser Scan Guarantee",
-    "privacyDescription": "AIFitCheck executes all WebGPU, WebGL2, and deep-scan parsing strictly inside your browser with zero hardware telemetry uploads.",
+    "privacyDescription": "AISpecLab executes all WebGPU, WebGL2, and deep-scan parsing strictly inside your browser with zero hardware telemetry uploads.",
     "disclaimerTitle": "Disclaimer — Hardware Estimates & Official Third-Party Links",
     "disclaimerDescription": "Important disclosures about local AI speed estimates, open-source licenses, and third-party official links.",
     "contactTitle": "Contact & Anti-Scam Link Reporting",
-    "contactDescription": "Report broken official links, fake AI malware ads, or suggest new hardware and models for AIFitCheck."
+    "contactDescription": "Report broken official links, fake AI malware ads, or suggest new hardware and models for AISpecLab."
   },
   "nav": {
     "home": "AI Spec Check",
@@ -30,7 +30,7 @@
     "closeMenu": "Close menu"
   },
   "langBanner": {
-    "suggestion": "Prefer viewing AIFitCheck in English?",
+    "suggestion": "Prefer viewing AISpecLab in English?",
     "switchButton": "Switch to English",
     "dismissButton": "Dismiss"
   },
@@ -220,29 +220,29 @@
     "guideSections": [
       {
         "heading": "Why Raw VRAM Numbers Mislead Beginners",
-        "body": "Operating systems, display compositors, and browser tabs always reserve memory before an AI model loads. AIFitCheck applies strict safety margins — subtracting 1.0 GB from discrete Windows/Linux VRAM, capping Apple Silicon Unified Memory at 70%, and capping smartphone RAM at 60% — so recommended models actually run without crashing."
+        "body": "Operating systems, display compositors, and browser tabs always reserve memory before an AI model loads. AISpecLab applies strict safety margins — subtracting 1.0 GB from discrete Windows/Linux VRAM, capping Apple Silicon Unified Memory at 70%, and capping smartphone RAM at 60% — so recommended models actually run without crashing."
       },
       {
         "heading": "Hybrid GPU + System RAM Offloading Explained",
-        "body": "When a Q4_K_M model slightly exceeds your GPU VRAM (up to 40%) while your PC has ample system RAM, modern runtimes like llama.cpp, LM Studio, and Ollama split remaining layers onto CPU RAM. AIFitCheck flags these accurately as 'Partial GPU Offload' rather than blocking you outright."
+        "body": "When a Q4_K_M model slightly exceeds your GPU VRAM (up to 40%) while your PC has ample system RAM, modern runtimes like llama.cpp, LM Studio, and Ollama split remaining layers onto CPU RAM. AISpecLab flags these accurately as 'Partial GPU Offload' rather than blocking you outright."
       },
       {
         "heading": "Staying Safe From Fake Local AI Ads & Scam Apps",
-        "body": "Attackers routinely clone popular open-source tools like LM Studio and Ollama in sponsored search ads and publish $9.99/week wrapper scams on mobile stores. Every link inside AIFitCheck is verified against official developer domains, GitHub repositories, Hugging Face pages, and official app stores."
+        "body": "Attackers routinely clone popular open-source tools like LM Studio and Ollama in sponsored search ads and publish $9.99/week wrapper scams on mobile stores. Every link inside AISpecLab is verified against official developer domains, GitHub repositories, Hugging Face pages, and official app stores."
       }
     ],
     "faqTitle": "Frequently Asked Questions",
     "faqs": [
       {
-        "q": "Does AIFitCheck upload my hardware specs or deep-scan text to any server?",
-        "a": "Never. AIFitCheck is a 100% static website. WebGPU probing, WebGL2 fallback, deep-scan text parsing, and PNG spec card rendering execute purely inside your browser's local memory."
+        "q": "Does AISpecLab upload my hardware specs or deep-scan text to any server?",
+        "a": "Never. AISpecLab is a 100% static website. WebGPU probing, WebGL2 fallback, deep-scan text parsing, and PNG spec card rendering execute purely inside your browser's local memory."
       },
       {
         "q": "Why did my gaming laptop show Intel UHD or AMD Radeon instead of my NVIDIA RTX GPU?",
         "a": "Windows power-saving automatically routes web browsers to integrated graphics. Click 'Option B: Zero-Install Safe Deep Scan' in the amber banner to check Task Manager or paste read-only nvidia-smi output locally."
       },
       {
-        "q": "Why does AIFitCheck recommend Q4_K_M quantization as the default floor?",
+        "q": "Why does AISpecLab recommend Q4_K_M quantization as the default floor?",
         "a": "Lower 2-bit or 3-bit quantizations shrink memory usage at the cost of severe hallucinations and broken code. Q4_K_M preserves ~97%+ of original FP16 model intelligence while cutting memory needs nearly in half."
       },
       {
@@ -275,14 +275,14 @@
   },
   "trustPages": {
     "about": {
-      "title": "About AIFitCheck & Scoring Methodology",
+      "title": "About AISpecLab & Scoring Methodology",
       "subtitle": "Transparent, engineering-grounded hardware math built to save users from failed downloads, malware ads, and unnecessary subscriptions.",
       "sections": [
         {
           "heading": "Our Mission",
           "paragraphs": [
             "Local AI has matured rapidly, yet everyday PC, Mac, and smartphone owners still face confusing jargon (VRAM vs unified memory, GGUF quants, CUDA vs Metal), broken downloads, and dangerous malware clones masquerading as AI installers.",
-            "AIFitCheck bridges that gap with a 100% private, browser-local diagnostic tool paired with realistic hardware margins, Cloud AI intelligence equivalents, and an honest Free Cloud AI fallback for low-spec devices."
+            "AISpecLab bridges that gap with a 100% private, browser-local diagnostic tool paired with realistic hardware margins, Cloud AI intelligence equivalents, and an honest Free Cloud AI fallback for low-spec devices."
           ]
         },
         {
@@ -308,7 +308,7 @@
         {
           "heading": "Zero Hardware Telemetry Architecture",
           "paragraphs": [
-            "AIFitCheck is deployed as a 100% static site on Cloudflare Pages with zero backend API endpoints and zero hardware databases. WebGPU adapter discovery, compute shader benchmarking, WebGL2 fallback, and deep-scan text parsing execute exclusively inside client-side JavaScript memory.",
+            "AISpecLab is deployed as a 100% static site on Cloudflare Pages with zero backend API endpoints and zero hardware databases. WebGPU adapter discovery, compute shader benchmarking, WebGL2 fallback, and deep-scan text parsing execute exclusively inside client-side JavaScript memory.",
             "Optional theme preferences (light/dark) and language banner dismissal are stored strictly in your browser's localStorage/sessionStorage and are never transmitted to any server."
           ]
         },
@@ -321,7 +321,7 @@
         {
           "heading": "Advertising & Third-Party Links",
           "paragraphs": [
-            "To keep AIFitCheck 100% free, we reserve fixed-height ad slots (Google AdSense) which may set standard advertising cookies subject to your regional consent preferences. External official download links lead directly to third-party sites governed by their own privacy policies."
+            "To keep AISpecLab 100% free, we reserve fixed-height ad slots (Google AdSense) which may set standard advertising cookies subject to your regional consent preferences. External official download links lead directly to third-party sites governed by their own privacy policies."
           ]
         }
       ]
@@ -339,7 +339,7 @@
         {
           "heading": "Third-Party Trademarks & Official Links",
           "paragraphs": [
-            "All product names, logos, and trademarks (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LG AI Research, LM Studio, Ollama, etc.) belong to their respective owners. AIFitCheck is an independent educational compatibility tool and is not affiliated with these vendors.",
+            "All product names, logos, and trademarks (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LG AI Research, LM Studio, Ollama, etc.) belong to their respective owners. AISpecLab is an independent educational compatibility tool and is not affiliated with these vendors.",
             "While we regularly verify every official download URL against fake ad clones, users remain responsible for confirming URLs and complying with each AI model's license terms before downloading or commercializing outputs."
           ]
         }
@@ -352,7 +352,7 @@
         {
           "heading": "How to Reach Us (Zero-Tracking Static Workflow)",
           "paragraphs": [
-            "Because AIFitCheck runs as a privacy-first static site without user accounts or server forms, we accept bug reports, new GPU/model requests, and scam URL alerts via our public issue tracker.",
+            "Because AISpecLab runs as a privacy-first static site without user accounts or server forms, we accept bug reports, new GPU/model requests, and scam URL alerts via our public issue tracker.",
             "Please include the exact device or model name, the broken or suspicious URL, and your OS/browser version so we can verify and patch our catalog quickly."
           ]
         }
@@ -375,7 +375,7 @@
     "productTitle": "Tools",
     "trustTitle": "Trust & Legal",
     "languagesTitle": "Languages",
-    "copyright": "© 2026 AIFitCheck. All hardware checks run 100% locally in your browser."
+    "copyright": "© 2026 AISpecLab. All hardware checks run 100% locally in your browser."
   },
   "guidesPage": {
     "badge": "Original Technical Guides · Updated for 2026",

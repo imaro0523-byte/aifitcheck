@@ -1,5 +1,5 @@
 /**
- * AIFitCheck — 3-Layer Browser Hardware Detector
+ * AISpecLab — 3-Layer Browser Hardware Detector
  *
  * Layer 1: WebGPU dual-adapter auto-wake (high-performance + low-power) with a
  *          ~1.6s WGSL compute-shader FMA benchmark (hard 2500ms timeout).

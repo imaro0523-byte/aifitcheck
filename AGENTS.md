@@ -5,9 +5,9 @@
 ---
 
 ## 1. Project Identity
-- **Brand:** `AIFitCheck` — Privacy-first, 100% local-browser Local AI & Cloud AI hardware compatibility platform.
+- **Brand:** `AISpecLab` — Privacy-first, 100% local-browser Local AI & Cloud AI hardware compatibility platform.
 - **Supported Locales (10):** `en` (Global Default), `ko` (Korean), `ja` (Japanese), `es` (Spanish), `hi` (Hindi), `ar` (Arabic, RTL `dir="rtl"`), `fr` (French), `de` (German), `pt` (Portuguese), `it` (Italian).
-- **Single Site URL Source:** Always import `SITE_URL` from `src/lib/site-config.ts` (`process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'`). **NEVER hardcode domains** anywhere else.
+- **Single Site URL Source:** Always import `SITE_URL` from `src/lib/site-config.ts` (`process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com'`). **NEVER hardcode domains** anywhere else.
 
 ---
 

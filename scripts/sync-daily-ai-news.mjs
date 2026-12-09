@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AIFitCheck — Daily AI News & Real-User Community Briefing Auto-Collector
+ * AISpecLab — Daily AI News & Real-User Community Briefing Auto-Collector
  *
  * Collects live public AI headlines & developer discussions daily from:
  *   1. Google News Korea AI RSS (국내 AI·로컬AI·클라우드 모델 소식)
@@ -30,7 +30,7 @@ const DEVICES_PATH = path.resolve(ROOT, 'src/data/devices.json');
 const MODELS_PATH = path.resolve(ROOT, 'src/data/local-models.json');
 const REPORT_PATH = path.resolve(ROOT, 'daily-news-report.md');
 
-const UA = 'AIFitCheckDailyNewsBot/1.0 (+https://aifitcheck.pages.dev)';
+const UA = 'AISpecLabDailyNewsBot/1.0 (+https://aispeclab.com)';
 const VALID_CATEGORIES = new Set([
   'local-ai',
   'cloud-ai',
@@ -293,7 +293,7 @@ async function synthesizeWithGemini({ dateStr, issueNumber, collected, sourcesTr
     .map((it, idx) => `${idx + 1}. [${it.source}] ${it.title} | URL: ${it.url}`)
     .join('\n');
 
-  const prompt = `You are the lead editor of AIFitCheck (a privacy-first Local AI & Cloud AI hardware compatibility platform).
+  const prompt = `You are the lead editor of AISpecLab (a privacy-first Local AI & Cloud AI hardware compatibility platform).
 Write Issue #${issueNumber} (${dateStr}) of our Daily AI Briefing newsletter based ONLY on the real headlines collected today below.
 
 STRICT COPYRIGHT & QUALITY RULES:
@@ -400,10 +400,10 @@ function buildFallbackIssue({ dateStr, issueNumber, collected, sourcesTracked })
       es: 'La comunidad debate la velocidad real y el ahorro frente a los benchmarks teóricos.',
     },
     hardwareTakeaway: {
-      en: 'Check your own GPU/Mac/Phone usable memory in AIFitCheck before downloading large weights or paying for new subscriptions.',
-      ko: '새 모델 설치나 유료 구독 전에 AIFitCheck에서 내 PC·맥북·스마트폰의 안전 가용 메모리를 먼저 3초 진단해 보세요.',
-      ja: '導入や課金の前に、AIFitCheckで自分のPC・Macの実効メモリを3秒チェックしましょう。',
-      es: 'Verifica tu memoria útil en AIFitCheck antes de descargar modelos pesados o pagar suscripciones.',
+      en: 'Check your own GPU/Mac/Phone usable memory in AISpecLab before downloading large weights or paying for new subscriptions.',
+      ko: '새 모델 설치나 유료 구독 전에 AISpecLab에서 내 PC·맥북·스마트폰의 안전 가용 메모리를 먼저 3초 진단해 보세요.',
+      ja: '導入や課金の前に、AISpecLabで自分のPC・Macの実効メモリを3秒チェックしましょう。',
+      es: 'Verifica tu memoria útil en AISpecLab antes de descargar modelos pesados o pagar suscripciones.',
     },
     sourceName: item.source,
     sourceUrl: item.url,

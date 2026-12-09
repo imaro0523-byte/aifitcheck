@@ -1,9 +1,9 @@
 import type { Locale } from '@/types/schema';
 
-export const SITE_NAME = 'AIFitCheck';
+export const SITE_NAME = 'AISpecLab';
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com'
 ).replace(/\/+$/, '');
 
 export const REPORT_ISSUE_BASE_URL =

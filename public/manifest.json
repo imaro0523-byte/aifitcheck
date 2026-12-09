@@ -1,6 +1,6 @@
 {
-  "name": "AIFitCheck — Local & Cloud AI Hardware Compatibility Checker",
-  "short_name": "AIFitCheck",
+  "name": "AISpecLab — Local & Cloud AI Hardware Compatibility Checker",
+  "short_name": "AISpecLab",
   "description": "Privacy-first browser hardware checker for Local AI models and Cloud AI guides. 100% local scan, zero server upload.",
   "start_url": "/en/",
   "scope": "/",

@@ -1,15 +1,15 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — Welche lokale KI läuft auf Ihrem PC, Mac oder Smartphone?",
+    "siteTitle": "AISpecLab — Welche lokale KI läuft auf Ihrem PC, Mac oder Smartphone?",
     "siteDescription": "100 % lokaler Browser-Hardware-Check (kein Server-Upload): Prüfen Sie Llama, Qwen, DeepSeek, FLUX & Whisper mit realistischen VRAM-Reserven, sicheren offiziellen Links und kostenlosem Cloud-KI-Guide.",
     "cloudAiTitle": "Cloud-KI-Guide — Kostenlose Kombi, 20-$-Pro-Vergleich & Datenschutz Opt-Out",
     "cloudAiDescription": "Die beste kostenlose Cloud-KI-Kombination (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), 20-$/Monat-Vergleich, Lokal-vs-Cloud-Matrix und 10-Sekunden-Opt-Out.",
     "guidesTitle": "Lokale KI-Ratgeber — VRAM/RAM-Kaufberatung, LM Studio vs. Ollama & Sicherheit",
     "guidesDescription": "Fundierte Praxis-Ratgeber zu GPU-Speicher, LM Studio vs. Ollama, Schutz vor gefälschten KI-Anzeigen und DSGVO-freundlichen Hybrid-Workflows.",
-    "aboutTitle": "Über AIFitCheck — Methodik & vertrauenswürdige Quellen",
-    "aboutDescription": "So berechnet AIFitCheck sichere OS-Speicherreserven, tok/s-Werte und Cloud-KI-Äquivalente anhand von Hugging Face, LMArena, LiveBench und OpenRouter.",
+    "aboutTitle": "Über AISpecLab — Methodik & vertrauenswürdige Quellen",
+    "aboutDescription": "So berechnet AISpecLab sichere OS-Speicherreserven, tok/s-Werte und Cloud-KI-Äquivalente anhand von Hugging Face, LMArena, LiveBench und OpenRouter.",
     "privacyTitle": "Datenschutz — 100 % lokaler Browser-Scan garantiert",
-    "privacyDescription": "AIFitCheck führt WebGPU, WebGL2 und Deep-Scan-Auswertung ausschließlich lokal im Browser aus — ohne Hardware-Upload.",
+    "privacyDescription": "AISpecLab führt WebGPU, WebGL2 und Deep-Scan-Auswertung ausschließlich lokal im Browser aus — ohne Hardware-Upload.",
     "disclaimerTitle": "Haftungsausschluss — Schätzwerte & offizielle Drittanbieter-Links",
     "disclaimerDescription": "Hinweise zu Leistungsschätzungen, Open-Source-Lizenzen und verifizierten offiziellen Download-Links.",
     "contactTitle": "Kontakt & Meldung gefälschter Werbung oder defekter Links",
@@ -30,7 +30,7 @@
     "closeMenu": "Menü schließen"
   },
   "langBanner": {
-    "suggestion": "Möchten Sie AIFitCheck auf Deutsch anzeigen?",
+    "suggestion": "Möchten Sie AISpecLab auf Deutsch anzeigen?",
     "switchButton": "Auf Deutsch wechseln",
     "dismissButton": "Schließen"
   },
@@ -220,7 +220,7 @@
     "guideSections": [
       {
         "heading": "Warum reine VRAM-Angaben oft täuschen",
-        "body": "Betriebssystem und Browser belegen stets Speicher. AIFitCheck zieht 1 GB von dediziertem VRAM ab und kalkuliert 70 % auf Apple Silicon sowie 60 % auf Smartphones."
+        "body": "Betriebssystem und Browser belegen stets Speicher. AISpecLab zieht 1 GB von dediziertem VRAM ab und kalkuliert 70 % auf Apple Silicon sowie 60 % auf Smartphones."
       },
       {
         "heading": "Hybrides GPU + RAM Offloading verstehen",
@@ -228,13 +228,13 @@
       },
       {
         "heading": "Schutz vor gefälschten KI-Anzeigen & Malware",
-        "body": "Alle Download-Links auf AIFitCheck führen ausschließlich zu offiziellen Entwickler-Domains, GitHub, Hugging Face sowie App Store und Google Play."
+        "body": "Alle Download-Links auf AISpecLab führen ausschließlich zu offiziellen Entwickler-Domains, GitHub, Hugging Face sowie App Store und Google Play."
       }
     ],
     "faqTitle": "Häufig gestellte Fragen (FAQ)",
     "faqs": [
       {
-        "q": "Überträgt AIFitCheck meine Hardware-Daten an einen Server?",
+        "q": "Überträgt AISpecLab meine Hardware-Daten an einen Server?",
         "a": "Niemals. Die Seite ist 100 % statisch — WebGPU-Test, Deep-Scan-Parser und PNG-Karte laufen ausschließlich im Browser."
       },
       {
@@ -242,7 +242,7 @@
         "a": "Windows leitet Browser zum Stromsparen auf die iGPU. Nutzen Sie Option B im gelben Banner, um die echte RTX anzuwenden."
       },
       {
-        "q": "Warum empfiehlt AIFitCheck mindestens Q4_K_M?",
+        "q": "Warum empfiehlt AISpecLab mindestens Q4_K_M?",
         "a": "Q4_K_M bewahrt ~97 % der Originalqualität bei fast halbiertem Speicherbedarf und vermeidet starke Halluzinationen."
       },
       {
@@ -275,7 +275,7 @@
   },
   "trustPages": {
     "about": {
-      "title": "Über AIFitCheck & Methodik",
+      "title": "Über AISpecLab & Methodik",
       "subtitle": "Transparente Hardware-Berechnungen, geprüfte offizielle Links und ehrliche Cloud-KI-Alternativen.",
       "sections": [
         {
@@ -306,7 +306,7 @@
         {
           "heading": "Statische Architektur ohne Hardware-Telemetrie",
           "paragraphs": [
-            "AIFitCheck läuft vollständig statisch auf Cloudflare Pages ohne Benutzerdatenbank. Für Sprachauswahl und Besucherzahl werden ausschließlich der anonyme Ländercode und ein cookie-freier Zähler verwendet."
+            "AISpecLab läuft vollständig statisch auf Cloudflare Pages ohne Benutzerdatenbank. Für Sprachauswahl und Besucherzahl werden ausschließlich der anonyme Ländercode und ein cookie-freier Zähler verwendet."
           ]
         },
         {
@@ -364,7 +364,7 @@
     "productTitle": "Werkzeuge",
     "trustTitle": "Vertrauen & Rechtliches",
     "languagesTitle": "Sprachen",
-    "copyright": "© 2026 AIFitCheck. Alle Hardware-Checks laufen 100 % lokal im Browser."
+    "copyright": "© 2026 AISpecLab. Alle Hardware-Checks laufen 100 % lokal im Browser."
   },
   "guidesPage": {
     "badge": "Originale Fachratgeber · Stand 2026",

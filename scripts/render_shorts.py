@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AIFitCheck / AISpecLab — V2 Broadcast-Grade 1080x1920 YouTube Shorts Renderer
+AISpecLab — V3 Broadcast-Grade 1080x1920 YouTube Shorts Renderer
 
 Major V2 Upgrades (based on real high-retention AI/Tech Shorts format):
   1. Studio Natural Voice (`--tts auto|elevenlabs|gemini|edge`):
@@ -74,7 +74,7 @@ FLOW_BROLL_DIR = BROLL_DIR / "flow"
 NB3_DIR = ROOT / "shorts-assets" / "nb3"
 VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
-SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
+SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aispeclab.com").strip()
 SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
 DEFAULT_MAX_VEO_MONTHLY = int(os.environ.get("MAX_VEO_MONTHLY", "30") or "30")
 
@@ -753,10 +753,13 @@ def build_frame_overlay(
     prog_w = int((bar_x1 - bar_x0) * min(1.0, total_frac))
     draw.rounded_rectangle([bar_x0, bar_y, bar_x0 + max(24, prog_w), bar_y + 12], radius=6, fill=(250, 204, 21, 255))
 
-    # Top Brand Pill (AISpecLab)
+    # Top Brand Pill (AISpecLab — dynamically sized!)
     f_top = get_font(lang, 31, bold=True)
-    draw.rounded_rectangle([56, 118, 490, 182], radius=20, fill=(37, 99, 235, 235))
-    draw.text((84, 131), "AISpecLab  |  2026.12", font=f_top, fill=(255, 255, 255, 255))
+    brand_txt = "AISpecLab  |  2026.12"
+    btb = draw.textbbox((0, 0), brand_txt, font=f_top)
+    brand_w = (btb[2] - btb[0]) + 56
+    draw.rounded_rectangle([56, 118, 56 + brand_w, 182], radius=20, fill=(37, 99, 235, 235))
+    draw.text((84, 131), brand_txt, font=f_top, fill=(255, 255, 255, 255))
 
     # Step counter pill
     draw.rounded_rectangle([WIDTH - 178, 118, WIDTH - 56, 182], radius=20, fill=(15, 23, 42, 225))
@@ -1311,7 +1314,7 @@ def render_script_to_mp4(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render AIFitCheck/AISpecLab V2 1080x1920 YouTube Shorts MP4s")
+    parser = argparse.ArgumentParser(description="Render AISpecLab V3 1080x1920 YouTube Shorts MP4s")
     parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
     parser.add_argument("--lang", choices=["ko", "en", "all"], default="all")

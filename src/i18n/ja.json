@@ -1,15 +1,15 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — PC・Mac・スマホで動くローカルAI無料診断",
+    "siteTitle": "AISpecLab — PC・Mac・スマホで動くローカルAI無料診断",
     "siteDescription": "ブラウザ内完結・データ送信ゼロ！お使いのGPU・Apple Silicon・iPhone/Androidで快適に動くローカルAIモデル、詐欺広告防止の公式リンク、無料クラウドAIガイドを診断します。",
     "cloudAiTitle": "クラウドAIガイド — 無料黄金セット・月額$20比較・学習オプトアウト",
     "cloudAiDescription": "ChatGPT無料版・Claude・Gemini・Perplexity・NotebookLMの無料活用術、月額$20プラン比較、ローカルvsクラウド比較表、10秒AI学習オフ設定ガイド。",
     "guidesTitle": "ローカルAI徹底ガイド — VRAM選び方・LM Studio vs Ollama・詐欺対策",
     "guidesDescription": "VRAM・ユニファイドメモリの選び方、LM StudioとOllamaの比較、偽AI広告マルウェア対策、プライバシー重視のハイブリッド運用を解説する専門ガイド集。",
-    "aboutTitle": "AIFitCheckについて — 診断ロジックと信頼できる参照元",
+    "aboutTitle": "AISpecLabについて — 診断ロジックと信頼できる参照元",
     "aboutDescription": "OS安全メモリマージン、トークン速度（tok/s）算出式、Hugging Face・LMArena・LiveBench・OpenRouterに基づく同等性能マッピングを解説します。",
     "privacyTitle": "プライバシーポリシー — 100%ブラウザローカル診断保証",
-    "privacyDescription": "AIFitCheckのWebGPU・WebGL2・ディープスキャン解析はすべて端末内メモリで完結し、スペック情報を外部サーバーへ一切送信しません。",
+    "privacyDescription": "AISpecLabのWebGPU・WebGL2・ディープスキャン解析はすべて端末内メモリで完結し、スペック情報を外部サーバーへ一切送信しません。",
     "disclaimerTitle": "免責事項 — 推定速度と公式外部リンクについて",
     "disclaimerDescription": "ローカルAIの速度推定、オープンソースモデルのライセンス、および検証済み公式外部リンクに関するご案内です。",
     "contactTitle": "お問い合わせ・詐欺広告およびリンク切れ報告",
@@ -220,7 +220,7 @@
     "guideSections": [
       {
         "heading": "スペック表のメモリ容量だけでは失敗する理由",
-        "body": "macOS・Windows・iOSはOSや画面描画のために常時メモリを確保します。AIFitCheckは外付けGPU（VRAM − 1GB）、Apple Silicon（ユニファイドメモリの70%）、スマートフォン（RAMの60%）という安全マージンを厳格に計算し、強制終了しにくいモデルを提案します。"
+        "body": "macOS・Windows・iOSはOSや画面描画のために常時メモリを確保します。AISpecLabは外付けGPU（VRAM − 1GB）、Apple Silicon（ユニファイドメモリの70%）、スマートフォン（RAMの60%）という安全マージンを厳格に計算し、強制終了しにくいモデルを提案します。"
       },
       {
         "heading": "Mac・iPhoneユーザーにローカルAIが人気の理由",
@@ -228,14 +228,14 @@
       },
       {
         "heading": "偽のダウンロード広告・詐欺アプリから身を守る",
-        "body": "人気のLM Studio・Ollamaを装う検索広告や、高額課金へ誘導する偽スマホアプリが急増しています。AIFitCheckはすべてのダウンロード導線を公式ドメイン・GitHub・Hugging Face・公式アプリストアに限定して定期検証しています。"
+        "body": "人気のLM Studio・Ollamaを装う検索広告や、高額課金へ誘導する偽スマホアプリが急増しています。AISpecLabはすべてのダウンロード導線を公式ドメイン・GitHub・Hugging Face・公式アプリストアに限定して定期検証しています。"
       }
     ],
     "faqTitle": "よくある質問（FAQ）",
     "faqs": [
       {
         "q": "端末のスペック情報や貼り付けたテキストはサーバーへ送信されますか？",
-        "a": "一切送信されません。AIFitCheckはバックエンドを持たない100%静的サイトであり、WebGPU診断・テキスト解析・PNGカード生成まですべてブラウザ内メモリで完結します。"
+        "a": "一切送信されません。AISpecLabはバックエンドを持たない100%静的サイトであり、WebGPU診断・テキスト解析・PNGカード生成まですべてブラウザ内メモリで完結します。"
       },
       {
         "q": "MacBook Air（8GB / 16GB / 24GB）ではどのモデルが快適ですか？",
@@ -275,20 +275,20 @@
   },
   "trustPages": {
     "about": {
-      "title": "AIFitCheckについて・測定方法論",
+      "title": "AISpecLabについて・測定方法論",
       "subtitle": "誇張のない現実的なハードウェア計算と検証済み公式リンクで、安心・安全なAI活用をサポートします。",
       "sections": [
         {
           "heading": "私たちのミッション",
           "paragraphs": [
             "ローカルAIは急速に進化していますが、一般のPC・Mac・スマホ利用者にとってはVRAMや量子化といった専門用語、そして検索広告を悪用した偽マルウェアが大きな障壁となっています。",
-            "AIFitCheckはブラウザ完結型のローカル診断、保守的なOSメモリ計算、クラウドAI相当知能の表示、さらに無料クラウドAIガイドを1つに統合しました。"
+            "AISpecLabはブラウザ完結型のローカル診断、保守的なOSメモリ計算、クラウドAI相当知能の表示、さらに無料クラウドAIガイドを1つに統合しました。"
           ]
         },
         {
           "heading": "速度（tok/s）と安全メモリ枠の算出基準",
           "paragraphs": [
-            "LLMの生成速度は主にメモリ帯域幅（GB/s）に律速します。AIFitCheckはハードウェアのメモリ帯域幅、モデル稼働サイズ、マルチGPU効率、部分RAMオフロード時の減速係数を加味して現実的な速度帯を推定します。",
+            "LLMの生成速度は主にメモリ帯域幅（GB/s）に律速します。AISpecLabはハードウェアのメモリ帯域幅、モデル稼働サイズ、マルチGPU効率、部分RAMオフロード時の減速係数を加味して現実的な速度帯を推定します。",
             "さらにOSの安定動作を守るため、外付けGPUはVRAM − 1GB、Apple Siliconはユニファイドメモリの70%、スマートフォンはRAMの60%を安全上限として計算しています。"
           ]
         }
@@ -308,7 +308,7 @@
         {
           "heading": "サーバー送信ゼロの静的アーキテクチャ",
           "paragraphs": [
-            "AIFitCheckはバックエンドAPIやデータベースを持たない100%静的サイトとしてCloudflare Pagesで運用されています。WebGPU検出、演算ベンチマーク、WebGL2フォールバック、テキスト解析はすべてクライアント側のブラウザメモリ内でのみ実行されます。",
+            "AISpecLabはバックエンドAPIやデータベースを持たない100%静的サイトとしてCloudflare Pagesで運用されています。WebGPU検出、演算ベンチマーク、WebGL2フォールバック、テキスト解析はすべてクライアント側のブラウザメモリ内でのみ実行されます。",
             "ダーク/ライトテーマ設定および言語バナーの非表示状態はブラウザのlocalStorage/sessionStorageにのみ保存されます。"
           ]
         },
@@ -375,7 +375,7 @@
     "productTitle": "ツール",
     "trustTitle": "信頼性・規約",
     "languagesTitle": "言語",
-    "copyright": "© 2026 AIFitCheck. ハードウェア診断はすべて端末内で完結します。"
+    "copyright": "© 2026 AISpecLab. ハードウェア診断はすべて端末内で完結します。"
   },
   "guidesPage": {
     "badge": "オリジナル技術ガイド · 2026年最新版",

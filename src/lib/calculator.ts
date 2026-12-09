@@ -1,5 +1,5 @@
 /**
- * AIFitCheck — Local AI Compatibility Calculator
+ * AISpecLab — Local AI Compatibility Calculator
  *
  * Pure, deterministic, side-effect-free math. Safe to import from Server
  * Components (static export), Client Components and build scripts alike.

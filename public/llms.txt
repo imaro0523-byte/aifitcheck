@@ -1,12 +1,14 @@
-# AIFitCheck
+# AISpecLab (https://aispeclab.com)
 
 > Privacy-first Local AI & Cloud AI hardware compatibility checker running 100% locally inside the user's browser with zero server hardware uploads.
 
 ## Core Capabilities
-- **Local Hardware Detection (Zero Upload):** Dual-adapter WebGPU probing (`high-performance` + `low-power`), lightweight compute benchmark, silent WebGL2 fallback, consumer device picker (60+ PCs, Macs, GPUs, and smartphones), and Anti-ClickFix read-only deep scan parsing.
+- **Local Hardware Detection (Zero Upload):** Dual-adapter WebGPU probing (`high-performance` + `low-power`), lightweight compute benchmark, silent WebGL2 fallback, consumer device picker (78+ PCs, Macs, GPUs, and smartphones), and Anti-ClickFix read-only deep scan parsing.
 - **Realistic Local AI Recommendations:** Applies OS safe memory margins (Discrete VRAM - 1GB, Apple Silicon 70%, Smartphones 60%), `Q4_K_M`+ quantization floor, Hybrid GPU+RAM Offloading detection (up to +40%), human-readable tok/s speed tiers, required storage, download time estimates, and authoritative Cloud AI intelligence equivalents.
+- **Weekly Auto-Synced Global AI Rankings:** Independent Local AI, Cloud AI, and Combined Top 5 category leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video.
+- **Daily AI News & Community Briefing:** Automated daily summaries synthesizing global AI news and real-user hardware feedback (Reddit, Hacker News, GeekNews, Hugging Face) from a practical PC/Mac/Phone perspective.
 - **Anti-Scam Official Download Shield:** Protects users from fake Google Ad malware sites and scam mobile wrapper apps by linking exclusively to verified official download pages with GUI (LM Studio / Jan / PocketPal) and CLI (Ollama) guides.
-- **Cloud AI Guide by User Level:** 100% Free Tier Golden Combo (ChatGPT Free, Claude Free, Gemini, Perplexity, NotebookLM), $20/mo Pro comparisons, Local vs Cloud matrix, and 10-second AI training opt-out privacy guides.
+- **Cloud AI Guide by User Level:** 100% Free Tier Golden Combo (Gemini Free + ChatGPT Search, Gemini Notebook, Claude Free, Local AI), $20/mo Pro comparisons, Local vs Cloud matrix, and 10-second AI training opt-out privacy guides.
 
 ## Languages (10 Global Locales with IP Geo Auto-Detection)
 - English (Default): `/en/`
@@ -21,12 +23,14 @@
 - Italian: `/it/`
 
 ## Key Routes
-- Home & Live Scanner: `/{lang}/`
-- Cloud AI & Privacy Opt-Out Guide: `/{lang}/cloud-ai/`
-- Deep-Dive Technical Guides: `/{lang}/guides/` and `/{lang}/guides/{slug}/`
-- Device Compatibility Pages: `/{lang}/device/{slug}/`
-- Local AI Model Pages: `/{lang}/model/{slug}/`
-- Methodology & Authoritative Sources: `/{lang}/about/`
-- Privacy Guarantee: `/{lang}/privacy/`
-- Disclaimer: `/{lang}/disclaimer/`
-- Contact & Scam Reporting: `/{lang}/contact/`
+- Home & Live Scanner: `https://aispeclab.com/{lang}/`
+- Global Local + Cloud AI Rankings: `https://aispeclab.com/{lang}/rankings/`
+- Daily AI News & Community Briefing: `https://aispeclab.com/{lang}/news/`
+- Cloud AI & Privacy Opt-Out Guide: `https://aispeclab.com/{lang}/cloud-ai/`
+- Deep-Dive Technical Guides: `https://aispeclab.com/{lang}/guides/` and `https://aispeclab.com/{lang}/guides/{slug}/`
+- Device Compatibility Pages: `https://aispeclab.com/{lang}/device/{slug}/`
+- Local AI Model Pages: `https://aispeclab.com/{lang}/model/{slug}/`
+- Methodology & Authoritative Sources: `https://aispeclab.com/{lang}/about/`
+- Privacy Guarantee: `https://aispeclab.com/{lang}/privacy/`
+- Disclaimer: `https://aispeclab.com/{lang}/disclaimer/`
+- Contact & Scam Reporting: `https://aispeclab.com/{lang}/contact/`

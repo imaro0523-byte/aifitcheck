@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AIFitCheck / AISpecLab — V2 Premium 16:9 (1920x1080) YouTube "Related Video" Bridge Renderer
+AISpecLab — V2 Premium 16:9 (1920x1080) YouTube "Related Video" Bridge Renderer
 
 V2 Broadcast Upgrades:
   1. Modern Pretendard typography (`Black` / `ExtraBold` / `Bold` / `SemiBold`) — zero dated Malgun Gothic.
@@ -59,7 +59,7 @@ load_local_env_files()
 OUT_DIR = ROOT / "shorts-videos"
 FONTS_DIR = ROOT / "shorts-assets" / "fonts"
 NB3_BRIDGE_DIR = ROOT / "shorts-assets" / "nb3" / "bridge"
-SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip().rstrip("/")
+SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aispeclab.com").strip().rstrip("/")
 SITE_DOMAIN = re.sub(r"^https?://", "", SITE_URL_RAW).rstrip("/")
 
 WIDTH = 1920
@@ -402,8 +402,10 @@ def compose_hero_slide(
     draw.rectangle([0, 0, int(WIDTH * 0.2), 8], fill=(250, 204, 21, 255))
 
     f_top = get_font(lang, 28, bold=True)
-    draw.rounded_rectangle([72, 46, 515, 102], radius=16, fill=(37, 99, 235, 240))
-    draw.text((98, 56), "AISpecLab  ×  AIFitCheck", font=f_top, fill=(255, 255, 255, 255))
+    top_brand = f"AISpecLab  |  {SITE_DOMAIN}"
+    tb = draw.textbbox((0, 0), top_brand, font=f_top)
+    draw.rounded_rectangle([72, 46, 72 + (tb[2] - tb[0]) + 52, 102], radius=16, fill=(37, 99, 235, 240))
+    draw.text((98, 56), top_brand, font=f_top, fill=(255, 255, 255, 255))
 
     # Left hero editorial stack
     f_badge = get_font(lang, 28, bold=True)
@@ -463,8 +465,10 @@ def compose_mockup_slide(
 
     # Top-left brand badge
     f_top = get_font(lang, 26, bold=True)
-    draw.rounded_rectangle([64, 42, 468, 92], radius=14, fill=(37, 99, 235, 235))
-    draw.text((88, 52), "AISpecLab  ×  AIFitCheck", font=f_top, fill=(255, 255, 255, 255))
+    top_brand = f"AISpecLab  |  {SITE_DOMAIN}"
+    tb = draw.textbbox((0, 0), top_brand, font=f_top)
+    draw.rounded_rectangle([64, 42, 64 + (tb[2] - tb[0]) + 48, 92], radius=14, fill=(37, 99, 235, 235))
+    draw.text((88, 52), top_brand, font=f_top, fill=(255, 255, 255, 255))
 
     # Left editorial panel
     f_step = get_font(lang, 26, bold=True)
@@ -545,10 +549,10 @@ def compose_mockup_slide(
 def get_bridge_config(lang: str) -> dict:
     if lang == "ko":
         return {
-            "id": "bridge-aifitcheck-intro-ko",
+            "id": "bridge-aispeclab-intro-ko",
             "title": "내 PC·맥북·폰에서 돌아가는 로컬 AI 3초 무료 확인법 (서버 전송 0% · AISpecLab)",
             "urlPill": f"설명란 · 고정댓글 링크 클릭! | {SITE_DOMAIN}",
-            "hashtags": "#로컬AI #AI사양진단 #AISpecLab #AIFitCheck #무료AI #AI순위 #AI뉴스",
+            "hashtags": "#로컬AI #AI사양진단 #AISpecLab #무료AI #AI순위 #AI뉴스",
             "description": "\n".join(
                 [
                     "쇼츠 보고 오신 분들을 위한 1분 빠른 안내 영상입니다!",
@@ -577,7 +581,7 @@ def get_bridge_config(lang: str) -> dict:
                     "badge": "AISpecLab · 1분 핵심 안내",
                     "headline": "내 PC에서 돌아가는 무료 로컬 AI, 3초 만에 확인하세요!",
                     "subtext": "설치 없음 · 로그인 없음 · 서버 전송 0% — 아래 설명란과 고정 댓글 링크로 바로 접속할 수 있습니다.",
-                    "narration": "쇼츠에서 오신 분들 환영합니다! AISpecLab의 무료 웹앱 AIFitCheck에서는 설치나 로그인 없이 딱 3초 만에 내 PC와 맥북, 스마트폰에서 돌아가는 로컬 AI를 확인할 수 있습니다.",
+                    "narration": "쇼츠에서 오신 분들 환영합니다! AISpecLab에서는 설치나 로그인 없이 딱 3초 만에 내 PC와 맥북, 스마트폰에서 돌아가는 로컬 AI를 확인할 수 있습니다.",
                 },
                 {
                     "mode": "mockup",
@@ -639,10 +643,10 @@ def get_bridge_config(lang: str) -> dict:
         }
 
     return {
-        "id": "bridge-aifitcheck-intro-en",
+        "id": "bridge-aispeclab-intro-en",
         "title": "Check Which Local AI Runs on Your PC, Mac or Phone in 3 Seconds (100% Free · AISpecLab)",
         "urlPill": f"Click Link in Description & Pinned Comment | {SITE_DOMAIN}",
-        "hashtags": "#LocalAI #LocalLLM #AISpecLab #AIFitCheck #AIRankings #FreeAI",
+        "hashtags": "#LocalAI #LocalLLM #AISpecLab #AIRankings #FreeAI",
         "description": "\n".join(
             [
                 "Welcome from our Shorts! Click the direct links below (100% browser-local, zero uploads):",
@@ -681,7 +685,7 @@ def get_bridge_config(lang: str) -> dict:
                     "Anti-scam verified official download links only",
                     "Shareable PNG AI Power Card",
                 ],
-                "narration": "AIFitCheck calculates your real usable VRAM after OS overhead, estimates tokens per second, and gives verified official install links free from fake search ads.",
+                "narration": "AISpecLab calculates your real usable VRAM after OS overhead, estimates tokens per second, and gives verified official install links free from fake search ads.",
             },
             {
                 "mode": "mockup",

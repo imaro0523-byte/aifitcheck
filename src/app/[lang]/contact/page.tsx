@@ -39,7 +39,7 @@ export default async function ContactPage({
   const page = dict.trustPages.contact;
 
   const issueHref = `${REPORT_ISSUE_BASE_URL}?title=${encodeURIComponent(
-    '[AIFitCheck] Broken Link / Scam Ad / Hardware Request'
+    '[AISpecLab] Broken Link / Scam Ad / Hardware Request'
   )}&body=${encodeURIComponent(
     `Locale: ${lang}\nDevice or Model:\nURL / Details:\n`
   )}`;

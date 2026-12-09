@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AIFitCheck — Weekly AI Data & Link Sync
+ * AISpecLab — Weekly AI Data & Link Sync
  *
  * Pure Node 20+ ESM, zero npm dependencies (native fetch + fs/promises).
  *
@@ -42,7 +42,7 @@ const API_TIMEOUT_MS = 12_000;
 const LINK_CONCURRENCY = 6;
 const HF_CONCURRENCY = 4;
 const NEW_MODEL_WINDOW_DAYS = 14;
-const USER_AGENT = 'AIFitCheck-DataSync/1.0 (+weekly link verification bot)';
+const USER_AGENT = 'AISpecLab-DataSync/1.0 (+weekly link verification bot)';
 
 const LOCALES = ['en', 'ko', 'ja', 'es'];
 const FRONTIER_PROVIDERS = [

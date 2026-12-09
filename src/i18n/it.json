@@ -1,15 +1,15 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — Quale IA Locale Può Girare sul Tuo PC, Mac o Smartphone?",
+    "siteTitle": "AISpecLab — Quale IA Locale Può Girare sul Tuo PC, Mac o Smartphone?",
     "siteDescription": "Diagnostica hardware 100% locale nel browser senza inviare dati: scopri quali modelli Llama, Qwen, DeepSeek, FLUX e Whisper girano sul tuo dispositivo, link ufficiali anti-truffa e guida Cloud AI gratuita.",
     "cloudAiTitle": "Guida Cloud AI — Combo 100% Gratis, Piani Pro 20 $ e Privacy",
     "cloudAiDescription": "Confronta il miglior combo gratuito Cloud AI (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), piani 20 $/mese, matrice Locale vs Cloud e disattivazione addestramento in 10 secondi.",
     "guidesTitle": "Guide IA Locale — Scelta VRAM/RAM, LM Studio vs Ollama e Sicurezza",
     "guidesDescription": "Guide tecniche originali su memoria GPU/RAM, confronto LM Studio vs Ollama, difesa da annunci truffa e flussi ibridi privati.",
     "aboutTitle": "Chi Siamo — Metodologia e Fonti Autorevoli",
-    "aboutDescription": "Scopri come AIFitCheck calcola i margini di memoria OS, velocità tok/s ed equivalenze Cloud AI basate su Hugging Face, LMArena, LiveBench e OpenRouter.",
+    "aboutDescription": "Scopri come AISpecLab calcola i margini di memoria OS, velocità tok/s ed equivalenze Cloud AI basate su Hugging Face, LMArena, LiveBench e OpenRouter.",
     "privacyTitle": "Informativa sulla Privacy — Scansione 100% Locale nel Browser",
-    "privacyDescription": "AIFitCheck esegue WebGPU, WebGL2 e Deep Scan esclusivamente nel tuo browser senza caricare dati hardware su server.",
+    "privacyDescription": "AISpecLab esegue WebGPU, WebGL2 e Deep Scan esclusivamente nel tuo browser senza caricare dati hardware su server.",
     "disclaimerTitle": "Note Legali — Stime di Prestazioni e Link Ufficiali",
     "disclaimerDescription": "Informazioni importanti su stime di velocità IA locale, licenze open source e link ufficiali di terze parti.",
     "contactTitle": "Contatti e Segnalazione Truffe o Link Non Funzionanti",
@@ -30,7 +30,7 @@
     "closeMenu": "Chiudi menu"
   },
   "langBanner": {
-    "suggestion": "Preferisci visualizzare AIFitCheck in italiano?",
+    "suggestion": "Preferisci visualizzare AISpecLab in italiano?",
     "switchButton": "Passa a Italiano",
     "dismissButton": "Chiudi"
   },
@@ -220,7 +220,7 @@
     "guideSections": [
       {
         "heading": "Perché la VRAM Grezza Inganna i Principianti",
-        "body": "Sistema operativo e browser occupano sempre memoria. AIFitCheck sottrae 1 GB dalle GPU dedicate, applica il 70% su Apple Silicon e il 60% sugli smartphone."
+        "body": "Sistema operativo e browser occupano sempre memoria. AISpecLab sottrae 1 GB dalle GPU dedicate, applica il 70% su Apple Silicon e il 60% sugli smartphone."
       },
       {
         "heading": "Cos'è l'Offload Ibrido GPU + RAM",
@@ -228,13 +228,13 @@
       },
       {
         "heading": "Difendersi da Annunci IA Falsi e Malware",
-        "body": "Ogni pulsante di AIFitCheck punta esclusivamente a domini ufficiali, GitHub, Hugging Face, App Store e Google Play."
+        "body": "Ogni pulsante di AISpecLab punta esclusivamente a domini ufficiali, GitHub, Hugging Face, App Store e Google Play."
       }
     ],
     "faqTitle": "Domande Frequenti (FAQ)",
     "faqs": [
       {
-        "q": "AIFitCheck invia le mie specifiche hardware a qualche server?",
+        "q": "AISpecLab invia le mie specifiche hardware a qualche server?",
         "a": "Mai. È un sito statico al 100%: WebGPU, Deep Scan e scheda PNG vengono elaborati solo nel tuo browser."
       },
       {
@@ -275,7 +275,7 @@
   },
   "trustPages": {
     "about": {
-      "title": "Chi Siamo & Metodologia AIFitCheck",
+      "title": "Chi Siamo & Metodologia AISpecLab",
       "subtitle": "Calcoli trasparenti sull'hardware, link ufficiali verificati e alternative gratuite.",
       "sections": [
         {
@@ -306,7 +306,7 @@
         {
           "heading": "Architettura Statica Zero Telemetria Hardware",
           "paragraphs": [
-            "AIFitCheck è un sito statico su Cloudflare Pages senza database utenti. Solo il codice paese anonimo e un contatore senza cookie gestiscono lingua e visite."
+            "AISpecLab è un sito statico su Cloudflare Pages senza database utenti. Solo il codice paese anonimo e un contatore senza cookie gestiscono lingua e visite."
           ]
         },
         {
@@ -364,7 +364,7 @@
     "productTitle": "Strumenti",
     "trustTitle": "Fiducia e Note Legali",
     "languagesTitle": "Lingue",
-    "copyright": "© 2026 AIFitCheck. Tutti i controlli hardware girano 100% localmente nel browser."
+    "copyright": "© 2026 AISpecLab. Tutti i controlli hardware girano 100% localmente nel browser."
   },
   "guidesPage": {
     "badge": "Guide Tecniche Originali · Edizione 2026",

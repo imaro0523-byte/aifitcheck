@@ -13,11 +13,11 @@
   <rect x="84" y="84" width="84" height="84" rx="22" fill="#2563EB"/>
   <path d="M126 101L103 111V128C103 142.5 112.8 155.5 126 159.5C139.2 155.5 149 142.5 149 128V111L126 101Z" fill="#EFF6FF" fill-opacity="0.18" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
   <path d="M115 129L123 137L139 120" stroke="#10B981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="190" y="142" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="800">AIFitCheck</text>
+  <text x="190" y="142" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="44" font-weight="800">AISpecLab</text>
   <rect x="84" y="210" width="440" height="44" rx="22" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-opacity="0.5"/>
   <text x="108" y="239" fill="#6EE7B7" font-family="Inter, system-ui, sans-serif" font-size="20" font-weight="700">100% Local Browser Scan · Zero Server Upload</text>
   <text x="84" y="332" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800">What Local AI Can Your</text>
   <text x="84" y="402" fill="#93C5FD" font-family="Inter, system-ui, sans-serif" font-size="56" font-weight="800">PC, Mac or Phone Run?</text>
   <text x="84" y="472" fill="#CBD5E1" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="500">WebGPU Hardware Diagnosis · Cloud AI Equivalents · Anti-Scam Official Links</text>
-  <text x="84" y="556" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">EN · 한국어 · 日本語 · Español  |  aifitcheck.pages.dev</text>
+  <text x="84" y="556" fill="#64748B" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="600">EN · 한국어 · 日本語 · Español  |  aispeclab.com</text>
 </svg>

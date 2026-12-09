@@ -1,15 +1,15 @@
 {
   "meta": {
-    "siteTitle": "AIFitCheck — Qual IA Local Roda no Seu PC, Mac ou Celular?",
+    "siteTitle": "AISpecLab — Qual IA Local Roda no Seu PC, Mac ou Celular?",
     "siteDescription": "Diagnóstico 100% local no navegador sem enviar dados: descubra quais modelos Llama, Qwen, DeepSeek, FLUX e Whisper rodam no seu hardware, links oficiais anti-golpe e guia Cloud AI grátis.",
     "cloudAiTitle": "Guia Cloud AI — Combo 100% Grátis, Planos Pro $20 e Privacidade",
     "cloudAiDescription": "Compare o combo gratuito de IA na nuvem (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), planos de $20/mês, matriz Local vs Nuvem e como desativar o treinamento em 10 segundos.",
     "guidesTitle": "Guias Técnicos de IA Local — VRAM/RAM, LM Studio vs Ollama e Segurança",
     "guidesDescription": "Guias práticos originais sobre escolha de GPU/RAM, comparação LM Studio vs Ollama, proteção contra anúncios falsos e fluxos híbridos privados.",
-    "aboutTitle": "Sobre o AIFitCheck — Metodologia e Fontes Oficiais",
+    "aboutTitle": "Sobre o AISpecLab — Metodologia e Fontes Oficiais",
     "aboutDescription": "Veja como calculamos margens seguras de VRAM/RAM, velocidade tok/s e equivalências Cloud AI usando Hugging Face, LMArena, LiveBench e OpenRouter.",
     "privacyTitle": "Política de Privacidade — Escaneamento 100% Local no Navegador",
-    "privacyDescription": "O AIFitCheck executa WebGPU, WebGL2 e análise Deep Scan exclusivamente no seu navegador sem enviar especificações a servidores.",
+    "privacyDescription": "O AISpecLab executa WebGPU, WebGL2 e análise Deep Scan exclusivamente no seu navegador sem enviar especificações a servidores.",
     "disclaimerTitle": "Aviso Legal — Estimativas de Desempenho e Links Oficiais",
     "disclaimerDescription": "Informações sobre estimativas de velocidade de IA local, licenças open source e links verificados de terceiros.",
     "contactTitle": "Contato e Denúncia de Golpes ou Links Quebrados",
@@ -30,7 +30,7 @@
     "closeMenu": "Fechar menu"
   },
   "langBanner": {
-    "suggestion": "Prefere visualizar o AIFitCheck em português?",
+    "suggestion": "Prefere visualizar o AISpecLab em português?",
     "switchButton": "Mudar para Português",
     "dismissButton": "Fechar"
   },
@@ -220,7 +220,7 @@
     "guideSections": [
       {
         "heading": "Por Que a VRAM Bruta Engana Iniciantes",
-        "body": "O sistema operacional e o navegador sempre consomem memória. O AIFitCheck reserva 1 GB em GPUs dedicadas, usa até 70% em Apple Silicon e 60% em smartphones."
+        "body": "O sistema operacional e o navegador sempre consomem memória. O AISpecLab reserva 1 GB em GPUs dedicadas, usa até 70% em Apple Silicon e 60% em smartphones."
       },
       {
         "heading": "Offload Híbrido GPU + RAM Explicado",
@@ -228,13 +228,13 @@
       },
       {
         "heading": "Proteção Contra Anúncios Falsos e Golpes de IA",
-        "body": "Todos os links do AIFitCheck apontam apenas para sites oficiais, GitHub, Hugging Face, App Store e Google Play."
+        "body": "Todos os links do AISpecLab apontam apenas para sites oficiais, GitHub, Hugging Face, App Store e Google Play."
       }
     ],
     "faqTitle": "Perguntas Frequentes (FAQ)",
     "faqs": [
       {
-        "q": "O AIFitCheck envia dados do meu PC ou celular a algum servidor?",
+        "q": "O AISpecLab envia dados do meu PC ou celular a algum servidor?",
         "a": "Nunca. É um site 100% estático: WebGPU, Deep Scan e cartão PNG rodam exclusivamente no seu navegador."
       },
       {
@@ -275,7 +275,7 @@
   },
   "trustPages": {
     "about": {
-      "title": "Sobre o AIFitCheck e Metodologia",
+      "title": "Sobre o AISpecLab e Metodologia",
       "subtitle": "Cálculos transparentes de hardware, links oficiais verificados e alternativas gratuitas.",
       "sections": [
         {
@@ -306,7 +306,7 @@
         {
           "heading": "Arquitetura Estática Zero Telemetria de Hardware",
           "paragraphs": [
-            "O AIFitCheck roda 100% estático na Cloudflare Pages sem banco de usuários. Apenas o código de país anônimo e um contador sem cookies são usados para idioma e visitas."
+            "O AISpecLab roda 100% estático na Cloudflare Pages sem banco de usuários. Apenas o código de país anônimo e um contador sem cookies são usados para idioma e visitas."
           ]
         },
         {
@@ -364,7 +364,7 @@
     "productTitle": "Ferramentas",
     "trustTitle": "Confiança e Legal",
     "languagesTitle": "Idiomas",
-    "copyright": "© 2026 AIFitCheck. Todos os testes de hardware rodam 100% localmente no navegador."
+    "copyright": "© 2026 AISpecLab. Todos os testes de hardware rodam 100% localmente no navegador."
   },
   "guidesPage": {
     "badge": "Guias Técnicos Originais · Edição 2026",

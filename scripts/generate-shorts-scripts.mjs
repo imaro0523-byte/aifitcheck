@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * AIFitCheck / AISpecLab — V2 Punchy 30-36s Viral AI Shorts Script & Broadcast Card Generator
+ * AISpecLab — V2 Punchy 30-36s Viral AI Shorts Script & Broadcast Card Generator
  *
  * Produces creator-grade conversational scripts (zero chopped DB strings!) paired with
  * explicit `visualCard` specs (`hook`, `vs`, `podium`, `metrics`, `checklist`, `verdict`)
@@ -15,7 +15,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com'
 ).replace(/\/+$/, '');
 const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//i, '');
 

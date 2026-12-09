@@ -422,7 +422,7 @@
       "proPriceMonthlyUsd": null,
       "proTierHighlight": {
         "en": "Free web & mobile chat; for 100% privacy, run DeepSeek-R1-Distill locally via LM Studio or Ollama on your own hardware.",
-        "ko": "웹·앱 무료 제공. 완벽한 보안이 필요하다면 AIFitCheck 로컬 탭의 DeepSeek-R1-Distill을 내 PC에서 오프라인 실행하세요.",
+        "ko": "웹·앱 무료 제공. 완벽한 보안이 필요하다면 AISpecLab 로컬 탭의 DeepSeek-R1-Distill을 내 PC에서 오프라인 실행하세요.",
         "ja": "Web・アプリともに無料。完全な機密保護が必要な場合は、ローカルタブのDeepSeek-R1-Distillをオフライン実行してください。",
         "es": "Gratis en web y móvil. Si necesitas privacidad total, ejecuta DeepSeek-R1-Distill en local desde la pestaña principal."
       },

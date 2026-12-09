@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com'
 ).replace(/\/+$/, '');
 
 function escapeXml(str) {
@@ -31,61 +31,61 @@ const pubDate = new Date().toUTCString();
 
 const items = [
   {
-    title: 'AIFitCheck — Local & Cloud AI Hardware Compatibility Checker (EN)',
+    title: 'AISpecLab — Local & Cloud AI Hardware Compatibility Checker (EN)',
     link: `${SITE_URL}/en/`,
     description:
       '100% local browser WebGPU hardware check for Local AI models with realistic OS memory margins and Anti-Scam official download links.',
   },
   {
-    title: 'AIFitCheck — 내 PC·맥북·스마트폰 로컬 AI 무료 진단 (KO)',
+    title: 'AISpecLab — 내 PC·맥북·스마트폰 로컬 AI 무료 진단 (KO)',
     link: `${SITE_URL}/ko/`,
     description:
       '서버 전송 0% 브라우저 로컬 진단! EXAONE 3.5, Qwen 2.5, DeepSeek, FLUX, Whisper 호환성과 무료 클라우드 AI 황금 조합을 확인하세요.',
   },
   {
-    title: 'AIFitCheck — PC・Mac・スマホ ローカルAI無料診断 (JA)',
+    title: 'AISpecLab — PC・Mac・スマホ ローカルAI無料診断 (JA)',
     link: `${SITE_URL}/ja/`,
     description:
       'ブラウザ内完結・データ送信ゼロで最適なローカルAIとクラウドAIを安全に診断します。',
   },
   {
-    title: 'AIFitCheck — Test de IA Local y Guía Cloud AI (ES)',
+    title: 'AISpecLab — Test de IA Local y Guía Cloud AI (ES)',
     link: `${SITE_URL}/es/`,
     description:
       'Diagnóstico 100% local en tu navegador para descubrir qué modelos de IA corren en tu PC, Mac o smartphone.',
   },
   {
-    title: 'AIFitCheck — Local AI हार्डवेयर जांच (HI)',
+    title: 'AISpecLab — Local AI हार्डवेयर जांच (HI)',
     link: `${SITE_URL}/hi/`,
     description:
       '100% लोकल ब्राउज़र WebGPU जांच और मुफ्त Cloud AI गोल्डन कॉम्बो गाइड।',
   },
   {
-    title: 'AIFitCheck — فحص توافق الذكاء الاصطناعي المحلي (AR)',
+    title: 'AISpecLab — فحص توافق الذكاء الاصطناعي المحلي (AR)',
     link: `${SITE_URL}/ar/`,
     description:
       'فحص محلي 100% داخل المتصفح لاكتشاف نماذج الذكاء الاصطناعي المناسبة لجهازك.',
   },
   {
-    title: 'AIFitCheck — Test Matériel IA Locale (FR)',
+    title: 'AISpecLab — Test Matériel IA Locale (FR)',
     link: `${SITE_URL}/fr/`,
     description:
       'Diagnostic WebGPU 100 % local pour savoir quels modèles IA tournent sur votre PC, Mac ou mobile.',
   },
   {
-    title: 'AIFitCheck — Lokaler KI-Hardware-Check (DE)',
+    title: 'AISpecLab — Lokaler KI-Hardware-Check (DE)',
     link: `${SITE_URL}/de/`,
     description:
       '100 % lokaler Browser-Check für lokale KI-Modelle mit sicheren offiziellen Download-Links.',
   },
   {
-    title: 'AIFitCheck — Teste de Hardware para IA Local (PT)',
+    title: 'AISpecLab — Teste de Hardware para IA Local (PT)',
     link: `${SITE_URL}/pt/`,
     description:
       'Diagnóstico 100% local no navegador para descobrir quais modelos de IA rodam no seu equipamento.',
   },
   {
-    title: 'AIFitCheck — Test Hardware IA Locale (IT)',
+    title: 'AISpecLab — Test Hardware IA Locale (IT)',
     link: `${SITE_URL}/it/`,
     description:
       'Diagnostica WebGPU 100% locale per scoprire quali modelli IA girano sul tuo PC, Mac o smartphone.',
@@ -95,13 +95,13 @@ const items = [
 // Include Local & Cloud AI Rankings (KO + EN)
 items.push(
   {
-    title: 'AIFitCheck — 로컬 AI · 클라우드 AI 기능별 종합 랭킹 (매주 자동 업데이트)',
+    title: 'AISpecLab — 로컬 AI · 클라우드 AI 기능별 종합 랭킹 (매주 자동 업데이트)',
     link: `${SITE_URL}/ko/rankings/`,
     description:
       'LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 기반 채팅·추론·코딩·이미지·음성·영상 분야별 로컬·클라우드·통합 순위 비교.',
   },
   {
-    title: 'AIFitCheck — Local AI, Cloud AI & Combined Category Rankings (Auto-Synced Weekly)',
+    title: 'AISpecLab — Local AI, Cloud AI & Combined Category Rankings (Auto-Synced Weekly)',
     link: `${SITE_URL}/en/rankings/`,
     description:
       'Compare top Local Open-Weight, Frontier Cloud AI, and Unified Combined rankings across Chat, Reasoning, Coding, Image, Speech/ASR, and Video.',
@@ -111,13 +111,13 @@ items.push(
 // Include Daily AI Newsletter Briefings (KO + EN)
 items.push(
   {
-    title: 'AIFitCheck — AI 데일리 브리핑 & 실사용 평 뉴스레터 (매일 업데이트)',
+    title: 'AISpecLab — AI 데일리 브리핑 & 실사용 평 뉴스레터 (매일 업데이트)',
     link: `${SITE_URL}/ko/news/`,
     description:
       '레딧 r/LocalLLaMA·긱뉴스·해커뉴스·국내외 AI 뉴스 핵심 소식과 실사용자 장단점 여론, 내 PC 로컬 AI 관점 분석을 매일 정리합니다.',
   },
   {
-    title: 'AIFitCheck — Daily AI News & Real-User Community Briefing',
+    title: 'AISpecLab — Daily AI News & Real-User Community Briefing',
     link: `${SITE_URL}/en/news/`,
     description:
       'Daily curated digests combining Local & Cloud AI releases, Reddit & Hacker News community sentiment, and practical PC/Mac hardware impact.',
@@ -193,7 +193,7 @@ const xmlItems = items
 const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>AIFitCheck — Local &amp; Cloud AI Compatibility (10 Languages)</title>
+    <title>AISpecLab — Local &amp; Cloud AI Compatibility (10 Languages)</title>
     <link>${escapeXml(SITE_URL)}/</link>
     <description>Privacy-first 100% local browser Local AI hardware checker, technical guides, Anti-Scam official downloads, and Cloud AI comparisons.</description>
     <language>ko</language>

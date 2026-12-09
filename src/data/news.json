@@ -282,10 +282,10 @@
             "es": "La mayoría recomienda pagar como máximo una suscripción principal y cubrir el resto con capas gratuitas e IA local."
           },
           "hardwareTakeaway": {
-            "en": "Check AIFitCheck’s weekly auto-synced AI Rankings page to see side-by-side Cloud, Local, and Combined Top 5 across all 6 categories before subscribing.",
-            "ko": "유료 결제 전에 AIFitCheck의 'AI 랭킹' 탭에서 6개 분야별 로컬·클라우드·통합 TOP 5를 먼저 비교해 보시면 불필요한 중복 구독을 막을 수 있습니다.",
-            "ja": "課金前にAIFitCheckのAIランキングで6分野の統合TOP 5を比較すると無駄な重複契約を防げます。",
-            "es": "Revisa primero el Ranking IA de AIFitCheck para comparar los Top 5 combinados antes de pagar cualquier plan."
+            "en": "Check AISpecLab’s weekly auto-synced AI Rankings page to see side-by-side Cloud, Local, and Combined Top 5 across all 6 categories before subscribing.",
+            "ko": "유료 결제 전에 AISpecLab의 'AI 랭킹' 탭에서 6개 분야별 로컬·클라우드·통합 TOP 5를 먼저 비교해 보시면 불필요한 중복 구독을 막을 수 있습니다.",
+            "ja": "課金前にAISpecLabのAIランキングで6分野の統合TOP 5を比較すると無駄な重複契約を防げます。",
+            "es": "Revisa primero el Ranking IA de AISpecLab para comparar los Top 5 combinados antes de pagar cualquier plan."
           },
           "sourceName": "LMArena / Artificial Analysis",
           "sourceUrl": "https://lmarena.ai/"
@@ -344,10 +344,10 @@
             "es": "Los creadores recomiendan video local solo con 16–32GB NVIDIA o control offline total; para Shorts rápidos, los créditos en nube ahorran horas."
           },
           "hardwareTakeaway": {
-            "en": "Check your GPU’s video generation estimate in AIFitCheck’s Voice & Video tab before downloading 20GB+ video checkpoints.",
-            "ko": "20GB가 넘는 영상 모델 체크포인트를 받기 전에, AIFitCheck '음성(녹취)·영상' 탭에서 내 GPU 예상 소요 시간부터 꼭 확인해 보세요.",
-            "ja": "20GB超の動画モデルを落とす前に、AIFitCheckの音声・動画タブで想定生成時間をチェックしましょう。",
-            "es": "Comprueba primero los tiempos estimados en la pestaña Voz y Video de AIFitCheck antes de descargar modelos de 20GB+."
+            "en": "Check your GPU’s video generation estimate in AISpecLab’s Voice & Video tab before downloading 20GB+ video checkpoints.",
+            "ko": "20GB가 넘는 영상 모델 체크포인트를 받기 전에, AISpecLab '음성(녹취)·영상' 탭에서 내 GPU 예상 소요 시간부터 꼭 확인해 보세요.",
+            "ja": "20GB超の動画モデルを落とす前に、AISpecLabの音声・動画タブで想定生成時間をチェックしましょう。",
+            "es": "Comprueba primero los tiempos estimados en la pestaña Voz y Video de AISpecLab antes de descargar modelos de 20GB+."
           },
           "sourceName": "Hugging Face / Alibaba Wan",
           "sourceUrl": "https://huggingface.co/Wan-AI",
@@ -461,10 +461,10 @@
             "es": "La RTX 3060 12GB y la RTX 3090 24GB usada siguen siendo las reinas calidad-precio en foros de IA local."
           },
           "hardwareTakeaway": {
-            "en": "Compare your current GPU against target upgrades instantly in AIFitCheck’s device pages before spending on hardware.",
-            "ko": "그래픽카드를 업그레이드하기 전에 AIFitCheck에서 현재 기기와 구매 후보 기기의 실행 가능 모델 수를 먼저 비교해 보세요.",
-            "ja": "GPU買い替え前にAIFitCheckで現在機と候補機の対応モデル数を比較してみてください。",
-            "es": "Compara tu GPU actual con tu candidata en AIFitCheck antes de gastar en nuevo hardware."
+            "en": "Compare your current GPU against target upgrades instantly in AISpecLab’s device pages before spending on hardware.",
+            "ko": "그래픽카드를 업그레이드하기 전에 AISpecLab에서 현재 기기와 구매 후보 기기의 실행 가능 모델 수를 먼저 비교해 보세요.",
+            "ja": "GPU買い替え前にAISpecLabで現在機と候補機の対応モデル数を比較してみてください。",
+            "es": "Compara tu GPU actual con tu candidata en AISpecLab antes de gastar en nuevo hardware."
           },
           "sourceName": "r/LocalLLaMA Community Threads",
           "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/",
@@ -525,10 +525,10 @@
             "es": "Principiantes destacan el valor de directorios con enlaces oficiales verificados y diagnósticos 100% locales sin descargas."
           },
           "hardwareTakeaway": {
-            "en": "Never run any terminal command containing `curl`, `iwr`, `iex`, or Base64 from an unknown site. Every download button on AIFitCheck links exclusively to verified official domains.",
-            "ko": "출처 불명의 `curl`·`iwr`·`iex`·Base64 명령어는 절대 실행하지 마세요. AIFitCheck의 모든 설치 버튼은 검증된 공식 도메인으로만 연결됩니다.",
-            "ja": "出所不明のcurl・iwr・iex・Base64コマンドは絶対に実行しないでください。AIFitCheckは検証済み公式リンクのみ掲載しています。",
-            "es": "Nunca ejecutes comandos con curl, iwr, iex o Base64 de sitios desconocidos. AIFitCheck solo enlaza dominios oficiales verificados."
+            "en": "Never run any terminal command containing `curl`, `iwr`, `iex`, or Base64 from an unknown site. Every download button on AISpecLab links exclusively to verified official domains.",
+            "ko": "출처 불명의 `curl`·`iwr`·`iex`·Base64 명령어는 절대 실행하지 마세요. AISpecLab의 모든 설치 버튼은 검증된 공식 도메인으로만 연결됩니다.",
+            "ja": "出所不明のcurl・iwr・iex・Base64コマンドは絶対に実行しないでください。AISpecLabは検証済み公式リンクのみ掲載しています。",
+            "es": "Nunca ejecutes comandos con curl, iwr, iex o Base64 de sitios desconocidos. AISpecLab solo enlaza dominios oficiales verificados."
           },
           "sourceName": "LM Studio & Ollama Official Domains",
           "sourceUrl": "https://lmstudio.ai/"
@@ -569,7 +569,7 @@
       "sourcesTracked": [
         "r/LocalLLaMA",
         "Quasarzone / Clien Hardware Threads",
-        "AIFitCheck Anti-Scam Watch"
+        "AISpecLab Anti-Scam Watch"
       ],
       "readingTimeMin": 5
     }

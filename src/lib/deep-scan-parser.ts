@@ -1,5 +1,5 @@
 /**
- * AIFitCheck — Anti-ClickFix Deep Scan Commands & Parser
+ * AISpecLab — Anti-ClickFix Deep Scan Commands & Parser
  *
  * The commands below are SHORT, HUMAN-AUDITABLE, PLAIN-TEXT and 100% READ-ONLY.
  * They never download anything, never execute remote code, never use encoded

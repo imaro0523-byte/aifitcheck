@@ -357,7 +357,7 @@ export function HomeDashboard({
       }
       downloadSpecCardPng(
         payload,
-        `aifitcheck-${profile.deviceSlug || 'spec'}-${report.grade}.png`
+        `aispeclab-${profile.deviceSlug || 'spec'}-${report.grade}.png`
       );
       setCardStatus('done');
       window.setTimeout(() => setCardStatus('idle'), 2500);

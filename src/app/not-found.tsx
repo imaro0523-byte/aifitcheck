@@ -16,7 +16,7 @@ export default function NotFoundPage() {
           Page Not Found / 페이지를 찾을 수 없습니다
         </h1>
         <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
-          Choose your language below to return to AIFitCheck:
+          Choose your language below to return to AISpecLab:
         </p>
         <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-5">
           {SUPPORTED_LOCALES.map((loc) => (
