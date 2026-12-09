@@ -1001,9 +1001,86 @@ function buildDeviceCheckShort(device, lang) {
   };
 }
 
+function buildDailyNewsDec09Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/news/2026-12-09-daily-ai-briefing/`;
+  if (lang === 'ko') {
+    return {
+      id: 'news-2026-12-09-ergo-solar-ko',
+      lang: 'ko',
+      archetype: '데일리 AI 브리핑 · Style A (Nano Banana 3 3D 시네마틱)',
+      durationSec: 33,
+      title: '아마존 1.1T 무료 코딩 AI 에르고 충격! GPU 1장 국산 솔라 미니 4.5까지',
+      targetUrl,
+      hashtags: ['#AI뉴스', '#아마존에르고', '#솔라미니45', '#로컬AI', '#무료코딩AI'],
+      pinnedCommentText: `오늘자 AI 데일리 브리핑 원문 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 아마존 무료 코딩 에르고 vs 유료 코딩 AI, 여러분의 선택은?`,
+      beats: [
+        {
+          phase: '2026.12.09 AI 속보',
+          centerCaption: '유료 코딩 AI 긴장! 아마존 무료 폭탄',
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a sleek glowing obsidian and electric-emerald futuristic AI cube shattering a glowing red subscription padlock into crystal shards, dramatic blue and emerald rim lighting, deep dark midnight slate background, clean negative space at top and bottom for captions, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12 AI 긴급 속보',
+            headline: '유료 코딩 AI 시장에 무료 폭탄!',
+            sub: '아마존 에르고 · 국산 솔라 미니 4.5',
+            accent: 'red',
+          },
+          narration: '유료 코딩 AI 구독 시장에 대형 폭탄이 떨어졌습니다! 오늘 AI 뉴스 핵심 3가지, 딱 30초로 정리합니다.',
+        },
+        {
+          phase: '국산 단일 GPU 돌풍',
+          centerCaption: 'GPU 단 1장! 솔라 미니 4.5',
+          nb3Prompt:
+            'Vertical 9:16 dramatic 3D commercial product photography: a single sleek matte-black desktop GPU glowing with vivid emerald and gold plasma accents floating heroically in the foreground, outshining a blurred massive row of dark datacenter server racks behind it, volumetric studio spotlight, crisp Octane 3D render, dark uncluttered top and bottom edges, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '단일 GPU 효율 최상위권',
+            headline: 'GPU 1장으로 돌리는 솔라 미니 4.5!',
+            sub: '업스테이지 경량 모델 글로벌 돌풍',
+            accent: 'emerald',
+          },
+          narration: '첫 번째, 업스테이지의 솔라 미니 4.5가 GPU 단 한 장으로 중국 대형 오픈 모델과 대등한 성능을 찍으며 글로벌 최상위권에 올랐습니다!',
+        },
+        {
+          phase: '아마존 무료 에르고',
+          centerCaption: '1.1T 무료 코딩 AI 에르고(Ergo)',
+          nb3Prompt:
+            'Vertical 9:16 futuristic 3D isometric glass coding cube suspended over a dark reflective obsidian desk, glowing cobalt-blue and emerald translucent holographic code streams protected by a radiant crystalline shield, ultra crisp studio lighting, dark clean upper and lower margins, zero readable text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '보안 코딩 오픈웨이트 1위',
+            headline: '아마존 1.1T 무료 코딩 AI 에르고!',
+            sub: '클로드 코드 정면 겨냥 무료 출시',
+            accent: 'blue',
+          },
+          narration: '두 번째, 아마존이 1.1T 오픈웨이트 에르고와 무료 코딩 도구를 전격 공개했습니다. 보안 코드 평가에서 오픈웨이트 1위를 기록했죠.',
+        },
+        {
+          phase: '3,130조 토큰 결론',
+          centerCaption: '고수들의 80:20 하이브리드 공식',
+          nb3Prompt:
+            'Vertical 9:16 sleek minimalist 3D studio render of a luminous futuristic crystal balance scale in equilibrium: the larger emerald side holds a compact glowing home PC silicon microchip, the sapphire side holds a radiant cloud prism, dramatic dark slate studio lighting, clean empty space at top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'OpenRouter 3,130조 토큰 실측',
+            headline: '일상 80% 로컬·무료 + 핵심 20% 유료!',
+            sub: '데일리 AI 브리핑 · 프로필 & 관련영상 링크',
+            accent: 'emerald',
+          },
+          narration: '세 번째, OpenRouter 3,130조 토큰 분석 결과 고수들은 이미 80:20 하이브리드로 갈아탔습니다. 오늘 브리핑 원문과 내 PC 진단은 프로필과 관련 영상에서 바로 확인하세요!',
+        },
+      ],
+    };
+  }
+  return null;
+}
+
 function buildStarterViralPack() {
   const dMacM4 = devices.find((d) => d.slug === 'macbook-air-m4-16gb');
   const scripts = [];
+  const newsKo = buildDailyNewsDec09Short('ko');
+  if (newsKo) scripts.push(newsKo);
   for (const lang of ['ko', 'en']) {
     scripts.push(buildDec2026RankingsShort(lang));
     scripts.push(buildRtx4060vs3060Short(lang));

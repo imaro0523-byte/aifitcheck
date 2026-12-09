@@ -71,6 +71,7 @@ PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
 OUT_DIR = ROOT / "shorts-videos"
 BROLL_DIR = ROOT / "shorts-assets" / "broll"
 FLOW_BROLL_DIR = BROLL_DIR / "flow"
+NB3_DIR = ROOT / "shorts-assets" / "nb3"
 VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aifitcheck.pages.dev").strip()
@@ -116,6 +117,14 @@ def clean_caption_text(text: str) -> str:
 # ============================================================================
 KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     # Specific model / product compounds first (longest-match priority)
+    (r"\bSolar\s*Mini\s*4\.5\b", "솔라 미니 사점오"),
+    (r"\bUpstage\b", "업스테이지"),
+    (r"\bErgo\s*1\.0\b", "에르고 일점영"),
+    (r"\bErgo\b", "에르고"),
+    (r"\bOpenRouter\b", "오픈라우터"),
+    (r"\bAmazon\b", "아마존"),
+    (r"\b1\.1T\b", "일점일 조"),
+    (r"\b80[:/ ]20\b", "팔십 대 이십"),
     (r"\bRTX\s*5090\b", "알티엑스 오공구공"),
     (r"\bRTX\s*5080\b", "알티엑스 오공팔공"),
     (r"\bRTX\s*5070\s*Ti\b", "알티엑스 오공칠공 티아이"),
@@ -513,6 +522,45 @@ def render_visual_card(
 
     tag = clean_caption_text(card.get("tag") or beat.get("phase") or "")
 
+    if ctype == "nb3-float":
+        # Unobstructed Style A layout: compact floating tag + bold 1-line punchy header at top (y=210..445),
+        # leaving the entire center showcase window (y=460..1120) wide open for Nano Banana 3 3D artwork!
+        headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
+        stat_pill = clean_caption_text(card.get("sub") or "")
+        accent = card.get("accent", "blue")
+        pill_bg = (
+            (239, 68, 68, 240)
+            if accent == "red"
+            else (16, 185, 129, 240)
+            if accent == "emerald"
+            else (37, 99, 235, 240)
+        )
+        if tag:
+            tb = draw.textbbox((0, 0), tag, font=f_tag)
+            tw = min(card_w, (tb[2] - tb[0]) + 52)
+            draw.rounded_rectangle([cx - tw // 2, 212, cx + tw // 2, 270], radius=22, fill=pill_bg)
+            draw_centered_stroked_text(draw, 222, tag, f_tag, (255, 255, 255, 255), stroke_width=0, center_x=cx)
+
+        lines = wrap_text_pixels(draw, headline, f_big, card_w - 16)[:2]
+        cur_y = 290
+        for idx, line in enumerate(lines):
+            col = (250, 204, 21, 255) if idx == 0 else (255, 255, 255, 255)
+            draw_centered_stroked_text(draw, cur_y, line, f_big, col, stroke_width=10, center_x=cx)
+            cur_y += 86
+
+        if stat_pill:
+            sb = draw.textbbox((0, 0), stat_pill, font=f_sm)
+            sw = min(card_w, (sb[2] - sb[0]) + 54)
+            draw.rounded_rectangle(
+                [cx - sw // 2, cur_y + 10, cx + sw // 2, cur_y + 70],
+                radius=18,
+                fill=(10, 15, 30, 215),
+                outline=(250, 204, 21, 235),
+                width=3,
+            )
+            draw_centered_stroked_text(draw, cur_y + 21, stat_pill, f_sm, (241, 245, 249, 255), stroke_width=0, center_x=cx)
+        return
+
     if ctype == "hook":
         # Ultra-clean high-impact hook headline floating over crisp cinematic B-roll!
         headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
@@ -874,6 +922,72 @@ def maybe_generate_veo_hook(script: dict, out_mp4: Path, max_veo_monthly: int) -
     return None
 
 
+def generate_nb3_scene_image(script_id: str, beat_idx: int, prompt: str) -> Path | None:
+    """
+    Generate (or reuse cached) 9:16 1K 3D cinematic artwork via Google Nano Banana 3
+    (`models/gemini-nano-banana-3`, ~$0.0336 / ~KRW 45 per image; cached = 0 won on re-render!).
+    """
+    out_dir = NB3_DIR / script_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_png = out_dir / f"beat_{beat_idx}.png"
+    if out_png.exists() and out_png.stat().st_size > 20_000:
+        print(f"[nb3:cache] Reusing cached Nano Banana 3 scene -> {out_png.name}")
+        return out_png
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not api_key.isascii() or len(api_key) < 20:
+        print("[nb3] GEMINI_API_KEY missing -> falling back to Flow B-roll.")
+        return None
+
+    model = os.environ.get("NB3_MODEL", "gemini-nano-banana-3").strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    payload = json.dumps(
+        {
+            "contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {
+                "responseModalities": ["IMAGE"],
+                "imageConfig": {
+                    "aspectRatio": "9:16",
+                    "imageSize": "1K",
+                },
+            },
+        }
+    ).encode("utf-8")
+
+    for attempt in range(3):
+        req = urllib.request.Request(
+            url,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        try:
+            print(f"[nb3] Generating 9:16 1K 3D scene beat_{beat_idx} via {model}...")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            for part in parts:
+                inline = part.get("inlineData") or part.get("inline_data")
+                if inline and inline.get("data"):
+                    raw_img = base64.b64decode(inline["data"])
+                    if len(raw_img) > 15_000:
+                        out_png.write_bytes(raw_img)
+                        print(f"[nb3] Saved Nano Banana 3 scene -> {out_png.name} ({len(raw_img)//1024} KB)")
+                        return out_png
+        except urllib.error.HTTPError as exc:
+            err_body = ""
+            try:
+                err_body = exc.read().decode("utf-8", errors="ignore")[:220]
+            except Exception:
+                pass
+            print(f"[nb3] HTTP {exc.code} (attempt {attempt + 1}/3): {err_body}")
+            time.sleep(2.0 * (attempt + 1))
+        except Exception as exc:
+            print(f"[nb3] Error (attempt {attempt + 1}/3): {exc}")
+            time.sleep(2.0 * (attempt + 1))
+    return None
+
+
 def resolve_primary_hook(script: dict, use_veo: bool, max_veo_monthly: int) -> Path | None:
     sid = script["id"]
     cached = BROLL_DIR / f"{sid}.mp4"
@@ -907,6 +1021,7 @@ def render_script_to_mp4(
     use_veo: bool = False,
     max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY,
     tts_mode: str = "auto",
+    use_nb3: bool = False,
 ) -> Path:
     sid = script["id"]
     lang = script.get("lang", "ko")
@@ -915,7 +1030,7 @@ def render_script_to_mp4(
     BROLL_DIR.mkdir(parents=True, exist_ok=True)
     FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
 
-    primary_hook = resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
+    primary_hook = None if use_nb3 else resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
     used_engines: set[str] = set()
 
     with tempfile.TemporaryDirectory(prefix=f"aifit_v2_{sid}_") as tmp:
@@ -961,10 +1076,63 @@ def render_script_to_mp4(
             ov_list = work / f"ov_list_{idx}.txt"
             ov_list.write_text("\n".join(ov_concat_lines) + "\n", encoding="utf-8")
 
-            broll_clip = pick_scene_broll(sid, idx, primary_hook)
-            seg_mp4 = work / f"seg_{idx}.mp4"
+            nb3_img: Path | None = None
+            if use_nb3 and beat.get("nb3Prompt"):
+                nb3_img = generate_nb3_scene_image(sid, idx, beat["nb3Prompt"])
 
-            if broll_clip is not None and broll_clip.exists():
+            broll_clip = None if nb3_img is not None else pick_scene_broll(sid, idx, primary_hook)
+            seg_mp4 = work / f"seg_{idx}.mp4"
+            frames = int(dur * FPS) + 2
+
+            if nb3_img is not None and nb3_img.exists():
+                # Smooth Ken Burns dynamic push-in / pan motion over bespoke Nano Banana 3 9:16 3D artwork!
+                if idx % 2 == 0:
+                    zp = f"zoompan=z='min(1.12,1+0.00055*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+                else:
+                    zp = f"zoompan=z='max(1.0,1.11-0.0005*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+                cmd = [
+                    ffmpeg_exe,
+                    "-y",
+                    "-loop",
+                    "1",
+                    "-i",
+                    str(nb3_img),
+                    "-f",
+                    "concat",
+                    "-safe",
+                    "0",
+                    "-i",
+                    str(ov_list),
+                    "-i",
+                    str(wav_path),
+                    "-filter_complex",
+                    f"[0:v]scale=1200:2134:force_original_aspect_ratio=increase,crop=1200:2134,{zp},format=rgba[bg];"
+                    f"[1:v]fps={FPS},format=rgba[ov];"
+                    f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
+                    "-map",
+                    "[v]",
+                    "-map",
+                    "2:a",
+                    "-t",
+                    f"{dur:.2f}",
+                    "-c:v",
+                    "libx264",
+                    "-preset",
+                    "medium",
+                    "-crf",
+                    "19",
+                    "-c:a",
+                    "aac",
+                    "-b:a",
+                    "160k",
+                    "-ar",
+                    "44100",
+                    "-ac",
+                    "2",
+                    "-shortest",
+                    str(seg_mp4),
+                ]
+            elif broll_clip is not None and broll_clip.exists():
                 # Darken B-roll slightly on infographic scenes (idx >= 1) so broadcast cards pop cleanly!
                 eq_filter = "eq=brightness=-0.04:contrast=1.06" if idx == 0 else "eq=brightness=-0.22:contrast=1.05:saturation=0.9"
                 cmd = [
@@ -1126,6 +1294,7 @@ def main() -> None:
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
     parser.add_argument("--lang", choices=["ko", "en", "all"], default="all")
     parser.add_argument("--veo", action="store_true", help="Enable Method A (Gemini Omni API) -> Method B (Flow) cascade")
+    parser.add_argument("--nb3", action="store_true", help="Style A: generate bespoke 9:16 1K 3D scene visuals via Nano Banana 3 (cached after 1st run)")
     parser.add_argument("--max-veo-monthly", type=int, default=DEFAULT_MAX_VEO_MONTHLY)
     parser.add_argument("--tts", choices=["auto", "elevenlabs", "gemini", "edge"], default="auto")
     args = parser.parse_args()
@@ -1148,9 +1317,16 @@ def main() -> None:
         selected = scripts[: args.limit]
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    print(f"[init] V2 Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | FlowPool={len(list_flow_pool())} clips")
+    print(f"[init] V3 Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | NB3={args.nb3} | FlowPool={len(list_flow_pool())} clips")
     rendered = [
-        render_script_to_mp4(s, ffmpeg_exe, use_veo=args.veo, max_veo_monthly=args.max_veo_monthly, tts_mode=args.tts)
+        render_script_to_mp4(
+            s,
+            ffmpeg_exe,
+            use_veo=args.veo,
+            max_veo_monthly=args.max_veo_monthly,
+            tts_mode=args.tts,
+            use_nb3=args.nb3,
+        )
         for s in selected
     ]
     print("\n=== V2 RENDER COMPLETE ===")
