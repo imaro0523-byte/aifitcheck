@@ -4,17 +4,21 @@
 
 ---
 
-## 1단계. 채널 프로필 3분 세팅 (클릭 가능 링크 확보)
+## 1단계. 유튜브 브랜드 채널 10초 개설 & 프로필 세팅 (클릭 가능 링크 확보)
 
-- **추천 채널명:** `AIFitCheck — 로컬 AI · AI 랭킹 3초 검증` *(글로벌 영어 채널 별도 운영 시: `AIFitCheck — Local AI & Rankings`)*
-- **추천 핸들:** `@aifitcheck` *(또는 `@aifitcheck_kr`)*
+- **브랜드 채널 바로 만들기 (기존 구글 계정 안에 독립 채널 생성):**
+  - https://www.youtube.com/channel_switcher 접속 → **`채널 만들기`** 클릭
+- **패션 사이트와 0% 겹치는 추천 채널명 / 핸들:**
+  - 1순위 추천: **`AISpecLab — 로컬 AI 사양·랭킹·뉴스`** / 핸들 `@aispeclab`
+  - 대안: `RunAICheck` (`@runaicheck`), `LocalAIRadar` (`@localairadar`), `MyAISpec` (`@myaispec`)
 - **채널 설명 (복붙):**
-  > 서버 전송 0% · 설치 없이 3초 만에 내 PC·맥북·스마트폰에서 돌아가는 무료 로컬 AI와 2026 최신 AI 통합 랭킹을 검증합니다.
-  > 👉 무료 진단 바로가기: https://aifitcheck.pages.dev/ko/
-- **채널 프로필 외부 링크 (최상단 3개 등록 — 모바일 홈에서 바로 클릭 가능!):**
+  > 서버 전송 0% · 설치 없이 3초 만에 내 PC·맥북·스마트폰에서 돌아가는 무료 로컬 AI, 2026 최신 AI 통합 랭킹, 그리고 매일 업데이트되는 AI 데일리 뉴스레터를 제공합니다.
+  > 👉 무료 진단 & 데일리 브리핑: https://aifitcheck.pages.dev/ko/
+- **채널 프로필 외부 링크 (최상단 4개 등록 — 모바일 홈에서 바로 클릭 가능!):**
   1. `내 PC 로컬 AI 3초 무료 진단` → `https://aifitcheck.pages.dev/ko/`
   2. `2026.12 로컬+클라우드 AI 통합 랭킹` → `https://aifitcheck.pages.dev/ko/rankings/`
-  3. `월 0원 무료 클라우드 AI 황금 조합` → `https://aifitcheck.pages.dev/ko/cloud-ai/`
+  3. `매일 업데이트 AI 데일리 뉴스레터` → `https://aifitcheck.pages.dev/ko/news/`
+  4. `월 0원 무료 클라우드 AI 황금 조합` → `https://aifitcheck.pages.dev/ko/cloud-ai/`
 
 ---
 
