@@ -301,6 +301,14 @@ function cleanShortTitle(rawTitle, maxChars) {
   return out || head.slice(0, maxChars);
 }
 
+function clipSentence(text, maxChars) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxChars) return clean;
+  const cut = clean.slice(0, maxChars);
+  const lastBreak = Math.max(cut.lastIndexOf('.'), cut.lastIndexOf('—'), cut.lastIndexOf(','), cut.lastIndexOf(' '));
+  return (lastBreak > maxChars * 0.55 ? cut.slice(0, lastBreak) : cut).trim().replace(/[,:;-]+$/, '');
+}
+
 function buildGuideShort(guide, lang, archetypeOverride) {
   const isKo = lang === 'ko';
   const rawTitle = (isKo ? guide.title.ko : guide.title.en) || guide.title.en;
@@ -308,15 +316,25 @@ function buildGuideShort(guide, lang, archetypeOverride) {
   const shortTitle = viralOverride || cleanShortTitle(rawTitle, isKo ? 42 : 54);
   const takeaways = (isKo ? guide.keyTakeaways.ko : guide.keyTakeaways.en) || guide.keyTakeaways.en;
   const verdict = guide.communityVerdict;
-  const bottomLine = verdict
-    ? (isKo ? verdict.bottomLine.ko : verdict.bottomLine.en) || verdict.bottomLine.en
-    : takeaways[takeaways.length - 1];
-  const pro0 = verdict
-    ? ((isKo ? verdict.pros.ko : verdict.pros.en) || verdict.pros.en)[0]
-    : takeaways[0];
-  const con0 = verdict
-    ? ((isKo ? verdict.cons.ko : verdict.cons.en) || verdict.cons.en)[0]
-    : takeaways[1] || takeaways[0];
+  const bottomLine = clipSentence(
+    verdict
+      ? (isKo ? verdict.bottomLine.ko : verdict.bottomLine.en) || verdict.bottomLine.en
+      : takeaways[takeaways.length - 1],
+    isKo ? 68 : 110
+  );
+  const pro0 = clipSentence(
+    verdict
+      ? ((isKo ? verdict.pros.ko : verdict.pros.en) || verdict.pros.en)[0]
+      : takeaways[0],
+    isKo ? 48 : 85
+  );
+  const con0 = clipSentence(
+    verdict
+      ? ((isKo ? verdict.cons.ko : verdict.cons.en) || verdict.cons.en)[0]
+      : takeaways[1] || takeaways[0],
+    isKo ? 48 : 85
+  );
+  const coreFact = clipSentence(takeaways[0], isKo ? 64 : 105);
   const targetUrl = `${SITE_URL}/${lang}/guides/${guide.slug}/`;
 
   if (isKo) {
@@ -324,7 +342,7 @@ function buildGuideShort(guide, lang, archetypeOverride) {
       id: `guide-${guide.slug}-ko`,
       lang: 'ko',
       archetype: archetypeOverride || '공식 ①/⑤ · 실사용 후기 반전 비교 (Guide to Short)',
-      durationSec: 38,
+      durationSec: 36,
       title: shortTitle,
       targetUrl,
       hashtags: ['#AI비교', '#로컬AI', '#AIFitCheck', '#챗GPT대체', '#IT꿀팁'],
@@ -332,39 +350,39 @@ function buildGuideShort(guide, lang, archetypeOverride) {
       loopBridgeNote: '마지막 질문에서 호흡을 끊지 않고 0초 첫 문장으로 연결',
       beats: [
         {
-          time: '0:00-0:03',
-          phase: '3중 훅 (반전/손실 회피)',
-          centerCaption: `스펙표만 믿고 샀다가 후회합니다! ⚠️`,
+          time: '0:00-0:04',
+          phase: '핵심 반전',
+          centerCaption: `스펙표만 믿고 샀다가 후회합니다!`,
           visual: `가이드 비교표 핵심 행 0.3초 줌인 + 빨간 경고 아이콘 플래시`,
-          narration: `${shortTitle} — 스펙표만 보고 골랐다가 돈 날리는 분들 정말 많습니다.`,
+          narration: `${shortTitle}, 스펙표만 보고 고르면 진짜 후회합니다.`,
         },
         {
-          time: '0:03-0:12',
-          phase: '핵심 팩트 1 (커뮤니티 실사용)',
-          centerCaption: `실사용자 핵심 발견 #1`,
+          time: '0:04-0:13',
+          phase: '실사용자 팩트',
+          centerCaption: `실사용 테스트 핵심 1줄`,
           visual: `AIFitCheck 가이드 비교표 하이라이트 스크롤 (1.5초 컷 전환)`,
-          narration: `글로벌과 국내 실사용 후기를 전부 모아보면 첫 번째 팩트가 바로 갈립니다. ${takeaways[0]}`,
+          narration: `실사용 후기의 핵심은 딱 하나입니다. ${coreFact}.`,
         },
         {
-          time: '0:12-0:23',
-          phase: '장단점 대결 (Pros vs Cons)',
-          centerCaption: `장점 🟢 vs 치명적 함정 🔴`,
+          time: '0:13-0:23',
+          phase: '장단점 대결',
+          centerCaption: `확실한 강점 vs 치명적 함정`,
           visual: `화면 좌우 분할: 초록 체크(장점) → 빨간 경고(단점) 순차 팝업`,
-          narration: `확실한 강점은 ${pro0} 하지만 주의할 점도 명확합니다. ${con0}`,
+          narration: `장점은 ${pro0}. 반대로 단점은 ${con0}.`,
         },
         {
-          time: '0:23-0:33',
-          phase: '최종 판정 (Payoff)',
-          centerCaption: `결론 딱 1줄 정리 ✅`,
+          time: '0:23-0:31',
+          phase: '1줄 최종 결론',
+          centerCaption: `선택 기준 딱 1줄 정리`,
           visual: `AIFitCheck 최종 결론 카드 줌인 + 관련 기기 바로 진단 버튼 노출`,
-          narration: `${bottomLine}`,
+          narration: `결론입니다. ${bottomLine}.`,
         },
         {
-          time: '0:33-0:38',
-          phase: '토론 댓글 유도 + 유입 CTA',
+          time: '0:31-0:37',
+          phase: '3초 무료 진단',
           centerCaption: `전체 비교표 · 프로필 & 관련영상 링크`,
           visual: `관련 동영상 화살표 표시 + 하단 직접 주소 [${SITE_DOMAIN}]`,
-          narration: `전체 비교표와 내 PC 3초 진단은 프로필 링크나 아래 관련 동영상에서 바로 확인하세요! 여러분은 어떤 선택이 더 낫다고 보시나요?`,
+          narration: `전체 비교표와 내 PC 3초 진단은 프로필이나 아래 관련 영상에서 바로 보세요! 여러분의 선택은요?`,
         },
       ],
     };
@@ -374,7 +392,7 @@ function buildGuideShort(guide, lang, archetypeOverride) {
     id: `guide-${guide.slug}-en`,
     lang: 'en',
     archetype: archetypeOverride || 'Formula 1/5 · Community Reality Check (Guide to Short)',
-    durationSec: 38,
+    durationSec: 36,
     title: shortTitle,
     targetUrl,
     hashtags: ['#LocalAI', '#AIComparison', '#AIFitCheck', '#TechShorts', '#AIHardware'],
@@ -382,39 +400,39 @@ function buildGuideShort(guide, lang, archetypeOverride) {
     loopBridgeNote: 'Trim silence at end so final hook loops smoothly back to 0:00.',
     beats: [
       {
-        time: '0:00-0:03',
-        phase: 'Triple-Layer Hook',
-        centerCaption: `Stop Buying Based on Spec Sheets! ⚠️`,
+        time: '0:00-0:04',
+        phase: 'KEY TAKEAWAY',
+        centerCaption: `Stop Buying Based on Spec Sheets!`,
         visual: `Zoom directly into the red/green comparison row on AIFitCheck guide page`,
-        narration: `${shortTitle}—if you only read marketing benchmarks, you're about to waste money.`,
+        narration: `${shortTitle}—trusting spec sheets alone costs you big.`,
       },
       {
-        time: '0:03-0:12',
-        phase: 'Core Reality #1',
+        time: '0:04-0:13',
+        phase: 'REAL BENCHMARK',
         centerCaption: `Real User Consensus #1`,
         visual: `1.5s cuts across the AIFitCheck comparison table highlighting numbers in yellow`,
-        narration: `Across hundreds of real community tests, one fact changes everything: ${takeaways[0]}`,
+        narration: `Real community tests prove one thing fast: ${coreFact}.`,
       },
       {
-        time: '0:12-0:23',
-        phase: 'Pros vs Watchout Clash',
-        centerCaption: `Big Win 🟢 vs Hidden Trap 🔴`,
+        time: '0:13-0:23',
+        phase: 'PROS vs CONS',
+        centerCaption: `Big Win vs Hidden Trap`,
         visual: `Split overlay: Green Pros card flashes in, then Amber/Red Watchout card zooms`,
-        narration: `The big strength: ${pro0}. The catch nobody mentions until after you buy: ${con0}.`,
+        narration: `Big win: ${pro0}. Hidden catch: ${con0}.`,
       },
       {
-        time: '0:23-0:33',
-        phase: 'Clear Verdict',
-        centerCaption: `Bottom Line Verdict ✅`,
+        time: '0:23-0:31',
+        phase: 'FINAL VERDICT',
+        centerCaption: `Bottom Line Verdict`,
         visual: `AIFitCheck Community Verdict card + clickable hardware links highlight`,
-        narration: `${bottomLine}`,
+        narration: `Bottom line: ${bottomLine}.`,
       },
       {
-        time: '0:33-0:38',
-        phase: 'Debate Comment + Funnel CTA',
+        time: '0:31-0:37',
+        phase: 'FREE 3s SCAN',
         centerCaption: `Full Table · Link in Profile & Video`,
         visual: `Arrow pointing to Related Video & Channel Profile Link (${SITE_DOMAIN})`,
-        narration: `Grab the full table and test your own PC in 3 seconds via our profile link or the related video below. Which one would you pick?`,
+        narration: `Get the full table and test your PC in 3 seconds via our profile or related video below. Which one wins for you?`,
       },
     ],
   };
@@ -436,39 +454,39 @@ function buildDec2026RankingsShort(lang) {
       loopBridgeNote: '마지막 문장에서 호흡 없이 0초 첫 문장으로 자연 루프',
       beats: [
         {
-          time: '0:00-0:03',
-          phase: '3중 훅 (최신 트렌드)',
-          centerCaption: '2026년 12월 AI 진짜 1위는? 🏆',
+          time: '0:00-0:05',
+          phase: '2026.12 최신 AI 랭킹',
+          centerCaption: '2026년 12월 AI 진짜 1위는?',
           visual: 'AIFitCheck /ko/rankings/ 통합 TOP 5 화면 0.3초 줌인',
-          narration: '아직도 옛날 챗GPT 순위 보고 계신가요? 2026년 12월 최신 글로벌 AI 순위가 완전히 뒤집혔습니다.',
+          narration: '아직도 옛날 AI 순위 보시나요? 12월 최신 글로벌 판도가 완전히 뒤집혔습니다.',
         },
         {
-          time: '0:03-0:12',
+          time: '0:05-0:14',
           phase: '클라우드 AI 3강 대결',
           centerCaption: '페이블 5.2 vs 제미나이 4 vs GPT-6.2',
           visual: 'Artificial Analysis · LMArena 배지 + 통합 1~3위 줌인',
-          narration: '종합 지능과 코딩 에이전트는 클로드 페이블 5.2가 1위, 블라인드 선호도는 제미나이 4 카본과 네온이 최상위, 정밀 수학은 GPT-6.2 아스트라가 바짝 쫓고 있습니다.',
+          narration: '코딩·지능 1위는 클로드 페이블 5.2, 블라인드 선호도는 제미나이 4, 정밀 수학은 GPT-6.2 아스트라가 3강입니다.',
         },
         {
-          time: '0:12-0:23',
-          phase: '오픈웨이트 로컬 AI 반전',
+          time: '0:14-0:23',
+          phase: '로컬 오픈 AI 반전',
           centerCaption: '무료 오픈 AI: Kimi K3.1 · DeepSeek V4 · Qwen4',
           visual: '로컬 AI TOP 3 카드 + 실시간 HF 다운로드 지표 강조',
-          narration: '더 놀라운 건 오픈웨이트 로컬 AI입니다. Kimi K3.1 프로와 DeepSeek V4, 그리고 12월에 나온 Qwen4가 100만 컨텍스트로 상용 모델을 턱밑까지 추격했습니다.',
+          narration: '더 놀라운 건 무료 오픈 AI! Kimi K3.1, DeepSeek V4, 신작 Qwen4가 100만 컨텍스트로 상용 모델을 추격했습니다.',
         },
         {
           time: '0:23-0:31',
-          phase: '이미지 · 영상 · 음성까지 한눈에',
-          centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 매주 자동 갱신',
+          phase: '이미지 · 영상 · 음성까지',
+          centerCaption: 'FLUX 3.1 · Wan 2.2 · LTX-2.5 매주 갱신',
           visual: '이미지/영상 탭 전환 + 주간 자동 동기화 배지 줌인',
-          narration: '이미지 FLUX 3.1, 영상 Wan 2.2와 LTX-2.5까지! 6개 분야 로컬·클라우드 통합 순위를 매주 자동으로 업데이트해 정리했습니다.',
+          narration: '이미지 FLUX 3.1, 영상 Wan 2.2와 LTX-2.5까지 6개 분야 통합 순위를 매주 자동 정리합니다.',
         },
         {
-          time: '0:31-0:36',
-          phase: '토론 댓글 + 유입 CTA',
+          time: '0:31-0:37',
+          phase: '전체 순위 & 3초 진단',
           centerCaption: '전체 AI 랭킹 · 프로필 & 관련영상 링크',
           visual: `하단 관련 동영상 및 프로필 링크 안내 (${SITE_DOMAIN})`,
-          narration: '전체 통합 순위와 내 PC 무료 진단은 채널 프로필 링크나 아래 관련 동영상에서 바로 확인하세요! 여러분이 뽑는 올해 최고의 AI는 무엇인가요?',
+          narration: '전체 순위와 내 PC 무료 진단은 프로필이나 아래 관련 영상에서 바로 확인하세요! 여러분의 1위 AI는요?',
         },
       ],
     };

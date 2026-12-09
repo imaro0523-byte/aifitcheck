@@ -115,8 +115,24 @@ def get_font(lang: str, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
 
 
 def clean_caption_text(text: str) -> str:
-    # Strip emoji glyphs that Malgun/Segoe UI cannot render cleanly as color
-    return re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf]", "", text).strip()
+    # Strip emoji glyphs, variation selectors (U+FE0E/U+FE0F), and ZWJ so Windows fonts never draw empty tofu boxes
+    cleaned = re.sub(r"[\U00010000-\U0010ffff\u2600-\u27bf\ufe0e\ufe0f\u200d]", "", text)
+    return re.sub(r"\s{2,}", " ", cleaned).strip()
+
+
+def format_viewer_phase_badge(phase: str, beat_idx: int, beat_count: int, lang: str) -> str:
+    """Ensure viewers see crisp editorial chapter tags rather than internal scriptwriting notes."""
+    p = clean_caption_text(phase)
+    internal_markers = ("3중 훅", "Triple-Layer", "유입 CTA", "Funnel CTA", "심리스 루프", "1.5초 컷", "Payoff")
+    if any(m in p for m in internal_markers):
+        if lang == "ko":
+            defaults = ["핵심 이슈", "실사용 팩트", "핵심 비교", "1줄 결론", "3초 무료 진단"]
+        else:
+            defaults = ["KEY TAKEAWAY", "REAL BENCHMARK", "PROS vs CONS", "FINAL VERDICT", "FREE 3s SCAN"]
+        if beat_idx == beat_count - 1:
+            return defaults[-1]
+        return defaults[min(beat_idx, len(defaults) - 1)]
+    return p
 
 
 def wrap_text_pixels(
@@ -256,7 +272,7 @@ def build_caption_overlay(
     f_headline = get_font(lang, 56 if lang == "ko" else 52, bold=True)
     f_sub = get_font(lang, 38 if lang == "ko" else 36, bold=False)
 
-    phase_clean = clean_caption_text(phase)
+    phase_clean = format_viewer_phase_badge(phase, beat_idx, beat_count, lang)
     headline_lines = wrap_text_pixels(draw, center_caption, f_headline, max_text_w)[:3]
     # Show concise punchy narration excerpt (first ~90 chars) for mute viewers
     narr_short = clean_caption_text(narration)
@@ -383,35 +399,53 @@ def pick_method_b_flow_clip(script_id: str) -> Path | None:
 
 
 def _extract_interaction_video(data: dict) -> tuple[bytes | None, str | None]:
-    """Extract inline base64 bytes or downloadable URI from a Gemini Interactions API response."""
-    outputs = data.get("outputs") or []
-    for item in outputs:
-        if not isinstance(item, dict):
-            continue
-        itype = str(item.get("type", "")).lower()
-        mime = str(item.get("mime_type") or item.get("mimeType") or "").lower()
-        if itype == "video" or mime.startswith("video/"):
-            if item.get("data"):
-                return base64.b64decode(item["data"]), None
-            if item.get("uri"):
-                return None, str(item["uri"])
-        # Nested parts fallback
-        for part in item.get("parts") or []:
-            if not isinstance(part, dict):
-                continue
-            inline = part.get("inline_data") or part.get("inlineData") or {}
-            if str(inline.get("mime_type") or inline.get("mimeType") or "").startswith("video/") and inline.get("data"):
-                return base64.b64decode(inline["data"]), None
-            fdata = part.get("file_data") or part.get("fileData") or {}
-            if str(fdata.get("mime_type") or fdata.get("mimeType") or "").startswith("video/") and fdata.get("file_uri"):
-                return None, str(fdata["file_uri"])
-    out_vid = data.get("output_video") or data.get("outputVideo")
-    if isinstance(out_vid, dict):
-        if out_vid.get("data"):
-            return base64.b64decode(out_vid["data"]), None
-        if out_vid.get("uri"):
-            return None, str(out_vid["uri"])
-    return None, None
+    """Recursively extract inline base64 MP4 bytes or downloadable video URI from any Gemini Interactions response."""
+
+    def walk(node: object, video_hint: bool = False) -> tuple[bytes | None, str | None]:
+        if isinstance(node, list):
+            for elem in node:
+                b, u = walk(elem, video_hint)
+                if b is not None or u is not None:
+                    return b, u
+            return None, None
+        if not isinstance(node, dict):
+            return None, None
+
+        itype = str(node.get("type", "")).lower()
+        mime = str(node.get("mime_type") or node.get("mimeType") or "").lower()
+        is_vid = video_hint or itype == "video" or mime.startswith("video/")
+
+        if is_vid:
+            for key in ("data", "bytes", "video_bytes", "videoBytes"):
+                val = node.get(key)
+                if isinstance(val, str) and len(val) > 1000:
+                    try:
+                        return base64.b64decode(val), None
+                    except Exception:
+                        pass
+            for key in ("uri", "url", "file_uri", "fileUri", "video_uri", "download_uri"):
+                val = node.get(key)
+                if isinstance(val, str) and (val.startswith("http") or val.startswith("files/")):
+                    return None, val
+
+        # Also detect raw base64 MP4 headers anywhere in large string values
+        for key, val in node.items():
+            if isinstance(val, str) and len(val) > 20_000 and key in ("data", "bytes", "content"):
+                try:
+                    decoded = base64.b64decode(val[:64])
+                    if b"ftyp" in decoded or b"webm" in decoded.lower():
+                        return base64.b64decode(val), None
+                except Exception:
+                    pass
+
+        for key, val in node.items():
+            if isinstance(val, (dict, list)):
+                b, u = walk(val, is_vid or "video" in key.lower())
+                if b is not None or u is not None:
+                    return b, u
+        return None, None
+
+    return walk(data, False)
 
 
 def maybe_generate_veo_hook(
@@ -515,9 +549,7 @@ def maybe_generate_veo_hook(
                     "model": model,
                     "input": prompt,
                     "background": True,
-                    "generation_config": {
-                        "response_modalities": ["video"],
-                    },
+                    "response_modalities": ["video"],
                 }
             ).encode("utf-8")
             req = urllib.request.Request(
@@ -546,7 +578,12 @@ def maybe_generate_veo_hook(
                         break
 
             if raw_bytes is None and vid_uri:
-                dreq = urllib.request.Request(vid_uri, headers={"x-goog-api-key": api_key})
+                dl_url = (
+                    vid_uri
+                    if vid_uri.startswith("http")
+                    else f"https://generativelanguage.googleapis.com/v1beta/{vid_uri.lstrip('/')}?alt=media"
+                )
+                dreq = urllib.request.Request(dl_url, headers={"x-goog-api-key": api_key})
                 with urllib.request.urlopen(dreq, timeout=90) as dresp:
                     raw_bytes = dresp.read()
 
@@ -561,9 +598,25 @@ def maybe_generate_veo_hook(
                     f"(monthly usage: {usage['count']}/{max_veo_monthly}, ~${usage['estimatedUsd']:.2f})"
                 )
                 return out_mp4
+
+            # Save sanitized schema snapshot (truncate long strings, never log keys) for troubleshooting
+            def _scrub(obj: object) -> object:
+                if isinstance(obj, dict):
+                    return {k: _scrub(v) for k, v in obj.items()}
+                if isinstance(obj, list):
+                    return [_scrub(v) for v in obj[:5]]
+                if isinstance(obj, str) and len(obj) > 180:
+                    return f"{obj[:120]}... <len={len(obj)}>"
+                return obj
+
+            debug_path = ROOT / "shorts-assets" / ".last-interaction-debug.json"
+            debug_path.parent.mkdir(parents=True, exist_ok=True)
+            debug_path.write_text(
+                json.dumps(_scrub(inter), ensure_ascii=False, indent=2), encoding="utf-8"
+            )
             print(
                 f"[video:A] Interaction finished without video output "
-                f"(status={inter.get('status')}) -> falling back to Method B."
+                f"(status={inter.get('status')}, saved debug schema -> {debug_path.name}) -> falling back to Method B."
             )
     except urllib.error.HTTPError as exc:
         body = ""
