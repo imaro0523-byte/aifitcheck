@@ -851,9 +851,14 @@ def render_script_to_mp4(
                 f"FFmpeg concat failed:\n{cproc.stderr.decode('utf-8', errors='ignore')[-800:]}"
             )
 
-    # 4. Write ready-to-paste YouTube upload metadata card
+    # 4. Write ready-to-paste YouTube upload metadata card (clean public copy, no internal notes)
     meta_txt = OUT_DIR / f"{sid}-upload.txt"
-    hashtags = " ".join(script.get("hashtags", []))
+    hashtags = " ".join(script.get("hashtags", [])) + " #AISpecLab #Shorts"
+    cta_line = (
+        f"👉 전체 내용 & 내 PC 3초 무료 진단은 채널 프로필 링크 또는 아래 '관련 동영상'에서 바로 확인하세요!\n(공식 사이트: {SITE_DOMAIN})"
+        if lang == "ko"
+        else f"👉 Check the full guide & test your PC in 3 seconds via our channel profile link or the Related Video below!\n(Official site: {SITE_DOMAIN})"
+    )
     meta_txt.write_text(
         "\n".join(
             [
@@ -861,8 +866,8 @@ def render_script_to_mp4(
                 "",
                 "DESCRIPTION:",
                 f"{script['title']}",
-                f"URL: {script.get('targetUrl', SITE_URL_RAW + '/')}",
-                "(※ 쇼츠 설명란 링크는 모바일에서 클릭이 제한되므로, 채널 프로필 상단 링크 및 1분 소개 '관련 동영상'을 반드시 연결해 주세요!)",
+                "",
+                cta_line,
                 "",
                 hashtags,
                 "",
