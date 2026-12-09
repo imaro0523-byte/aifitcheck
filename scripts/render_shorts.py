@@ -82,24 +82,38 @@ WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 
+FONTS_DIR = ROOT / "shorts-assets" / "fonts"
+FONT_PRETENDARD_BLACK = str(FONTS_DIR / "Pretendard-Black.otf")
+FONT_PRETENDARD_EXTRABOLD = str(FONTS_DIR / "Pretendard-ExtraBold.otf")
+FONT_PRETENDARD_BOLD = str(FONTS_DIR / "Pretendard-Bold.otf")
+FONT_PRETENDARD_SEMIBOLD = str(FONTS_DIR / "Pretendard-SemiBold.otf")
+
 FONT_KO_BOLD = r"C:\Windows\Fonts\malgunbd.ttf"
 FONT_KO_REG = r"C:\Windows\Fonts\malgun.ttf"
 FONT_EN_BOLD = r"C:\Windows\Fonts\segoeuib.ttf"
 FONT_EN_REG = r"C:\Windows\Fonts\segoeui.ttf"
 
 
-def get_font(lang: str, size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
-    candidates = (
-        [FONT_KO_BOLD, FONT_KO_REG, FONT_EN_BOLD]
-        if lang == "ko"
-        else [FONT_EN_BOLD, FONT_KO_BOLD, FONT_EN_REG]
-    )
-    if not bold:
-        candidates = (
-            [FONT_KO_REG, FONT_KO_BOLD, FONT_EN_REG]
-            if lang == "ko"
-            else [FONT_EN_REG, FONT_KO_REG, FONT_EN_BOLD]
-        )
+def get_font(lang: str, size: int, bold: bool = True, black: bool = False) -> ImageFont.FreeTypeFont:
+    if black:
+        candidates = [
+            FONT_PRETENDARD_BLACK,
+            FONT_PRETENDARD_EXTRABOLD,
+            FONT_PRETENDARD_BOLD,
+            FONT_KO_BOLD if lang == "ko" else FONT_EN_BOLD,
+        ]
+    elif bold:
+        candidates = [
+            FONT_PRETENDARD_EXTRABOLD,
+            FONT_PRETENDARD_BOLD,
+            FONT_KO_BOLD if lang == "ko" else FONT_EN_BOLD,
+        ]
+    else:
+        candidates = [
+            FONT_PRETENDARD_SEMIBOLD,
+            FONT_PRETENDARD_BOLD,
+            FONT_KO_REG if lang == "ko" else FONT_EN_REG,
+        ]
     for fp in candidates:
         if os.path.exists(fp):
             return ImageFont.truetype(fp, size)
@@ -514,11 +528,11 @@ def render_visual_card(
     cx = (x0 + x1) // 2
     card_w = x1 - x0
 
-    f_tag = get_font(lang, 30, bold=True)
-    f_big = get_font(lang, 68 if lang == "ko" else 62, bold=True)
+    f_tag = get_font(lang, 29, bold=True)
+    f_big = get_font(lang, 68 if lang == "ko" else 62, black=True)
     f_med = get_font(lang, 44 if lang == "ko" else 40, bold=True)
-    f_sm = get_font(lang, 34 if lang == "ko" else 31, bold=False)
-    f_num = get_font(lang, 96, bold=True)
+    f_sm = get_font(lang, 33 if lang == "ko" else 31, bold=False)
+    f_num = get_font(lang, 96, black=True)
 
     tag = clean_caption_text(card.get("tag") or beat.get("phase") or "")
 
@@ -698,6 +712,24 @@ def render_visual_card(
             cur_y += 50
 
 
+def draw_smooth_vertical_vignette(overlay: Image.Image) -> None:
+    """Draw seamless alpha fade top & bottom so there is zero hard straight edge over 3D artwork."""
+    grad = Image.new("RGBA", (1, HEIGHT), (0, 0, 0, 0))
+    px = grad.load()
+    # Top smooth fade (y=0..460: alpha 215 -> 0)
+    for y in range(460):
+        t = 1.0 - (y / 460.0)
+        a = int(215 * (t ** 1.65))
+        px[0, y] = (7, 11, 22, a)
+    # Bottom smooth fade (y=1020..1920: alpha 0 -> 235)
+    for y in range(1020, HEIGHT):
+        t = (y - 1020) / float(HEIGHT - 1020)
+        a = int(235 * (t ** 1.35))
+        px[0, y] = (7, 11, 22, a)
+    stretched = grad.resize((WIDTH, HEIGHT), Image.Resampling.NEAREST)
+    overlay.alpha_composite(stretched)
+
+
 def build_frame_overlay(
     lang: str,
     beat_idx: int,
@@ -708,13 +740,10 @@ def build_frame_overlay(
     phrase_count: int,
     out_png: Path,
 ) -> None:
-    """Create a 1080x1920 RGBA overlay: top progress + broadcast visual card + CapCut-style kinetic phrase subtitle."""
+    """Create a 1080x1920 RGBA overlay: smooth gradient + Pretendard Black headline + synced kinetic subtitle."""
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    draw_smooth_vertical_vignette(overlay)
     draw = ImageDraw.Draw(overlay)
-
-    # Subtle cinematic vignette top & bottom for 100% readability over moving video
-    draw.rectangle([0, 0, WIDTH, 230], fill=(8, 12, 24, 150))
-    draw.rectangle([0, 1140, WIDTH, HEIGHT], fill=(8, 12, 24, 175))
 
     # 1. Top smooth progress bar (advances per phrase!)
     bar_x0, bar_x1, bar_y = 56, WIDTH - 56, 86
@@ -725,36 +754,29 @@ def build_frame_overlay(
     draw.rounded_rectangle([bar_x0, bar_y, bar_x0 + max(24, prog_w), bar_y + 12], radius=6, fill=(250, 204, 21, 255))
 
     # Top Brand Pill (AISpecLab)
-    f_top = get_font(lang, 32, bold=True)
-    draw.rounded_rectangle([56, 118, 495, 182], radius=20, fill=(37, 99, 235, 235))
-    draw.text((84, 130), "AISpecLab  |  2026.12", font=f_top, fill=(255, 255, 255, 255))
+    f_top = get_font(lang, 31, bold=True)
+    draw.rounded_rectangle([56, 118, 490, 182], radius=20, fill=(37, 99, 235, 235))
+    draw.text((84, 131), "AISpecLab  |  2026.12", font=f_top, fill=(255, 255, 255, 255))
 
     # Step counter pill
     draw.rounded_rectangle([WIDTH - 178, 118, WIDTH - 56, 182], radius=20, fill=(15, 23, 42, 225))
-    draw.text((WIDTH - 148, 130), f"{beat_idx + 1} / {beat_count}", font=f_top, fill=(250, 204, 21, 255))
+    draw.text((WIDTH - 148, 131), f"{beat_idx + 1} / {beat_count}", font=f_top, fill=(250, 204, 21, 255))
 
-    # 2. Broadcast Visual Proof Card (upper-center y=270..1020)
+    # 2. Broadcast Visual Proof Card (upper-center)
     render_visual_card(draw, lang, beat, beat_idx)
 
-    # 3. CapCut/Vrew-Style Real-Time Phrase Subtitle (y=1175..1375 — HUGE, punchy, zero cutoff!)
+    # 3. Pretendard Black CapCut/Vrew-Style Real-Time Phrase Subtitle (clean, crisp, zero hard box!)
     cx = (56 + (WIDTH - 116)) // 2
-    f_sub = get_font(lang, 62 if lang == "ko" else 56, bold=True)
+    f_sub = get_font(lang, 64 if lang == "ko" else 56, black=True)
     sub_lines = wrap_text_pixels(draw, phrase_text, f_sub, (WIDTH - 180))[:2]
     if sub_lines:
-        pill_h = 34 + len(sub_lines) * 78
-        py0 = 1230 - pill_h // 2
-        # Subtle glow backdrop behind live spoken caption
-        draw.rounded_rectangle(
-            [56, py0, WIDTH - 116, py0 + pill_h],
-            radius=24,
-            fill=(10, 15, 30, 185),
-        )
+        pill_h = 34 + len(sub_lines) * 80
+        py0 = 1245 - pill_h // 2
         cur_y = py0 + 18
-        # Alternate highlight color per phrase for dynamic kinetic energy
         col = (250, 204, 21, 255) if (phrase_idx % 2 == 1) else (255, 255, 255, 255)
         for sl in sub_lines:
-            draw_centered_stroked_text(draw, cur_y, sl, f_sub, col, stroke_width=8, center_x=cx)
-            cur_y += 78
+            draw_centered_stroked_text(draw, cur_y, sl, f_sub, col, stroke_width=10, center_x=cx)
+            cur_y += 80
 
     # 4. Persistent Bottom CTA Bar (y=1445..1525, safely above YouTube bottom captions/title UI)
     cta_text = (

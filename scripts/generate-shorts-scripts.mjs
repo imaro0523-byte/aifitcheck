@@ -1022,10 +1022,16 @@ function buildDailyNewsDec09Short(lang) {
           visualCard: {
             type: 'nb3-float',
             tag: '2026.12 AI 긴급 속보',
-            headline: '유료 코딩 AI 시장에 무료 폭탄!',
+            headline: '유료 코딩 AI에 무료 폭탄!',
             sub: '아마존 에르고 · 국산 솔라 미니 4.5',
             accent: 'red',
           },
+          subtitles: [
+            '유료 코딩 AI 구독 시장에',
+            '대형 폭탄이 떨어졌습니다!',
+            '오늘 AI 뉴스 핵심 3가지,',
+            '딱 30초로 정리합니다.',
+          ],
           narration: '유료 코딩 AI 구독 시장에 대형 폭탄이 떨어졌습니다! 오늘 AI 뉴스 핵심 3가지, 딱 30초로 정리합니다.',
         },
         {
@@ -1036,10 +1042,17 @@ function buildDailyNewsDec09Short(lang) {
           visualCard: {
             type: 'nb3-float',
             tag: '단일 GPU 효율 최상위권',
-            headline: 'GPU 1장으로 돌리는 솔라 미니 4.5!',
+            headline: 'GPU 1장! 솔라 미니 4.5',
             sub: '업스테이지 경량 모델 글로벌 돌풍',
             accent: 'emerald',
           },
+          subtitles: [
+            '첫 번째, 업스테이지의',
+            '솔라 미니 4.5가',
+            'GPU 단 한 장으로',
+            '중국 대형 모델과 대등한 성능!',
+            '글로벌 최상위권에 올랐습니다!',
+          ],
           narration: '첫 번째, 업스테이지의 솔라 미니 4.5가 GPU 단 한 장으로 중국 대형 오픈 모델과 대등한 성능을 찍으며 글로벌 최상위권에 올랐습니다!',
         },
         {
@@ -1050,10 +1063,17 @@ function buildDailyNewsDec09Short(lang) {
           visualCard: {
             type: 'nb3-float',
             tag: '보안 코딩 오픈웨이트 1위',
-            headline: '아마존 1.1T 무료 코딩 AI 에르고!',
+            headline: '아마존 1.1T 무료 에르고!',
             sub: '클로드 코드 정면 겨냥 무료 출시',
             accent: 'blue',
           },
+          subtitles: [
+            '두 번째, 아마존이',
+            '1.1T 오픈웨이트 에르고와',
+            '무료 코딩 도구를 공개했습니다.',
+            '보안 코드 평가에서',
+            '오픈웨이트 1위를 기록했죠.',
+          ],
           narration: '두 번째, 아마존이 1.1T 오픈웨이트 에르고와 무료 코딩 도구를 전격 공개했습니다. 보안 코드 평가에서 오픈웨이트 1위를 기록했죠.',
         },
         {
@@ -1064,10 +1084,18 @@ function buildDailyNewsDec09Short(lang) {
           visualCard: {
             type: 'nb3-float',
             tag: 'OpenRouter 3,130조 토큰 실측',
-            headline: '일상 80% 로컬·무료 + 핵심 20% 유료!',
-            sub: '데일리 AI 브리핑 · 프로필 & 관련영상 링크',
+            headline: '80% 로컬·무료 + 20% 유료!',
+            sub: '데일리 AI 브리핑 · 프로필 & 관련영상',
             accent: 'emerald',
           },
+          subtitles: [
+            '세 번째, OpenRouter',
+            '3,130조 토큰 분석 결과',
+            '고수들은 이미 80:20',
+            '하이브리드로 갈아탔습니다.',
+            '브리핑 원문과 내 PC 진단은',
+            '프로필·관련 영상에서 확인하세요!',
+          ],
           narration: '세 번째, OpenRouter 3,130조 토큰 분석 결과 고수들은 이미 80:20 하이브리드로 갈아탔습니다. 오늘 브리핑 원문과 내 PC 진단은 프로필과 관련 영상에서 바로 확인하세요!',
         },
       ],
