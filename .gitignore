@@ -27,8 +27,9 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Weekly sync transient report
+# Weekly & daily sync transient reports
 sync-report.md
+daily-news-report.md
 
 # Generated YouTube Shorts script batches & rendered videos
 /shorts-scripts/

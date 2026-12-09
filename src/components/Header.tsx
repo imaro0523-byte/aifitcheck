@@ -12,6 +12,7 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 export interface HeaderNavLabels {
   home: string;
   rankings: string;
+  news: string;
   cloudAi: string;
   guides: string;
   about: string;
@@ -62,10 +63,10 @@ export function Header({ locale, labels }: HeaderProps) {
   const navItems = [
     { href: `/${locale}/`, label: labels.home },
     { href: `/${locale}/rankings/`, label: labels.rankings },
+    { href: `/${locale}/news/`, label: labels.news },
     { href: `/${locale}/cloud-ai/`, label: labels.cloudAi },
     { href: `/${locale}/guides/`, label: labels.guides },
     { href: `/${locale}/about/`, label: labels.about },
-    { href: `/${locale}/privacy/`, label: labels.privacy },
   ];
 
   const isActive = (href: string) => {

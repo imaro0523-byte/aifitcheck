@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { SITE_URL, SUPPORTED_LOCALES } from '@/lib/site-config';
-import { DEVICES, GUIDES, LOCAL_MODELS } from '@/lib/catalog';
+import { DEVICES, GUIDES, LOCAL_MODELS, NEWS_ISSUES } from '@/lib/catalog';
 
 export const dynamic = 'force-static';
 
@@ -22,6 +22,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     });
+
+    entries.push({
+      url: `${SITE_URL}/${locale}/news/`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    });
+
+    for (const issue of NEWS_ISSUES) {
+      entries.push({
+        url: `${SITE_URL}/${locale}/news/${issue.slug}/`,
+        lastModified: new Date(issue.date),
+        changeFrequency: 'weekly',
+        priority: 0.85,
+      });
+    }
 
     entries.push({
       url: `${SITE_URL}/${locale}/cloud-ai/`,

@@ -1,0 +1,62 @@
+name: Daily AI News & Community Briefing Sync
+
+on:
+  schedule:
+    # Runs every morning at 07:00 KST (22:00 UTC)
+    - cron: '0 22 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: daily-ai-news
+  cancel-in-progress: false
+
+jobs:
+  daily-briefing:
+    name: Collect AI news & open safe PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Collect & synthesize daily AI briefing
+        run: node scripts/sync-daily-ai-news.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Validate JSON, RSS & TypeScript
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("src/data/news.json", "utf8"));
+            if (!Array.isArray(data.issues) || data.issues.length === 0) throw new Error("Empty issues");
+            console.log("Valid news.json issues:", data.issues.length);
+          '
+          node scripts/generate-rss.mjs
+          npx tsc --noEmit
+
+      - name: Open Safe Pull Request (never pushes to main)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/daily-ai-news
+          base: main
+          delete-branch: true
+          add-paths: |
+            src/data/news.json
+            public/rss.xml
+          commit-message: 'chore(news): publish daily AI briefing issue'
+          title: 'chore(news): Daily AI Briefing & Community Digest'
+          body-path: daily-news-report.md

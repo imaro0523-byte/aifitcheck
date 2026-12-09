@@ -804,3 +804,66 @@ export interface RankingsCatalog {
   entries: RankedAiEntry[];
   trendingFromApis: RankingTrendingFeed;
 }
+
+/* ==========================================================================
+   9. Daily AI News & Community Briefing Newsletter (`src/data/news.json`)
+   ========================================================================== */
+
+export type NewsStoryCategory =
+  | 'local-ai'
+  | 'cloud-ai'
+  | 'hardware'
+  | 'coding-agent'
+  | 'community-pulse';
+
+export const NEWS_STORY_CATEGORIES: readonly NewsStoryCategory[] = [
+  'local-ai',
+  'cloud-ai',
+  'hardware',
+  'coding-agent',
+  'community-pulse',
+] as const;
+
+export interface DailyNewsStory {
+  id: string;
+  category: NewsStoryCategory;
+  headline: LocalizedString;
+  summary: LocalizedString;
+  /** Synthesized real-user reactions from Reddit, GeekNews, HN, and AI YouTube discussions */
+  communityReaction: LocalizedString;
+  /** Practical takeaway for local PC / Mac / mobile hardware & free cloud combos */
+  hardwareTakeaway: LocalizedString;
+  sourceName: string;
+  sourceUrl: string;
+  relatedModelSlug?: string;
+  relatedDeviceSlug?: string;
+}
+
+export interface DailyNewsCommunityPulse {
+  hotDebate: LocalizedString;
+  praised: LocalizedString;
+  criticized: LocalizedString;
+  bottomLine: LocalizedString;
+}
+
+export interface DailyNewsIssue {
+  /** URL-safe unique slug, e.g., "2026-12-09-daily-ai-briefing" */
+  slug: string;
+  issueNumber: number;
+  /** ISO date YYYY-MM-DD */
+  date: string;
+  badge: LocalizedString;
+  title: LocalizedString;
+  subtitle: LocalizedString;
+  tldr: LocalizedStringArray;
+  stories: DailyNewsStory[];
+  communityPulse: DailyNewsCommunityPulse;
+  shortsIdea: LocalizedString;
+  sourcesTracked: string[];
+  readingTimeMin: number;
+}
+
+export interface DailyNewsCatalog {
+  lastSynced: string;
+  issues: DailyNewsIssue[];
+}

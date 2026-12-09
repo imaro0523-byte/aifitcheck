@@ -1,0 +1,577 @@
+{
+  "lastSynced": "2026-12-09",
+  "issues": [
+    {
+      "slug": "2026-12-09-daily-ai-briefing",
+      "issueNumber": 3,
+      "date": "2026-12-09",
+      "badge": {
+        "en": "Issue #3 · Dec 9, 2026",
+        "ko": "제3호 · 2026.12.09 데일리 브리핑",
+        "ja": "第3号 · 2026年12月9日",
+        "es": "Edición #3 · 9 dic 2026"
+      },
+      "title": {
+        "en": "Single-GPU Solar Mini 4.5, Amazon’s 1.1T Open Ergo Agent & OpenRouter’s 3.13Q-Token Reality Check",
+        "ko": "GPU 1장으로 돌리는 '솔라 미니 4.5' · 아마존 1.1T 무료 코딩 에르고 · 오픈라우터 3,130조 토큰 리포트",
+        "ja": "単一GPUで動くSolar Mini 4.5・Amazonの1.1TオープンモデルErgo・2026年AI利用実態レポート",
+        "es": "Solar Mini 4.5 en una sola GPU, Amazon Ergo 1.1T Open-Weight y el informe real de 2026"
+      },
+      "subtitle": {
+        "en": "Today’s briefing breaks down how compact single-GPU models and open-weight coding agents are eating into paid subscription share—plus real developer reactions from HN, GeekNews, and Reddit.",
+        "ko": "오늘 AI 뉴스·긱뉴스·해커뉴스·레딧에서 가장 뜨거웠던 단일 GPU 국산 경량 모델, 아마존 무료 코딩 에이전트, 그리고 3,130조 토큰 실사용 데이터를 내 PC 관점으로 정리했습니다.",
+        "ja": "単一GPU軽量モデルやオープンウェイトコーディングAIが有料サブスク市場をどう変えているか、実ユーザーの声とともに整理します。",
+        "es": "Analizamos cómo los modelos compactos para una sola GPU y los agentes abiertos compiten con las suscripciones pagas."
+      },
+      "tldr": {
+        "en": [
+          "Upstage’s Solar Mini 4.5 enters the global top tier while running on a single GPU, proving efficiency matters more than raw parameter count for Korean & multilingual local deployments.",
+          "Amazon released Ergo 1.0 (1.1T open-weight agentic model & free AI coding tool), earning top marks among open-weight models in secure code benchmarks and pressuring closed coding subscriptions.",
+          "OpenRouter’s 3.13-quadrillion-token 2026 usage report shows real developers overwhelmingly split workflows: frontier closed models for hard planning, fast open-weight models for bulk execution."
+        ],
+        "ko": [
+          "업스테이지 '솔라 미니 4.5'가 GPU 1장 규모로 글로벌 최상위권 효율을 입증하며, 한국어·실무 로컬 AI의 가성비 기준을 다시 썼습니다.",
+          "아마존이 1.1T 오픈웨이트 에이전트 '에르고(Ergo 1.0)'와 무료 AI 코딩 도구를 공개해, 보안 코딩 평가 오픈웨이트 1위 및 클로드 코드 대항마로 주목받고 있습니다.",
+          "OpenRouter 3,130조 토큰 분석 결과, 실사용 개발자들은 이미 '고난도 설계=프론티어 클라우드 / 반복 실행·요약=오픈·경량 모델' 하이브리드로 완전히 이동했습니다."
+        ],
+        "ja": [
+          "UpstageのSolar Mini 4.5が単一GPU規模で世界トップクラスの効率を記録し、実用ローカルAIのコスパ基準を更新。",
+          "Amazonが1.1TオープンウェイトのErgo 1.0と無料コーディングツールを公開、セキュアコード評価でオープン勢トップに。",
+          "OpenRouterの3,130兆トークン利用統計により、開発者の実務が『難題は商用・大量処理はオープンモデル』へ定着したことが判明。"
+        ],
+        "es": [
+          "Solar Mini 4.5 de Upstage alcanza eficiencia de élite en una sola GPU, marcando un nuevo estándar en IA local práctica.",
+          "Amazon lanza Ergo 1.0 (1.1T open-weight y herramienta gratuita de código) liderando código seguro entre modelos abiertos.",
+          "El informe de 3,130 billones de tokens de OpenRouter confirma el dominio del flujo híbrido entre modelos cerrados y abiertos."
+        ]
+      },
+      "stories": [
+        {
+          "id": "upstage-solar-mini-4-5-single-gpu",
+          "category": "local-ai",
+          "headline": {
+            "en": "Upstage ‘Solar Mini 4.5’ Hits Global Top Efficiency Running on a Single GPU",
+            "ko": "GPU 한 장으로 대형 오픈 모델 추격 — 업스테이지 ‘솔라 미니 4.5’ 글로벌 최상위권 진입",
+            "ja": "単一GPUで大型オープンモデルに並ぶ効率 — Upstage「Solar Mini 4.5」が世界トップ帯へ",
+            "es": "Upstage ‘Solar Mini 4.5’ logra rendimiento de élite en una sola GPU"
+          },
+          "summary": {
+            "en": "Korean AI lab Upstage showcased Solar Mini 4.5 achieving performance rivaling much larger Chinese open-weight models while fitting comfortably on single-GPU setups. Rather than chasing multi-node cluster sizes, the release focuses on practical enterprise and desktop inference latency.",
+            "ko": "업스테이지가 공개한 경량 모델 '솔라 미니 4.5'가 단 1장의 GPU 환경에서도 거대 오픈웨이트 모델과 대등한 벤치마크를 기록하며 국내외 주목을 받았습니다. 다중 서버 클러스터 대신 실제 현업과 단일 워크스테이션에서 바로 돌릴 수 있는 추론 효율에 집중한 점이 핵심입니다.",
+            "ja": "Upstageが公開した軽量モデル「Solar Mini 4.5」が単一GPU構成で大規模オープンモデルに匹敵する性能を達成。実用的な推論レイテンシを重視した設計が評価されています。",
+            "es": "Upstage presentó Solar Mini 4.5, alcanzando un rendimiento comparable a modelos mucho más grandes usando una sola GPU, priorizando latencia real."
+          },
+          "communityReaction": {
+            "en": "Korean developers and r/LocalLLaMA readers cheered the return of single-GPU-friendly releases after months of 1T+ datacenter-only open-weight announcements, noting that Korean document accuracy beats generic English-centric small models.",
+            "ko": "국내 개발자 커뮤니티와 AI 뉴스 댓글에서는 '요즘 오픈웨이트라면서 H100 8장 필요한 1T 모델만 나와 허탈했는데, 드디어 GPU 1장 기준 실용 모델이 나왔다'는 호평이 많았습니다. 다만 개인용 8GB~12GB 그래픽카드용 Q4 양자화 배포 속도를 지켜보자는 의견도 함께 나왔습니다.",
+            "ja": "1T超のサーバー専用モデルが続く中、単一GPU向けの実用リリースを歓迎する声が多数。個人向けVRAM 8〜16GBでの量子化版への期待も高まっています。",
+            "es": "La comunidad celebró un lanzamiento usable en una sola GPU tras meses de modelos gigantes de centro de datos, esperando ahora versiones cuantizadas Q4."
+          },
+          "hardwareTakeaway": {
+            "en": "If you own a 16GB–32GB single GPU (RTX 5080 / 4090 / 5090) or 24GB+ Apple Silicon Mac, 2026’s compact 4.x generation gives far higher real quality per GB of VRAM than 2024’s 70B giants.",
+            "ko": "RTX 4090·5080·5090 같은 16GB~32GB 단일 GPU나 24GB+ 맥북 사용자라면, 무리하게 옛날 대형 모델을 쪼개 돌리는 것보다 최신 경량·고효율 모델 + EXAONE/Qwen 조합이 속도·품질 모두 훨씬 쾌적합니다.",
+            "ja": "16〜32GBの単一GPUや24GB以上のApple Silicon Macでは、古い大型モデルより最新の高効率軽量モデルの方が速度・品質ともに圧倒的に快適です。",
+            "es": "En GPUs de 16–32GB o Macs de 24GB+, los modelos compactos de nueva generación superan en calidad real por GB a los gigantes antiguos."
+          },
+          "sourceName": "인공지능신문 (AI Times Korea)",
+          "sourceUrl": "https://www.aitimes.kr/",
+          "relatedModelSlug": "exaone-3-5-7-8b",
+          "relatedDeviceSlug": "rtx-5080-16gb"
+        },
+        {
+          "id": "amazon-ergo-1-1t-open-coding",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Amazon Drops Ergo 1.0 (1.1T Open-Weight Agent) & Free AI Coding Tool",
+            "ko": "아마존, 1.1T 오픈웨이트 ‘에르고(Ergo 1.0)’ 및 무료 AI 코딩 도구 공개",
+            "ja": "Amazonが1.1Tオープンモデル「Ergo 1.0」と無料AIコーディングツールを公開",
+            "es": "Amazon lanza Ergo 1.0 (1.1T abierto) y herramienta gratuita de programación IA"
+          },
+          "summary": {
+            "en": "Amazon surprised developers by releasing Ergo 1.0—a 1.1-trillion-parameter open-weight agentic model alongside a free AI coding tool directly rivaling Anthropic’s Claude Code ecosystem. Independent security testing by Palo Alto Networks ranked Ergo 1.0 #1 among open-weight models for secure code generation.",
+            "ko": "아마존이 1.1조 파라미터 규모의 오픈웨이트 에이전트 모델 '에르고(Ergo 1.0)'와 무료 AI 코딩 도구를 전격 공개했습니다. 팔로알토 네트웍스의 보안 코드 평가에서 오픈웨이트 부문 1위를 기록하며, 유료 코딩 구독 시장에 강력한 무료 변수를 던졌습니다.",
+            "ja": "Amazonが1.1兆パラメータのオープンウェイト「Ergo 1.0」と無料AIコーディングツールを公開。Palo Alto Networksのセキュアコード評価でオープン勢首位を獲得しました。",
+            "es": "Amazon sorprendió con Ergo 1.0 (1.1T open-weight) y una herramienta gratuita de código que lidera en seguridad entre modelos abiertos."
+          },
+          "communityReaction": {
+            "en": "Hacker News and Korean dev channels praised free competition against $20–$200/mo coding subscriptions, while pointing out that 1.1T weights require cloud/cluster hosting—so individual devs benefit mainly via the free hosted coding client rather than local laptop runs.",
+            "ko": "해커뉴스·긱뉴스·유튜브 AI 뉴스 시청자들은 '월 3만~30만 원대 코딩 AI 구독 경쟁이 무료로 내려오는 건 개발자 입장에서 대환영'이라는 반응이 지배적이었습니다. 다만 1.1T 크기 자체는 개인 PC 로컬 실행이 불가능하므로 무료 클라우드 클라이언트와 소형 로컬 모델을 병행해야 한다는 현실론이 공감을 얻었습니다.",
+            "ja": "高額なコーディングAIサブスクに対抗する無料ツールの登場を歓迎する一方、1.1Tはローカル実行不可のため無料クラウド版と軽量ローカルモデルの併用が現実的との声が多いです。",
+            "es": "Los desarrolladores aplauden la competencia gratuita frente a planes caros, aclarando que 1.1T requiere uso en nube combinado con modelos locales pequeños."
+          },
+          "hardwareTakeaway": {
+            "en": "Don’t try to download 1.1T weights onto a consumer PC! Pair Amazon’s free cloud coding tier with a fast local 7B–14B coder (Qwen 2.5 Coder) for offline autocomplete & private company repos.",
+            "ko": "1.1T 모델은 개인 PC용이 아닙니다! 기밀 코드·오프라인 자동완성은 내 PC의 Qwen 2.5 Coder 7B~14B로 돌리고, 공개 저장소 대형 리팩토링만 무료 클라우드 코딩 도구와 섞어 쓰세요.",
+            "ja": "1.1TはローカルPC向けではありません。機密コード補完はローカルのQwen 2.5 Coder 7B〜14B、大規模リファクタは無料クラウドの併用がベストです。",
+            "es": "No intentes correr 1.1T en local: usa Qwen 2.5 Coder 7B–14B en tu PC para código privado y el cliente gratuito en nube para tareas masivas."
+          },
+          "sourceName": "InfoQ / Palo Alto Networks",
+          "sourceUrl": "https://www.infoq.com/",
+          "relatedModelSlug": "qwen-2-5-coder-7b",
+          "relatedDeviceSlug": "rtx-4060-8gb"
+        },
+        {
+          "id": "openrouter-3130t-tokens-2026-report",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenRouter’s 3.13-Quadrillion-Token 2026 Report: Why Open-Weight Models Are Eating Paid Share",
+            "ko": "OpenRouter 3,130조 토큰 실측 리포트 — 유료 프론티어 vs 오픈웨이트 점유율 지각변동",
+            "ja": "OpenRouter 3,130兆トークン実態調査 — オープンウェイト勢が商用シェアを侵食",
+            "es": "Informe OpenRouter (3,130 billones de tokens): el auge imparable de los modelos abiertos"
+          },
+          "summary": {
+            "en": "Analyzing over 3.13 quadrillion tokens across 2026 real-world API traffic, OpenRouter’s annual report (widely discussed on GeekNews) reveals that cost-efficient open-weight models now capture a massive slice of production coding, summarization, and agent loops—squeezing traditional closed-only pricing.",
+            "ko": "GeekNews에서도 화제가 된 OpenRouter의 2026년 3,130조 토큰 실사용 분석 리포트에 따르면, 실제 프로덕션 트래픽에서 저렴하고 빠른 오픈웨이트 모델 비중이 폭발적으로 커지며 기존 폐쇄형 유료 API 점유율을 잠식하고 있습니다.",
+            "ja": "GeekNewsでも話題のOpenRouter 2026年統計（3,130兆トークン）によると、実務の要約・コーディング・エージェント処理で低コストなオープンモデルが商用APIのシェアを大きく奪っています。",
+            "es": "El análisis de 3,130 billones de tokens en OpenRouter muestra que los modelos abiertos capturan una gran parte del uso real en producción."
+          },
+          "communityReaction": {
+            "en": "Practitioners on GeekNews & Reddit agreed: 'Benchmark scores 2 points higher no longer justify paying 10x per token.' Most teams now default to cheap/local open models and escalate to Claude Fable 5.2 or GPT-6.2 only for the hardest 10% of prompts.",
+            "ko": "긱뉴스와 레딧 실무자들은 '벤치마크 2점 높다고 토큰 비용을 10배 낼 이유가 사라졌다'며, 평소 80~90% 작업은 로컬 또는 저가 오픈 모델로 처리하고 가장 어려운 10%만 클로드 페이블 5.2·GPT-6.2를 쓰는 전략이 정석으로 자리 잡았다고 평가했습니다.",
+            "ja": "『スコア2点差で10倍の料金を払う時代は終わった』という実務家の声が多数。普段の8〜9割はローカルや安価なオープン勢、難題1割のみ最上位商用モデルを使う流れが定着しています。",
+            "es": "Los usuarios coinciden: pagar 10x más por 2 puntos de benchmark ya no tiene sentido; el 80% se resuelve en modelos abiertos o gratuitos."
+          },
+          "hardwareTakeaway": {
+            "en": "Apply the exact same 80/20 rule on your own PC: run local 7B–14B models for daily summaries and private docs ($0/mo), and combine free Cloud AI tiers for live web research.",
+            "ko": "개인 사용자도 똑같은 80:20 공식이 정답입니다. 일상 요약·기밀 문서는 내 PC 로컬 AI(월 0원)로 돌리고, 최신 검색·고난도 작업만 무료 클라우드 황금 조합을 쓰면 월 3만 원 구독료를 아낄 수 있습니다.",
+            "ja": "個人でも同じ80:20ルールが最適。日常の要約・機密文書はローカルAI（月額0円）、最新検索は無料クラウドの組み合わせで月20ドルを節約できます。",
+            "es": "Aplica la regla 80/20 en casa: usa IA local (0 USD) para resúmenes y documentos privados, y combina capas gratuitas en la nube para investigación."
+          },
+          "sourceName": "GeekNews / OpenRouter",
+          "sourceUrl": "https://openrouter.ai/",
+          "relatedModelSlug": "qwen-2-5-7b"
+        },
+        {
+          "id": "hn-nano-banana-3-and-fireant-mobile",
+          "category": "hardware",
+          "headline": {
+            "en": "Hacker News Viral ‘Nano Banana 3’ (1,000+ pts) & On-Device Phone Agent Paper ‘FireAnt’",
+            "ko": "해커뉴스 1,000점 돌파 ‘나노 바나나 3’ 화제 & 스마트폰 온디바이스 에이전트 논문 ‘FireAnt’",
+            "ja": "Hacker News 1,000pt突破の「Nano Banana 3」とスマホ向け軽量エージェント「FireAnt」",
+            "es": "‘Nano Banana 3’ arrasa en Hacker News y ‘FireAnt’ impulsa agentes en smartphones"
+          },
+          "summary": {
+            "en": "Two contrasting trends topped Hacker News and Hugging Face Daily Papers today: image/multimodal excitement around Nano Banana 3 crossed 1,000 HN points, while the new FireAnt research paper demonstrated frugal, low-memory agent inference capable of controlling smartphones directly on-device.",
+            "ko": "해커뉴스에서 'Nano Banana 3'가 1,000포인트를 넘기며 멀티모달·이미지 생성 화제를 휩쓴 한편, Hugging Face 데일리 페이퍼에서는 스마트폰 메모리를 극도로 아끼며 온디바이스로 폰을 조작하는 경량 에이전트 'FireAnt' 논문이 주목받았습니다.",
+            "ja": "Hacker Newsでマルチモーダル話題の「Nano Banana 3」が1,000ptを突破。同時にHF Daily Papersではスマホ上で省メモリ動作するオンデバイスエージェント「FireAnt」が注目を集めました。",
+            "es": "Mientras ‘Nano Banana 3’ superó los 1,000 puntos en Hacker News, el paper ‘FireAnt’ mostró agentes ligeros capaces de operar directo en el teléfono."
+          },
+          "communityReaction": {
+            "en": "Mobile AI enthusiasts noted that battery drain and RAM limits (60% usable ceiling before iOS/Android kills apps) remain the real bottleneck—making frugal architectures like FireAnt far more practical than bloated phone apps.",
+            "ko": "모바일 AI 실사용자들은 '아이폰·갤럭시에서 모델이 아무리 좋아도 RAM 60%를 넘기면 앱이 바로 튕기고 발열이 심하다'며, FireAnt 같은 초경량 추론 최적화 기술이 실제 스마트폰 오프라인 AI의 핵심이라고 반응했습니다.",
+            "ja": "スマホ実ユーザーからは『RAMの60%を超えるとすぐ落ちるため、FireAntのような省メモリ推論最適化こそ本命』という意見が多く寄せられました。",
+            "es": "Los usuarios móviles señalan que el límite real sigue siendo el 60% de RAM y la batería, haciendo clave la inferencia ligera como FireAnt."
+          },
+          "hardwareTakeaway": {
+            "en": "On iPhone 16 Pro (8GB) or Galaxy S25 (12GB), stick to 1.5B–3.8B Q4_K_M models for smooth offline chat, and let cloud tools handle heavy image generation.",
+            "ko": "아이폰 16 프로(8GB)나 갤럭시 S25(12GB)에서는 오프라인 채팅용 1.5B~3.8B 경량 모델만 로컬로 쓰고, 무거운 이미지 생성은 무료 클라우드 AI에 맡기는 것이 발열·튕김 없는 최적 조합입니다.",
+            "ja": "iPhone 16 Pro（8GB）やGalaxy S25（12GB）では1.5B〜3.8Bの軽量モデルをオフラインで使い、重い画像生成はクラウドに任せるのが快適です。",
+            "es": "En iPhone 16 Pro (8GB) o Galaxy S25 (12GB), mantente en modelos Q4 de 1.5B–3.8B offline y deja la generación pesada para la nube."
+          },
+          "sourceName": "Hacker News / Hugging Face Daily Papers",
+          "sourceUrl": "https://huggingface.co/papers",
+          "relatedDeviceSlug": "iphone-16-pro",
+          "relatedModelSlug": "llama-3-2-3b"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Should developers still pay $20–$200/mo for closed coding subscriptions when Amazon Ergo and local 14B–32B coders cover 80% of daily work?",
+          "ko": "아마존 무료 에르고와 로컬 14B~32B 코딩 모델이 일상 80%를 커버하는데, 월 3만~30만 원 유료 코딩 구독을 계속 유지해야 할까?",
+          "ja": "無料Ergoやローカル14B〜32Bで日常8割をこなせる今、高額なコーディングAIサブスクを続けるべきか？",
+          "es": "¿Vale la pena seguir pagando suscripciones caras de código cuando Ergo gratuito y modelos locales cubren el 80% del trabajo?"
+        },
+        "praised": {
+          "en": "Single-GPU efficiency (Solar Mini 4.5) and transparent real-world token stats proving hybrid local+cloud workflows save real money.",
+          "ko": "단일 GPU 실전 효율을 잡은 '솔라 미니 4.5'와 무료 코딩 도구 경쟁 확산 — 개인·소규모 팀의 AI 체감 비용이 확실히 내려가고 있다는 평가.",
+          "ja": "単一GPUで実用的なSolar Mini 4.5と、無料ツール競争による開発コスト低下が高く評価されています。",
+          "es": "La eficiencia en una sola GPU (Solar Mini 4.5) y la caída real de costos gracias a la competencia open-weight."
+        },
+        "criticized": {
+          "en": "Marketing 1T+ parameter models as 'open local AI' when normal users with 8GB–24GB VRAM can only run them via cloud APIs.",
+          "ko": "'오픈웨이트'라는 이름으로 1T~2T 초대형 모델만 쏟아져 일반 PC 사용자(VRAM 8~24GB)가 체감하기 어렵다는 피로감.",
+          "ja": "1T超のモデルを「オープンローカルAI」と呼ぶ風潮に対し、個人PC（VRAM 8〜24GB）では動かないという不満。",
+          "es": "Llamar 'IA local' a modelos de 1T+ imposibles de correr en PCs domésticos de 8–24GB de VRAM."
+        },
+        "bottomLine": {
+          "en": "The winning 2026 personal stack is officially hybrid: check what smoothly fits your single GPU/Mac locally, and fill the gaps with $0 cloud tools.",
+          "ko": "2026년 12월 실전 정답은 '하이브리드': 내 단일 GPU·맥북에 쾌적하게 맞는 경량 로컬 AI + 무료 클라우드 조합이 가성비·보안 모두 1위입니다.",
+          "ja": "2026年末の最適解はハイブリッド：手元の単一GPU・Macに合う軽量ローカルAI＋無料クラウドの組み合わせが最強です。",
+          "es": "La fórmula ganadora en diciembre 2026 es híbrida: modelos ligeros en tu GPU/Mac local más herramientas gratuitas en la nube."
+        }
+      },
+      "shortsIdea": {
+        "en": "3,130 Trillion Tokens Proved It: Why Pros Stopped Paying 10x for Closed AI (80/20 Hybrid Rule)",
+        "ko": "3,130조 토큰이 증명한 충격: 고수들이 월 3만원 AI 결제 멈추고 쓰는 80:20 하이브리드 공식",
+        "ja": "3,130兆トークンが証明：プロが商用AI課金を減らす80:20ハイブリッド戦略",
+        "es": "3,130 billones de tokens lo prueban: la regla híbrida 80/20 para ahorrar en IA"
+      },
+      "sourcesTracked": [
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "Google News Korea AI",
+        "InfoQ / OpenRouter"
+      ],
+      "readingTimeMin": 5
+    },
+    {
+      "slug": "2026-12-08-daily-ai-briefing",
+      "issueNumber": 2,
+      "date": "2026-12-08",
+      "badge": {
+        "en": "Issue #2 · Dec 8, 2026",
+        "ko": "제2호 · 2026.12.08 데일리 브리핑",
+        "ja": "第2号 · 2026年12月8日",
+        "es": "Edición #2 · 8 dic 2026"
+      },
+      "title": {
+        "en": "Dec 2026 Frontier Clash: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 & The 1M-Context Open-Weight Surge",
+        "ko": "12월 프론티어 3강 격돌(클로드 페이블 5.2 · 제미나이 4 · GPT-6.2) & 오픈 AI 100만 컨텍스트 시대",
+        "ja": "2026年12月AI3強対決（Claude Fable 5.2・Gemini 4・GPT-6.2）＆オープン勢100万コンテキスト時代",
+        "es": "Duelo de diciembre 2026: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 y el salto abierto a 1M de contexto"
+      },
+      "subtitle": {
+        "en": "How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.",
+        "ko": "12월 글로벌 AI 랭킹을 뒤흔든 클라우드 3강과 오픈웨이트 3대장(Kimi K3.1 · DeepSeek V4 · Qwen4)의 실사용자 비교 후기를 정리했습니다.",
+        "ja": "12月のランキングを塗り替えたクラウド3強とオープンウェイト3大モデルの実ユーザー比較をまとめました。",
+        "es": "Cómo eligen los usuarios reales entre los líderes en la nube y los nuevos modelos abiertos de 1M de contexto."
+      },
+      "tldr": {
+        "en": [
+          "Claude Fable 5.2 leads complex coding agents and Artificial Analysis Intelligence Index, while Gemini 4 Carbon/Neon tops LMArena blind human preference and GPT-6.2 Astra excels at strict math.",
+          "Open-weight Qwen4-35B-A3B (MoE) and DeepSeek V4.1 Flash bring 1M-token contexts to open ecosystems, with Qwen4’s sparse architecture making 24GB consumer setups surprisingly snappy.",
+          "Video & image open models (FLUX 3.1, Wan 2.2, LTX-2.5) hit multi-million monthly downloads, but consumer 8GB GPUs still need cloud tools like Google Flow for fast video generation."
+        ],
+        "ko": [
+          "클로드 페이블 5.2는 종합 지능·코딩 에이전트 1위, 제미나이 4(카본·네온)는 블라인드 선호도 최상위, GPT-6.2 아스트라는 정밀 수학·추론에서 3강 구도를 형성했습니다.",
+          "오픈웨이트 진영에서는 Kimi K3.1 프로·DeepSeek V4.1 Flash와 12월 신작 Qwen4-35B-A3B가 100만 컨텍스트 시대를 열며 상용 모델을 턱밑까지 추격했습니다.",
+          "이미지 FLUX 3.1과 영상 Wan 2.2·LTX-2.5 다운로드가 폭증했지만, 8GB GPU에서는 로컬 영상 생성보다 Google Flow 등 무료 크레딧 활용이 여전히 10배 빠릅니다."
+        ],
+        "ja": [
+          "Claude Fable 5.2は総合知能・コーディング首位、Gemini 4はLMArena評価トップ、GPT-6.2 Astraは数学推論で3強を形成。",
+          "オープンウェイト勢ではQwen4-35B-A3BやDeepSeek V4.1 Flashが100万コンテキストを実現し商用勢に肉薄。",
+          "画像FLUX 3.1・動画Wan 2.2が人気爆発中だが、VRAM 8GB環境では動画生成はGoogle Flow等の併用が現実的。"
+        ],
+        "es": [
+          "Claude Fable 5.2 lidera en código/agentes, Gemini 4 domina preferencia humana en LMArena y GPT-6.2 Astra destaca en matemáticas.",
+          "Qwen4-35B-A3B y DeepSeek V4.1 Flash llevan el contexto de 1M al ecosistema abierto.",
+          "FLUX 3.1 y Wan 2.2 rompen récords, aunque en GPUs de 8GB sigue conviniendo usar créditos en la nube para video."
+        ]
+      },
+      "stories": [
+        {
+          "id": "dec-2026-cloud-3-way-clash",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 Astra: What Real Users Pick Daily",
+            "ko": "클로드 페이블 5.2 vs 제미나이 4 vs GPT-6.2 — 실사용자들이 꼽은 진짜 체감 차이",
+            "ja": "Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 — 実ユーザーが選ぶ用途別の最適解",
+            "es": "Claude Fable 5.2 vs Gemini 4 vs GPT-6.2: qué eligen los usuarios en el día a día"
+          },
+          "summary": {
+            "en": "Across LMArena, Artificial Analysis, and YouTube AI news reviews this week, no single model sweeps every workload. Claude Fable 5.2 dominates long multi-file coding sessions, Gemini 4 shines in multimodal speed and long-document synthesis, and GPT-6.2 Astra wins hard quantitative verification.",
+            "ko": "LMArena·Artificial Analysis와 국내외 AI 뉴스 리뷰를 종합해 보면 '무조건 하나가 압도적 1위' 시대는 끝났습니다. 다중 파일 코딩·에이전트는 클로드 페이블 5.2, 멀티모달·긴 문서·블라인드 선호도는 제미나이 4, 정밀 수학·논리 검증은 GPT-6.2 아스트라로 용도가 명확히 분화되었습니다.",
+            "ja": "マルチファイル開発はClaude Fable 5.2、マルチモーダルと長文処理はGemini 4、厳密な数学検証はGPT-6.2 Astraと用途別の棲み分けが鮮明になっています。",
+            "es": "Claude Fable 5.2 domina programación multiarchivo, Gemini 4 lidera multimodalidad/velocidad y GPT-6.2 Astra brilla en razonamiento matemático."
+          },
+          "communityReaction": {
+            "en": "Users widely advise against paying for three separate $20+ subscriptions at once: pick ONE paid flagship matching your primary job, and cover the other two strengths via free tiers or local AI.",
+            "ko": "실사용 커뮤니티에서는 '3개를 다 유료 결제하면 월 10만 원이 넘는다'며, 내 주력 업무에 맞는 유료 구독 딱 1개만 고르고 나머지는 무료 티어·로컬 AI로 보완하라는 조언이 가장 많은 공감을 받았습니다.",
+            "ja": "『3つ全て課金すると高すぎる。本業に合う1つだけ課金し、残りは無料枠とローカルAIで補うべき』という意見が圧倒的です。",
+            "es": "La mayoría recomienda pagar como máximo una suscripción principal y cubrir el resto con capas gratuitas e IA local."
+          },
+          "hardwareTakeaway": {
+            "en": "Check AIFitCheck’s weekly auto-synced AI Rankings page to see side-by-side Cloud, Local, and Combined Top 5 across all 6 categories before subscribing.",
+            "ko": "유료 결제 전에 AIFitCheck의 'AI 랭킹' 탭에서 6개 분야별 로컬·클라우드·통합 TOP 5를 먼저 비교해 보시면 불필요한 중복 구독을 막을 수 있습니다.",
+            "ja": "課金前にAIFitCheckのAIランキングで6分野の統合TOP 5を比較すると無駄な重複契約を防げます。",
+            "es": "Revisa primero el Ranking IA de AIFitCheck para comparar los Top 5 combinados antes de pagar cualquier plan."
+          },
+          "sourceName": "LMArena / Artificial Analysis",
+          "sourceUrl": "https://lmarena.ai/"
+        },
+        {
+          "id": "qwen4-moe-1m-context-local-reality",
+          "category": "local-ai",
+          "headline": {
+            "en": "Qwen4-35B-A3B & DeepSeek V4.1 Flash: 1M Context Is Here—But Watch Your KV Cache RAM!",
+            "ko": "Qwen4-35B-A3B · DeepSeek V4.1 Flash 100만 컨텍스트 — 내 PC 메모리 현실 점검",
+            "ja": "Qwen4-35B-A3B＆DeepSeek V4.1 Flashの100万コンテキスト — ローカルPCのKVキャッシュに注意",
+            "es": "Qwen4-35B-A3B y DeepSeek V4.1 Flash: 1M de contexto en abierto, pero cuidado con la VRAM"
+          },
+          "summary": {
+            "en": "Sparse MoE design lets Qwen4-35B-A3B activate only ~3B parameters per token for blazing speed, making it a darling of 24GB GPU and 32GB+ Mac users. However, loading a full 1M-token context locally balloons KV cache memory far beyond model weights.",
+            "ko": "MoE(전문가 혼합) 구조 덕분에 토큰당 약 3B만 활성화되는 Qwen4-35B-A3B가 24GB GPU·32GB+ 맥 사용자들에게 폭발적인 호평을 얻고 있습니다. 다만 '100만 컨텍스트 지원' 스펙만 보고 긴 PDF를 통째로 넣으면 KV 캐시 메모리가 급증해 OOM 튕김이 발생할 수 있습니다.",
+            "ja": "MoE構造のQwen4-35B-A3Bは24GB GPUや32GB Macで高速動作すると大好評ですが、100万トークンをそのまま読むとKVキャッシュがVRAMを圧迫します。",
+            "es": "Gracias a su diseño MoE, Qwen4-35B-A3B corre veloz en 24GB+, pero llenar el contexto de 1M dispara la memoria del KV cache."
+          },
+          "communityReaction": {
+            "en": "r/LocalLLaMA benchmarks confirm Q4_K_M + KV-cache quantization (`q8_0`) delivers smooth 32K–64K context locally on 24GB–32GB rigs, while true 500K–1M book uploads belong in NotebookLM or Gemini.",
+            "ko": "r/LocalLLaMA 실측 후기에 따르면, 개인 PC(24~32GB)에서는 Q4_K_M + KV 캐시 양자화(q8_0)로 32K~64K 구간을 쓰는 것이 가장 쾌적하며, 책 한 권 분량(50만~100만 토큰) 분석은 무료 NotebookLM·제미나이에 넘기는 것이 현명합니다.",
+            "ja": "個人機ではKVキャッシュ量子化込みで32K〜64K運用が快適で、書籍丸ごとの超長文はNotebookLMに任せるのが定石とされています。",
+            "es": "En PCs de 24–32GB lo ideal es operar en 32K–64K con cuantización KV y usar NotebookLM gratis para documentos masivos."
+          },
+          "hardwareTakeaway": {
+            "en": "On 8GB–16GB GPUs, stay in the 7B–14B Q4_K_M sweet spot (Qwen 2.5 / EXAONE 3.5 / DeepSeek-R1 14B) with 8K–16K context so your system never swaps to slow RAM.",
+            "ko": "8GB~16GB GPU에서는 Qwen 2.5 7B·EXAONE 3.5·DeepSeek-R1 14B(Q4_K_M)를 8K~16K 컨텍스트로 쓰는 것이 속도 저하 없는 황금 구간입니다.",
+            "ja": "8GB〜16GB GPUでは7B〜14B（Q4_K_M）を8K〜16Kコンテキストで使うのが速度低下を防ぐ黄金設定です。",
+            "es": "En GPUs de 8–16GB, mantente en modelos 7B–14B Q4_K_M con contexto de 8K–16K para evitar caídas de velocidad."
+          },
+          "sourceName": "Hugging Face Hub / Qwen Team",
+          "sourceUrl": "https://huggingface.co/Qwen",
+          "relatedModelSlug": "deepseek-r1-14b",
+          "relatedDeviceSlug": "rtx-4090-24gb"
+        },
+        {
+          "id": "open-video-wan-ltx-vs-cloud-flow",
+          "category": "hardware",
+          "headline": {
+            "en": "Local Video AI (Wan 2.2 · LTX-2.5) vs Cloud Video Credits: Honest 2026 Time & Cost Comparison",
+            "ko": "로컬 영상 AI(Wan 2.2 · LTX-2.5) vs 클라우드 무료 크레딧(Google Flow) 솔직 비교",
+            "ja": "ローカル動画AI（Wan 2.2・LTX-2.5）vs クラウド無料クレジットの現実比較",
+            "es": "IA de video local (Wan 2.2 · LTX-2.5) vs créditos en la nube: comparación real"
+          },
+          "summary": {
+            "en": "Alibaba’s Wan 2.2 surpassed 12M Hugging Face downloads and Lightricks’ LTX-2.5 sped up consumer video generation dramatically. Yet for short-form creators on mid-range GPUs, rendering 5–8s 720p clips locally still ties up a PC for several minutes per attempt.",
+            "ko": "알리바바 Wan 2.2가 Hugging Face 1,200만 다운로드를 돌파하고 LTX-2.5가 속도를 크게 끌어올렸지만, 중급 그래픽카드(8~12GB)에서는 5초 영상 1편을 뽑는 데 수 분 이상 PC가 묶이는 한계가 여전히 뚜렷합니다.",
+            "ja": "Wan 2.2やLTX-2.5の進化は目覚ましいものの、VRAM 8〜12GB環境では5秒動画の生成に数分かかるのが現実です。",
+            "es": "Aunque Wan 2.2 y LTX-2.5 avanzaron mucho, en GPUs de 8–12GB generar un clip de 5s aún toma varios minutos."
+          },
+          "communityReaction": {
+            "en": "Creators on YouTube & Reddit recommend using local Wan/LTX mainly when you own a 16GB–32GB NVIDIA card or need 100% uncensored/offline control; otherwise included cloud credits (like Google Flow’s monthly allotment) save hours of waiting.",
+            "ko": "쇼츠 제작자들은 'RTX 4090·5090이 있거나 오프라인 커스텀 제어가 꼭 필요할 때만 로컬 Wan/LTX를 쓰고, 빠른 B-roll은 Google Flow 포함 크레딧(Veo 3.1 Lite 편당 10크레딧)으로 뽑는 게 전기세·시간 모두 이득'이라고 입을 모았습니다.",
+            "ja": "ショート動画制作者は『16〜32GB GPUや完全オフライン制御が必要な時だけローカル動画AIを使い、普段のB-rollはクラウド枠が圧倒的に速い』と評価しています。",
+            "es": "Los creadores recomiendan video local solo con 16–32GB NVIDIA o control offline total; para Shorts rápidos, los créditos en nube ahorran horas."
+          },
+          "hardwareTakeaway": {
+            "en": "Check your GPU’s video generation estimate in AIFitCheck’s Voice & Video tab before downloading 20GB+ video checkpoints.",
+            "ko": "20GB가 넘는 영상 모델 체크포인트를 받기 전에, AIFitCheck '음성(녹취)·영상' 탭에서 내 GPU 예상 소요 시간부터 꼭 확인해 보세요.",
+            "ja": "20GB超の動画モデルを落とす前に、AIFitCheckの音声・動画タブで想定生成時間をチェックしましょう。",
+            "es": "Comprueba primero los tiempos estimados en la pestaña Voz y Video de AIFitCheck antes de descargar modelos de 20GB+."
+          },
+          "sourceName": "Hugging Face / Alibaba Wan",
+          "sourceUrl": "https://huggingface.co/Wan-AI",
+          "relatedDeviceSlug": "rtx-5090-32gb"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Is 24GB VRAM now the true minimum for enjoying 2026’s new MoE & video open-weight models comfortably?",
+          "ko": "2026년 신작 MoE·영상 로컬 AI를 제대로 쓰려면 이제 VRAM 24GB가 사실상 새 기준인가?",
+          "ja": "2026年の最新MoEや動画AIをローカルで快適に動かすには、やはりVRAM 24GBが新基準か？",
+          "es": "¿Son 24GB de VRAM el nuevo mínimo real para disfrutar los modelos MoE y de video de 2026?"
+        },
+        "praised": {
+          "en": "Sparse MoE models (Qwen4-35B-A3B) giving near-flagship chat speed on consumer unified memory Macs and 24GB GPUs.",
+          "ko": "토큰당 활성 파라미터를 줄인 MoE 모델(Qwen4-35B-A3B) 덕분에 24GB GPU·맥북에서도 체감 속도가 확 빨라진 점.",
+          "ja": "スパースMoEモデルにより、個人向けMacや24GB GPUでも驚くほど高速な応答が得られる点。",
+          "es": "La velocidad de los modelos MoE dispersos en Macs de memoria unificada y GPUs de 24GB."
+        },
+        "criticized": {
+          "en": "Confusing model naming and huge KV-cache spikes when users try to use advertised 1M contexts locally.",
+          "ko": "100만 컨텍스트 광고만 보고 로컬에 넣었다가 메모리 부족으로 튕기는 초보자 혼란.",
+          "ja": "100万コンテキスト対応をうたうモデルでも、ローカルではKVキャッシュ消費が激しい点。",
+          "es": "La confusión al intentar usar contextos de 1M en local sin advertir el salto enorme en consumo de VRAM."
+        },
+        "bottomLine": {
+          "en": "8GB–16GB rigs remain awesome for daily 7B–14B chat & Whisper; only jump to 24GB+ if you specifically run local 32B coders or video models.",
+          "ko": "일상 7B~14B 채팅·Whisper 녹취는 여전히 8~16GB로도 충분하며, 32B 코딩·로컬 영상까지 노릴 때만 24GB+ 업그레이드를 고려하세요.",
+          "ja": "日常の7B〜14BチャットやWhisperは8〜16GBでも十分。24GB以上は32Bコーディングや動画生成をローカルで行いたい場合に検討しましょう。",
+          "es": "8–16GB siguen siendo geniales para 7B–14B y Whisper; sube a 24GB+ solo si necesitas código 32B o video local."
+        }
+      },
+      "shortsIdea": {
+        "en": "2026.12 AI Rankings Shakeup: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 & Open-Weight Qwen4",
+        "ko": "2026년 12월 AI 순위 총정리! 클로드 페이블 5.2 vs 제미나이 4 vs GPT-6.2 + 무료 Qwen4",
+        "ja": "2026年12月AIランキング総まとめ！Claude Fable 5.2 vs Gemini 4 vs GPT-6.2",
+        "es": "Ranking IA dic 2026: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 y el auge de Qwen4"
+      },
+      "sourcesTracked": [
+        "LMArena",
+        "Artificial Analysis",
+        "Hugging Face Hub",
+        "r/LocalLLaMA Discussions"
+      ],
+      "readingTimeMin": 5
+    },
+    {
+      "slug": "2026-12-07-daily-ai-briefing",
+      "issueNumber": 1,
+      "date": "2026-12-07",
+      "badge": {
+        "en": "Issue #1 · Founding Edition · Dec 7, 2026",
+        "ko": "창간호 제1호 · 2026.12.07 데일리 브리핑",
+        "ja": "創刊号 第1号 · 2026年12月7日",
+        "es": "Edición #1 · Fundacional · 7 dic 2026"
+      },
+      "title": {
+        "en": "Year-End GPU Buying Truth (8GB vs 12GB+), MacBook M4 Local AI Reviews & Fake AI Ad Scams Alert",
+        "ko": "연말 로컬 AI 그래픽카드 진실(8GB vs 12GB+), 맥북 M4 6개월 실사용 평 & 가짜 AI 광고 주의보",
+        "ja": "年末ローカルAI向けGPU選びの真実・MacBook M4長期レビュー・偽AI広告詐欺への警戒",
+        "es": "La verdad al comprar GPU para IA (8GB vs 12GB+), reseñas del MacBook M4 y alerta contra anuncios falsos"
+      },
+      "subtitle": {
+        "en": "Our founding digest distills the top real-world lessons repeated daily across r/LocalLLaMA, Quasarzone, Clien, and YouTube AI security channels.",
+        "ko": "창간호에서는 레딧 r/LocalLLaMA, 퀘이사존·클리앙, 국내외 AI 유튜브에서 매일 반복되는 가장 실용적인 하드웨어 선택법과 보안 경고를 한눈에 정리했습니다.",
+        "ja": "創刊号では、Redditや国内外コミュニティで繰り返し議論されるローカルAI向けハード選びとセキュリティ対策を凝縮してお届けします。",
+        "es": "Nuestra edición fundacional resume las lecciones reales más repetidas en Reddit y foros de hardware y seguridad IA."
+      },
+      "tldr": {
+        "en": [
+          "Across thousands of r/LocalLLaMA posts, VRAM capacity beats newer GPU generation: a used 12GB RTX 3060 loads 14B models that stall an 8GB RTX 4060.",
+          "MacBook Air M4 16GB handles 7B–8B models silently on battery, but buyers planning 14B coding or heavy multitasking overwhelmingly recommend stretching to 24GB Unified Memory.",
+          "Sponsored fake search ads mimicking Ollama and LM Studio—plus ClickFix fake terminal commands—remain the #1 threat to local AI beginners; always use verified official domains."
+        ],
+        "ko": [
+          "레딧·국내 하드웨어 커뮤니티 공통 결론: 로컬 AI에서는 신형 칩보다 VRAM 용량이 우선이라, 14B 모델 구간에서는 구형 RTX 3060 12GB가 RTX 4060 8GB를 앞섭니다.",
+          "맥북 에어 M4 16GB는 7B~8B 일상 요약에 무소음·최적이지만, 14B 코딩과 브라우저 멀티태스킹까지 생각한다면 24GB 선택이 후회 없다는 실사용 평이 압도적입니다.",
+          "구글 검색 최상단 스폰서 광고로 LM Studio·Ollama를 사칭하는 악성코드와 ClickFix 가짜 명령어가 기승을 부리고 있어, 반드시 검증된 공식 도메인만 이용해야 합니다."
+        ],
+        "ja": [
+          "ローカルAIでは世代よりもVRAM容量が優先され、14Bモデルでは旧世代のRTX 3060 12GBがRTX 4060 8GBを上回ります。",
+          "MacBook Air M4 16GBは7B〜8B用途に静かで快適ですが、14Bコーディングも見据えるなら24GB推奨が多数派です。",
+          "LM StudioやOllamaを装う検索偽広告とClickFix詐欺コマンドが急増中。必ず公式ドメインから入手しましょう。"
+        ],
+        "es": [
+          "En IA local, la capacidad de VRAM vence a la generación: una RTX 3060 12GB corre modelos 14B donde una RTX 4060 8GB se queda corta.",
+          "El MacBook Air M4 16GB es silencioso con 7B–8B, pero para 14B y multitarea la comunidad recomienda 24GB.",
+          "Los anuncios falsos que imitan a Ollama y LM Studio siguen siendo el mayor riesgo; usa siempre dominios oficiales verificados."
+        ]
+      },
+      "stories": [
+        {
+          "id": "vram-beats-generation-year-end-gpu",
+          "category": "hardware",
+          "headline": {
+            "en": "Why Community Builders Keep Saying: ‘Buy VRAM First, Generation Second’",
+            "ko": "하드웨어 커뮤니티가 입을 모아 말하는 철칙: ‘로컬 AI는 세대보다 VRAM 용량이 먼저’",
+            "ja": "ハードウェア勢が口を揃える鉄則：「ローカルAIは世代よりまずVRAM容量」",
+            "es": "Por qué la comunidad repite siempre: ‘En IA local, compra VRAM primero’"
+          },
+          "summary": {
+            "en": "When subtracting ~1GB for Windows and desktop display buffers, an 8GB GPU leaves only ~7GB of safe AI headroom—just enough for 7B–8B Q4_K_M models. Moving to 12GB (11GB usable) or 16GB (15GB usable) unlocks 14B reasoning models and FLUX image generation without PCIe offloading cliffs.",
+            "ko": "윈도우 OS와 화면 출력이 약 1GB를 점유하므로, 8GB 그래픽카드의 실가용 메모리는 약 7GB로 7B~8B 모델이 한계입니다. 반면 12GB(실가용 11GB)나 16GB(실가용 15GB)로 올라가면 14B 추론·코딩과 FLUX FP8 이미지 생성이 PCIe 속도 절벽 없이 통째로 적재됩니다.",
+            "ja": "Windows等の占有約1GBを引くと8GB GPUの実効容量は約7GB。12GB〜16GBに上げるだけで14B推論やFLUXが快適に載ります。",
+            "es": "Tras restar ~1GB del sistema operativo, 8GB dejan solo 7GB útiles; subir a 12GB–16GB desbloquea modelos 14B y FLUX sin cuello de botella."
+          },
+          "communityReaction": {
+            "en": "RTX 3060 12GB and used RTX 3090 24GB remain the undisputed value kings across r/LocalLLaMA and Korean used-GPU forums, while RTX 5070 Ti 16GB leads new mid-high builds.",
+            "ko": "레딧과 국내 중고 장터 모두 '가성비 입문=RTX 3060 12GB, 신품 중상급=RTX 5070 Ti 16GB, 최강 가성비 워크스테이션=중고 RTX 3090 24GB'라는 공식이 확고합니다.",
+            "ja": "コスパ入門はRTX 3060 12GB、新品中上位はRTX 5070 Ti 16GB、24GB狙いは中古RTX 3090が定番の最適解とされています。",
+            "es": "La RTX 3060 12GB y la RTX 3090 24GB usada siguen siendo las reinas calidad-precio en foros de IA local."
+          },
+          "hardwareTakeaway": {
+            "en": "Compare your current GPU against target upgrades instantly in AIFitCheck’s device pages before spending on hardware.",
+            "ko": "그래픽카드를 업그레이드하기 전에 AIFitCheck에서 현재 기기와 구매 후보 기기의 실행 가능 모델 수를 먼저 비교해 보세요.",
+            "ja": "GPU買い替え前にAIFitCheckで現在機と候補機の対応モデル数を比較してみてください。",
+            "es": "Compara tu GPU actual con tu candidata en AIFitCheck antes de gastar en nuevo hardware."
+          },
+          "sourceName": "r/LocalLLaMA Community Threads",
+          "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/",
+          "relatedDeviceSlug": "rtx-3060-12gb",
+          "relatedModelSlug": "deepseek-r1-14b"
+        },
+        {
+          "id": "macbook-air-m4-16gb-vs-24gb-reviews",
+          "category": "local-ai",
+          "headline": {
+            "en": "MacBook Air M4 16GB vs 24GB: Six-Month Real-User Local AI Consensus",
+            "ko": "맥북 에어 M4 16GB vs 24GB — 6개월 실사용자들의 로컬 AI 솔직 후기",
+            "ja": "MacBook Air M4 16GB vs 24GB — 長期ユーザーによるローカルAI実使用レビュー",
+            "es": "MacBook Air M4 16GB vs 24GB: veredicto real tras 6 meses con IA local"
+          },
+          "summary": {
+            "en": "Because macOS reserves roughly 30% of Unified Memory for the OS and active apps, a 16GB MacBook Air offers ~11.2GB safe AI headroom, whereas 24GB expands usable headroom to ~16.8GB—cleanly crossing the 14B model threshold while keeping Chrome and VS Code open.",
+            "ko": "macOS는 통합 메모리의 약 70%가 안전 가용 범위여서, 16GB 모델은 약 11.2GB(7B~8B 쾌적), 24GB 모델은 약 16.8GB(14B 모델 + 크롬·VS Code 동시 작업 쾌적)로 체감 급이 완전히 달라집니다.",
+            "ja": "macOSの安全使用枠（約70%）換算で、16GB機は約11.2GB（7B〜8B快適）、24GB機は約16.8GB（14B＋開発ツール同時起動快適）と実用差が大きくなります。",
+            "es": "Con el 70% seguro en macOS, 16GB dan ~11.2GB útiles (7B–8B), mientras 24GB suben a ~16.8GB permitiendo modelos 14B con apps abiertas."
+          },
+          "communityReaction": {
+            "en": "Writers and students love the fanless silence of the 16GB M4 with Qwen/EXAONE 7B + Whisper, while developers who bought 16GB report regretting not paying the upgrade for 24GB.",
+            "ko": "문서 요약·강의 녹취(Whisper) 위주 학생·직장인은 팬 소음 없는 M4 16GB에 매우 만족하는 반면, 로컬 코딩까지 욕심낸 개발자들은 '24GB로 올릴 걸 그랬다'는 후기가 많습니다.",
+            "ja": "要約やWhisper文字起こし用途では16GBでも高満足度ですが、ローカル開発用途では24GBにしなかった後悔の声が多く見られます。",
+            "es": "Para notas y Whisper, 16GB encantan por su silencio; para programación local, casi todos recomiendan estirar a 24GB."
+          },
+          "hardwareTakeaway": {
+            "en": "Already own a 16GB Mac? Stick to Qwen 2.5 7B / EXAONE 3.5 7.8B + Whisper Turbo locally—you’ll get snappy, silent performance without memory swap.",
+            "ko": "이미 16GB 맥북을 쓰고 계신다면 EXAONE 3.5 7.8B · Qwen 2.5 7B + Whisper Large v3 Turbo 조합이 스왑 없이 가장 빠르고 조용합니다.",
+            "ja": "すでに16GB Macをお持ちなら、Qwen 2.5 7BやWhisper Turboの組み合わせがスワップなしで最も快適です。",
+            "es": "Si ya tienes un Mac de 16GB, Qwen 2.5 7B + Whisper Turbo ofrecen rendimiento fluido y silencioso sin swap."
+          },
+          "sourceName": "Apple Silicon / r/LocalLLaMA Reviews",
+          "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/",
+          "relatedDeviceSlug": "macbook-air-m4-16gb",
+          "relatedModelSlug": "whisper-large-v3-turbo"
+        },
+        {
+          "id": "anti-scam-fake-ai-ads-clickfix-alert",
+          "category": "community-pulse",
+          "headline": {
+            "en": "Security Alert: Fake ‘LM Studio / Ollama’ Search Ads & ClickFix Malware Surge",
+            "ko": "보안 주의보: 구글 상단 사칭 ‘LM Studio · Ollama’ 스폰서 광고 및 ClickFix 악성코드 급증",
+            "ja": "セキュリティ警告：LM Studio・Ollamaを装う検索偽広告とClickFixマルウェアが急増",
+            "es": "Alerta de seguridad: aumentan anuncios falsos de LM Studio/Ollama y ataques ClickFix"
+          },
+          "summary": {
+            "en": "Security researchers and AI YouTubers continue to warn beginners against clicking top sponsored search ads when installing local AI runners. Attackers also use 'ClickFix' pages tricking users into pasting obfuscated `curl | iex` PowerShell commands.",
+            "ko": "보안 연구자와 AI 유튜버들이 초보자에게 가장 강하게 경고하는 위협은 '검색 맨 위 스폰서 광고 클릭'과 '난독화된 PowerShell(`iwr`/`iex`) 붙여넣기 유도(ClickFix)'입니다. 실제 공식 사이트는 `lmstudio.ai`와 `ollama.com`뿐입니다.",
+            "ja": "検索最上部のスポンサー偽広告や、難読化PowerShellコマンドを貼り付けさせるClickFix手口への注意喚起が続いています。必ずlmstudio.ai・ollama.com等の公式ドメインを確認してください。",
+            "es": "Investigadores alertan sobre anuncios patrocinados falsos y ataques ClickFix que piden pegar comandos PowerShell ofuscados."
+          },
+          "communityReaction": {
+            "en": "Beginners who almost installed lookalike domains praised curated official-link directories and 100% read-only diagnostics that never execute downloaded scripts.",
+            "ko": "실제로 사칭 도메인에 속을 뻔했다는 초보자들이 많아, 검증된 공식 링크만 모아두고 다운로드·네트워크 명령어가 0글자인 읽기 전용 진단의 중요성이 다시 부각되었습니다.",
+            "ja": "偽ドメインに騙されかけた初心者の報告が多く、検証済み公式リンク集と安全なローカル診断の価値が再評価されています。",
+            "es": "Principiantes destacan el valor de directorios con enlaces oficiales verificados y diagnósticos 100% locales sin descargas."
+          },
+          "hardwareTakeaway": {
+            "en": "Never run any terminal command containing `curl`, `iwr`, `iex`, or Base64 from an unknown site. Every download button on AIFitCheck links exclusively to verified official domains.",
+            "ko": "출처 불명의 `curl`·`iwr`·`iex`·Base64 명령어는 절대 실행하지 마세요. AIFitCheck의 모든 설치 버튼은 검증된 공식 도메인으로만 연결됩니다.",
+            "ja": "出所不明のcurl・iwr・iex・Base64コマンドは絶対に実行しないでください。AIFitCheckは検証済み公式リンクのみ掲載しています。",
+            "es": "Nunca ejecutes comandos con curl, iwr, iex o Base64 de sitios desconocidos. AIFitCheck solo enlaza dominios oficiales verificados."
+          },
+          "sourceName": "LM Studio & Ollama Official Domains",
+          "sourceUrl": "https://lmstudio.ai/"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "With fake AI ads everywhere, what is the safest 3-minute starting path for a complete local AI beginner?",
+          "ko": "가짜 광고와 사기 앱이 판치는 요즘, 로컬 AI 완전 초보자가 가장 안전하게 시작하는 3분 루트는?",
+          "ja": "偽広告が溢れる今、ローカルAI初心者が最も安全に始められる3分ルートとは？",
+          "es": "Con tantos anuncios falsos, ¿cuál es la ruta más segura de 3 minutos para empezar en IA local?"
+        },
+        "praised": {
+          "en": "Browser-local hardware checks with realistic OS memory margins and verified official links to LM Studio, Ollama, and PocketPal AI.",
+          "ko": "서버 전송 없이 내 기기 실가용 메모리를 먼저 계산하고, 검증된 공식 링크(LM Studio · Ollama · PocketPal)로 바로 안내하는 방식.",
+          "ja": "サーバー送信なしで実効VRAMを計算し、公式リンクへ直接案内するプライバシー重視のアプローチ。",
+          "es": "Diagnósticos 100% locales con márgenes reales de memoria y enlaces oficiales verificados."
+        },
+        "criticized": {
+          "en": "Weekly-subscription scam mobile AI wrapper apps exploiting people who just want offline chat.",
+          "ko": "오프라인 AI를 찾는 초보자를 노려 주간 1만 원대 정기결제를 유도하는 사기 모바일 래퍼 앱들.",
+          "ja": "オフラインAIを探す初心者を狙う高額な週間課金ラッパーアプリ。",
+          "es": "Apps móviles fraudulentas con cobros semanales que imitan herramientas gratuitas."
+        },
+        "bottomLine": {
+          "en": "Check your real usable memory first, stick to official domains (`lmstudio.ai`, `ollama.com`), and pair local AI with $0 free cloud combos.",
+          "ko": "먼저 내 기기 안전 가용 메모리를 확인하고, 공식 도메인으로만 설치하며, 부족한 부분은 0원 무료 클라우드 조합으로 채우는 것이 가장 안전합니다.",
+          "ja": "まず実効メモリを確認し、公式ドメインのみから導入し、不足分は無料クラウドで補うのが最も安全です。",
+          "es": "Verifica tu memoria útil primero, instala solo desde dominios oficiales y complementa con IA gratuita en la nube."
+        }
+      },
+      "shortsIdea": {
+        "en": "STOP! Clicking the Top Google Result for Ollama or LM Studio Can Compromise Your PC",
+        "ko": "구글에 Ollama·LM Studio 검색해 맨 위 광고 눌렀다가 PC 털립니다 (3초 구별법)",
+        "ja": "警告！Google検索最上部のOllama・LM Studio広告を押す前に3秒確認",
+        "es": "¡ALTO! El primer anuncio de Google para Ollama o LM Studio puede infectar tu PC"
+      },
+      "sourcesTracked": [
+        "r/LocalLLaMA",
+        "Quasarzone / Clien Hardware Threads",
+        "AIFitCheck Anti-Scam Watch"
+      ],
+      "readingTimeMin": 5
+    }
+  ]
+}

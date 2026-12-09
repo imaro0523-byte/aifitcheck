@@ -9,6 +9,7 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "sync-data": "node scripts/sync-ai-data.mjs",
+    "news:sync": "node scripts/sync-daily-ai-news.mjs",
     "shorts:generate": "node scripts/generate-shorts-scripts.mjs",
     "shorts:render": ".venv-shorts/Scripts/python.exe scripts/render_shorts.py",
     "shorts:bridge": ".venv-shorts/Scripts/python.exe scripts/render_bridge_video.py"

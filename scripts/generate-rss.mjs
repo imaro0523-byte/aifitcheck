@@ -23,6 +23,9 @@ const devices = JSON.parse(
 const guides = JSON.parse(
   fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8')
 );
+const newsCatalog = JSON.parse(
+  fs.readFileSync(path.resolve('src/data/news.json'), 'utf8')
+);
 
 const pubDate = new Date().toUTCString();
 
@@ -104,6 +107,35 @@ items.push(
       'Compare top Local Open-Weight, Frontier Cloud AI, and Unified Combined rankings across Chat, Reasoning, Coding, Image, Speech/ASR, and Video.',
   }
 );
+
+// Include Daily AI Newsletter Briefings (KO + EN)
+items.push(
+  {
+    title: 'AIFitCheck — AI 데일리 브리핑 & 실사용 평 뉴스레터 (매일 업데이트)',
+    link: `${SITE_URL}/ko/news/`,
+    description:
+      '레딧 r/LocalLLaMA·긱뉴스·해커뉴스·국내외 AI 뉴스 핵심 소식과 실사용자 장단점 여론, 내 PC 로컬 AI 관점 분석을 매일 정리합니다.',
+  },
+  {
+    title: 'AIFitCheck — Daily AI News & Real-User Community Briefing',
+    link: `${SITE_URL}/en/news/`,
+    description:
+      'Daily curated digests combining Local & Cloud AI releases, Reddit & Hacker News community sentiment, and practical PC/Mac hardware impact.',
+  }
+);
+
+for (const issue of (newsCatalog.issues || []).slice(0, 20)) {
+  items.push({
+    title: issue.title.ko || issue.title.en,
+    link: `${SITE_URL}/ko/news/${issue.slug}/`,
+    description: issue.subtitle.ko || issue.subtitle.en,
+  });
+  items.push({
+    title: issue.title.en,
+    link: `${SITE_URL}/en/news/${issue.slug}/`,
+    description: issue.subtitle.en,
+  });
+}
 
 // Include all deep-dive editorial guides (KO + EN)
 for (const guide of guides) {

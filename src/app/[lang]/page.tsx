@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, BookOpen, ChevronDown, HelpCircle } from 'lucide-react';
+import { ArrowRight, BookOpen, ChevronDown, HelpCircle, Newspaper } from 'lucide-react';
 import {
   buildCanonicalUrl,
   isValidLocale,
@@ -9,12 +9,14 @@ import {
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickText } from '@/lib/i18n';
+import { getNewsUiCopy } from '@/lib/news-i18n';
 import {
   CLOUD_AI_CATALOG,
   DEVICES,
   getPopularDevices,
   GUIDES,
   LOCAL_MODELS,
+  NEWS_ISSUES,
 } from '@/lib/catalog';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
 import { AdSlot } from '@/components/AdSlot';
@@ -51,6 +53,7 @@ export default async function LocaleHomePage({
   }
 
   const dict = getDictionary(lang);
+  const newsCopy = getNewsUiCopy(lang);
   const popularDevices = getPopularDevices(12);
   const topModels = LOCAL_MODELS.slice(0, 12);
 
@@ -174,6 +177,60 @@ export default async function LocaleHomePage({
                 ))}
               </div>
             </section>
+
+            {/* Daily AI Newsletter & Community Briefing Strip */}
+            {NEWS_ISSUES.length > 0 && (
+              <section className="rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-indigo-50/40 via-white to-blue-50/30 p-6 shadow-xs sm:p-8 dark:border-indigo-900/50 dark:from-indigo-950/20 dark:via-slate-900 dark:to-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <div className="flex items-center gap-2 text-indigo-600 dark:text-indigo-400">
+                      <Newspaper className="h-5 w-5" aria-hidden="true" />
+                      <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+                        {newsCopy.homeStripTitle}
+                      </h2>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                      {newsCopy.homeStripSubtitle}
+                    </p>
+                  </div>
+                  <Link
+                    href={`/${lang}/news/`}
+                    className="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    <span>
+                      {newsCopy.viewAllIssuesCta} ({NEWS_ISSUES.length})
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Link>
+                </div>
+
+                <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {NEWS_ISSUES.slice(0, 3).map((issue) => (
+                    <Link
+                      key={issue.slug}
+                      href={`/${lang}/news/${issue.slug}/`}
+                      className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-4 transition hover:border-indigo-500 hover:shadow-xs dark:border-slate-800 dark:bg-slate-950/70 dark:hover:bg-slate-900"
+                    >
+                      <div>
+                        <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                          {pickText(issue.badge, lang)}
+                        </span>
+                        <h3 className="mt-1.5 line-clamp-2 text-sm font-bold text-slate-900 dark:text-white">
+                          {pickText(issue.title, lang)}
+                        </h3>
+                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                          {pickText(issue.subtitle, lang)}
+                        </p>
+                      </div>
+                      <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+                        <span>{newsCopy.readFullIssueCta}</span>
+                        <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
           </div>
         }
       />
