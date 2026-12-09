@@ -386,10 +386,21 @@ def save_veo_usage(data: dict) -> None:
 
 
 def pick_method_b_flow_clip(script_id: str) -> Path | None:
-    """Method B fallback: rotate deterministically across Google Flow clips in shorts-assets/broll/flow/*.mp4."""
+    """Method B fallback: topic-match first (gpu/macbook/rankings), then deterministic rotation across shorts-assets/broll/flow/*.mp4."""
     FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
     pool = sorted(FLOW_BROLL_DIR.glob("*.mp4"))
     if pool:
+        sid = script_id.lower()
+        keyword_groups = [
+            (("rtx", "gpu", "radeon", "vram"), ("gpu", "rtx")),
+            (("macbook", "mac-", "laptop", "notebook"), ("macbook", "laptop")),
+            (("ranking", "leaderboard", "chatgpt", "claude"), ("ranking", "podium")),
+        ]
+        for id_keys, file_keys in keyword_groups:
+            if any(k in sid for k in id_keys):
+                matched = [p for p in pool if any(fk in p.name.lower() for fk in file_keys)]
+                if matched:
+                    return matched[sum(ord(ch) for ch in sid) % len(matched)]
         idx = sum(ord(ch) for ch in script_id) % len(pool)
         return pool[idx]
     default_broll = BROLL_DIR / "default-hook.mp4"
