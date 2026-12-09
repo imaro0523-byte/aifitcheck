@@ -13,6 +13,10 @@ export const REPORT_ISSUE_BASE_URL =
 /** Search engine ownership verification tokens (public HTML meta tags; overridable via env vars) */
 export const GOOGLE_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ||
+  '6vvctd2R4wSI-Vex2siKyhMSxjqmc5KvoAWsmYXgWMU';
+
+/** Legacy .pages.dev Google verification token kept so existing Search Console property stays verified */
+export const GOOGLE_SITE_VERIFICATION_LEGACY =
   '33ES4J1NQdbwNlOFD8UXbknjpDF-GZE4oOKyWvUQqO8';
 
 export const NAVER_SITE_VERIFICATION =
@@ -21,7 +25,8 @@ export const NAVER_SITE_VERIFICATION =
 
 /** Bing Webmaster Tools verification (also indexes global Yahoo! Search) */
 export const BING_SITE_VERIFICATION =
-  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION || '';
+  process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ||
+  '654C6F8AFAAF34773EF10CBAD983EB40';
 
 /** Google AdSense Publisher ID, e.g., "ca-pub-1234567890123456" */
 export const ADSENSE_CLIENT_ID =

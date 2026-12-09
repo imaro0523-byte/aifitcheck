@@ -4,6 +4,7 @@ import {
   ADSENSE_CLIENT_ID,
   BING_SITE_VERIFICATION,
   GOOGLE_SITE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION_LEGACY,
   NAVER_SITE_VERIFICATION,
   SITE_NAME,
   SITE_URL,
@@ -63,7 +64,9 @@ export const metadata: Metadata = {
     images: ['/og-image.svg'],
   },
   verification: {
-    google: GOOGLE_SITE_VERIFICATION || undefined,
+    google: GOOGLE_SITE_VERIFICATION
+      ? Array.from(new Set([GOOGLE_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION_LEGACY].filter(Boolean)))
+      : undefined,
     other: Object.keys(verificationOther).length > 0 ? verificationOther : undefined,
   },
   robots: {
