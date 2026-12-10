@@ -1,0 +1,1148 @@
+#!/usr/bin/env python3
+"""
+AISpecLab — Local Creator Studio Approval Dashboard (100% Localhost 127.0.0.1:43123)
+
+Human-in-the-Loop Final Quality & Fact-Check Defense Line:
+  1. AI generates scripts + Nano Banana 3 + Pretendard + Gemini 3.8 TTS videos locally.
+  2. You preview the video inline, check pronunciation/facts, edit Title/Description/Tags/Comment.
+  3. Click [승인 & 예약 발행] (or [즉시 공개] / [일부 공개]) -> uploads directly via YouTube Data API v3!
+
+Security:
+  - Strictly binds to 127.0.0.1 ONLY (never exposed to LAN/internet).
+  - Never returns OAuth secrets or API keys to the browser UI.
+  - Strict filename allowlisting (zero path traversal).
+
+Usage:
+  .venv-shorts\\Scripts\\python.exe scripts\\studio_dashboard.py
+  .venv-shorts\\Scripts\\python.exe scripts\\studio_dashboard.py --port 43123 --no-open
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import mimetypes
+import os
+import re
+import subprocess
+import sys
+import threading
+import time
+import urllib.parse
+import webbrowser
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+VIDEOS_DIR = ROOT / "shorts-videos"
+PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
+HISTORY_PATH = VIDEOS_DIR / "upload-history.json"
+PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
+if not PYTHON_EXE.exists():
+    PYTHON_EXE = Path(sys.executable)
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import upload_youtube as yt_mod  # noqa: E402
+
+SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
+SAFE_SCRIPT_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+
+# In-memory background job store (renders & script refreshes)
+JOBS_LOCK = threading.Lock()
+JOBS: dict[str, dict] = {}
+CHANNEL_CACHE: dict[str, object] = {"checked": False, "info": None, "error": ""}
+
+
+def load_upload_history() -> list[dict]:
+    if not HISTORY_PATH.exists():
+        return []
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def count_uploads_today_kst(history: list[dict]) -> int:
+    kst = dt.timezone(dt.timedelta(hours=9))
+    today_kst = dt.datetime.now(kst).strftime("%Y-%m-%d")
+    count = 0
+    for item in history:
+        ts = item.get("uploadedAt", "")
+        if not ts:
+            continue
+        try:
+            parsed = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(kst)
+            if parsed.strftime("%Y-%m-%d") == today_kst:
+                count += 1
+        except Exception:
+            pass
+    return count
+
+
+def save_sidecar_file(mp4_path: Path, title: str, description: str, comment: str) -> Path:
+    sidecar = mp4_path.with_name(f"{mp4_path.stem}-upload.txt")
+    content = (
+        f"TITLE:\n{title.strip()}\n\n"
+        f"DESCRIPTION:\n{description.strip()}\n\n"
+        f"PINNED COMMENT:\n{comment.strip()}\n"
+    )
+    sidecar.write_text(content, encoding="utf-8")
+    return sidecar
+
+
+def list_rendered_videos(history: list[dict]) -> list[dict]:
+    VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
+    by_name: dict[str, list[dict]] = {}
+    for entry in history:
+        fname = Path(entry.get("file", "")).name
+        if fname:
+            by_name.setdefault(fname, []).append(entry)
+
+    videos: list[dict] = []
+    for mp4 in sorted(VIDEOS_DIR.glob("*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True):
+        if not SAFE_FILENAME_RE.match(mp4.name):
+            continue
+        st = mp4.stat()
+        meta = yt_mod.parse_upload_sidecar(mp4)
+        tags = yt_mod.extract_tags(meta["title"], meta["description"])
+        hist = by_name.get(mp4.name, [])
+        latest = hist[0] if hist else None
+        status = "pending"
+        if latest:
+            if latest.get("publishAt"):
+                status = "scheduled"
+            else:
+                status = latest.get("privacyStatus", "uploaded")
+
+        is_bridge = mp4.stem.startswith("bridge-")
+        videos.append(
+            {
+                "filename": mp4.name,
+                "stem": mp4.stem,
+                "sizeMB": round(st.st_size / (1024 * 1024), 2),
+                "modifiedAt": dt.datetime.fromtimestamp(st.st_mtime, tz=dt.timezone(dt.timedelta(hours=9))).strftime(
+                    "%Y-%m-%d %H:%M KST"
+                ),
+                "isBridge": is_bridge,
+                "aspect": "16:9" if is_bridge else "9:16",
+                "lang": "en" if mp4.stem.endswith("-en") else "ko",
+                "title": meta["title"],
+                "description": meta["description"],
+                "comment": meta["comment"],
+                "tags": tags,
+                "sidecarExists": bool(meta["sidecar"]),
+                "status": status,
+                "latestUpload": latest,
+                "uploadCount": len(hist),
+            }
+        )
+    return videos
+
+
+def list_script_queue(rendered_stems: set[str]) -> list[dict]:
+    if not PACK_PATH.exists():
+        return []
+    try:
+        pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    items = pack.get("items") if isinstance(pack, dict) else (pack if isinstance(pack, list) else [])
+    queue: list[dict] = []
+    for it in items:
+        sid = str(it.get("id", "")).strip()
+        if not sid or not SAFE_SCRIPT_ID_RE.match(sid):
+            continue
+        queue.append(
+            {
+                "id": sid,
+                "lang": it.get("lang", "ko"),
+                "title": it.get("title", sid),
+                "category": it.get("category", "shorts"),
+                "targetDurationSec": it.get("targetDurationSec", 32),
+                "hook": it.get("hook", ""),
+                "isRendered": sid in rendered_stems,
+                "mp4Filename": f"{sid}.mp4",
+            }
+        )
+    return queue
+
+
+def get_auth_status(verify_live: bool = False) -> dict:
+    secret_file = yt_mod.find_client_secret_file()
+    token_exists = yt_mod.TOKEN_PATH.exists()
+    if verify_live and token_exists:
+        try:
+            yt = yt_mod.get_youtube_service()
+            info = yt_mod.verify_connected_channel(yt)
+            CHANNEL_CACHE["checked"] = True
+            CHANNEL_CACHE["info"] = info
+            CHANNEL_CACHE["error"] = ""
+        except Exception as exc:
+            CHANNEL_CACHE["checked"] = True
+            CHANNEL_CACHE["info"] = None
+            CHANNEL_CACHE["error"] = str(exc)
+
+    history = load_upload_history()
+    return {
+        "clientSecretFound": bool(secret_file),
+        "tokenFound": token_exists,
+        "channel": CHANNEL_CACHE["info"],
+        "channelChecked": bool(CHANNEL_CACHE["checked"]),
+        "channelError": str(CHANNEL_CACHE["error"]),
+        "expectedChannelId": yt_mod.EXPECTED_CHANNEL_ID,
+        "dailyUploadedToday": count_uploads_today_kst(history),
+        "dailyQuotaCap": 6,
+    }
+
+
+def start_background_job(job_type: str, label: str, cmd: list[str]) -> dict:
+    with JOBS_LOCK:
+        for existing in JOBS.values():
+            if existing["status"] == "running":
+                raise RuntimeError(f"이미 실행 중인 작업이 있습니다: {existing['label']}")
+        job_id = f"{job_type}-{int(time.time())}"
+        job = {
+            "id": job_id,
+            "type": job_type,
+            "label": label,
+            "status": "running",
+            "startedAt": dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%H:%M:%S"),
+            "finishedAt": "",
+            "exitCode": None,
+            "logs": [f"[start] {label}"],
+        }
+        JOBS[job_id] = job
+
+    def _runner():
+        env = os.environ.copy()
+        env["PYTHONIOENCODING"] = "utf-8"
+        try:
+            proc = subprocess.Popen(
+                cmd,
+                cwd=str(ROOT),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.STDOUT,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                env=env,
+            )
+            assert proc.stdout is not None
+            for raw_line in proc.stdout:
+                line = raw_line.rstrip()
+                if not line:
+                    continue
+                with JOBS_LOCK:
+                    job["logs"].append(line)
+                    if len(job["logs"]) > 200:
+                        job["logs"] = job["logs"][-200:]
+            rc = proc.wait()
+            with JOBS_LOCK:
+                job["exitCode"] = rc
+                job["status"] = "done" if rc == 0 else "failed"
+                job["finishedAt"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%H:%M:%S")
+        except Exception as exc:
+            with JOBS_LOCK:
+                job["logs"].append(f"[ERROR] {exc}")
+                job["exitCode"] = -1
+                job["status"] = "failed"
+                job["finishedAt"] = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).strftime("%H:%M:%S")
+
+    threading.Thread(target=_runner, daemon=True).start()
+    return job
+
+
+def friendly_youtube_error(err: Exception) -> str:
+    msg = str(err)
+    lower = msg.lower()
+    if "uploadlimitexceeded" in lower:
+        return "유튜브 일일 업로드 한도(신규 채널 제한)에 도달했습니다. 내일 다시 시도하거나 YouTube Studio에서 전화번호 중급 기능 인증을 완료해 주세요."
+    if "quotaexceeded" in lower:
+        return "오늘 YouTube Data API 무료 할당량(10,000유닛 · 약 6편)을 모두 사용했습니다. 태평양 표준시 자정(한국시간 오후 4~5시)에 자동 초기화됩니다."
+    if "invalid_grant" in lower or "token has been expired or revoked" in lower:
+        return "YouTube OAuth 토큰이 만료되었습니다. 터미널에서 `upload_youtube.py --auth-only --reauth`로 재인증해 주세요."
+    return msg
+
+
+DASHBOARD_HTML = r"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AISpecLab · Local Creator Studio</title>
+<style>
+  :root {
+    --bg: #070d1a;
+    --panel: #0f172a;
+    --panel-2: #162038;
+    --border: #233252;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --blue: #2563eb;
+    --blue-hi: #3b82f6;
+    --green: #10b981;
+    --amber: #f59e0b;
+    --red: #ef4444;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Segoe UI", "Malgun Gothic", sans-serif;
+    background: radial-gradient(circle at 10% 0%, #132145 0%, var(--bg) 52%);
+    color: var(--text);
+    min-height: 100vh;
+  }
+  header {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 14px 24px;
+    background: rgba(7, 13, 26, 0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -0.02em; }
+  .brand-badge {
+    width: 34px; height: 34px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+    display: grid; place-items: center; font-size: 17px; box-shadow: 0 4px 16px rgba(37,99,235,0.4);
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+    border: 1px solid var(--border); background: var(--panel);
+  }
+  .pill.ok { border-color: rgba(16,185,129,0.45); color: #6ee7b7; background: rgba(16,185,129,0.12); }
+  .pill.warn { border-color: rgba(245,158,11,0.45); color: #fcd34d; background: rgba(245,158,11,0.12); }
+  .pill.blue { border-color: rgba(59,130,246,0.45); color: #93c5fd; background: rgba(37,99,235,0.16); }
+  .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  button {
+    cursor: pointer; border: none; font-family: inherit; font-weight: 700;
+    border-radius: 10px; transition: all 0.15s ease;
+  }
+  button:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-ghost {
+    padding: 8px 13px; font-size: 12px; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--border);
+  }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--blue-hi); background: #1e2d4d; }
+  .btn-primary {
+    padding: 13px 20px; font-size: 15px; color: #fff;
+    background: linear-gradient(135deg, var(--green), #059669);
+    box-shadow: 0 8px 24px rgba(16,185,129,0.3);
+  }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.07); }
+  .btn-blue {
+    padding: 10px 16px; font-size: 13px; color: #fff;
+    background: linear-gradient(135deg, var(--blue), #1d4ed8);
+  }
+  .btn-blue:hover:not(:disabled) { filter: brightness(1.08); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 330px 1fr;
+    gap: 20px;
+    max-width: 1520px;
+    margin: 0 auto;
+    padding: 20px 24px 40px;
+  }
+  @media (max-width: 1080px) {
+    .layout { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: rgba(15, 23, 42, 0.92);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px;
+  }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 14px; }
+  .tab {
+    padding: 9px 10px; font-size: 13px; border-radius: 10px;
+    background: var(--panel-2); color: var(--muted); border: 1px solid transparent;
+  }
+  .tab.active { background: rgba(37,99,235,0.22); color: #fff; border-color: rgba(59,130,246,0.55); }
+  .list { display: flex; flex-direction: column; gap: 8px; max-height: calc(100vh - 210px); overflow-y: auto; padding-right: 4px; }
+  .item {
+    text-align: left; width: 100%; padding: 12px; border-radius: 12px;
+    background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .item:hover { border-color: #3b82f6; }
+  .item.selected { border-color: #3b82f6; background: rgba(37,99,235,0.2); box-shadow: inset 0 0 0 1px rgba(59,130,246,0.4); }
+  .item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+  .item-title { font-size: 13px; font-weight: 700; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .item-sub { font-size: 11px; color: var(--muted); margin-top: 6px; display: flex; justify-content: space-between; }
+  .badge { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; }
+  .b-pending { background: rgba(245,158,11,0.18); color: #fcd34d; }
+  .b-public { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+  .b-scheduled { background: rgba(59,130,246,0.22); color: #93c5fd; }
+  .b-unlisted, .b-private { background: rgba(148,163,184,0.2); color: #cbd5e1; }
+  .b-aspect { background: rgba(255,255,255,0.08); color: #e2e8f0; }
+
+  .workspace { display: grid; grid-template-columns: 380px 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 1260px) { .workspace { grid-template-columns: 1fr; } }
+
+  .player-shell {
+    background: #020617; border-radius: 16px; border: 1px solid var(--border);
+    overflow: hidden; display: flex; flex-direction: column; align-items: center;
+  }
+  .player-shell video { width: 100%; max-height: 620px; background: #000; display: block; }
+  .player-meta {
+    width: 100%; padding: 12px 14px; font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; border-top: 1px solid var(--border);
+  }
+  .checklist {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.28);
+    font-size: 12px;
+  }
+  .checklist label { display: flex; align-items: center; gap: 8px; margin-top: 7px; cursor: pointer; color: #e2e8f0; }
+  .checklist input[type="checkbox"] { accent-color: var(--green); width: 15px; height: 15px; }
+
+  .field { margin-bottom: 14px; }
+  .field-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; font-size: 12px; font-weight: 700; color: #cbd5e1; }
+  input[type="text"], input[type="datetime-local"], textarea {
+    width: 100%; border-radius: 11px; border: 1px solid var(--border);
+    background: #081022; color: var(--text); padding: 10px 12px;
+    font-family: inherit; font-size: 13px; line-height: 1.5; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--blue-hi); box-shadow: 0 0 0 3px rgba(37,99,235,0.18); }
+  textarea { resize: vertical; }
+
+  .publish-box {
+    margin-top: 16px; padding: 16px; border-radius: 14px;
+    background: linear-gradient(180deg, rgba(37,99,235,0.12), rgba(16,185,129,0.08));
+    border: 1px solid rgba(59,130,246,0.35);
+  }
+  .mode-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+  .mode-btn {
+    padding: 10px 8px; font-size: 12px; border-radius: 10px;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--border);
+  }
+  .mode-btn.active { background: rgba(37,99,235,0.28); color: #fff; border-color: var(--blue-hi); }
+
+  .alert {
+    margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
+    display: none;
+  }
+  .alert.show { display: block; }
+  .alert.ok { background: rgba(16,185,129,0.14); border: 1px solid rgba(16,185,129,0.45); color: #a7f3d0; }
+  .alert.err { background: rgba(239,68,68,0.14); border: 1px solid rgba(239,68,68,0.45); color: #fecaca; }
+  .alert a { color: #93c5fd; font-weight: 700; }
+
+  .job-box {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: #040812; border: 1px solid var(--border);
+    font-family: ui-monospace, Consolas, monospace; font-size: 11px;
+    color: #93c5fd; max-height: 190px; overflow-y: auto; white-space: pre-wrap;
+    display: none;
+  }
+  .job-box.show { display: block; }
+  .history-card {
+    margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+    background: rgba(30,41,59,0.55); border: 1px solid var(--border); font-size: 12px;
+  }
+  .history-card a { color: #60a5fa; text-decoration: none; font-weight: 700; }
+  .history-card a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="brand-badge">⚡</div>
+    <div>
+      <div>AISpecLab <span style="color:#60a5fa">Creator Studio</span></div>
+      <div style="font-size:11px;color:var(--muted);font-weight:500;">100% 로컬 승인 &amp; YouTube API 예약 발행 대시보드 (127.0.0.1)</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span id="authPill" class="pill warn">YouTube API 확인 중...</span>
+    <span id="quotaPill" class="pill blue">오늘 업로드 0 / 6편</span>
+    <button id="btnCheckAuth" class="btn-ghost">🔍 채널 연결 확인</button>
+    <button id="btnRefreshScripts" class="btn-ghost">🔄 최신 대본 새로고침</button>
+    <button id="btnReload" class="btn-ghost">↻ 목록 새로고침</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="card">
+    <div class="tabs">
+      <button id="tabVideos" class="tab active">🎥 검수 영상 (<span id="cntVideos">0</span>)</button>
+      <button id="tabScripts" class="tab">📝 AI 대본 (<span id="cntScripts">0</span>)</button>
+    </div>
+    <div id="videoList" class="list"></div>
+    <div id="scriptList" class="list" style="display:none;"></div>
+    <div id="jobBox" class="job-box"></div>
+  </aside>
+
+  <main class="card">
+    <div id="emptyState" style="padding:48px 16px;text-align:center;color:var(--muted);">
+      왼쪽 목록에서 검수할 영상을 선택하거나, AI 대본 탭에서 1편을 생성해 주세요.
+    </div>
+
+    <div id="editorPane" class="workspace" style="display:none;">
+      <div>
+        <div class="player-shell">
+          <video id="videoPlayer" controls preload="metadata"></video>
+          <div class="player-meta">
+            <span id="metaFile">-</span>
+            <span id="metaSize">-</span>
+          </div>
+        </div>
+
+        <div class="checklist">
+          <div style="font-weight:800;color:#6ee7b7;">🛡️ 팩트 &amp; 퀄리티 최종 방어선 체크</div>
+          <label><input type="checkbox" class="chk" /> 전문 용어 발음(브이램·모델명) 및 목소리 자연스러움 확인</label>
+          <label><input type="checkbox" class="chk" /> Pretendard 자막 잘림·오탈자·도메인(aispeclab.com) 확인</label>
+          <label><input type="checkbox" class="chk" /> 수치·벤치마크·무료 티어 팩트 정확성 확인</label>
+        </div>
+
+        <div id="historyBox" class="history-card" style="display:none;"></div>
+      </div>
+
+      <div>
+        <div class="field">
+          <div class="field-head">
+            <span>제목 (Title)</span>
+            <span id="titleCounter" style="color:var(--muted);">0 / 100자</span>
+          </div>
+          <input id="inpTitle" type="text" maxlength="100" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span>설명 (Description · 링크 포함)</span>
+            <span style="color:var(--muted);">유튜브 설명란 그대로 발행</span>
+          </div>
+          <textarea id="inpDesc" rows="6"></textarea>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span>태그 (Tags · 쉼표 구분)</span>
+            <span style="color:var(--muted);">#해시태그 자동 추출</span>
+          </div>
+          <input id="inpTags" type="text" />
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span>첫 댓글 / 고정 댓글용 텍스트</span>
+            <button id="btnCopyComment" class="btn-ghost" style="padding:4px 9px;font-size:11px;">📋 댓글 복사</button>
+          </div>
+          <textarea id="inpComment" rows="3"></textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button id="btnSaveMeta" class="btn-ghost">💾 수정 내용만 저장</button>
+        </div>
+
+        <div class="publish-box">
+          <div style="font-weight:800;font-size:14px;">🚀 원클릭 승인 &amp; YouTube API 발행</div>
+          <div class="mode-row">
+            <button class="mode-btn active" data-mode="schedule">📅 예약 발행 (추천)</button>
+            <button class="mode-btn" data-mode="unlisted">🔗 일부 공개</button>
+            <button class="mode-btn" data-mode="public">🌐 즉시 공개</button>
+          </div>
+
+          <div id="scheduleWrap" class="field" style="margin-bottom:10px;">
+            <div class="field-head">
+              <span>예약 공개 시각 (한국시간 KST)</span>
+              <span style="color:#93c5fd;">기본: 내일 오후 6시 (쇼츠 황금시간대)</span>
+            </div>
+            <input id="inpSchedule" type="datetime-local" />
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#cbd5e1;margin-bottom:14px;cursor:pointer;">
+            <input id="chkAutoComment" type="checkbox" checked style="accent-color:var(--blue-hi);" />
+            공개/일부공개 시 첫 댓글 자동 작성 *(예약 발행 영상은 공개 후 스튜디오에서 붙여넣기)*
+          </label>
+
+          <button id="btnPublish" class="btn-primary" style="width:100%;">✅ 승인 &amp; 유튜브 예약 발행</button>
+          <div id="publishAlert" class="alert"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+let STATE = { auth: {}, videos: [], scripts: [] };
+let SELECTED = null;
+let MODE = "schedule";
+let JOB_TIMER = null;
+
+function defaultTomorrow1800Kst() {
+  const d = new Date(Date.now() + 24 * 3600 * 1000);
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, "0");
+  const dd = String(d.getDate()).padStart(2, "0");
+  return `${yyyy}-${mm}-${dd}T18:00`;
+}
+
+function statusBadge(s) {
+  if (s === "public") return ['b-public', '공개 완료'];
+  if (s === "scheduled") return ['b-scheduled', '예약 완료'];
+  if (s === "unlisted") return ['b-unlisted', '일부 공개'];
+  if (s === "private") return ['b-private', '비공개'];
+  return ['b-pending', '검수 대기'];
+}
+
+function showAlert(el, ok, html) {
+  el.className = "alert show " + (ok ? "ok" : "err");
+  el.innerHTML = html;
+}
+
+async function fetchState(verifyChannel = false) {
+  const res = await fetch(verifyChannel ? "/api/state?verify=1" : "/api/state");
+  STATE = await res.json();
+  renderHeader();
+  renderLists();
+  if (SELECTED) {
+    const updated = STATE.videos.find(v => v.filename === SELECTED.filename);
+    if (updated) selectVideo(updated, false);
+  } else if (STATE.videos.length > 0) {
+    selectVideo(STATE.videos[0], true);
+  }
+}
+
+function renderHeader() {
+  const a = STATE.auth || {};
+  const pill = document.getElementById("authPill");
+  if (a.tokenFound) {
+    const chLabel = a.channel ? `${a.channel.title} (${a.channel.customUrl || a.channel.id})` : "OAuth 토큰 연결됨";
+    pill.className = "pill ok";
+    pill.textContent = `✅ ${chLabel}`;
+  } else if (a.clientSecretFound) {
+    pill.className = "pill warn";
+    pill.textContent = "⚠️ --auth-only 최초 인증 필요";
+  } else {
+    pill.className = "pill warn";
+    pill.textContent = "⚠️ shorts-secrets JSON 미설정";
+  }
+  document.getElementById("quotaPill").textContent = `오늘 API 업로드 ${a.dailyUploadedToday ?? 0} / ${a.dailyQuotaCap ?? 6}편`;
+  document.getElementById("cntVideos").textContent = STATE.videos.length;
+  document.getElementById("cntScripts").textContent = STATE.scripts.length;
+}
+
+function renderLists() {
+  const vList = document.getElementById("videoList");
+  vList.innerHTML = "";
+  for (const v of STATE.videos) {
+    const [cls, label] = statusBadge(v.status);
+    const btn = document.createElement("button");
+    btn.className = "item" + (SELECTED && SELECTED.filename === v.filename ? " selected" : "");
+    btn.innerHTML = `
+      <div class="item-top">
+        <span class="badge ${cls}">${label}</span>
+        <span class="badge b-aspect">${v.aspect} · ${v.lang.toUpperCase()}</span>
+      </div>
+      <div class="item-title">${escapeHtml(v.title)}</div>
+      <div class="item-sub">
+        <span>${escapeHtml(v.filename)}</span>
+        <span>${v.sizeMB} MB</span>
+      </div>
+    `;
+    btn.onclick = () => selectVideo(v, true);
+    vList.appendChild(btn);
+  }
+
+  const sList = document.getElementById("scriptList");
+  sList.innerHTML = "";
+  for (const s of STATE.scripts) {
+    const div = document.createElement("div");
+    div.className = "item";
+    div.style.cursor = "default";
+    div.innerHTML = `
+      <div class="item-top">
+        <span class="badge ${s.isRendered ? 'b-public' : 'b-pending'}">${s.isRendered ? '렌더링됨' : '미생성'}</span>
+        <span class="badge b-aspect">${s.lang.toUpperCase()} · ~${s.targetDurationSec}s</span>
+      </div>
+      <div class="item-title">${escapeHtml(s.title)}</div>
+      <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <span style="font-size:11px;color:var(--muted);">${escapeHtml(s.id)}</span>
+        <button class="btn-blue" style="padding:6px 10px;font-size:11px;" onclick="triggerRender('${s.id}')">
+          ${s.isRendered ? '🔁 재렌더' : '🎬 NB3 1편 생성'}
+        </button>
+      </div>
+    `;
+    sList.appendChild(div);
+  }
+}
+
+function selectVideo(v, reloadVideo) {
+  SELECTED = v;
+  document.getElementById("emptyState").style.display = "none";
+  document.getElementById("editorPane").style.display = "grid";
+  renderLists();
+
+  if (reloadVideo) {
+    const player = document.getElementById("videoPlayer");
+    player.src = `/media/${encodeURIComponent(v.filename)}?t=${Date.now()}`;
+    document.querySelectorAll(".chk").forEach(c => c.checked = false);
+    document.getElementById("publishAlert").className = "alert";
+  }
+  document.getElementById("metaFile").textContent = `${v.filename} (${v.aspect})`;
+  document.getElementById("metaSize").textContent = `${v.sizeMB} MB · ${v.modifiedAt}`;
+  document.getElementById("inpTitle").value = v.title;
+  document.getElementById("inpDesc").value = v.description;
+  document.getElementById("inpTags").value = (v.tags || []).join(", ");
+  document.getElementById("inpComment").value = v.comment;
+  updateTitleCounter();
+
+  const hBox = document.getElementById("historyBox");
+  if (v.latestUpload) {
+    const u = v.latestUpload;
+    hBox.style.display = "block";
+    hBox.innerHTML = `
+      <div style="font-weight:800;margin-bottom:6px;color:#93c5fd;">📌 최근 YouTube API 업로드 이력 (${v.uploadCount}회)</div>
+      <div>상태: <b>${escapeHtml(u.privacyStatus)}</b> ${u.publishAt ? `· 예약 UTC: ${escapeHtml(u.publishAt)}` : ''}</div>
+      <div style="margin-top:6px;display:flex;gap:12px;flex-wrap:wrap;">
+        <a href="${escapeHtml(u.watchUrl)}" target="_blank">▶ YouTube에서 보기</a>
+        <a href="${escapeHtml(u.studioEditUrl)}" target="_blank">⚙️ Studio 5초 편집 (관련동영상 연결)</a>
+      </div>
+    `;
+  } else {
+    hBox.style.display = "none";
+  }
+}
+
+function escapeHtml(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+}
+
+function updateTitleCounter() {
+  const len = document.getElementById("inpTitle").value.length;
+  const el = document.getElementById("titleCounter");
+  el.textContent = `${len} / 100자`;
+  el.style.color = len > 95 ? "#fcd34d" : "var(--muted)";
+}
+
+function setMode(m) {
+  MODE = m;
+  document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b.dataset.mode === m));
+  document.getElementById("scheduleWrap").style.display = m === "schedule" ? "block" : "none";
+  const btn = document.getElementById("btnPublish");
+  if (m === "schedule") btn.textContent = "✅ 승인 & 유튜브 예약 발행";
+  else if (m === "unlisted") btn.textContent = "✅ 승인 & 일부 공개 업로드 (관련영상 연결용)";
+  else btn.textContent = "✅ 승인 & 즉시 공개 업로드";
+}
+
+async function saveMeta() {
+  if (!SELECTED) return;
+  const payload = {
+    filename: SELECTED.filename,
+    title: document.getElementById("inpTitle").value.trim(),
+    description: document.getElementById("inpDesc").value.trim(),
+    comment: document.getElementById("inpComment").value.trim(),
+  };
+  const res = await fetch("/api/save-meta", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  const al = document.getElementById("publishAlert");
+  if (data.ok) {
+    showAlert(al, true, `💾 수정 내용을 <code>${escapeHtml(SELECTED.stem)}-upload.txt</code>에 저장했습니다.`);
+    await fetchState(false);
+  } else {
+    showAlert(al, false, `저장 실패: ${escapeHtml(data.error)}`);
+  }
+}
+
+async function publishSelected() {
+  if (!SELECTED) return;
+  const btn = document.getElementById("btnPublish");
+  const al = document.getElementById("publishAlert");
+  const tags = document.getElementById("inpTags").value.split(",").map(s => s.trim()).filter(Boolean);
+  const schedRaw = document.getElementById("inpSchedule").value;
+  if (MODE === "schedule" && !schedRaw) {
+    showAlert(al, false, "예약 공개 시각을 선택해 주세요.");
+    return;
+  }
+
+  btn.disabled = true;
+  const oldLabel = btn.textContent;
+  btn.textContent = "⏳ YouTube Data API v3로 업로드 중...";
+  al.className = "alert";
+
+  try {
+    const res = await fetch("/api/publish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        filename: SELECTED.filename,
+        title: document.getElementById("inpTitle").value.trim(),
+        description: document.getElementById("inpDesc").value.trim(),
+        tags,
+        comment: document.getElementById("inpComment").value.trim(),
+        mode: MODE,
+        scheduleKst: MODE === "schedule" ? `${schedRaw}:00+09:00` : "",
+        postComment: document.getElementById("chkAutoComment").checked,
+      }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      const r = data.result;
+      showAlert(al, true, `
+        <b>🎉 업로드 &amp; 발행 성공!</b> (Video ID: <code>${escapeHtml(r.videoId)}</code>)<br/>
+        • <a href="${escapeHtml(r.watchUrl)}" target="_blank">▶ YouTube에서 바로 확인</a><br/>
+        • <a href="${escapeHtml(r.studioEditUrl)}" target="_blank">⚙️ YouTube Studio 5초 편집 (관련 동영상 연결 · 댓글 고정)</a>
+      `);
+      await fetchState(false);
+    } else {
+      showAlert(al, false, `<b>⚠️ 업로드 중단:</b> ${escapeHtml(data.error)}`);
+    }
+  } catch (err) {
+    showAlert(al, false, `네트워크 오류: ${escapeHtml(err.message)}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = oldLabel;
+  }
+}
+
+async function triggerRender(scriptId) {
+  const res = await fetch("/api/render-one", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ scriptId }),
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    alert(data.error);
+    return;
+  }
+  pollJob(data.job.id);
+}
+
+async function triggerRefreshScripts() {
+  const res = await fetch("/api/refresh-scripts", { method: "POST" });
+  const data = await res.json();
+  if (!data.ok) {
+    alert(data.error);
+    return;
+  }
+  pollJob(data.job.id);
+}
+
+function pollJob(jobId) {
+  const box = document.getElementById("jobBox");
+  box.classList.add("show");
+  if (JOB_TIMER) clearInterval(JOB_TIMER);
+  const tick = async () => {
+    const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
+    const data = await res.json();
+    if (!data.ok) return;
+    const j = data.job;
+    box.textContent = `[${j.status.toUpperCase()}] ${j.label}\n` + j.logs.join("\n");
+    box.scrollTop = box.scrollHeight;
+    if (j.status !== "running") {
+      clearInterval(JOB_TIMER);
+      JOB_TIMER = null;
+      await fetchState(false);
+    }
+  };
+  tick();
+  JOB_TIMER = setInterval(tick, 1800);
+}
+
+document.getElementById("inpTitle").addEventListener("input", updateTitleCounter);
+document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.getElementById("btnSaveMeta").addEventListener("click", saveMeta);
+document.getElementById("btnPublish").addEventListener("click", publishSelected);
+document.getElementById("btnReload").addEventListener("click", () => fetchState(false));
+document.getElementById("btnCheckAuth").addEventListener("click", () => fetchState(true));
+document.getElementById("btnRefreshScripts").addEventListener("click", triggerRefreshScripts);
+document.getElementById("btnCopyComment").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(document.getElementById("inpComment").value);
+  const b = document.getElementById("btnCopyComment");
+  b.textContent = "✅ 복사됨!";
+  setTimeout(() => b.textContent = "📋 댓글 복사", 1500);
+});
+document.getElementById("tabVideos").addEventListener("click", () => {
+  document.getElementById("tabVideos").classList.add("active");
+  document.getElementById("tabScripts").classList.remove("active");
+  document.getElementById("videoList").style.display = "flex";
+  document.getElementById("scriptList").style.display = "none";
+});
+document.getElementById("tabScripts").addEventListener("click", () => {
+  document.getElementById("tabScripts").classList.add("active");
+  document.getElementById("tabVideos").classList.remove("active");
+  document.getElementById("scriptList").style.display = "flex";
+  document.getElementById("videoList").style.display = "none";
+});
+
+document.getElementById("inpSchedule").value = defaultTomorrow1800Kst();
+fetchState(false);
+</script>
+</body>
+</html>
+"""
+
+
+class StudioHandler(BaseHTTPRequestHandler):
+    def log_message(self, fmt: str, *args) -> None:
+        # Keep terminal clean
+        return
+
+    def _send_json(self, data: dict, status: int = 200) -> None:
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _read_json(self) -> dict:
+        length = int(self.headers.get("Content-Length", "0"))
+        if length <= 0 or length > 2 * 1024 * 1024:
+            return {}
+        raw = self.rfile.read(length).decode("utf-8", errors="replace")
+        return json.loads(raw)
+
+    def _serve_video(self, filename: str) -> None:
+        if not SAFE_FILENAME_RE.match(filename):
+            self.send_error(HTTPStatus.BAD_REQUEST, "Invalid video filename")
+            return
+        fp = (VIDEOS_DIR / filename).resolve()
+        if fp.parent != VIDEOS_DIR.resolve() or not fp.exists():
+            self.send_error(HTTPStatus.NOT_FOUND, "Video not found")
+            return
+
+        file_size = fp.stat().st_size
+        mime = mimetypes.guess_type(str(fp))[0] or "video/mp4"
+        range_hdr = self.headers.get("Range")
+        start, end = 0, file_size - 1
+        status = HTTPStatus.OK
+
+        if range_hdr and range_hdr.startswith("bytes="):
+            m = re.match(r"bytes=(\d*)-(\d*)", range_hdr)
+            if m:
+                if m.group(1):
+                    start = int(m.group(1))
+                if m.group(2):
+                    end = min(int(m.group(2)), file_size - 1)
+                if start <= end < file_size:
+                    status = HTTPStatus.PARTIAL_CONTENT
+
+        chunk_len = end - start + 1
+        self.send_response(status)
+        self.send_header("Content-Type", mime)
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(chunk_len))
+        if status == HTTPStatus.PARTIAL_CONTENT:
+            self.send_header("Content-Range", f"bytes {start}-{end}/{file_size}")
+        self.end_headers()
+
+        with fp.open("rb") as f:
+            f.seek(start)
+            remaining = chunk_len
+            while remaining > 0:
+                buf = f.read(min(64 * 1024, remaining))
+                if not buf:
+                    break
+                try:
+                    self.wfile.write(buf)
+                except BrokenPipeError:
+                    break
+                remaining -= len(buf)
+
+    def do_GET(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+        qs = urllib.parse.parse_qs(parsed.query)
+
+        if path in ("/", "/index.html"):
+            body = DASHBOARD_HTML.encode("utf-8")
+            self.send_response(HTTPStatus.OK)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if path == "/api/state":
+            verify = qs.get("verify", ["0"])[0] == "1"
+            history = load_upload_history()
+            videos = list_rendered_videos(history)
+            scripts = list_script_queue({v["stem"] for v in videos})
+            self._send_json(
+                {
+                    "ok": True,
+                    "auth": get_auth_status(verify_live=verify),
+                    "videos": videos,
+                    "scripts": scripts,
+                }
+            )
+            return
+
+        if path.startswith("/api/jobs/"):
+            job_id = urllib.parse.unquote(path[len("/api/jobs/") :])
+            with JOBS_LOCK:
+                job = JOBS.get(job_id)
+            if not job:
+                self._send_json({"ok": False, "error": "Job not found"}, 404)
+                return
+            self._send_json({"ok": True, "job": job})
+            return
+
+        if path.startswith("/media/"):
+            fname = urllib.parse.unquote(path[len("/media/") :])
+            self._serve_video(fname)
+            return
+
+        self.send_error(HTTPStatus.NOT_FOUND, "Not found")
+
+    def do_POST(self) -> None:
+        parsed = urllib.parse.urlparse(self.path)
+        path = parsed.path
+
+        if path == "/api/save-meta":
+            try:
+                body = self._read_json()
+                fname = str(body.get("filename", ""))
+                if not SAFE_FILENAME_RE.match(fname):
+                    self._send_json({"ok": False, "error": "유효하지 않은 파일명입니다."}, 400)
+                    return
+                mp4_path = (VIDEOS_DIR / fname).resolve()
+                if mp4_path.parent != VIDEOS_DIR.resolve() or not mp4_path.exists():
+                    self._send_json({"ok": False, "error": "영상 파일을 찾을 수 없습니다."}, 404)
+                    return
+                save_sidecar_file(
+                    mp4_path,
+                    str(body.get("title", "")),
+                    str(body.get("description", "")),
+                    str(body.get("comment", "")),
+                )
+                self._send_json({"ok": True})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/publish":
+            try:
+                body = self._read_json()
+                fname = str(body.get("filename", ""))
+                if not SAFE_FILENAME_RE.match(fname):
+                    self._send_json({"ok": False, "error": "유효하지 않은 파일명입니다."}, 400)
+                    return
+                mp4_path = (VIDEOS_DIR / fname).resolve()
+                if mp4_path.parent != VIDEOS_DIR.resolve() or not mp4_path.exists():
+                    self._send_json({"ok": False, "error": "영상 파일을 찾을 수 없습니다."}, 404)
+                    return
+
+                title = str(body.get("title", "")).strip()
+                description = str(body.get("description", "")).strip()
+                comment = str(body.get("comment", "")).strip()
+                tags = [str(t).strip() for t in (body.get("tags") or []) if str(t).strip()]
+                mode = str(body.get("mode", "schedule"))
+                schedule_kst = str(body.get("scheduleKst", "")).strip()
+                post_comment = bool(body.get("postComment", True))
+
+                if not title:
+                    self._send_json({"ok": False, "error": "제목을 입력해 주세요."}, 400)
+                    return
+
+                # Always persist edited metadata to sidecar before uploading
+                save_sidecar_file(mp4_path, title, description, comment)
+
+                publish_at_utc = yt_mod.parse_schedule_to_utc_iso(schedule_kst) if mode == "schedule" else None
+                privacy = "private" if mode == "schedule" else (mode if mode in ("public", "unlisted", "private") else "unlisted")
+                lang = "en" if mp4_path.stem.endswith("-en") else "ko"
+
+                yt = yt_mod.get_youtube_service()
+                info = yt_mod.verify_connected_channel(yt)
+                CHANNEL_CACHE["checked"] = True
+                CHANNEL_CACHE["info"] = info
+                CHANNEL_CACHE["error"] = ""
+
+                result = yt_mod.upload_video(
+                    youtube=yt,
+                    mp4_path=mp4_path,
+                    title=title,
+                    description=description,
+                    tags=tags or yt_mod.extract_tags(title, description),
+                    lang=lang,
+                    privacy=privacy,
+                    publish_at_utc=publish_at_utc,
+                    comment_text=comment,
+                    post_comment=post_comment,
+                )
+                self._send_json({"ok": True, "result": result})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": friendly_youtube_error(exc)}, 500)
+            return
+
+        if path == "/api/render-one":
+            try:
+                body = self._read_json()
+                sid = str(body.get("scriptId", "")).strip()
+                if not sid or not SAFE_SCRIPT_ID_RE.match(sid):
+                    self._send_json({"ok": False, "error": "유효하지 않은 스크립트 ID입니다."}, 400)
+                    return
+                cmd = [
+                    str(PYTHON_EXE),
+                    str(SCRIPTS_DIR / "render_shorts.py"),
+                    "--id",
+                    sid,
+                    "--nb3",
+                    "--tts",
+                    "gemini",
+                ]
+                job = start_background_job("render", f"NB3 쇼츠 1편 생성: {sid}", cmd)
+                self._send_json({"ok": True, "job": job})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 409)
+            return
+
+        if path == "/api/refresh-scripts":
+            try:
+                cmd = ["node", str(SCRIPTS_DIR / "generate-shorts-scripts.mjs")]
+                job = start_background_job("scripts", "최신 뉴스/가이드 기반 대본 목록 재생성", cmd)
+                self._send_json({"ok": True, "job": job})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 409)
+            return
+
+        self.send_error(HTTPStatus.NOT_FOUND, "Not found")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="AISpecLab Local Creator Studio Approval Dashboard")
+    parser.add_argument("--port", type=int, default=43123, help="Localhost port (default: 43123)")
+    parser.add_argument("--no-open", action="store_true", help="Do not auto-open the browser")
+    args = parser.parse_args()
+
+    # Windows Hyper-V / WSL2 often reserves random ports (WinError 10013), so try clean fallbacks automatically!
+    server = None
+    bound_port = args.port
+    for candidate in (args.port, 43123, 45123, 5179, 3456, 0):
+        try:
+            server = ThreadingHTTPServer(("127.0.0.1", candidate), StudioHandler)
+            bound_port = server.server_address[1]
+            break
+        except OSError:
+            continue
+    if server is None:
+        raise RuntimeError("Could not bind any localhost port for Creator Studio.")
+
+    url = f"http://127.0.0.1:{bound_port}"
+    print(f"[AISpecLab Creator Studio] Running locally at {url} (Ctrl+C to stop)", flush=True)
+    if not args.no_open:
+        threading.Timer(0.6, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\n[AISpecLab Creator Studio] Stopped.")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

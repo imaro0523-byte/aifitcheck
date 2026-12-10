@@ -12,7 +12,9 @@
     "news:sync": "node scripts/sync-daily-ai-news.mjs",
     "shorts:generate": "node scripts/generate-shorts-scripts.mjs",
     "shorts:render": ".venv-shorts/Scripts/python.exe scripts/render_shorts.py",
-    "shorts:bridge": ".venv-shorts/Scripts/python.exe scripts/render_bridge_video.py"
+    "shorts:bridge": ".venv-shorts/Scripts/python.exe scripts/render_bridge_video.py",
+    "shorts:upload": ".venv-shorts/Scripts/python.exe scripts/upload_youtube.py",
+    "studio": ".venv-shorts/Scripts/python.exe scripts/studio_dashboard.py"
   },
   "dependencies": {
     "lucide-react": "^0.475.0",
