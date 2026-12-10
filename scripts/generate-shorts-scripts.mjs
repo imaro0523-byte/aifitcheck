@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
- * AISpecLab — V2 Punchy 30-36s Viral AI Shorts Script & Broadcast Card Generator
+ * AISpecLab — V4 Viral Retention AI Shorts Script & Nano Banana 3 Choreography Generator
  *
- * Produces creator-grade conversational scripts (zero chopped DB strings!) paired with
- * explicit `visualCard` specs (`hook`, `vs`, `podium`, `metrics`, `checklist`, `verdict`)
- * for `scripts/render_shorts.py` V2 (Gemini 3.8 Flash TTS / ElevenLabs + phrase-synced captions).
+ * Implements the formalized AISpecLab V4 Viral Formula (28-34s sweet spot):
+ *   - Beat 0 (0-3s): Contrarian/Loss Hook (`hook-punch` fast push-in + 0.0s sub-drop impact)
+ *   - Beat 1 (3-11s): Concrete Number/Spec Proof (`pan-right-dolly` + mid-beat jump-cut pop)
+ *   - Beat 2 (11-22s): Real-World Twist / Comparison (`fadewhite` flash cut + `dramatic-pullout`)
+ *   - Beat 3 (22-32s): Practical Verdict + Open-Loop Debate Question + 1s CTA (`tilt-up-glide`)
  *
  * Usage:
  *   node scripts/generate-shorts-scripts.mjs
@@ -292,62 +294,94 @@ function buildRtx4060vs3060Short(lang) {
         {
           phase: '핵심 반전',
           centerCaption: '신형 4060이 AI에서 지는 이유!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['RTX', '4060', '구형', 'VRAM', '튕기시나요'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a sleek modern black gaming graphics card glowing red with a warning overload crack while an older emerald-lit twin-fan GPU surges past it with electric green energy trails, deep midnight obsidian background, clean dark negative space at top and bottom for captions, zero text, zero letters, no watermark.',
           visualCard: {
-            type: 'hook',
+            type: 'nb3-float',
             tag: '로컬 AI 그래픽카드 함정',
-            headline: '신형 RTX 4060이 구형한테 발립니다!',
+            headline: '신형 RTX 4060이 구형에 발린다?',
             sub: '이유는 딱 하나: VRAM 용량',
+            accent: 'red',
           },
+          subtitles: [
+            '신형 RTX 4060 샀는데',
+            '로컬 AI가 자꾸 튕기시나요?',
+            '이유는 딱 하나,',
+            '바로 VRAM 용량 때문입니다!',
+          ],
           narration: '신형 RTX 4060 샀는데 로컬 AI가 자꾸 튕기시나요? 이유는 딱 하나, 바로 VRAM 용량 때문입니다!',
         },
         {
           phase: 'OS 안전 여유분',
           centerCaption: '표기 8GB ≠ 실가용 7GB',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['8GB', '1GB', '7GB', '급락'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, futuristic hardware cutaway: a glowing translucent glass memory bar cylinder filled near overflow with blue OS blocks pushing neon emerald AI neural cubes out of a tight 8-slot chamber, crisp blue and amber rim light, deep dark obsidian background, clean negative space top and bottom, zero text, zero numbers, no watermark.',
           visualCard: {
-            type: 'metrics',
+            type: 'nb3-float',
             tag: '초보자가 꼭 놓치는 함정',
-            heroNumber: '실가용 7GB',
-            subtitle: 'VRAM 8GB - 윈도우 1GB = 7GB 한계',
-            items: [
-              '7B~8B 가벼운 채팅 모델: 원활 실행',
-              '14B 추론·코딩 모델: 메모리 부족 속도 급락',
-              'FLUX 고화질 이미지 생성: 오프로딩 튕김',
-            ],
+            headline: '표기 8GB → 실가용 7GB!',
+            sub: '윈도우 1GB 점유 · 14B 모델 속도 급락',
+            accent: 'blue',
           },
-          narration: '스펙표엔 8GB라고 적혀있지만, 윈도우가 1GB를 먼저 써서 실제 AI 용량은 7GB뿐이거든요.',
+          subtitles: [
+            '스펙표엔 8GB지만',
+            '윈도우가 1GB를 먼저 써서',
+            '실제 AI 용량은 7GB뿐이라',
+            '14B 모델부터 속도가 급락합니다.',
+          ],
+          narration: '스펙표엔 8GB라고 적혀있지만, 윈도우가 1GB를 먼저 써서 실제 AI 용량은 7GB뿐이라 14B 모델부터 속도가 급락합니다.',
         },
         {
           phase: '실전 스펙 대결',
           centerCaption: 'RTX 4060 vs RTX 3060',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['3060', '12GB', '11GB', '14B', 'FLUX'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D product hero render: a massive pristine matte-black dual-fan graphics card radiating bright electric emerald neural pathways and glowing crystal memory modules flowing smoothly at high speed, dramatic studio top-down rim lighting, dark slate background, clean top and bottom negative space, zero text, zero letters, no watermark.',
           visualCard: {
-            type: 'vs',
-            tag: '로컬 AI 실전 비교 (14B · FLUX)',
-            left: { label: 'RTX 4060 (8GB)', stat: '실가용 7GB', note: '14B · FLUX 적재 불가 · PCIe 속도 절벽' },
-            right: { label: 'RTX 3060 (12GB)', stat: '실가용 11GB', note: '14B 추론·FLUX 완전 적재 · 대역폭 360GB/s' },
+            type: 'nb3-float',
+            tag: '로컬 AI 실전 대결 (14B · FLUX)',
+            headline: '3060 12GB → 실가용 11GB!',
+            sub: '14B 추론 · FLUX 이미지 완전 적재',
+            accent: 'emerald',
           },
-          narration: '반면 3년 된 구형 RTX 3060은 12GB라 실가용이 11GB입니다. 14B 추론 모델과 FLUX 이미지가 쌩쌩 돌아가죠.',
+          subtitles: [
+            '반면 구형 RTX 3060은 12GB라',
+            '실가용이 무려 11GB!',
+            '14B 추론과 FLUX 이미지까지',
+            '끊김 없이 쌩쌩 돌아갑니다.',
+          ],
+          narration: '반면 구형 RTX 3060은 12GB라 실가용이 무려 11GB! 14B 추론 모델과 FLUX 이미지까지 끊김 없이 쌩쌩 돌아갑니다.',
         },
         {
-          phase: '1줄 최종 결론',
-          centerCaption: '용도별 정답 정리',
+          phase: '1줄 결론 & 진단',
+          centerCaption: '게임은 4060 · AI는 3060 12GB',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['4060', '3060', '12GB', '압승', '3초'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, minimalist precision aesthetic: a futuristic glowing crystal balance scale weighing a blue gaming controller icon on the left against an emerald glowing AI neural chip on the right, dramatic dark navy backdrop, clean negative space top and bottom, zero text, zero letters, no watermark.',
           visualCard: {
-            type: 'verdict',
-            tag: '딱 1줄 최종 결론',
-            headline: '게임은 4060 · 로컬 AI는 3060 12GB!',
-            sub: 'AI에서는 칩 세대보다 VRAM 용량이 무조건 우선',
+            type: 'nb3-float',
+            tag: '딱 1줄 최종 결론 · 3초 무료 진단',
+            headline: '게임은 4060 · AI는 3060 12GB!',
+            sub: '내 GPU 점수 3초 확인 · 프로필 & 관련영상',
+            accent: 'emerald',
           },
-          narration: '결론! 게임 위주라면 4060, 로컬 AI와 이미지 생성이 목적이라면 구형 3060 12GB가 압승입니다!',
-        },
-        {
-          phase: '3초 무료 진단',
-          centerCaption: '내 그래픽카드 점수 확인',
-          visualCard: {
-            type: 'verdict',
-            tag: '설치 없음 · 서버 전송 0%',
-            headline: '내 PC AI 등급 3초 무료 확인',
-            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
-          },
-          narration: '내 그래픽카드 AI 점수는 프로필과 아래 관련 영상에서 3초 만에 확인하세요! 여러분이라면 4060과 3060 중 어떤 선택을 하시겠어요?',
+          subtitles: [
+            '결론! 게임은 4060,',
+            '로컬 AI는 3060 12GB 압승!',
+            '내 PC 점수는 프로필·관련영상 3초 확인!',
+            '여러분이라면 4060 vs 3060 뭘 고르실래요?',
+          ],
+          narration: '결론! 게임은 4060, 로컬 AI는 3060 12GB 압승입니다! 내 GPU AI 점수는 프로필과 관련 영상에서 3초 만에 확인해 보세요. 여러분이라면 4060과 3060 중 뭘 고르시겠어요?',
         },
       ],
     };
@@ -437,7 +471,7 @@ function buildFreeGoldenComboShort(lang) {
       durationSec: 33,
       title: '챗GPT 월 3만원 결제 전 필독! 2026 최신 0원 무료 AI 황금 조합',
       targetUrl,
-      hashtags: ['#무료AI', '#챗GPT대체', '#제미나이나트북', '#클로드', '#AI꿀팁'],
+      hashtags: ['#무료AI', '#챗GPT대체', '#제미나이노트북', '#클로드', '#AI꿀팁'],
       pinnedCommentText: `2026.12 최신 0원 무료 AI 황금 조합 + 10초 AI 학습 끄기 가이드 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 지금 유료 구독 중인 AI가 있으신가요?`,
       beats: [
         {
@@ -1104,9 +1138,122 @@ function buildDailyNewsDec09Short(lang) {
   return null;
 }
 
+function buildDailyNewsDec10Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/news/2026-12-10-daily-ai-briefing/`;
+  if (lang === 'ko') {
+    return {
+      id: 'news-2026-12-10-kimi-google-openai-ko',
+      lang: 'ko',
+      archetype: 'V4 데일리 AI 브리핑 · 15개 전문가 피드 (NB3 + 6종 모션)',
+      durationSec: 32,
+      title: 'OpenAI 1회 질문 전기료 최초 공개! Kimi K3.1 보안 충격까지',
+      targetUrl,
+      hashtags: ['#AI뉴스', '#OpenAI', '#KimiK31', '#구글에이전트', '#로컬AI'],
+      pinnedCommentText: `12월 10일 AI 데일리 브리핑 원문 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! AI 전기·보안 이슈, 여러분은 어떻게 보시나요?`,
+      beats: [
+        {
+          phase: '2026.12.10 AI 속보',
+          centerCaption: 'OpenAI 전기 사용량 최초 공개!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['OpenAI', '0.33Wh', '최초'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a glowing crystal lightbulb intertwined with electric cyan AI neural filaments floating above a sleek obsidian power meter cube, dramatic dark midnight studio background, clean negative space at top and bottom for captions, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12.10 AI 긴급 브리핑',
+            headline: 'AI 질문 1번에 전기가 얼마나 들까?',
+            sub: 'OpenAI 실측 공개 · Kimi K3.1 보안 충격',
+            accent: 'red',
+          },
+          subtitles: [
+            'AI한테 질문 한 번 할 때',
+            '전기가 얼마나 드는지 아세요?',
+            'OpenAI가 오늘 사상 최초로',
+            '실제 전력 데이터를 공개했습니다!',
+          ],
+          narration: 'AI한테 질문 한 번 할 때 전기가 얼마나 드는지 아세요? OpenAI가 오늘 사상 최초로 실제 전력 데이터를 공개했습니다!',
+        },
+        {
+          phase: '실측 에너지 데이터',
+          centerCaption: '질문 1회 = 0.33Wh 실측',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['0.33Wh', '에단', '몰릭', '가전'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: sleek emerald holographic energy droplets flowing cleanly into a minimalist matte-black neural server blade contrasted with a small glowing eco leaf prism, dramatic blue-green studio rim lighting, dark background, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'OpenAI · Ethan Mollick 분석',
+            headline: '질문 1회 = 0.33Wh 실측!',
+            sub: '예상보다 낮은 단가 vs 수십억 쿼리 총량 논쟁',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '중간값 기준 질문 1회에',
+            '딱 0.33와트시 수준!',
+            '일상 가전보다 적다는 호평과',
+            '총량 폭증 우려가 팽팽히 맞섰죠.',
+          ],
+          narration: '중간값 기준 질문 1회에 딱 0.33와트시 수준! 일상 가전보다 적다는 분석과 전 세계 총량 폭증 우려가 팽팽히 맞섰습니다.',
+        },
+        {
+          phase: '오픈 AI 보안 충격',
+          centerCaption: 'Kimi K3.1 vs Claude Mythos 5',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['Kimi', 'K3.1', 'Claude', '대등'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D isometric cyber security render: two translucent crystal hexagonal shields — one glowing electric blue and one glowing neon purple — colliding with bright sparks over an obsidian circuit grid, dark moody lighting, clean top and bottom space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '영국 AISI 모의 기업망 평가',
+            headline: 'Kimi K3.1, Claude와 대등!',
+            sub: '구글 기업용 멀티모델 에이전트 정식 출시',
+            accent: 'blue',
+          },
+          subtitles: [
+            '또 하나! Kimi K3.1 Pro가',
+            '사이버 공방 평가에서',
+            'Claude Mythos 5와 대등했고,',
+            '구글은 멀티모델 에이전트를 출시했습니다.',
+          ],
+          narration: '또 하나! Kimi K3.1 Pro가 영국 모의 기업망 평가에서 Claude Mythos 5와 대등한 실력을 보였고, 구글은 오픈AI와 클로드까지 연동하는 기업용 에이전트를 출시했습니다.',
+        },
+        {
+          phase: '내 PC 체크포인트',
+          centerCaption: '브리핑 원문 & 3초 PC 진단',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['로컬', 'SLM', '3초', '무료'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: a compact glowing emerald edge AI microchip sitting gracefully on a sleek minimalist dark glass desk with gentle blue and emerald aura rays, clean dark negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '오늘의 AI 브리핑 제4호',
+            headline: '반복 작업은 내 PC 로컬 AI로!',
+            sub: '원문 브리핑 & 3초 진단 · 프로필 & 관련영상',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '반복 작업은 내 PC 로컬 AI로 돌리면',
+            '비용도 0원, 전력 부담도 확 줄죠.',
+            '오늘 브리핑 전문과 3초 무료 진단은',
+            '프로필·관련 영상에서 바로 확인하세요!',
+          ],
+          narration: '반복 작업은 내 PC 로컬 AI로 돌리면 비용도 0원, 클라우드 전력 부담도 확 줄죠. 오늘 브리핑 전문과 내 PC 3초 진단은 프로필과 관련 영상에서 바로 확인하세요!',
+        },
+      ],
+    };
+  }
+  return null;
+}
+
 function buildStarterViralPack() {
   const dMacM4 = devices.find((d) => d.slug === 'macbook-air-m4-16gb');
   const scripts = [];
+  const news10Ko = buildDailyNewsDec10Short('ko');
+  if (news10Ko) scripts.push(news10Ko);
   const newsKo = buildDailyNewsDec09Short('ko');
   if (newsKo) scripts.push(newsKo);
   for (const lang of ['ko', 'en']) {

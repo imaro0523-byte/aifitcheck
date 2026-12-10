@@ -43,6 +43,11 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import shorts_audio_fx  # noqa: E402
 
 
 def load_local_env_files() -> None:
@@ -163,7 +168,9 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (r"\bNotebookLM\b", "노트북 엘엠"),
     (r"\bGemini\s*4\b", "제미나이 포"),
     (r"\bGemini\b", "제미나이"),
+    (r"\bOpenAI\b", "오픈 에이아이"),
     (r"\bClaude\s*Fable\s*5\.2\b", "클로드 페이블 오점이"),
+    (r"\bClaude\s*Mythos\s*5\b", "클로드 미소스 파이브"),
     (r"\bClaude\b", "클로드"),
     (r"\bPerplexity\b", "퍼플렉시티"),
     (r"\bQwen\s*4\b", "큐웬 포"),
@@ -175,6 +182,7 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (r"\bDeepSeek[-\s]?V4\b", "딥시크 브이포"),
     (r"\bDeepSeek[-\s]?R1\b", "딥시크 알원"),
     (r"\bDeepSeek\b", "딥시크"),
+    (r"\bKimi\s*K3\.1\s*Pro\b", "키미 케이 삼점일 프로"),
     (r"\bKimi\s*K3\.1\b", "키미 케이 삼점일"),
     (r"\bKimi\b", "키미"),
     (r"\bGemma\s*2\b", "젬마 투"),
@@ -517,13 +525,16 @@ def render_visual_card(
     lang: str,
     beat: dict,
     beat_idx: int,
+    prefer_nb3_float: bool = False,
 ) -> None:
     """
-    Draw a broadcast-grade infographic card in the upper-center safe zone (y=250..1080)
-    so every scene has crisp visual proof instead of tiny website screenshots or truncated prose.
+    Draw a broadcast-grade infographic card in the upper-center safe zone (y=210..1080).
+    When `prefer_nb3_float=True` (bespoke Nano Banana 3 3D scene active), converts any card
+    into our sleek unobstructed top-floating header + stat pill so the 3D artwork stays 100% clear!
     """
     card = beat.get("visualCard") or {}
-    ctype = card.get("type", "hook" if beat_idx == 0 else "headline")
+    raw_ctype = card.get("type", "hook" if beat_idx == 0 else "headline")
+    ctype = "nb3-float" if prefer_nb3_float else raw_ctype
     x0, x1 = 56, WIDTH - 116  # keeps YouTube right action column 100% clear
     cx = (x0 + x1) // 2
     card_w = x1 - x0
@@ -537,11 +548,30 @@ def render_visual_card(
     tag = clean_caption_text(card.get("tag") or beat.get("phase") or "")
 
     if ctype == "nb3-float":
-        # Unobstructed Style A layout: compact floating tag + bold 1-line punchy header at top (y=210..445),
-        # leaving the entire center showcase window (y=460..1120) wide open for Nano Banana 3 3D artwork!
-        headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
-        stat_pill = clean_caption_text(card.get("sub") or "")
-        accent = card.get("accent", "blue")
+        # Unobstructed V4 Style A layout: compact floating tag + bold punchy header + stat pill at top (y=210..455),
+        # leaving the entire center showcase window (y=465..1125) wide open for animated Nano Banana 3 3D artwork!
+        if raw_ctype == "vs":
+            left = card.get("left") or {}
+            right = card.get("right") or {}
+            headline = clean_caption_text(beat.get("centerCaption") or f"{left.get('label', '')} vs {right.get('label', '')}")
+            stat_pill = clean_caption_text(f"{left.get('stat', '')}  vs  {right.get('stat', '')}")
+            default_accent = "blue"
+        elif raw_ctype == "metrics":
+            headline = clean_caption_text(card.get("heroNumber") or beat.get("centerCaption") or "")
+            stat_pill = clean_caption_text(card.get("subtitle") or "")
+            default_accent = "emerald"
+        elif raw_ctype in ("podium", "checklist"):
+            headline = clean_caption_text(card.get("title") or beat.get("centerCaption") or "")
+            stat_pill = clean_caption_text(beat.get("centerCaption") or "")
+            if stat_pill == headline:
+                stat_pill = ""
+            default_accent = "blue"
+        else:
+            headline = clean_caption_text(card.get("headline") or beat.get("centerCaption") or "")
+            stat_pill = clean_caption_text(card.get("sub") or "")
+            default_accent = "red" if beat_idx == 0 else ("emerald" if raw_ctype == "verdict" else "blue")
+
+        accent = card.get("accent", default_accent)
         pill_bg = (
             (239, 68, 68, 240)
             if accent == "red"
@@ -568,7 +598,7 @@ def render_visual_card(
             draw.rounded_rectangle(
                 [cx - sw // 2, cur_y + 10, cx + sw // 2, cur_y + 70],
                 radius=18,
-                fill=(10, 15, 30, 215),
+                fill=(10, 15, 30, 220),
                 outline=(250, 204, 21, 235),
                 width=3,
             )
@@ -730,6 +760,75 @@ def draw_smooth_vertical_vignette(overlay: Image.Image) -> None:
     overlay.alpha_composite(stretched)
 
 
+EMPHASIS_TOKEN_RE = re.compile(
+    r"(\d|RTX|VRAM|GPU|FLUX|Qwen|Claude|Gemini|DeepSeek|Kimi|Solar|Ergo|OpenAI|GPT|M4|무료|0원|압승|발립니다|충격|폭탄|반전|핵심|1위|3초|절대|함정|튕|털립니다|금지|필독)",
+    re.IGNORECASE,
+)
+
+
+def is_emphasis_token(token: str, extra_words: list[str]) -> bool:
+    clean = re.sub(r"[,.!?\"'·()]+", "", token).strip()
+    if not clean:
+        return False
+    if EMPHASIS_TOKEN_RE.search(clean):
+        return True
+    low = clean.lower()
+    return any(w.lower() in low for w in extra_words if w)
+
+
+def draw_highlighted_kinetic_line(
+    draw: ImageDraw.ImageDraw,
+    y: int,
+    line: str,
+    font_base: ImageFont.FreeTypeFont,
+    font_hi: ImageFont.FreeTypeFont,
+    hi_color: tuple[int, int, int, int],
+    extra_words: list[str],
+    center_x: int,
+    stroke_width: int = 10,
+) -> bool:
+    """
+    Draw a single centered kinetic subtitle line where numbers & key tech words pop
+    in vibrant highlight color (`hi_color`) and slightly larger Pretendard Black!
+    Returns True if any token in this line was emphasized.
+    """
+    tokens = line.split(" ")
+    if not tokens:
+        return False
+    space_w = int(draw.textbbox((0, 0), " ", font=font_base)[2] * 0.92)
+    parts: list[tuple[str, ImageFont.FreeTypeFont, tuple[int, int, int, int], int, int]] = []
+    any_hi = False
+    total_w = 0
+
+    for i, tok in enumerate(tokens):
+        hi = is_emphasis_token(tok, extra_words)
+        if hi:
+            any_hi = True
+        f = font_hi if hi else font_base
+        col = hi_color if hi else (255, 255, 255, 255)
+        box = draw.textbbox((0, 0), tok, font=f, stroke_width=stroke_width)
+        tw = box[2] - box[0]
+        th = box[3] - box[1]
+        parts.append((tok, f, col, tw, th))
+        total_w += tw + (space_w if i < len(tokens) - 1 else 0)
+
+    # Align baselines cleanly even when highlighted tokens are ~10% larger
+    base_h = draw.textbbox((0, 0), "가A", font=font_base, stroke_width=stroke_width)[3]
+    cur_x = int(center_x - total_w / 2)
+    for idx, (tok, f, col, tw, th) in enumerate(parts):
+        y_off = -int((th - base_h) * 0.55) if th > base_h else 0
+        draw.text(
+            (cur_x, y + y_off),
+            tok,
+            font=f,
+            fill=col,
+            stroke_width=stroke_width,
+            stroke_fill=(5, 10, 20, 255),
+        )
+        cur_x += tw + (space_w if idx < len(parts) - 1 else 0)
+    return any_hi
+
+
 def build_frame_overlay(
     lang: str,
     beat_idx: int,
@@ -739,8 +838,13 @@ def build_frame_overlay(
     phrase_idx: int,
     phrase_count: int,
     out_png: Path,
-) -> None:
-    """Create a 1080x1920 RGBA overlay: smooth gradient + Pretendard Black headline + synced kinetic subtitle."""
+    prefer_nb3_float: bool = False,
+    pop_scale: float = 1.0,
+) -> bool:
+    """
+    Create a 1080x1920 RGBA overlay: smooth gradient + Pretendard Black headline
+    + V4 word-highlighted pop-in kinetic subtitle. Returns True if line had highlighted keywords.
+    """
     overlay = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     draw_smooth_vertical_vignette(overlay)
     draw = ImageDraw.Draw(overlay)
@@ -766,20 +870,39 @@ def build_frame_overlay(
     draw.text((WIDTH - 148, 131), f"{beat_idx + 1} / {beat_count}", font=f_top, fill=(250, 204, 21, 255))
 
     # 2. Broadcast Visual Proof Card (upper-center)
-    render_visual_card(draw, lang, beat, beat_idx)
+    render_visual_card(draw, lang, beat, beat_idx, prefer_nb3_float=prefer_nb3_float)
 
-    # 3. Pretendard Black CapCut/Vrew-Style Real-Time Phrase Subtitle (clean, crisp, zero hard box!)
+    # 3. V4 Pretendard Black Word-Highlighted Kinetic Subtitle with Pop-Up Spring Scale!
     cx = (56 + (WIDTH - 116)) // 2
-    f_sub = get_font(lang, 64 if lang == "ko" else 56, black=True)
-    sub_lines = wrap_text_pixels(draw, phrase_text, f_sub, (WIDTH - 180))[:2]
+    base_sz = int((64 if lang == "ko" else 56) * pop_scale)
+    hi_sz = int(base_sz * 1.10)
+    f_sub = get_font(lang, max(44, base_sz), black=True)
+    f_hi = get_font(lang, max(48, hi_sz), black=True)
+    f_wrap = get_font(lang, 64 if lang == "ko" else 56, black=True)
+    sub_lines = wrap_text_pixels(draw, phrase_text, f_wrap, (WIDTH - 180))[:2]
+    extra_words = beat.get("highlightWords") or []
+    hi_color = (52, 211, 153, 255) if (phrase_idx % 3 == 2) else (250, 204, 21, 255)
+
+    has_highlight = False
     if sub_lines:
-        pill_h = 34 + len(sub_lines) * 80
+        line_step = int(82 * pop_scale)
+        pill_h = 34 + len(sub_lines) * line_step
         py0 = 1245 - pill_h // 2
         cur_y = py0 + 18
-        col = (250, 204, 21, 255) if (phrase_idx % 2 == 1) else (255, 255, 255, 255)
         for sl in sub_lines:
-            draw_centered_stroked_text(draw, cur_y, sl, f_sub, col, stroke_width=10, center_x=cx)
-            cur_y += 80
+            if draw_highlighted_kinetic_line(
+                draw=draw,
+                y=cur_y,
+                line=sl,
+                font_base=f_sub,
+                font_hi=f_hi,
+                hi_color=hi_color,
+                extra_words=extra_words,
+                center_x=cx,
+                stroke_width=max(8, int(10 * pop_scale)),
+            ):
+                has_highlight = True
+            cur_y += line_step
 
     # 4. Persistent Bottom CTA Bar (y=1445..1525, safely above YouTube bottom captions/title UI)
     cta_text = (
@@ -793,6 +916,7 @@ def build_frame_overlay(
     draw_centered_stroked_text(draw, cta_y0 + 21, cta_text, f_cta, (255, 255, 255, 255), stroke_width=0, center_x=cx)
 
     overlay.save(out_png, "PNG")
+    return has_highlight
 
 
 # ============================================================================
@@ -1038,8 +1162,70 @@ def create_fallback_backdrop(out_png: Path) -> None:
 
 
 # ============================================================================
-# 6. V2 Segment & Final MP4 Compositor (Phrase-Synced Subtitles over Moving Video!)
+# 6. V4 Broadcast Motion, xfade Transitions & Procedural SFX/BGM Compositor
 # ============================================================================
+V4_MOTION_CYCLE = [
+    "hook-punch",       # Beat 0: rapid 0.45s opening punch-in + mid-beat jump-cut pop
+    "pan-right-dolly",  # Beat 1: zoomed cinematic left-to-right dolly pan + mid-beat punch
+    "dramatic-pullout", # Beat 2: tight 1.28x close-up pulling dramatically out to full 3D reveal
+    "tilt-up-glide",    # Beat 3: smooth pedestal tilt upward with subtle sway
+    "pan-left-dolly",   # Beat 4: zoomed right-to-left dolly pan + mid-beat punch
+    "zoom-breathe-cta", # Beat 5+: confident slow push-in for CTA
+]
+
+V4_XFADE_CYCLE = [
+    "smoothleft",  # Crisp directional slide wipe
+    "fadewhite",   # Classic IT/Tech bright flash cut!
+    "smoothup",    # Upward glide wipe
+    "wipeleft",    # Snappy clean horizontal wipe
+]
+
+
+def build_v4_zoompan(motion: str, frames: int) -> str:
+    """
+    Generate FFmpeg `zoompan` filter string with 6 distinct viral Shorts camera motions
+    + subtle mid-beat jump-cut scale interrupts so still 3D images feel alive every ~2s!
+    Runs on 1620x2880 oversampled input for silky sub-pixel motion (zero jitter).
+    """
+    fmax = max(20, frames)
+    mid = max(25, int(fmax * 0.52))
+    # Progress expression u = min(1, on / fmax)
+    u = f"min(1,on/{fmax})"
+
+    if motion == "hook-punch":
+        # Fast 0.45s ease-out punch-in (1.00 -> 1.16) + gentle push + mid-beat +5.5% jump-cut accent
+        z = f"min(1.26,if(lt(on,14),1.00+0.16*(1-(1-on/14)*(1-on/14)),1.16+0.03*{u})+if(gt(on,{mid}),0.055,0))"
+        x = f"(iw-iw/zoom)*(0.50+0.03*sin(on*0.09))"
+        y = f"(ih-ih/zoom)*(0.50+0.02*cos(on*0.07))"
+    elif motion == "pan-right-dolly":
+        # Smooth horizontal dolly pan (left -> right) with crisp mid-beat jump-cut punch
+        z = f"1.19+if(gt(on,{mid}),0.06,0)"
+        x = f"(iw-iw/zoom)*(0.08+0.84*{u})"
+        y = f"(ih-ih/zoom)*(0.48+0.04*sin(on*0.06))"
+    elif motion == "dramatic-pullout":
+        # Dramatic reveal: starts tight close-up (1.28x) and pulls cleanly back to 1.02x!
+        z = f"max(1.02,1.28-0.26*{u})"
+        x = f"(iw-iw/zoom)*(0.50+0.04*(1-{u}))"
+        y = f"(ih-ih/zoom)*(0.45+0.06*{u})"
+    elif motion == "tilt-up-glide":
+        # Vertical pedestal tilt upward with gentle lateral sway + mid-beat scale pop
+        z = f"1.18+0.04*{u}+if(gt(on,{mid}),0.045,0)"
+        x = f"(iw-iw/zoom)*(0.50+0.08*sin(on*0.045))"
+        y = f"(ih-ih/zoom)*(0.86-0.72*{u})"
+    elif motion == "pan-left-dolly":
+        # Smooth horizontal dolly pan (right -> left) with mid-beat jump-cut punch
+        z = f"1.19+if(gt(on,{mid}),0.06,0)"
+        x = f"(iw-iw/zoom)*(0.92-0.84*{u})"
+        y = f"(ih-ih/zoom)*(0.52-0.04*sin(on*0.06))"
+    else:
+        # zoom-breathe-cta: confident smooth push-in with subtle upward lift
+        z = f"min(1.18,1.03+0.13*{u})"
+        x = f"iw/2-(iw/zoom/2)"
+        y = f"(ih-ih/zoom)*(0.54-0.08*{u})"
+
+    return f"zoompan=z='{z}':x='{x}':y='{y}':d={fmax}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+
+
 def render_script_to_mp4(
     script: dict,
     ffmpeg_exe: str,
@@ -1047,6 +1233,7 @@ def render_script_to_mp4(
     max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY,
     tts_mode: str = "auto",
     use_nb3: bool = False,
+    enable_sfx: bool = True,
 ) -> Path:
     sid = script["id"]
     lang = script.get("lang", "ko")
@@ -1057,32 +1244,59 @@ def render_script_to_mp4(
 
     primary_hook = None if use_nb3 else resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
     used_engines: set[str] = set()
+    used_motions: list[str] = []
+    xfade_dur = 0.18
 
-    with tempfile.TemporaryDirectory(prefix=f"aifit_v2_{sid}_") as tmp:
+    with tempfile.TemporaryDirectory(prefix=f"aispeclab_v4_{sid}_") as tmp:
         work = Path(tmp)
         fallback_bg = work / "fallback_bg.png"
         create_fallback_backdrop(fallback_bg)
 
         seg_paths: list[Path] = []
+        seg_durs: list[float] = []
+        voice_wavs: list[Path] = []
+        voice_starts: list[float] = []
+        transition_times: list[float] = []
+        pop_times: list[float] = []
+
+        running_offset = 0.0
+
         for idx, beat in enumerate(beats):
             wav_path = work / f"beat_{idx}.wav"
             engine = synthesize_voice(
                 beat["narration"], lang, tts_mode, ffmpeg_exe, wav_path, work, f"b{idx}"
             )
             used_engines.add(engine)
-            dur = max(1.6, get_audio_duration(ffmpeg_exe, wav_path) + 0.08)
+            voice_dur = max(1.4, get_audio_duration(ffmpeg_exe, wav_path))
+            # Pad each non-final segment by 0.24s so voice finishes cleanly before the 0.18s xfade cut!
+            pad_tail = 0.24 if idx < len(beats) - 1 else 0.18
+            seg_dur = voice_dur + pad_tail
 
-            # Build real-time phrase-synced subtitle overlay sequence for this beat!
+            beat_start_t = running_offset
+            # Slight 0.05s J-cut offset on beats 1..N so voice lands crisply right as scene snaps in
+            voice_starts.append(beat_start_t + (0.05 if idx > 0 else 0.0))
+            voice_wavs.append(wav_path)
+
+            nb3_img: Path | None = None
+            if use_nb3 and beat.get("nb3Prompt"):
+                nb3_img = generate_nb3_scene_image(sid, idx, beat["nb3Prompt"])
+            prefer_nb3_float = bool(nb3_img is not None and nb3_img.exists())
+
+            # Build real-time phrase-synced V4 kinetic subtitle sequence with 3-frame pop-up spring bounce!
             phrases = beat.get("subtitles") or split_into_kinetic_phrases(beat["narration"], lang)
             weights = [max(3, len(clean_caption_text(p))) for p in phrases]
             total_w = float(sum(weights))
 
             ov_concat_lines: list[str] = []
             last_ov: Path | None = None
+            phrase_cursor = 0.0
             for p_idx, phrase in enumerate(phrases):
-                p_dur = max(0.45, dur * (weights[p_idx] / total_w))
-                ov_png = work / f"ov_{idx}_{p_idx}.png"
-                build_frame_overlay(
+                p_dur = max(0.42, voice_dur * (weights[p_idx] / total_w))
+                # Extra breathing room on the last phrase so overlay stays solid through the xfade tail
+                eff_dur = p_dur + (pad_tail if p_idx == len(phrases) - 1 else 0.0)
+
+                ov_main = work / f"ov_{idx}_{p_idx}_main.png"
+                has_hi = build_frame_overlay(
                     lang=lang,
                     beat_idx=idx,
                     beat_count=len(beats),
@@ -1090,160 +1304,119 @@ def render_script_to_mp4(
                     phrase_text=phrase,
                     phrase_idx=p_idx,
                     phrase_count=len(phrases),
-                    out_png=ov_png,
+                    out_png=ov_main,
+                    prefer_nb3_float=prefer_nb3_float,
+                    pop_scale=1.0,
                 )
-                ov_concat_lines.append(f"file '{ov_png.as_posix()}'")
-                ov_concat_lines.append(f"duration {p_dur:.3f}")
-                last_ov = ov_png
+                if has_hi:
+                    pop_times.append(beat_start_t + (0.05 if idx > 0 else 0.0) + phrase_cursor)
+
+                if eff_dur >= 0.32:
+                    # 3-frame CapCut/Vrew pop-in spring bounce: 0.88 -> 1.06 -> 1.00!
+                    ov_p1 = work / f"ov_{idx}_{p_idx}_p1.png"
+                    ov_p2 = work / f"ov_{idx}_{p_idx}_p2.png"
+                    build_frame_overlay(
+                        lang=lang, beat_idx=idx, beat_count=len(beats), beat=beat,
+                        phrase_text=phrase, phrase_idx=p_idx, phrase_count=len(phrases),
+                        out_png=ov_p1, prefer_nb3_float=prefer_nb3_float, pop_scale=0.88,
+                    )
+                    build_frame_overlay(
+                        lang=lang, beat_idx=idx, beat_count=len(beats), beat=beat,
+                        phrase_text=phrase, phrase_idx=p_idx, phrase_count=len(phrases),
+                        out_png=ov_p2, prefer_nb3_float=prefer_nb3_float, pop_scale=1.06,
+                    )
+                    ov_concat_lines.extend([
+                        f"file '{ov_p1.as_posix()}'", "duration 0.040",
+                        f"file '{ov_p2.as_posix()}'", "duration 0.050",
+                        f"file '{ov_main.as_posix()}'", f"duration {max(0.15, eff_dur - 0.090):.3f}",
+                    ])
+                else:
+                    ov_concat_lines.extend([
+                        f"file '{ov_main.as_posix()}'", f"duration {eff_dur:.3f}",
+                    ])
+                last_ov = ov_main
+                phrase_cursor += p_dur
             if last_ov is not None:
                 ov_concat_lines.append(f"file '{last_ov.as_posix()}'")
 
             ov_list = work / f"ov_list_{idx}.txt"
             ov_list.write_text("\n".join(ov_concat_lines) + "\n", encoding="utf-8")
 
-            nb3_img: Path | None = None
-            if use_nb3 and beat.get("nb3Prompt"):
-                nb3_img = generate_nb3_scene_image(sid, idx, beat["nb3Prompt"])
-
-            broll_clip = None if nb3_img is not None else pick_scene_broll(sid, idx, primary_hook)
+            broll_clip = None if prefer_nb3_float else pick_scene_broll(sid, idx, primary_hook)
             seg_mp4 = work / f"seg_{idx}.mp4"
-            frames = int(dur * FPS) + 2
+            frames = int(seg_dur * FPS) + 3
 
-            if nb3_img is not None and nb3_img.exists():
-                # Smooth Ken Burns dynamic push-in / pan motion over bespoke Nano Banana 3 9:16 3D artwork!
-                if idx % 2 == 0:
-                    zp = f"zoompan=z='min(1.12,1+0.00055*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+            if prefer_nb3_float and nb3_img is not None:
+                # Choose varied V4 camera motion per beat (never repeating the same zoom!)
+                if beat.get("cameraMotion"):
+                    motion = str(beat["cameraMotion"])
+                elif idx == len(beats) - 1 and len(beats) >= 4:
+                    motion = "zoom-breathe-cta"
                 else:
-                    zp = f"zoompan=z='max(1.0,1.11-0.0005*on)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={frames}:s={WIDTH}x{HEIGHT}:fps={FPS}"
+                    motion = V4_MOTION_CYCLE[idx % len(V4_MOTION_CYCLE)]
+                used_motions.append(motion)
+                zp = build_v4_zoompan(motion, frames)
                 cmd = [
                     ffmpeg_exe,
                     "-y",
-                    "-loop",
-                    "1",
-                    "-i",
-                    str(nb3_img),
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    str(ov_list),
-                    "-i",
-                    str(wav_path),
+                    "-loop", "1",
+                    "-i", str(nb3_img),
+                    "-f", "concat", "-safe", "0",
+                    "-i", str(ov_list),
                     "-filter_complex",
-                    f"[0:v]scale=1200:2134:force_original_aspect_ratio=increase,crop=1200:2134,{zp},format=rgba[bg];"
+                    f"[0:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,{zp},format=rgba[bg];"
                     f"[1:v]fps={FPS},format=rgba[ov];"
                     f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map",
-                    "[v]",
-                    "-map",
-                    "2:a",
-                    "-t",
-                    f"{dur:.2f}",
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "medium",
-                    "-crf",
-                    "19",
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "160k",
-                    "-ar",
-                    "44100",
-                    "-ac",
-                    "2",
-                    "-shortest",
+                    "-map", "[v]",
+                    "-t", f"{seg_dur:.3f}",
+                    "-an",
+                    "-c:v", "libx264",
+                    "-preset", "fast",
+                    "-crf", "17",
                     str(seg_mp4),
                 ]
             elif broll_clip is not None and broll_clip.exists():
-                # Darken B-roll slightly on infographic scenes (idx >= 1) so broadcast cards pop cleanly!
+                used_motions.append("video-broll")
                 eq_filter = "eq=brightness=-0.04:contrast=1.06" if idx == 0 else "eq=brightness=-0.22:contrast=1.05:saturation=0.9"
                 cmd = [
                     ffmpeg_exe,
                     "-y",
-                    "-stream_loop",
-                    "-1",
-                    "-i",
-                    str(broll_clip),
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    str(ov_list),
-                    "-i",
-                    str(wav_path),
+                    "-stream_loop", "-1",
+                    "-i", str(broll_clip),
+                    "-f", "concat", "-safe", "0",
+                    "-i", str(ov_list),
                     "-filter_complex",
                     f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                     f"crop={WIDTH}:{HEIGHT},fps={FPS},{eq_filter},format=rgba[bg];"
                     f"[1:v]fps={FPS},format=rgba[ov];"
                     f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map",
-                    "[v]",
-                    "-map",
-                    "2:a",
-                    "-t",
-                    f"{dur:.2f}",
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "medium",
-                    "-crf",
-                    "20",
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "160k",
-                    "-ar",
-                    "44100",
-                    "-ac",
-                    "2",
-                    "-shortest",
+                    "-map", "[v]",
+                    "-t", f"{seg_dur:.3f}",
+                    "-an",
+                    "-c:v", "libx264",
+                    "-preset", "fast",
+                    "-crf", "18",
                     str(seg_mp4),
                 ]
             else:
+                used_motions.append("fallback")
                 cmd = [
                     ffmpeg_exe,
                     "-y",
-                    "-loop",
-                    "1",
-                    "-i",
-                    str(fallback_bg),
-                    "-f",
-                    "concat",
-                    "-safe",
-                    "0",
-                    "-i",
-                    str(ov_list),
-                    "-i",
-                    str(wav_path),
+                    "-loop", "1",
+                    "-i", str(fallback_bg),
+                    "-f", "concat", "-safe", "0",
+                    "-i", str(ov_list),
                     "-filter_complex",
                     f"[0:v]fps={FPS},format=rgba[bg];"
                     f"[1:v]fps={FPS},format=rgba[ov];"
                     f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map",
-                    "[v]",
-                    "-map",
-                    "2:a",
-                    "-t",
-                    f"{dur:.2f}",
-                    "-c:v",
-                    "libx264",
-                    "-preset",
-                    "medium",
-                    "-crf",
-                    "20",
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "160k",
-                    "-ar",
-                    "44100",
-                    "-ac",
-                    "2",
-                    "-shortest",
+                    "-map", "[v]",
+                    "-t", f"{seg_dur:.3f}",
+                    "-an",
+                    "-c:v", "libx264",
+                    "-preset", "fast",
+                    "-crf", "18",
                     str(seg_mp4),
                 ]
 
@@ -1253,31 +1426,101 @@ def render_script_to_mp4(
                     f"FFmpeg segment {idx} failed:\n{proc.stderr.decode('utf-8', errors='ignore')[-900:]}"
                 )
             seg_paths.append(seg_mp4)
+            seg_durs.append(seg_dur)
 
-        concat_txt = work / "concat.txt"
-        concat_txt.write_text("\n".join(f"file '{p.as_posix()}'" for p in seg_paths), encoding="utf-8")
+            if idx < len(beats) - 1:
+                next_offset = running_offset + seg_dur - xfade_dur
+                transition_times.append(next_offset)
+                running_offset = next_offset
+            else:
+                running_offset += seg_dur
+
+        total_video_dur = running_offset
+
+        # Build V4 master SFX + Dark-Tech BGM bed (0.0s impact + scene whooshes + keyword pops + subtle BGM)
+        soundbed_wav: Path | None = None
+        if enable_sfx:
+            soundbed_wav = work / "v4_soundbed.wav"
+            shorts_audio_fx.build_v4_soundbed(
+                duration_sec=total_video_dur,
+                transition_times=transition_times,
+                pop_times=pop_times,
+                out_wav=soundbed_wav,
+            )
+
+        # Final Master Composite: FFmpeg xfade visual transitions + exact J-cut voice sync + SFX/BGM mix!
         final_mp4 = OUT_DIR / f"{sid}.mp4"
-        cproc = subprocess.run(
-            [
-                ffmpeg_exe,
-                "-y",
-                "-f",
-                "concat",
-                "-safe",
-                "0",
-                "-i",
-                str(concat_txt),
-                "-c",
-                "copy",
-                "-movflags",
-                "+faststart",
-                str(final_mp4),
-            ],
-            stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE,
+        n_segs = len(seg_paths)
+        master_inputs: list[str] = []
+        for sp in seg_paths:
+            master_inputs.extend(["-i", str(sp)])
+        for vw in voice_wavs:
+            master_inputs.extend(["-i", str(vw)])
+        if soundbed_wav is not None:
+            master_inputs.extend(["-i", str(soundbed_wav)])
+
+        fc_parts: list[str] = []
+        # 1) Visual xfade chain
+        if n_segs == 1:
+            fc_parts.append("[0:v]setpts=PTS-STARTPTS,format=yuv420p[vout]")
+        else:
+            prev_v = "[0:v]"
+            for i in range(1, n_segs):
+                trans = str(beats[i - 1].get("transition") or V4_XFADE_CYCLE[(i - 1) % len(V4_XFADE_CYCLE)])
+                off = transition_times[i - 1]
+                out_lbl = "[vout]" if i == n_segs - 1 else f"[vx{i}]"
+                fc_parts.append(
+                    f"{prev_v}[{i}:v]xfade=transition={trans}:duration={xfade_dur:.3f}:offset={off:.3f}{out_lbl}"
+                )
+                prev_v = out_lbl
+
+        # 2) Audio timeline alignment (all beat voices at exact J-cut offsets + optional V4 SFX/BGM bed)
+        voice_labels: list[str] = []
+        for i in range(n_segs):
+            a_idx = n_segs + i
+            delay_ms = max(0, int(round(voice_starts[i] * 1000.0)))
+            lbl = f"[va{i}]"
+            fc_parts.append(
+                f"[{a_idx}:a]aformat=sample_rates=44100:channel_layouts=stereo,adelay={delay_ms}|{delay_ms}{lbl}"
+            )
+            voice_labels.append(lbl)
+
+        fc_parts.append(
+            f"{''.join(voice_labels)}amix=inputs={n_segs}:duration=longest:dropout_transition=0:normalize=0,volume=1.08[voicetrack]"
         )
+        if soundbed_wav is not None:
+            bed_idx = 2 * n_segs
+            fc_parts.append(
+                f"[{bed_idx}:a]aformat=sample_rates=44100:channel_layouts=stereo[bed];"
+                f"[voicetrack][bed]amix=inputs=2:duration=first:dropout_transition=0:normalize=0,"
+                f"alimiter=limit=0.95:attack=4:release=50[aout]"
+            )
+        else:
+            fc_parts.append("[voicetrack]alimiter=limit=0.95[aout]")
+
+        master_cmd = [
+            ffmpeg_exe,
+            "-y",
+            *master_inputs,
+            "-filter_complex",
+            ";".join(fc_parts),
+            "-map", "[vout]",
+            "-map", "[aout]",
+            "-t", f"{total_video_dur:.3f}",
+            "-c:v", "libx264",
+            "-preset", "medium",
+            "-crf", "19",
+            "-pix_fmt", "yuv420p",
+            "-c:a", "aac",
+            "-b:a", "192k",
+            "-ar", "44100",
+            "-ac", "2",
+            "-movflags", "+faststart",
+            str(final_mp4),
+        ]
+        cproc = subprocess.run(master_cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         if cproc.returncode != 0:
-            raise RuntimeError(cproc.stderr.decode("utf-8", errors="ignore")[-900:])
+            raise RuntimeError(f"FFmpeg V4 master composite failed:\n{cproc.stderr.decode('utf-8', errors='ignore')[-1200:]}")
 
     # Write clean public upload metadata card
     meta_txt = OUT_DIR / f"{sid}-upload.txt"
@@ -1309,12 +1552,15 @@ def render_script_to_mp4(
 
     final_dur = get_audio_duration(ffmpeg_exe, final_mp4)
     size_mb = final_mp4.stat().st_size / (1024 * 1024)
-    print(f"[OK] Rendered V2 {final_mp4.name} ({final_dur:.1f}s, {size_mb:.2f} MB, TTS={','.join(sorted(used_engines))})")
+    print(
+        f"[OK] Rendered V4 {final_mp4.name} ({final_dur:.1f}s, {size_mb:.2f} MB, "
+        f"TTS={','.join(sorted(used_engines))}, Motions={' -> '.join(used_motions)}, SFX={'ON' if enable_sfx else 'OFF'})"
+    )
     return final_mp4
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render AISpecLab V3 1080x1920 YouTube Shorts MP4s")
+    parser = argparse.ArgumentParser(description="Render AISpecLab V4 1080x1920 Viral YouTube Shorts MP4s")
     parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
     parser.add_argument("--lang", choices=["ko", "en", "all"], default="all")
@@ -1322,6 +1568,7 @@ def main() -> None:
     parser.add_argument("--nb3", action="store_true", help="Style A: generate bespoke 9:16 1K 3D scene visuals via Nano Banana 3 (cached after 1st run)")
     parser.add_argument("--max-veo-monthly", type=int, default=DEFAULT_MAX_VEO_MONTHLY)
     parser.add_argument("--tts", choices=["auto", "elevenlabs", "gemini", "edge"], default="auto")
+    parser.add_argument("--no-sfx", action="store_true", help="Disable V4 procedural SFX (impact/whoosh/pop) & subtle dark-tech BGM")
     args = parser.parse_args()
 
     if not PACK_PATH.exists():
@@ -1342,7 +1589,10 @@ def main() -> None:
         selected = scripts[: args.limit]
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
-    print(f"[init] V3 Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | NB3={args.nb3} | FlowPool={len(list_flow_pool())} clips")
+    print(
+        f"[init] V4 Viral Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | "
+        f"NB3={args.nb3} | SFX={'OFF' if args.no_sfx else 'ON'} | FlowPool={len(list_flow_pool())} clips"
+    )
     rendered = [
         render_script_to_mp4(
             s,
@@ -1351,10 +1601,11 @@ def main() -> None:
             max_veo_monthly=args.max_veo_monthly,
             tts_mode=args.tts,
             use_nb3=args.nb3,
+            enable_sfx=not args.no_sfx,
         )
         for s in selected
     ]
-    print("\n=== V2 RENDER COMPLETE ===")
+    print("\n=== V4 RENDER COMPLETE ===")
     for p in rendered:
         print(f"  -> {p}")
 
