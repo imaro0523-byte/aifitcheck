@@ -48,6 +48,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import shorts_audio_fx  # noqa: E402
+import shorts_motion_gfx  # noqa: E402
 
 
 def load_local_env_files() -> None:
@@ -77,6 +78,7 @@ OUT_DIR = ROOT / "shorts-videos"
 BROLL_DIR = ROOT / "shorts-assets" / "broll"
 FLOW_BROLL_DIR = BROLL_DIR / "flow"
 NB3_DIR = ROOT / "shorts-assets" / "nb3"
+OMNI_DIR = ROOT / "shorts-assets" / "omni"
 VEO_USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 SITE_URL_RAW = os.environ.get("NEXT_PUBLIC_SITE_URL", "https://aispeclab.com").strip()
@@ -1071,6 +1073,94 @@ def maybe_generate_veo_hook(script: dict, out_mp4: Path, max_veo_monthly: int) -
     return None
 
 
+def generate_omni_motion_clip(
+    script_id: str,
+    beat_idx: int,
+    base_prompt: str,
+    max_veo_monthly: int = DEFAULT_MAX_VEO_MONTHLY,
+) -> Path | None:
+    """
+    Generate (or reuse cached) 4-second 9:16 720p living 3D GIF-like motion clip via
+    Google `gemini-omni-1.2-flash` (~$0.28 / ~KRW 390 per clip; cached = 0 won on re-render!).
+    """
+    out_dir = OMNI_DIR / script_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out_mp4 = out_dir / f"beat_{beat_idx}.mp4"
+    if out_mp4.exists() and out_mp4.stat().st_size > 40_000:
+        print(f"[omni:cache] Reusing cached Gemini Omni 3D motion clip -> {out_mp4.name}")
+        return out_mp4
+
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not api_key.isascii() or len(api_key) < 20:
+        print("[omni] GEMINI_API_KEY missing -> falling back to NB3 + 30fps motion graphics.")
+        return None
+
+    usage = load_veo_usage()
+    cur_count = int(usage.get("count", 0))
+    if usage.get("exhausted") or cur_count >= max_veo_monthly:
+        print(f"[omni] Monthly AI video cap reached ({cur_count}/{max_veo_monthly}) -> falling back to NB3 + 30fps motion graphics.")
+        return None
+
+    model = os.environ.get("VEO_MODEL", "gemini-omni-1.2-flash").strip()
+    motion_prompt = (
+        f"Create a crisp 4-second vertical 9:16 720p seamless cinemagraph-style 3D product animation: "
+        f"{base_prompt} "
+        f"Animate the subject naturally inside the frame—fans spinning smoothly, glowing energy streams pulsing, "
+        f"light reflections gliding across glass and metal surfaces, floating glowing micro-particles—on a deep dark studio backdrop "
+        f"with clean negative space at top and bottom. Strictly NO text, NO letters, NO numbers, NO watermarks."
+    )
+
+    try:
+        print(f"[omni] Generating 4s 9:16 720p living 3D clip beat_{beat_idx} via {model} ({cur_count + 1}/{max_veo_monthly})...")
+        endpoint = "https://generativelanguage.googleapis.com/v1beta/interactions"
+        payload = json.dumps(
+            {"model": model, "input": motion_prompt, "background": True, "response_modalities": ["video"]}
+        ).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            inter = json.loads(resp.read().decode("utf-8"))
+        inter_id = inter.get("id")
+        raw_bytes, vid_uri = _extract_interaction_video(inter)
+        if raw_bytes is None and vid_uri is None and inter_id:
+            poll_url = f"https://generativelanguage.googleapis.com/v1beta/interactions/{inter_id}"
+            for _ in range(54):
+                if str(inter.get("status", "")).lower() in ("completed", "failed", "cancelled", "error"):
+                    break
+                time.sleep(5)
+                preq = urllib.request.Request(poll_url, headers={"x-goog-api-key": api_key})
+                with urllib.request.urlopen(preq, timeout=25) as presp:
+                    inter = json.loads(presp.read().decode("utf-8"))
+                raw_bytes, vid_uri = _extract_interaction_video(inter)
+                if raw_bytes is not None or vid_uri is not None:
+                    break
+        if raw_bytes is None and vid_uri:
+            dl_url = vid_uri if vid_uri.startswith("http") else f"https://generativelanguage.googleapis.com/v1beta/{vid_uri.lstrip('/')}?alt=media"
+            with urllib.request.urlopen(urllib.request.Request(dl_url, headers={"x-goog-api-key": api_key}), timeout=90) as dresp:
+                raw_bytes = dresp.read()
+        if raw_bytes and len(raw_bytes) > 20_000:
+            out_mp4.write_bytes(raw_bytes)
+            usage["count"] = cur_count + 1
+            nb3_c = int(usage.get("nb3Count", 0))
+            usage["estimatedUsd"] = round(usage["count"] * 0.278 + nb3_c * 0.0336, 2)
+            save_veo_usage(usage)
+            print(f"[omni] Saved living 3D clip -> {out_mp4.name} ({len(raw_bytes)//1024} KB | {usage['count']}/{max_veo_monthly} mo)")
+            return out_mp4
+        print(f"[omni] No video bytes returned (status={inter.get('status')}) -> falling back to NB3.")
+    except urllib.error.HTTPError as exc:
+        if exc.code in (403, 429):
+            usage["exhausted"] = True
+            save_veo_usage(usage)
+        print(f"[omni] HTTP {exc.code} -> falling back to NB3 + 30fps motion graphics.")
+    except Exception as exc:
+        print(f"[omni] Failed ({exc}) -> falling back to NB3 + 30fps motion graphics.")
+    return None
+
+
 def generate_nb3_scene_image(script_id: str, beat_idx: int, prompt: str) -> Path | None:
     """
     Generate (or reuse cached) 9:16 1K 3D cinematic artwork via Google Nano Banana 3
@@ -1121,6 +1211,10 @@ def generate_nb3_scene_image(script_id: str, beat_idx: int, prompt: str) -> Path
                     raw_img = base64.b64decode(inline["data"])
                     if len(raw_img) > 15_000:
                         out_png.write_bytes(raw_img)
+                        usage = load_veo_usage()
+                        usage["nb3Count"] = int(usage.get("nb3Count", 0)) + 1
+                        usage["estimatedUsd"] = round(int(usage.get("count", 0)) * 0.278 + usage["nb3Count"] * 0.0336, 2)
+                        save_veo_usage(usage)
                         print(f"[nb3] Saved Nano Banana 3 scene -> {out_png.name} ({len(raw_img)//1024} KB)")
                         return out_png
         except urllib.error.HTTPError as exc:
@@ -1234,6 +1328,8 @@ def render_script_to_mp4(
     tts_mode: str = "auto",
     use_nb3: bool = False,
     enable_sfx: bool = True,
+    motion_tier: str = "budget",
+    enable_motion_gfx: bool = True,
 ) -> Path:
     sid = script["id"]
     lang = script.get("lang", "ko")
@@ -1241,13 +1337,19 @@ def render_script_to_mp4(
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     BROLL_DIR.mkdir(parents=True, exist_ok=True)
     FLOW_BROLL_DIR.mkdir(parents=True, exist_ok=True)
+    OMNI_DIR.mkdir(parents=True, exist_ok=True)
 
-    primary_hook = None if use_nb3 else resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
+    # Tier `hybrid` and `full` automatically enable NB3 artwork for non-Omni scenes!
+    eff_nb3 = use_nb3 or motion_tier in ("budget", "hybrid", "full")
+    primary_hook = None if eff_nb3 else resolve_primary_hook(script, use_veo=use_veo, max_veo_monthly=max_veo_monthly)
     used_engines: set[str] = set()
     used_motions: list[str] = []
     xfade_dur = 0.18
 
-    with tempfile.TemporaryDirectory(prefix=f"aispeclab_v4_{sid}_") as tmp:
+    font_bold_path = FONT_PRETENDARD_BOLD if os.path.exists(FONT_PRETENDARD_BOLD) else FONT_KO_BOLD
+    font_black_path = FONT_PRETENDARD_BLACK if os.path.exists(FONT_PRETENDARD_BLACK) else FONT_KO_BOLD
+
+    with tempfile.TemporaryDirectory(prefix=f"aispeclab_v5_{sid}_") as tmp:
         work = Path(tmp)
         fallback_bg = work / "fallback_bg.png"
         create_fallback_backdrop(fallback_bg)
@@ -1277,10 +1379,24 @@ def render_script_to_mp4(
             voice_starts.append(beat_start_t + (0.05 if idx > 0 else 0.0))
             voice_wavs.append(wav_path)
 
+            # V5 3-Tier Visual Source Resolver:
+            #   - `full`: every beat tries Gemini Omni 4s living 3D clip -> fallback NB3
+            #   - `hybrid`: beat 0 tries Gemini Omni 4s living 3D hook -> beats 1..N use NB3
+            #   - `budget`: every beat uses NB3 + V4 6-preset camera motions + V5 30fps motion graphics
+            scene_prompt = beat.get("omniPrompt") or beat.get("nb3Prompt") or (
+                f"Sleek futuristic 3D dark studio tech render illustrating '{beat.get('centerCaption') or script['title']}', "
+                f"electric blue and emerald rim lighting, obsidian background, zero text"
+            )
+            want_omni = (motion_tier == "full") or (motion_tier == "hybrid" and idx == 0)
+            omni_clip: Path | None = None
+            if want_omni:
+                omni_clip = generate_omni_motion_clip(sid, idx, scene_prompt, max_veo_monthly=max_veo_monthly)
+
             nb3_img: Path | None = None
-            if use_nb3 and beat.get("nb3Prompt"):
+            if omni_clip is None and eff_nb3 and beat.get("nb3Prompt"):
                 nb3_img = generate_nb3_scene_image(sid, idx, beat["nb3Prompt"])
-            prefer_nb3_float = bool(nb3_img is not None and nb3_img.exists())
+
+            prefer_nb3_float = bool((omni_clip is not None and omni_clip.exists()) or (nb3_img is not None and nb3_img.exists()))
 
             # Build real-time phrase-synced V4 kinetic subtitle sequence with 3-frame pop-up spring bounce!
             phrases = beat.get("subtitles") or split_into_kinetic_phrases(beat["narration"], lang)
@@ -1292,7 +1408,6 @@ def render_script_to_mp4(
             phrase_cursor = 0.0
             for p_idx, phrase in enumerate(phrases):
                 p_dur = max(0.42, voice_dur * (weights[p_idx] / total_w))
-                # Extra breathing room on the last phrase so overlay stays solid through the xfade tail
                 eff_dur = p_dur + (pad_tail if p_idx == len(phrases) - 1 else 0.0)
 
                 ov_main = work / f"ov_{idx}_{p_idx}_main.png"
@@ -1312,7 +1427,6 @@ def render_script_to_mp4(
                     pop_times.append(beat_start_t + (0.05 if idx > 0 else 0.0) + phrase_cursor)
 
                 if eff_dur >= 0.32:
-                    # 3-frame CapCut/Vrew pop-in spring bounce: 0.88 -> 1.06 -> 1.00!
                     ov_p1 = work / f"ov_{idx}_{p_idx}_p1.png"
                     ov_p2 = work / f"ov_{idx}_{p_idx}_p2.png"
                     build_frame_overlay(
@@ -1342,81 +1456,114 @@ def render_script_to_mp4(
             ov_list = work / f"ov_list_{idx}.txt"
             ov_list.write_text("\n".join(ov_concat_lines) + "\n", encoding="utf-8")
 
+            # V5 $0 30fps Procedural Motion Graphics Layer (particles + live animated HUD gauge/counter)
+            mgfx_mov: Path | None = None
+            if enable_motion_gfx and prefer_nb3_float:
+                mgfx_mov = work / f"mgfx_{idx}.mov"
+                shorts_motion_gfx.render_motion_gfx_mov(
+                    ffmpeg_exe=ffmpeg_exe,
+                    dur=seg_dur,
+                    beat=beat,
+                    beat_idx=idx,
+                    font_bold_path=font_bold_path,
+                    font_black_path=font_black_path,
+                    out_mov=mgfx_mov,
+                )
+
             broll_clip = None if prefer_nb3_float else pick_scene_broll(sid, idx, primary_hook)
             seg_mp4 = work / f"seg_{idx}.mp4"
             frames = int(seg_dur * FPS) + 3
 
-            if prefer_nb3_float and nb3_img is not None:
-                # Choose varied V4 camera motion per beat (never repeating the same zoom!)
+            if omni_clip is not None and omni_clip.exists():
+                # Seamless Boomerang Cinemagraph GIF Loop (forward 0->4s + reverse 4->0s = 8s zero-seam living motion!)
+                used_motions.append("omni-gif-loop")
+                in_args = ["-i", str(omni_clip), "-f", "concat", "-safe", "0", "-i", str(ov_list)]
+                if mgfx_mov is not None and mgfx_mov.exists():
+                    in_args.extend(["-i", str(mgfx_mov)])
+                    fc = (
+                        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},"
+                        f"eq=contrast=1.05:saturation=1.06,split[fwd][revin];"
+                        f"[revin]reverse[rev];"
+                        f"[fwd][rev]concat=n=2:v=1:a=0,loop=-1:size=300:start=0,format=rgba[bg];"
+                        f"[2:v]fps={FPS},format=rgba[mg];"
+                        f"[1:v]fps={FPS},format=rgba[ov];"
+                        f"[bg][mg]overlay=0:0:shortest=0[bgmg];"
+                        f"[bgmg][ov]overlay=0:0:shortest=0,format=yuv420p[v]"
+                    )
+                else:
+                    fc = (
+                        f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,crop={WIDTH}:{HEIGHT},fps={FPS},"
+                        f"eq=contrast=1.05:saturation=1.06,split[fwd][revin];"
+                        f"[revin]reverse[rev];"
+                        f"[fwd][rev]concat=n=2:v=1:a=0,loop=-1:size=300:start=0,format=rgba[bg];"
+                        f"[1:v]fps={FPS},format=rgba[ov];"
+                        f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]"
+                    )
+                cmd = [
+                    ffmpeg_exe, "-y", *in_args,
+                    "-filter_complex", fc,
+                    "-map", "[v]", "-t", f"{seg_dur:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "17",
+                    str(seg_mp4),
+                ]
+            elif nb3_img is not None and nb3_img.exists():
                 if beat.get("cameraMotion"):
                     motion = str(beat["cameraMotion"])
                 elif idx == len(beats) - 1 and len(beats) >= 4:
                     motion = "zoom-breathe-cta"
                 else:
                     motion = V4_MOTION_CYCLE[idx % len(V4_MOTION_CYCLE)]
-                used_motions.append(motion)
+                used_motions.append(f"{motion}+mgfx" if mgfx_mov else motion)
                 zp = build_v4_zoompan(motion, frames)
+                in_args = ["-loop", "1", "-i", str(nb3_img), "-f", "concat", "-safe", "0", "-i", str(ov_list)]
+                if mgfx_mov is not None and mgfx_mov.exists():
+                    in_args.extend(["-i", str(mgfx_mov)])
+                    fc = (
+                        f"[0:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,{zp},format=rgba[bg];"
+                        f"[2:v]fps={FPS},format=rgba[mg];"
+                        f"[1:v]fps={FPS},format=rgba[ov];"
+                        f"[bg][mg]overlay=0:0:shortest=0[bgmg];"
+                        f"[bgmg][ov]overlay=0:0:shortest=0,format=yuv420p[v]"
+                    )
+                else:
+                    fc = (
+                        f"[0:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,{zp},format=rgba[bg];"
+                        f"[1:v]fps={FPS},format=rgba[ov];"
+                        f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]"
+                    )
                 cmd = [
-                    ffmpeg_exe,
-                    "-y",
-                    "-loop", "1",
-                    "-i", str(nb3_img),
-                    "-f", "concat", "-safe", "0",
-                    "-i", str(ov_list),
-                    "-filter_complex",
-                    f"[0:v]scale=1620:2880:force_original_aspect_ratio=increase,crop=1620:2880,{zp},format=rgba[bg];"
-                    f"[1:v]fps={FPS},format=rgba[ov];"
-                    f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map", "[v]",
-                    "-t", f"{seg_dur:.3f}",
-                    "-an",
-                    "-c:v", "libx264",
-                    "-preset", "fast",
-                    "-crf", "17",
+                    ffmpeg_exe, "-y", *in_args,
+                    "-filter_complex", fc,
+                    "-map", "[v]", "-t", f"{seg_dur:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "17",
                     str(seg_mp4),
                 ]
             elif broll_clip is not None and broll_clip.exists():
                 used_motions.append("video-broll")
                 eq_filter = "eq=brightness=-0.04:contrast=1.06" if idx == 0 else "eq=brightness=-0.22:contrast=1.05:saturation=0.9"
                 cmd = [
-                    ffmpeg_exe,
-                    "-y",
-                    "-stream_loop", "-1",
-                    "-i", str(broll_clip),
-                    "-f", "concat", "-safe", "0",
-                    "-i", str(ov_list),
+                    ffmpeg_exe, "-y", "-stream_loop", "-1", "-i", str(broll_clip),
+                    "-f", "concat", "-safe", "0", "-i", str(ov_list),
                     "-filter_complex",
                     f"[0:v]scale={WIDTH}:{HEIGHT}:force_original_aspect_ratio=increase,"
                     f"crop={WIDTH}:{HEIGHT},fps={FPS},{eq_filter},format=rgba[bg];"
                     f"[1:v]fps={FPS},format=rgba[ov];"
                     f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map", "[v]",
-                    "-t", f"{seg_dur:.3f}",
-                    "-an",
-                    "-c:v", "libx264",
-                    "-preset", "fast",
-                    "-crf", "18",
+                    "-map", "[v]", "-t", f"{seg_dur:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "18",
                     str(seg_mp4),
                 ]
             else:
                 used_motions.append("fallback")
                 cmd = [
-                    ffmpeg_exe,
-                    "-y",
-                    "-loop", "1",
-                    "-i", str(fallback_bg),
-                    "-f", "concat", "-safe", "0",
-                    "-i", str(ov_list),
+                    ffmpeg_exe, "-y", "-loop", "1", "-i", str(fallback_bg),
+                    "-f", "concat", "-safe", "0", "-i", str(ov_list),
                     "-filter_complex",
                     f"[0:v]fps={FPS},format=rgba[bg];"
                     f"[1:v]fps={FPS},format=rgba[ov];"
                     f"[bg][ov]overlay=0:0:shortest=0,format=yuv420p[v]",
-                    "-map", "[v]",
-                    "-t", f"{seg_dur:.3f}",
-                    "-an",
-                    "-c:v", "libx264",
-                    "-preset", "fast",
-                    "-crf", "18",
+                    "-map", "[v]", "-t", f"{seg_dur:.3f}", "-an",
+                    "-c:v", "libx264", "-preset", "fast", "-crf", "18",
                     str(seg_mp4),
                 ]
 
@@ -1560,15 +1707,22 @@ def render_script_to_mp4(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Render AISpecLab V4 1080x1920 Viral YouTube Shorts MP4s")
+    parser = argparse.ArgumentParser(description="Render AISpecLab V5 1080x1920 Living-Motion Viral YouTube Shorts MP4s")
     parser.add_argument("--id", help="Specific script ID from shorts-scripts/shorts-pack.json")
     parser.add_argument("--limit", type=int, default=3, help="Number of Shorts to render when --id is omitted")
     parser.add_argument("--lang", choices=["ko", "en", "all"], default="all")
     parser.add_argument("--veo", action="store_true", help="Enable Method A (Gemini Omni API) -> Method B (Flow) cascade")
     parser.add_argument("--nb3", action="store_true", help="Style A: generate bespoke 9:16 1K 3D scene visuals via Nano Banana 3 (cached after 1st run)")
+    parser.add_argument(
+        "--motion-tier",
+        choices=["budget", "hybrid", "full"],
+        default="budget",
+        help="V5 motion tier: budget (~195w: NB3+30fps gfx), hybrid (~540w: Beat0 Omni 4s GIF + NB3+gfx), full (~1550w: all beats Omni 4s GIF)",
+    )
     parser.add_argument("--max-veo-monthly", type=int, default=DEFAULT_MAX_VEO_MONTHLY)
     parser.add_argument("--tts", choices=["auto", "elevenlabs", "gemini", "edge"], default="auto")
     parser.add_argument("--no-sfx", action="store_true", help="Disable V4 procedural SFX (impact/whoosh/pop) & subtle dark-tech BGM")
+    parser.add_argument("--no-motion-gfx", action="store_true", help="Disable V5 30fps procedural particles & animated HUD gauge layer")
     args = parser.parse_args()
 
     if not PACK_PATH.exists():
@@ -1590,8 +1744,9 @@ def main() -> None:
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
     print(
-        f"[init] V4 Viral Renderer | FFmpeg={Path(ffmpeg_exe).name} | TTS={args.tts} | "
-        f"NB3={args.nb3} | SFX={'OFF' if args.no_sfx else 'ON'} | FlowPool={len(list_flow_pool())} clips"
+        f"[init] V5 Living-Motion Renderer | Tier={args.motion_tier} | FFmpeg={Path(ffmpeg_exe).name} | "
+        f"TTS={args.tts} | NB3={args.nb3 or args.motion_tier in ('budget','hybrid','full')} | "
+        f"MotionGFX={'OFF' if args.no_motion_gfx else 'ON'} | SFX={'OFF' if args.no_sfx else 'ON'}"
     )
     rendered = [
         render_script_to_mp4(
@@ -1602,10 +1757,12 @@ def main() -> None:
             tts_mode=args.tts,
             use_nb3=args.nb3,
             enable_sfx=not args.no_sfx,
+            motion_tier=args.motion_tier,
+            enable_motion_gfx=not args.no_motion_gfx,
         )
         for s in selected
     ]
-    print("\n=== V4 RENDER COMPLETE ===")
+    print("\n=== V5 RENDER COMPLETE ===")
     for p in rendered:
         print(f"  -> {p}")
 

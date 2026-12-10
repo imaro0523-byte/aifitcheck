@@ -173,6 +173,30 @@ def list_script_queue(rendered_stems: set[str]) -> list[dict]:
     return queue
 
 
+def get_monthly_api_usage() -> dict:
+    usage_path = ROOT / "shorts-assets" / ".veo-usage.json"
+    ym = time.strftime("%Y-%m")
+    data = {"month": ym, "count": 0, "nb3Count": 0, "estimatedUsd": 0.0}
+    if usage_path.exists():
+        try:
+            loaded = json.loads(usage_path.read_text(encoding="utf-8"))
+            if loaded.get("month") == ym:
+                data.update(loaded)
+        except Exception:
+            pass
+    omni_c = int(data.get("count", 0))
+    nb3_c = int(data.get("nb3Count", 0))
+    est_usd = round(max(float(data.get("estimatedUsd", 0.0)), omni_c * 0.278 + nb3_c * 0.0336), 2)
+    return {
+        "month": ym,
+        "omniClips": omni_c,
+        "nb3Images": nb3_c,
+        "estimatedUsd": est_usd,
+        "estimatedKrw": int(round(est_usd * 1390)),
+        "monthlyCreditUsd": 10.0,
+    }
+
+
 def get_auth_status(verify_live: bool = False) -> dict:
     secret_file = yt_mod.find_client_secret_file()
     token_exists = yt_mod.TOKEN_PATH.exists()
@@ -198,6 +222,7 @@ def get_auth_status(verify_live: bool = False) -> dict:
         "expectedChannelId": yt_mod.EXPECTED_CHANNEL_ID,
         "dailyUploadedToday": count_uploads_today_kst(history),
         "dailyQuotaCap": 6,
+        "apiUsage": get_monthly_api_usage(),
     }
 
 
@@ -462,6 +487,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   <div class="header-right">
     <span id="authPill" class="pill warn">YouTube API 확인 중...</span>
     <span id="quotaPill" class="pill blue">오늘 업로드 0 / 6편</span>
+    <span id="creditPill" class="pill ok">💳 이번 달 API $0.00 / $10</span>
     <button id="btnCheckAuth" class="btn-ghost">🔍 채널 연결 확인</button>
     <button id="btnRefreshScripts" class="btn-ghost">🔄 최신 대본 새로고침</button>
     <button id="btnReload" class="btn-ghost">↻ 목록 새로고침</button>
@@ -473,6 +499,14 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     <div class="tabs">
       <button id="tabVideos" class="tab active">🎥 검수 영상 (<span id="cntVideos">0</span>)</button>
       <button id="tabScripts" class="tab">📝 AI 대본 (<span id="cntScripts">0</span>)</button>
+    </div>
+    <div id="motionTierWrap" style="display:none;margin-bottom:12px;padding:10px;border-radius:12px;background:#0a1326;border:1px solid var(--border);">
+      <div style="font-size:11px;font-weight:800;color:#93c5fd;margin-bottom:6px;">🎬 V5 모션 생성 등급 (캐시 시 재렌더 0원)</div>
+      <select id="selMotionTier" style="width:100%;padding:8px 10px;border-radius:9px;background:#111c36;color:#f8fafc;border:1px solid #334155;font-size:12px;font-weight:700;">
+        <option value="hybrid" selected>🔥 하이브리드 추천 (~540원 · 훅 4초 AI영상 + NB3 + 30fps모션)</option>
+        <option value="budget">⚡ 절약형 (~195원 · NB3 4장 + 6종카메라 + 30fps모션)</option>
+        <option value="full">👑 풀 모션 대작 (~1,550원 · 전장면 4개 AI 실사 GIF 루프)</option>
+      </select>
     </div>
     <div id="videoList" class="list"></div>
     <div id="scriptList" class="list" style="display:none;"></div>
@@ -625,6 +659,8 @@ function renderHeader() {
     pill.textContent = "⚠️ shorts-secrets JSON 미설정";
   }
   document.getElementById("quotaPill").textContent = `오늘 API 업로드 ${a.dailyUploadedToday ?? 0} / ${a.dailyQuotaCap ?? 6}편`;
+  const u = a.apiUsage || {};
+  document.getElementById("creditPill").textContent = `💳 월 API ~$${(u.estimatedUsd ?? 0).toFixed(2)} / $${(u.monthlyCreditUsd ?? 10).toFixed(0)} (약 ${(u.estimatedKrw ?? 0).toLocaleString()}원)`;
   document.getElementById("cntVideos").textContent = STATE.videos.length;
   document.getElementById("cntScripts").textContent = STATE.scripts.length;
 }
@@ -666,7 +702,7 @@ function renderLists() {
       <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <span style="font-size:11px;color:var(--muted);">${escapeHtml(s.id)}</span>
         <button class="btn-blue" style="padding:6px 10px;font-size:11px;" onclick="triggerRender('${s.id}')">
-          ${s.isRendered ? '🔁 재렌더' : '🎬 NB3 1편 생성'}
+          ${s.isRendered ? '🔁 V5 재렌더' : '🎬 V5 1편 생성'}
         </button>
       </div>
     `;
@@ -807,10 +843,11 @@ async function publishSelected() {
 }
 
 async function triggerRender(scriptId) {
+  const motionTier = document.getElementById("selMotionTier")?.value || "hybrid";
   const res = await fetch("/api/render-one", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ scriptId }),
+    body: JSON.stringify({ scriptId, motionTier }),
   });
   const data = await res.json();
   if (!data.ok) {
@@ -869,12 +906,14 @@ document.getElementById("tabVideos").addEventListener("click", () => {
   document.getElementById("tabScripts").classList.remove("active");
   document.getElementById("videoList").style.display = "flex";
   document.getElementById("scriptList").style.display = "none";
+  document.getElementById("motionTierWrap").style.display = "none";
 });
 document.getElementById("tabScripts").addEventListener("click", () => {
   document.getElementById("tabScripts").classList.add("active");
   document.getElementById("tabVideos").classList.remove("active");
   document.getElementById("scriptList").style.display = "flex";
   document.getElementById("videoList").style.display = "none";
+  document.getElementById("motionTierWrap").style.display = "block";
 });
 
 document.getElementById("inpSchedule").value = defaultTomorrow1800Kst();
@@ -1086,19 +1125,25 @@ class StudioHandler(BaseHTTPRequestHandler):
             try:
                 body = self._read_json()
                 sid = str(body.get("scriptId", "")).strip()
+                tier = str(body.get("motionTier", "hybrid")).strip().lower()
+                if tier not in ("budget", "hybrid", "full"):
+                    tier = "hybrid"
                 if not sid or not SAFE_SCRIPT_ID_RE.match(sid):
                     self._send_json({"ok": False, "error": "유효하지 않은 스크립트 ID입니다."}, 400)
                     return
+                tier_label = {"budget": "절약형(195원)", "hybrid": "하이브리드(540원)", "full": "풀모션(1,550원)"}[tier]
                 cmd = [
                     str(PYTHON_EXE),
                     str(SCRIPTS_DIR / "render_shorts.py"),
                     "--id",
                     sid,
                     "--nb3",
+                    "--motion-tier",
+                    tier,
                     "--tts",
                     "gemini",
                 ]
-                job = start_background_job("render", f"NB3 쇼츠 1편 생성: {sid}", cmd)
+                job = start_background_job("render", f"V5 {tier_label} 쇼츠 1편 생성: {sid}", cmd)
                 self._send_json({"ok": True, "job": job})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 409)
