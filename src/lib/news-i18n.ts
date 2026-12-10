@@ -44,11 +44,11 @@ const EN_NEWS: NewsUiCopy = {
   navLabel: 'AI News',
   metaTitle: 'Daily AI Briefing & Real-User Community Digest — Local & Cloud AI News',
   metaDescription:
-    'Daily curated newsletter combining global & Korean AI news, Reddit r/LocalLLaMA & GeekNews real-user reactions, and practical PC/Mac/smartphone hardware impact.',
-  badge: 'Daily AI Newsletter · Community Pulse',
+    'Daily curated newsletter combining AI experts on X/Bluesky, official AI lab launches, Reddit r/LocalLLaMA & GeekNews real-user reactions, and practical PC/Mac/smartphone hardware impact.',
+  badge: 'Daily AI Newsletter · Expert & Community Pulse',
   heroTitle: 'Daily AI News & Real-User Briefing',
   heroSubtitle:
-    'Fresh daily digests synthesizing major Local AI & Cloud AI releases, Reddit r/LocalLLaMA, Hacker News, GeekNews, and AI YouTube discussions—translated into what actually runs on your hardware.',
+    'Fresh daily digests synthesizing X/Bluesky AI experts, official AI lab releases, Reddit r/LocalLLaMA, Hacker News, and GeekNews—translated into what actually runs on your hardware.',
   lastSyncedLabel: 'Latest Issue',
   latestIssueBadge: 'LATEST BRIEFING',
   issuePrefix: 'Issue',
@@ -67,7 +67,7 @@ const EN_NEWS: NewsUiCopy = {
   communityReactionLabel: 'Real-User & Community Reaction',
   hardwareTakeawayLabel: 'Your PC / Local AI Takeaway',
   sourceLabel: 'Original Source',
-  communityPulseTitle: 'Community Sentiment Pulse (Reddit · HN · GeekNews)',
+  communityPulseTitle: 'Expert & Community Sentiment Pulse (X · Bluesky · Reddit · HN · GeekNews)',
   hotDebateLabel: 'Hottest Debate',
   praisedLabel: 'What Users Praise',
   criticizedLabel: 'Watchouts & Skepticism',
@@ -91,13 +91,13 @@ const EN_NEWS: NewsUiCopy = {
 
 const KO_NEWS: NewsUiCopy = {
   navLabel: 'AI 뉴스',
-  metaTitle: 'AI 데일리 뉴스레터 · 레딧·개발자 실사용 평 브리핑',
+  metaTitle: 'AI 데일리 뉴스레터 · X 전문가·레딧·개발자 실사용 브리핑',
   metaDescription:
-    '매일 레딧(r/LocalLLaMA), 긱뉴스, 해커뉴스, 국내외 AI 유튜브 뉴스 핵심 소식과 실사용자 장단점 여론, 내 PC·맥북·폰 로컬 AI 영향까지 뉴스레터 형식으로 정리합니다.',
+    '매일 X(트위터)·블루스카이 AI 전문가 동향, 공식 AI 랩 발표, 레딧(r/LocalLLaMA)·긱뉴스·해커뉴스 실사용자 여론을 내 PC·맥북·폰 로컬 AI 관점으로 정리합니다.',
   badge: '매일 업데이트 · AI 데일리 뉴스레터',
   heroTitle: 'AI 데일리 브리핑 & 실사용 평 뉴스레터',
   heroSubtitle:
-    '레딧(r/LocalLLaMA)·긱뉴스·해커뉴스·국내외 AI 뉴스 채널의 핵심 소식과 실제 사용자 반응을 모아, 내 PC·맥북·스마트폰에서 무엇이 달라지는지 매일 알기 쉽게 정리합니다.',
+    'X·블루스카이 AI 전문가 요약(Latent Space·Simon Willison·Ethan Mollick), 공식 AI 랩 발표, 레딧·긱뉴스·해커뉴스 실사용 반응을 모아 내 PC·맥북·스마트폰에서 무엇이 달라지는지 매일 정리합니다.',
   lastSyncedLabel: '최근 발행일',
   latestIssueBadge: '최신 브리핑',
   issuePrefix: '제',
@@ -113,7 +113,7 @@ const KO_NEWS: NewsUiCopy = {
   },
   tldrTitle: '오늘의 핵심 3줄 요약',
   storiesTitle: '주요 AI 뉴스 & 내 PC 영향 분석',
-  communityReactionLabel: '레딧 · 국내 실사용 반응',
+  communityReactionLabel: 'X 전문가 · 커뮤니티 실사용 반응',
   hardwareTakeawayLabel: '내 PC · 로컬 AI 체크포인트',
   sourceLabel: '원문 출처',
   communityPulseTitle: '오늘의 AI 커뮤니티 실사용 온도계',
@@ -129,7 +129,7 @@ const KO_NEWS: NewsUiCopy = {
   nextIssueLabel: '다음 호',
   emptyResults: '일치하는 뉴스레터가 없습니다. 다른 키워드나 전체 주제를 선택해 보세요.',
   homeStripTitle: 'AI 데일리 뉴스레터 & 실사용 브리핑',
-  homeStripSubtitle: '레딧·긱뉴스·AI 뉴스 핵심 소식과 실사용자 평가, 내 PC 로컬 AI 관점 분석을 매일 쌓아갑니다.',
+  homeStripSubtitle: 'X·블루스카이 AI 전문가, 공식 랩 발표, 레딧·긱뉴스 실사용 평가와 내 PC 로컬 AI 관점 분석을 매일 쌓아갑니다.',
   viewAllIssuesCta: '전체 브리핑 보기',
   scannerBannerTitle: '오늘 뉴스에 나온 AI, 내 PC에서도 돌아갈까?',
   scannerBannerSubtitle: '서버 전송 0% 브라우저 WebGPU 진단으로 3초 만에 확인해 보세요.',

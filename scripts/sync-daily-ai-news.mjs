@@ -2,13 +2,13 @@
 /**
  * AISpecLab — Daily AI News & Real-User Community Briefing Auto-Collector
  *
- * Collects live public AI headlines & developer discussions daily from:
- *   1. Google News Korea AI RSS (국내 AI·로컬AI·클라우드 모델 소식)
- *   2. Google News Global Local/Open-Weight AI RSS (글로벌 r/LocalLLaMA·오픈웨이트 동향)
- *   3. GeekNews Atom RSS (국내 개발자 실사용 반응)
- *   4. Hacker News Algolia AI API (글로벌 개발자 고득점 토론)
- *   5. Hugging Face Daily Papers & Trending Models API (최신 오픈 모델·온디바이스 연구)
- *   6. YouTube JoCoding (@jocoding / UCQNE2JmbasNYbjGAcuBiRRg) & Reddit r/LocalLLaMA (graceful optional)
+ * Collects live public AI headlines, researcher posts & developer discussions daily from:
+ *   1. Latent Space [AINews] RSS (매일 AI X/Twitter 전문가·연구자·디스코드 핵심 종합)
+ *   2. AI Expert Direct Feeds (Simon Willison Atom, Ethan Mollick Bluesky 공식 RSS, Nathan Lambert Interconnects)
+ *   3. Official Primary AI Labs (Hugging Face Blog, Google DeepMind Blog, OpenAI News)
+ *   4. X & Threads Viral AI Buzz RSS (Google News Global & Korea X/Threads/AI 뉴스) + AI타임스 Korea RSS
+ *   5. GeekNews Atom RSS (국내 개발자 실사용 반응) & Hacker News Algolia AI API
+ *   6. Hugging Face Daily Papers API, YouTube JoCoding & Reddit r/LocalLLaMA (graceful optional)
  *
  * Synthesizes a 100% ORIGINAL, copyright-safe structured daily newsletter issue
  * (never copying transcripts or articles verbatim) via Gemini API (if GEMINI_API_KEY is set)
@@ -102,23 +102,68 @@ async function fetchWithTimeout(url, headers = {}, timeoutMs = 12000) {
   }
 }
 
-function parseRssOrAtom(xml, limit = 8) {
+function stripHtml(str) {
+  return decodeXmlEntities(String(str || '').replace(/<[^>]+>/g, ' '));
+}
+
+function isRecentDate(publishedStr, maxDays = 5) {
+  if (!publishedStr) return true;
+  const ts = Date.parse(publishedStr);
+  if (Number.isNaN(ts)) return true;
+  return Date.now() - ts <= maxDays * 24 * 60 * 60 * 1000;
+}
+
+function parseRssOrAtom(xml, limit = 8, { fallbackDescriptionTitle = false, maxAgeDays = 7 } = {}) {
   const items = [];
   const blocks = [...xml.matchAll(/<(?:item|entry)\b[^>]*>([\s\S]*?)<\/(?:item|entry)>/gi)];
   for (const m of blocks) {
     const block = m[1];
     const titleM = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const descM = block.match(/<(?:description|summary)[^>]*>([\s\S]*?)<\/(?:description|summary)>/i);
     const linkAttrM = block.match(/<link[^>]*href=['"]([^'"]+)['"]/i);
     const linkTagM = block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
     const pubM = block.match(/<(?:pubDate|published|updated)[^>]*>([\s\S]*?)<\/(?:pubDate|published|updated)>/i);
-    const title = decodeXmlEntities(titleM?.[1] || '');
+    let title = decodeXmlEntities(titleM?.[1] || '');
+    if (!title && fallbackDescriptionTitle && descM?.[1]) {
+      title = stripHtml(descM[1]).slice(0, 140);
+    }
     const url = decodeXmlEntities(linkAttrM?.[1] || linkTagM?.[1] || '');
-    if (title && url.startsWith('http')) {
-      items.push({ title, url, published: decodeXmlEntities(pubM?.[1] || '') });
+    const published = decodeXmlEntities(pubM?.[1] || '');
+    if (title && url.startsWith('http') && isRecentDate(published, maxAgeDays)) {
+      items.push({ title, url, published });
     }
     if (items.length >= limit) break;
   }
   return items;
+}
+
+/** Round-robin balance across sources so X experts, official labs, and Korean/global communities all appear fairly. */
+function balanceCollected(items, maxTotal = 32) {
+  const bySource = new Map();
+  for (const it of items) {
+    const key = it.bucket || it.source;
+    if (!bySource.has(key)) bySource.set(key, []);
+    bySource.get(key).push(it);
+  }
+  const queues = [...bySource.values()];
+  const out = [];
+  const seenUrls = new Set();
+  let progressed = true;
+  while (out.length < maxTotal && progressed) {
+    progressed = false;
+    for (const q of queues) {
+      while (q.length > 0) {
+        const next = q.shift();
+        if (seenUrls.has(next.url)) continue;
+        seenUrls.add(next.url);
+        out.push(next);
+        progressed = true;
+        break;
+      }
+      if (out.length >= maxTotal) break;
+    }
+  }
+  return out;
 }
 
 const AI_KEYWORD_RE =
@@ -273,7 +318,115 @@ async function collectAllFeeds() {
     }
   }
 
-  return { collected, sourcesTracked: Array.from(new Set(sourcesTracked)) };
+  // 7. Latent Space [AINews] — Daily AI X (Twitter) & Discord Expert Digest (swyx)
+  {
+    const r = await fetchWithTimeout('https://www.latent.space/feed');
+    if (r.ok) {
+      const items = parseRssOrAtom(r.text, 4, { maxAgeDays: 5 });
+      if (items.length > 0) {
+        sourcesTracked.push('Latent Space [AINews] (X AI Experts)');
+        for (const it of items) {
+          collected.push({ source: 'Latent Space [AINews] (X/Twitter AI Experts)', bucket: 'x-experts', lang: 'en', ...it });
+        }
+      }
+    }
+  }
+
+  // 8. Top AI Expert Direct Official Feeds (Simon Willison Atom, Ethan Mollick Bluesky RSS, Nathan Lambert Interconnects)
+  {
+    const expertFeeds = [
+      {
+        name: 'Simon Willison (AI Builder)',
+        bucket: 'expert-simon',
+        url: 'https://simonwillison.net/atom/everything/',
+        fallbackDescriptionTitle: false,
+        maxAgeDays: 4,
+        filterAi: true,
+      },
+      {
+        name: 'Ethan Mollick (Bluesky / X Expert)',
+        bucket: 'expert-mollick',
+        url: 'https://bsky.app/profile/emollick.bsky.social/rss',
+        fallbackDescriptionTitle: true,
+        maxAgeDays: 4,
+        filterAi: false,
+      },
+      {
+        name: 'Nathan Lambert (Interconnects Open AI)',
+        bucket: 'expert-lambert',
+        url: 'https://www.interconnects.ai/feed',
+        fallbackDescriptionTitle: false,
+        maxAgeDays: 7,
+        filterAi: false,
+      },
+    ];
+    for (const ef of expertFeeds) {
+      const r = await fetchWithTimeout(ef.url);
+      if (!r.ok) continue;
+      let items = parseRssOrAtom(r.text, 6, {
+        fallbackDescriptionTitle: ef.fallbackDescriptionTitle,
+        maxAgeDays: ef.maxAgeDays,
+      });
+      if (ef.filterAi) items = items.filter((it) => AI_KEYWORD_RE.test(it.title));
+      if (items.length > 0) {
+        sourcesTracked.push(ef.name);
+        for (const it of items.slice(0, 3)) {
+          collected.push({ source: ef.name, bucket: ef.bucket, lang: 'en', ...it });
+        }
+      }
+    }
+  }
+
+  // 9. Official Primary AI Labs (Hugging Face Blog, Google DeepMind Blog, OpenAI News)
+  {
+    const labFeeds = [
+      { name: 'Hugging Face Official Blog', bucket: 'lab-hf', url: 'https://huggingface.co/blog/feed.xml', maxAgeDays: 5 },
+      { name: 'Google DeepMind Blog', bucket: 'lab-deepmind', url: 'https://deepmind.google/blog/rss.xml', maxAgeDays: 7 },
+      { name: 'OpenAI Official News', bucket: 'lab-openai', url: 'https://openai.com/news/rss.xml', maxAgeDays: 5 },
+    ];
+    for (const lf of labFeeds) {
+      const r = await fetchWithTimeout(lf.url);
+      if (!r.ok) continue;
+      const items = parseRssOrAtom(r.text, 3, { maxAgeDays: lf.maxAgeDays });
+      if (items.length > 0) {
+        sourcesTracked.push(lf.name);
+        for (const it of items) {
+          collected.push({ source: lf.name, bucket: lf.bucket, lang: 'en', ...it });
+        }
+      }
+    }
+  }
+
+  // 10. X & Threads Viral AI Buzz (Google News Global) + AI Times Korea RSS
+  {
+    const xThreadsUrl =
+      'https://news.google.com/rss/search?q=(%22on+X%22+OR+%22posted+on+X%22+OR+%22Threads%22)+(Claude+OR+Gemini+OR+OpenAI+OR+DeepSeek+OR+%22local+AI%22+OR+Anthropic)+when:3d&hl=en-US&gl=US&ceid=US:en';
+    const r = await fetchWithTimeout(xThreadsUrl);
+    if (r.ok) {
+      const items = parseRssOrAtom(r.text, 4, { maxAgeDays: 4 });
+      if (items.length > 0) {
+        sourcesTracked.push('X & Threads AI Buzz (Global)');
+        for (const it of items) {
+          collected.push({ source: 'X & Threads AI Buzz', bucket: 'x-threads-buzz', lang: 'en', ...it });
+        }
+      }
+    }
+  }
+
+  {
+    const r = await fetchWithTimeout('https://www.aitimes.com/rss/allArticle.xml');
+    if (r.ok) {
+      const items = parseRssOrAtom(r.text, 6, { maxAgeDays: 3 });
+      if (items.length > 0) {
+        sourcesTracked.push('AI타임스 (Korea AI)');
+        for (const it of items.slice(0, 4)) {
+          collected.push({ source: 'AI타임스', bucket: 'aitimes-ko', lang: 'ko', ...it });
+        }
+      }
+    }
+  }
+
+  return { collected: balanceCollected(collected, 32), sourcesTracked: Array.from(new Set(sourcesTracked)) };
 }
 
 /* --------------------------------------------------------------------------
@@ -289,7 +442,7 @@ async function synthesizeWithGemini({ dateStr, issueNumber, collected, sourcesTr
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
   const feedSummary = collected
-    .slice(0, 24)
+    .slice(0, 32)
     .map((it, idx) => `${idx + 1}. [${it.source}] ${it.title} | URL: ${it.url}`)
     .join('\n');
 
@@ -299,10 +452,10 @@ Write Issue #${issueNumber} (${dateStr}) of our Daily AI Briefing newsletter bas
 STRICT COPYRIGHT & QUALITY RULES:
 - Write 100% ORIGINAL, fresh editorial prose in Korean (ko), English (en), Japanese (ja), and Spanish (es).
 - NEVER copy-paste or translate any source article or YouTube script verbatim.
-- Pick the 3 to 4 most practical, high-impact stories from today's feed (prioritize Local AI, Open-Weight models, GPU/Mac/Phone hardware, Coding Agents, and Cloud AI value).
+- Pick the 3 to 4 most practical, high-impact stories from today's feed (prioritize official AI lab launches, X/Bluesky AI expert takes, Local AI & Open-Weight models, GPU/Mac/Phone hardware, Coding Agents, and Cloud AI value).
 - For every story, include:
   1) summary: concise factual overview (2-3 sentences),
-  2) communityReaction: realistic summary of how Reddit/GeekNews/Hacker News/AI developers react (pros & skepticism),
+  2) communityReaction: realistic summary of how AI experts (X/Bluesky/researchers) and Reddit/GeekNews/Hacker News developers react (pros & skepticism),
   3) hardwareTakeaway: actionable advice for consumer PC (8-24GB GPU), Apple Silicon Mac, smartphone, or $0 free cloud users!
 - sourceUrl MUST be one of the exact HTTPS URLs from today's feed (or a verified official domain like https://huggingface.co/papers or https://news.ycombinator.com/). NEVER invent fake URLs.
 - relatedDeviceSlug (optional) MUST be chosen ONLY from: ${deviceSlugs.slice(0, 25).join(', ')}

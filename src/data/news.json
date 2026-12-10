@@ -1,6 +1,195 @@
 {
-  "lastSynced": "2026-12-09",
+  "lastSynced": "2026-12-10",
   "issues": [
+    {
+      "slug": "2026-12-10-daily-ai-briefing",
+      "issueNumber": 4,
+      "date": "2026-12-10",
+      "badge": {
+        "en": "Issue #4 · 2026-12-10",
+        "ko": "제4호 · 2026-12-10 데일리 브리핑",
+        "ja": "第4号 · 2026-12-10",
+        "es": "Edición #4 · 2026-12-10"
+      },
+      "title": {
+        "en": "Google Enters Enterprise Agents, Kimi K3.1 Pro Shocks Cyber Ranges, and OpenAI Real-World Energy Data Released",
+        "ko": "구글 기업용 에이전트 출시, 사이버 공방서 두각 나타낸 Kimi K3.1 Pro, 그리고 오프나이 실제 에너지 데이터 공개",
+        "ja": "Googleのエンタープライズエージェント参入、サイバー攻防で躍進するKimi K3.1 Pro、OpenAIの現実的エネルギーデータ公開",
+        "es": "Google entra en agentes empresariales, Kimi K3.1 Pro brilla en ciberseguridad y OpenAI publica datos reales de energía"
+      },
+      "subtitle": {
+        "en": "AISpecLab Daily Issue #4: Practical breakdowns on new enterprise agent rollouts, benchmark shifts in code security, and hardware-conscious local AI deployment.",
+        "ko": "AISpecLab 데일리 브리핑 제4호: 기업용 AI 에이전트 확장, 보안 벤치마크 지각변동, 그리고 하드웨어 친화적 로컬 AI 최적화 인사이트.",
+        "ja": "AISpecLabデイリー第4号：企業向けエージェント展開、コードセキュリティのベンチマーク変動、ハードウェア最適化の最新動向。",
+        "es": "Boletín diario AISpecLab #4: Despliegue de agentes empresariales, cambios en seguridad de código y despliegue local consciente del hardware."
+      },
+      "tldr": {
+        "en": [
+          "Google expands enterprise AI agents with cross-model support including Anthropic and OpenAI integrations.",
+          "Kimi K3.1 Pro demonstrates rival performance to Claude Mythos 5 in rigorous simulation cyber ranges.",
+          "OpenAI publishes concrete query-level energy and water metrics, putting precise figures behind AI footprint debates."
+        ],
+        "ko": [
+          "구글이 앤트로픽·오픈AI 모델까지 연동 가능한 기업용 AI 에이전트를 공식 출시했습니다.",
+          "Kimi K3.1 Pro가 모의 기업망 공격 평가에서 Claude Mythos 5와 대등한 보안 성능을 입증했습니다.",
+          "오픈아이가 실제 쿼리당 전력 및 물 사용량 수치를 공식 공개하며 AI 친환경성 논쟁에 구체적 기준을 제시했습니다."
+        ],
+        "ja": [
+          "GoogleがAnthropicやOpenAIモデルを統合可能な企業向けAIエージェントを本格展開しました。",
+          "Kimi K3.1 Proがサイバー演習評価でClaude Mythos 5と匹敵する性能を示しました。",
+          "OpenAIがクエリ単位のエネルギーおよび水使用量を公開し、AI環境負荷論争に実数値を提供しました。"
+        ],
+        "es": [
+          "Google expande agentes de IA empresariales con soporte multiplataforma incluyendo Anthropic y OpenAI.",
+          "Kimi K3.1 Pro demuestra un rendimiento rival a Claude Mythos 5 en rigurosos campos de prueba cibernéticos.",
+          "OpenAI publica métricas concretas de energía y agua por consulta, aportando cifras precisas al debate ambiental."
+        ]
+      },
+      "stories": [
+        {
+          "id": "google-enterprise-agents-2026",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Google Launches Official Enterprise AI Agents with Multi-Model Support",
+            "ko": "구글, 오픈AI·앤트로픽 모델까지 지원하는 기업용 AI 에이전트 정식 출시",
+            "ja": "Google、OpenAIやAnthropicモデルもサポートする企業向けAIエージェントを正式リリース",
+            "es": "Google lanza agentes de IA empresariales oficiales con soporte multi-modelo"
+          },
+          "summary": {
+            "en": "Google Cloud has officially rolled out its enterprise-grade Gemini agent ecosystem, featuring flexible interoperability that accommodates third-party models from OpenAI and Anthropic. The platform targets complex enterprise workflows by orchestrating cross-functional tasks securely.",
+            "ko": "구글 클라우드가 오픈AI와 앤트로픽 모델까지 상호 연동할 수 있는 기업용 제미나이 에이전트 생태계를 정식 출시했습니다. 복잡한 사내 워크플로우를 안전하게 조율하는 데 초점을 맞추고 있습니다.",
+            "ja": "Google Cloudが、OpenAIやAnthropicの外部モデルも相互運用可能な企業向けGeminiエージェントエコシステムを正式発表しました。複雑な社内ワークフローの安全なオーケストレーションを目的としています。",
+            "es": "Google Cloud ha lanzado oficialmente su ecosistema de agentes Gemini de nivel empresarial, con interoperabilidad flexible que admite modelos de OpenAI y Anthropic."
+          },
+          "communityReaction": {
+            "en": "Enterprise developers appreciate the vendor-agnostic approach avoiding lock-in, though security teams remain cautious about data boundaries when routing queries across mixed API endpoints.",
+            "ko": "개발자들은 특정 벤더에 종속되지 않는 멀티모델 지원 방식을 반기면서도, 다양한 API 엔드포인트를 거칠 때의 데이터 보안 경계에 대해서는 신중한 입장을 보이고 있습니다.",
+            "ja": "開発者コミュニティは特定のベンダーに縛られないマルチモデル対応を歓迎する一方、複数のAPIエンドポイントを経由する際のデータ境界について慎重な見方を示しています。",
+            "es": "Los desarrolladores empresariales aprecian el enfoque agnóstico que evita el bloqueo, aunque los equipos de seguridad mantienen cautela con los límites de datos."
+          },
+          "hardwareTakeaway": {
+            "en": "Cloud-managed enterprise agents offload intense compute to Google's data centers, making them seamlessly accessible via standard local web browsers without requiring high-end workstation GPUs.",
+            "ko": "클라우드 기반 에이전트 서비스이므로 고성능 로컬 GPU 없이도 표준 웹 브라우저를 통해 원활하게 활용할 수 있어, 사내 저사양 PC 환경에서도 즉시 도입 가능합니다.",
+            "ja": "クラウド管理型エージェントであるため、ハイエンドなローカルGPUがなくても標準ブラウザ経由でスムーズに利用でき、社内の低スペックPC環境でも導入が容易です。",
+            "es": "Los agentes empresariales gestionados en la nube descargan el cómputo intenso a los centros de Google, accesibles sin GPUs locales de gama alta."
+          },
+          "sourceName": "Google Cloud News / Electronic Times",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSM2ZXMl9sTHRTZ09ycjkyOHBqS2tDSUpJZVhWcWk0cEhUZ0QyNU5GZkFMNUxxbmdtRFB2eTJHdWpVd19ra1ZNQkpwcVQ5dw?oc=5"
+        },
+        {
+          "id": "kimi-k3-1-pro-cyber-range",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Kimi K3.1 Pro Matches Claude Mythos 5 in Simulated Cyber Range Benchmarks",
+            "ko": "모의 기업망 공격 평가서 Claude Mythos 5와 대등한 성능 보인 Kimi K3.1 Pro",
+            "ja": "サイバー演習評価でClaude Mythos 5と匹敵する性能を示したKimi K3.1 Pro",
+            "es": "Kimi K3.1 Pro empata con Claude Mythos 5 en evaluaciones de ciberseguridad simuladas"
+          },
+          "summary": {
+            "en": "New evaluation metrics published by the UK AISI reveal that Moonshot's Kimi K3.1 Pro achieves cyber defense and offensive simulation capabilities comparable to top-tier models like Claude Mythos 5 in rigorous enterprise network testbeds.",
+            "ko": "영국 인공지능안전연구소(AISI) 등의 발표에 따르면, 문샷의 Kimi K3.1 Pro가 엄격한 모의 기업망 공격·방어 테스트에서 Claude Mythos 5와 대등한 수준의 보안 분석 능력을 발휘한 것으로 나타났습니다.",
+            "ja": "英国AISIなどが公開した新しい評価結果によると、MoonshotのKimi K3.1 Proが、厳格な企業ネットワークのサイバー攻防テストにおいてClaude Mythos 5と同等の分析能力を発揮したことが明らかになりました。",
+            "es": "Nuevas evaluaciones del AISI del Reino Unido revelan que Kimi K3.1 Pro de Moonshot alcanza capacidades de simulación cibernética comparables a Claude Mythos 5."
+          },
+          "communityReaction": {
+            "en": "Hacker News and GeekNews communities are buzzing over the rapid iteration of non-US frontier models in specialized security reasoning and offensive coding benchmarks.",
+            "ko": "해커뉴스와 긱뉴스 커뮤니티에서는 비미국권 프론티어 모델들이 특화된 보안 및 코딩 평가 영역에서 얼마나 빠르게 격차를 좁히고 있는지에 대해 뜨거운 토론이 오갔습니다.",
+            "ja": "Hacker NewsやGeekNewsでは、非米国のフロンティアモデルが特化したセキュリティ推論やコーディングのベンチマークで急速に差を詰めている点に注目が集まっています。",
+            "es": "Las comunidades de Hacker News y GeekNews debaten intensamente sobre la rápida evolución de modelos de fuera de EE. UU. en seguridad."
+          },
+          "hardwareTakeaway": {
+            "en": "Running frontier-class security reasoning models locally requires multi-GPU setups (e.g., dual RTX 3090/4090 24GB or Mac Studio 64GB+), but API-driven cloud access remains the practical route for security teams.",
+            "ko": "이러한 초거대 보안 추론 모델을 로컬에서 구동하려면 RTX 3090/4090 24GB 듀얼 구성이나 Mac Studio 64GB 이상이 필요하나, 실제 현업 보안 팀은 API 클라우드 접근을 선호합니다.",
+            "ja": "このような最高峰のセキュリティ推論モデルをローカル実行するにはマルチGPU（RTX 3090/4090 24GBの2基など）やMac Studio 64GB以上が必要ですが、実務ではAPIクラウドが主流です。",
+            "es": "Ejecutar estos modelos de razonamiento de seguridad localmente requiere configuraciones multi-GPU (ej. dual RTX 3090/4090) o Mac Studio."
+          },
+          "relatedModelSlug": "qwen-2-5-coder-32b",
+          "relatedDeviceSlug": "rtx-4090-24gb",
+          "sourceName": "UK AISI & GeekNews",
+          "sourceUrl": "https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges"
+        },
+        {
+          "id": "openai-energy-water-metrics",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenAI Publishes Empirical Data on Actual Query-Level Water and Energy Consumption",
+            "ko": "실제 쿼리 기준 전력 및 물 사용량 수치 공식 공개한 오픈아이",
+            "ja": "実際のクエリ単位の水・エネルギー消費に関する実証データを公開したOpenAI",
+            "es": "OpenAI publica datos empíricos sobre el consumo real de agua y energía por consulta"
+          },
+          "summary": {
+            "en": "OpenAI has released detailed research quantifying the exact environmental footprint of typical AI queries, noting a median query consuming roughly 0.33 Wh of electricity, providing transparent baseline data for climate impact discussions.",
+            "ko": "오픈아이가 일반적인 AI 쿼리의 구체적인 환경적 발자국을 정량화한 연구를 발표했습니다. 중간값 기준 쿼리당 약 0.33Wh의 전력이 소모되는 것으로 밝혀지며 기후 영향 논의에 투명한 기준을 제공했습니다.",
+            "ja": "OpenAIは、一般的なAIクエリの環境負荷を定量化した詳細な調査を公開し、中央値のクエリで約0.33Whの電力が消費されることを示し、気候変動に関する議論に透明性をもたらしました。",
+            "es": "OpenAI ha publicado una investigación detallada que cuantifica la huella ambiental exacta de las consultas típicas de IA, con un consumo medio de 0.33 Wh por consulta."
+          },
+          "communityReaction": {
+            "en": "AI researchers and Bluesky commentators like Ethan Mollick highlighted how 0.33 Wh per query compares surprisingly favorably to daily household appliance baselines, though scaling concerns remain top-of-mind.",
+            "ko": "에단 몰릭 등 전문가들은 쿼리당 0.33Wh라는 수치가 예상보다 일상 가전 대비 양호하다는 분석을 내놓은 동시에, 전 세계 수십억 쿼리 규모로 확장될 때의 총량 우려를 함께 제기했습니다.",
+            "ja": "専門家らは、1クエリあたり0.33Whという数値が日常的な家電製品と比較して意外に低いと評価する一方、世界中で数十億回クエリが実行された際の総量に対する懸念も示しました。",
+            "es": "Investigadores y expertos destacaron que 0.33 Wh por consulta se compara favorablemente con electrodomésticos, aunque persisten preocupaciones sobre la escala masiva."
+          },
+          "hardwareTakeaway": {
+            "en": "Running efficient small language models locally on consumer hardware or edge devices helps bypass massive cloud data center cooling and transmission energy overhead for repetitive tasks.",
+            "ko": "소비자 기기나 엣지 기기에서 소형 언어 모델(SLM)을 로컬로 구동하는 것은 대규모 클라우드 데이터센터의 냉각 및 전송 전력 오버헤드를 우회하는 친환경적 대안이 될 수 있습니다.",
+            "ja": "コンシューマー向けハードウェアやエッジデバイス上で小規模言語モデル（SLM）をローカル実行することは、大規模クラウドデータセンターの冷却・転送電力を回避する有効な手段です。",
+            "es": "Ejecutar modelos pequeños localmente en hardware de consumo ayuda a evitar la sobrecarga masiva de energía de enfriamiento en centros de datos en la nube."
+          },
+          "sourceName": "OpenAI Official Index & Ethan Mollick (Bluesky)",
+          "sourceUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use/"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Balancing frontier AI cyber offense capabilities against open security research access.",
+          "ko": "프론티어 AI의 사이버 공격력 고도화와 오픈 보안 연구 접근성의 균형 문제.",
+          "ja": "フロンティアAIのサイバー攻撃力向上とオープンなセキュリティ研究アクセスのバランスをめぐる議論。",
+          "es": "Equilibrar las capacidades de ciberataque de la IA de frontera frente al acceso a la investigación de seguridad abierta."
+        },
+        "praised": {
+          "en": "Google's open multi-model enterprise agent architecture and OpenAI's transparency on query energy metrics.",
+          "ko": "구글의 개방형 멀티모델 기업용 에이전트 구조와 오픈아이의 쿼리 에너지 사용량 투명 공개.",
+          "ja": "Googleのオープンなマルチモデル企業エージェント構造と、OpenAIによるクエリエネルギー指標の透明な公開。",
+          "es": "La arquitectura de agentes empresariales multi-modelo de Google y la transparencia de OpenAI en métricas energéticas."
+        },
+        "criticized": {
+          "en": "Ongoing water and power consumption scales of massive cloud inference clusters.",
+          "ko": "거대 클라우드 추론 클러스터가 야기하는 누적 전력 및 용수 소모량 규모에 대한 우려.",
+          "ja": "巨大なクラウド推論クラスターがもたらす累積的な電力・水消費規模への懸念。",
+          "es": "La escala continua de consumo de agua y energía de los clústeres masivos de inferencia en la nube."
+        },
+        "bottomLine": {
+          "en": "As enterprise agents mature and energy metrics become transparent, hardware efficiency and local model deployment take center stage for sustainable AI.",
+          "ko": "기업용 에이전트가 성숙하고 에너지 지표가 투명해짐에 따라, 지속 가능한 AI를 위한 하드웨어 효율성과 로컬 모델 구동의 중요성이 커지고 있습니다.",
+          "ja": "企業エージェントが成熟しエネルギー指標が透明化するにつれ、持続可能なAIに向けたハードウェア効率とローカルモデル実行がますます重要になっています。",
+          "es": "A medida que los agentes empresariales maduran y las métricas energéticas se transparentan, la eficiencia del hardware y el despliegue local cobran protagonismo."
+        }
+      },
+      "shortsIdea": {
+        "en": "Quick 30-second breakdown showing how OpenAI's 0.33 Wh energy metric compares to turning on an incandescent bulb, and why local SLMs on your GPU save server grid strain.",
+        "ko": "오픈아이가 밝힌 쿼리당 0.33Wh 전력 소모량이 백열전구와 비교했을 때 어느 정도 수준인지, 그리고 로컬 GPU에서 SLM을 돌리는 것이 왜 친환경적인지 30초 만에 요약!",
+        "ja": "OpenAIが公表した1クエリあたり0.33Whの電力消費が白熱電球と比較してどの程度か、そしてローカルGPUでのSLM実行がなぜエコなのかを30秒で解説！",
+        "es": "Resumen rápido de 30 segundos sobre cómo se compara la métrica de 0.33 Wh de OpenAI y por qué ejecutar SLM locales en tu GPU alivia la red."
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Simon Willison (AI Builder)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-09-daily-ai-briefing",
       "issueNumber": 3,
