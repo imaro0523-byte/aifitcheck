@@ -449,6 +449,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     background: var(--panel); color: var(--muted); border: 1px solid var(--border);
   }
   .mode-btn.active { background: rgba(37,99,235,0.28); color: #fff; border-color: var(--blue-hi); }
+  .tier-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+  .tier-btn {
+    padding: 8px 6px; font-size: 11px; line-height: 1.3; border-radius: 10px;
+    background: #111c36; color: var(--muted); border: 1px solid #334155; text-align: center;
+  }
+  .tier-btn.active { background: rgba(16,185,129,0.22); color: #fff; border-color: var(--green); box-shadow: inset 0 0 0 1px rgba(16,185,129,0.45); }
 
   .alert {
     margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5;
@@ -500,13 +506,19 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
       <button id="tabVideos" class="tab active">🎥 검수 영상 (<span id="cntVideos">0</span>)</button>
       <button id="tabScripts" class="tab">📝 AI 대본 (<span id="cntScripts">0</span>)</button>
     </div>
-    <div id="motionTierWrap" style="display:none;margin-bottom:12px;padding:10px;border-radius:12px;background:#0a1326;border:1px solid var(--border);">
-      <div style="font-size:11px;font-weight:800;color:#93c5fd;margin-bottom:6px;">🎬 V5 모션 생성 등급 (캐시 시 재렌더 0원)</div>
-      <select id="selMotionTier" style="width:100%;padding:8px 10px;border-radius:9px;background:#111c36;color:#f8fafc;border:1px solid #334155;font-size:12px;font-weight:700;">
-        <option value="hybrid" selected>🔥 하이브리드 추천 (~540원 · 훅 4초 AI영상 + NB3 + 30fps모션)</option>
-        <option value="budget">⚡ 절약형 (~195원 · NB3 4장 + 6종카메라 + 30fps모션)</option>
-        <option value="full">👑 풀 모션 대작 (~1,550원 · 전장면 4개 AI 실사 GIF 루프)</option>
-      </select>
+    <div id="motionTierWrap" style="margin-bottom:12px;padding:10px;border-radius:12px;background:#0a1326;border:1px solid rgba(59,130,246,0.35);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:11px;font-weight:800;color:#93c5fd;">🎬 V5 모션 생성 등급</span>
+        <span style="font-size:10px;color:#6ee7b7;">재렌더 시 캐시 0원</span>
+      </div>
+      <div class="tier-row">
+        <button type="button" class="tier-btn" data-tier="budget">⚡ 절약형<br/><span style="font-size:10px;opacity:0.85;">~195원</span></button>
+        <button type="button" class="tier-btn active" data-tier="hybrid">🔥 하이브리드<br/><span style="font-size:10px;opacity:0.85;">~540원 ★추천</span></button>
+        <button type="button" class="tier-btn" data-tier="full">👑 풀 모션<br/><span style="font-size:10px;opacity:0.85;">~1,550원</span></button>
+      </div>
+      <div id="tierHint" style="margin-top:7px;font-size:11px;color:#cbd5e1;line-height:1.4;">
+        훅 4초 AI 실사 움직임 + 본론 3장면 NB3 + 30fps 게이지/파티클 (월 무료 크레딧 ~25편)
+      </div>
     </div>
     <div id="videoList" class="list"></div>
     <div id="scriptList" class="list" style="display:none;"></div>
@@ -571,8 +583,9 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
           <textarea id="inpComment" rows="3"></textarea>
         </div>
 
-        <div style="display:flex;gap:8px;justify-content:flex-end;">
-          <button id="btnSaveMeta" class="btn-ghost">💾 수정 내용만 저장</button>
+        <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;">
+          <button id="btnRerenderSelected" class="btn-blue" style="display:none;font-size:12px;padding:8px 12px;">🔁 선택한 모션 등급으로 이 영상 다시 생성</button>
+          <button id="btnSaveMeta" class="btn-ghost" style="margin-left:auto;">💾 수정 내용만 저장</button>
         </div>
 
         <div class="publish-box">
@@ -608,7 +621,21 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 let STATE = { auth: {}, videos: [], scripts: [] };
 let SELECTED = null;
 let MODE = "schedule";
+let MOTION_TIER = "hybrid";
 let JOB_TIMER = null;
+
+const TIER_HINTS = {
+  budget: "NB3 4장 + 6종 카메라 모션 + 30fps 파티클·게이지 (월 무료 크레딧 ~70편 · 데일리 빠른 뉴스용)",
+  hybrid: "훅 4초 AI 실사 움직임 + 본론 3장면 NB3 + 30fps 게이지/파티클 (월 무료 크레딧 ~25편 · 주력 추천)",
+  full: "4장면 전부 AI 실사 GIF 루프 + 30fps 게이지/파티클 (월 무료 크레딧 ~9편 · 주 1회 대형 이슈용)",
+};
+
+function setMotionTier(t) {
+  MOTION_TIER = t;
+  document.querySelectorAll(".tier-btn").forEach(b => b.classList.toggle("active", b.dataset.tier === t));
+  const hint = document.getElementById("tierHint");
+  if (hint) hint.textContent = TIER_HINTS[t] || "";
+}
 
 function defaultTomorrow1800Kst() {
   const d = new Date(Date.now() + 24 * 3600 * 1000);
@@ -730,6 +757,10 @@ function selectVideo(v, reloadVideo) {
   document.getElementById("inpComment").value = v.comment;
   updateTitleCounter();
 
+  const hasScript = STATE.scripts.some(s => s.id === v.stem);
+  const btnRe = document.getElementById("btnRerenderSelected");
+  if (btnRe) btnRe.style.display = hasScript ? "inline-flex" : "none";
+
   const hBox = document.getElementById("historyBox");
   if (v.latestUpload) {
     const u = v.latestUpload;
@@ -843,11 +874,10 @@ async function publishSelected() {
 }
 
 async function triggerRender(scriptId) {
-  const motionTier = document.getElementById("selMotionTier")?.value || "hybrid";
   const res = await fetch("/api/render-one", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ scriptId, motionTier }),
+    body: JSON.stringify({ scriptId, motionTier: MOTION_TIER }),
   });
   const data = await res.json();
   if (!data.ok) {
@@ -890,6 +920,10 @@ function pollJob(jobId) {
 
 document.getElementById("inpTitle").addEventListener("input", updateTitleCounter);
 document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.querySelectorAll(".tier-btn").forEach(b => b.addEventListener("click", () => setMotionTier(b.dataset.tier)));
+document.getElementById("btnRerenderSelected").addEventListener("click", () => {
+  if (SELECTED) triggerRender(SELECTED.stem);
+});
 document.getElementById("btnSaveMeta").addEventListener("click", saveMeta);
 document.getElementById("btnPublish").addEventListener("click", publishSelected);
 document.getElementById("btnReload").addEventListener("click", () => fetchState(false));
@@ -906,14 +940,12 @@ document.getElementById("tabVideos").addEventListener("click", () => {
   document.getElementById("tabScripts").classList.remove("active");
   document.getElementById("videoList").style.display = "flex";
   document.getElementById("scriptList").style.display = "none";
-  document.getElementById("motionTierWrap").style.display = "none";
 });
 document.getElementById("tabScripts").addEventListener("click", () => {
   document.getElementById("tabScripts").classList.add("active");
   document.getElementById("tabVideos").classList.remove("active");
   document.getElementById("scriptList").style.display = "flex";
   document.getElementById("videoList").style.display = "none";
-  document.getElementById("motionTierWrap").style.display = "block";
 });
 
 document.getElementById("inpSchedule").value = defaultTomorrow1800Kst();
