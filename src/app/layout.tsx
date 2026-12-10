@@ -6,6 +6,7 @@ import {
   GOOGLE_SITE_VERIFICATION,
   GOOGLE_SITE_VERIFICATION_LEGACY,
   NAVER_SITE_VERIFICATION,
+  NAVER_SITE_VERIFICATION_LEGACY,
   SITE_NAME,
   SITE_URL,
 } from '@/lib/site-config';
@@ -17,9 +18,11 @@ const inter = Inter({
   variable: '--font-inter',
 });
 
-const verificationOther: Record<string, string> = {};
+const verificationOther: Record<string, string | string[]> = {};
 if (NAVER_SITE_VERIFICATION) {
-  verificationOther['naver-site-verification'] = NAVER_SITE_VERIFICATION;
+  verificationOther['naver-site-verification'] = Array.from(
+    new Set([NAVER_SITE_VERIFICATION, NAVER_SITE_VERIFICATION_LEGACY].filter(Boolean))
+  );
 }
 if (BING_SITE_VERIFICATION) {
   verificationOther['msvalidate.01'] = BING_SITE_VERIFICATION;

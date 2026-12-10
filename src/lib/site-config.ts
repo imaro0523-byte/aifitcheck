@@ -21,6 +21,10 @@ export const GOOGLE_SITE_VERIFICATION_LEGACY =
 
 export const NAVER_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_NAVER_SITE_VERIFICATION ||
+  '83d9974ee3cbe3645226307759ed64f1e59de867';
+
+/** Legacy .pages.dev Naver verification token kept so existing Search Advisor property stays verified */
+export const NAVER_SITE_VERIFICATION_LEGACY =
   '5b752f291b88df0c761e2540569afb70f370b210';
 
 /** Bing Webmaster Tools verification (also indexes global Yahoo! Search) */
