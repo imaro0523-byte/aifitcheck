@@ -152,7 +152,7 @@ def list_script_queue(rendered_stems: set[str]) -> list[dict]:
         pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
     except Exception:
         return []
-    items = pack.get("items") if isinstance(pack, dict) else (pack if isinstance(pack, list) else [])
+    items = (pack.get("scripts") or pack.get("items") or []) if isinstance(pack, dict) else (pack if isinstance(pack, list) else [])
     queue: list[dict] = []
     for it in items:
         sid = str(it.get("id", "")).strip()
@@ -163,8 +163,8 @@ def list_script_queue(rendered_stems: set[str]) -> list[dict]:
                 "id": sid,
                 "lang": it.get("lang", "ko"),
                 "title": it.get("title", sid),
-                "category": it.get("category", "shorts"),
-                "targetDurationSec": it.get("targetDurationSec", 32),
+                "category": it.get("archetype") or it.get("category") or "shorts",
+                "targetDurationSec": it.get("durationSec") or it.get("targetDurationSec") or 32,
                 "hook": it.get("hook", ""),
                 "isRendered": sid in rendered_stems,
                 "mp4Filename": f"{sid}.mp4",
@@ -968,18 +968,21 @@ class StudioHandler(BaseHTTPRequestHandler):
             return
 
         if path == "/api/state":
-            verify = qs.get("verify", ["0"])[0] == "1"
-            history = load_upload_history()
-            videos = list_rendered_videos(history)
-            scripts = list_script_queue({v["stem"] for v in videos})
-            self._send_json(
-                {
-                    "ok": True,
-                    "auth": get_auth_status(verify_live=verify),
-                    "videos": videos,
-                    "scripts": scripts,
-                }
-            )
+            try:
+                verify = qs.get("verify", ["0"])[0] == "1"
+                history = load_upload_history()
+                videos = list_rendered_videos(history)
+                scripts = list_script_queue({v["stem"] for v in videos})
+                self._send_json(
+                    {
+                        "ok": True,
+                        "auth": get_auth_status(verify_live=verify),
+                        "videos": videos,
+                        "scripts": scripts,
+                    }
+                )
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
         if path.startswith("/api/jobs/"):
