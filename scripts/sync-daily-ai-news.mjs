@@ -451,6 +451,7 @@ Write Issue #${issueNumber} (${dateStr}) of our Daily AI Briefing newsletter bas
 
 STRICT COPYRIGHT & QUALITY RULES:
 - Write 100% ORIGINAL, fresh editorial prose in Korean (ko), English (en), Japanese (ja), and Spanish (es).
+- In Korean text, keep standard official brand spellings: "OpenAI" (or "오픈AI", NEVER "오프나이"/"오픈아이"), "Claude" ("클로드"), "Gemini" ("제미나이"), "Anthropic" ("앤트로픽"), "DeepSeek" ("딥시크"), "Hugging Face" ("허깅페이스").
 - NEVER copy-paste or translate any source article or YouTube script verbatim.
 - Pick the 3 to 4 most practical, high-impact stories from today's feed (prioritize official AI lab launches, X/Bluesky AI expert takes, Local AI & Open-Weight models, GPU/Mac/Phone hardware, Coding Agents, and Cloud AI value).
 - For every story, include:

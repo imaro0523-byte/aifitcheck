@@ -13,7 +13,7 @@
       },
       "title": {
         "en": "Google Enters Enterprise Agents, Kimi K3.1 Pro Shocks Cyber Ranges, and OpenAI Real-World Energy Data Released",
-        "ko": "구글 기업용 에이전트 출시, 사이버 공방서 두각 나타낸 Kimi K3.1 Pro, 그리고 오프나이 실제 에너지 데이터 공개",
+        "ko": "구글 기업용 에이전트 출시, 사이버 공방서 두각 나타낸 Kimi K3.1 Pro, 그리고 OpenAI 실제 에너지 데이터 공개",
         "ja": "Googleのエンタープライズエージェント参入、サイバー攻防で躍進するKimi K3.1 Pro、OpenAIの現実的エネルギーデータ公開",
         "es": "Google entra en agentes empresariales, Kimi K3.1 Pro brilla en ciberseguridad y OpenAI publica datos reales de energía"
       },
@@ -32,7 +32,7 @@
         "ko": [
           "구글이 앤트로픽·오픈AI 모델까지 연동 가능한 기업용 AI 에이전트를 공식 출시했습니다.",
           "Kimi K3.1 Pro가 모의 기업망 공격 평가에서 Claude Mythos 5와 대등한 보안 성능을 입증했습니다.",
-          "오픈아이가 실제 쿼리당 전력 및 물 사용량 수치를 공식 공개하며 AI 친환경성 논쟁에 구체적 기준을 제시했습니다."
+          "OpenAI가 실제 쿼리당 전력 및 물 사용량 수치를 공식 공개하며 AI 친환경성 논쟁에 구체적 기준을 제시했습니다."
         ],
         "ja": [
           "GoogleがAnthropicやOpenAIモデルを統合可能な企業向けAIエージェントを本格展開しました。",
@@ -113,13 +113,13 @@
           "category": "cloud-ai",
           "headline": {
             "en": "OpenAI Publishes Empirical Data on Actual Query-Level Water and Energy Consumption",
-            "ko": "실제 쿼리 기준 전력 및 물 사용량 수치 공식 공개한 오픈아이",
+            "ko": "실제 쿼리 기준 전력 및 물 사용량 수치 공식 공개한 OpenAI",
             "ja": "実際のクエリ単位の水・エネルギー消費に関する実証データを公開したOpenAI",
             "es": "OpenAI publica datos empíricos sobre el consumo real de agua y energía por consulta"
           },
           "summary": {
             "en": "OpenAI has released detailed research quantifying the exact environmental footprint of typical AI queries, noting a median query consuming roughly 0.33 Wh of electricity, providing transparent baseline data for climate impact discussions.",
-            "ko": "오픈아이가 일반적인 AI 쿼리의 구체적인 환경적 발자국을 정량화한 연구를 발표했습니다. 중간값 기준 쿼리당 약 0.33Wh의 전력이 소모되는 것으로 밝혀지며 기후 영향 논의에 투명한 기준을 제공했습니다.",
+            "ko": "OpenAI가 일반적인 AI 쿼리의 구체적인 환경적 발자국을 정량화한 연구를 발표했습니다. 중간값 기준 쿼리당 약 0.33Wh의 전력이 소모되는 것으로 밝혀지며 기후 영향 논의에 투명한 기준을 제공했습니다.",
             "ja": "OpenAIは、一般的なAIクエリの環境負荷を定量化した詳細な調査を公開し、中央値のクエリで約0.33Whの電力が消費されることを示し、気候変動に関する議論に透明性をもたらしました。",
             "es": "OpenAI ha publicado una investigación detallada que cuantifica la huella ambiental exacta de las consultas típicas de IA, con un consumo medio de 0.33 Wh por consulta."
           },
@@ -148,7 +148,7 @@
         },
         "praised": {
           "en": "Google's open multi-model enterprise agent architecture and OpenAI's transparency on query energy metrics.",
-          "ko": "구글의 개방형 멀티모델 기업용 에이전트 구조와 오픈아이의 쿼리 에너지 사용량 투명 공개.",
+          "ko": "구글의 개방형 멀티모델 기업용 에이전트 구조와 OpenAI의 쿼리 에너지 사용량 투명 공개.",
           "ja": "Googleのオープンなマルチモデル企業エージェント構造と、OpenAIによるクエリエネルギー指標の透明な公開。",
           "es": "La arquitectura de agentes empresariales multi-modelo de Google y la transparencia de OpenAI en métricas energéticas."
         },
@@ -167,7 +167,7 @@
       },
       "shortsIdea": {
         "en": "Quick 30-second breakdown showing how OpenAI's 0.33 Wh energy metric compares to turning on an incandescent bulb, and why local SLMs on your GPU save server grid strain.",
-        "ko": "오픈아이가 밝힌 쿼리당 0.33Wh 전력 소모량이 백열전구와 비교했을 때 어느 정도 수준인지, 그리고 로컬 GPU에서 SLM을 돌리는 것이 왜 친환경적인지 30초 만에 요약!",
+        "ko": "OpenAI가 밝힌 쿼리당 0.33Wh 전력 소모량이 백열전구와 비교했을 때 어느 정도 수준인지, 그리고 로컬 GPU에서 SLM을 돌리는 것이 왜 친환경적인지 30초 만에 요약!",
         "ja": "OpenAIが公表した1クエリあたり0.33Whの電力消費が白熱電球と比較してどの程度か、そしてローカルGPUでのSLM実行がなぜエコなのかを30秒で解説！",
         "es": "Resumen rápido de 30 segundos sobre cómo se compara la métrica de 0.33 Wh de OpenAI y por qué ejecutar SLM locales en tu GPU alivia la red."
       },
