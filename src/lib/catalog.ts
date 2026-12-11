@@ -6,6 +6,7 @@ import type {
   GuideArticle,
   LocalModelSpec,
   RankingsCatalog,
+  TrendsCatalog,
 } from '@/types/schema';
 import rawDevices from '@/data/devices.json';
 import rawModels from '@/data/local-models.json';
@@ -13,6 +14,7 @@ import rawCloudAi from '@/data/cloud-ai.json';
 import rawGuides from '@/data/guides.json';
 import rawRankings from '@/data/rankings.json';
 import rawNews from '@/data/news.json';
+import rawTrends from '@/data/trends.json';
 
 export const DEVICES: DeviceSpec[] = rawDevices as DeviceSpec[];
 export const LOCAL_MODELS: LocalModelSpec[] = rawModels as LocalModelSpec[];
@@ -21,6 +23,7 @@ export const GUIDES: GuideArticle[] = rawGuides as GuideArticle[];
 export const RANKINGS: RankingsCatalog = rawRankings as RankingsCatalog;
 export const DAILY_NEWS: DailyNewsCatalog = rawNews as DailyNewsCatalog;
 export const NEWS_ISSUES: DailyNewsIssue[] = DAILY_NEWS.issues;
+export const TRENDS_CATALOG: TrendsCatalog = rawTrends as TrendsCatalog;
 
 export function getDeviceBySlug(slug: string): DeviceSpec | undefined {
   return DEVICES.find((d) => d.slug === slug);

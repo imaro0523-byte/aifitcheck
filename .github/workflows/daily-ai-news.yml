@@ -51,7 +51,9 @@ jobs:
             const fs = require("fs");
             const data = JSON.parse(fs.readFileSync("src/data/news.json", "utf8"));
             if (!Array.isArray(data.issues) || data.issues.length === 0) throw new Error("Empty issues");
-            console.log("Valid news.json issues:", data.issues.length);
+            const trends = JSON.parse(fs.readFileSync("src/data/trends.json", "utf8"));
+            if (!Array.isArray(trends.playbooks) || trends.playbooks.length === 0) throw new Error("Empty trends");
+            console.log("Valid news.json issues:", data.issues.length, "trends pulse:", (trends.livePulse || []).length);
           '
           node scripts/generate-rss.mjs
           npx tsc --noEmit
@@ -65,6 +67,7 @@ jobs:
           delete-branch: true
           add-paths: |
             src/data/news.json
+            src/data/trends.json
             public/rss.xml
           commit-message: 'chore(news): publish daily AI briefing issue'
           title: 'chore(news): Daily AI Briefing & Community Digest'

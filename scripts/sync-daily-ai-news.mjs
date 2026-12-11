@@ -26,6 +26,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const NEWS_PATH = path.resolve(ROOT, 'src/data/news.json');
+const TRENDS_PATH = path.resolve(ROOT, 'src/data/trends.json');
 const DEVICES_PATH = path.resolve(ROOT, 'src/data/devices.json');
 const MODELS_PATH = path.resolve(ROOT, 'src/data/local-models.json');
 const REPORT_PATH = path.resolve(ROOT, 'daily-news-report.md');
@@ -44,6 +45,7 @@ const MAX_STORED_ISSUES = 180;
 const ARGS = new Set(process.argv.slice(2));
 const DRY_RUN = ARGS.has('--dry-run');
 const FORCE = ARGS.has('--force');
+const TRENDS_ONLY = ARGS.has('--trends-only');
 
 /* --------------------------------------------------------------------------
    Load local gitignored .env files (when running locally outside GitHub Actions)
@@ -678,16 +680,169 @@ function validateAndSanitizeIssue(issue, validDeviceSlugs, validModelSlugs) {
 }
 
 /* --------------------------------------------------------------------------
+   Daily Live Trends Pulse Sync (`src/data/trends.json` -> livePulse)
+   -------------------------------------------------------------------------- */
+function splitNewsTitleAndSource(rawTitle, fallbackSource) {
+  const idx = rawTitle.lastIndexOf(' - ');
+  if (idx > 12 && idx < rawTitle.length - 3) {
+    return {
+      title: rawTitle.slice(0, idx).trim(),
+      source: rawTitle.slice(idx + 3).trim() || fallbackSource,
+    };
+  }
+  return { title: rawTitle.trim(), source: fallbackSource };
+}
+
+function toIsoDate(dateText, fallbackDate) {
+  const ts = Date.parse(dateText || '');
+  if (Number.isNaN(ts)) return fallbackDate;
+  return new Date(ts + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+}
+
+async function syncTrendsLivePulse(dateStr) {
+  if (!fs.existsSync(TRENDS_PATH)) return 0;
+  const trendsCatalog = JSON.parse(fs.readFileSync(TRENDS_PATH, 'utf8'));
+
+  const feeds = [
+    {
+      category: 'vibe-coding-games',
+      lang: 'ko',
+      fallbackSource: 'Google News KR',
+      url: 'https://news.google.com/rss/search?q=%22%EB%B0%94%EC%9D%B4%EB%B8%8C+%EC%BD%94%EB%94%A9%22+OR+%22AI+%EA%B2%8C%EC%9E%84+%EB%A7%8C%EB%93%A4%EA%B8%B0%22+OR+%22AI+%EA%B2%8C%EC%9E%84+%EA%B0%9C%EB%B0%9C%22&hl=ko&gl=KR&ceid=KR:ko',
+    },
+    {
+      category: 'ai-side-hustle',
+      lang: 'ko',
+      fallbackSource: 'Google News KR',
+      url: 'https://news.google.com/rss/search?q=%22AI+%EB%B6%80%EC%97%85%22+OR+%22AI+%EC%9C%A0%ED%8A%9C%EB%B8%8C+%EC%9E%90%EB%8F%99%ED%99%94%22+OR+%221%EC%9D%B8+AI+%EC%88%98%EC%9D%B5%22&hl=ko&gl=KR&ceid=KR:ko',
+    },
+    {
+      category: 'free-courses',
+      lang: 'ko',
+      fallbackSource: 'Google News KR',
+      url: 'https://news.google.com/rss/search?q=%22AI+%EB%AC%B4%EB%A3%8C+%EA%B0%95%EC%9D%98%22+OR+%22AI+%EA%B5%90%EC%9C%A1+%EB%AC%B4%EB%A3%8C%22&hl=ko&gl=KR&ceid=KR:ko',
+    },
+    {
+      category: 'ai-tips',
+      lang: 'ko',
+      fallbackSource: 'Google News KR',
+      url: 'https://news.google.com/rss/search?q=%22AI+%ED%99%9C%EC%9A%A9+%ED%8C%81%22+OR+%22%ED%94%84%EB%A1%AC%ED%94%84%ED%8A%B8+%ED%99%9C%EC%9A%A9%EB%B2%95%22+OR+%22%EB%A7%A5%EB%AF%B8%EB%8B%88+%EB%A1%9C%EC%BB%AC+AI%22&hl=ko&gl=KR&ceid=KR:ko',
+    },
+    {
+      category: 'vibe-coding-games',
+      lang: 'en',
+      fallbackSource: 'Google News Global',
+      url: 'https://news.google.com/rss/search?q=%22vibe+coding%22+game+OR+%22AI+game+development%22&hl=en-US&gl=US&ceid=US:en',
+    },
+    {
+      category: 'ai-side-hustle',
+      lang: 'en',
+      fallbackSource: 'Google News Global',
+      url: 'https://news.google.com/rss/search?q=%22AI+side+hustle%22+OR+%22solo+developer+AI+workflow%22&hl=en-US&gl=US&ceid=US:en',
+    },
+    {
+      category: 'free-courses',
+      lang: 'en',
+      fallbackSource: 'Google News Global',
+      url: 'https://news.google.com/rss/search?q=%22free+AI+course%22+OR+%22DeepLearning.AI%22+course&hl=en-US&gl=US&ceid=US:en',
+    },
+    {
+      category: 'ai-tips',
+      lang: 'en',
+      fallbackSource: 'Google News Global',
+      url: 'https://news.google.com/rss/search?q=%22DGX+Spark%22+OR+%22Mac+mini+local+AI%22+OR+%22AI+productivity+tips%22&hl=en-US&gl=US&ceid=US:en',
+    },
+  ];
+
+  const results = await Promise.all(feeds.map((f) => fetchWithTimeout(f.url, {}, 12000)));
+  const seen = new Set();
+  const keptTokens = [];
+  const collected = [];
+
+  const tokenize = (text) =>
+    new Set(
+      String(text || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9가-힣\s]+/g, ' ')
+        .split(/\s+/)
+        .filter((w) => w.length >= 2 && !['ai', 'the', 'for', 'and', 'with', 'how', 'your', '활용', '활용팁'].includes(w)),
+    );
+
+  const isTooSimilar = (tokens) => {
+    for (const prev of keptTokens) {
+      let overlap = 0;
+      for (const t of tokens) {
+        if (prev.has(t)) overlap += 1;
+      }
+      if (overlap >= 3) return true;
+    }
+    return false;
+  };
+
+  feeds.forEach((feed, idx) => {
+    const res = results[idx];
+    if (!res.ok) return;
+    const items = parseRssOrAtom(res.text, 8, { maxAgeDays: 45 });
+    let addedForFeed = 0;
+    for (const it of items) {
+      const { title, source } = splitNewsTitleAndSource(it.title, feed.fallbackSource);
+      const norm = title.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '');
+      const tokens = tokenize(title);
+      if (norm.length < 8 || seen.has(norm) || isTooSimilar(tokens)) continue;
+      seen.add(norm);
+      keptTokens.push(tokens);
+      collected.push({
+        id: `pulse-${feed.lang}-${feed.category}-${collected.length + 1}`,
+        category: feed.category,
+        lang: feed.lang,
+        title,
+        source,
+        url: it.url,
+        publishedAt: toIsoDate(it.published, dateStr),
+      });
+      addedForFeed += 1;
+      if (addedForFeed >= 3) break;
+    }
+  });
+
+  if (collected.length === 0) {
+    console.warn('[daily-trends] No live trend items fetched; keeping existing livePulse.');
+    return 0;
+  }
+
+  collected.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+  const trimmed = collected.slice(0, 18);
+
+  if (DRY_RUN) {
+    console.log(`[daily-trends] --dry-run: fetched ${trimmed.length} live trend pulse items.`);
+    return trimmed.length;
+  }
+
+  trendsCatalog.lastSynced = dateStr;
+  trendsCatalog.livePulse = trimmed;
+  fs.writeFileSync(TRENDS_PATH, JSON.stringify(trendsCatalog, null, 2) + '\n', 'utf8');
+  console.log(`[daily-trends] Updated ${TRENDS_PATH} with ${trimmed.length} live trend pulse items.`);
+  return trimmed.length;
+}
+
+/* --------------------------------------------------------------------------
    Main
    -------------------------------------------------------------------------- */
 async function main() {
+  const dateStr = getKstDateString();
+
+  if (TRENDS_ONLY) {
+    console.log(`[daily-trends] Refreshing AI Trends Live Pulse for ${dateStr}...`);
+    await syncTrendsLivePulse(dateStr);
+    return;
+  }
+
   const catalog = JSON.parse(fs.readFileSync(NEWS_PATH, 'utf8'));
   const devices = JSON.parse(fs.readFileSync(DEVICES_PATH, 'utf8'));
   const models = JSON.parse(fs.readFileSync(MODELS_PATH, 'utf8'));
   const validDeviceSlugs = new Set(devices.map((d) => d.slug));
   const validModelSlugs = new Set(models.map((m) => m.slug));
 
-  const dateStr = getKstDateString();
   const existingIdx = (catalog.issues || []).findIndex((i) => i.date === dateStr);
   if (existingIdx !== -1 && !FORCE && !DRY_RUN) {
     console.log(`[daily-news] Issue for ${dateStr} already exists (${catalog.issues[existingIdx].slug}). Skipping.`);
@@ -746,6 +901,9 @@ async function main() {
   catalog.issues = [issue, ...remaining].slice(0, MAX_STORED_ISSUES);
 
   fs.writeFileSync(NEWS_PATH, JSON.stringify(catalog, null, 2) + '\n', 'utf8');
+  await syncTrendsLivePulse(dateStr).catch((err) => {
+    console.warn(`[daily-trends] Non-fatal sync error: ${err.message}`);
+  });
 
   const reportLines = [
     `# Daily AI Briefing Sync Report (${dateStr})`,

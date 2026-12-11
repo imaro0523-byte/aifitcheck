@@ -1,0 +1,687 @@
+{
+  "lastSynced": "2026-12-11",
+  "playbooks": [
+    {
+      "id": "vibe-coding-1hr-web-game",
+      "category": "vibe-coding-games",
+      "badge": {
+        "en": "HOT TREND · VIBE CODING",
+        "ko": "핫트렌드 · 바이브 코딩 게임",
+        "ja": "注目 · バイブコーディング",
+        "es": "TENDENCIA · VIBE CODING"
+      },
+      "title": {
+        "en": "Build a Playable Web & Mobile Game in 1 Hour Without Knowing Code",
+        "ko": "코딩 몰라도 1시간 만에 플레이 가능한 웹·모바일 게임 만들기 공식",
+        "ja": "プログラミング未経験でも1時間で遊べるWeb・スマホゲームを作る手順",
+        "es": "Crea un juego web y móvil jugable en 1 hora sin saber programar"
+      },
+      "summary": {
+        "en": "Over half of Vibe Coding builders in 2026 are non-developers shipping playable HTML5 Canvas, Phaser, and Three.js mini-games directly to Cloudflare Pages using AI coding assistants.",
+        "ko": "2026년 바이브 코딩 사용자의 절반 이상은 비전공자입니다. Claude·Cursor·Gemini 같은 AI에게 규칙과 조작감을 지시해 HTML5 Canvas·Phaser·Three.js 미니게임을 만들고 Cloudflare Pages에 0원으로 배포하는 실전 공식입니다.",
+        "ja": "2026年のバイブコーディング利用者の半数以上は非エンジニアです。AIにルールと操作感を指示してHTML5/Phaser/Three.jsゲームを作り、無料で公開する実践フローです。",
+        "es": "Más de la mitad de quienes hacen Vibe Coding en 2026 no son programadores: crean minijuegos HTML5, Phaser o Three.js con IA y los publican gratis en Cloudflare Pages."
+      },
+      "costLabel": {
+        "en": "$0 Free Tier Possible",
+        "ko": "0원 무료 시작 가능",
+        "ja": "0円スタート可能",
+        "es": "Inicio gratis ($0)"
+      },
+      "difficulty": "beginner",
+      "actionSteps": {
+        "en": [
+          "Write a 5-line Game Spec first: genre, 1-button mobile + desktop controls, win/lose rule, and score loop (never start with 'make a cool game').",
+          "Ask Claude, ChatGPT, or Cursor to output a playable single-page HTML5 Canvas or Phaser.js prototype and test it immediately in your browser.",
+          "Iterate one feel upgrade per prompt: hit-stop sound effects (Web Audio API), difficulty curve, high-score localStorage, and mobile touch buttons.",
+          "Deploy the static folder free on Cloudflare Pages or GitHub Pages and share a playable link immediately."
+        ],
+        "ko": [
+          "‘재밌는 게임 만들어줘’ 대신 5줄 기획서(장르·모바일 터치/키보드 조작·승패 규칙·점수 루프)부터 적습니다.",
+          "Claude·ChatGPT·Cursor에 단일 HTML5 Canvas 또는 Phaser.js 프로토타입을 요청해 브라우저에서 바로 실행합니다.",
+          "한 번에 하나씩만 개선 지시: 타격음(Web Audio API 0원 효과음) → 난이도 곡선 → 최고점 저장 → 모바일 터치 최적화.",
+          "완성된 정적 폴더를 Cloudflare Pages나 GitHub Pages에 0원으로 올려 링크 하나로 바로 배포합니다."
+        ],
+        "ja": [
+          "最初に5行の企画書（ジャンル・操作・勝敗・スコア）を明確に書きます。",
+          "AIにHTML5 CanvasやPhaser.jsの試作品を出力させ、すぐブラウザで動作確認します。",
+          "効果音・難易度カーブ・スマホ操作を1プロンプト1改善で仕上げます。",
+          "Cloudflare PagesやGitHub Pagesに無料で静的公開します。"
+        ],
+        "es": [
+          "Redacta primero una ficha de 5 líneas: género, controles móvil/PC, regla de victoria y bucle de puntuación.",
+          "Pide a la IA un prototipo jugable en HTML5 Canvas o Phaser.js y pruébalo al instante en el navegador.",
+          "Mejora un detalle por turno: efectos de sonido Web Audio, curva de dificultad y botones táctiles.",
+          "Publica la carpeta estática gratis en Cloudflare Pages o GitHub Pages."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: AI writes 90% of the code in 10 minutes, but fun factor, level balance, and bug cleanup still depend on your direction. Keep your first game tiny (30-second arcade loop) instead of building an MMORPG.",
+        "ko": "현실 점검: 코드는 10분 만에 나오지만 ‘재미 밸런스·조작감·버그 정리’는 결국 기획자(나)의 몫입니다. 첫 게임은 RPG가 아니라 30초 아케이드 루프로 작게 완성해야 끝까지 배포할 수 있습니다.",
+        "ja": "現実チェック：コードは10分で書けますが、面白さの調整とバグ修正は人間のディレクション次第。最初の1作は30秒で遊べるミニゲームに絞りましょう。",
+        "es": "Realidad: la IA escribe el código en minutos, pero la diversión y el balanceo dependen de tu dirección. Empieza con un bucle arcade de 30 segundos, no con un RPG gigante."
+      },
+      "officialLinks": [
+        {
+          "label": "Phaser Official",
+          "url": "https://phaser.io/"
+        },
+        {
+          "label": "Three.js Official",
+          "url": "https://threejs.org/"
+        },
+        {
+          "label": "Cursor Official",
+          "url": "https://www.cursor.com/"
+        },
+        {
+          "label": "Cloudflare Pages",
+          "url": "https://pages.cloudflare.com/"
+        }
+      ],
+      "relatedInternalPath": "/rankings/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "indie-game-assets-godot-local",
+      "category": "vibe-coding-games",
+      "badge": {
+        "en": "INDIE GAME DEV · FREE ENGINE",
+        "ko": "인디 게임 · 무료 엔진 + 로컬 AI",
+        "ja": "インディー開発 · 無料エンジン",
+        "es": "INDIE · MOTOR GRATUITO"
+      },
+      "title": {
+        "en": "Solo Indie Game Stack: Godot 4 + Local AI Sprites, Shaders & SFX",
+        "ko": "1인 인디 게임 제작 풀스택: Godot 4 + 로컬 AI 그래픽·셰이더·음향 조합",
+        "ja": "個人インディー開発スタック：Godot 4＋ローカルAI素材・シェーダー生成",
+        "es": "Stack indie en solitario: Godot 4 + sprites, shaders y SFX con IA local"
+      },
+      "summary": {
+        "en": "Pair the 100% open-source Godot Engine with local image/audio generation (FLUX / SDXL / Kokoro) and AI GDScript co-pilots so you keep 100% copyright & revenue without engine royalties.",
+        "ko": "로열티 0% 오픈소스 Godot 엔진과 로컬 이미지 생성(FLUX·SDXL)·AI 코딩을 결합하면 외주비 없이 1인 인디 게임 프로토타입을 완성하고 수익을 100% 가져갈 수 있습니다.",
+        "ja": "ロイヤリティ無料のGodot Engineとローカル画像生成・AIコーディングを組み合わせ、個人でインディーゲームのプロトタイプを制作する構成です。",
+        "es": "Combina Godot Engine (100% open-source sin regalías) con generación local de assets e IA para GDScript."
+      },
+      "costLabel": {
+        "en": "100% Open-Source ($0 Royalties)",
+        "ko": "로열티 0% · 완전 무료 엔진",
+        "ja": "ロイヤリティ0%・完全無料",
+        "es": "Open-Source · 0% regalías"
+      },
+      "difficulty": "intermediate",
+      "actionSteps": {
+        "en": [
+          "Install Godot 4 (lightweight ~100MB) and let an AI coding assistant generate clean GDScript scenes & collision logic.",
+          "Check your GPU in AISpecLab: with 12GB+ VRAM you can generate consistent 2D textures/backgrounds locally via FLUX or SDXL.",
+          "Use Blender for free 3D low-poly tweaks and Hugging Face Spaces for quick audio/voice prototyping."
+        ],
+        "ko": [
+          "가벼운 무료 엔진 Godot 4를 설치하고, AI 코딩 모델에게 GDScript 씬 구조·충돌 판정 코드를 맡깁니다.",
+          "내 PC에 12GB 이상 VRAM이 있다면 로컬 FLUX·SDXL로 일관된 2D 배경과 아이콘 초안을 무제한 생성하세요.",
+          "3D 로우폴리는 무료 Blender로 다듬고, 효과음·음성은 로컬 TTS나 오픈소스 툴로 빠르게 프로토타이핑합니다."
+        ],
+        "ja": [
+          "軽量なGodot 4を導入し、GDScriptのシーン設計と当たり判定をAIと協働で実装します。",
+          "12GB以上のVRAMがあればローカルFLUX/SDXLで2D背景やアイコンを無制限に試作できます。",
+          "3D調整には無料Blender、音声試作にはローカルTTSを活用します。"
+        ],
+        "es": [
+          "Instala Godot 4 (~100MB) y apoya tu lógica GDScript con asistentes de código IA.",
+          "Si tienes 12GB+ de VRAM, genera fondos y texturas 2D de forma local con FLUX o SDXL.",
+          "Usa Blender gratis para retoques 3D y modelos locales para voces y efectos."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Steam requires clear disclosure of AI-generated assets. Keep AI for prototyping, coding helpers, and background concepts, while manually polishing core characters & UI for commercial release.",
+        "ko": "현실 점검: 스팀(Steam) 등 스토어 출시 시 AI 생성 에셋 사용 여부를 투명하게 고지해야 합니다. 프로토타입·코드·배경 초안에 AI를 쓰되, 핵심 캐릭터와 UI는 직접 리터칭해야 완성도와 신뢰도가 살아납니다.",
+        "ja": "現実チェック：Steam販売時はAI生成アセットの開示が必要です。試作とコード補助にAIを活用し、主力キャラクターやUIは丁寧に手直ししましょう。",
+        "es": "Realidad: Steam exige declarar el uso de assets generados con IA. Úsala para prototipos y código, y pule manualmente personajes y UI."
+      },
+      "officialLinks": [
+        {
+          "label": "Godot Engine",
+          "url": "https://godotengine.org/"
+        },
+        {
+          "label": "Blender Official",
+          "url": "https://www.blender.org/"
+        },
+        {
+          "label": "Hugging Face Spaces",
+          "url": "https://huggingface.co/spaces"
+        }
+      ],
+      "relatedInternalPath": "/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "ai-side-hustle-youtube-reality-check",
+      "category": "ai-side-hustle",
+      "badge": {
+        "en": "REALITY CHECK · SIDE HUSTLE",
+        "ko": "현실 점검 · AI 부업 유튜브",
+        "ja": "現実チェック · AI副業",
+        "es": "REALIDAD · INGRESOS CON IA"
+      },
+      "title": {
+        "en": "'Make $5K/mo with AI Automation' YouTube Hype vs What Actually Pays in 2026",
+        "ko": "‘AI 부업 월 500만 원’ 유튜브 과장 vs 2026년 진짜 수익 나는 구조 해부",
+        "ja": "「AI副業で月50万円」YouTube動画の誇張 vs 2026年に本当に稼げる仕組み",
+        "es": "El mito de 'gana $5,000/mes con IA' en YouTube vs lo que realmente funciona en 2026"
+      },
+      "summary": {
+        "en": "AI side-hustle YouTube channels are exploding in 2026 — often selling overpriced courses on mass-producing generic Shorts or blogs. Here is why YouTube's inauthentic-content policy wipes out pure AI slop, and what real solo pipelines survive.",
+        "ko": "AI 부업·쇼츠 자동화 유튜브가 급증하며 수십만~수백만 원대 유료 강의도 쏟아지고 있습니다. 단순 복붙 AI 영상이 왜 수익 창출에서 탈락하는지, 그리고 실제로 살아남는 1인 AI 수익화 공식을 솔직하게 비교합니다.",
+        "ja": "AI副業や自動化ショート動画の解説チャンネルが急増していますが、量産系AI動画は収益化停止リスクが高いのが現実。実際に生き残る個人AIパイプラインを整理します。",
+        "es": "Los canales de 'negocios automáticos con IA' explotan en YouTube, pero el contenido repetitivo sin valor humano es desmonetizado. Esto es lo que sí funciona."
+      },
+      "costLabel": {
+        "en": "Avoid $500+ Hype Courses",
+        "ko": "고액 유료 강의 주의 · 무료 검증",
+        "ja": "高額情報商材に注意",
+        "es": "Evita cursos inflados"
+      },
+      "difficulty": "all",
+      "actionSteps": {
+        "en": [
+          "Skip 100% auto-cloned AI slideshow channels: YouTube explicitly demonetizes repetitive, template-only 'inauthentic content'.",
+          "Build a real asset first (a niche calculator, tool site, mini-game, or verified review newsletter) and use AI Shorts strictly as a discovery funnel with human fact-checking.",
+          "Keep fixed overhead near $0 using free tiers (Cloudflare Pages, GitHub Actions, local Ollama/LM Studio) until organic traffic proves demand.",
+          "Measure RPM honestly: Finance, Developer Tools, and Hardware comparisons earn 3x–8x higher AdSense RPM than generic entertainment clips."
+        ],
+        "ko": [
+          "복붙 AI 슬라이드 쇼츠 공장은 피하세요: 유튜브는 독창성 없는 반복·템플릿 자동 생성 콘텐츠의 수익 창출을 제한합니다.",
+          "먼저 진짜 유용한 자산(니치 계산기·웹 도구·미니게임·실사용 검증 뉴스레터)을 만들고, AI 쇼츠는 사람 검수를 거친 유입 채널로 활용하세요.",
+          "초기 고정비는 0원~월 1만 원 이내(Cloudflare Pages·GitHub Actions·로컬 AI)로 묶어 실패 비용을 없애는 것이 핵심입니다.",
+          "단가(RPM)가 높은 주제(IT 장비 비교·생산성 도구·개발·금융 유틸리티)가 일반 유머·썰 쇼츠보다 수익성이 훨씬 높습니다."
+        ],
+        "ja": [
+          "量産型AIスライド動画は避ける：YouTubeは反復的・無個性な自動生成コンテンツの収益化を厳しく制限しています。",
+          "まず役立つWebツール・計算機・実測レビューなどの本体を作り、AIショートは人間チェック済みの集客導線として使います。",
+          "Cloudflare PagesやGitHub Actions、ローカルAIで固定費ほぼ0円から検証を始めましょう。"
+        ],
+        "es": [
+          "Evita granjas de Shorts 100% clonados: YouTube desmonetiza contenido repetitivo y sin aporte humano.",
+          "Crea primero un activo real (calculadora, herramienta web, minijuego o newsletter verificada) y usa Shorts IA supervisados para atraer tráfico.",
+          "Mantén costes fijos cerca de $0 con Cloudflare Pages, GitHub Actions e IA local hasta validar demanda."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Many 'AI Side Hustle' gurus make 90% of their income selling the course itself, not from the AI bot they demo. Every single tech stack they teach can be learned free from official docs in one weekend.",
+        "ko": "현실 점검: ‘AI로 하루 10분 월 500’ 채널 상당수는 AI 자동화 자체보다 유료 강의·전자책 판매로 수익을 냅니다. 그들이 쓰는 기술 스택(무료 API·FFmpeg·GitHub Actions·정적 웹)은 공식 문서만으로 주말이면 0원에 익힐 수 있습니다.",
+        "ja": "現実チェック：「AIで月50万」発信者の多くは自動化そのものではなく講座販売が主な収益源です。使われている技術は公式ドキュメントで無料習得できます。",
+        "es": "Realidad: muchos gurús ganan dinero vendiendo el curso, no con el bot que muestran. Toda la pila técnica se aprende gratis en documentación oficial."
+      },
+      "officialLinks": [
+        {
+          "label": "YouTube Monetization Policy",
+          "url": "https://support.google.com/youtube/answer/1311392"
+        },
+        {
+          "label": "Google AdSense Official",
+          "url": "https://adsense.google.com/"
+        },
+        {
+          "label": "GitHub Actions Free Tier",
+          "url": "https://github.com/features/actions"
+        },
+        {
+          "label": "Google AI Studio",
+          "url": "https://aistudio.google.com/"
+        }
+      ],
+      "relatedInternalPath": "/roi/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "micro-saas-zero-cost-automation",
+      "category": "ai-side-hustle",
+      "badge": {
+        "en": "SOLO BUILDER · $0 STACK",
+        "ko": "1인 개발 · 0원 자동화 스택",
+        "ja": "個人開発 · 0円自動化",
+        "es": "SOLO BUILDER · STACK $0"
+      },
+      "title": {
+        "en": "Zero-Fixed-Cost Solo AI Web Tool Stack (Static Web + Cron + Free Cloud)",
+        "ko": "서버비 0원으로 굴리는 1인 AI 웹 서비스·자동화 파이프라인 구축법",
+        "ja": "サーバー代0円で回す個人AI Webツール・自動更新パイプライン構成",
+        "es": "Crea herramientas web con IA y actualización automática por $0 fijos"
+      },
+      "summary": {
+        "en": "Instead of paying $50/mo for cloud servers before your first user arrives, combine Next.js static export, Cloudflare Pages unlimited bandwidth, and scheduled GitHub Actions data syncs.",
+        "ko": "방문자도 없는데 월 수만 원씩 클라우드 서버비를 내지 마세요. 정적 웹(Next.js Export) + Cloudflare Pages 무제한 트래픽 + GitHub Actions 매일 자동 데이터 수집 조합이면 서버비 0원으로 글로벌 서비스를 운영할 수 있습니다.",
+        "ja": "最初から高額サーバーを借りず、静的サイト＋Cloudflare Pages＋GitHub Actions定期更新の組み合わせなら固定費0円でグローバル公開できます。",
+        "es": "Evita pagar servidores mensuales antes de tener tráfico: combina exportación estática, Cloudflare Pages y actualizaciones programadas con GitHub Actions."
+      },
+      "costLabel": {
+        "en": "$0/mo Hosting + Optional ~$10 Domain",
+        "ko": "호스팅 월 0원 (도메인 연 1만 원대)",
+        "ja": "ホスティング月0円",
+        "es": "Hosting $0/mes"
+      },
+      "difficulty": "intermediate",
+      "actionSteps": {
+        "en": [
+          "Solve one painful daily calculation or lookup problem cleanly in the browser (100% client-side = zero server bill & instant privacy).",
+          "Use GitHub Actions cron workflows to fetch fresh public RSS/API data and open automatic Pull Requests daily or weekly.",
+          "Host on Cloudflare Pages (free commercial use, global CDN, unlimited static bandwidth) and monetize cleanly via AdSense or digital templates."
+        ],
+        "ko": [
+          "사용자가 매일 검색하는 불편한 계산·비교·변환 문제를 브라우저 안에서 100% 로컬 처리하도록 만듭니다(서버비 0원 + 개인정보 안전).",
+          "GitHub Actions 스케줄러로 매일/매주 최신 공개 데이터를 자동 수집해 PR로 안전하게 반영합니다.",
+          "Cloudflare Pages 무료 플랜(상업 이용·글로벌 CDN·트래픽 무제한)으로 배포하고 애드센스·디지털 상품으로 수익화합니다."
+        ],
+        "ja": [
+          "ブラウザ内完結の便利な計算・比較ツールを作ればサーバー費0円かつプライバシー安全です。",
+          "GitHub Actionsの定期実行で最新データを自動収集し、安全にPR更新します。",
+          "Cloudflare Pages無料枠で公開し、AdSenseやデジタル商品で収益化します。"
+        ],
+        "es": [
+          "Resuelve un cálculo o comparación real 100% en el navegador (cero factura de servidor y privacidad total).",
+          "Usa GitHub Actions programados para sincronizar datos públicos cada día o semana.",
+          "Publica en Cloudflare Pages gratis con CDN global y monetiza con AdSense o plantillas."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Building the site now takes days, but earning steady Google/Naver search traffic takes 2–6 months of consistent, genuinely useful pages. Consistency beats viral luck.",
+        "ko": "현실 점검: AI 덕분에 사이트 제작은 며칠이면 끝나지만, 구글·네이버 검색 유입이 안정되려면 2~6개월의 꾸준한 고품질 업데이트가 필요합니다. 한 방보다 꾸준히 쌓이는 구조가 이깁니다.",
+        "ja": "現実チェック：サイト構築は数日で終わりますが、検索流入が安定するには2〜6ヶ月の継続更新が必要です。",
+        "es": "Realidad: construir la web toma días, pero consolidar tráfico orgánico en Google exige 2 a 6 meses de constancia."
+      },
+      "officialLinks": [
+        {
+          "label": "Cloudflare Pages Docs",
+          "url": "https://developers.cloudflare.com/pages/"
+        },
+        {
+          "label": "Next.js Static Export",
+          "url": "https://nextjs.org/docs/app/guides/static-exports"
+        },
+        {
+          "label": "Ollama Local Models",
+          "url": "https://ollama.com/"
+        }
+      ],
+      "relatedInternalPath": "/cloud-ai/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "free-official-ai-courses-deeplearning-anthropic",
+      "category": "free-courses",
+      "badge": {
+        "en": "100% FREE · OFFICIAL COURSES",
+        "ko": "100% 무료 · 글로벌 공식 AI 강의",
+        "ja": "完全無料 · 公式AI講座",
+        "es": "100% GRATIS · CURSOS OFICIALES"
+      },
+      "title": {
+        "en": "Best 100% Free Official AI Courses (DeepLearning.AI, Anthropic, Google & Hugging Face)",
+        "ko": "비싼 돈 내지 마세요! 현업 최고 무료 공식 AI 강의 BEST 4 (수료증·실습 포함)",
+        "ja": "高額講座は不要！世界トップ公式の無料AI講座ベスト4（実践・修了証付き）",
+        "es": "Los 4 mejores cursos oficiales y 100% gratuitos de IA (con práctica real)"
+      },
+      "summary": {
+        "en": "Before spending money on paid bootcamps, finish these four official free courses built directly by Andrew Ng, Anthropic, Google, and Hugging Face — covering Prompting, AI Agents, MCP, Vibe Coding, and Local LLMs.",
+        "ko": "유료 부트캠프나 전자책을 결제하기 전에, 앤드류 응(DeepLearning.AI)·앤트로픽·구글·허깅페이스가 직접 만든 무료 공식 강의 4곳만 완주해도 프롬프트·에이전트·MCP·로컬 AI 실무 기초를 완벽히 뗄 수 있습니다.",
+        "ja": "有料スクールに申し込む前に、DeepLearning.AI・Anthropic・Google・Hugging Faceの公式無料講座を押さえれば、プロンプトからAIエージェント・ローカルLLMまで体系的に学べます。",
+        "es": "Antes de pagar bootcamps costosos, completa estos 4 cursos gratuitos oficiales de DeepLearning.AI, Anthropic, Google y Hugging Face."
+      },
+      "costLabel": {
+        "en": "$0 Completely Free",
+        "ko": "전액 0원 무료 수강",
+        "ja": "完全無料（0円）",
+        "es": "100% Gratis ($0)"
+      },
+      "difficulty": "beginner",
+      "actionSteps": {
+        "en": [
+          "Start with Anthropic's Interactive Prompt Engineering Tutorial on GitHub (hands-on exercises with real answers).",
+          "Take DeepLearning.AI 1-hour Short Courses on Vibe Coding, AI Agents, and MCP (co-built with Anthropic, OpenAI & Google).",
+          "Explore Hugging Face Learn for free LLM, Agents, and Local Open-Weight courses with official certificates.",
+          "Use Google Cloud Skills Boost & Gemini API Docs for free multimodal & workflow labs."
+        ],
+        "ko": [
+          "1단계(입문): Anthropic 공식 프롬프트 엔지니어링 실습(GitHub 무료)으로 ‘제대로 지시하는 법’을 2시간 만에 익힙니다.",
+          "2단계(실전): DeepLearning.AI 무료 단기 코스(1시간 단위)에서 바이브 코딩·AI 에이전트·MCP 실습을 수강합니다.",
+          "3단계(로컬·오픈소스): Hugging Face Learn 무료 코스에서 오픈웨이트 LLM·에이전트 과정과 무료 수료증에 도전합니다.",
+          "4단계(구글 생태계): Google Cloud Skills Boost·Gemini API 공식 가이드로 멀티모달 자동화를 실습합니다."
+        ],
+        "ja": [
+          "Anthropic公式プロンプト演習（GitHub）で実践的な指示術を習得します。",
+          "DeepLearning.AIの1時間ショートコースでAIエージェントやMCPを無料で体験します。",
+          "Hugging Face LearnでローカルLLM・エージェントの無料認定コースを学びます。"
+        ],
+        "es": [
+          "Empieza con el tutorial interactivo oficial de Prompt Engineering de Anthropic en GitHub.",
+          "Haz los cursos cortos de 1 hora de DeepLearning.AI sobre Vibe Coding, Agentes IA y MCP.",
+          "Completa Hugging Face Learn para dominar LLMs locales y obtener certificados gratuitos."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Most of these official courses are in English, but modern browser auto-translate + YouTube/Gemini Notebook summaries make them effortless to study in Korean, Japanese, or Spanish for $0.",
+        "ko": "현실 점검: 대부분 영어 원문이지만, 브라우저 번역과 Gemini Notebook(구 NotebookLM)에 강의 자료를 넣어 한국어로 질의응답하며 공부하면 100만 원짜리 국내 유료 강의보다 훨씬 최신 지식을 얻을 수 있습니다.",
+        "ja": "現実チェック：多くは英語ですが、ブラウザ翻訳やGemini Notebookを使えば日本語でも無料で最新知識を学べます。",
+        "es": "Realidad: muchos cursos están en inglés, pero con traducción del navegador y Gemini Notebook puedes estudiarlos gratis en español sin dificultad."
+      },
+      "officialLinks": [
+        {
+          "label": "DeepLearning.AI Short Courses",
+          "url": "https://www.deeplearning.ai/short-courses/"
+        },
+        {
+          "label": "Anthropic Prompt Tutorial",
+          "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial"
+        },
+        {
+          "label": "Hugging Face Learn",
+          "url": "https://huggingface.co/learn"
+        },
+        {
+          "label": "Google Cloud Skills Boost",
+          "url": "https://www.cloudskillsboost.google/"
+        }
+      ],
+      "relatedInternalPath": "/guides/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "ai-tips-3-step-anti-hallucination",
+      "category": "ai-tips",
+      "badge": {
+        "en": "PRO AI TIP · ZERO HALLUCINATION",
+        "ko": "실전 AI 꿀팁 · 환각 80% 차단",
+        "ja": "実践AIワザ · ハルシネーション対策",
+        "es": "TRUCO IA · CERO ALUCINACIONES"
+      },
+      "title": {
+        "en": "The 3-Step Verification Prompt & Gemini Notebook Workflow to Slash AI Hallucinations",
+        "ko": "AI 거짓말(환각) 80% 줄이는 ‘3단 검증 프롬프트’ + Gemini Notebook 실전 팁",
+        "ja": "AIの嘘（ハルシネーション）を80%減らす3段階検証プロンプト＆Gemini Notebook活用術",
+        "es": "El prompt de verificación en 3 pasos + Gemini Notebook para reducir alucinaciones un 80%"
+      },
+      "summary": {
+        "en": "Stop trusting one-shot AI answers blindly. Ground your PDFs/notes in Gemini Notebook and force any LLM to separate verified facts from guesses in three structured steps.",
+        "ko": "AI에게 한 번만 물어보고 그대로 믿으면 치명적인 거짓 수치·없는 출처가 섞입니다. 문서 기반 Gemini Notebook과 3단 검증 프롬프트만 습관화해도 업무 정확도가 완전히 달라집니다.",
+        "ja": "1回の回答を鵜呑みにせず、Gemini Notebookでのソース固定と3段階検証プロンプトを組み合わせるだけで業務精度が劇的に向上します。",
+        "es": "No confíes a ciegas en la primera respuesta: fija tus fuentes en Gemini Notebook y exige separar hechos verificados de suposiciones."
+      },
+      "costLabel": {
+        "en": "Works on Free Tier & Local AI",
+        "ko": "무료 클라우드 · 로컬 AI 모두 적용",
+        "ja": "無料クラウド・ローカル両対応",
+        "es": "Funciona gratis y en local"
+      },
+      "difficulty": "beginner",
+      "actionSteps": {
+        "en": [
+          "Upload source PDFs, reports, or lecture notes into Gemini Notebook (NotebookLM) so every answer carries clickable inline citations.",
+          "Append this verification line to important prompts: 'List only claims backed by provided sources; mark any uncertain numbers or dates as [UNVERIFIED].'",
+          "Run a quick cross-check on a second model (e.g., draft in local Qwen/Llama or ChatGPT, audit with Claude or Gemini) before publishing."
+        ],
+        "ko": [
+          "PDF·논문·회의록·강의 자료는 일반 채팅창 대신 Gemini Notebook(구 NotebookLM)에 먼저 올려 출처 번호가 붙은 답변만 받습니다.",
+          "중요한 질문 끝에 반드시 이 한 줄을 붙이세요: ‘제공된 자료에 없는 수치·날짜·링크는 절대 추측하지 말고 [확인 필요]로 표시해 줘.’",
+          "최종 발행 전에는 다른 모델 1개로 교차 검증하세요(예: 로컬 AI·ChatGPT로 초안 → Claude 또는 Gemini로 팩트·논리 허점 점검)."
+        ],
+        "ja": [
+          "PDFや資料はGemini Notebookに読み込み、引用元リンク付きの回答だけを使います。",
+          "プロンプト末尾に「資料にない数値や日付は推測せず[要確認]と明記」と必ず付け加えます。",
+          "公開前に別モデルでクロスチェックして論理の穴を潰します。"
+        ],
+        "es": [
+          "Sube tus PDFs y apuntes a Gemini Notebook (NotebookLM) para obtener citas exactas por fuente.",
+          "Añade siempre: 'No inventes cifras ni fechas; marca cualquier dato incierto como [SIN VERIFICAR]'.",
+          "Revisa el borrador con un segundo modelo distinto antes de publicar."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Even frontier paid models still invent URLs and outdated prices when asked without grounding. Source-grounding beats upgrading to a $200/mo plan.",
+        "ko": "현실 점검: 월 29만 원짜리 최상위 유료 AI도 근거 자료 없이 물어보면 그럴싸한 거짓말을 합니다. 비싼 요금제보다 ‘근거 문서 고정 + 교차 검증’ 습관이 정확도를 훨씬 크게 높입니다.",
+        "ja": "現実チェック：月$200の最上位モデルでも根拠なしでは嘘をつきます。高額課金よりソース固定の習慣が精度を左右します。",
+        "es": "Realidad: incluso los planes de $200/mes inventan datos sin fuentes. Anclar documentos supera a pagar más."
+      },
+      "officialLinks": [
+        {
+          "label": "Gemini Notebook (NotebookLM)",
+          "url": "https://notebooklm.google.com/"
+        },
+        {
+          "label": "Anthropic Docs",
+          "url": "https://docs.anthropic.com/"
+        },
+        {
+          "label": "OpenAI Prompt Guide",
+          "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+        }
+      ],
+      "relatedInternalPath": "/cloud-ai/",
+      "updatedAt": "2026-12-11"
+    },
+    {
+      "id": "ai-tips-hybrid-local-cloud-90-savings",
+      "category": "ai-tips",
+      "badge": {
+        "en": "COST HACK · HYBRID AI",
+        "ko": "비용 절감 팁 · 로컬+클라우드 분업",
+        "ja": "コスト削減 · ハイブリッド活用",
+        "es": "AHORRO · ESTRATEGIA HÍBRIDA"
+      },
+      "title": {
+        "en": "Cut AI Subscription & API Bills by 90% With the 'Local Draft + Cloud Finish' Split",
+        "ko": "AI 구독·API 비용 90% 아끼는 ‘로컬 초안 + 클라우드 마감’ 분업 전략",
+        "ja": "AI課金・APIコストを90%削る「ローカル下書き＋クラウド仕上げ」分業術",
+        "es": "Reduce un 90% tu gasto en IA con la regla 'Borrador Local + Acabado en la Nube'"
+      },
+      "summary": {
+        "en": "Don't burn paid frontier token quotas on meeting transcripts, boilerplate translations, or private spreadsheets. Offload 80% of daily repetitive work to free Local AI and reserve Cloud AI strictly for hard reasoning.",
+        "ko": "회의록 받아쓰기, 단순 번역, 기밀 문서 요약에 비싼 클라우드 유료 토큰을 태우지 마세요. 일상 반복 작업의 80%는 내 PC 로컬 AI(0원)로 처리하고, 클라우드 AI는 고난도 기획·최종 코드 리뷰에만 쓰는 실전 절약법입니다.",
+        "ja": "議事録文字起こしや定型翻訳に高価なクラウドトークンを消費せず、日常処理の80%をローカルAI（0円）に任せる実践節約術です。",
+        "es": "No gastes tokens de pago en transcripciones o borradores simples: mueve el 80% del trabajo rutinario a IA local gratuita y reserva la nube para tareas complejas."
+      },
+      "costLabel": {
+        "en": "Saves $20–$100+/mo",
+        "ko": "월 3만~15만 원 절약 효과",
+        "ja": "月3,000〜15,000円節約",
+        "es": "Ahorra $20–$100+/mes"
+      },
+      "difficulty": "all",
+      "actionSteps": {
+        "en": [
+          "Run Whisper Large v3 Turbo locally for unlimited $0 meeting/YouTube transcripts (replaces paid transcription minutes).",
+          "Install LM Studio or Ollama with a model matched to your GPU/Mac in AISpecLab for private PDF drafts, refactoring, and sensitive HR/finance notes.",
+          "Save free or $20 Cloud AI quotas (Claude, ChatGPT, Gemini) strictly for complex multi-file architecture, live web search, and final polish."
+        ],
+        "ko": [
+          "음성 받아쓰기·회의록은 로컬 Whisper Large v3 Turbo로 무제한 0원 처리해 유료 녹취 구독료를 없앱니다.",
+          "AISpecLab에서 내 PC·맥에 맞는 로컬 모델을 확인해 LM Studio·Ollama로 기밀 문서 초안과 단순 번역·코드 보일러플레이트를 돌립니다.",
+          "무료/유료 클라우드 AI(Claude·ChatGPT·Gemini) 횟수는 오직 고난도 설계·최신 웹 검색·최종 검수에만 아껴 씁니다."
+        ],
+        "ja": [
+          "会議の文字起こしはローカルWhisperで無制限0円化します。",
+          "AISpecLabで診断した最適ローカルモデルをLM Studio/Ollamaで動かし、機密下書きや翻訳を処理します。",
+          "クラウドAIの回数枠は難問設計と最終レビューだけに集中投下します。"
+        ],
+        "es": [
+          "Usa Whisper local para transcripciones ilimitadas a coste $0.",
+          "Instala LM Studio u Ollama con el modelo óptimo para tu equipo en AISpecLab para borradores privados.",
+          "Reserva tus límites de Cloud AI solo para arquitectura compleja, búsqueda web y revisión final."
+        ]
+      },
+      "realityCheck": {
+        "en": "Reality Check: Even an 8GB laptop or M4 Mac mini handles Whisper STT + 7B–14B private drafts effortlessly. You do NOT need a $5,000 workstation to start saving with Hybrid AI.",
+        "ko": "현실 점검: 500만 원짜리 초고가 장비가 없어도 8GB 노트북이나 80만 원대 맥미니만으로 Whisper 녹취 + 7B~14B 초안 분업이 충분합니다. 지금 가진 장비로 바로 시작해 보세요.",
+        "ja": "現実チェック：高額ワークステーションは不要。既存のノートPCやMac miniでもWhisper文字起こしと軽量モデル分業は十分実用になります。",
+        "es": "Realidad: no necesitas una estación de $5,000; un portátil de 8GB o Mac mini ya basta para Whisper y borradores locales."
+      },
+      "officialLinks": [
+        {
+          "label": "LM Studio Official",
+          "url": "https://lmstudio.ai/"
+        },
+        {
+          "label": "Ollama Official",
+          "url": "https://ollama.com/"
+        }
+      ],
+      "relatedInternalPath": "/",
+      "updatedAt": "2026-12-11"
+    }
+  ],
+  "livePulse": [
+    {
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "한국외대, 바이브코딩 경진대회서 캠퍼스 AI 서비스 선보여…735명 참가",
+      "source": "교수신문",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB5WUh1dmwyWDVkZnJsWVFGVGZkSGZpeVlCRUZ6VDAtcFk5V1JxVHRzZlRSd0k3Yl85WkxvZzZtTENpejZ6UGV5eGdKMUtOOE5tdDJoR3pIc3ViZmJzcktDT3hqR2tWcEE?oc=5",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "pulse-ko-ai-tips-6",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 서치 콘솔 API로 AI 검색 클릭 데이터 자동으로 받기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1jaW1lbUhpYVJicmxGSFp3U1NGczl0UHJ1QnNlaC1ROW9XTEUwa0daclhoUnUyVlk0N2pycXFtOW5VUWFYNkR6WVNpbFNfN28?oc=5",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 포멜리로 매장 사진을 세로형 홍보 영상으로 만들기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12TTRrRDhnX3lOR2JOODFVZWhBR1AyaFY1cGYtUzR0MDJ3dFltWjFxQWJKRTJJc3ltbEtGYUxLal93RUQxNlhQUDUxZ1hmRFk?oc=5",
+      "publishedAt": "2026-12-10"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "취재현장 찰나 선명히… 사진기자가 바이브 코딩으로 앱 제작",
+      "source": "한국기자협회",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Wc2otaHhQTFZuX3BEZFZ5ci1iV0l0TmozVnpNYU1SMXZWdDhhNW5PWEVZSl9aMm9SbDRHSG5MVzFLWGFJYXBRVW42X2daWFYxb3YzTVZQa0FtWTIxRDA3Yg?oc=5",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 주스원을 클로드에 연결해 웹 디자인 시안 받기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBpV1hRMlk3MlRFbE4wa0VmVVNXSGEzUnlQd3NTMHJjZWtuR2EyTzNVb3o1UTcxNEczZ1d0QmYteldlNktrVnM3UURkQ2lYaUE?oc=5",
+      "publishedAt": "2026-12-09"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "김우슬·안정호 인하대병원 전공의, 바이브코딩 경연대회 최우수상 수상",
+      "source": "의협신문",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YZjRZazMxZzg4MDZsNzBoLTh6Tno3OWRPOUk4UUI4dmdLb1U2V2kyZjBocXlfVFVRZm9RTDFNUGhGODEzdWJKWnNoOHpydFQzS0ZkYkFIbzhLSUpvSlRhR1RqRzcyY0JKdUNJcURRUlphdw?oc=5",
+      "publishedAt": "2026-12-08"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-9",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Top Treasury Official Is Too Busy Vibe Coding a Crappy Video Game Clone Instead of Addressing a Historic Hack",
+      "source": "Futurism",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTFhhT0FnN2NFQmNUZzA0dEstRFFPcGRNY0lqZEJkZnZPY05sanZ5dlppV0FyVzJNZkxZVzUwN2c1LXlpWm5IZkhieF92a2VMWndNVFRFSXdSYnJMUVpNR0Vic2xhWXhHY2lTOTNJWndpZWpuV1NlNmpYMFlZN1M2YUhtMk5JRy1aWnJn?oc=5",
+      "publishedAt": "2026-11-27"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-13",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Best AI Side Hustles: 11 Proven Ways to Make Money (2027)",
+      "source": "Shopify",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5sMHNIUXlZZkVfQXpTSGVvSWxRbEpxemI3WlRjUDVFbzBocUpsRFFBNWl5M2I0WFRwOG1qWVdoeEk0RUFLNFh0LW9fTjFqczBZeVZQSEtWVQ?oc=5",
+      "publishedAt": "2026-11-26"
+    },
+    {
+      "id": "pulse-en-ai-tips-16",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "Experimental XNU Linux project boots macOS 27 on NVIDIA DGX Spark without a separate virtual machine",
+      "source": "TweakTown",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbnJnTnBlbmwyVUE3S204Q1VJMTFWX0h5djF6NjFwZ29lTlBYcUdpdV9tal92ckhKUWRDMlZDSGE2VXI4cVNlRlBjLUpJcXZsb3A0eWdWdnF5dmh2MDM3QXE5Yy1WMG5vajNUdXFhMU85UlFFRkpGZG9VUndsc09MOUs2TGUzVTMtS3JUelR2Zml6NXN5WmlIX2dBVVFqdGJxaGo4VVpsY3hGc3BCTU1JT0V3MS1vc3pucE9wUnZLd1JqNUFwd19hQWFJTGZlX2tFaDlPYThYNHp3MVBlTGRBd2NFUQ?oc=5",
+      "publishedAt": "2026-11-24"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-10",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Full-Stack Vibe Coding",
+      "source": "devmio",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE83dUJkSTdzYndYdEdfSEhzVXBpNXd3bzB0ZnNLdF9KR19pUGQxX3pwYXNmZU5aZU5PSDM3YlNrcGdRaGhhcHJoMHZVbWE3R1hLMUlUOGVIekNvNXJGaVVfMTlsM1Itdw?oc=5",
+      "publishedAt": "2026-11-23"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-12",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Could your AI side hustle put your freelance status at risk?",
+      "source": "Training Journal",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "id": "pulse-en-ai-tips-17",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "DGX Spark HPC Developer Kit: 4 Nodes, 512 GB",
+      "source": "shattered.io",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdmo0ODVzektiWTB6VDJDbmNZRklWNllpOVVLUmdRSDNSdXFJMXdpV0tqT0tnejFFbGFFN1JfSm5NOEVSSFQxVGw3SUxwWW51WEx0UWI0ZTI4NENTZmNrdFJndkplZmtzSDc0UDZZVEpxbGt6OWQ1eWMzdkFWNWRxb3l1cmtaODdP?oc=5",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-5",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "[최봉혁의ESG경영칼럼]AI 시대, 장애인 직업의 미래②…AI 자동화는 누구의 노동을 싸게 만드는가:장애인인식개선신문",
+      "source": "장애인인식개선신문",
+      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5EWUszOFRnWV9tRVJidUg2LURKQkpaTnJxeU5RbmJRdnMxUzd1V0Z6bjZ2czVoYkJ3alM1ZEo4bjZqTFnSAV9BVV95cUxQX0RGTWVqM2J5anpDaC11SXNLVVZEaDZFZmx3RU5VTVFTQjRFUlZRSDRKQkpjMmwxaS1tc2JyWVVQZlBMVHlxcmhLcF80bkJsVFYwS1FEYWJENDlCNjN3Zw?oc=5",
+      "publishedAt": "2026-11-10"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-4",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "중국인들은 AI로 어떻게 돈을 벌까…도우바오 활용법에서 찾는 한국형 AI 부업의 가능성",
+      "source": "미디어피아",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DME1vby1Cbl93NXNFOF81d1RzVTBabHN5S2E1TnFKLU9Lck84MV9jLWpHeWRrSDltUFdZaUs0TWtnS3IwcU53YUFsQnZxTDZIdFA2RDVIMkwzUVVzX2lhYUh0MldJb1pQTmdQTjh3?oc=5",
+      "publishedAt": "2026-11-06"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-11",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Simon Willison: The October Inflection Point for Vibe Game D...",
+      "source": "Kottke.org",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WakRLaGhaS0pfOXhaSEVVb2dad1ZhVzJ1b3Brc0RCaUhJam43UmFSNHhqcVNNWm9FeGhZaWphMEVhZUhvbnNqNy1KanpReWRHZG9xQ3dWelhKZ0lCUEFBUnVnUHJWWGJ0SWc?oc=5",
+      "publishedAt": "2026-11-02"
+    },
+    {
+      "id": "pulse-en-free-courses-14",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "UMSL partners with Scale AI to offer free AI course for K-12 teachers nationwide",
+      "source": "The Business Journals",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQnA0LWE2WnpLMmUtd0FwcHVqVDBRX3dYMVdIMDVMRlNfSEh3U1pRV0pNRWZ5Y1htTDh3VFV6V0VfT2xORklid1dtM3c3OFJESjR3cXZ5UjVuS3FLcWNNVEJsdTREQkRjRDdyWjhHc2VaLTJmMFQ2TUlXdElwelFDc0hMTVRQa1F3Y3dCaHBkcUlZbjJmazdWNG56d3NIcWR3ZlNNSFNn?oc=5",
+      "publishedAt": "2026-10-30"
+    },
+    {
+      "id": "pulse-en-free-courses-15",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Stanford professors Sebastian Thrun and Peter Norvig opened their artificial intelligence course to the w",
+      "source": "The Times of India",
+      "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxNTnBmazI2Q08wel9MNC1PaUdtQkxhem02ZDFlNVpFdjFyQVQ4Ui1OcjdSTm16MUlHQV8tdEJKMGRmU2hHOVdDU1RMS1U5cldUblNYTnlMUmpDVnBjdmROM3BoN3VadEwydGx4YXl3dXNiTDJ4eWhEMGhJbTEwNk16SllHRUNZaW1mbXpYYjVBb0g4YlVCZDJoTmlYN0c5NTA2RHE2VkdId0NYVmlwQVJNa09Ub2h3am1OZFVRSzVFOTFla243X1VEV3dFVVZOTWprZGdvQnNfZHp3SHF3c0FhYTVqazhJMjBDOUcyZVZMeVdjQTVpdnBBbjY3SVo0WXRoWkQyRXBWcXhROU9CaFl4UjBnNzRoVmI3MjZRR2Vsb0xmLW5KZU9yMktfa2xDQ0Fub2ctMld0OW1XR0ttUEVKOW1VdVhRN281XzN0VzFmd0VTVVRZMHlQT2RVX0MtQdIB4wJBVV95cUxQNFd3T1NYQlphcG9hNEVKWlJHN25oVjZFbmNnMzBEMWlDM0Q5SmdpbzVvSjcxUVc5cURPYkRuVldmclJSVXJYazBIOXRxU18wWEZGajFubXF1WkVkaEJGTENJNkFQQzY3cGZPNWE5U0dWZXZQbWJGam5RT0pDOWJSOXR4R3M5cWtPWFVndDlfb1FsRDMwYXRVem5ualVzVHJpdldNaHBnRlFJQkRicGM1WlM2MTc5aXNPRmh1TTVyamtkb3NDNkRscnF1Q29kcERSRUlJSTdwWjR3MHkxRjltaTk0d3lSV3lLcW9ieUYwWTJZb1VPYWVrYTV3UDJtU3c1Y1AwTC1POTI3RG9xSXh4NEFoWmZGeE5kU05ZVzNjQzlzZDhjSmtIT3hEcGFiS3A3Rk1jOHMzNlJlVHI0bGdicUxYaWdyU19TWl9MSHVIbHJEN1hCaW5SOW55WERWM3FXd3M4?oc=5",
+      "publishedAt": "2026-10-29"
+    }
+  ]
+}

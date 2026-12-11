@@ -10,6 +10,8 @@ import {
 import { getDictionary } from '@/lib/i18n';
 import { getRankingsUiCopy } from '@/lib/rankings-i18n';
 import { getNewsUiCopy } from '@/lib/news-i18n';
+import { getRoiUiCopy } from '@/lib/roi-data';
+import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { LanguageBanner } from '@/components/LanguageBanner';
@@ -71,6 +73,8 @@ export default async function LocaleLayout({
 
   const dict = getDictionary(lang);
   const rankingsNavLabel = getRankingsUiCopy(lang).navLabel;
+  const roiNavLabel = getRoiUiCopy(lang).navLabel;
+  const trendsNavLabel = getTrendsUiCopy(lang).navLabel;
   const newsNavLabel = getNewsUiCopy(lang).navLabel;
   const dir = LOCALE_META[lang].dir;
 
@@ -83,6 +87,8 @@ export default async function LocaleLayout({
         labels={{
           home: dict.nav.home,
           rankings: rankingsNavLabel,
+          roi: roiNavLabel,
+          trends: trendsNavLabel,
           news: newsNavLabel,
           cloudAi: dict.nav.cloudAi,
           guides: dict.nav.guides,
@@ -108,6 +114,8 @@ export default async function LocaleLayout({
           copyright: dict.footer.copyright,
           home: dict.nav.home,
           rankings: rankingsNavLabel,
+          roi: roiNavLabel,
+          trends: trendsNavLabel,
           news: newsNavLabel,
           cloudAi: dict.nav.cloudAi,
           guides: dict.nav.guides,

@@ -1,0 +1,867 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+import Link from 'next/link';
+import {
+  ArrowRight,
+  Calculator,
+  CheckCircle2,
+  Cpu,
+  Flame,
+  Scale,
+  Server,
+  Sparkles,
+  TriangleAlert,
+  Zap,
+} from 'lucide-react';
+import type {
+  CloudAiService,
+  DeviceSpec,
+  Locale,
+  LocalModelSpec,
+  ModelRecommendation,
+} from '@/types/schema';
+import {
+  buildHybridDiagnosisReport,
+  buildProfileFromDevice,
+} from '@/lib/calculator';
+import { pickText } from '@/lib/i18n';
+import {
+  CLOUD_SUBSCRIPTION_PRESETS,
+  getRoiPresetBySlug,
+  getRoiUiCopy,
+  HARDWARE_ROI_PRESETS,
+  ROI_MATCHUP_PRESETS,
+  type HardwareRoiPreset,
+} from '@/lib/roi-data';
+
+interface HardwareRoiCalculatorProps {
+  locale: Locale;
+  devices: DeviceSpec[];
+  models: LocalModelSpec[];
+  cloudServices: CloudAiService[];
+}
+
+interface ComputedMachineMetrics {
+  preset: HardwareRoiPreset;
+  device: DeviceSpec;
+  price: number;
+  monthlyPowerCost: number;
+  cumulativePowerCost: number;
+  totalTco: number;
+  netDiffVsCloud: number; // positive = hardware saves money vs cloud
+  breakEvenMonths: number | null; // null if monthly power >= cloud spend or > 180 mo
+  usableMemoryGB: number;
+  runnableCount: number;
+  optimalCount: number;
+  totalModelsCount: number;
+  topChat: ModelRecommendation | null;
+  topCoding: ModelRecommendation | null;
+  topImage: ModelRecommendation | null;
+}
+
+function formatMoney(amount: number, isKrw: boolean): string {
+  const rounded = Math.round(amount);
+  const abs = Math.abs(rounded);
+  const sign = rounded < 0 ? '-' : '';
+  if (isKrw) {
+    if (abs >= 10000) {
+      const man = Math.round(abs / 1000) / 10;
+      const manStr = Number.isInteger(man) ? man.toLocaleString('en-US') : man.toFixed(1);
+      return `${sign}${manStr}만 원`;
+    }
+    return `${sign}${abs.toLocaleString('en-US')}원`;
+  }
+  return `${sign}$${abs.toLocaleString('en-US')}`;
+}
+
+function formatSpeed(rec: ModelRecommendation | null): string {
+  if (!rec) return '-';
+  const val = rec.estimatedSpeed;
+  switch (rec.model.speedUnit) {
+    case 'tok/s':
+      return `${val} tok/s`;
+    case 'sec/img':
+      return `${val}s/img`;
+    case 'realtime-x':
+      return `${val}x RT`;
+    case 'sec/clip':
+      return `${val}s/clip`;
+    default:
+      return String(val);
+  }
+}
+
+export function HardwareRoiCalculator({
+  locale,
+  devices,
+  models,
+  cloudServices,
+}: HardwareRoiCalculatorProps) {
+  const isKrw = locale === 'ko';
+  const copy = getRoiUiCopy(locale);
+
+  const deviceMap = useMemo(() => {
+    const map = new Map<string, DeviceSpec>();
+    for (const d of devices) map.set(d.slug, d);
+    return map;
+  }, [devices]);
+
+  const [primarySlug, setPrimarySlug] = useState<string>('mac-mini-m4-24gb');
+  const [compareSlug, setCompareSlug] = useState<string>('nvidia-dgx-spark-128gb');
+
+  const initialPrimary = getRoiPresetBySlug('mac-mini-m4-24gb');
+  const initialCompare = getRoiPresetBySlug('nvidia-dgx-spark-128gb');
+
+  const [primaryPrice, setPrimaryPrice] = useState<number>(
+    isKrw ? initialPrimary.priceKrw : initialPrimary.priceUsd,
+  );
+  const [comparePrice, setComparePrice] = useState<number>(
+    isKrw ? initialCompare.priceKrw : initialCompare.priceUsd,
+  );
+  const [dailyHours, setDailyHours] = useState<number>(3);
+  const [server24x7, setServer24x7] = useState<boolean>(false);
+  const [electricityRate, setElectricityRate] = useState<number>(isKrw ? 200 : 0.16);
+  const [horizonYears, setHorizonYears] = useState<number>(3);
+  const [cloudPresetId, setCloudPresetId] = useState<string>('dual-40');
+  const [monthlyCloudSpend, setMonthlyCloudSpend] = useState<number>(
+    isKrw ? 58000 : 40,
+  );
+
+  const selectPrimary = (slug: string) => {
+    const p = getRoiPresetBySlug(slug);
+    setPrimarySlug(slug);
+    setPrimaryPrice(isKrw ? p.priceKrw : p.priceUsd);
+  };
+
+  const selectCompare = (slug: string) => {
+    const p = getRoiPresetBySlug(slug);
+    setCompareSlug(slug);
+    setComparePrice(isKrw ? p.priceKrw : p.priceUsd);
+  };
+
+  const applyMatchup = (matchupId: string) => {
+    const m = ROI_MATCHUP_PRESETS.find((x) => x.id === matchupId);
+    if (!m) return;
+    selectPrimary(m.primarySlug);
+    selectCompare(m.compareSlug);
+    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === m.cloudPresetId);
+    if (cp) {
+      setCloudPresetId(cp.id);
+      setMonthlyCloudSpend(isKrw ? cp.monthlyKrw : cp.monthlyUsd);
+    }
+  };
+
+  const selectCloudPreset = (presetId: string) => {
+    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === presetId);
+    if (!cp) return;
+    setCloudPresetId(cp.id);
+    setMonthlyCloudSpend(isKrw ? cp.monthlyKrw : cp.monthlyUsd);
+  };
+
+  const horizonMonths = horizonYears * 12;
+  const totalCloudCost = monthlyCloudSpend * horizonMonths;
+
+  const computeMetrics = useMemo(() => {
+    return (slug: string, customPrice: number): ComputedMachineMetrics | null => {
+      const preset = getRoiPresetBySlug(slug);
+      const device = deviceMap.get(slug);
+      if (!device) return null;
+
+      const activeKwhPerDay = (preset.loadWatts * dailyHours) / 1000;
+      const idleHours = server24x7 ? Math.max(0, 24 - dailyHours) : 0;
+      const idleKwhPerDay = (preset.idleWatts * idleHours) / 1000;
+      const monthlyKwh = (activeKwhPerDay + idleKwhPerDay) * 30.4;
+      const monthlyPowerCost = monthlyKwh * Math.max(0, electricityRate);
+      const cumulativePowerCost = monthlyPowerCost * horizonMonths;
+      const safePrice = Math.max(0, customPrice);
+      const totalTco = safePrice + cumulativePowerCost;
+      const netDiffVsCloud = totalCloudCost - totalTco;
+
+      const monthlyNetSavings = monthlyCloudSpend - monthlyPowerCost;
+      let breakEvenMonths: number | null = null;
+      if (monthlyNetSavings > 0 && safePrice > 0) {
+        const months = Math.ceil(safePrice / monthlyNetSavings);
+        breakEvenMonths = months <= 180 ? months : null;
+      } else if (safePrice === 0 && monthlyNetSavings > 0) {
+        breakEvenMonths = 1;
+      }
+
+      const profile = buildProfileFromDevice(device);
+      const report = buildHybridDiagnosisReport(profile, models, cloudServices);
+
+      const pickBest = (list: ModelRecommendation[]): ModelRecommendation | null => {
+        const runnable = list.filter(
+          (r) => r.status === 'optimal' || r.status === 'runnable',
+        );
+        if (runnable.length === 0) return null;
+        return [...runnable].sort(
+          (a, b) =>
+            b.model.parameterCountB - a.model.parameterCountB ||
+            b.model.minMemoryGB - a.model.minMemoryGB,
+        )[0];
+      };
+
+      const desktopModels = models.filter((m) => m.category !== 'mobile');
+
+      return {
+        preset,
+        device,
+        price: safePrice,
+        monthlyPowerCost,
+        cumulativePowerCost,
+        totalTco,
+        netDiffVsCloud,
+        breakEvenMonths,
+        usableMemoryGB: report.usableMemoryGB,
+        runnableCount: report.runnableCount,
+        optimalCount: report.optimalCount,
+        totalModelsCount: desktopModels.length,
+        topChat: pickBest(report.recommendationsByCategory.chat),
+        topCoding: pickBest(report.recommendationsByCategory.coding),
+        topImage: pickBest(report.recommendationsByCategory.image),
+      };
+    };
+  }, [
+    cloudServices,
+    dailyHours,
+    deviceMap,
+    electricityRate,
+    horizonMonths,
+    models,
+    monthlyCloudSpend,
+    server24x7,
+    totalCloudCost,
+  ]);
+
+  const primary = useMemo(
+    () => computeMetrics(primarySlug, primaryPrice),
+    [computeMetrics, primaryPrice, primarySlug],
+  );
+  const compare = useMemo(
+    () => computeMetrics(compareSlug, comparePrice),
+    [comparePrice, compareSlug, computeMetrics],
+  );
+
+  if (!primary || !compare) return null;
+
+  const maxBarCost = Math.max(primary.totalTco, compare.totalTco, totalCloudCost, 1);
+
+  const formatBreakEven = (months: number | null) => {
+    if (months === null) return copy.neverBreakEvenLabel;
+    if (months < 12) return `${months}${copy.monthsSuffix}`;
+    const yrs = (months / 12).toFixed(1);
+    return `${months}${copy.monthsSuffix} (${yrs}${copy.yearsSuffix})`;
+  };
+
+  const verdictKind: 'hw' | 'hybrid' | 'cloud' =
+    primary.breakEvenMonths !== null && primary.breakEvenMonths <= horizonMonths
+      ? 'hw'
+      : primary.breakEvenMonths !== null && primary.breakEvenMonths <= 60
+        ? 'hybrid'
+        : 'cloud';
+
+  return (
+    <div className="space-y-8">
+      {/* Quick Matchups */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+          <Flame className="h-4 w-4" aria-hidden="true" />
+          <span>{copy.quickMatchupsTitle}</span>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {ROI_MATCHUP_PRESETS.map((m) => {
+            const active =
+              primarySlug === m.primarySlug && compareSlug === m.compareSlug;
+            return (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => applyMatchup(m.id)}
+                className={`rounded-xl border px-3.5 py-2 text-xs font-bold transition ${
+                  active
+                    ? 'border-blue-600 bg-blue-600 text-white shadow-xs'
+                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                }`}
+              >
+                {pickText(m.label, locale)}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* Hardware A & B Pickers */}
+      <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {[
+          {
+            role: 'A' as const,
+            title: copy.selectPrimaryLabel,
+            selectedSlug: primarySlug,
+            onSelect: selectPrimary,
+            accentBorder: 'border-blue-600 ring-2 ring-blue-600/20',
+            badgeBg: 'bg-blue-600 text-white',
+          },
+          {
+            role: 'B' as const,
+            title: copy.selectCompareLabel,
+            selectedSlug: compareSlug,
+            onSelect: selectCompare,
+            accentBorder: 'border-emerald-600 ring-2 ring-emerald-600/20',
+            badgeBg: 'bg-emerald-600 text-white',
+          },
+        ].map((panel) => (
+          <div
+            key={panel.role}
+            className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="flex items-center gap-2 text-base font-extrabold text-slate-900 dark:text-white">
+                <span
+                  className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-black ${panel.badgeBg}`}
+                >
+                  {panel.role}
+                </span>
+                <span>{panel.title}</span>
+              </h2>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {HARDWARE_ROI_PRESETS.map((preset) => {
+                const dev = deviceMap.get(preset.deviceSlug);
+                if (!dev) return null;
+                const isSelected = panel.selectedSlug === preset.deviceSlug;
+                const priceVal = isKrw ? preset.priceKrw : preset.priceUsd;
+                return (
+                  <button
+                    key={preset.deviceSlug}
+                    type="button"
+                    onClick={() => panel.onSelect(preset.deviceSlug)}
+                    className={`flex flex-col justify-between rounded-xl border p-3 text-start transition ${
+                      isSelected
+                        ? `${panel.accentBorder} bg-slate-50 dark:bg-slate-800/80`
+                        : 'border-slate-200 bg-white hover:border-slate-400 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-slate-600'
+                    }`}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="truncate text-[11px] font-bold text-blue-600 dark:text-blue-400">
+                          {pickText(preset.tierTag, locale)}
+                        </span>
+                        <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                          {preset.loadWatts}W
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm font-extrabold text-slate-900 dark:text-white">
+                        {dev.shortName}
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                        {dev.vramGB}GB · {dev.memoryBandwidthGBs} GB/s
+                      </p>
+                    </div>
+                    <p className="mt-2 text-xs font-extrabold text-slate-800 dark:text-slate-200">
+                      {formatMoney(priceVal, isKrw)}
+                    </p>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </section>
+
+      {/* Interactive Controls (Price, Usage, Electricity, Cloud Tier, Horizon) */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+          <Calculator className="h-5 w-5" aria-hidden="true" />
+          <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            {copy.settingsTitle}
+          </h2>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
+              {copy.priceLabel}
+            </label>
+            <input
+              type="number"
+              min={0}
+              step={isKrw ? 50000 : 50}
+              value={primaryPrice}
+              onChange={(e) => setPrimaryPrice(Math.max(0, Number(e.target.value) || 0))}
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
+              {copy.comparePriceLabel}
+            </label>
+            <input
+              type="number"
+              min={0}
+              step={isKrw ? 50000 : 50}
+              value={comparePrice}
+              onChange={(e) => setComparePrice(Math.max(0, Number(e.target.value) || 0))}
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-emerald-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
+              {copy.electricityRateLabel}
+            </label>
+            <input
+              type="number"
+              min={0}
+              step={isKrw ? 10 : 0.02}
+              value={electricityRate}
+              onChange={(e) =>
+                setElectricityRate(Math.max(0, Number(e.target.value) || 0))
+              }
+              className="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-900 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+            />
+          </div>
+
+          <div>
+            <span className="block text-xs font-bold text-slate-600 dark:text-slate-300">
+              {copy.horizonLabel}
+            </span>
+            <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+              {[1, 3, 5].map((yr) => (
+                <button
+                  key={yr}
+                  type="button"
+                  onClick={() => setHorizonYears(yr)}
+                  className={`rounded-xl border py-2 text-xs font-extrabold transition ${
+                    horizonYears === yr
+                      ? 'border-blue-600 bg-blue-600 text-white'
+                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+                  }`}
+                >
+                  {yr}
+                  {copy.yearsSuffix}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Daily Hours Slider & 24/7 Home Server Toggle */}
+        <div className="mt-5 grid grid-cols-1 gap-5 border-t border-slate-100 pt-5 md:grid-cols-2 dark:border-slate-800">
+          <div>
+            <div className="flex items-center justify-between">
+              <label className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                {copy.dailyHoursLabel}
+              </label>
+              <span className="rounded-md bg-blue-50 px-2 py-0.5 text-xs font-extrabold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                {dailyHours} {copy.hoursPerDaySuffix}
+              </span>
+            </div>
+            <input
+              type="range"
+              min={1}
+              max={12}
+              step={1}
+              value={dailyHours}
+              onChange={(e) => setDailyHours(Number(e.target.value))}
+              className="mt-2 w-full accent-blue-600"
+            />
+            <div className="mt-1 flex justify-between text-[11px] text-slate-400">
+              <span>1h</span>
+              <span>4h</span>
+              <span>8h</span>
+              <span>12h</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-slate-50 p-3.5 dark:border-slate-800 dark:bg-slate-950/60">
+            <div>
+              <p className="flex items-center gap-1.5 text-xs font-bold text-slate-900 dark:text-white">
+                <Server className="h-4 w-4 text-blue-600 dark:text-blue-400" aria-hidden="true" />
+                <span>{copy.server24x7Label}</span>
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500 dark:text-slate-400">
+                {copy.server24x7Hint}
+              </p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={server24x7}
+              onClick={() => setServer24x7((prev) => !prev)}
+              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full transition-colors ${
+                server24x7 ? 'bg-blue-600' : 'bg-slate-300 dark:bg-slate-700'
+              }`}
+            >
+              <span
+                className={`inline-block h-5 w-5 translate-y-0.5 rounded-full bg-white shadow transition-transform ${
+                  server24x7 ? 'translate-x-5' : 'translate-x-0.5'
+                }`}
+              />
+            </button>
+          </div>
+        </div>
+
+        {/* Cloud AI Subscription Tier Picker */}
+        <div className="mt-5 border-t border-slate-100 pt-5 dark:border-slate-800">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-bold text-slate-600 dark:text-slate-300">
+              {copy.cloudTierLabel}
+            </span>
+            <div className="flex items-center gap-2">
+              <label className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                {copy.customCloudLabel}:
+              </label>
+              <input
+                type="number"
+                min={0}
+                step={isKrw ? 5000 : 5}
+                value={monthlyCloudSpend}
+                onChange={(e) => {
+                  setCloudPresetId('custom');
+                  setMonthlyCloudSpend(Math.max(0, Number(e.target.value) || 0));
+                }}
+                className="w-28 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1 text-xs font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+              />
+            </div>
+          </div>
+
+          <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {CLOUD_SUBSCRIPTION_PRESETS.map((cp) => {
+              const active = cloudPresetId === cp.id;
+              return (
+                <button
+                  key={cp.id}
+                  type="button"
+                  onClick={() => selectCloudPreset(cp.id)}
+                  className={`rounded-xl border p-3 text-start transition ${
+                    active
+                      ? 'border-amber-500 bg-amber-50/70 ring-1 ring-amber-500/40 dark:bg-amber-950/30'
+                      : 'border-slate-200 bg-slate-50/60 hover:border-amber-400 dark:border-slate-800 dark:bg-slate-950/50'
+                  }`}
+                >
+                  <p className="text-xs font-extrabold text-slate-900 dark:text-white">
+                    {pickText(cp.label, locale)}
+                  </p>
+                  <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
+                    {pickText(cp.detail, locale)}
+                  </p>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* TCO Visual Bar Comparison + Break-Even Cards */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+            <Scale className="h-5 w-5" aria-hidden="true" />
+            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              {copy.tcoComparisonTitle} ({horizonYears}
+              {copy.yearsSuffix} · {horizonMonths}
+              {copy.monthsSuffix})
+            </h2>
+          </div>
+          <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+            Cloud: {formatMoney(monthlyCloudSpend, isKrw)}
+            {copy.perMonthSuffix} → {formatMoney(totalCloudCost, isKrw)}
+          </span>
+        </div>
+
+        {/* Visual Horizontal Bars */}
+        <div className="mt-6 space-y-4">
+          {[
+            {
+              key: 'A',
+              label: `[A] ${primary.device.shortName}`,
+              upfront: primary.price,
+              power: primary.cumulativePowerCost,
+              total: primary.totalTco,
+              barColor: 'bg-blue-600',
+              powerColor: 'bg-blue-300 dark:bg-blue-400',
+            },
+            {
+              key: 'B',
+              label: `[B] ${compare.device.shortName}`,
+              upfront: compare.price,
+              power: compare.cumulativePowerCost,
+              total: compare.totalTco,
+              barColor: 'bg-emerald-600',
+              powerColor: 'bg-emerald-300 dark:bg-emerald-400',
+            },
+            {
+              key: 'CLOUD',
+              label: `${copy.cloudTotalLabel} (${horizonYears}${copy.yearsSuffix})`,
+              upfront: totalCloudCost,
+              power: 0,
+              total: totalCloudCost,
+              barColor: 'bg-amber-500',
+              powerColor: 'bg-amber-300',
+            },
+          ].map((row) => {
+            const upfrontPct = Math.min(100, (row.upfront / maxBarCost) * 100);
+            const powerPct = Math.min(100 - upfrontPct, (row.power / maxBarCost) * 100);
+            return (
+              <div key={row.key}>
+                <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+                  <span className="font-extrabold text-slate-900 dark:text-white">
+                    {row.label}
+                  </span>
+                  <span className="font-bold text-slate-700 dark:text-slate-300">
+                    {formatMoney(row.total, isKrw)}
+                    {row.power > 0 && (
+                      <span className="ms-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                        ({copy.hardwareUpfrontLabel} {formatMoney(row.upfront, isKrw)} +{' '}
+                        {copy.cumulativePowerLabel} {formatMoney(row.power, isKrw)})
+                      </span>
+                    )}
+                  </span>
+                </div>
+                <div className="mt-1.5 flex h-4 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div
+                    className={`h-full transition-all duration-300 ${row.barColor}`}
+                    style={{ width: `${Math.max(2, upfrontPct)}%` }}
+                  />
+                  {row.power > 0 && (
+                    <div
+                      className={`h-full transition-all duration-300 ${row.powerColor}`}
+                      style={{ width: `${Math.max(0.8, powerPct)}%` }}
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Summary Metric Cards for Machine A & Machine B */}
+        <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {[
+            { tag: 'A', data: primary, ring: 'border-blue-200 dark:border-blue-900/60' },
+            { tag: 'B', data: compare, ring: 'border-emerald-200 dark:border-emerald-900/60' },
+          ].map(({ tag, data, ring }) => {
+            const saves = data.netDiffVsCloud >= 0;
+            return (
+              <div
+                key={tag}
+                className={`rounded-xl border ${ring} bg-slate-50/70 p-4 dark:bg-slate-950/60`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    [{tag}] {data.device.shortName}
+                  </p>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+                      saves
+                        ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300'
+                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300'
+                    }`}
+                  >
+                    {saves ? copy.savesMoneyLabel : copy.costsMoreLabel}{' '}
+                    {formatMoney(Math.abs(data.netDiffVsCloud), isKrw)}
+                  </span>
+                </div>
+
+                <dl className="mt-3 grid grid-cols-2 gap-3 text-xs">
+                  <div className="rounded-lg bg-white p-2.5 dark:bg-slate-900">
+                    <dt className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {copy.monthlyPowerLabel}
+                    </dt>
+                    <dd className="mt-0.5 flex items-center gap-1 font-extrabold text-slate-900 dark:text-white">
+                      <Zap className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
+                      {formatMoney(data.monthlyPowerCost, isKrw)}
+                      {copy.perMonthSuffix}
+                    </dd>
+                  </div>
+                  <div className="rounded-lg bg-white p-2.5 dark:bg-slate-900">
+                    <dt className="text-[11px] text-slate-500 dark:text-slate-400">
+                      {copy.breakEvenLabel}
+                    </dt>
+                    <dd className="mt-0.5 font-extrabold text-blue-700 dark:text-blue-400">
+                      {formatBreakEven(data.breakEvenMonths)}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Honest Buying Verdict Banner (for Primary Machine A) */}
+        <div
+          className={`mt-5 rounded-xl border p-4 ${
+            verdictKind === 'hw'
+              ? 'border-emerald-300 bg-emerald-50/70 text-emerald-950 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-100'
+              : verdictKind === 'hybrid'
+                ? 'border-amber-300 bg-amber-50/70 text-amber-950 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-100'
+                : 'border-blue-300 bg-blue-50/70 text-blue-950 dark:border-blue-900 dark:bg-blue-950/30 dark:text-blue-100'
+          }`}
+        >
+          <div className="flex items-start gap-3">
+            {verdictKind === 'hw' ? (
+              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+            ) : verdictKind === 'hybrid' ? (
+              <Sparkles className="mt-0.5 h-5 w-5 shrink-0 text-amber-600 dark:text-amber-400" />
+            ) : (
+              <TriangleAlert className="mt-0.5 h-5 w-5 shrink-0 text-blue-600 dark:text-blue-400" />
+            )}
+            <div className="text-xs leading-relaxed sm:text-sm">
+              <p className="font-extrabold">
+                {copy.verdictTitle} — {primary.device.shortName}
+              </p>
+              <p className="mt-1">
+                {verdictKind === 'hw'
+                  ? copy.verdictHwWin
+                  : verdictKind === 'hybrid'
+                    ? copy.verdictHybridWin
+                    : copy.verdictCloudWin}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Local AI Capability Side-by-Side Comparison */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+          <Cpu className="h-5 w-5" aria-hidden="true" />
+          <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+            {copy.capabilityTitle}
+          </h2>
+        </div>
+
+        <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-2">
+          {[
+            { tag: 'A', data: primary, badgeClass: 'bg-blue-600 text-white' },
+            { tag: 'B', data: compare, badgeClass: 'bg-emerald-600 text-white' },
+          ].map(({ tag, data, badgeClass }) => (
+            <div
+              key={tag}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-950/60"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span
+                      className={`inline-flex h-6 w-6 items-center justify-center rounded-md text-xs font-black ${badgeClass}`}
+                    >
+                      {tag}
+                    </span>
+                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                      {data.device.name}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="mt-4 grid grid-cols-3 gap-2 text-center">
+                  <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                      {copy.usableMemLabel}
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-blue-600 dark:text-blue-400">
+                      {data.usableMemoryGB} GB
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                      {copy.bandwidthLabel}
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-slate-900 dark:text-white">
+                      {data.device.memoryBandwidthGBs} GB/s
+                    </p>
+                  </div>
+                  <div className="rounded-xl border border-slate-200 bg-white p-2.5 dark:border-slate-800 dark:bg-slate-900">
+                    <p className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                      {copy.runnableModelsLabel}
+                    </p>
+                    <p className="mt-0.5 text-sm font-black text-emerald-600 dark:text-emerald-400">
+                      {data.runnableCount} / {models.length}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Max Runnable Tier & Cloud Equivalent */}
+                <div className="mt-4 space-y-2 rounded-xl border border-slate-200 bg-white p-3.5 text-xs dark:border-slate-800 dark:bg-slate-900">
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="shrink-0 font-semibold text-slate-500 dark:text-slate-400">
+                      {copy.maxLocalTierLabel}
+                    </span>
+                    <span className="text-end font-extrabold text-slate-900 dark:text-white">
+                      {pickText(data.preset.maxModelSummary, locale)}
+                    </span>
+                  </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <span className="shrink-0 font-semibold text-slate-500 dark:text-slate-400">
+                      {copy.cloudEquivLabel}
+                    </span>
+                    <span className="text-end font-bold text-indigo-600 dark:text-indigo-400">
+                      {pickText(data.preset.cloudEquivalentSummary, locale)}
+                    </span>
+                  </div>
+                  <div className="border-t border-slate-100 pt-2 dark:border-slate-800">
+                    <div className="flex items-center justify-between py-0.5">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {copy.topChatLabel}
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-white">
+                        {data.topChat
+                          ? `${data.topChat.model.name} (${formatSpeed(data.topChat)})`
+                          : '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between py-0.5">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {copy.topCodingLabel}
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-white">
+                        {data.topCoding
+                          ? `${data.topCoding.model.name} (${formatSpeed(data.topCoding)})`
+                          : '-'}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between py-0.5">
+                      <span className="text-slate-500 dark:text-slate-400">
+                        {copy.topImageLabel}
+                      </span>
+                      <span className="font-bold text-slate-900 dark:text-white">
+                        {data.topImage
+                          ? `${data.topImage.model.name} (${formatSpeed(data.topImage)})`
+                          : '-'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Best For & Honest Caveat */}
+                <div className="mt-3 space-y-2 text-xs leading-relaxed">
+                  <p className="rounded-lg bg-emerald-50/70 px-3 py-2 text-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-200">
+                    <strong className="me-1.5">{copy.bestForLabel}:</strong>
+                    {pickText(data.preset.bestFor, locale)}
+                  </p>
+                  <p className="rounded-lg bg-amber-50/70 px-3 py-2 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+                    <strong className="me-1.5">{copy.caveatLabel}:</strong>
+                    {pickText(data.preset.caveat, locale)}
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-4 pt-2">
+                <Link
+                  href={`/${locale}/device/${data.device.slug}/`}
+                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-blue-400"
+                >
+                  <span>{copy.viewFullSpecsCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  );
+}

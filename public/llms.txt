@@ -3,7 +3,9 @@
 > Privacy-first Local AI & Cloud AI hardware compatibility checker running 100% locally inside the user's browser with zero server hardware uploads.
 
 ## Core Capabilities
-- **Local Hardware Detection (Zero Upload):** Dual-adapter WebGPU probing (`high-performance` + `low-power`), lightweight compute benchmark, silent WebGL2 fallback, consumer device picker (78+ PCs, Macs, GPUs, and smartphones), and Anti-ClickFix read-only deep scan parsing.
+- **Local Hardware Detection (Zero Upload):** Dual-adapter WebGPU probing (`high-performance` + `low-power`), lightweight compute benchmark, silent WebGL2 fallback, consumer device picker (82+ PCs, Macs, GPUs, NVIDIA DGX Spark, and smartphones), and Anti-ClickFix read-only deep scan parsing.
+- **Local AI Hardware ROI & TCO Calculator:** Interactive side-by-side comparison of purchase cost, electricity TCO, break-even months, and live runnable model quality for Mac mini M4/M4 Pro, MacBook Pro M4 Max, Mac Studio M5 Max, NVIDIA DGX Spark (128GB), and RTX PCs vs monthly Cloud AI subscriptions.
+- **AI Practical Tips, Free Courses, Vibe Coding & Hot Trends Hub:** Actionable zero-hype playbooks for AI game development (Vibe Coding / Phaser / Godot), honest AI side-hustle reality checks, 100% free official AI courses, and daily auto-synced trend feeds.
 - **Realistic Local AI Recommendations:** Applies OS safe memory margins (Discrete VRAM - 1GB, Apple Silicon 70%, Smartphones 60%), `Q4_K_M`+ quantization floor, Hybrid GPU+RAM Offloading detection (up to +40%), human-readable tok/s speed tiers, required storage, download time estimates, and authoritative Cloud AI intelligence equivalents.
 - **Weekly Auto-Synced Global AI Rankings:** Independent Local AI, Cloud AI, and Combined Top 5 category leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video.
 - **Daily AI News & Community Briefing:** Automated daily summaries synthesizing global AI news and real-user hardware feedback (Reddit, Hacker News, GeekNews, Hugging Face) from a practical PC/Mac/Phone perspective.
@@ -25,6 +27,8 @@
 ## Key Routes
 - Home & Live Scanner: `https://aispeclab.com/{lang}/`
 - Global Local + Cloud AI Rankings: `https://aispeclab.com/{lang}/rankings/`
+- Local AI Hardware ROI vs Cloud Calculator: `https://aispeclab.com/{lang}/roi/`
+- AI Practical Tips, Free Courses & Hot Trends Hub: `https://aispeclab.com/{lang}/trends/`
 - Daily AI News & Community Briefing: `https://aispeclab.com/{lang}/news/`
 - Cloud AI & Privacy Opt-Out Guide: `https://aispeclab.com/{lang}/cloud-ai/`
 - Deep-Dive Technical Guides: `https://aispeclab.com/{lang}/guides/` and `https://aispeclab.com/{lang}/guides/{slug}/`

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, BookOpen, ChevronDown, HelpCircle, Newspaper } from 'lucide-react';
+import { ArrowRight, BookOpen, Calculator, ChevronDown, Flame, HelpCircle, Newspaper } from 'lucide-react';
 import {
   buildCanonicalUrl,
   isValidLocale,
@@ -10,6 +10,8 @@ import {
 } from '@/lib/site-config';
 import { getDictionary, pickText } from '@/lib/i18n';
 import { getNewsUiCopy } from '@/lib/news-i18n';
+import { getRoiUiCopy } from '@/lib/roi-data';
+import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import {
   CLOUD_AI_CATALOG,
   DEVICES,
@@ -54,6 +56,8 @@ export default async function LocaleHomePage({
 
   const dict = getDictionary(lang);
   const newsCopy = getNewsUiCopy(lang);
+  const roiCopy = getRoiUiCopy(lang);
+  const trendsCopy = getTrendsUiCopy(lang);
   const popularDevices = getPopularDevices(12);
   const topModels = LOCAL_MODELS.slice(0, 12);
 
@@ -102,6 +106,53 @@ export default async function LocaleHomePage({
         cloudServices={CLOUD_AI_CATALOG.services}
         midEditorialSlot={
           <div className="space-y-6">
+            {/* Hardware ROI Calculator + AI Practical Trends Feature Strip */}
+            <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              <Link
+                href={`/${lang}/roi/`}
+                className="group flex flex-col justify-between rounded-2xl border border-teal-200/80 bg-gradient-to-br from-teal-50/60 via-white to-blue-50/40 p-6 shadow-xs transition hover:border-teal-500 hover:shadow-md dark:border-teal-900/60 dark:from-teal-950/30 dark:via-slate-900 dark:to-slate-900"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-100 px-3 py-1 text-[11px] font-extrabold text-teal-800 dark:bg-teal-950 dark:text-teal-300">
+                    <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+                    {roiCopy.homeCardBadge}
+                  </span>
+                  <h2 className="mt-3 text-lg font-extrabold leading-snug text-slate-900 group-hover:text-teal-700 dark:text-white dark:group-hover:text-teal-300">
+                    {roiCopy.homeCardTitle}
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    {roiCopy.homeCardSubtitle}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-teal-700 dark:text-teal-400">
+                  <span>{roiCopy.homeCardCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+
+              <Link
+                href={`/${lang}/trends/`}
+                className="group flex flex-col justify-between rounded-2xl border border-violet-200/80 bg-gradient-to-br from-violet-50/60 via-white to-amber-50/40 p-6 shadow-xs transition hover:border-violet-500 hover:shadow-md dark:border-violet-900/60 dark:from-violet-950/30 dark:via-slate-900 dark:to-slate-900"
+              >
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-[11px] font-extrabold text-violet-800 dark:bg-violet-950 dark:text-violet-300">
+                    <Flame className="h-3.5 w-3.5" aria-hidden="true" />
+                    {trendsCopy.homeCardBadge}
+                  </span>
+                  <h2 className="mt-3 text-lg font-extrabold leading-snug text-slate-900 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">
+                    {trendsCopy.homeCardTitle}
+                  </h2>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                    {trendsCopy.homeCardSubtitle}
+                  </p>
+                </div>
+                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-violet-700 dark:text-violet-400">
+                  <span>{trendsCopy.homeCardCta}</span>
+                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </section>
+
             {/* CLS = 0.00 AdSense Leaderboard */}
             <AdSlot slotId="home-mid-leaderboard" variant="horizontal" />
 

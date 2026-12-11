@@ -6397,5 +6397,344 @@
         "Ideale per note offline 1B–3B + Combo Cloud AI 100% gratis"
       ]
     }
+  },
+  {
+    "slug": "nvidia-dgx-spark-128gb",
+    "name": "NVIDIA DGX Spark (GB10 · 128GB Unified)",
+    "shortName": "DGX Spark 128GB",
+    "aliases": [
+      "dgx spark",
+      "nvidia dgx spark",
+      "project digits",
+      "gb10",
+      "grace blackwell",
+      "dgx-spark",
+      "asus ascent gx10",
+      "msi edge expert",
+      "dell pro max gb10"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "unified-memory",
+    "vramGB": 128,
+    "defaultRamGB": 128,
+    "memoryBandwidthGBs": 273,
+    "fp16Tflops": 250,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 10,
+    "benchmarkScore": 96,
+    "architectureTip": {
+      "en": "NVIDIA DGX Spark (GB10 Grace Blackwell) pairs 128GB LPDDR5X unified memory (~89.6GB safe budget) with native CUDA, 1 PFLOP FP4 Tensor Cores, and DGX OS Ubuntu. Because bandwidth is 273 GB/s, prioritize NVFP4/FP4 models via TensorRT-LLM or vLLM (up to ~200B inference & 70B local LoRA fine-tuning), or link two units over ConnectX-7 (200Gbps) for 256GB.",
+      "ko": "NVIDIA DGX Spark(GB10 Grace Blackwell)는 128GB 통합 메모리(안전 가용 약 89.6GB)와 네이티브 CUDA·FP4 1 PFLOP 텐서코어를 제공합니다. 메모리 대역폭(273 GB/s)은 맥 스튜디오보다 낮아 순수 챗봇 속도보다 TensorRT-LLM FP4(최대 200B) 추론, 70B 로컬 파인튜닝(Unsloth·NeMo), ConnectX-7 2대 클러스터링(256GB) 용도로 진가를 발휘합니다.",
+      "ja": "NVIDIA DGX Spark（GB10 Grace Blackwell）は128GBユニファイドメモリ（安全枠 約89.6GB）とネイティブCUDA・FP4 1 PFLOPを搭載します。帯域幅は273 GB/sのため、単なるチャット速度よりもTensorRT-LLMによるFP4推論（最大200B）や70Bローカルファインチューニング、2台連携（256GB）に最適です。",
+      "es": "NVIDIA DGX Spark (GB10 Grace Blackwell) combina 128GB de memoria unificada (~89.6GB útiles) con CUDA nativo y 1 PFLOP FP4. Con 273 GB/s de ancho de banda, destaca en fine-tuning local de 70B, inferencia FP4 (hasta 200B) con TensorRT-LLM y clústeres de 2 unidades vía ConnectX-7.",
+      "hi": "NVIDIA DGX Spark (GB10) में 128GB यूनिफाइड मेमोरी (~89.6GB सुरक्षित) और नेटिव CUDA FP4 (1 PFLOP) है। यह 70B लोकल फाइन-ट्यूनिंग और 200B FP4 मॉडल चलाने वाले डेवलपर्स के लिए बना है।",
+      "ar": "يجمع NVIDIA DGX Spark (GB10) بين 128GB ذاكرة موحدة (~89.6GB آمنة) ودعم CUDA الأصلي بقدرة 1 PFLOP FP4. مثالي للضبط الدقيق المحلي لنماذج 70B وتشغيل نماذج FP4 حتى 200B.",
+      "fr": "NVIDIA DGX Spark (GB10) combine 128 Go de mémoire unifiée (~89,6 Go sûrs) avec CUDA natif et 1 PFLOP FP4. Idéal pour le fine-tuning local 70B et l'inférence FP4 jusqu'à 200B via TensorRT-LLM.",
+      "de": "NVIDIA DGX Spark (GB10) bietet 128 GB Unified Memory (~89,6 GB sicher), natives CUDA und 1 PFLOP FP4. Optimal für lokales 70B-Fine-Tuning und FP4-Inferenz bis 200B mit TensorRT-LLM.",
+      "pt": "NVIDIA DGX Spark (GB10) combina 128GB de memória unificada (~89,6GB úteis) com CUDA nativo e 1 PFLOP FP4. Ideal para fine-tuning local 70B e inferência FP4 até 200B.",
+      "it": "NVIDIA DGX Spark (GB10) offre 128GB di memoria unificata (~89,6GB sicuri), CUDA nativo e 1 PFLOP FP4. Ideale per fine-tuning locale 70B e inferenza FP4 fino a 200B."
+    },
+    "highlights": {
+      "en": [
+        "~89.6 GB safe usable unified memory (128GB total, 273 GB/s LPDDR5X)",
+        "Full native CUDA, TensorRT-LLM NVFP4 (up to 200B) & 70B LoRA fine-tuning",
+        "2-node ConnectX-7 (200Gbps) clustering expands memory to 256GB (~170W load)"
+      ],
+      "ko": [
+        "128GB 통합 메모리 중 안전 가용 약 89.6 GB (LPDDR5X 273 GB/s)",
+        "네이티브 CUDA·TensorRT-LLM FP4(최대 200B 추론) & 70B 파인튜닝 지원",
+        "ConnectX-7 200Gbps 2대 직결 시 256GB 확장 가능 (AI 부하 약 170W)"
+      ],
+      "ja": [
+        "128GBユニファイドメモリ中 安全枠 約89.6 GB（帯域 273 GB/s）",
+        "ネイティブCUDA・TensorRT-LLM FP4（最大200B）＆70Bファインチューニング対応",
+        "ConnectX-7 200Gbpsで2台接続し256GBへ拡張可能"
+      ],
+      "es": [
+        "~89.6 GB de memoria unificada útil (128GB total, 273 GB/s)",
+        "CUDA nativo, TensorRT-LLM FP4 (hasta 200B) y fine-tuning local 70B",
+        "Clúster de 2 nodos vía ConnectX-7 para escalar a 256GB"
+      ],
+      "hi": [
+        "~89.6 GB सुरक्षित यूनिफाइड मेमोरी (128GB कुल, 273 GB/s)",
+        "नेटिव CUDA, FP4 200B इंफरेंस और 70B लोकल फाइन-ट्यूनिंग"
+      ],
+      "ar": [
+        "~89.6 GB ذاكرة موحدة آمنة (إجمالي 128GB، عرض نطاق 273 GB/s)",
+        "دعم CUDA الأصلي وتشغيل نماذج FP4 حتى 200B وضبط 70B محلياً"
+      ],
+      "fr": [
+        "~89,6 Go de mémoire unifiée sûre (128 Go total, 273 Go/s)",
+        "CUDA natif, inférence FP4 jusqu'à 200B et fine-tuning local 70B"
+      ],
+      "de": [
+        "~89,6 GB sicherer Unified Memory (128 GB gesamt, 273 GB/s)",
+        "Natives CUDA, FP4-Inferenz bis 200B & lokales 70B-Fine-Tuning"
+      ],
+      "pt": [
+        "~89,6 GB de memória unificada segura (128GB total, 273 GB/s)",
+        "CUDA nativo, inferência FP4 até 200B e fine-tuning local 70B"
+      ],
+      "it": [
+        "~89,6 GB di memoria unificata sicura (128GB totali, 273 GB/s)",
+        "CUDA nativo, inferenza FP4 fino a 200B e fine-tuning locale 70B"
+      ]
+    }
+  },
+  {
+    "slug": "mac-mini-m4-pro-48gb",
+    "name": "Mac mini M4 Pro (48GB Unified)",
+    "shortName": "Mac mini M4 Pro 48GB",
+    "aliases": [
+      "mac mini m4 pro 48",
+      "mac mini m4 pro 48gb",
+      "apple m4 pro 48gb",
+      "m4 pro mini 48"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 48,
+    "defaultRamGB": 48,
+    "memoryBandwidthGBs": 273,
+    "fp16Tflops": 9.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2024,
+    "popularityRank": 15,
+    "benchmarkScore": 87,
+    "architectureTip": {
+      "en": "Mac mini M4 Pro (48GB Unified) gives ~33.6GB safe AI memory at 273 GB/s while sipping ~45W under inference load. Ideal as a whisper-quiet 24/7 home AI server running 14B–32B Q4_K_M models via MLX or LM Studio.",
+      "ko": "Mac mini M4 Pro (48GB 통합 메모리)는 안전 가용 약 33.6GB와 273 GB/s 대역폭을 제공하면서 AI 실행 전력은 약 45W에 불과합니다. 14B~32B 코딩·추론 모델을 무소음 24시간 개인 AI 서버로 돌리기 가장 균형 잡힌 가성비 미니 워크스테이션입니다.",
+      "ja": "Mac mini M4 Pro（48GB）は安全枠 約33.6GB・273 GB/sをわずか約45Wの低消費電力で実現。14B〜32Bモデルを静音24時間ローカルAIサーバーとして運用する定番機です。",
+      "es": "Mac mini M4 Pro (48GB) ofrece ~33.6GB útiles a 273 GB/s consumiendo solo ~45W bajo carga. Ideal como servidor doméstico silencioso 24/7 para modelos de 14B–32B con MLX o LM Studio.",
+      "hi": "Mac mini M4 Pro (48GB) ~33.6GB सुरक्षित AI मेमोरी और 273 GB/s बैंडविड्थ ~45W बिजली में देता है। 14B–32B मॉडल के लिए शांत 24/7 होम AI सर्वर के रूप में बेहतरीन है।",
+      "ar": "يوفر Mac mini M4 Pro (48GB) ذاكرة آمنة ~33.6GB وعرض نطاق 273 GB/s باستهلاك ~45W فقط. مثالي كخادم AI منزلي هادئ 24/7 لنماذج 14B–32B.",
+      "fr": "Le Mac mini M4 Pro (48 Go) offre ~33,6 Go sûrs à 273 Go/s pour ~45 W en charge. Parfait en serveur IA domestique silencieux 24/7 pour les modèles 14B–32B.",
+      "de": "Der Mac mini M4 Pro (48 GB) bietet ~33,6 GB sicheren KI-Speicher bei 273 GB/s und nur ~45 W Last. Ideal als leiser 24/7-Heimserver für 14B–32B Modelle.",
+      "pt": "O Mac mini M4 Pro (48GB) entrega ~33,6GB úteis a 273 GB/s consumindo ~45W. Ideal como servidor doméstico silencioso 24/7 para modelos 14B–32B.",
+      "it": "Mac mini M4 Pro (48GB) offre ~33,6GB sicuri a 273 GB/s con soli ~45W. Ideale come server AI domestico silenzioso 24/7 per modelli 14B–32B."
+    },
+    "highlights": {
+      "en": [
+        "~33.6 GB safe usable AI memory (273 GB/s Apple Silicon unified memory)",
+        "Comfortably runs 32B coding & reasoning models (Qwen 2.5 32B) with long context",
+        "Ultra-low ~45W AI power draw (~$3–5/mo electricity even on 24/7 home server)"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 33.6 GB (대역폭 273 GB/s)",
+        "32B급 고성능 코딩·추론 모델(Qwen 2.5 32B 등)과 긴 문서 컨텍스트 쾌적 실행",
+        "AI 추론 시 약 45W 저전력 (24시간 개인 서버 가동 시에도 월 전기료 수천 원대)"
+      ],
+      "ja": [
+        "安全利用可能メモリ 約33.6 GB（帯域 273 GB/s）",
+        "32Bクラスの高精度コーディング・推論モデルを余裕で実行",
+        "約45Wの超低消費電力で24時間ホームAIサーバーに最適"
+      ],
+      "es": [
+        "~33.6 GB de memoria útil segura (273 GB/s)",
+        "Ejecuta modelos de 32B para código y razonamiento con amplio contexto",
+        "Bajo consumo (~45W): factura eléctrica mínima incluso 24/7"
+      ],
+      "hi": [
+        "~33.6 GB सुरक्षित AI मेमोरी (273 GB/s बैंडविड्थ)",
+        "32B कोडिंग और रीजनिंग मॉडल के लिए उपयुक्त (~45W कम बिजली)"
+      ],
+      "ar": [
+        "~33.6 GB ذاكرة آمنة للذكاء الاصطناعي (273 GB/s)",
+        "يشغّل نماذج 32B للبرمجة والاستدلال بسلاسة وباستهلاك طاقة منخفض (~45W)"
+      ],
+      "fr": [
+        "~33,6 Go de mémoire IA sûre (273 Go/s)",
+        "Exécute les modèles 32B de code et raisonnement à ~45 W seulement"
+      ],
+      "de": [
+        "~33,6 GB sicherer KI-Speicher (273 GB/s)",
+        "Führt 32B-Coding- & Reasoning-Modelle leise bei nur ~45 W aus"
+      ],
+      "pt": [
+        "~33,6 GB de memória segura (273 GB/s)",
+        "Roda modelos 32B de código e raciocínio com baixo consumo (~45W)"
+      ],
+      "it": [
+        "~33,6 GB di memoria IA sicura (273 GB/s)",
+        "Esegue modelli 32B per codice e ragionamento con soli ~45W"
+      ]
+    }
+  },
+  {
+    "slug": "mac-mini-m4-pro-64gb",
+    "name": "Mac mini M4 Pro (64GB Unified)",
+    "shortName": "Mac mini M4 Pro 64GB",
+    "aliases": [
+      "mac mini m4 pro 64",
+      "mac mini m4 pro 64gb",
+      "apple m4 pro 64gb",
+      "m4 pro mini 64",
+      "mac mini 64gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 64,
+    "defaultRamGB": 64,
+    "memoryBandwidthGBs": 273,
+    "fp16Tflops": 9.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2024,
+    "popularityRank": 16,
+    "benchmarkScore": 91,
+    "architectureTip": {
+      "en": "Mac mini M4 Pro (64GB Unified) unlocks ~44.8GB safe AI memory at 273 GB/s in a palm-sized ~45W box. Runs 32B models with huge 64K+ context effortlessly and can even load quantized 70B models via Apple MLX.",
+      "ko": "Mac mini M4 Pro (64GB 통합 메모리)는 손바닥 크기·약 45W 전력으로 안전 가용 약 44.8GB(273 GB/s)를 확보합니다. 32B 모델에 초대형 문서 컨텍스트를 띄워도 넉넉하며, MLX 양자화로 70B급 모델까지 진입할 수 있는 데스크톱 로컬 AI 스위트스팟입니다.",
+      "ja": "Mac mini M4 Pro（64GB）は安全枠 約44.8GB・273 GB/sを手のひらサイズ（約45W）で実現。32Bモデルの長文運用に加え、Apple MLXで70B級量子化モデルの実行にも対応します。",
+      "es": "Mac mini M4 Pro (64GB) ofrece ~44.8GB útiles a 273 GB/s en un equipo compacto de ~45W. Corre modelos 32B con contextos enormes e incluso modelos 70B cuantizados vía Apple MLX.",
+      "hi": "Mac mini M4 Pro (64GB) ~44.8GB सुरक्षित मेमोरी (273 GB/s) देता है। 32B मॉडल लंबे कॉन्टेक्स्ट के साथ और 70B क्वांटाइज़्ड मॉडल Apple MLX पर चला सकता है।",
+      "ar": "يفتح Mac mini M4 Pro (64GB) ذاكرة آمنة ~44.8GB (273 GB/s) في جهاز صغير ~45W، لتشغيل نماذج 32B بسياق طويل وحتى نماذج 70B عبر MLX.",
+      "fr": "Le Mac mini M4 Pro (64 Go) offre ~44,8 Go sûrs à 273 Go/s dans un format compact ~45 W : modèles 32B à long contexte et même 70B quantifiés via Apple MLX.",
+      "de": "Der Mac mini M4 Pro (64 GB) bietet ~44,8 GB sicheren KI-Speicher bei 273 GB/s (~45 W) — perfekt für 32B mit langem Kontext und sogar quantisierte 70B-Modelle über MLX.",
+      "pt": "O Mac mini M4 Pro (64GB) oferece ~44,8GB úteis a 273 GB/s em ~45W, rodando modelos 32B com contexto longo e até 70B quantizados via Apple MLX.",
+      "it": "Mac mini M4 Pro (64GB) offre ~44,8GB sicuri a 273 GB/s in ~45W, eseguendo modelli 32B a lungo contesto e persino 70B quantizzati con Apple MLX."
+    },
+    "highlights": {
+      "en": [
+        "~44.8 GB safe usable AI memory (273 GB/s unified memory)",
+        "Fits 32B models with massive context AND loads 70B Q4_K_M models via MLX",
+        "Fraction of the cost and electricity of a dual-GPU workstation (~45W load)"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 44.8 GB (대역폭 273 GB/s)",
+        "32B 초대형 컨텍스트는 물론 MLX 양자화로 70B급 대형 모델 실행 진입",
+        "듀얼 GPU 워크스테이션 대비 훨씬 낮은 구입비와 전기료(부하 약 45W)"
+      ],
+      "ja": [
+        "安全利用可能メモリ 約44.8 GB（帯域 273 GB/s）",
+        "32B長文運用に加え、70B級Q4モデルにも対応する高コスパ構成",
+        "デュアルGPU機より遥かに省電力・静音（約45W）"
+      ],
+      "es": [
+        "~44.8 GB de memoria útil segura (273 GB/s)",
+        "Ideal para 32B con contexto largo y entrada a modelos 70B vía MLX",
+        "Mínimo consumo (~45W) y ruido frente a torres con doble GPU"
+      ],
+      "hi": [
+        "~44.8 GB सुरक्षित AI मेमोरी (273 GB/s)",
+        "32B बड़े कॉन्टेक्स्ट और 70B MLX मॉडल चलाने के लिए बेहतरीन (~45W)"
+      ],
+      "ar": [
+        "~44.8 GB ذاكرة آمنة للذكاء الاصطناعي (273 GB/s)",
+        "يدعم نماذج 32B بسياق ضخم و70B عبر MLX باستهلاك ~45W فقط"
+      ],
+      "fr": [
+        "~44,8 Go de mémoire IA sûre (273 Go/s)",
+        "Gère les modèles 32B long contexte et 70B quantifiés via MLX (~45 W)"
+      ],
+      "de": [
+        "~44,8 GB sicherer KI-Speicher (273 GB/s)",
+        "Ideal für 32B mit langem Kontext und 70B-Einstieg via MLX (~45 W)"
+      ],
+      "pt": [
+        "~44,8 GB de memória segura (273 GB/s)",
+        "Suporta modelos 32B com contexto longo e 70B via MLX (~45W)"
+      ],
+      "it": [
+        "~44,8 GB di memoria IA sicura (273 GB/s)",
+        "Supporta modelli 32B a lungo contesto e 70B via MLX (~45W)"
+      ]
+    }
+  },
+  {
+    "slug": "mac-studio-m5-max-128gb",
+    "name": "Mac Studio M5 Max (128GB Unified)",
+    "shortName": "Mac Studio M5 Max 128GB",
+    "aliases": [
+      "mac studio m5 max",
+      "mac studio m5 max 128",
+      "mac studio m5 max 128gb",
+      "apple m5 max 128gb",
+      "m5 max 128gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 128,
+    "defaultRamGB": 128,
+    "memoryBandwidthGBs": 614,
+    "fp16Tflops": 38,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 17,
+    "benchmarkScore": 98,
+    "architectureTip": {
+      "en": "Mac Studio M5 Max (128GB Unified) pairs ~89.6GB safe AI memory with 614 GB/s bandwidth — more than 2.2x the memory bandwidth of NVIDIA DGX Spark! For single-user 70B LLM chat, coding agents, and multi-model MLX workflows, it delivers faster token speed at lower street cost (~95W load).",
+      "ko": "Mac Studio M5 Max (128GB 통합 메모리)는 안전 가용 약 89.6GB와 614 GB/s의 초고속 대역폭을 갖춰 NVIDIA DGX Spark(273 GB/s)보다 단일 사용자 70B 챗봇·코딩 토큰 생성 속도가 2배 이상 빠릅니다. CUDA 파인튜닝이 필수가 아니라면 가장 강력한 개인·팀용 로컬 AI 워크스테이션입니다.",
+      "ja": "Mac Studio M5 Max（128GB）は安全枠 約89.6GBと614 GB/sの広帯域を備え、単一ユーザーの70Bチャット・コーディング速度ではDGX Spark（273 GB/s）の2倍以上高速。MLXでのローカルAI運用における最強格です。",
+      "es": "Mac Studio M5 Max (128GB) combina ~89.6GB útiles con 614 GB/s de ancho de banda — más del doble que NVIDIA DGX Spark. Ofrece generación de tokens mucho más rápida en modelos 70B con Apple MLX (~95W).",
+      "hi": "Mac Studio M5 Max (128GB) में ~89.6GB सुरक्षित मेमोरी और 614 GB/s बैंडविड्थ है, जो 70B चैट और कोडिंग के लिए DGX Spark से 2 गुना तेज़ टोकन स्पीड देता है।",
+      "ar": "يجمع Mac Studio M5 Max (128GB) بين ~89.6GB ذاكرة آمنة وعرض نطاق 614 GB/s — أكثر من ضعف DGX Spark، ما يمنح سرعة فائقة لنماذج 70B عبر Apple MLX.",
+      "fr": "Le Mac Studio M5 Max (128 Go) combine ~89,6 Go sûrs et 614 Go/s de bande passante — plus du double du DGX Spark — pour des modèles 70B rapides sur Apple MLX.",
+      "de": "Der Mac Studio M5 Max (128 GB) vereint ~89,6 GB sicheren KI-Speicher mit 614 GB/s Bandbreite — über doppelt so schnell wie der DGX Spark bei 70B-Token-Generierung.",
+      "pt": "O Mac Studio M5 Max (128GB) combina ~89,6GB úteis e 614 GB/s — mais que o dobro do DGX Spark — entregando geração muito mais rápida em modelos 70B no Apple MLX.",
+      "it": "Mac Studio M5 Max (128GB) unisce ~89,6GB sicuri e 614 GB/s di banda — oltre il doppio del DGX Spark — per una generazione velocissima sui modelli 70B con Apple MLX."
+    },
+    "highlights": {
+      "en": [
+        "~89.6 GB safe usable unified memory with massive 614 GB/s bandwidth",
+        "2.2x faster 70B token generation than DGX Spark for single-user chat & coding",
+        "Whisper-quiet desktop footprint (~95W AI load) with native Apple MLX speed"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 89.6 GB (초고속 614 GB/s 대역폭)",
+        "단일 사용자 70B 추론·코딩 속도에서 DGX Spark 대비 2배 이상 빠른 체감 속도",
+        "약 95W 저소음 데스크톱으로 70B+ 대형 모델과 멀티 AI 에이전트 상시 가동"
+      ],
+      "ja": [
+        "安全利用可能メモリ 約89.6 GB（614 GB/s 超広帯域）",
+        "70Bクラスの単一ユーザー推論速度でDGX Sparkを2倍以上上回る快適さ",
+        "約95Wの静音設計で70B級モデルとマルチエージェントを常時稼働"
+      ],
+      "es": [
+        "~89.6 GB de memoria útil con 614 GB/s de ancho de banda",
+        "Más del doble de velocidad en 70B frente a DGX Spark para uso individual",
+        "Silencioso y eficiente (~95W) con aceleración Apple MLX"
+      ],
+      "hi": [
+        "~89.6 GB सुरक्षित मेमोरी और 614 GB/s बैंडविड्थ",
+        "70B चैट और कोडिंग के लिए DGX Spark से 2x तेज़ (~95W)"
+      ],
+      "ar": [
+        "~89.6 GB ذاكرة آمنة وعرض نطاق 614 GB/s",
+        "سرعة توليد 70B تفوق DGX Spark بمرتين للاستخدام الفردي (~95W)"
+      ],
+      "fr": [
+        "~89,6 Go de mémoire IA sûre avec 614 Go/s de bande passante",
+        "2x plus rapide que le DGX Spark en génération 70B solo (~95 W)"
+      ],
+      "de": [
+        "~89,6 GB sicherer KI-Speicher mit 614 GB/s Bandbreite",
+        "Über 2x schnellere 70B-Token-Rate als DGX Spark im Einzelbetrieb (~95 W)"
+      ],
+      "pt": [
+        "~89,6 GB de memória útil com 614 GB/s de banda",
+        "Mais de 2x mais rápido que o DGX Spark em 70B solo (~95W)"
+      ],
+      "it": [
+        "~89,6 GB di memoria sicura con 614 GB/s di banda",
+        "Oltre 2x più veloce del DGX Spark sui 70B per uso singolo (~95W)"
+      ]
+    }
   }
 ]

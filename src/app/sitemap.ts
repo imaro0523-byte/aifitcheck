@@ -24,6 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     entries.push({
+      url: `${SITE_URL}/${locale}/roi/`,
+      lastModified: now,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    });
+
+    entries.push({
+      url: `${SITE_URL}/${locale}/trends/`,
+      lastModified: now,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    });
+
+    entries.push({
       url: `${SITE_URL}/${locale}/news/`,
       lastModified: now,
       changeFrequency: 'daily',

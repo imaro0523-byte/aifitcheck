@@ -12,6 +12,8 @@ import { ThemeToggle } from '@/components/ThemeToggle';
 export interface HeaderNavLabels {
   home: string;
   rankings: string;
+  roi: string;
+  trends: string;
   news: string;
   cloudAi: string;
   guides: string;
@@ -63,9 +65,15 @@ export function Header({ locale, labels }: HeaderProps) {
   const navItems = [
     { href: `/${locale}/`, label: labels.home },
     { href: `/${locale}/rankings/`, label: labels.rankings },
+    { href: `/${locale}/roi/`, label: labels.roi },
+    { href: `/${locale}/trends/`, label: labels.trends },
     { href: `/${locale}/news/`, label: labels.news },
     { href: `/${locale}/cloud-ai/`, label: labels.cloudAi },
     { href: `/${locale}/guides/`, label: labels.guides },
+  ];
+
+  const mobileNavItems = [
+    ...navItems,
     { href: `/${locale}/about/`, label: labels.about },
   ];
 
@@ -93,7 +101,7 @@ export function Header({ locale, labels }: HeaderProps) {
             <Link
               key={item.href}
               href={item.href}
-              className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-sm font-medium transition ${
+              className={`whitespace-nowrap rounded-lg px-2.5 py-2 text-[13px] font-semibold transition ${
                 isActive(item.href)
                   ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
@@ -178,7 +186,7 @@ export function Header({ locale, labels }: HeaderProps) {
       {menuOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-3 lg:hidden dark:border-slate-800 dark:bg-slate-950">
           <nav className="flex flex-col gap-1">
-            {navItems.map((item) => (
+            {mobileNavItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

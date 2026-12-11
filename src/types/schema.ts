@@ -867,3 +867,57 @@ export interface DailyNewsCatalog {
   lastSynced: string;
   issues: DailyNewsIssue[];
 }
+
+/* ==========================================================================
+   10. AI Practical Tips, Free Courses, Vibe Coding & Hot Trends (`src/data/trends.json`)
+   ========================================================================== */
+
+export type AiTrendCategory =
+  | 'vibe-coding-games'
+  | 'ai-side-hustle'
+  | 'free-courses'
+  | 'ai-tips';
+
+export const AI_TREND_CATEGORIES: readonly AiTrendCategory[] = [
+  'vibe-coding-games',
+  'ai-side-hustle',
+  'free-courses',
+  'ai-tips',
+] as const;
+
+export interface AiTrendLink {
+  label: string;
+  url: string;
+}
+
+export interface AiTrendPlaybook {
+  id: string;
+  category: AiTrendCategory;
+  badge: LocalizedString;
+  title: LocalizedString;
+  summary: LocalizedString;
+  costLabel: LocalizedString;
+  difficulty: 'beginner' | 'intermediate' | 'all';
+  actionSteps: LocalizedStringArray;
+  realityCheck: LocalizedString;
+  officialLinks: AiTrendLink[];
+  relatedInternalPath?: string;
+  updatedAt: string;
+}
+
+export interface LiveTrendPulseItem {
+  id: string;
+  category: AiTrendCategory;
+  lang: 'ko' | 'en';
+  title: string;
+  source: string;
+  url: string;
+  publishedAt: string;
+}
+
+export interface TrendsCatalog {
+  lastSynced: string;
+  playbooks: AiTrendPlaybook[];
+  livePulse: LiveTrendPulseItem[];
+}
+

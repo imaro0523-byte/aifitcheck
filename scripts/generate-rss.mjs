@@ -108,6 +108,34 @@ items.push(
   }
 );
 
+// Include Hardware ROI Calculator & AI Trends Hub (KO + EN)
+items.push(
+  {
+    title: 'AISpecLab — 로컬 AI 장비 ROI · TCO 계산기 (맥미니·맥북·DGX 스파크 vs 클라우드 구독료)',
+    link: `${SITE_URL}/ko/roi/`,
+    description:
+      '맥미니 M4, 맥북 프로, 맥 스튜디오 M5 Max, NVIDIA DGX 스파크, RTX PC의 기기값·전기료 유지비·로컬 AI 실행 수준을 클라우드 월 구독료와 비교합니다.',
+  },
+  {
+    title: 'AISpecLab — Local AI Hardware ROI Calculator (Mac mini, Mac Studio, DGX Spark vs Cloud)',
+    link: `${SITE_URL}/en/roi/`,
+    description:
+      'Compare hardware purchase price, electricity TCO, and runnable Local AI models across Mac mini M4, Mac Studio M5 Max, NVIDIA DGX Spark, and RTX GPUs vs monthly Cloud AI plans.',
+  },
+  {
+    title: 'AISpecLab — AI 실전 팁 · AI 게임 만들기(바이브 코딩) · 무료 공식 강의 · AI 부업 핫트렌드',
+    link: `${SITE_URL}/ko/trends/`,
+    description:
+      '비전공자 1시간 웹게임 제작 공식, AI 부업 유튜브 과장 vs 현실 해부, 100% 무료 공식 AI 강의와 매일 자동 수집되는 최신 AI 활용 트렌드.',
+  },
+  {
+    title: 'AISpecLab — AI Practical Tips, Free Courses, Vibe Coding Game Dev & Side Hustle Trends',
+    link: `${SITE_URL}/en/trends/`,
+    description:
+      'Actionable zero-hype playbooks for Vibe Coding game development, AI side-hustle reality checks, free official AI courses, and daily live trend feeds.',
+  }
+);
+
 // Include Daily AI Newsletter Briefings (KO + EN)
 items.push(
   {
