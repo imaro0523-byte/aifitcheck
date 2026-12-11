@@ -37,6 +37,7 @@ export function Header({ locale, labels }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const langDropdownRef = useRef<HTMLDivElement>(null);
+  const mobileSwipeRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onOutsideClick = (e: MouseEvent) => {
@@ -82,6 +83,15 @@ export function Header({ locale, labels }: HeaderProps) {
     if (href === `/${locale}/`) return normalizedPath === href;
     return normalizedPath.startsWith(href);
   };
+
+  useEffect(() => {
+    const container = mobileSwipeRef.current;
+    if (!container) return;
+    const activeEl = container.querySelector<HTMLElement>('[data-active="true"]');
+    if (activeEl) {
+      activeEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
@@ -181,6 +191,38 @@ export function Header({ locale, labels }: HeaderProps) {
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
+      </div>
+
+      {/* Mobile Horizontal Swipeable Navigation Strip */}
+      <div className="relative border-t border-slate-200/70 bg-white/95 lg:hidden dark:border-slate-800/80 dark:bg-slate-950/95">
+        <nav
+          ref={mobileSwipeRef}
+          aria-label="Mobile Quick Navigation"
+          className="mx-auto flex max-w-6xl items-center gap-1.5 overflow-x-auto px-3 py-2 scroll-smooth touch-pan-x [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                data-active={active ? 'true' : 'false'}
+                className={`shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-bold transition ${
+                  active
+                    ? 'bg-blue-600 text-white shadow-xs'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800'
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+          <span className="w-4 shrink-0" aria-hidden="true" />
+        </nav>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 end-0 w-7 bg-gradient-to-l from-white via-white/75 to-transparent dark:from-slate-950 dark:via-slate-950/75"
+        />
       </div>
 
       {menuOpen && (

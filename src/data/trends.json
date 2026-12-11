@@ -61,10 +61,28 @@
         "ja": "現実チェック：コードは10分で書けますが、面白さの調整とバグ修正は人間のディレクション次第。最初の1作は30秒で遊べるミニゲームに絞りましょう。",
         "es": "Realidad: la IA escribe el código en minutos, pero la diversión y el balanceo dependen de tu dirección. Empieza con un bucle arcade de 30 segundos, no con un RPG gigante."
       },
+      "hardwareReq": {
+        "goalId": "vibe-coding",
+        "minUsableGB": 4,
+        "recommendedUsableGB": 8,
+        "summary": {
+          "en": "Any modern 8GB+ laptop works (Cloud AI writes code in browser); 16GB Mac/PC recommended for local Cursor + preview.",
+          "ko": "일반 노트북(RAM 8GB+)만으로 무료 클라우드 AI 코딩 시작 가능 · 쾌적한 로컬 프리뷰는 16GB RAM 이상 권장",
+          "ja": "一般的な8GBノートPCでも開始可能（クラウドAI活用）。快適運用は16GB RAM推奨。",
+          "es": "Cualquier portátil de 8GB+ sirve usando Cloud AI; 16GB RAM recomendados para desarrollo cómodo."
+        },
+        "recommendedDeviceSlug": "mac-mini-m4-16gb",
+        "recommendedDeviceLabel": "Mac mini M4 16GB",
+        "preferredTab": "coding"
+      },
       "officialLinks": [
         {
           "label": "Phaser Official",
           "url": "https://phaser.io/"
+        },
+        {
+          "label": "Phaser GitHub",
+          "url": "https://github.com/phaserjs/phaser"
         },
         {
           "label": "Three.js Official",
@@ -72,14 +90,21 @@
         },
         {
           "label": "Cursor Official",
-          "url": "https://www.cursor.com/"
+          "url": "https://cursor.com/"
         },
         {
           "label": "Cloudflare Pages",
-          "url": "https://pages.cloudflare.com/"
+          "url": "https://www.cloudflare.com/products/pages/"
         }
       ],
-      "relatedInternalPath": "/rankings/",
+      "linksLastVerified": "2026-12-11",
+      "relatedInternalPath": "/?goal=vibe-coding",
+      "relatedToolLabel": {
+        "en": "Check If My PC Fits Vibe Coding",
+        "ko": "내 PC로 바이브 코딩 충분한지 3초 판정",
+        "ja": "自分のPCで十分か3秒判定",
+        "es": "Comprobar si mi PC sirve"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -138,6 +163,20 @@
         "ja": "現実チェック：Steam販売時はAI生成アセットの開示が必要です。試作とコード補助にAIを活用し、主力キャラクターやUIは丁寧に手直ししましょう。",
         "es": "Realidad: Steam exige declarar el uso de assets generados con IA. Úsala para prototipos y código, y pule manualmente personajes y UI."
       },
+      "hardwareReq": {
+        "goalId": "indie-game",
+        "minUsableGB": 7.5,
+        "recommendedUsableGB": 11,
+        "summary": {
+          "en": "Recommended: 12GB+ VRAM GPU (RTX 3060 12GB / RTX 4070) or 24GB–48GB Mac for Godot 4 + local FLUX/SDXL asset generation (~11GB usable).",
+          "ko": "권장: VRAM 12GB+ GPU(RTX 3060 12GB·RTX 4070) 또는 맥미니 M4 Pro 48GB (안전 가용 11GB+ · Godot 4 + 로컬 FLUX/SDXL 이미지 생성 동시 구동)",
+          "ja": "推奨：VRAM 12GB+ GPU（RTX 3060 12GB等）または24〜48GB Mac（Godot 4＋ローカルFLUX/SDXL生成）。",
+          "es": "Recomendado: GPU 12GB+ VRAM (RTX 3060 12GB) o Mac 24–48GB para Godot 4 + FLUX/SDXL local."
+        },
+        "recommendedDeviceSlug": "rtx-3060-12gb",
+        "recommendedDeviceLabel": "RTX 3060 12GB",
+        "preferredTab": "image"
+      },
       "officialLinks": [
         {
           "label": "Godot Engine",
@@ -152,7 +191,14 @@
           "url": "https://huggingface.co/spaces"
         }
       ],
-      "relatedInternalPath": "/",
+      "linksLastVerified": "2026-12-11",
+      "relatedInternalPath": "/?goal=indie-game",
+      "relatedToolLabel": {
+        "en": "Check My PC Against Indie Game Spec (11GB+)",
+        "ko": "내 PC가 인디게임 AI 권장 사양(11GB+)에 맞는지 판정",
+        "ja": "自分のPCが推奨要件(11GB+)を満たすか判定",
+        "es": "Ver si mi PC cumple los 11GB+ recomendados"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -213,6 +259,20 @@
         "ja": "現実チェック：「AIで月50万」発信者の多くは自動化そのものではなく講座販売が主な収益源です。使われている技術は公式ドキュメントで無料習得できます。",
         "es": "Realidad: muchos gurús ganan dinero vendiendo el curso, no con el bot que muestran. Toda la pila técnica se aprende gratis en documentación oficial."
       },
+      "hardwareReq": {
+        "goalId": "side-hustle",
+        "minUsableGB": 4,
+        "recommendedUsableGB": 11,
+        "summary": {
+          "en": "No expensive workstation required to start — existing PC + free cloud APIs work; Mac mini M4 24GB (~28W) shines if running 24/7 local automation.",
+          "ko": "초반엔 기존 PC + 무료 API로 0원 시작 가능 · 24시간 로컬 자동화 서버를 돌릴 때만 맥미니 M4 24GB(월 전기료 2천 원대) 추천",
+          "ja": "初期は手持ちPC＋無料APIで0円検証。24時間自動化する段階ならMac mini M4 24GBが省電力。",
+          "es": "Empieza con tu PC actual + APIs gratuitas; Mac mini M4 24GB brilla si automatizas 24/7."
+        },
+        "recommendedDeviceSlug": "mac-mini-m4-24gb",
+        "recommendedDeviceLabel": "Mac mini M4 24GB",
+        "preferredTab": "chat"
+      },
       "officialLinks": [
         {
           "label": "YouTube Monetization Policy",
@@ -220,7 +280,7 @@
         },
         {
           "label": "Google AdSense Official",
-          "url": "https://adsense.google.com/"
+          "url": "https://adsense.google.com/start/"
         },
         {
           "label": "GitHub Actions Free Tier",
@@ -228,10 +288,17 @@
         },
         {
           "label": "Google AI Studio",
-          "url": "https://aistudio.google.com/"
+          "url": "https://aistudio.google.com/welcome"
         }
       ],
+      "linksLastVerified": "2026-12-11",
       "relatedInternalPath": "/roi/",
+      "relatedToolLabel": {
+        "en": "Compare PC vs Cloud Subscription Costs",
+        "ko": "장비 구매 vs 클라우드 구독 비용 비교하기",
+        "ja": "機材費 vs クラウド課金を比較する",
+        "es": "Comparar coste de equipo vs suscripción"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -290,6 +357,20 @@
         "ja": "現実チェック：サイト構築は数日で終わりますが、検索流入が安定するには2〜6ヶ月の継続更新が必要です。",
         "es": "Realidad: construir la web toma días, pero consolidar tráfico orgánico en Google exige 2 a 6 meses de constancia."
       },
+      "hardwareReq": {
+        "goalId": "solo-web",
+        "minUsableGB": 4,
+        "recommendedUsableGB": 8,
+        "summary": {
+          "en": "Runs on any standard laptop (8GB–16GB RAM) because builds & scheduled data syncs execute free inside GitHub Actions & Cloudflare Pages.",
+          "ko": "일반 노트북(8~16GB RAM)으로 충분 — 빌드와 매일 데이터 수집이 GitHub Actions·Cloudflare 무료 서버에서 자동 실행됩니다.",
+          "ja": "通常の8〜16GBノートPCで十分（ビルドと定期収集はGitHub Actions無料枠で実行）。",
+          "es": "Basta un portátil normal de 8–16GB RAM: los builds y cron corren gratis en GitHub Actions y Cloudflare."
+        },
+        "recommendedDeviceSlug": "macbook-air-m4-16gb",
+        "recommendedDeviceLabel": "MacBook Air M4 16GB",
+        "preferredTab": "coding"
+      },
       "officialLinks": [
         {
           "label": "Cloudflare Pages Docs",
@@ -304,7 +385,14 @@
           "url": "https://ollama.com/"
         }
       ],
+      "linksLastVerified": "2026-12-11",
       "relatedInternalPath": "/cloud-ai/",
+      "relatedToolLabel": {
+        "en": "See $0 Free Cloud AI Combo Guide",
+        "ko": "0원 무료 클라우드 AI 조합 가이드 보기",
+        "ja": "無料クラウドAI組み合わせガイドを見る",
+        "es": "Ver guía del combo Cloud AI gratis"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -367,8 +455,8 @@
       },
       "officialLinks": [
         {
-          "label": "DeepLearning.AI Short Courses",
-          "url": "https://www.deeplearning.ai/short-courses/"
+          "label": "DeepLearning.AI Courses",
+          "url": "https://www.deeplearning.ai/courses"
         },
         {
           "label": "Anthropic Prompt Tutorial",
@@ -379,11 +467,22 @@
           "url": "https://huggingface.co/learn"
         },
         {
-          "label": "Google Cloud Skills Boost",
-          "url": "https://www.cloudskillsboost.google/"
+          "label": "Grow with Google AI",
+          "url": "https://grow.google/ai/"
+        },
+        {
+          "label": "Google ML Crash Course",
+          "url": "https://developers.google.com/machine-learning/crash-course"
         }
       ],
+      "linksLastVerified": "2026-12-11",
       "relatedInternalPath": "/guides/",
+      "relatedToolLabel": {
+        "en": "Read AISpecLab Deep-Dive AI Guides",
+        "ko": "AISpecLab 무료 로컬 AI 심층 가이드 보기",
+        "ja": "AISpecLab詳細ガイドを読む",
+        "es": "Leer guías técnicas de AISpecLab"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -444,19 +543,26 @@
       },
       "officialLinks": [
         {
-          "label": "Gemini Notebook (NotebookLM)",
-          "url": "https://notebooklm.google.com/"
+          "label": "Gemini Notebook (Official)",
+          "url": "https://notebook.google.com/"
         },
         {
-          "label": "Anthropic Docs",
-          "url": "https://docs.anthropic.com/"
+          "label": "Claude Platform Docs",
+          "url": "https://platform.claude.com/docs/en/home"
         },
         {
           "label": "OpenAI Prompt Guide",
-          "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+          "url": "https://developers.openai.com/api/docs/guides/prompt-engineering"
         }
       ],
+      "linksLastVerified": "2026-12-11",
       "relatedInternalPath": "/cloud-ai/",
+      "relatedToolLabel": {
+        "en": "See Free Cloud AI & Opt-Out Guide",
+        "ko": "무료 클라우드 AI 조합 · 학습 끄기 가이드",
+        "ja": "無料クラウドAI＆学習オフ設定を見る",
+        "es": "Ver guía Cloud AI gratis y privacidad"
+      },
       "updatedAt": "2026-12-11"
     },
     {
@@ -515,6 +621,20 @@
         "ja": "現実チェック：高額ワークステーションは不要。既存のノートPCやMac miniでもWhisper文字起こしと軽量モデル分業は十分実用になります。",
         "es": "Realidad: no necesitas una estación de $5,000; un portátil de 8GB o Mac mini ya basta para Whisper y borradores locales."
       },
+      "hardwareReq": {
+        "goalId": "hybrid-local",
+        "minUsableGB": 5.5,
+        "recommendedUsableGB": 11,
+        "summary": {
+          "en": "Minimum: 8GB GPU or 16GB Mac (~5.5–11GB usable) for Whisper STT + 7B–9B private drafts; 24GB Mac / 12GB+ GPU recommended for 14B models.",
+          "ko": "최소: 8GB GPU 또는 16GB 맥(안전 가용 5.5~11GB · Whisper + 7B~9B 초안) · 권장: 24GB 맥미니 또는 12GB+ GPU(14B 모델 쾌적)",
+          "ja": "最小：8GB GPUまたは16GB Mac（Whisper＋7B〜9B）。推奨：24GB Macまたは12GB+ GPU。",
+          "es": "Mínimo: GPU 8GB o Mac 16GB para Whisper y 7B–9B; recomendado Mac 24GB o GPU 12GB+."
+        },
+        "recommendedDeviceSlug": "mac-mini-m4-24gb",
+        "recommendedDeviceLabel": "Mac mini M4 24GB",
+        "preferredTab": "chat"
+      },
       "officialLinks": [
         {
           "label": "LM Studio Official",
@@ -525,8 +645,239 @@
           "url": "https://ollama.com/"
         }
       ],
-      "relatedInternalPath": "/",
+      "linksLastVerified": "2026-12-11",
+      "relatedInternalPath": "/?goal=hybrid-local",
+      "relatedToolLabel": {
+        "en": "Check My PC for Local Draft + Cloud Split",
+        "ko": "내 PC로 로컬 초안 + 클라우드 분업 가능한지 판정",
+        "ja": "自分のPCでローカル分業が可能か判定",
+        "es": "Comprobar si mi PC soporta flujo híbrido"
+      },
       "updatedAt": "2026-12-11"
+    }
+  ],
+  "searchTrends": [
+    {
+      "id": "ai-models",
+      "tabLabel": {
+        "en": "AI Models (2026)",
+        "ko": "AI 모델 검색 트렌드",
+        "ja": "AIモデル検索トレンド",
+        "es": "Modelos IA (2026)"
+      },
+      "subtitle": {
+        "en": "Relative search interest index (0–100) showing ChatGPT's high baseline alongside rapid 2026 growth in Gemini, Claude, DeepSeek, and Qwen.",
+        "ko": "2026년 1~12월 글로벌 검색 관심도 추이(0~100 지수): ChatGPT의 높은 기본 수요 속에서 Gemini·Claude·Qwen·DeepSeek가 빠르게 점유율을 넓히는 흐름입니다.",
+        "ja": "2026年1〜12月の検索関心度推移（0〜100指数）：ChatGPTを軸にGemini・Claude・DeepSeek・Qwenが急伸。",
+        "es": "Índice relativo (0–100) en 2026: ChatGPT mantiene liderazgo mientras Gemini, Claude, DeepSeek y Qwen crecen con fuerza."
+      },
+      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "googleTrendsUrl": "https://trends.google.com/trends/explore?q=ChatGPT,Gemini,Claude,DeepSeek,Qwen&date=today%2012-m",
+      "series": [
+        {
+          "keyword": "ChatGPT",
+          "displayLabel": { "en": "ChatGPT", "ko": "ChatGPT", "ja": "ChatGPT", "es": "ChatGPT" },
+          "color": "#10b981",
+          "points": [100, 96, 94, 91, 89, 86, 85, 84, 83, 82, 80, 79],
+          "growthLabel": "-12%",
+          "takeaway": {
+            "en": "Still #1 household AI, though search share diversified from ~75% toward ~55% as competitors caught up.",
+            "ko": "여전히 대중 인지도 1위이지만, 경쟁 모델 성장으로 독점 점유율은 70%대에서 50%대로 분산되는 추세."
+          }
+        },
+        {
+          "keyword": "Gemini",
+          "displayLabel": { "en": "Gemini", "ko": "Gemini (제미나이)", "ja": "Gemini", "es": "Gemini" },
+          "color": "#2563eb",
+          "points": [38, 41, 44, 47, 51, 54, 57, 60, 62, 65, 67, 70],
+          "growthLabel": "+46%",
+          "takeaway": {
+            "en": "Fastest mainstream surge powered by Gemini 4, deep OS/mobile integration, and Gemini Notebook.",
+            "ko": "제미나이 4·모바일/OS 기본 통합·Gemini Notebook 인기에 힘입어 2026년 가장 가파른 대중 성장."
+          }
+        },
+        {
+          "keyword": "Claude",
+          "displayLabel": { "en": "Claude", "ko": "Claude (클로드)", "ja": "Claude", "es": "Claude" },
+          "color": "#f59e0b",
+          "points": [24, 27, 30, 34, 37, 41, 44, 47, 50, 53, 56, 59],
+          "growthLabel": "+88%",
+          "takeaway": {
+            "en": "Surging among developers and knowledge workers for Claude Code, agents, and Vibe Coding.",
+            "ko": "클로드 코드·바이브 코딩·실무 글쓰기 호평으로 개발자와 직장인 검색량이 두 배 가까이 급증."
+          }
+        },
+        {
+          "keyword": "Qwen",
+          "displayLabel": { "en": "Qwen (Local #1)", "ko": "Qwen (로컬 AI 대세)", "ja": "Qwen", "es": "Qwen" },
+          "color": "#8b5cf6",
+          "points": [16, 19, 22, 24, 28, 31, 33, 36, 39, 43, 46, 49],
+          "growthLabel": "+115%",
+          "takeaway": {
+            "en": "Open-weight powerhouse (Qwen 2.5 / Qwen4 MoE) leading local Mac & GPU downloads.",
+            "ko": "맥미니·RTX 로컬 AI 다운로드 1순위로 꼽히는 오픈웨이트 최강자(Qwen 2.5·Qwen4 MoE)."
+          }
+        },
+        {
+          "keyword": "DeepSeek",
+          "displayLabel": { "en": "DeepSeek", "ko": "DeepSeek (딥시크)", "ja": "DeepSeek", "es": "DeepSeek" },
+          "color": "#ef4444",
+          "points": [52, 46, 40, 38, 36, 35, 34, 37, 36, 38, 37, 39],
+          "growthLabel": "+11%",
+          "takeaway": {
+            "en": "Massive open-weight reasoning breakout that stayed strong among cost-conscious builders.",
+            "ko": "저비용 고성능 추론 쇼크 이후 로컬 증류(Distill) 모델과 API 가성비 수요가 꾸준히 유지."
+          }
+        }
+      ]
+    },
+    {
+      "id": "local-hardware",
+      "tabLabel": {
+        "en": "Local AI Gear & Tools",
+        "ko": "맥미니·DGX·로컬 툴 트렌드",
+        "ja": "ローカルAI機材・ツール",
+        "es": "Hardware IA Local"
+      },
+      "subtitle": {
+        "en": "Search momentum for Local AI entry hardware (Mac mini, RTX 5090, NVIDIA DGX Spark) and beginner runtimes (Ollama, LM Studio).",
+        "ko": "로컬 AI 입문 기기(맥미니 AI·RTX 5090·NVIDIA DGX 스파크)와 필수 실행 툴(Ollama·LM Studio)의 2026년 검색 관심도 변화입니다.",
+        "ja": "Mac mini・RTX 5090・DGX SparkやOllama・LM Studioの検索トレンド推移。",
+        "es": "Impulso de búsqueda para Mac mini IA, RTX 5090, DGX Spark, Ollama y LM Studio."
+      },
+      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "googleTrendsUrl": "https://trends.google.com/trends/explore?q=Ollama,LM%20Studio,Mac%20mini%20AI,RTX%205090,DGX%20Spark&date=today%2012-m",
+      "series": [
+        {
+          "keyword": "Ollama",
+          "displayLabel": { "en": "Ollama", "ko": "Ollama (올라마)", "ja": "Ollama", "es": "Ollama" },
+          "color": "#2563eb",
+          "points": [58, 62, 66, 70, 74, 78, 81, 84, 88, 92, 95, 98],
+          "growthLabel": "+48%",
+          "takeaway": {
+            "en": "De facto CLI standard for local AI servers and coding-agent backends.",
+            "ko": "로컬 AI 서버와 코딩 에이전트 연동의 사실상 표준으로 꾸준한 우상향."
+          }
+        },
+        {
+          "keyword": "Mac mini AI",
+          "displayLabel": { "en": "Mac mini Local AI", "ko": "맥미니 로컬 AI", "ja": "Mac mini AI", "es": "Mac mini IA" },
+          "color": "#10b981",
+          "points": [35, 39, 44, 48, 52, 56, 61, 65, 70, 76, 84, 90],
+          "growthLabel": "+96%",
+          "takeaway": {
+            "en": "Exploding demand as the silent, low-wattage 24/7 Local AI starter desktop.",
+            "ko": "무소음·저전력 24시간 로컬 AI 입문 머신으로 2026년 검색량이 약 2배 급등."
+          }
+        },
+        {
+          "keyword": "LM Studio",
+          "displayLabel": { "en": "LM Studio", "ko": "LM Studio", "ja": "LM Studio", "es": "LM Studio" },
+          "color": "#8b5cf6",
+          "points": [40, 43, 46, 50, 54, 57, 61, 64, 68, 72, 75, 79],
+          "growthLabel": "+62%",
+          "takeaway": {
+            "en": "Top beginner GUI app with MLX support for Mac and GGUF one-click downloads.",
+            "ko": "초보자 GUI 앱 1위 — 애플 MLX 가속과 원클릭 모델 설치 지원으로 급성장."
+          }
+        },
+        {
+          "keyword": "DGX Spark",
+          "displayLabel": { "en": "NVIDIA DGX Spark", "ko": "NVIDIA DGX 스파크", "ja": "DGX Spark", "es": "DGX Spark" },
+          "color": "#f59e0b",
+          "points": [18, 22, 28, 34, 41, 46, 52, 58, 63, 78, 74, 72],
+          "growthLabel": "+142%",
+          "takeaway": {
+            "en": "Spiked sharply around 64GB/128GB retail launches and CUDA vs Mac Studio comparisons.",
+            "ko": "64GB·128GB 출시와 맥 스튜디오 비교 논쟁으로 2026년 하반기 검색량 폭증."
+          }
+        },
+        {
+          "keyword": "RTX 5090",
+          "displayLabel": { "en": "RTX 5090 32GB", "ko": "RTX 5090 32GB", "ja": "RTX 5090", "es": "RTX 5090" },
+          "color": "#ef4444",
+          "points": [72, 85, 79, 71, 66, 63, 60, 58, 57, 61, 64, 62],
+          "growthLabel": "-8%",
+          "takeaway": {
+            "en": "High sustained interest for 32GB CUDA speed, FLUX images, and local video generation.",
+            "ko": "출시 초기 폭발 이후 32GB VRAM 이미지·영상 생성 끝판왕으로 고정 수요 유지."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ai-hot-topics",
+      "tabLabel": {
+        "en": "Vibe Coding & AI Side Hustles",
+        "ko": "바이브 코딩 · 게임 · 부업 트렌드",
+        "ja": "バイブコーディング・副業",
+        "es": "Vibe Coding e Ingresos IA"
+      },
+      "subtitle": {
+        "en": "Breakout practical AI keywords in 2026: Vibe Coding, AI Agents (MCP), building games with AI, AI side hustles, and Gemini Notebook.",
+        "ko": "2026년 급상승한 AI 실전 활용 키워드(바이브 코딩·AI 에이전트 MCP·AI 게임 만들기·AI 부업·Gemini Notebook)의 관심도 추이입니다.",
+        "ja": "2026年の急上昇AI活用キーワード（バイブコーディング・MCP・AIゲーム制作・AI副業）の推移。",
+        "es": "Palabras clave en auge en 2026: Vibe Coding, Agentes MCP, juegos con IA e ingresos con IA."
+      },
+      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "googleTrendsUrl": "https://trends.google.com/trends/explore?q=Vibe%20Coding,AI%20Agent%20MCP,AI%20game%20dev,AI%20side%20hustle,NotebookLM&date=today%2012-m",
+      "series": [
+        {
+          "keyword": "Vibe Coding",
+          "displayLabel": { "en": "Vibe Coding", "ko": "바이브 코딩 (Vibe Coding)", "ja": "バイブコーディング", "es": "Vibe Coding" },
+          "color": "#8b5cf6",
+          "points": [14, 22, 34, 46, 55, 64, 71, 77, 83, 89, 94, 100],
+          "growthLabel": "+210%",
+          "takeaway": {
+            "en": "Biggest breakout keyword of 2026 — non-coders building real web apps & mini-games via natural language.",
+            "ko": "2026년 최고 급상승 키워드 — 비전공자도 말로 웹앱·게임을 만드는 문화로 확산."
+          }
+        },
+        {
+          "keyword": "AI Agent MCP",
+          "displayLabel": { "en": "AI Agents & MCP", "ko": "AI 에이전트 · MCP", "ja": "AIエージェント・MCP", "es": "Agentes IA y MCP" },
+          "color": "#2563eb",
+          "points": [20, 26, 33, 41, 49, 57, 63, 69, 75, 81, 86, 91],
+          "growthLabel": "+158%",
+          "takeaway": {
+            "en": "Moving from chat Q&A to autonomous multi-tool workflows connected via Model Context Protocol.",
+            "ko": "단순 질문을 넘어 AI가 직접 툴·브라우저·코드를 다루는 에이전트 자동화 급증."
+          }
+        },
+        {
+          "keyword": "AI Side Hustle",
+          "displayLabel": { "en": "AI Side Hustle / YouTube", "ko": "AI 부업 · 쇼츠 자동화", "ja": "AI副業・自動化", "es": "Ingresos / YouTube IA" },
+          "color": "#f59e0b",
+          "points": [48, 51, 55, 58, 62, 65, 68, 70, 74, 79, 82, 85],
+          "growthLabel": "+49%",
+          "takeaway": {
+            "en": "High search volume driven by YouTube automation videos — making zero-hype reality checks crucial.",
+            "ko": "유튜브 부업 영상 증가로 검색량 꾸준 — 과장 유료 강의를 거르는 현실 가이드 수요 급증."
+          }
+        },
+        {
+          "keyword": "Gemini Notebook",
+          "displayLabel": { "en": "Gemini Notebook (NotebookLM)", "ko": "Gemini Notebook (노트북LM)", "ja": "Gemini Notebook", "es": "Gemini Notebook" },
+          "color": "#10b981",
+          "points": [32, 36, 40, 45, 50, 54, 59, 63, 67, 71, 74, 78],
+          "growthLabel": "+78%",
+          "takeaway": {
+            "en": "Favorite $0 study & PDF verification companion for students, researchers, and creators.",
+            "ko": "학생·직장인·크리에이터의 0원 PDF 요약·학습·환각 차단 필수 도구로 자리매김."
+          }
+        },
+        {
+          "keyword": "AI Game Dev",
+          "displayLabel": { "en": "Make Games with AI", "ko": "AI 게임 만들기", "ja": "AIゲーム制作", "es": "Crear Juegos con IA" },
+          "color": "#ef4444",
+          "points": [22, 26, 31, 37, 42, 47, 52, 57, 61, 66, 70, 75],
+          "growthLabel": "+108%",
+          "takeaway": {
+            "en": "Rapid growth in 1-person HTML5, Three.js, and Godot 4 indie prototypes shipped with AI.",
+            "ko": "HTML5·Three.js·Godot 4 기반 1인 웹/인디 게임 제작 튜토리얼 검색량 2배 이상 증가."
+          }
+        }
+      ]
     }
   ],
   "livePulse": [

@@ -1,0 +1,554 @@
+{
+  "lastSynced": "2026-12-11",
+  "usdToKrw": 1326,
+  "presets": [
+    {
+      "deviceSlug": "mac-mini-m4-16gb",
+      "tierTag": {
+        "en": "Entry Silent Starter",
+        "ko": "입문 초가성비 맥미니",
+        "ja": "入門・高コスパ静音",
+        "es": "Entrada silenciosa"
+      },
+      "priceKrw": 890000,
+      "priceUsd": 599,
+      "autoSyncKrwFromFx": false,
+      "loadWatts": 25,
+      "idleWatts": 5,
+      "maxModelSummary": {
+        "en": "7B–9B Q4_K_M (~11.2GB usable)",
+        "ko": "7B~9B Q4_K_M 쾌적 (가용 ~11.2GB)",
+        "ja": "7B〜9B Q4_K_M快適（安全枠 ~11.2GB）",
+        "es": "7B–9B Q4_K_M (~11.2GB útiles)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ ChatGPT-4o mini / Gemini Flash (~68% of Frontier)",
+        "ko": "≈ ChatGPT-4o mini · 무료 클라우드 체감 65~70%",
+        "ja": "≈ ChatGPT-4o mini / 無料クラウド体感68%",
+        "es": "≈ ChatGPT-4o mini (~68% del nivel frontera)"
+      },
+      "bestFor": {
+        "en": "Private daily notes, PDF summaries, Whisper STT, and whisper-quiet 24/7 entry Local AI.",
+        "ko": "개인 문서 요약, 음성 받아쓰기(Whisper), 전기료 걱정 없는 무소음 로컬 AI 첫 입문.",
+        "ja": "機密メモ・PDF要約・音声文字起こしを静音＆省電力で始める最初の1台。",
+        "es": "Resúmenes privados de PDF, transcripción Whisper y primer equipo silencioso de IA local."
+      },
+      "caveat": {
+        "en": "16GB unified memory hits a wall at 14B+ models; pair with $0 Free Cloud AI for heavy reasoning.",
+        "ko": "14B 이상 대형 모델은 벅차므로 무거운 추론은 무료 클라우드 AI와 하이브리드로 병행해야 합니다.",
+        "ja": "14B以上はメモリ不足になりやすいため、重い推論は無料クラウドとの併用が前提です。",
+        "es": "16GB se quedan cortos para modelos de 14B+; combínalo con capas gratuitas en la nube."
+      }
+    },
+    {
+      "deviceSlug": "mac-mini-m4-24gb",
+      "tierTag": {
+        "en": "Best Entry Value",
+        "ko": "맥미니 입문 베스트",
+        "ja": "入門ベストバランス",
+        "es": "Mejor equilibrio inicial"
+      },
+      "priceKrw": 1290000,
+      "priceUsd": 799,
+      "autoSyncKrwFromFx": false,
+      "loadWatts": 28,
+      "idleWatts": 5,
+      "maxModelSummary": {
+        "en": "14B Q4_K_M Smooth (~16.8GB usable)",
+        "ko": "14B 추론·코딩 쾌적 (가용 ~16.8GB)",
+        "ja": "14B推論・開発が快適（安全枠 ~16.8GB）",
+        "es": "14B fluido para código y chat (~16.8GB útiles)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ OpenAI o3-mini Light (~78% of Paid Cloud)",
+        "ko": "≈ DeepSeek-R1 14B · 유료 입문 클라우드 체감 75~80%",
+        "ja": "≈ OpenAI o3-mini軽量・有料クラウド体感78%",
+        "es": "≈ OpenAI o3-mini ligero (~78% de nube pro)"
+      },
+      "bestFor": {
+        "en": "Sweet-spot entry machine for 14B reasoning/coding models with tiny electricity bills (~$2/mo).",
+        "ko": "14B급 추론·코딩 모델을 24시간 켜둬도 월 전기료 2~3천 원대인 가장 실속 있는 맥 입문기.",
+        "ja": "14Bモデルを24時間動かしても電気代が数百円台の最も実用的なMac入門機。",
+        "es": "Punto dulce para modelos de 14B con factura eléctrica mínima incluso encendido 24/7."
+      },
+      "caveat": {
+        "en": "120 GB/s bandwidth keeps 14B speeds around ~8 tok/s — readable, not instant like RTX GPUs.",
+        "ko": "대역폭이 120 GB/s라 14B 모델 생성 속도는 읽기 편한 수준(~8 tok/s)이며, 이미지 생성은 느립니다.",
+        "ja": "帯域幅120 GB/sのため14Bは約8 tok/sと読書ペース。画像生成はNVIDIA GPUに劣ります。",
+        "es": "Con 120 GB/s los modelos 14B rondan ~8 tok/s: cómodos para leer, pero menos rápidos que una RTX."
+      }
+    },
+    {
+      "deviceSlug": "mac-mini-m4-pro-64gb",
+      "tierTag": {
+        "en": "Silent 32B/70B Sweet Spot",
+        "ko": "32B·70B 가성비 스위트스팟",
+        "ja": "32B・70B静音スイートスポット",
+        "es": "Punto dulce 32B/70B"
+      },
+      "priceKrw": 3190000,
+      "priceUsd": 1999,
+      "autoSyncKrwFromFx": false,
+      "loadWatts": 45,
+      "idleWatts": 7,
+      "maxModelSummary": {
+        "en": "32B Long Context + 70B MLX (~44.8GB usable)",
+        "ko": "32B 풀컨텍스트 + 70B MLX 진입 (가용 ~44.8GB)",
+        "ja": "32B長文快適＋70B MLX対応（安全枠 ~44.8GB）",
+        "es": "32B contexto largo + entrada 70B MLX (~44.8GB útiles)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Claude Sonnet / GPT-4o (~87% on Single-File Tasks)",
+        "ko": "≈ Claude Sonnet · GPT-4o 체감 85~90% (문서·단일 코딩)",
+        "ja": "≈ Claude Sonnet / GPT-4o体感87%",
+        "es": "≈ Claude Sonnet / GPT-4o (~87% en tareas diarias)"
+      },
+      "bestFor": {
+        "en": "Developers & creators who want a palm-sized 24/7 home AI server for 32B coding agents and private RAG.",
+        "ko": "32B 코딩 에이전트·사내 문서 RAG를 소음과 전기료 부담 없이 24시간 돌릴 개발자·1인 기업.",
+        "ja": "32Bコーディングエージェントや社内RAGを省電力・静音で常時稼働させたい開発者。",
+        "es": "Desarrolladores que buscan un servidor doméstico silencioso 24/7 para agentes 32B y RAG privado."
+      },
+      "caveat": {
+        "en": "Reddit r/LocalLLaMA notes 273 GB/s makes 70B feel sluggish; shines brightest on 14B–32B and MoE models.",
+        "ko": "레딧 실사용 평에서도 273 GB/s 한계로 70B는 느리다는 지적이 많으며, 14B~32B·MoE 모델에서 가장 빛납니다.",
+        "ja": "Redditでも273 GB/sでは70Bが遅めとの指摘が多く、14B〜32BやMoEモデル運用で最も輝きます。",
+        "es": "En Reddit advierten que 273 GB/s se queda lento en 70B; brilla sobre todo en modelos 14B–32B y MoE."
+      }
+    },
+    {
+      "deviceSlug": "macbook-pro-m4-max-64gb",
+      "tierTag": {
+        "en": "Portable 64GB Powerhouse",
+        "ko": "휴대용 64GB 최강 맥북",
+        "ja": "持ち運べる64GB最強ノート",
+        "es": "Portátil 64GB de élite"
+      },
+      "priceKrw": 5690000,
+      "priceUsd": 3699,
+      "autoSyncKrwFromFx": false,
+      "loadWatts": 65,
+      "idleWatts": 8,
+      "maxModelSummary": {
+        "en": "32B Fast (546 GB/s) + 70B MLX (~44.8GB usable)",
+        "ko": "32B 고속(546 GB/s) + 70B MLX (가용 ~44.8GB)",
+        "ja": "32B高速（546 GB/s）＋70B MLX（安全枠 ~44.8GB）",
+        "es": "32B veloz (546 GB/s) + 70B MLX (~44.8GB útiles)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Portable Claude Sonnet (~88% Offline Coding)",
+        "ko": "≈ 비행기·카페에서도 돌아가는 32B~70B AI 워크스테이션",
+        "ja": "≈ 移動先でも動く32B〜70BオフラインAI環境",
+        "es": "≈ Estación IA portátil 32B–70B sin conexión"
+      },
+      "bestFor": {
+        "en": "Engineers & travelers who need 546 GB/s speed on battery anywhere without cloud data leaks.",
+        "ko": "외근·출장이 잦은 개발자·영상 편집자 등 노트북 1대로 업무와 고속 로컬 AI를 모두 해결할 분.",
+        "ja": "出張先やカフェでも546 GB/sの高速ローカルAIと開発作業を1台で完結させたいプロ向け。",
+        "es": "Profesionales en movimiento que necesitan 546 GB/s y privacidad total en un portátil."
+      },
+      "caveat": {
+        "en": "High upfront laptop premium; purely for stationary Local AI, Mac Studio offers double the RAM for similar money.",
+        "ko": "노트북 프리미엄이 높아 고정형 로컬 AI 전용이라면 같은 예산으로 맥 스튜디오 128GB가 2배 유리합니다.",
+        "ja": "ノートPC価格が上乗せされるため、据え置きAI専用なら同予算でMac Studio 128GBが有利です。",
+        "es": "Pagas prima de portabilidad; para escritorio fijo, Mac Studio ofrece el doble de RAM por precio similar."
+      }
+    },
+    {
+      "deviceSlug": "mac-studio-m5-max-128gb",
+      "tierTag": {
+        "en": "70B+ Single-User King",
+        "ko": "단일 70B+ 챗봇·코딩 끝판왕",
+        "ja": "70B+単一ユーザー最強機",
+        "es": "Rey 70B+ para usuario único"
+      },
+      "priceKrw": 5290000,
+      "priceUsd": 3799,
+      "autoSyncKrwFromFx": true,
+      "loadWatts": 95,
+      "idleWatts": 12,
+      "maxModelSummary": {
+        "en": "70B–120B Fast (614 GB/s · ~89.6GB usable)",
+        "ko": "70B~120B 고속 추론 (614 GB/s · 가용 ~89.6GB)",
+        "ja": "70B〜120B高速推論（614 GB/s・安全枠 ~89.6GB）",
+        "es": "70B–120B veloz (614 GB/s · ~89.6GB útiles)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Frontier Cloud (~92% Offline & Uncapped)",
+        "ko": "≈ 프론티어 클라우드 체감 90%+ · 무제한 사내 서버",
+        "ja": "≈ フロンティア級体感92%・完全オフライン",
+        "es": "≈ Nivel frontera ~92% offline sin límites"
+      },
+      "bestFor": {
+        "en": "Users who want the fastest quiet desktop for 70B+ chat, coding, and multi-model Apple MLX at lower street cost than DGX Spark.",
+        "ko": "CUDA 파인튜닝 없이 70B+ 초거대 모델 챗봇·코딩 속도와 가성비를 최우선으로 두는 개인·소규모 팀.",
+        "ja": "CUDA学習が不要で、70B+モデルの応答速度とコスパを最優先する個人・小規模チームに最適。",
+        "es": "Quienes priorizan máxima velocidad de tokens en 70B+ y silencio frente al sobreprecio de DGX Spark."
+      },
+      "caveat": {
+        "en": "No native NVIDIA CUDA or TensorRT-LLM; slower than RTX 5090 for heavy diffusion/video generation.",
+        "ko": "네이티브 NVIDIA CUDA·Unsloth 파인튜닝이 불가하며, 이미지·영상 생성 속도는 RTX 5090보다 느립니다.",
+        "ja": "ネイティブCUDA非対応のため、大規模ファインチューニングや動画生成はNVIDIA機に譲ります。",
+        "es": "Sin CUDA nativo ni TensorRT-LLM; más lento que una RTX 5090 en generación intensiva de vídeo."
+      }
+    },
+    {
+      "deviceSlug": "nvidia-dgx-spark-128gb",
+      "tierTag": {
+        "en": "CUDA · FP4 200B · Fine-Tuning",
+        "ko": "CUDA · 파인튜닝 · FP4 200B 전용",
+        "ja": "CUDA・学習・FP4 200B専用",
+        "es": "CUDA · FP4 200B · Fine-Tuning"
+      },
+      "priceKrw": 9500000,
+      "priceUsd": 4699,
+      "autoSyncKrwFromFx": false,
+      "loadWatts": 170,
+      "idleWatts": 25,
+      "maxModelSummary": {
+        "en": "70B Fine-Tuning / up to 200B FP4 (~89.6GB safe)",
+        "ko": "70B 로컬 파인튜닝 · FP4 최대 200B 추론 (128GB 통합)",
+        "ja": "70B学習・FP4最大200B推論（128GBユニファイド）",
+        "es": "Fine-tuning 70B / inferencia FP4 hasta 200B (128GB)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Private CUDA AI Research Box + 2-Node Cluster",
+        "ko": "≈ 전용 NVIDIA CUDA AI 연구실 · NeMo/TensorRT 개발기",
+        "ja": "≈ 専用NVIDIA CUDA AI研究環境・2台256GB連携",
+        "es": "≈ Laboratorio NVIDIA CUDA dedicado + clúster 2 nodos"
+      },
+      "bestFor": {
+        "en": "AI engineers, startups & labs needing native CUDA, 70B LoRA fine-tuning, TensorRT-LLM NVFP4, and 2-unit 256GB ConnectX-7 clustering.",
+        "ko": "네이티브 CUDA·Unsloth/NeMo 파인튜닝·TensorRT-LLM FP4 프로토타이핑·2대 직결(256GB)이 필요한 AI 개발자·기업.",
+        "ja": "CUDA開発・70Bファインチューニング・TensorRT-LLM検証・2台接続（256GB）が必要な企業・研究者向け。",
+        "es": "Ingenieros y laboratorios que requieren CUDA nativo, fine-tuning 70B, NVFP4 y clúster ConnectX-7."
+      },
+      "caveat": {
+        "en": "2026 street prices rose ($4,699+ / ~₩9.5M+ in Korea) while 273 GB/s bandwidth trails Mac Studio in single-user chat; poor ROI vs $20/mo cloud.",
+        "ko": "2026년 메모리 수급으로 국내 실구매가가 950만 원 이상으로 높고, 273 GB/s 대역폭 한계로 단순 챗봇 가성비는 맥 스튜디오·클라우드에 크게 밀립니다.",
+        "ja": "2026年の価格上昇に加え帯域幅は273 GB/s。単純な個人チャット目的ならクラウド課金やMac Studioが遥かに高コスパです。",
+        "es": "Precio de calle elevado en 2026 y ancho de banda de 273 GB/s: mal retorno si solo reemplazas planes de $20/mes."
+      }
+    },
+    {
+      "deviceSlug": "rtx-3060-12gb",
+      "tierTag": {
+        "en": "Budget CUDA PC Build",
+        "ko": "가성비 윈도우 CUDA 입문 PC",
+        "ja": "格安CUDA入門PC構成",
+        "es": "PC CUDA económica"
+      },
+      "priceKrw": 1040000,
+      "priceUsd": 750,
+      "autoSyncKrwFromFx": true,
+      "loadWatts": 220,
+      "idleWatts": 55,
+      "maxModelSummary": {
+        "en": "7B–14B Fast CUDA + SDXL (~11GB usable VRAM)",
+        "ko": "7B~14B 고속 CUDA + SDXL 이미지 (가용 ~11GB)",
+        "ja": "7B〜14B高速CUDA＋SDXL画像生成（安全枠 ~11GB）",
+        "es": "7B–14B CUDA veloz + imágenes SDXL (~11GB VRAM útil)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Fast 14B Local Chat + Unlimited SDXL Images",
+        "ko": "≈ 빠른 8B~14B 챗봇 + 무제한 SDXL 이미지 생성",
+        "ja": "≈ 高速8B〜14Bチャット＋無制限SDXL画像生成",
+        "es": "≈ Chat local rápido 8B–14B + imágenes SDXL ilimitadas"
+      },
+      "bestFor": {
+        "en": "Windows users who want cheap CUDA speed (360 GB/s), gaming, and local Stable Diffusion/FLUX drafts on a budget.",
+        "ko": "게임·이미지 생성(SDXL/ComfyUI)과 8B~14B 고속 로컬 챗봇을 100만 원대 조립 PC로 입문할 분.",
+        "ja": "ゲームとComfyUI画像生成・8B〜14B高速チャットを低予算Windows PCで両立したい方。",
+        "es": "Usuarios de Windows que combinan gaming, Stable Diffusion y LLMs de 8B–14B con presupuesto ajustado."
+      },
+      "caveat": {
+        "en": "Full desktop consumes ~8x the electricity of Mac mini M4; 12GB VRAM cannot fit 32B models cleanly.",
+        "ko": "맥미니 대비 소비전력이 약 8배 높고 팬 소음이 있으며, 32B 이상 대형 모델은 VRAM이 부족합니다.",
+        "ja": "Mac miniより消費電力が約8倍高く、32B級大型モデルはVRAM不足で載りません。",
+        "es": "Consume ~8x más electricidad que un Mac mini M4 y 12GB de VRAM no bastan para modelos de 32B."
+      }
+    },
+    {
+      "deviceSlug": "rtx-5090-32gb",
+      "tierTag": {
+        "en": "Flagship Speed & Image/Video",
+        "ko": "초고속 32GB CUDA·이미지·영상 끝판왕",
+        "ja": "爆速32GB CUDA・画像動画最強",
+        "es": "Tope de gama CUDA 32GB"
+      },
+      "priceKrw": 5290000,
+      "priceUsd": 3800,
+      "autoSyncKrwFromFx": true,
+      "loadWatts": 580,
+      "idleWatts": 75,
+      "maxModelSummary": {
+        "en": "32B Blazing (1792 GB/s) + FLUX Dev / Video (~31GB)",
+        "ko": "32B 초고속(1792 GB/s) + FLUX·영상 생성 (가용 ~31GB)",
+        "ja": "32B爆速（1792 GB/s）＋FLUX・動画生成（安全枠 ~31GB）",
+        "es": "32B ultrarrápido (1792 GB/s) + FLUX/Vídeo (~31GB)"
+      },
+      "cloudEquivalentSummary": {
+        "en": "≈ Midjourney Pro + Runway Draft + Ultra-Fast 32B",
+        "ko": "≈ 무제한 FLUX 고화질 + AI 영상 + 초고속 32B 코딩",
+        "ja": "≈ 無制限FLUX高画質＋動画生成＋爆速32Bコーディング",
+        "es": "≈ Midjourney ilimitado + Vídeo IA + 32B ultrarrápido"
+      },
+      "bestFor": {
+        "en": "Creators generating hundreds of FLUX/ComfyUI images, local AI video clips, and instant 32B responses.",
+        "ko": "FLUX 고화질 이미지·AI 영상(Wan/LTX) 대량 생성과 100 tok/s급 체감 속도가 필요한 크리에이터·개발자.",
+        "ja": "FLUX画像やAI動画を大量生成し、32Bモデルを爆速で回したいクリエイター・開発者向け。",
+        "es": "Creadores que generan cientos de imágenes FLUX, clips de vídeo IA y requieren velocidad instantánea."
+      },
+      "caveat": {
+        "en": "High 580W system power draw and heat; 32GB VRAM caps dense models below 70B without multi-GPU.",
+        "ko": "풀로드 약 580W의 높은 전력·발열이 단점이며, 단일 카드로는 70B 대형 LLM을 통째로 올리기 어렵습니다.",
+        "ja": "約580Wの高消費電力と発熱が課題。単体では70BモデルをVRAM内に収められません。",
+        "es": "Alto consumo (580W) y calor; con 32GB de VRAM una sola tarjeta no carga modelos densos de 70B."
+      }
+    }
+  ],
+  "communityTierReviews": [
+    {
+      "id": "tier-mac-16gb",
+      "presetSlug": "mac-mini-m4-16gb",
+      "tierName": {
+        "en": "Mac mini / MacBook 16GB (Entry Tier)",
+        "ko": "맥미니 · 맥북 16GB (입문형)",
+        "ja": "Mac mini / MacBook 16GB（入門）",
+        "es": "Mac mini / MacBook 16GB (Inicial)"
+      },
+      "badge": {
+        "en": "7B–9B Models · Silent Starter",
+        "ko": "7B~9B 모델 · 가성비 첫 입문",
+        "ja": "7B〜9Bモデル・静音入門",
+        "es": "Modelos 7B–9B · Inicio silencioso"
+      },
+      "representativeModels": [
+        "EXAONE 3.5 7.8B",
+        "Qwen 2.5 7B",
+        "Llama 3.1 8B",
+        "Whisper Large v3 Turbo"
+      ],
+      "cloudParityPercent": 68,
+      "cloudParityLabel": {
+        "en": "~65–70% of Paid Cloud (≈ ChatGPT-4o mini / Free Gemini)",
+        "ko": "유료 클라우드 대비 체감 65~70% (ChatGPT-4o mini · 무료 AI 수준)",
+        "ja": "有料クラウド比 体感65〜70%（4o mini・無料枠レベル）",
+        "es": "~65–70% frente a nube de pago (≈ ChatGPT-4o mini)"
+      },
+      "redditSummary": {
+        "en": "r/LocalLLaMA consensus: Great for offline PDF summaries, meeting transcription (Whisper), and private notes at near-zero electricity. Not enough for complex multi-file coding.",
+        "ko": "레딧 r/LocalLLaMA 실사용 종합: 개인 문서 요약, 회의록 받아쓰기(Whisper), 간단한 번역은 무소음·0원으로 만족도가 높지만, 복잡한 코딩이나 긴 문맥 추론은 바로 한계에 부딪힙니다.",
+        "ja": "Reddit実使用まとめ：PDF要約やWhisper文字起こしは静音・省電力で高評価ですが、複雑な開発作業は力不足です。",
+        "es": "Consenso en Reddit: ideal para resúmenes privados y Whisper con gasto eléctrico mínimo, pero insuficiente para programación compleja."
+      },
+      "pros": {
+        "en": "Whisper-quiet, ~$2/mo electricity, 100% offline privacy, doubles as an awesome everyday Mac.",
+        "ko": "무소음·월 전기료 2천 원대, 오프라인 개인정보 완벽 보호, 평소 메인 PC로도 훌륭함.",
+        "ja": "静音・電気代数百円・完全オフライン保護・普段使いのMacとして優秀。",
+        "es": "Silencioso, factura mínima, privacidad total y excelente PC diario."
+      },
+      "cons": {
+        "en": "14B+ models cause swap/slowdowns; you still need free Cloud AI for hard reasoning.",
+        "ko": "14B 이상 모델은 메모리가 부족해 느려지며, 어려운 질문은 무료 클라우드 AI 병행 필수.",
+        "ja": "14B以上はメモリ不足で重くなり、難問は無料クラウド併用が前提。",
+        "es": "Los modelos de 14B+ se saturan; seguirás necesitando Cloud AI gratis para tareas difíciles."
+      },
+      "sourcesLabel": "Reddit r/LocalLLaMA · r/macmini"
+    },
+    {
+      "id": "tier-mac-24gb",
+      "presetSlug": "mac-mini-m4-24gb",
+      "tierName": {
+        "en": "Mac mini / MacBook 24GB (Best Value Entry)",
+        "ko": "맥미니 · 맥북 24GB (실속 입문 베스트)",
+        "ja": "Mac mini / MacBook 24GB（実用入門）",
+        "es": "Mac mini / MacBook 24GB (Mejor entrada)"
+      },
+      "badge": {
+        "en": "14B Reasoning & Coding · 24/7 Home Node",
+        "ko": "14B 추론·코딩 · 24시간 홈 서버",
+        "ja": "14B推論・開発・常時稼働ノード",
+        "es": "14B razonamiento y código · 24/7"
+      },
+      "representativeModels": [
+        "DeepSeek-R1 14B",
+        "Qwen 2.5 Coder 14B",
+        "Phi-4 14B",
+        "Mistral NeMo 12B"
+      ],
+      "cloudParityPercent": 78,
+      "cloudParityLabel": {
+        "en": "~75–80% of Paid Cloud (≈ o3-mini Light / Entry Paid Chat)",
+        "ko": "유료 클라우드 대비 체감 75~80% (일상 업무·초안·간단 코딩 실용권)",
+        "ja": "有料クラウド比 体感75〜80%（日常業務・下書き実用圏）",
+        "es": "~75–80% frente a nube de pago (útil en tareas diarias)"
+      },
+      "redditSummary": {
+        "en": "r/LocalLLaMA consensus: The best budget silent home AI box for 14B models & Home Assistant. However, 120 GB/s bandwidth caps 14B speed to ~8 tok/s — frustrating for heavy agentic coding loops.",
+        "ko": "레딧 실사용 종합: 100만 원대 초반으로 14B 모델을 24시간 조용히 돌리는 입문 끝판왕이지만, 대역폭(120 GB/s) 때문에 속도가 초당 약 8단어로 여유로운 편이라 본격적인 코딩 에이전트엔 클라우드가 훨씬 빠릅니다.",
+        "ja": "Reddit実使用まとめ：14Bを静音常時稼働する入門最良機ですが、120 GB/s帯域では約8 tok/sのため重い開発ループではクラウドに劣ります。",
+        "es": "Consenso en Reddit: mejor caja silenciosa económica para 14B, pero 120 GB/s (~8 tok/s) se queda justa para agentes pesados."
+      },
+      "pros": {
+        "en": "Cleanly runs 14B reasoning models while leaving room for macOS apps and browser tabs.",
+        "ko": "macOS 일상 앱을 켜둔 채로도 14B 추론·코딩 모델이 안정적으로 돌아감.",
+        "ja": "通常アプリを開いたまま14B推論モデルを安定実行可能。",
+        "es": "Corre modelos 14B con soltura junto a apps normales de macOS."
+      },
+      "cons": {
+        "en": "Too narrow for 32B models or fast FLUX image generation.",
+        "ko": "32B급 고급 모델과 빠른 이미지 생성(FLUX)은 여전히 벅참.",
+        "ja": "32B級や高速なFLUX画像生成には不足。",
+        "es": "Insuficiente para modelos 32B o generación rápida de imágenes FLUX."
+      },
+      "sourcesLabel": "Reddit r/LocalLLaMA · r/LocalLLM"
+    },
+    {
+      "id": "tier-mac-64gb",
+      "presetSlug": "mac-mini-m4-pro-64gb",
+      "tierName": {
+        "en": "Mac mini Pro / MacBook Max 48–64GB (Pro Work)",
+        "ko": "맥미니 Pro 48~64GB · 맥북 Max 64GB (실무 투입)",
+        "ja": "Mac mini Pro / MacBook Max 48〜64GB（実務級）",
+        "es": "Mac mini Pro / MacBook Max 48–64GB (Profesional)"
+      },
+      "badge": {
+        "en": "32B–35B MoE & 70B MLX · Private Coding",
+        "ko": "32B~35B MoE · 사내 기밀 코딩·문서 RAG",
+        "ja": "32B〜35B MoE・機密コーディング",
+        "es": "32B–35B MoE · Código privado y RAG"
+      },
+      "representativeModels": [
+        "Qwen 2.5 32B / Coder 32B",
+        "Qwen4-35B-A3B (MoE)",
+        "Codestral 22B",
+        "Llama 3.3 70B (MLX)"
+      ],
+      "cloudParityPercent": 87,
+      "cloudParityLabel": {
+        "en": "~85–90% of Paid Cloud on Single-File Coding, Summarization & Writing",
+        "ko": "유료 클라우드 대비 체감 85~90% (단일 파일 코딩·기밀 문서 분석은 유료급!)",
+        "ja": "有料クラウド比 体感85〜90%（単一ファイル開発・要約は実務級）",
+        "es": "~85–90% frente a nube de pago en código y documentos diarios"
+      },
+      "redditSummary": {
+        "en": "r/LocalLLaMA consensus: 32B & MoE models cover ~80% of daily coding and writing without censorship or rate limits. Watch out: Mac mini Pro (273 GB/s) feels slow on dense 70B; pick Max (546 GB/s) if speed matters.",
+        "ko": "레딧 실사용 종합: 32B·MoE 모델부터는 “장난감이 아니라 진짜 실무 도구”라는 평가가 지배적입니다. 단, 맥미니 Pro 64GB(273 GB/s)는 70B가 느려 ‘어중간하다’는 의견도 있어 속도를 원하면 Max 칩(546 GB/s)이 훨씬 쾌적합니다.",
+        "ja": "Reddit実使用まとめ：32B・MoEから実用レベルに到達。ただしMac mini Pro（273 GB/s）は70Bが遅いため速度重視ならMax以上が推奨されます。",
+        "es": "Consenso en Reddit: los modelos 32B y MoE cubren el 80% del trabajo diario sin censura; para velocidad en 70B, mejor chips Max."
+      },
+      "pros": {
+        "en": "Zero rate limits, zero safety false-refusals, handles sensitive company code & financial docs safely.",
+        "ko": "횟수 제한·검열·기밀 유출 걱정 없이 사내 코드·재무·계약서 문서를 무제한 분석.",
+        "ja": "回数制限・検閲なしで社内コードや機密文書を無制限処理。",
+        "es": "Sin límites de cuota ni fugas de datos para código y finanzas confidenciales."
+      },
+      "cons": {
+        "en": "Multi-file massive architecture refactoring still lags behind frontier Claude / ChatGPT cloud models.",
+        "ko": "수십 개 파일을 동시에 고치는 초대형 코딩 설계는 여전히 최신 클라우드(Claude·ChatGPT)가 한 수 위.",
+        "ja": "大規模リファクタリングや最先端推論はクラウド最上位モデルに一歩譲ります。",
+        "es": "La refactorización masiva de múltiples archivos sigue siendo mejor en la nube frontera."
+      },
+      "sourcesLabel": "Reddit r/LocalLLaMA · r/MacStudio"
+    },
+    {
+      "id": "tier-128gb-workstation",
+      "presetSlug": "nvidia-dgx-spark-128gb",
+      "tierName": {
+        "en": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
+        "ko": "맥 스튜디오 M5 Max 128GB vs NVIDIA DGX 스파크 128GB",
+        "ja": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
+        "es": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB"
+      },
+      "badge": {
+        "en": "70B–200B FP4 · Digital Independence & Labs",
+        "ko": "70B~200B · 디지털 독립 · AI 연구·파인튜닝",
+        "ja": "70B〜200B・デジタル独立・CUDA研究",
+        "es": "70B–200B · Independencia digital y CUDA"
+      },
+      "representativeModels": [
+        "Llama 3.3 70B (Q4/Q8)",
+        "FP4 Models up to 200B (DGX)",
+        "70B LoRA Fine-Tuning (DGX)",
+        "Multi-Agent Local Server"
+      ],
+      "cloudParityPercent": 92,
+      "cloudParityLabel": {
+        "en": "~90–93% of Frontier Cloud (With 100% Ownership & Zero API Changes)",
+        "ko": "프론티어 클라우드 대비 체감 90~93% (API 정책 변경·장애 없는 완전 독립)",
+        "ja": "フロンティア比 体感90〜93%（API変更・障害ゼロの完全独立）",
+        "es": "~90–93% del nivel frontera con control y soberanía 100%"
+      },
+      "redditSummary": {
+        "en": "r/LocalLLaMA consensus: Nobody buys a $4,000–$6,000+ box just to save $20/mo — you buy it for 'digital independence', team privacy, and CUDA fine-tuning. For 70B chat speed, Mac Studio (614 GB/s) beats DGX Spark (273 GB/s) by 2.2x; for CUDA/PyTorch/FP4, DGX Spark wins.",
+        "ko": "레딧 실사용 종합: “월 2.9만 원 아끼려고 600만~1,000만 원짜리를 사는 게 아니라, 어느 날 갑자기 클라우드 모델이 바뀌거나 막히는 걸 피하는 ‘디지털 독립’과 사내 보안·파인튜닝 때문에 산다.” 순수 70B 채팅 속도는 맥 스튜디오(614 GB/s) 압승, CUDA·파인튜닝은 DGX 스파크 승.",
+        "ja": "Reddit実使用まとめ：「月$20節約のためではなく、仕様変更や検閲から解放される『デジタル独立』と研究用途で買う」。70B速度はMac Studio、CUDA学習はDGX Sparkが優位。",
+        "es": "Consenso en Reddit: no se compran para ahorrar $20/mes sino por independencia digital y privacidad. Mac Studio gana en velocidad 70B (614 GB/s); DGX Spark gana en CUDA y fine-tuning."
+      },
+      "pros": {
+        "en": "Runs 70B+ privately, supports team multi-agent pipelines, and DGX Spark links 2 units for 256GB CUDA.",
+        "ko": "70B+ 대형 모델 상시 구동, 팀 공용 에이전트 서버 구축, DGX 스파크는 2대 직결(256GB)까지 확장.",
+        "ja": "70B+常時運用・チーム共有・DGX Sparkは2台連携256GB拡張に対応。",
+        "es": "Corre 70B+ en privado, sirve a equipos pequeños y DGX Spark escala a 256GB en clúster."
+      },
+      "cons": {
+        "en": "Terrible financial payback against casual $20/mo subscriptions; requires setup & model management.",
+        "ko": "월 2~5만 원대 라이트 클라우드 구독과 비용만 비교하면 수년 이상 손해이며 초기 세팅·관리 필요.",
+        "ja": "月額ライト課金との単純比較では回収不能。環境構築と管理の手間もかかります。",
+        "es": "Mala amortización frente a planes de $20/mes y requiere mantenimiento técnico."
+      },
+      "sourcesLabel": "Reddit r/LocalLLaMA · Hardware Benchmarks"
+    }
+  ],
+  "newHardwareWatchlist": [
+    {
+      "id": "hw-apple-silicon-3",
+      "title": "Apple Mac Mini M6 review: another speed bump for the littlest member of the family",
+      "source": "Creative Bloq",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdzRDdjJ1My1sVk1MRHFyZzBjTVJXRlZadktQU2dFaEdnRHBIMW1kV2ptQzBJVFdiTVpsZ2xPU1luLWJpZGJDdGNNSm1oenlnY2RtZGZvRXh2c2NrcFFCMDYxZVNPVHIzeW9qOU5iRWFQOHF1UjMyUnp4Q01RQ3RFV3g4Y0lUejNYRDNPamZPeEFOVGxONndtblRtajlxMlhxTGlCM0dDb1FaMkdVeHlNMU1wbkdqaWlXTVE?oc=5",
+      "publishedAt": "2026-12-10",
+      "tag": "apple-silicon"
+    },
+    {
+      "id": "hw-apple-silicon-4",
+      "title": "Apple M6 Mac mini Black Friday deal: Get it for $120 cheaper at Amazon",
+      "source": "Mashable",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE82SmVZVjBUV19NcGhaQ0t5REFRRFdUdnhDYWlQbmxhZl9RUFp3WkpLVk44aFhXZDU3VmtaR1p5Xy0ySmxzQTJrQjVHcjlvTHJDc2ZwWV8xWVR3M2lBRlNndngtMnhrVFNLVXBYQWJ3cW5HTXc?oc=5",
+      "publishedAt": "2026-12-10",
+      "tag": "apple-silicon"
+    },
+    {
+      "id": "hw-gpu-price-6",
+      "title": "RTX 5080 탑재, MSI 40주년 기념 프리미엄 PC 출시",
+      "source": "게임메카",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15UlpsZ21QUnR0cnVXc2JGMDl6cXRleDNHcVlHLWdKbFkwUlVYY25QZXJsNXBtXzJHUFJLNzViNi10WEhadVlFTWhJX0VxdFg3MGR2eHA0Y09ISlnSAVtBVV95cUxNeVJabGdtUFJ0dHJ1V3NiRjA5enF0ZXgzR3FZRy1nSmxZMFJVWGNuUGVybDVwbV8yR1BSSzc1YjYtdFhIWnVZRU1oSV9FcXRYNzBkdnhwNGNPSEpZ?oc=5",
+      "publishedAt": "2026-12-09",
+      "tag": "gpu-price"
+    },
+    {
+      "id": "hw-gpu-price-5",
+      "title": "클릭나라, GALAX 국가대표 에디션 출시 기념 행사 성료… RTX 5080 11대 추첨 판매",
+      "source": "뉴스탭",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBZd2MwdXo2cExzRmI5R2Iya0pPOWtfWURzMGdsaTRENk45aXdFTUdkbjJJbkxpYXMwLTNobV9LMUhDcml0RG05QUZWbjVZOVZFMm1ZNXE3MDJERVlVcGRmUHl5SjIyb3lIRDhyTg?oc=5",
+      "publishedAt": "2026-12-08",
+      "tag": "gpu-price"
+    },
+    {
+      "id": "hw-nvidia-dgx-1",
+      "title": "NVIDIA DGX Spark 64GB Launched and Big 128GB GB10 Price Increases",
+      "source": "ServeTheHome",
+      "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxORE9tbEJBWVhpc2RqNHZySWtHM3MtU2UtTjZjOGxLcjdBTElybUVqaW8xUDJkU05TUGlucF9SMUh2VDBuY3dUUUtFSXBwUXgwM1ZtcE0tVkY0S0VZbmhyTzBfcEw5LVYybkpRYWYtTFhjU1JiVFhXZnhKSjEyU2Z2UGFvSklJdXN3WVZVbU9JZ0J6c2FaWGNPX3JyMA?oc=5",
+      "publishedAt": "2026-10-03",
+      "tag": "nvidia-dgx"
+    },
+    {
+      "id": "hw-nvidia-dgx-2",
+      "title": "Nvidia DGX Spark 64GB vs 128GB Price: $4,999 vs $6,950",
+      "source": "shattered.io",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5hSFktNmZsNklVQ0ZXUi1VQnJSaWxnengyVy1YYWJ0aHBMV0hINWFtTThoaWUtUnNnajI1dk9VX0RCNTFSTjNoYmdyMGJJcUU1OXJLcU95bzk3NkVXdkxoQUpyQWlZMkhNVUFkS1VVWkRKaVE?oc=5",
+      "publishedAt": "2026-10-02",
+      "tag": "nvidia-dgx"
+    }
+  ]
+}

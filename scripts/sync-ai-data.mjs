@@ -32,9 +32,12 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const LOCAL_MODELS_PATH = path.join(ROOT, 'src', 'data', 'local-models.json');
 const CLOUD_AI_PATH = path.join(ROOT, 'src', 'data', 'cloud-ai.json');
 const RANKINGS_PATH = path.join(ROOT, 'src', 'data', 'rankings.json');
+const HARDWARE_ROI_PATH = path.join(ROOT, 'src', 'data', 'hardware-roi.json');
+const TRENDS_PATH = path.join(ROOT, 'src', 'data', 'trends.json');
 const REPORT_PATH = path.join(ROOT, 'sync-report.md');
 
 const DRY_RUN = process.argv.includes('--dry-run');
+const HARDWARE_ONLY = process.argv.includes('--hardware-only');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const LINK_TIMEOUT_MS = 8_000;
@@ -601,11 +604,153 @@ function buildReport(ctx) {
 }
 
 /* ==========================================================================
+   Hardware ROI Prices (FX) & New Hardware Launch Watchlist Sync
+   ========================================================================== */
+
+function decodeXmlBasic(str) {
+  return String(str || '')
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function parseSimpleRss(xml, limit = 6) {
+  const items = [];
+  const blocks = [...String(xml || '').matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)];
+  for (const m of blocks) {
+    const block = m[1];
+    const titleM = block.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+    const linkM = block.match(/<link[^>]*>([\s\S]*?)<\/link>/i);
+    const pubM = block.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i);
+    const rawTitle = decodeXmlBasic(titleM?.[1] || '');
+    const url = decodeXmlBasic(linkM?.[1] || '');
+    const pub = decodeXmlBasic(pubM?.[1] || '');
+    if (!rawTitle || !url.startsWith('http')) continue;
+    const sep = rawTitle.lastIndexOf(' - ');
+    const title = sep > 10 ? rawTitle.slice(0, sep).trim() : rawTitle;
+    const source = sep > 10 ? rawTitle.slice(sep + 3).trim() : 'Tech News';
+    const ts = Date.parse(pub);
+    const publishedAt = Number.isNaN(ts) ? TODAY : new Date(ts).toISOString().slice(0, 10);
+    items.push({ title, source, url, publishedAt });
+    if (items.length >= limit) break;
+  }
+  return items;
+}
+
+async function syncHardwareRoiCatalog() {
+  if (!(await fileExists(HARDWARE_ROI_PATH))) return { changed: false, count: 0 };
+  const hw = await readJson(HARDWARE_ROI_PATH);
+  let changed = false;
+
+  // 1. Refresh live USD/KRW FX rate
+  try {
+    const fx = await fetchJson('https://open.er-api.com/v6/latest/USD', {}, 10_000);
+    const krwRate = Number(fx?.rates?.KRW);
+    if (Number.isFinite(krwRate) && krwRate >= 1000 && krwRate <= 2500) {
+      const roundedRate = Math.round(krwRate);
+      const prevRate = Number(hw.usdToKrw) || 1450;
+      if (roundedRate !== prevRate) {
+        hw.usdToKrw = roundedRate;
+        changed = true;
+      }
+      // Adjust autoSyncKrwFromFx estimates gently if FX shifted > 3%
+      const drift = Math.abs(roundedRate - prevRate) / prevRate;
+      if (drift >= 0.03 && Array.isArray(hw.presets)) {
+        for (const p of hw.presets) {
+          if (p.autoSyncKrwFromFx && typeof p.priceUsd === 'number') {
+            const estKrw = Math.round((p.priceUsd * roundedRate * 1.05) / 10000) * 10000;
+            if (estKrw > 0 && estKrw !== p.priceKrw) {
+              p.priceKrw = estKrw;
+              changed = true;
+            }
+          }
+        }
+      }
+      log(`Live FX USD/KRW: ${roundedRate}`);
+    }
+  } catch (err) {
+    log(`FX fetch skipped (${err.message})`);
+  }
+
+  // 2. Refresh New Local AI Hardware & Price Moves Watchlist
+  const feeds = [
+    {
+      tag: 'nvidia-dgx',
+      url: 'https://news.google.com/rss/search?q=%22DGX+Spark%22+OR+%22NVIDIA+GB10%22+price+OR+launch&hl=en-US&gl=US&ceid=US:en',
+    },
+    {
+      tag: 'apple-silicon',
+      url: 'https://news.google.com/rss/search?q=(%22Mac+mini%22+OR+%22Mac+Studio%22)+(%22M5%22+OR+%22M6%22+OR+%22local+AI%22)&hl=en-US&gl=US&ceid=US:en',
+    },
+    {
+      tag: 'gpu-price',
+      url: 'https://news.google.com/rss/search?q=(%22RTX+5090%22+OR+%22RTX+5080%22+OR+%22%EB%A7%A5%EB%AF%B8%EB%8B%88%22)+(%22%EA%B0%80%EA%B2%A9%22+OR+%22%EC%B6%9C%EC%8B%9C%22+OR+%22AI%22)&hl=ko&gl=KR&ceid=KR:ko',
+    },
+  ];
+
+  const watchlist = [];
+  const seen = new Set();
+  for (const feed of feeds) {
+    try {
+      const res = await fetchWithTimeout(feed.url, {}, 10_000);
+      if (!res.ok) continue;
+      const xml = await res.text();
+      const items = parseSimpleRss(xml, 5);
+      let added = 0;
+      for (const it of items) {
+        const key = it.title.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '').slice(0, 32);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        watchlist.push({
+          id: `hw-${feed.tag}-${watchlist.length + 1}`,
+          title: it.title,
+          source: it.source,
+          url: it.url,
+          publishedAt: it.publishedAt,
+          tag: feed.tag,
+        });
+        added += 1;
+        if (added >= 2) break;
+      }
+    } catch {
+      // ignore individual feed errors
+    }
+  }
+
+  if (watchlist.length > 0) {
+    watchlist.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+    if (JSON.stringify(hw.newHardwareWatchlist || []) !== JSON.stringify(watchlist)) {
+      hw.newHardwareWatchlist = watchlist;
+      changed = true;
+    }
+  }
+
+  if (changed) {
+    hw.lastSynced = TODAY;
+    if (!DRY_RUN) {
+      await writeFile(HARDWARE_ROI_PATH, `${JSON.stringify(hw, null, 2)}\n`, 'utf8');
+      log(`Updated src/data/hardware-roi.json (FX=${hw.usdToKrw}, watchlist=${watchlist.length})`);
+    }
+  }
+  return { changed, count: watchlist.length };
+}
+
+/* ==========================================================================
    Main
    ========================================================================== */
 
 async function main() {
   log(`Starting${DRY_RUN ? ' (dry run)' : ''} — ${TODAY}`);
+
+  if (HARDWARE_ONLY) {
+    await syncHardwareRoiCatalog();
+    return;
+  }
   const warnings = [];
   const validationErrors = [];
 
@@ -690,6 +835,18 @@ async function main() {
   for (const m of modelList) for (const u of collectModelUrls(m)) own(u, `model:${m.slug}`);
   for (const s of serviceList) for (const u of collectServiceUrls(s)) own(u, `cloud:${s.id}`);
   for (const u of collectRankingUrls(rankings)) own(u, 'rankings');
+  if (await fileExists(TRENDS_PATH)) {
+    try {
+      const trends = await readJson(TRENDS_PATH);
+      for (const pb of trends?.playbooks || []) {
+        for (const l of pb?.officialLinks || []) {
+          if (isHttpsUrl(l?.url)) own(l.url, `trends:${pb.id}`);
+        }
+      }
+    } catch {
+      // non-fatal
+    }
+  }
   const urls = [...urlOwners.keys()];
   log(`Verifying ${urls.length} official URLs…`);
   const linkResults = await mapLimit(urls, LINK_CONCURRENCY, checkUrl);
@@ -820,6 +977,10 @@ async function main() {
   if (canWrite && rankingsChanged) {
     await writeFile(RANKINGS_PATH, `${JSON.stringify(rankings, null, 2)}\n`, 'utf8');
     changedFiles.push('src/data/rankings.json');
+  }
+  const hwSync = await syncHardwareRoiCatalog();
+  if (hwSync.changed) {
+    changedFiles.push(DRY_RUN ? 'src/data/hardware-roi.json (would change)' : 'src/data/hardware-roi.json');
   }
   if (DRY_RUN) {
     if (modelsChanged) changedFiles.push('src/data/local-models.json (would change)');

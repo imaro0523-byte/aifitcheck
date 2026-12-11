@@ -890,6 +890,16 @@ export interface AiTrendLink {
   url: string;
 }
 
+export interface AiTrendHardwareReq {
+  goalId: string;
+  minUsableGB: number;
+  recommendedUsableGB: number;
+  summary: LocalizedString;
+  recommendedDeviceSlug?: string;
+  recommendedDeviceLabel?: string;
+  preferredTab?: ModelCategory;
+}
+
 export interface AiTrendPlaybook {
   id: string;
   category: AiTrendCategory;
@@ -900,8 +910,11 @@ export interface AiTrendPlaybook {
   difficulty: 'beginner' | 'intermediate' | 'all';
   actionSteps: LocalizedStringArray;
   realityCheck: LocalizedString;
+  hardwareReq?: AiTrendHardwareReq;
   officialLinks: AiTrendLink[];
+  linksLastVerified?: string;
   relatedInternalPath?: string;
+  relatedToolLabel?: LocalizedString;
   updatedAt: string;
 }
 
@@ -919,5 +932,77 @@ export interface TrendsCatalog {
   lastSynced: string;
   playbooks: AiTrendPlaybook[];
   livePulse: LiveTrendPulseItem[];
+  searchTrends?: SearchTrendGroup[];
 }
+
+export interface SearchTrendSeries {
+  keyword: string;
+  displayLabel: LocalizedString;
+  color: string;
+  /** 12 monthly relative search interest points (0-100 scale, Google Trends style) */
+  points: number[];
+  /** Latest point vs 6-month baseline delta text, e.g. "+145%" */
+  growthLabel: string;
+  takeaway: LocalizedString;
+}
+
+export interface SearchTrendGroup {
+  id: string;
+  tabLabel: LocalizedString;
+  subtitle: LocalizedString;
+  months: string[];
+  googleTrendsUrl: string;
+  series: SearchTrendSeries[];
+}
+
+/* ==========================================================================
+   11. Local AI Hardware vs Cloud Cost & Community Reviews (`src/data/hardware-roi.json`)
+   ========================================================================== */
+
+export interface HardwareRoiPresetItem {
+  deviceSlug: string;
+  tierTag: LocalizedString;
+  priceKrw: number;
+  priceUsd: number;
+  /** If true, weekly sync auto-adjusts priceKrw gently when FX shifts > 4% (rounded to 10,000 KRW) */
+  autoSyncKrwFromFx?: boolean;
+  loadWatts: number;
+  idleWatts: number;
+  maxModelSummary: LocalizedString;
+  cloudEquivalentSummary: LocalizedString;
+  bestFor: LocalizedString;
+  caveat: LocalizedString;
+}
+
+export interface LocalVsCloudTierReview {
+  id: string;
+  presetSlug: string;
+  tierName: LocalizedString;
+  badge: LocalizedString;
+  representativeModels: string[];
+  cloudParityPercent: number;
+  cloudParityLabel: LocalizedString;
+  redditSummary: LocalizedString;
+  pros: LocalizedString;
+  cons: LocalizedString;
+  sourcesLabel: string;
+}
+
+export interface HardwareWatchlistItem {
+  id: string;
+  title: string;
+  source: string;
+  url: string;
+  publishedAt: string;
+  tag: 'apple-silicon' | 'nvidia-dgx' | 'gpu-price';
+}
+
+export interface HardwareRoiCatalog {
+  lastSynced: string;
+  usdToKrw: number;
+  presets: HardwareRoiPresetItem[];
+  communityTierReviews: LocalVsCloudTierReview[];
+  newHardwareWatchlist: HardwareWatchlistItem[];
+}
+
 

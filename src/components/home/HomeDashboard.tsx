@@ -23,6 +23,8 @@ import {
   ShieldCheck,
   Smartphone,
   Sparkles,
+  Target,
+  X,
 } from 'lucide-react';
 import type {
   AiGrade,
@@ -41,6 +43,8 @@ import type {
   SpeedTier,
 } from '@/types/schema';
 import { SITE_URL } from '@/lib/site-config';
+import { TRENDS_CATALOG } from '@/lib/catalog';
+import { pickText } from '@/lib/i18n';
 import {
   getUiEnhancementsCopy,
   type ModelSortOption,
@@ -75,6 +79,7 @@ interface UrlQuerySyncProps {
   devices: DeviceSpec[];
   onRestoreFromQuery: (profile: HardwareProfile) => void;
   onNoQueryParams: () => void;
+  onGoalFromQuery: (goalId: string | null) => void;
 }
 
 /**
@@ -85,6 +90,7 @@ function UrlQuerySync({
   devices,
   onRestoreFromQuery,
   onNoQueryParams,
+  onGoalFromQuery,
 }: UrlQuerySyncProps) {
   const searchParams = useSearchParams();
 
@@ -92,6 +98,9 @@ function UrlQuerySync({
     const deviceParam = searchParams.get('device');
     const ramParam = searchParams.get('ram');
     const gpusParam = searchParams.get('gpus');
+    const goalParam = searchParams.get('goal');
+
+    onGoalFromQuery(goalParam ? goalParam.trim().toLowerCase() : null);
 
     if (deviceParam) {
       const matched = devices.find(
@@ -120,7 +129,7 @@ function UrlQuerySync({
     }
 
     onNoQueryParams();
-  }, [searchParams, devices, onRestoreFromQuery, onNoQueryParams]);
+  }, [searchParams, devices, onRestoreFromQuery, onNoQueryParams, onGoalFromQuery]);
 
   return null;
 }
@@ -203,6 +212,27 @@ export function HomeDashboard({
   const [linkCopied, setLinkCopied] = useState(false);
   const [cardStatus, setCardStatus] = useState<'idle' | 'generating' | 'done'>('idle');
   const [lastCardPreview, setLastCardPreview] = useState<string | null>(null);
+  const [activeGoalId, setActiveGoalId] = useState<string | null>(null);
+
+  const activeGoalPlaybook = useMemo(() => {
+    if (!activeGoalId) return null;
+    return (
+      TRENDS_CATALOG.playbooks.find(
+        (p) => p.hardwareReq?.goalId === activeGoalId
+      ) ?? null
+    );
+  }, [activeGoalId]);
+
+  const handleGoalFromQuery = useCallback((goalId: string | null) => {
+    setActiveGoalId(goalId);
+    if (!goalId) return;
+    const pb = TRENDS_CATALOG.playbooks.find(
+      (p) => p.hardwareReq?.goalId === goalId
+    );
+    if (pb?.hardwareReq?.preferredTab) {
+      setActiveTab(pb.hardwareReq.preferredTab);
+    }
+  }, []);
 
   const uiCopy = useMemo(() => getUiEnhancementsCopy(locale), [locale]);
 
@@ -458,8 +488,131 @@ export function HomeDashboard({
           devices={devices}
           onRestoreFromQuery={handleRestoreFromQuery}
           onNoQueryParams={handleNoQueryParams}
+          onGoalFromQuery={handleGoalFromQuery}
         />
       </Suspense>
+
+      {/* Playbook Goal-Specific Hardware Suitability Banner (when arriving via ?goal=...) */}
+      {activeGoalPlaybook && activeGoalPlaybook.hardwareReq && (() => {
+        const req = activeGoalPlaybook.hardwareReq;
+        const usable = report.usableMemoryGB;
+        const fitLevel: 'optimal' | 'min' | 'cloud' =
+          usable >= req.recommendedUsableGB
+            ? 'optimal'
+            : usable >= req.minUsableGB
+              ? 'min'
+              : 'cloud';
+        const isKo = locale === 'ko';
+        return (
+          <section className="rounded-2xl border-2 border-violet-400/80 bg-gradient-to-br from-violet-50 via-white to-blue-50/70 p-5 shadow-sm dark:border-violet-700/80 dark:from-violet-950/40 dark:via-slate-900 dark:to-slate-900">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-start gap-2.5">
+                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-violet-600 text-white">
+                  <Target className="h-4 w-4" aria-hidden="true" />
+                </span>
+                <div>
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
+                    {isKo
+                      ? '선택한 AI 작업 기준 · 내 PC 적합도 판정'
+                      : 'Target Workflow Hardware Fit Check'}
+                  </p>
+                  <h2 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white">
+                    {pickText(activeGoalPlaybook.title, locale)}
+                  </h2>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveGoalId(null)}
+                aria-label="Close goal banner"
+                className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-200/60 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <p className="mt-2.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              {pickText(req.summary, locale)}
+            </p>
+
+            <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {isKo ? '작업 권장 안전 메모리' : 'Recommended Safe Memory'}
+                </p>
+                <p className="mt-0.5 text-sm font-black text-slate-900 dark:text-white">
+                  {req.recommendedUsableGB} GB+{' '}
+                  <span className="text-[11px] font-semibold text-slate-400">
+                    ({isKo ? '최소' : 'min'} {req.minUsableGB} GB)
+                  </span>
+                </p>
+              </div>
+              <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  {isKo ? '현재 선택/측정된 내 기기' : 'Your Scanned / Selected Device'}
+                </p>
+                <p className="mt-0.5 truncate text-sm font-black text-blue-600 dark:text-blue-400">
+                  {usable} GB · {profile.matchedDevice?.shortName ?? profile.gpuName}
+                </p>
+              </div>
+              <div
+                className={`rounded-xl border p-3 ${
+                  fitLevel === 'optimal'
+                    ? 'border-emerald-300 bg-emerald-50/80 text-emerald-900 dark:border-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-200'
+                    : fitLevel === 'min'
+                      ? 'border-amber-300 bg-amber-50/80 text-amber-900 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-200'
+                      : 'border-rose-300 bg-rose-50/80 text-rose-900 dark:border-rose-900 dark:bg-rose-950/40 dark:text-rose-200'
+                }`}
+              >
+                <p className="text-[11px] font-bold">
+                  {isKo ? '즉시 적합도 판정' : 'Instant Fit Verdict'}
+                </p>
+                <p className="mt-0.5 text-xs font-extrabold">
+                  {fitLevel === 'optimal'
+                    ? isKo
+                      ? '권장 사양 충족 · 로컬 AI 쾌적 실행!'
+                      : 'Meets Recommended Spec — Smooth Local Run!'
+                    : fitLevel === 'min'
+                      ? isKo
+                        ? '최소 사양 충족 · 경량 모델/클라우드 병행 권장'
+                        : 'Meets Minimum — Use Lighter Models or Hybrid'
+                      : isKo
+                        ? '로컬 단독 부족 · 무료 클라우드 조합/장비 비교 추천'
+                        : 'Under Local Spec — Pair Free Cloud or Check Gear'}
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-2">
+              {req.recommendedDeviceSlug && (
+                <Link
+                  href={`/${locale}/device/${req.recommendedDeviceSlug}/`}
+                  className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700"
+                >
+                  <span>
+                    {isKo
+                      ? `권장 장비 사양 보기 (${req.recommendedDeviceLabel})`
+                      : `View Recommended Gear (${req.recommendedDeviceLabel})`}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              )}
+              <Link
+                href={`/${locale}/roi/`}
+                className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
+              >
+                <span>{isKo ? '장비 vs 구독 비교하기' : 'Compare PC vs Cloud'}</span>
+              </Link>
+              <Link
+                href={`/${locale}/trends/`}
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
+              >
+                <span>{isKo ? '← AI 트렌드 플레이북으로' : '← Back to AI Trends'}</span>
+              </Link>
+            </div>
+          </section>
+        );
+      })()}
 
       {/* Hero + Live Hardware Scanner Dashboard */}
       <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">

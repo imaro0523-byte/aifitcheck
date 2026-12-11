@@ -8,6 +8,11 @@ export interface TrendsUiCopy {
   heroTitle: string;
   heroSubtitle: string;
   lastSyncedLabel: string;
+  searchTrendsTitle: string;
+  searchTrendsSubtitle: string;
+  openGoogleTrendsCta: string;
+  monthLabelPrefix: string;
+  indexFootnote: string;
   searchPlaceholder: string;
   allCategories: string;
   categories: Record<AiTrendCategory, string>;
@@ -18,7 +23,10 @@ export interface TrendsUiCopy {
   };
   playbooksTitle: string;
   actionStepsTitle: string;
+  hardwareReqTitle: string;
+  recommendedGearCta: string;
   officialLinksLabel: string;
+  linksVerifiedBadge: string;
   relatedToolCta: string;
   livePulseTitle: string;
   livePulseSubtitle: string;
@@ -36,14 +44,21 @@ export interface TrendsUiCopy {
 
 const EN_TRENDS: TrendsUiCopy = {
   navLabel: 'AI Trends',
-  metaTitle: 'AI Practical Tips, Free Courses, Vibe Coding Games & Side Hustle Hot Trends',
+  metaTitle: 'AI Search Trends, Practical Tips, Free Official Courses & Vibe Coding Games',
   metaDescription:
-    'Actionable AI playbooks and daily auto-synced hot trends: building games with Vibe Coding, honest AI side-hustle reality checks, 100% free official AI courses, and hybrid cost-saving tips.',
-  badge: 'AI Playbooks · Vibe Coding · Side Hustle · Free Courses',
-  heroTitle: 'AI Practical Tips, Game Dev & Hot Trends Hub',
+    'Visual Google Trends-style AI keyword tracker (ChatGPT, Claude, Gemini, Mac mini AI, DGX Spark, Vibe Coding), HTTP-verified free official courses, AI game-dev playbooks, and daily trend feeds.',
+  badge: 'AI Search Trends · Vibe Coding · Side Hustle · Verified Free Courses',
+  heroTitle: 'AI Search Trends, Game Dev & Practical Tips Hub',
   heroSubtitle:
-    'Cut through the hype. Explore step-by-step playbooks for building games with Vibe Coding, honest AI side-hustle reality checks, 100% free official AI courses, and daily auto-synced trend feeds.',
+    'Track rising AI models, Mac mini/DGX Spark searches, and Vibe Coding momentum in an interactive chart — plus zero-hype playbooks with HTTP-verified official links and hardware requirements.',
   lastSyncedLabel: 'Trend Pulse Synced',
+  searchTrendsTitle: '2026 AI Search Interest Trends (Google Trends Style)',
+  searchTrendsSubtitle:
+    'Compare 12-month search momentum across AI models, Local AI gear (Mac mini, DGX Spark, Ollama), and breakout topics (Vibe Coding, AI Games, Side Hustles). Click any month to inspect values.',
+  openGoogleTrendsCta: 'Open Live on Google Trends',
+  monthLabelPrefix: '2026.',
+  indexFootnote:
+    'Relative 0–100 search interest index (2026.01–2026.12). Click "Open Live on Google Trends" for real-time regional data.',
   searchPlaceholder: 'Search Vibe Coding, Godot, YouTube automation, free courses, prompts...',
   allCategories: 'All Trends',
   categories: {
@@ -59,35 +74,45 @@ const EN_TRENDS: TrendsUiCopy = {
   },
   playbooksTitle: 'Curated Action Playbooks (Zero-Hype Guides)',
   actionStepsTitle: 'Step-by-Step Action Checklist',
-  officialLinksLabel: 'Verified Official Tools & Courses',
-  relatedToolCta: 'Try Related AISpecLab Tool',
+  hardwareReqTitle: 'Recommended PC / Mac Spec for This Workflow',
+  recommendedGearCta: 'View Spec',
+  officialLinksLabel: 'Official Tools & Free Courses',
+  linksVerifiedBadge: 'Official URLs Verified',
+  relatedToolCta: 'Open Related AISpecLab Tool',
   livePulseTitle: 'Live Hot Trends Pulse (Auto-Synced Daily)',
   livePulseSubtitle:
     'Fresh public articles & discussions on Vibe Coding, AI game creation, AI side hustles, and practical tips — refreshed automatically.',
   livePulseEmpty: 'No live pulse items match your current filter yet.',
   readSourceCta: 'Open Article',
   emptyResults: 'No playbooks match your search. Try another keyword or category.',
-  roiBannerTitle: 'Thinking of Buying a Mac mini or DGX Spark for Your AI Projects?',
+  roiBannerTitle: 'Should You Buy a Mac mini or DGX Spark vs Pay for Cloud AI?',
   roiBannerSubtitle:
-    'Compare purchase price, electricity bill, and max runnable Local AI models against monthly Cloud AI subscriptions.',
-  roiBannerCta: 'Open Hardware ROI Calculator',
-  homeCardBadge: 'HOT · VIBE CODING · FREE COURSES · SIDE HUSTLE',
-  homeCardTitle: 'AI Practical Tips · AI Game Dev · Free Courses · Side Hustle Trends',
+    'See real Reddit user comparisons of Local AI vs Cloud AI quality, plus upfront cost + electricity vs monthly subscriptions.',
+  roiBannerCta: 'Compare PC vs Cloud',
+  homeCardBadge: 'HOT · AI SEARCH TRENDS · VIBE CODING · FREE COURSES',
+  homeCardTitle: 'AI Search Trends · AI Game Dev · Verified Free Courses · Side Hustle Hub',
   homeCardSubtitle:
-    'How non-coders ship web games in 1 hour, AI side-hustle YouTube hype vs reality, 100% free official courses, and daily live trend feeds.',
+    'Google Trends-style AI keyword charts, 1-hour Vibe Coding game playbooks, honest AI side-hustle reality checks, and HTTP-verified 100% free official courses.',
   homeCardCta: 'Explore AI Trends Hub',
 };
 
 const KO_TRENDS: TrendsUiCopy = {
   navLabel: 'AI 트렌드',
-  metaTitle: 'AI 실전 꿀팁 · 무료 강의 · AI 게임 만들기(바이브 코딩) · AI 부업 핫트렌드',
+  metaTitle: 'AI 검색어 트렌드 · 실전 꿀팁 · 무료 공식 강의 · AI 게임 만들기(바이브 코딩)',
   metaDescription:
-    '비전공자 1시간 AI 게임 만들기(바이브 코딩), AI 부업 유튜브 과장 vs 현실 점검, 100% 무료 글로벌 공식 AI 강의, 비용 90% 아끼는 실전 AI 꿀팁과 매일 자동 수집되는 핫트렌드를 확인하세요.',
-  badge: 'AI 실전 활용 · 바이브 코딩 게임 · AI 부업 · 무료 강의',
-  heroTitle: 'AI 실전 팁 · 게임 제작 · 무료 강의 · 핫트렌드 허브',
+    '구글 트렌드 스타일 AI 검색어 변화(ChatGPT·Claude·Gemini·맥미니 AI·DGX 스파크·바이브 코딩), HTTP 검증 무료 공식 AI 강의, 작업별 권장 PC 사양 판정까지 한눈에 확인하세요.',
+  badge: 'AI 검색어 트렌드 · 바이브 코딩 · AI 부업 · 검증 무료 강의',
+  heroTitle: 'AI 검색어 트렌드 · 게임 제작 · 무료 강의 · 실전 팁',
   heroSubtitle:
-    '과장된 유료 강의 광고는 걸러내고 진짜 써먹는 AI 트렌드만 모았습니다. 비전공자 바이브 코딩 게임 만들기, AI 부업 유튜브 현실 해부, 100% 무료 공식 AI 강의, 매일 자동 수집되는 최신 트렌드까지 한곳에서 확인하세요.',
+    '지금 어떤 AI 모델·장비·키워드가 뜨는지 구글 트렌드 스타일 그래프로 한눈에 확인하고, 직접 HTTP 접속 검증을 마친 공식 무료 강의·툴과 작업별 권장 PC 사양 판정까지 바로 이어가세요.',
   lastSyncedLabel: '트렌드 자동 수집',
+  searchTrendsTitle: '2026 AI 핵심 검색어 관심도 변화 (Google Trends 스타일)',
+  searchTrendsSubtitle:
+    'AI 모델, 맥미니·DGX 스파크 같은 로컬 AI 장비, 바이브 코딩·AI 부업 키워드의 12개월 흐름을 비교해 보세요. 그래프 월별 지점을 클릭하면 세부 수치가 보입니다.',
+  openGoogleTrendsCta: 'Google Trends에서 실시간 보기',
+  monthLabelPrefix: '2026.',
+  indexFootnote:
+    '0~100 상대 관심도 지수(2026년 1~12월 종합 추이)이며, 우측 버튼으로 Google Trends 실시간 원문 데이터를 바로 조회할 수 있습니다.',
   searchPlaceholder: '바이브 코딩, 게임 만들기, AI 부업, 무료 강의, 프롬프트 검색...',
   allCategories: '전체 보기',
   categories: {
@@ -101,58 +126,65 @@ const KO_TRENDS: TrendsUiCopy = {
     intermediate: '실전 제작자',
     all: '전 레벨 필수',
   },
-  playbooksTitle: '과장 없는 AI 실전 플레이북 (검증 공식 링크)',
+  playbooksTitle: '과장 없는 AI 실전 플레이북 (공식 링크 검증 완료)',
   actionStepsTitle: '바로 따라 하는 실전 단계',
-  officialLinksLabel: '검증된 공식 툴 · 무료 강의 링크',
-  relatedToolCta: '연관 AISpecLab 도구 바로가기',
+  hardwareReqTitle: '이 작업을 위한 권장 PC·맥 사양 기준',
+  recommendedGearCta: '권장 장비 보기',
+  officialLinksLabel: '공식 툴 · 무료 강의 바로가기',
+  linksVerifiedBadge: '공식 링크 검증 완료',
+  relatedToolCta: '연관 도구 바로가기',
   livePulseTitle: '실시간 AI 활용 · 부업 · 바이브 코딩 핫트렌드 (매일 자동 수집)',
   livePulseSubtitle:
     '국내외에서 지금 뜨고 있는 바이브 코딩, AI 게임 제작, AI 부업·유튜브 자동화, AI 강의·실전 팁 최신 기사를 매일 자동으로 모아 보여드립니다.',
   livePulseEmpty: '현재 필터에 해당하는 실시간 트렌드 항목이 없습니다.',
   readSourceCta: '원문 기사 보기',
   emptyResults: '검색 조건에 맞는 플레이북이 없습니다. 다른 키워드나 카테고리를 선택해 보세요.',
-  roiBannerTitle: 'AI 프로젝트·부업 때문에 맥미니나 DGX 스파크 구매를 고민 중이신가요?',
+  roiBannerTitle: '맥미니·맥북·DGX 스파크 구매 vs 클라우드 구독, 뭐가 이득일까?',
   roiBannerSubtitle:
-    '기기 가격 + 월 전기료 유지비 + 돌릴 수 있는 로컬 AI 수준을 클라우드 월 구독료와 직접 비교해 손익분기점을 계산해 보세요.',
-  roiBannerCta: '장비 ROI 계산기 열기',
-  homeCardBadge: '핫트렌드 · 바이브 코딩 · 무료 강의 · AI 부업',
-  homeCardTitle: 'AI 실전 꿀팁 · AI 게임 만들기 · 무료 강의 · AI 부업 트렌드',
+    '레딧 실사용 평으로 정리한 로컬 AI의 클라우드 대비 체감 수준과 기기값·전기료 vs 월 구독료 비교 계산기를 확인해 보세요.',
+  roiBannerCta: '장비 vs 구독 비교하기',
+  homeCardBadge: '트렌드 그래프 · 바이브 코딩 · 무료 강의 · AI 부업',
+  homeCardTitle: 'AI 검색어 트렌드 · AI 게임 만들기 · 검증 무료 강의 · 실전 꿀팁',
   homeCardSubtitle:
-    '비전공자 1시간 웹게임 제작 공식, ‘AI 부업 유튜브’ 과장 vs 현실 해부, 글로벌 0원 공식 AI 강의와 매일 자동 수집되는 최신 트렌드.',
+    'AI 모델·맥미니·바이브 코딩 검색 변화 그래프, 1시간 웹게임 제작 공식, AI 부업 현실 해부와 HTTP 검증을 마친 100% 무료 공식 강의.',
   homeCardCta: 'AI 트렌드 허브 보기',
 };
 
 const JA_TRENDS: TrendsUiCopy = {
   ...EN_TRENDS,
   navLabel: 'AIトレンド',
-  metaTitle: 'AI実践ワザ・無料講座・AIゲーム制作（バイブコーディング）・AI副業ホットトレンド',
+  metaTitle: 'AI検索トレンド・実践ワザ・検証済み無料講座・AIゲーム制作（バイブコーディング）',
   metaDescription:
-    'バイブコーディングでのゲーム制作、AI副業YouTubeの現実チェック、公式無料AI講座、実用AIワザと毎日自動収集のトレンドフィード。',
-  badge: 'AI実践ワザ · バイブコーディング · AI副業 · 無料講座',
-  heroTitle: 'AI実践ワザ・ゲーム制作・無料講座・ホットトレンド',
+    'Googleトレンド風AI検索キーワード推移（ChatGPT・Claude・Gemini・Mac mini・DGX Spark・バイブコーディング）、検証済み公式無料講座と推奨PCスペック判定。',
+  badge: 'AI検索トレンド · バイブコーディング · AI副業 · 無料講座',
+  heroTitle: 'AI検索トレンド・ゲーム制作・無料講座・実践ワザ',
   heroSubtitle:
-    '誇張を排した実用AIプレイブック。バイブコーディングでのゲーム制作、AI副業の現実分析、公式無料AI講座、毎日自動更新のトレンド記事をまとめて確認できます。',
-  homeCardBadge: '注目 · バイブコーディング · 無料講座 · AI副業',
-  homeCardTitle: 'AI実践ワザ・AIゲーム制作・無料講座・AI副業トレンド',
+    '人気AIモデルやMac mini・DGX Spark・バイブコーディングの検索推移をグラフで比較。公式リンク検証済みの無料講座と作業別推奨PCスペック判定も完備。',
+  roiBannerTitle: 'Mac miniやDGX Spark購入 vs クラウド課金、どちらが得？',
+  roiBannerCta: '機材 vs 課金を比較する',
+  homeCardBadge: '検索トレンド · バイブコーディング · 無料講座 · AI副業',
+  homeCardTitle: 'AI検索トレンド・AIゲーム制作・検証済み無料講座・実践ワザ',
   homeCardSubtitle:
-    '1時間Webゲーム制作手順、AI副業の現実チェック、公式無料AI講座と毎日のトレンド速報。',
+    'AIモデル・Mac mini・バイブコーディングの検索グラフ、1時間ゲーム制作手順、公式無料講座まとめ。',
   homeCardCta: 'AIトレンドを見る',
 };
 
 const ES_TRENDS: TrendsUiCopy = {
   ...EN_TRENDS,
   navLabel: 'Tendencias AI',
-  metaTitle: 'Trucos IA, Cursos Gratis, Juegos con Vibe Coding y Tendencias de Ingresos con IA',
+  metaTitle: 'Tendencias de Búsqueda IA, Trucos, Cursos Gratis Verificados y Vibe Coding',
   metaDescription:
-    'Guías prácticas de IA sin humo: cómo crear juegos con Vibe Coding, realidad de los negocios con IA en YouTube, cursos oficiales 100% gratis y pulso diario automático.',
-  badge: 'Trucos IA · Vibe Coding · Cursos Gratis · Tendencias',
-  heroTitle: 'Hub de Trucos IA, Creación de Juegos y Tendencias',
+    'Gráfico estilo Google Trends de modelos IA, Mac mini, DGX Spark y Vibe Coding; cursos oficiales gratuitos verificados y comprobador de requisitos de PC.',
+  badge: 'Tendencias IA · Vibe Coding · Cursos Verificados · Trucos',
+  heroTitle: 'Tendencias de Búsqueda IA, Juegos y Guías Prácticas',
   heroSubtitle:
-    'Guías honestas paso a paso: juegos web con Vibe Coding, análisis real de ingresos con IA en YouTube, cursos oficiales gratuitos y tendencias actualizadas automáticamente.',
-  homeCardBadge: 'TENDENCIA · VIBE CODING · CURSOS GRATIS · INGRESOS IA',
-  homeCardTitle: 'Trucos IA · Juegos con IA · Cursos Gratis · Tendencias de Negocios IA',
+    'Compara el auge de modelos IA, Mac mini, DGX Spark y Vibe Coding en gráficos interactivos, junto a enlaces oficiales verificados y requisitos reales de hardware.',
+  roiBannerTitle: '¿Comprar Mac mini o DGX Spark vs Pagar Cloud AI?',
+  roiBannerCta: 'Comparar PC vs Nube',
+  homeCardBadge: 'TENDENCIAS · VIBE CODING · CURSOS GRATIS · TRUCOS IA',
+  homeCardTitle: 'Tendencias de Búsqueda IA · Juegos · Cursos Gratis Verificados',
   homeCardSubtitle:
-    'Cómo crear juegos web en 1 hora, realidad de la automatización en YouTube, cursos oficiales gratis y pulso diario.',
+    'Gráficos de tendencias IA, cómo crear juegos web en 1 hora, realidad de ingresos con IA y cursos oficiales verificados.',
   homeCardCta: 'Explorar Tendencias IA',
 };
 

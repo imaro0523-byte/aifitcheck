@@ -1,14 +1,25 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, Calculator, ChevronDown, HelpCircle } from 'lucide-react';
+import {
+  ArrowRight,
+  Calculator,
+  ChevronDown,
+  HelpCircle,
+  RefreshCw,
+} from 'lucide-react';
 import {
   buildCanonicalUrl,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
-import { CLOUD_AI_CATALOG, DEVICES, LOCAL_MODELS } from '@/lib/catalog';
+import {
+  CLOUD_AI_CATALOG,
+  DEVICES,
+  HARDWARE_ROI_CATALOG,
+  LOCAL_MODELS,
+} from '@/lib/catalog';
 import { getRoiUiCopy } from '@/lib/roi-data';
 import { HardwareRoiCalculator } from '@/components/roi/HardwareRoiCalculator';
 import { AdSlot } from '@/components/AdSlot';
@@ -50,7 +61,7 @@ export default async function HardwareRoiPage({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
     name: `${SITE_NAME} — ${copy.heroTitle}`,
-    applicationCategory: 'FinanceApplication',
+    applicationCategory: 'UtilitiesApplication',
     operatingSystem: 'Web',
     url: buildCanonicalUrl(`/${lang}/roi/`),
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
@@ -78,10 +89,16 @@ export default async function HardwareRoiPage({
 
       {/* Hero */}
       <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-900 to-teal-900 p-7 text-white shadow-sm sm:p-10">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-200">
-          <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
-          {copy.badge}
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-emerald-200">
+            <Calculator className="h-3.5 w-3.5" aria-hidden="true" />
+            {copy.badge}
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-full bg-teal-500/20 px-3 py-1 text-xs font-semibold text-teal-100 ring-1 ring-teal-300/40">
+            <RefreshCw className="h-3 w-3" aria-hidden="true" />
+            {copy.priceSyncedBadge}: {HARDWARE_ROI_CATALOG.lastSynced}
+          </span>
+        </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
           {copy.heroTitle}
@@ -91,12 +108,13 @@ export default async function HardwareRoiPage({
         </p>
       </section>
 
-      {/* Interactive ROI & Capability Calculator */}
+      {/* Reddit Tier Guide + Interactive Hardware vs Cloud Calculator + Auto Watchlist */}
       <HardwareRoiCalculator
         locale={lang}
         devices={DEVICES}
         models={LOCAL_MODELS}
         cloudServices={CLOUD_AI_CATALOG.services}
+        hardwareCatalog={HARDWARE_ROI_CATALOG}
       />
 
       <AdSlot slotId="roi-mid-leaderboard" variant="horizontal" />
