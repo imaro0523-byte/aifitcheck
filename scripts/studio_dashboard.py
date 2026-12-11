@@ -47,6 +47,7 @@ if not PYTHON_EXE.exists():
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import auto_shorts_scheduler as auto_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
@@ -520,6 +521,28 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         훅 4초 AI 실사 움직임 + 본론 3장면 NB3 + 30fps 게이지/파티클 (월 무료 크레딧 ~25편)
       </div>
     </div>
+    <div id="autopilotBox" style="margin-bottom:12px;padding:10px;border-radius:12px;background:#091720;border:1px solid rgba(16,185,129,0.38);">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;color:#6ee7b7;cursor:pointer;">
+          <input id="chkAutoPilot" type="checkbox" checked style="accent-color:#10b981;width:14px;height:14px;" />
+          🤖 미검수 자동 예약 (Auto-Pilot)
+        </label>
+        <button id="btnRunAutoPilot" class="btn-ghost" style="padding:4px 8px;font-size:10px;">▶ 지금 점검</button>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-top:8px;font-size:10px;color:#94a3b8;">
+        <div>유예(시간)<input id="inpGraceH" type="text" value="6" style="padding:4px 6px;font-size:11px;margin-top:2px;" /></div>
+        <div>매일(KST)<input id="inpDailySlot" type="text" value="18:00" style="padding:4px 6px;font-size:11px;margin-top:2px;" /></div>
+        <div>선예약(일)<input id="inpMaxAhead" type="text" value="3" style="padding:4px 6px;font-size:11px;margin-top:2px;" /></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:7px;gap:6px;">
+        <label style="display:flex;align-items:center;gap:5px;font-size:10px;color:#cbd5e1;cursor:pointer;">
+          <input id="chkAutoRender" type="checkbox" checked style="accent-color:#3b82f6;" />
+          대기열 비면 1편 자동생성 ($8.50가드)
+        </label>
+        <button id="btnSaveAutoPilot" class="btn-ghost" style="padding:4px 8px;font-size:10px;">💾 저장</button>
+      </div>
+      <div id="autoPilotStatus" style="margin-top:6px;font-size:10px;color:#93c5fd;line-height:1.4;">대기 중...</div>
+    </div>
     <div id="videoList" class="list"></div>
     <div id="scriptList" class="list" style="display:none;"></div>
     <div id="jobBox" class="job-box"></div>
@@ -690,6 +713,18 @@ function renderHeader() {
   document.getElementById("creditPill").textContent = `💳 월 API ~$${(u.estimatedUsd ?? 0).toFixed(2)} / $${(u.monthlyCreditUsd ?? 10).toFixed(0)} (약 ${(u.estimatedKrw ?? 0).toLocaleString()}원)`;
   document.getElementById("cntVideos").textContent = STATE.videos.length;
   document.getElementById("cntScripts").textContent = STATE.scripts.length;
+  const ap = STATE.autopilot || {};
+  const chkAp = document.getElementById("chkAutoPilot");
+  if (chkAp) {
+    chkAp.checked = ap.enabled !== false;
+    document.getElementById("inpGraceH").value = ap.graceHours ?? 6;
+    document.getElementById("inpDailySlot").value = ap.dailySlotKst || "18:00";
+    document.getElementById("inpMaxAhead").value = ap.maxScheduledAhead ?? 3;
+    document.getElementById("chkAutoRender").checked = ap.autoRenderWhenLow !== false;
+    document.getElementById("autoPilotStatus").textContent = ap.lastRunAt
+      ? `최근: ${ap.lastRunAt} · ${ap.lastSummary || "정상"}`
+      : "Windows 매시간 + 대시보드 30분 주기 자동 감시 활성화됨";
+  }
 }
 
 function renderLists() {
@@ -918,9 +953,43 @@ function pollJob(jobId) {
   JOB_TIMER = setInterval(tick, 1800);
 }
 
+async function saveAutoPilotConfig() {
+  const payload = {
+    enabled: document.getElementById("chkAutoPilot").checked,
+    graceHours: Math.max(0.5, parseFloat(document.getElementById("inpGraceH").value) || 6),
+    dailySlotKst: document.getElementById("inpDailySlot").value.trim() || "18:00",
+    maxScheduledAhead: Math.max(1, Math.min(7, parseInt(document.getElementById("inpMaxAhead").value, 10) || 3)),
+    autoRenderWhenLow: document.getElementById("chkAutoRender").checked,
+    motionTier: MOTION_TIER,
+  };
+  const res = await fetch("/api/autopilot-config", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  const data = await res.json();
+  if (data.ok) {
+    document.getElementById("autoPilotStatus").textContent = `✅ 설정 저장 완료 (${payload.enabled ? 'ON' : 'OFF'} · ${payload.graceHours}h 유예 · ${payload.dailySlotKst} KST)`;
+  } else {
+    alert(data.error || "저장 실패");
+  }
+}
+
+async function runAutoPilotNow() {
+  const res = await fetch("/api/autopilot-run", { method: "POST" });
+  const data = await res.json();
+  if (!data.ok) {
+    alert(data.error);
+    return;
+  }
+  pollJob(data.job.id);
+}
+
 document.getElementById("inpTitle").addEventListener("input", updateTitleCounter);
 document.querySelectorAll(".mode-btn").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
 document.querySelectorAll(".tier-btn").forEach(b => b.addEventListener("click", () => setMotionTier(b.dataset.tier)));
+document.getElementById("btnSaveAutoPilot").addEventListener("click", saveAutoPilotConfig);
+document.getElementById("btnRunAutoPilot").addEventListener("click", runAutoPilotNow);
 document.getElementById("btnRerenderSelected").addEventListener("click", () => {
   if (SELECTED) triggerRender(SELECTED.stem);
 });
@@ -1050,6 +1119,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                         "auth": get_auth_status(verify_live=verify),
                         "videos": videos,
                         "scripts": scripts,
+                        "autopilot": auto_mod.load_config(),
                     }
                 )
             except Exception as exc:
@@ -1181,6 +1251,33 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": str(exc)}, 409)
             return
 
+        if path == "/api/autopilot-config":
+            try:
+                body = self._read_json()
+                cfg = auto_mod.load_config()
+                cfg["enabled"] = bool(body.get("enabled", True))
+                cfg["graceHours"] = max(0.5, float(body.get("graceHours", 6.0)))
+                cfg["dailySlotKst"] = str(body.get("dailySlotKst", "18:00")).strip() or "18:00"
+                cfg["maxScheduledAhead"] = max(1, min(7, int(body.get("maxScheduledAhead", 3))))
+                cfg["autoRenderWhenLow"] = bool(body.get("autoRenderWhenLow", True))
+                tier = str(body.get("motionTier", cfg.get("motionTier", "hybrid"))).strip().lower()
+                if tier in ("budget", "hybrid", "full"):
+                    cfg["motionTier"] = tier
+                auto_mod.save_config(cfg)
+                self._send_json({"ok": True, "autopilot": cfg})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
+        if path == "/api/autopilot-run":
+            try:
+                cmd = [str(PYTHON_EXE), str(SCRIPTS_DIR / "auto_shorts_scheduler.py")]
+                job = start_background_job("autopilot", "Auto-Pilot 미검수 영상 자동 예약 & 대기열 점검", cmd)
+                self._send_json({"ok": True, "job": job})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 409)
+            return
+
         if path == "/api/refresh-scripts":
             try:
                 cmd = ["node", str(SCRIPTS_DIR / "generate-shorts-scripts.mjs")]
@@ -1211,6 +1308,21 @@ def main() -> None:
             continue
     if server is None:
         raise RuntimeError("Could not bind any localhost port for Creator Studio.")
+
+    def _autopilot_bg_loop() -> None:
+        # Check every 30 minutes while Creator Studio runs locally
+        time.sleep(120)
+        while True:
+            try:
+                cfg = auto_mod.load_config()
+                if cfg.get("enabled", True):
+                    res = auto_mod.run_autopilot(dry_run=False)
+                    print(f"[Auto-Pilot 30m tick] {res.get('summary', '')}", flush=True)
+            except Exception as exc:
+                print(f"[Auto-Pilot tick error] {exc}", flush=True)
+            time.sleep(1800)
+
+    threading.Thread(target=_autopilot_bg_loop, daemon=True).start()
 
     url = f"http://127.0.0.1:{bound_port}"
     print(f"[AISpecLab Creator Studio] Running locally at {url} (Ctrl+C to stop)", flush=True)

@@ -1393,8 +1393,12 @@ def render_script_to_mp4(
                 omni_clip = generate_omni_motion_clip(sid, idx, scene_prompt, max_veo_monthly=max_veo_monthly)
 
             nb3_img: Path | None = None
-            if omni_clip is None and eff_nb3 and beat.get("nb3Prompt"):
-                nb3_img = generate_nb3_scene_image(sid, idx, beat["nb3Prompt"])
+            if omni_clip is None and eff_nb3:
+                nb3_prompt = beat.get("nb3Prompt") or (
+                    f"Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: {scene_prompt}. "
+                    f"Clean dark negative space at top and bottom for captions, strictly zero text, zero letters, no watermark."
+                )
+                nb3_img = generate_nb3_scene_image(sid, idx, nb3_prompt)
 
             prefer_nb3_float = bool((omni_clip is not None and omni_clip.exists()) or (nb3_img is not None and nb3_img.exists()))
 

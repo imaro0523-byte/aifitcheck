@@ -24,6 +24,9 @@ const SITE_DOMAIN = SITE_URL.replace(/^https?:\/\//i, '');
 const devices = JSON.parse(fs.readFileSync(path.resolve('src/data/devices.json'), 'utf8'));
 const models = JSON.parse(fs.readFileSync(path.resolve('src/data/local-models.json'), 'utf8'));
 const guides = JSON.parse(fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8'));
+const newsCatalog = fs.existsSync(path.resolve('src/data/news.json'))
+  ? JSON.parse(fs.readFileSync(path.resolve('src/data/news.json'), 'utf8'))
+  : { issues: [] };
 
 /* --------------------------------------------------------------------------
    Exact OS-Safe Memory & Speed Math (mirrors src/lib/calculator.ts)
@@ -1249,9 +1252,115 @@ function buildDailyNewsDec10Short(lang) {
   return null;
 }
 
+function buildDynamicNewsShortFromIssue(issue) {
+  const dateStr = issue.date;
+  const stories = Array.isArray(issue.stories) ? issue.stories : [];
+  if (stories.length === 0) return null;
+  const s0 = stories[0];
+  const s1 = stories[1] || s0;
+  const s2 = stories[2] || s1;
+  const titleKo = (issue.title?.ko || `${dateStr} AI 핵심 브리핑`).slice(0, 74);
+  const targetUrl = `${SITE_URL}/ko/news/${issue.slug}/`;
+  const hookIdea = (issue.shortsIdea?.ko || s0.headline?.ko || titleKo).trim();
+  const shortLine = (txt, max = 38) => {
+    const c = String(txt || '').replace(/\s+/g, ' ').trim();
+    return c.length > max ? c.slice(0, max - 1).trim() + '…' : c;
+  };
+  const firstSentence = (txt) => {
+    const c = String(txt || '').replace(/\s+/g, ' ').trim();
+    const m = c.match(/^.+?[.!?다요](?:\s|$)/);
+    return (m ? m[0] : c).trim().slice(0, 115);
+  };
+
+  return {
+    id: `news-${dateStr}-briefing-ko`,
+    lang: 'ko',
+    archetype: `V5 데일리 AI 브리핑 제${issue.issueNumber}호 · 자동 생성`,
+    durationSec: 33,
+    title: titleKo,
+    targetUrl,
+    hashtags: ['#AI뉴스', '#로컬AI', '#데일리AI', '#AI트렌드', '#무료AI'],
+    pinnedCommentText: `${dateStr} AI 데일리 브리핑 제${issue.issueNumber}호 전문 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 오늘 가장 주목되는 AI 이슈는 무엇인가요?`,
+    beats: [
+      {
+        phase: `${dateStr} AI 속보`,
+        centerCaption: shortLine(s0.headline?.ko || titleKo, 24),
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        nb3Prompt:
+          `Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style illustrating '${s0.headline?.en || issue.title?.en}': sleek glowing obsidian and electric-cyan futuristic AI hardware monolith with dramatic volumetric rim lighting, deep midnight slate background, clean negative space top and bottom, zero text, zero letters, no watermark.`,
+        visualCard: {
+          type: 'nb3-float',
+          tag: `${dateStr} AI 데일리 제${issue.issueNumber}호`,
+          headline: shortLine(s0.headline?.ko || titleKo, 24),
+          sub: shortLine(issue.tldr?.ko?.[0] || s0.sourceName || '최신 AI 핵심 속보', 32),
+          accent: 'red',
+        },
+        narration: `오늘 ${dateStr.slice(5).replace('-', '월 ')}일 AI 핵심 속보입니다! ${firstSentence(hookIdea)}`,
+      },
+      {
+        phase: '핵심 이슈 1',
+        centerCaption: shortLine(s0.headline?.ko, 24),
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        nb3Prompt:
+          `Vertical 9:16 ultra-sharp 3D studio render illustrating '${s0.headline?.en}': futuristic translucent crystal data core and glowing emerald neural circuits floating over dark glass, high contrast studio lighting, clean negative space top and bottom, zero text, zero numbers, no watermark.`,
+        visualCard: {
+          type: 'nb3-float',
+          tag: shortLine(s0.sourceName || '글로벌 AI 속보', 24),
+          headline: shortLine(s0.headline?.ko, 22),
+          sub: shortLine(s0.hardwareTakeaway?.ko || '내 PC 로컬 AI 영향 분석', 32),
+          accent: 'emerald',
+        },
+        narration: `${firstSentence(s0.summary?.ko)} ${firstSentence(s0.communityReaction?.ko)}`,
+      },
+      {
+        phase: '핵심 이슈 2',
+        centerCaption: shortLine(s1.headline?.ko, 24),
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        nb3Prompt:
+          `Vertical 9:16 ultra-sharp 3D isometric tech showcase illustrating '${s1.headline?.en}': glowing electric-blue AI processor and sleek modern workstation modules connected by neon light streams, deep dark background, clean negative space top and bottom, zero text, zero letters, no watermark.`,
+        visualCard: {
+          type: 'nb3-float',
+          tag: shortLine(s1.sourceName || '커뮤니티 핵심 화제', 24),
+          headline: shortLine(s1.headline?.ko, 22),
+          sub: shortLine(s2.headline?.ko || s1.hardwareTakeaway?.ko, 32),
+          accent: 'blue',
+        },
+        narration: `두 번째 소식! ${firstSentence(s1.summary?.ko)} ${s2 !== s1 ? firstSentence(s2.summary?.ko) : ''}`.trim(),
+      },
+      {
+        phase: '내 PC 체크포인트',
+        centerCaption: '브리핑 원문 & 3초 PC 진단',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio render: a compact glowing emerald edge AI microchip sitting on a minimalist dark glass desk with subtle blue and green aura rays, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: `제${issue.issueNumber}호 · 내 PC 체크포인트`,
+          headline: '내 PC 3초 무료 AI 진단!',
+          sub: '브리핑 원문 · 프로필 & 관련영상 링크',
+          accent: 'emerald',
+        },
+        narration: `${firstSentence(issue.communityPulse?.bottomLine?.ko || s0.hardwareTakeaway?.ko)} 오늘 브리핑 원문과 내 PC 3초 무료 진단은 프로필과 아래 관련 영상에서 바로 확인하세요!`,
+      },
+    ],
+  };
+}
+
 function buildStarterViralPack() {
   const dMacM4 = devices.find((d) => d.slug === 'macbook-air-m4-16gb');
   const scripts = [];
+  // Auto-generate V5 Shorts scripts for any fresh daily news issues (2026-12-11+)
+  const dynamicIssues = (newsCatalog.issues || [])
+    .filter((iss) => iss.date && iss.date >= '2026-12-11')
+    .slice(0, 5);
+  for (const iss of dynamicIssues) {
+    const dyn = buildDynamicNewsShortFromIssue(iss);
+    if (dyn) scripts.push(dyn);
+  }
   const news10Ko = buildDailyNewsDec10Short('ko');
   if (news10Ko) scripts.push(news10Ko);
   const newsKo = buildDailyNewsDec09Short('ko');

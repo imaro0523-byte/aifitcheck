@@ -1,6 +1,194 @@
 {
-  "lastSynced": "2026-12-10",
+  "lastSynced": "2026-12-11",
   "issues": [
+    {
+      "slug": "2026-12-11-daily-ai-briefing",
+      "issueNumber": 5,
+      "date": "2026-12-11",
+      "badge": {
+        "en": "Issue #5 · 2026-12-11",
+        "ko": "제5호 · 2026-12-11 데일리 브리핑",
+        "ja": "第5号 · 2026-12-11",
+        "es": "Edición #5 · 2026-12-11"
+      },
+      "title": {
+        "en": "Anthropic Claude Duet Global Launch, Gemini Transcribe 1 Breakthrough, and Open-Weight Regulation Debates",
+        "ko": "앤트로픽 클로드 듀엣 글로벌 출시, 제미나이 트랜스크라이브 1 혁신, 그리고 오픈웨이트 규제 논쟁",
+        "ja": "アンソロピックの「Claude Duet」グローバル展開、Gemini Transcribe 1の登場、オープンウェイト規制の議論",
+        "es": "Lanzamiento global de Claude Duet de Anthropic, avance de Gemini Transcribe 1 y debates sobre regulación de modelos abiertos"
+      },
+      "subtitle": {
+        "en": "Your daily privacy-first local AI and cloud hardware compatibility briefing.",
+        "ko": "프라이버시 중심의 로컬 AI 및 클라우드 하드웨어 호환성 일일 브리핑",
+        "ja": "プライバシー重視のローカルAIおよびクラウドハードウェア互換性の毎日のブリーフィング",
+        "es": "Su boletín diario de compatibilidad de hardware local y en la nube centrado en la privacidad."
+      },
+      "tldr": {
+        "en": [
+          "Anthropic expands workplace AI with Claude Duet rolling out to over 150 countries without waitlists.",
+          "Google DeepMind debuts Gemini Transcribe 1, setting new benchmarks for real-world audio transcription robustness.",
+          "Hacker News and US legislators debate new House bills targeting open-weight AI models with KYC and weight release bans."
+        ],
+        "ko": [
+          "앤트로픽이 대기자 명단 없이 150개국 이상에 업무용 AI '클로드 듀엣'을 공식 출시했습니다.",
+          "구글 딥마인드가 실제 환경 오디오 인식 능력을 대폭 끌어올린 '제미나이 트랜스크라이브 1'을 공개했습니다.",
+          "미국 하원 의원들이 오픈웨이트 AI 모델에 신원 확인(KYC) 및 가중치 공개 금지를 추진하는 법안을 발의해 논란입니다."
+        ],
+        "ja": [
+          "アンソロピックが待機リストなしで150カ国以上にビジネス向けAI「Claude Duet」を展開しました。",
+          "Google DeepMindが実際の音声認識の堅牢性を高めた「Gemini Transcribe 1」を発表しました。",
+          "オープンウェイトモデルに対するKYC義務付けやウェイト公開禁止を狙う米国の下院法案が議論を呼んでいます。"
+        ],
+        "es": [
+          "Anthropic expande su IA laboral con el lanzamiento de Claude Duet en más de 150 países sin lista de espera.",
+          "Google DeepMind debuta con Gemini Transcribe 1, estableciendo nuevas marcas de robustez en transcripción de audio.",
+          "Legisladores de EE. UU. debaten proyectos de ley en la Cámara que apuntan a modelos de peso abierto con KYC."
+        ]
+      },
+      "stories": [
+        {
+          "id": "claude-duet-launch",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Anthropic officially launches Claude Duet in 150+ countries without waitlists",
+            "ko": "앤트로픽, 대기자 명단 없이 150개국 이상에 '클로드 듀엣' 공식 출시",
+            "ja": "アンソロピック、待機リストなしで150カ国以上に「Claude Duet」を公式リリース",
+            "es": "Anthropic lanza oficialmente Claude Duet en más de 150 países sin listas de espera"
+          },
+          "summary": {
+            "en": "Anthropic has rolled out its enterprise and workplace collaborative AI tool, Claude Duet, to more than 150 countries globally. The service is now accessible directly without requiring users to join a restrictive waitlist.",
+            "ko": "앤트로픽이 업무용 협업 AI 도구인 '클로드 듀엣'을 전 세계 150개국 이상에 정식 출시했습니다. 대기자 명단 등록 절차 없이 즉시 이용할 수 있어 기업 현장의 접근성이 대폭 향상되었습니다.",
+            "ja": "アンソロピックは、ビジネス向けコラボレーションAI「Claude Duet」を世界150カ国以上に展開しました。待機リストなしで即座に利用可能になり、企業での導入ハードルが下がります。",
+            "es": "Anthropic ha desplegado su herramienta de IA colaborativa corporativa, Claude Duet, en más de 150 países sin necesidad de listas de espera."
+          },
+          "communityReaction": {
+            "en": "Business users praise the instant availability and expanded multi-region support, while some security researchers voice concerns regarding privacy compliance in regional corporate deployments.",
+            "ko": "기업 유저들은 즉각적인 접근성과 확장된 글로벌 지원에 환호하는 한편, 사내 보안 및 국가별 규정 준수(Compliance)에 대한 신중한 검토가 필요하다는 반응입니다.",
+            "ja": "ビジネスユーザーは即座の利用開始を歓迎していますが、企業のセキュリティや各国でのコンプライアンス対応について慎重な声も上がっています。",
+            "es": "Los usuarios empresariales elogian la disponibilidad inmediata, mientras que algunos expertos en seguridad señalan la necesidad de revisar el cumplimiento normativo."
+          },
+          "hardwareTakeaway": {
+            "en": "As a pure cloud SaaS offering, local GPU specs do not affect execution; standard $0 free web tier or browser clients are fully sufficient to test workflows.",
+            "ko": "완전한 클라우드 SaaS 솔루션이므로 로컬 GPU 사양과 무관하며, $0 무료 웹 클라우드 플랜을 통해 브라우저에서 바로 업무 협업 테스트가 가능합니다.",
+            "ja": "完全なクラウドSaaS型サービスであるため、ローカルGPUの性能は問わず、$0の無料クラウドプランからブラウザ経由ですぐに検証できます。",
+            "es": "Al ser un servicio SaaS en la nube, los specs de tu GPU local no afectan; puedes probarlo con el tier gratuito web de $0."
+          },
+          "sourceName": "The Decoder",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQSFM4NXp2MEMzQUZ3c3NZSGVsYTIzN2NjODJaZkhrV19TVlRFejZhaWNENWFYWmgtTUlFcHpWTUNjXy04dU9PNmJQU25yTnVzR2h3Q2Jqa2FnZkxRRWVnOVB0eUx2UVBHcGhpZzZWeVdpdS1qZmRkdzNOSXZOX1Y0TUxHLVJ4VGtTWm1XVzBOdnhWWHBiOG9kMXZLUV84TlFyX1Z4dXIzVmdfLXNFYW9tTnpR?oc=5"
+        },
+        {
+          "id": "gemini-transcribe-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Google DeepMind unveils Gemini Transcribe 1 for robust real-world audio",
+            "ko": "구글 딥마인드, 실제 환경 음성 인식을 혁신하는 '제미나이 트랜스크라이브 1' 공개",
+            "ja": "Google DeepMind、現実世界の音声認識を強化する「Gemini Transcribe 1」を発表",
+            "es": "Google DeepMind presenta Gemini Transcribe 1 para una transcripción de audio robusta"
+          },
+          "summary": {
+            "en": "Google DeepMind has introduced Gemini Transcribe 1, a specialized model designed to achieve high accuracy and robustness in challenging real-world acoustic environments with background noise and overlapping speech.",
+            "ko": "구글 딥마인드가 배경 소음이나 겹치는 대화 등 까다로운 실제 청취 환경에서도 압도적인 정확도와 견고함을 발휘하는 음성 인식 모델 '제미나이 트랜스크라이브 1'을 발표했습니다.",
+            "ja": "Google DeepMindは、背景雑音や複数の話し声が混ざる厳しい音響環境でも高い精度と堅牢性を発揮する音声認識モデル「Gemini Transcribe 1」を公開しました。",
+            "es": "Google DeepMind ha presentado Gemini Transcribe 1, un modelo diseñado para lograr alta precisión en entornos acústicos complejos con ruido de fondo."
+          },
+          "communityReaction": {
+            "en": "Hacker News developers and audio engineers welcomed the release, comparing its low word error rate favorably against existing open-source and proprietary transcription pipelines.",
+            "ko": "해커 뉴스 개발자와 오디오 엔지니어들은 기존 오픈소스 및 상용 음성 인식 솔루션 대비 낮은 단어 오류율(WER)을 기록했다며 큰 관심을 보이고 있습니다.",
+            "ja": "Hacker Newsの開発者やオーディオエンジニアたちは、既存のオープンソースや商用サービスと比較して優れた単語誤り率（WER）を高く評価しています。",
+            "es": "Los desarrolladores en Hacker News elogiaron la baja tasa de error y su robustez frente a otras alternativas de transcripción del mercado."
+          },
+          "hardwareTakeaway": {
+            "en": "For local fallback enthusiasts running open models, whisper-large-v3-turbo remains the optimal choice for an 8GB–16GB consumer GPU.",
+            "ko": "로컬 환경에서 대안을 찾는 사용자라면 8GB~16GB 소비자용 GPU에서 whisper-large-v3-turbo 모델을 구동하는 것이 가장 실속 있는 선택입니다.",
+            "ja": "ローカル環境での代替をお探しの場合は、8GB〜16GBのコンシューマー向けGPUで「whisper-large-v3-turbo」を動かすのが実用的です。",
+            "es": "Para quienes buscan alternativas locales, whisper-large-v3-turbo sigue siendo la opción óptima en una GPU de consumo de 8GB–16GB."
+          },
+          "sourceName": "Google DeepMind Blog",
+          "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+        },
+        {
+          "id": "open-weight-bills-kyc",
+          "category": "community-pulse",
+          "headline": {
+            "en": "US House bills target open-weight AI models with KYC checks and release bans",
+            "ko": "미국 하원, 오픈웨이트 AI 모델 대상 신원확인(KYC) 및 가중치 공개 금지 법안 발의",
+            "ja": "米下院、オープンウェイトAIモデルに対するKYC義務付けやウェイト公開禁止法案を提出",
+            "es": "Proyectos de ley en la Cámara de EE. UU. apuntan a modelos de peso abierto con KYC y prohibiciones"
+          },
+          "summary": {
+            "en": "Two new bills introduced in the US House of Representatives propose strict regulatory oversight on open-weight artificial intelligence models, potentially enforcing mandatory KYC (Know Your Customer) verifications and outright bans on weight releases.",
+            "ko": "미국 하원에 오픈웨이트 인공지능 모델을 겨냥한 두 건의 규제 법안이 발의되었습니다. 개발자 신원 확인(KYC) 의무화와 모델 가중치 공개 금지 조항이 포함되어 오픈소스 진영의 거센 반발이 예상됩니다.",
+            "ja": "米下院に提出された2つの新法案は、オープンウェイトAIモデルに対して厳格な規制を提案しており、開発者の身元確認（KYC）の義務付けやウェイト公開の全面禁止が含まれています。",
+            "es": "Dos nuevos proyectos de ley presentados en la Cámara de Representantes de EE. UU. proponen una supervisión estricta de los modelos de IA de peso abierto."
+          },
+          "communityReaction": {
+            "en": "The open-source AI community on X and Reddit reacted with severe backlash, arguing that such legislation would stifle global academic research and penalize privacy-first local developers.",
+            "ko": "X(트위터)와 레딧의 오픈소스 AI 커뮤니티는 이 법안이 학술 연구를 질식시키고 프라이버시 중심의 로컬 개발자들을 범죄자 취급하게 될 것이라며 강하게 비판하고 있습니다.",
+            "ja": "XやRedditのオープンソースAIコミュニティからは、学術研究を萎縮させ、プライバシー重視のローカル開発者を不当に制限するものだと激しい反発が起きています。",
+            "es": "La comunidad de código abierto en X y Reddit reaccionó con fuerte rechazo, argumentando que tal legislación sofocará la investigación académica global."
+          },
+          "hardwareTakeaway": {
+            "en": "If regulatory pressures escalate, downloading existing open-weight models like llama-3-1-8b or qwen-2-5-7b locally ensures your offline AI freedom remains secure.",
+            "ko": "규제 압박이 거세질 경우에 대비해 llama-3-1-8b나 qwen-2-5-7b 같은 고성능 오픈웨이트 모델을 로컬에 미리 백업해 두는 것이 오프라인 AI 주권 확보에 유리합니다.",
+            "ja": "規制圧力が強まる場合に備え、llama-3-1-8bやqwen-2-5-7bなどのオープンウェイトモデルをローカル環境にダウンロードしておくことがAIの自由を守る鍵となります。",
+            "es": "Si la presión regulatoria aumenta, descargar modelos como llama-3-1-8b o qwen-2-5-7b localmente garantiza la seguridad de tu libertad de IA fuera de línea."
+          },
+          "sourceName": "Hacker News / X (@superalesha)",
+          "sourceUrl": "https://twitter.com/superalesha/status/2130956967006908910",
+          "relatedModelSlug": "llama-3-1-8b"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "The balance between enterprise cloud productivity suites like Claude Duet and the legal threats facing open-weight models due to new legislative proposals.",
+          "ko": "클로드 듀엣 같은 클라우드 업무 도구의 편리함과, 미 하원의 오픈웨이트 규제 법안이 가져올 오픈소스 생태계 타격에 대한 공방.",
+          "ja": "Claude Duetのようなクラウド型業務ツールの利便性と、米下院の法案がオープンソースエコシステムに及ぼすリスクについての議論。",
+          "es": "El equilibrio entre la productividad en la nube de herramientas como Claude Duet y las amenazas legales que enfrentan los modelos abiertos debido a nuevas leyes."
+        },
+        "praised": {
+          "en": "Google DeepMind's engineering triumph with Gemini Transcribe 1 and Anthropic's frictionless global rollout of Claude Duet.",
+          "ko": "탁월한 음성 인식 성능을 보여준 구글 딥마인드의 제미나이 트랜스크라이브 1과, 대기자 없는 앤트로픽의 클로드 듀엣 글로벌 런칭.",
+          "ja": "優れた音声認識精度を実現したGoogle DeepMindのGemini Transcribe 1、および待機なしでグローバル展開されたClaude Duet。",
+          "es": "El triunfo de ingeniería de Google DeepMind con Gemini Transcribe 1 y el lanzamiento global sin fricciones de Claude Duet de Anthropic."
+        },
+        "criticized": {
+          "en": "Overreaching political bills proposing KYC checks and bans on open-weight AI model weights release.",
+          "ko": "오픈소스 생태계를 위협하는 신원 확인(KYC) 의무화 및 오픈웨이트 가중치 공개 금지 정치 법안.",
+          "ja": "オープンウェイトAIモデルの公開禁止やKYC義務付けを盛り込んだ政治的過剰介入法案。",
+          "es": "Los proyectos de ley políticos excesivos que proponen comprobaciones KYC y prohibiciones en la liberación de pesos de modelos de IA abiertos."
+        },
+        "bottomLine": {
+          "en": "Cloud AI tools are expanding accessibility globally, but local developers must safeguard their offline model archives against looming legislative headwinds.",
+          "ko": "클라우드 AI의 접근성은 날로 높아지고 있으나, 다가오는 규제 폭풍에 대비해 로컬 개발자들은 오픈웨이트 자산을 철저히 확보해야 합니다.",
+          "ja": "クラウドAIの利便性が高まる一方、差し迫る規制の逆風に備えてローカル開発者はオープンウェイトモデルの確保を急ぐ必要があります。",
+          "es": "Las herramientas en la nube expanden la accesibilidad, pero los desarrolladores locales deben asegurar sus archivos de modelos ante vientos regulatorios en contra."
+        }
+      },
+      "shortsIdea": {
+        "en": "Highlight the contrast: Cloud giants launching 150-country enterprise tools vs. US lawmakers attempting to restrict open-weight AI models. Tell viewers why downloading 8B models locally is your ultimate insurance policy.",
+        "ko": "클라우드 기업들의 150개국 글로벌 출시와 미 의회의 오픈웨이트 규제 움직임을 대조하며, 왜 지금 로컬 PC에 8B 오픈소스를 저장해야 하는지 30초 안에 짚어줍니다.",
+        "ja": "クラウド企業の150カ国グローバル展開と、米国のオープンウェイト規制の動きを対比させ、なぜ今ローカルPCに8Bモデルを保存すべきかを30秒で解説します。",
+        "es": "Destaca el contraste: gigantes de la nube lanzando herramientas en 150 países frente a legisladores intentando restringir modelos abiertos. Explica por qué descargar modelos locales es tu mejor seguro."
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Simon Willison (AI Builder)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-10-daily-ai-briefing",
       "issueNumber": 4,

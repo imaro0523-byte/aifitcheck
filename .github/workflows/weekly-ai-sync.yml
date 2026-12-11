@@ -2,7 +2,8 @@ name: Weekly AI Data & Link Sync
 
 on:
   schedule:
-    - cron: '0 4 * * 1'
+    # Runs every Monday at 13:23 KST (04:23 UTC — off top-of-hour queue congestion)
+    - cron: '23 4 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -32,11 +33,19 @@ jobs:
         run: npm ci
 
       - name: Run AI data sync
-        run: node scripts/sync-ai-data.mjs
+        id: sync
+        run: |
+          node scripts/sync-ai-data.mjs
+          if [ -f sync-report.md ]; then
+            echo "has_report=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_report=false" >> "$GITHUB_OUTPUT"
+          fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Validate JSON & types
+        if: steps.sync.outputs.has_report == 'true'
         run: |
           node -e '
             const fs = require("fs");
@@ -48,6 +57,7 @@ jobs:
           npx tsc --noEmit
 
       - name: Open Safe Pull Request (never pushes to main)
+        if: steps.sync.outputs.has_report == 'true'
         uses: peter-evans/create-pull-request@v6
         with:
           branch: chore/weekly-ai-sync

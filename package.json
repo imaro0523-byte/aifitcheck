@@ -14,6 +14,7 @@
     "shorts:render": ".venv-shorts/Scripts/python.exe scripts/render_shorts.py",
     "shorts:bridge": ".venv-shorts/Scripts/python.exe scripts/render_bridge_video.py",
     "shorts:upload": ".venv-shorts/Scripts/python.exe scripts/upload_youtube.py",
+    "autopilot": ".venv-shorts/Scripts/python.exe scripts/auto_shorts_scheduler.py",
     "studio": ".venv-shorts/Scripts/python.exe scripts/studio_dashboard.py"
   },
   "dependencies": {

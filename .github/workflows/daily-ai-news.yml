@@ -2,8 +2,8 @@ name: Daily AI News & Community Briefing Sync
 
 on:
   schedule:
-    # Runs every morning at 07:00 KST (22:00 UTC)
-    - cron: '0 22 * * *'
+    # Runs every morning at 07:17 KST (22:17 UTC — off top-of-hour queue congestion)
+    - cron: '17 22 * * *'
   workflow_dispatch:
 
 permissions:
@@ -33,11 +33,19 @@ jobs:
         run: npm ci
 
       - name: Collect & synthesize daily AI briefing
-        run: node scripts/sync-daily-ai-news.mjs
+        id: sync
+        run: |
+          node scripts/sync-daily-ai-news.mjs
+          if [ -f daily-news-report.md ]; then
+            echo "has_new_issue=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_new_issue=false" >> "$GITHUB_OUTPUT"
+          fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Validate JSON, RSS & TypeScript
+        if: steps.sync.outputs.has_new_issue == 'true'
         run: |
           node -e '
             const fs = require("fs");
@@ -49,6 +57,7 @@ jobs:
           npx tsc --noEmit
 
       - name: Open Safe Pull Request (never pushes to main)
+        if: steps.sync.outputs.has_new_issue == 'true'
         uses: peter-evans/create-pull-request@v6
         with:
           branch: chore/daily-ai-news

@@ -1,0 +1,513 @@
+#!/usr/bin/env python3
+"""
+AISpecLab — Auto-Pilot Fallback Shorts Scheduler (Review-First, Auto-Schedule After Grace Window)
+
+Workflow:
+  1. Checks live `@AISpecLab` YouTube channel to see currently scheduled future dates
+     (zero duplicate uploads, zero same-day slot collisions!).
+  2. Finds rendered Korean Shorts in `shorts-videos/` that have NOT been uploaded yet
+     (sorted oldest-first = FIFO order).
+  3. If a video has waited unreviewed for >= `graceHours` (default 6h), automatically
+     schedules it via YouTube Data API v3 into the next free `18:00 KST` daily slot
+     (up to `maxScheduledAhead` days ahead, default 3 days).
+  4. If no unreviewed videos remain AND scheduled queue < `maxScheduledAhead`, optionally
+     renders the next 1 unrendered Korean script (with strict monthly $10 free-credit guard:
+     downgrades hybrid -> budget at $8.50, pauses auto-render at $9.60) and waits `graceHours`
+     so you can review/edit it in Local Creator Studio (`http://127.0.0.1:43123`) first!
+
+Usage:
+  .venv-shorts\\Scripts\\python.exe scripts\\auto_shorts_scheduler.py --dry-run
+  .venv-shorts\\Scripts\\python.exe scripts\\auto_shorts_scheduler.py
+  .venv-shorts\\Scripts\\python.exe scripts\\auto_shorts_scheduler.py --schedule-only
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+VIDEOS_DIR = ROOT / "shorts-videos"
+PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
+HISTORY_PATH = VIDEOS_DIR / "upload-history.json"
+CONFIG_PATH = VIDEOS_DIR / "autopilot-config.json"
+LOG_PATH = VIDEOS_DIR / "autopilot-log.json"
+LOCK_PATH = VIDEOS_DIR / ".autopilot.lock"
+USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
+
+PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
+if not PYTHON_EXE.exists():
+    PYTHON_EXE = Path(sys.executable)
+
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import upload_youtube as yt_mod  # noqa: E402
+
+KST = dt.timezone(dt.timedelta(hours=9))
+SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
+
+DEFAULT_CONFIG: dict = {
+    "enabled": True,
+    "graceHours": 6.0,
+    "dailySlotKst": "18:00",
+    "maxScheduledAhead": 3,
+    "autoRenderWhenLow": True,
+    "motionTier": "hybrid",
+    "monthlyBudgetCapUsd": 8.5,
+    "hardStopUsd": 9.6,
+    "maxAutoUploadsPerDay": 3,
+    "lang": "ko",
+    "lastRunAt": "",
+    "lastSummary": "",
+}
+
+
+def load_config() -> dict:
+    VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
+    cfg = dict(DEFAULT_CONFIG)
+    if CONFIG_PATH.exists():
+        try:
+            loaded = json.loads(CONFIG_PATH.read_text(encoding="utf-8"))
+            if isinstance(loaded, dict):
+                cfg.update(loaded)
+        except Exception:
+            pass
+    else:
+        save_config(cfg)
+    return cfg
+
+
+def save_config(cfg: dict) -> None:
+    VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def load_history() -> list[dict]:
+    if not HISTORY_PATH.exists():
+        return []
+    try:
+        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def append_autopilot_log(entry: dict) -> None:
+    logs: list[dict] = []
+    if LOG_PATH.exists():
+        try:
+            logs = json.loads(LOG_PATH.read_text(encoding="utf-8"))
+            if not isinstance(logs, list):
+                logs = []
+        except Exception:
+            logs = []
+    logs.insert(0, entry)
+    LOG_PATH.write_text(json.dumps(logs[:80], ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def get_monthly_estimated_usd() -> float:
+    ym = time.strftime("%Y-%m")
+    if not USAGE_PATH.exists():
+        return 0.0
+    try:
+        d = json.loads(USAGE_PATH.read_text(encoding="utf-8"))
+        if d.get("month") != ym:
+            return 0.0
+        omni = int(d.get("count", 0))
+        nb3 = int(d.get("nb3Count", 0))
+        return round(max(float(d.get("estimatedUsd", 0.0)), omni * 0.278 + nb3 * 0.0336), 2)
+    except Exception:
+        return 0.0
+
+
+def count_uploads_today_kst(history: list[dict]) -> int:
+    today_str = dt.datetime.now(KST).strftime("%Y-%m-%d")
+    cnt = 0
+    for h in history:
+        ts = h.get("uploadedAt", "")
+        if not ts:
+            continue
+        try:
+            t_kst = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(KST)
+            if t_kst.strftime("%Y-%m-%d") == today_str:
+                cnt += 1
+        except Exception:
+            pass
+    return cnt
+
+
+def fetch_live_channel_schedule(youtube) -> dict:
+    """Query @AISpecLab channel for active titles and already-booked future KST publish dates."""
+    ch_resp = youtube.channels().list(part="snippet,contentDetails", mine=True).execute()
+    items = ch_resp.get("items") or []
+    if not items:
+        raise RuntimeError("No YouTube channel found on authenticated account.")
+    ch = items[0]
+    uploads_pl = ch["contentDetails"]["relatedPlaylists"]["uploads"]
+
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    active_titles: set[str] = set()
+    booked_dates_kst: set[str] = set()
+    future_scheduled: list[dict] = []
+
+    page_token = None
+    while True:
+        pl = youtube.playlistItems().list(
+            part="contentDetails",
+            playlistId=uploads_pl,
+            maxResults=50,
+            pageToken=page_token,
+        ).execute()
+        ids = [it["contentDetails"]["videoId"] for it in pl.get("items", [])]
+        if ids:
+            vr = youtube.videos().list(part="snippet,status", id=",".join(ids)).execute()
+            for v in vr.get("items", []):
+                st = v.get("status", {})
+                sn = v.get("snippet", {})
+                priv = st.get("privacyStatus", "")
+                pub_at = st.get("publishAt", "")
+                norm_title = re.sub(r"\s+", " ", sn.get("title", "")).strip().lower()
+                # Ignore taken-down unscheduled private videos so improved V4/V5 remakes are NOT blocked!
+                if priv in ("public", "unlisted") or pub_at:
+                    active_titles.add(norm_title)
+                if pub_at:
+                    try:
+                        pub_dt = dt.datetime.fromisoformat(pub_at.replace("Z", "+00:00"))
+                        if pub_dt > now_utc:
+                            kst_dt = pub_dt.astimezone(KST)
+                            dstr = kst_dt.strftime("%Y-%m-%d")
+                            booked_dates_kst.add(dstr)
+                            future_scheduled.append(
+                                {
+                                    "videoId": v["id"],
+                                    "title": sn.get("title", ""),
+                                    "publishAtKst": kst_dt.strftime("%Y-%m-%d %H:%M KST"),
+                                }
+                            )
+                    except Exception:
+                        pass
+        page_token = pl.get("nextPageToken")
+        if not page_token:
+            break
+
+    return {
+        "channelId": ch["id"],
+        "channelTitle": ch["snippet"]["title"],
+        "activeTitles": active_titles,
+        "bookedDatesKst": booked_dates_kst,
+        "futureScheduled": sorted(future_scheduled, key=lambda x: x["publishAtKst"]),
+    }
+
+
+def pick_next_free_slot_kst(booked_dates_kst: set[str], slot_hhmm: str = "18:00") -> tuple[str, str]:
+    """Return `(date_key_YYYY_MM_DD, iso_kst_string)` for the earliest unbooked future slot."""
+    m = re.match(r"^(\d{1,2}):(\d{2})$", slot_hhmm.strip())
+    hh, mm = (int(m.group(1)), int(m.group(2))) if m else (18, 0)
+    now_kst = dt.datetime.now(KST)
+    cand_day = now_kst.date()
+
+    for _ in range(60):
+        cand_dt = dt.datetime(cand_day.year, cand_day.month, cand_day.day, hh, mm, 0, tzinfo=KST)
+        dkey = cand_day.strftime("%Y-%m-%d")
+        # Must be at least 35 minutes in the future & not already booked
+        if cand_dt > now_kst + dt.timedelta(minutes=35) and dkey not in booked_dates_kst:
+            return dkey, cand_dt.isoformat()
+        cand_day += dt.timedelta(days=1)
+    raise RuntimeError("Could not find an available future scheduling date within 60 days.")
+
+
+def find_pending_rendered_shorts(
+    lang: str,
+    history: list[dict],
+    active_titles: set[str],
+) -> list[dict]:
+    """Return un-uploaded rendered Shorts sorted oldest-first (FIFO order)."""
+    uploaded_files = {Path(h.get("file", "")).name for h in history if h.get("file")}
+    now_ts = time.time()
+    pending: list[dict] = []
+
+    for mp4 in sorted(VIDEOS_DIR.glob("*.mp4"), key=lambda p: p.stat().st_mtime):
+        if not SAFE_MP4_RE.match(mp4.name):
+            continue
+        if mp4.stem.startswith("bridge-"):
+            continue
+        if lang == "ko" and mp4.stem.endswith("-en"):
+            continue
+        if lang == "en" and not mp4.stem.endswith("-en"):
+            continue
+        if mp4.name in uploaded_files:
+            continue
+
+        meta = yt_mod.parse_upload_sidecar(mp4)
+        norm_title = re.sub(r"\s+", " ", meta["title"]).strip().lower()
+        if norm_title in active_titles:
+            continue
+
+        age_hours = max(0.0, (now_ts - mp4.stat().st_mtime) / 3600.0)
+        pending.append(
+            {
+                "path": mp4,
+                "filename": mp4.name,
+                "stem": mp4.stem,
+                "ageHours": round(age_hours, 2),
+                "meta": meta,
+            }
+        )
+    return pending
+
+
+def find_next_unrendered_script(lang: str, history: list[dict]) -> dict | None:
+    if not PACK_PATH.exists():
+        return None
+    try:
+        pack = json.loads(PACK_PATH.read_text(encoding="utf-8"))
+        scripts = pack.get("scripts") or []
+    except Exception:
+        return None
+
+    existing_stems = {p.stem for p in VIDEOS_DIR.glob("*.mp4")}
+    uploaded_stems = {Path(h.get("file", "")).stem for h in history if h.get("file")}
+    done = existing_stems | uploaded_stems
+
+    for s in scripts:
+        sid = str(s.get("id", "")).strip()
+        if not sid or s.get("lang") != lang:
+            continue
+        if sid in done:
+            continue
+        return s
+    return None
+
+
+def acquire_lock() -> bool:
+    if LOCK_PATH.exists():
+        # Clear stale lock older than 25 minutes
+        if time.time() - LOCK_PATH.stat().st_mtime < 25 * 60:
+            return False
+    LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
+    return True
+
+
+def release_lock() -> None:
+    try:
+        LOCK_PATH.unlink(missing_ok=True)
+    except Exception:
+        pass
+
+
+def run_autopilot(
+    dry_run: bool = False,
+    force_now: bool = False,
+    schedule_only: bool = False,
+    ignore_enabled: bool = False,
+) -> dict:
+    cfg = load_config()
+    now_kst_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
+    report: dict = {
+        "ranAt": now_kst_str,
+        "dryRun": dry_run,
+        "enabled": bool(cfg.get("enabled", True)),
+        "actions": [],
+        "waiting": [],
+        "futureScheduled": [],
+        "summary": "",
+    }
+
+    if not cfg.get("enabled", True) and not ignore_enabled:
+        report["summary"] = "Auto-Pilot이 꺼져 있어 건너뛰었습니다."
+        return report
+
+    if not acquire_lock():
+        report["summary"] = "다른 Auto-Pilot 작업이 이미 실행 중입니다."
+        return report
+
+    try:
+        history = load_history()
+        yt = yt_mod.get_youtube_service()
+        ch_state = fetch_live_channel_schedule(yt)
+        booked_dates: set[str] = set(ch_state["bookedDatesKst"])
+        report["futureScheduled"] = list(ch_state["futureScheduled"])
+
+        max_ahead = int(cfg.get("maxScheduledAhead", 3))
+        grace_hours = float(cfg.get("graceHours", 6.0))
+        daily_slot = str(cfg.get("dailySlotKst", "18:00"))
+        lang = str(cfg.get("lang", "ko"))
+        max_per_day = int(cfg.get("maxAutoUploadsPerDay", 3))
+
+        uploads_today = count_uploads_today_kst(history)
+        scheduled_ahead = len(booked_dates)
+        pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
+
+        # 1. Auto-schedule any unreviewed rendered Shorts whose grace window has elapsed (in FIFO order!)
+        scheduled_this_run = 0
+        still_waiting_count = 0
+        for item in pending:
+            if scheduled_ahead >= max_ahead:
+                report["waiting"].append(
+                    f"{item['filename']}: 이미 {scheduled_ahead}일치 선예약 확보됨(상한 {max_ahead}일)"
+                )
+                still_waiting_count += 1
+                continue
+            if uploads_today + scheduled_this_run >= max_per_day:
+                report["waiting"].append(
+                    f"{item['filename']}: 오늘 자동 업로드 한도({max_per_day}편) 도달"
+                )
+                still_waiting_count += 1
+                continue
+            if not force_now and item["ageHours"] < grace_hours:
+                rem = round(grace_hours - item["ageHours"], 1)
+                report["waiting"].append(
+                    f"{item['filename']}: 검수 유예 대기 중 ({rem}시간 후 자동 예약 예정)"
+                )
+                still_waiting_count += 1
+                continue
+
+            dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
+            slot_utc = yt_mod.parse_schedule_to_utc_iso(slot_kst_iso)
+            meta = item["meta"]
+            tags = yt_mod.extract_tags(meta["title"], meta["description"])
+
+            if dry_run:
+                msg = f"[DRY-RUN] 자동 예약 예정: {item['filename']} -> {dkey} {dailySlot(daily_slot)} KST"
+                report["actions"].append(msg)
+                booked_dates.add(dkey)
+                scheduled_ahead += 1
+                scheduled_this_run += 1
+            else:
+                res = yt_mod.upload_video(
+                    youtube=yt,
+                    mp4_path=item["path"],
+                    title=meta["title"],
+                    description=meta["description"],
+                    tags=tags,
+                    lang=lang,
+                    privacy="private",
+                    publish_at_utc=slot_utc,
+                    comment_text=meta["comment"],
+                    post_comment=False,
+                )
+                booked_dates.add(dkey)
+                scheduled_ahead += 1
+                scheduled_this_run += 1
+                history = load_history()
+                report["actions"].append(
+                    f"자동 예약 완료: {item['filename']} -> {dkey} {daily_slot} KST (ID={res['videoId']})"
+                )
+                report["futureScheduled"].append(
+                    {
+                        "videoId": res["videoId"],
+                        "title": res["title"],
+                        "publishAtKst": f"{dkey} {daily_slot} KST",
+                    }
+                )
+
+        # 2. If queue needs refill and NO unreviewed rendered video is currently waiting, auto-render 1 next script!
+        if (
+            not schedule_only
+            and cfg.get("autoRenderWhenLow", True)
+            and still_waiting_count == 0
+            and scheduled_ahead < max_ahead
+        ):
+            est_usd = get_monthly_estimated_usd()
+            hard_stop = float(cfg.get("hardStopUsd", 9.6))
+            soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
+            if est_usd >= hard_stop:
+                report["waiting"].append(
+                    f"자동 생성 일시 중지: 이번 달 API 추정 사용량(${est_usd:.2f})이 무료 크레딧 보호선(${hard_stop:.2f}) 도달"
+                )
+            else:
+                # Refresh scripts from latest news.json first
+                subprocess.run(
+                    ["node", str(SCRIPTS_DIR / "generate-shorts-scripts.mjs")],
+                    cwd=str(ROOT),
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    check=False,
+                )
+                next_script = find_next_unrendered_script(lang, history)
+                if next_script:
+                    tier = "budget" if est_usd >= soft_cap else str(cfg.get("motionTier", "hybrid"))
+                    if tier not in ("budget", "hybrid", "full"):
+                        tier = "hybrid"
+                    sid = next_script["id"]
+                    if dry_run:
+                        report["actions"].append(
+                            f"[DRY-RUN] 다음 대본 1편 자동 생성 예정: {sid} (tier={tier}, 월 API=${est_usd:.2f})"
+                        )
+                    else:
+                        rproc = subprocess.run(
+                            [
+                                str(PYTHON_EXE),
+                                str(SCRIPTS_DIR / "render_shorts.py"),
+                                "--id", sid,
+                                "--nb3",
+                                "--motion-tier", tier,
+                                "--tts", "gemini",
+                            ],
+                            cwd=str(ROOT),
+                            stdout=subprocess.PIPE,
+                            stderr=subprocess.STDOUT,
+                            text=True,
+                            encoding="utf-8",
+                            errors="replace",
+                        )
+                        if rproc.returncode == 0:
+                            report["actions"].append(
+                                f"다음 쇼츠 1편 자동 생성 완료 ({tier}): {sid} -> {grace_hours:.0f}시간 검수 대기 시작"
+                            )
+                        else:
+                            tail = (rproc.stdout or "")[-240:].replace("\n", " ")
+                            report["waiting"].append(f"자동 생성 실패({sid}): {tail}")
+
+        if report["actions"]:
+            report["summary"] = " | ".join(report["actions"])
+        elif report["waiting"]:
+            report["summary"] = " | ".join(report["waiting"][:2])
+        else:
+            report["summary"] = f"정상 대기 중 (선예약 {scheduled_ahead}/{max_ahead}일 확보)"
+
+        if not dry_run:
+            cfg["lastRunAt"] = now_kst_str
+            cfg["lastSummary"] = report["summary"]
+            save_config(cfg)
+            append_autopilot_log(report)
+
+        return report
+    finally:
+        release_lock()
+
+
+def dailySlot(s: str) -> str:
+    return s.strip() or "18:00"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="AISpecLab Auto-Pilot Fallback Shorts Scheduler")
+    parser.add_argument("--dry-run", action="store_true", help="Preview scheduling decisions without uploading/rendering")
+    parser.add_argument("--force-now", action="store_true", help="Ignore graceHours and schedule ready pending videos now")
+    parser.add_argument("--schedule-only", action="store_true", help="Only auto-schedule ready rendered videos (skip rendering new ones)")
+    args = parser.parse_args()
+
+    res = run_autopilot(
+        dry_run=args.dry_run,
+        force_now=args.force_now,
+        schedule_only=args.schedule_only,
+    )
+    print(json.dumps(res, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as exc:
+        print(f"[ERROR] {exc}", file=sys.stderr)
+        sys.exit(1)
