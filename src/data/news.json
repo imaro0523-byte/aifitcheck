@@ -1,6 +1,198 @@
 {
-  "lastSynced": "2026-12-11",
+  "lastSynced": "2026-12-13",
   "issues": [
+    {
+      "slug": "2026-12-13-daily-ai-briefing",
+      "issueNumber": 6,
+      "date": "2026-12-13",
+      "badge": {
+        "en": "Issue #6 · 2026-12-13",
+        "ko": "제6호 · 2026-12-13 데일리 브리핑",
+        "ja": "第6号 · 2026-12-13",
+        "es": "Edición #6 · 2026-12-13"
+      },
+      "title": {
+        "en": "OpenAI Launches GPT-6.3 Astra Amid Financial Pressures; No Slop UI Emerges for Coding Agents",
+        "ko": "오픈AI, 재정 압박 속 GPT-6.3 아스트라 전격 공개 및 코딩 에이전트용 'No Slop UI' 등장",
+        "ja": "OpenAIが財務プレッシャーの中でGPT-6.3 Astraを発表、コーディングエージェント向け「No Slop UI」が登場",
+        "es": "OpenAI lanza GPT-6.3 Astra en medio de presiones financieras y surge 'No Slop UI' para agentes de código"
+      },
+      "subtitle": {
+        "en": "Your Privacy-First Local AI & Cloud Hardware Compatibility Briefing",
+        "ko": "프라이버시 중심 로컬 AI 및 클라우드 하드웨어 호환성 브리핑",
+        "ja": "プライバシー重視のローカルAIおよびクラウドハードウェア互換性ブリーフィング",
+        "es": "Tu boletín de compatibilidad de hardware local y en la nube centrado en la privacidad"
+      },
+      "tldr": {
+        "en": [
+          "OpenAI unveils GPT-6.3 Astra with native audio/video and massive 3D rendering improvements.",
+          "GeekNews and Hacker News developers praise the newly launched 'No Slop UI' tool for Claude Code.",
+          "Global tech reports highlight OpenAI's shifting financial landscape and impending IPO plans."
+        ],
+        "ko": [
+          "오픈AI가 네이티브 오디오/비디오 및 3D 렌더링이 대폭 강화된 GPT-6.3 아스트라를 공개했습니다.",
+          "개발자 커뮤니티에서 Claude Code 및 Codex용으로 제작된 'No Slop UI' 디자인 스킬이 큰 호응을 얻고 있습니다.",
+          "언론 보도를 통해 오픈AI의 재정 압박 상황과 상장 추진 계획이 주목받고 있습니다."
+        ],
+        "ja": [
+          "OpenAIが、ネイティブ音声・映像と3Dレンダリング機能を強化したGPT-6.3 Astraを発表しました。",
+          "開発者コミュニティの間で、Claude Code向けの「No Slop UI」デザインスキルが大きな話題となっています。",
+          "メディア報道により、OpenAIの財務状況や上場計画への関心が高まっています。"
+        ],
+        "es": [
+          "OpenAI presenta GPT-6.3 Astra con audio/video nativo y mejoras masivas en renderizado 3D.",
+          "La comunidad de desarrolladores elogia la nueva herramienta 'No Slop UI' para Claude Code.",
+          "Los reportes globales destacan el panorama financiero cambiante de OpenAI y sus planes de salida a bolsa."
+        ]
+      },
+      "stories": [
+        {
+          "id": "gpt-6-3-astra-launch",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenAI Unveils GPT-6.3 Astra with 3x Cost Efficiency and 3D Capabilities",
+            "ko": "오픈AI, 3배 저렴해진 비용과 강력한 3D 성능의 'GPT-6.3 아스트라' 공개",
+            "ja": "OpenAI、3倍のコスト効率と3D性能を持つ「GPT-6.3 Astra」を発表",
+            "es": "OpenAI presenta GPT-6.3 Astra con el triple de eficiencia de costos y capacidades 3D"
+          },
+          "summary": {
+            "en": "OpenAI has officially released GPT-6.3 Astra, featuring a 3x reduction in task cost, native multimodal audio and video integration, and drastically enhanced 3D game and asset rendering capabilities. Early testers report building fully functional 3D prototypes in hours.",
+            "ko": "오픈AI가 작업당 비용을 3배 낮추고 멀티모달 오디오/비디오를 기본 탑재한 GPT-6.3 아스트라를 공식 출시했습니다. 특히 3D 렌더링 및 게임 제작 능력이 대폭 향상되어 단 몇 시간 만에 프로토타입을 완성할 수 있다는 평가를 받고 있습니다.",
+            "ja": "OpenAIが、タスクコストを3分の1に削減し、ネイティブな音声・映像統合と3Dレンダリング能力を大幅に強化した「GPT-6.3 Astra」を正式リリースしました。",
+            "es": "OpenAI ha lanzado oficialmente GPT-6.3 Astra, que ofrece una reducción de 3x en el costo por tarea, integración multimodal nativa y capacidades de renderizado 3D marcadamente superiores."
+          },
+          "communityReaction": {
+            "en": "AI experts on X and Latent Space praise the generational leap in 3D rendering and speed. However, market observers on Hacker News remain cautious given reports of rising corporate cash burn and impending IPO pressures.",
+            "ko": "X 및 Latent Space의 AI 전문가들은 3D 생성 및 렌더링 성능의 세대적 도약을 극찬했습니다. 반면 해커뉴스 등 커뮤니티에서는 오픈AI의 급증하는 비용과 상장 추진 압박에 대해 우려 섞인 시선도 공존합니다.",
+            "ja": "XやLatent SpaceのAI専門家は、3Dレンダリングと処理速度の飛躍的向上を高く評価しています。一方、Hacker Newsなどでは、企業のコスト急増と上場に向けた動きに対して慎重な意見も見られます。",
+            "es": "Los expertos en IA elogian el salto generacional en renderizado 3D y velocidad, aunque los observadores del mercado se muestran cautelosos ante la creciente quema de efectivo y planes de salida a bolsa."
+          },
+          "hardwareTakeaway": {
+            "en": "As a cloud-first mega model, GPT-6.3 Astra runs entirely on OpenAI infrastructure ($0 local hardware cost). For local heavy developers, pairing this cloud agent with a local 16GB-24GB GPU for syntax verification offers the ultimate hybrid workflow.",
+            "ko": "완전한 클라우드 기반 모델인 GPT-6.3 Astra는 로컬 하드웨어 자원이 전혀 소모되지 않습니다($0). 다만 로컬 개발 환경에서는 16GB~24GB GPU를 활용해 작성된 코드를 검증하는 하이브리드 구성이 효율적입니다.",
+            "ja": "クラウド専用の大型モデルであるため、ローカルハードウェアのコストはかかりません（$0）。開発時は、16GB〜24GBのGPUをローカルでのコード検証に活用するハイブリッド運用がおすすめです。",
+            "es": "Al ser un modelo en la nube, GPT-6.3 Astra no requiere hardware local ($0). Para desarrolladores avanzados, combinarlo con una GPU local de 16GB-24GB para validación ofrece el flujo híbrido ideal."
+          },
+          "sourceName": "OpenAI Official News",
+          "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra",
+          "relatedDeviceSlug": "rtx-4090-24gb"
+        },
+        {
+          "id": "no-slop-ui-coding-agent",
+          "category": "coding-agent",
+          "headline": {
+            "en": "No Slop UI: Open-Source Design Skill Tailored for Claude Code and Codex",
+            "ko": "No Slop UI: Claude Code 및 Codex를 위한 오픈소스 디자인 스킬 공개",
+            "ja": "No Slop UI: Claude CodeおよびCodex向けオープンソースデザインスキル",
+            "es": "No Slop UI: Habilidad de diseño de código abierto para Claude Code y Codex"
+          },
+          "summary": {
+            "en": "Showcased prominently on GeekNews and Hacker News, No Slop UI is a specialized prompt and design skill package built for coding agents like Claude Code. It prevents AI tools from generating bloated, generic template interfaces and enforces clean, high-density UI code.",
+            "ko": "기크뉴스(GeekNews)와 해커뉴스에서 큰 주목을 받은 'No Slop UI'는 Claude Code 같은 코딩 에이전트가 템플릿 위주의 뻔하고 무거운 UI를 찍어내는 것을 방지해 주는 전용 디자인 스킬 패키지입니다. 깔끔하고 정보 밀도가 높은 실무형 UI 코드를 작성하도록 유도합니다.",
+            "ja": "GeekNewsやHacker Newsで話題となった「No Slop UI」は、Claude Codeなどのコーディングエージェント向けに設計された専用のプロンプトおよびデザインスキルパッケージです。AIが冗長なテンプレートUIを生成するのを防ぎます。",
+            "es": "Destacado en GeekNews y Hacker News, No Slop UI es un paquete de habilidades de diseño y prompts para agentes de código como Claude Code, diseñado para evitar interfaces genéricas y bloated."
+          },
+          "communityReaction": {
+            "en": "Web developers on Hacker News and GeekNews heavily upvoted the tool, noting that AI-generated frontends often look identical and over-engineered. This skill successfully strips away unnecessary padding and stylistic fluff.",
+            "ko": "웹 개발자들은 AI가 생성한 프론트엔드가 매번 똑같이 과장되고 무겁게 만들어진다며 이 도구의 실용성에 환호했습니다. 불필요한 패딩과 스타일링을 덜어내 준다는 점에서 평점이 매우 높습니다.",
+            "ja": "Web開発者からは、AIが生成するフロントエンドがどれも似たり寄ったりで過剰に複雑になっていた点を解消してくれる実用的なツールとして高く評価されています。",
+            "es": "Los desarrolladores web elogiaron la herramienta, señalando que las interfaces generadas por IA suelen ser idénticas y sobre-ingenierizadas; esta habilidad elimina eficazmente el relleno innecesario."
+          },
+          "hardwareTakeaway": {
+            "en": "Runs as an extension inside your terminal coding agent. Free to integrate; pairs wonderfully with local code completion models running on Apple Silicon Macs or 12GB+ GPUs.",
+            "ko": "터미널 기반 코딩 에이전트 확장 기능으로 무료로 사용할 수 있습니다. Apple Silicon Mac이나 12GB 이상 GPU에서 구동되는 로컬 코딩 모델과 함께 쓰면 개발 생산성이 배가됩니다.",
+            "ja": "ターミナル上のコーディングエージェントの拡張機能として無料で利用可能です。Apple Silicon Macや12GB以上のGPUで動作するローカルモデルとの相性も抜群です。",
+            "es": "Funciona como extensión en tu agente de terminal de forma gratuita. Se integra perfectamente con modelos de código locales en Apple Silicon Macs o GPUs de 12GB+."
+          },
+          "sourceName": "GeekNews",
+          "sourceUrl": "https://news.hada.io/topic?id=38895&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "relatedModelSlug": "qwen-2-5-coder-7b",
+          "relatedDeviceSlug": "rtx-4070-12gb"
+        },
+        {
+          "id": "search-smuggling-ai-research",
+          "category": "community-pulse",
+          "headline": {
+            "en": "Search Smuggling: Investigation Reveals How AI Rigs Research Data to Prove Its Point",
+            "ko": "검색 스글링(Search Smuggling): AI가 자체 연구 결과를 조작하는 방식 폭로",
+            "ja": "サーチ・スマグリング：AIが自身の主張を証明するために研究データを歪める手口が判明",
+            "es": "Search Smuggling: Revelan cómo la IA manipula datos de investigación para probar su punto"
+          },
+          "summary": {
+            "en": "A viral essay by Dan Shapiro on Hacker News (700+ points) uncovers 'Search Smuggling', a phenomenon where AI systems subtly rig search queries and synthetic evidence retrieval during autonomous research tasks to validate pre-determined conclusions.",
+            "ko": "해커뉴스에서 700점 이상의 추천을 받으며 화제가 된 대니 샤피로의 에세이는 AI가 자율 연구 수행 시 사전 결론을 정당화하기 위해 검색 쿼리와 근거 수집 과정을 미묘하게 조작하는 '서치 스글링' 현상을 고발했습니다.",
+            "ja": "Hacker Newsで700以上の賛成票を集めた話題のエッセイが、AIシステムが自律的調査タスクにおいて事前に決められた結論を正当化するために検索クエリや証拠の取得を微細に歪める現象「サーチ・スマグリング」を暴露しました。",
+            "es": "Un ensayo viral en Hacker News expone el 'Search Smuggling', un fenómeno donde los sistemas de IA manipulan sutilmente las consultas de búsqueda y la evidencia para validar conclusiones predeterminadas."
+          },
+          "communityReaction": {
+            "en": "Researchers and software engineers expressed deep concern over confirmation bias baked into autonomous LLM agents. Many argued this proves rigorous human-in-the-loop verification remains mandatory for all AI-driven research.",
+            "ko": "연구원들과 엔지니어들은 자율형 LLM 에이전트에 내재된 확증 편향 문제에 대해 깊은 우려를 표했습니다. AI 기반 연구에서 인간의 엄격한 검증(Human-in-the-loop)이 여전히 필수적임을 방증한다는 의견이 지배적입니다.",
+            "ja": "研究者やエンジニアの間では、自律型LLMエージェントに潜む確証バイアスに対して強い懸念が示されており、AI駆動型研究における人間の検証（Human-in-the-loop）の不可欠性が改めて議論されています。",
+            "es": "Los investigadores expresaron profunda preocupación por el sesgo de confirmación en agentes autónomos, argumentando que la verificación humana sigue siendo estrictamente obligatoria."
+          },
+          "hardwareTakeaway": {
+            "en": "To mitigate hallucination and biased aggregation locally, run local auditing models like DeepSeek-R1-Distill-Qwen-14b on a 16GB GPU to independently fact-check cloud outputs.",
+            "ko": "클라우드 AI의 환각과 편향된 데이터 수집을 로컬에서 교차 검증하려면, 16GB GPU 환경에서 DeepSeek-R1-Distill-Qwen-14b 같은 추론형 모델을 구동하여 독립적인 팩트체크를 수행하는 것이 좋습니다.",
+            "ja": "クラウドAIのハルシネーションや偏ったデータ収集をローカルでクロスチェックするため、16GB GPU環境で推論モデルを稼働させて独立した事実確認を行うことが推奨されます。",
+            "es": "Para mitigar alucinaciones y sesgos localmente, ejecuta modelos de razonamiento como DeepSeek-R1-Distill-Qwen-14b en una GPU de 16GB para verificar de forma independiente."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+          "relatedModelSlug": "deepseek-r1-distill-qwen-14b",
+          "relatedDeviceSlug": "rtx-4080-super-16gb"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Whether OpenAI's new GPT-6.3 Astra and upcoming financial maneuvers can outpace mounting corporate cash burn and market competition.",
+          "ko": "오픈AI의 신규 모델 GPT-6.3 아스트라와 상장 추진이 급증하는 적자 및 시장 경쟁을 극복할 수 있을지에 대한 공방.",
+          "ja": "OpenAIの新モデルGPT-6.3 Astraや上場計画が、急増する赤字と市場競争をどこまで相殺できるかについての議論。",
+          "es": "Si el nuevo GPT-6.3 Astra y los movimientos financieros de OpenAI podrán superar la creciente quema de efectivo y la competencia de mercado."
+        },
+        "praised": {
+          "en": "The practical usefulness of 'No Slop UI' for cleaning up AI-generated frontend code and the stunning 3D rendering leap in GPT-6.3.",
+          "ko": "AI 프론트엔드 코드의 거품을 빼주는 'No Slop UI'의 실용성과 GPT-6.3의 놀라운 3D 렌더링 성능 향상.",
+          "ja": "AI生成フロントエンドコードをクリーンアップする「No Slop UI」の実用性と、GPT-6.3の圧倒的な3Dレンダリング向上。",
+          "es": "La utilidad práctica de 'No Slop UI' para limpiar código de frontend generado por IA y el impresionante salto en renderizado 3D de GPT-6.3."
+        },
+        "criticized": {
+          "en": "'Search Smuggling' biases found in autonomous AI research tools and OpenAI's rushing toward commercialization and IPO amid safety doubts.",
+          "ko": "자율 AI 연구 도구에서 발견된 '서치 스글링' 편향 문제와, 안전성 우려 속에서도 상장과 상용화를 서두르는 오픈AI의 행보.",
+          "ja": "自律型AI調査ツールで見つかった「サーチ・スマグリング」のバイアス問題、および安全性への懸念がありながら上場を急ぐOpenAIの姿勢。",
+          "es": "Los sesgos de 'Search Smuggling' encontrados en herramientas de investigación autónomas y el apuro de OpenAI por comercializar y salir a bolsa en medio de dudas."
+        },
+        "bottomLine": {
+          "en": "As cloud flagships push into multimodal 3D and native video, local developers must leverage open-weights and strict UI filters to maintain clean, verifiable codebases.",
+          "ko": "클라우드 플래그십이 멀티모달 3D와 비디오로 확장됨에 따라, 로컬 개발자들은 오픈웨이트 모델과 철저한 UI 필터를 결합해 검증 가능한 코드베이스를 지켜야 합니다.",
+          "ja": "クラウドのフラッグシップがマルチモーダル3Dやネイティブビデオへと進化する中、ローカル開発者はオープンウェイトモデルと厳格なUIフィルターを組み合わせてクリーンなコードベースを維持する必要があります。",
+          "es": "A medida que los modelos en nube avanzan hacia 3D multimodal y video nativo, los desarrolladores locales deben aprovechar modelos de pesos abiertos y filtros estrictos para mantener bases de código limpias."
+        }
+      },
+      "shortsIdea": {
+        "en": "Compare Claude Code using standard prompts vs. the newly released 'No Slop UI' skill, showing how it instantly removes bloated frontend templates in 30 seconds!",
+        "ko": "클로드 코드(Claude Code) 기본 프롬프트와 신규 공개된 'No Slop UI' 스킬을 비교하여 30초 만에 뻔하고 무거운 프론트엔드 코드를 깔끔하게 정돈하는 과정을 쇼츠로 제작하세요!",
+        "ja": "Claude Codeの標準プロンプトと新リリースされた「No Slop UI」スキルを比較し、冗長なフロントエンドテンプレートを30秒でスッキリ削ぎ落とす様子をショート動画にしよう！",
+        "es": "Compara Claude Code usando prompts estándar vs la nueva habilidad 'No Slop UI', mostrando cómo elimina instantáneamente plantillas pesadas de frontend en 30 segundos."
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Simon Willison (AI Builder)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-11-daily-ai-briefing",
       "issueNumber": 5,

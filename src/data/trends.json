@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-11",
+  "lastSynced": "2026-12-13",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -671,14 +671,45 @@
         "ja": "2026年1〜12月の検索関心度推移（0〜100指数）：ChatGPTを軸にGemini・Claude・DeepSeek・Qwenが急伸。",
         "es": "Índice relativo (0–100) en 2026: ChatGPT mantiene liderazgo mientras Gemini, Claude, DeepSeek y Qwen crecen con fuerza."
       },
-      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "months": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
       "googleTrendsUrl": "https://trends.google.com/trends/explore?q=ChatGPT,Gemini,Claude,DeepSeek,Qwen&date=today%2012-m",
       "series": [
         {
           "keyword": "ChatGPT",
-          "displayLabel": { "en": "ChatGPT", "ko": "ChatGPT", "ja": "ChatGPT", "es": "ChatGPT" },
+          "displayLabel": {
+            "en": "ChatGPT",
+            "ko": "ChatGPT",
+            "ja": "ChatGPT",
+            "es": "ChatGPT"
+          },
           "color": "#10b981",
-          "points": [100, 96, 94, 91, 89, 86, 85, 84, 83, 82, 80, 79],
+          "points": [
+            100,
+            96,
+            94,
+            91,
+            89,
+            86,
+            85,
+            84,
+            83,
+            82,
+            80,
+            79
+          ],
           "growthLabel": "-12%",
           "takeaway": {
             "en": "Still #1 household AI, though search share diversified from ~75% toward ~55% as competitors caught up.",
@@ -687,9 +718,27 @@
         },
         {
           "keyword": "Gemini",
-          "displayLabel": { "en": "Gemini", "ko": "Gemini (제미나이)", "ja": "Gemini", "es": "Gemini" },
+          "displayLabel": {
+            "en": "Gemini",
+            "ko": "Gemini (제미나이)",
+            "ja": "Gemini",
+            "es": "Gemini"
+          },
           "color": "#2563eb",
-          "points": [38, 41, 44, 47, 51, 54, 57, 60, 62, 65, 67, 70],
+          "points": [
+            38,
+            41,
+            44,
+            47,
+            51,
+            54,
+            57,
+            60,
+            62,
+            65,
+            67,
+            70
+          ],
           "growthLabel": "+46%",
           "takeaway": {
             "en": "Fastest mainstream surge powered by Gemini 4, deep OS/mobile integration, and Gemini Notebook.",
@@ -698,9 +747,27 @@
         },
         {
           "keyword": "Claude",
-          "displayLabel": { "en": "Claude", "ko": "Claude (클로드)", "ja": "Claude", "es": "Claude" },
+          "displayLabel": {
+            "en": "Claude",
+            "ko": "Claude (클로드)",
+            "ja": "Claude",
+            "es": "Claude"
+          },
           "color": "#f59e0b",
-          "points": [24, 27, 30, 34, 37, 41, 44, 47, 50, 53, 56, 59],
+          "points": [
+            24,
+            27,
+            30,
+            34,
+            37,
+            41,
+            44,
+            47,
+            50,
+            53,
+            56,
+            59
+          ],
           "growthLabel": "+88%",
           "takeaway": {
             "en": "Surging among developers and knowledge workers for Claude Code, agents, and Vibe Coding.",
@@ -709,9 +776,27 @@
         },
         {
           "keyword": "Qwen",
-          "displayLabel": { "en": "Qwen (Local #1)", "ko": "Qwen (로컬 AI 대세)", "ja": "Qwen", "es": "Qwen" },
+          "displayLabel": {
+            "en": "Qwen (Local #1)",
+            "ko": "Qwen (로컬 AI 대세)",
+            "ja": "Qwen",
+            "es": "Qwen"
+          },
           "color": "#8b5cf6",
-          "points": [16, 19, 22, 24, 28, 31, 33, 36, 39, 43, 46, 49],
+          "points": [
+            16,
+            19,
+            22,
+            24,
+            28,
+            31,
+            33,
+            36,
+            39,
+            43,
+            46,
+            49
+          ],
           "growthLabel": "+115%",
           "takeaway": {
             "en": "Open-weight powerhouse (Qwen 2.5 / Qwen4 MoE) leading local Mac & GPU downloads.",
@@ -720,9 +805,27 @@
         },
         {
           "keyword": "DeepSeek",
-          "displayLabel": { "en": "DeepSeek", "ko": "DeepSeek (딥시크)", "ja": "DeepSeek", "es": "DeepSeek" },
+          "displayLabel": {
+            "en": "DeepSeek",
+            "ko": "DeepSeek (딥시크)",
+            "ja": "DeepSeek",
+            "es": "DeepSeek"
+          },
           "color": "#ef4444",
-          "points": [52, 46, 40, 38, 36, 35, 34, 37, 36, 38, 37, 39],
+          "points": [
+            52,
+            46,
+            40,
+            38,
+            36,
+            35,
+            34,
+            37,
+            36,
+            38,
+            37,
+            39
+          ],
           "growthLabel": "+11%",
           "takeaway": {
             "en": "Massive open-weight reasoning breakout that stayed strong among cost-conscious builders.",
@@ -745,14 +848,45 @@
         "ja": "Mac mini・RTX 5090・DGX SparkやOllama・LM Studioの検索トレンド推移。",
         "es": "Impulso de búsqueda para Mac mini IA, RTX 5090, DGX Spark, Ollama y LM Studio."
       },
-      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "months": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
       "googleTrendsUrl": "https://trends.google.com/trends/explore?q=Ollama,LM%20Studio,Mac%20mini%20AI,RTX%205090,DGX%20Spark&date=today%2012-m",
       "series": [
         {
           "keyword": "Ollama",
-          "displayLabel": { "en": "Ollama", "ko": "Ollama (올라마)", "ja": "Ollama", "es": "Ollama" },
+          "displayLabel": {
+            "en": "Ollama",
+            "ko": "Ollama (올라마)",
+            "ja": "Ollama",
+            "es": "Ollama"
+          },
           "color": "#2563eb",
-          "points": [58, 62, 66, 70, 74, 78, 81, 84, 88, 92, 95, 98],
+          "points": [
+            58,
+            62,
+            66,
+            70,
+            74,
+            78,
+            81,
+            84,
+            88,
+            92,
+            95,
+            98
+          ],
           "growthLabel": "+48%",
           "takeaway": {
             "en": "De facto CLI standard for local AI servers and coding-agent backends.",
@@ -761,9 +895,27 @@
         },
         {
           "keyword": "Mac mini AI",
-          "displayLabel": { "en": "Mac mini Local AI", "ko": "맥미니 로컬 AI", "ja": "Mac mini AI", "es": "Mac mini IA" },
+          "displayLabel": {
+            "en": "Mac mini Local AI",
+            "ko": "맥미니 로컬 AI",
+            "ja": "Mac mini AI",
+            "es": "Mac mini IA"
+          },
           "color": "#10b981",
-          "points": [35, 39, 44, 48, 52, 56, 61, 65, 70, 76, 84, 90],
+          "points": [
+            35,
+            39,
+            44,
+            48,
+            52,
+            56,
+            61,
+            65,
+            70,
+            76,
+            84,
+            90
+          ],
           "growthLabel": "+96%",
           "takeaway": {
             "en": "Exploding demand as the silent, low-wattage 24/7 Local AI starter desktop.",
@@ -772,9 +924,27 @@
         },
         {
           "keyword": "LM Studio",
-          "displayLabel": { "en": "LM Studio", "ko": "LM Studio", "ja": "LM Studio", "es": "LM Studio" },
+          "displayLabel": {
+            "en": "LM Studio",
+            "ko": "LM Studio",
+            "ja": "LM Studio",
+            "es": "LM Studio"
+          },
           "color": "#8b5cf6",
-          "points": [40, 43, 46, 50, 54, 57, 61, 64, 68, 72, 75, 79],
+          "points": [
+            40,
+            43,
+            46,
+            50,
+            54,
+            57,
+            61,
+            64,
+            68,
+            72,
+            75,
+            79
+          ],
           "growthLabel": "+62%",
           "takeaway": {
             "en": "Top beginner GUI app with MLX support for Mac and GGUF one-click downloads.",
@@ -783,9 +953,27 @@
         },
         {
           "keyword": "DGX Spark",
-          "displayLabel": { "en": "NVIDIA DGX Spark", "ko": "NVIDIA DGX 스파크", "ja": "DGX Spark", "es": "DGX Spark" },
+          "displayLabel": {
+            "en": "NVIDIA DGX Spark",
+            "ko": "NVIDIA DGX 스파크",
+            "ja": "DGX Spark",
+            "es": "DGX Spark"
+          },
           "color": "#f59e0b",
-          "points": [18, 22, 28, 34, 41, 46, 52, 58, 63, 78, 74, 72],
+          "points": [
+            18,
+            22,
+            28,
+            34,
+            41,
+            46,
+            52,
+            58,
+            63,
+            78,
+            74,
+            72
+          ],
           "growthLabel": "+142%",
           "takeaway": {
             "en": "Spiked sharply around 64GB/128GB retail launches and CUDA vs Mac Studio comparisons.",
@@ -794,9 +982,27 @@
         },
         {
           "keyword": "RTX 5090",
-          "displayLabel": { "en": "RTX 5090 32GB", "ko": "RTX 5090 32GB", "ja": "RTX 5090", "es": "RTX 5090" },
+          "displayLabel": {
+            "en": "RTX 5090 32GB",
+            "ko": "RTX 5090 32GB",
+            "ja": "RTX 5090",
+            "es": "RTX 5090"
+          },
           "color": "#ef4444",
-          "points": [72, 85, 79, 71, 66, 63, 60, 58, 57, 61, 64, 62],
+          "points": [
+            72,
+            85,
+            79,
+            71,
+            66,
+            63,
+            60,
+            58,
+            57,
+            61,
+            64,
+            62
+          ],
           "growthLabel": "-8%",
           "takeaway": {
             "en": "High sustained interest for 32GB CUDA speed, FLUX images, and local video generation.",
@@ -819,14 +1025,45 @@
         "ja": "2026年の急上昇AI活用キーワード（バイブコーディング・MCP・AIゲーム制作・AI副業）の推移。",
         "es": "Palabras clave en auge en 2026: Vibe Coding, Agentes MCP, juegos con IA e ingresos con IA."
       },
-      "months": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"],
+      "months": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "05",
+        "06",
+        "07",
+        "08",
+        "09",
+        "10",
+        "11",
+        "12"
+      ],
       "googleTrendsUrl": "https://trends.google.com/trends/explore?q=Vibe%20Coding,AI%20Agent%20MCP,AI%20game%20dev,AI%20side%20hustle,NotebookLM&date=today%2012-m",
       "series": [
         {
           "keyword": "Vibe Coding",
-          "displayLabel": { "en": "Vibe Coding", "ko": "바이브 코딩 (Vibe Coding)", "ja": "バイブコーディング", "es": "Vibe Coding" },
+          "displayLabel": {
+            "en": "Vibe Coding",
+            "ko": "바이브 코딩 (Vibe Coding)",
+            "ja": "バイブコーディング",
+            "es": "Vibe Coding"
+          },
           "color": "#8b5cf6",
-          "points": [14, 22, 34, 46, 55, 64, 71, 77, 83, 89, 94, 100],
+          "points": [
+            14,
+            22,
+            34,
+            46,
+            55,
+            64,
+            71,
+            77,
+            83,
+            89,
+            94,
+            100
+          ],
           "growthLabel": "+210%",
           "takeaway": {
             "en": "Biggest breakout keyword of 2026 — non-coders building real web apps & mini-games via natural language.",
@@ -835,9 +1072,27 @@
         },
         {
           "keyword": "AI Agent MCP",
-          "displayLabel": { "en": "AI Agents & MCP", "ko": "AI 에이전트 · MCP", "ja": "AIエージェント・MCP", "es": "Agentes IA y MCP" },
+          "displayLabel": {
+            "en": "AI Agents & MCP",
+            "ko": "AI 에이전트 · MCP",
+            "ja": "AIエージェント・MCP",
+            "es": "Agentes IA y MCP"
+          },
           "color": "#2563eb",
-          "points": [20, 26, 33, 41, 49, 57, 63, 69, 75, 81, 86, 91],
+          "points": [
+            20,
+            26,
+            33,
+            41,
+            49,
+            57,
+            63,
+            69,
+            75,
+            81,
+            86,
+            91
+          ],
           "growthLabel": "+158%",
           "takeaway": {
             "en": "Moving from chat Q&A to autonomous multi-tool workflows connected via Model Context Protocol.",
@@ -846,9 +1101,27 @@
         },
         {
           "keyword": "AI Side Hustle",
-          "displayLabel": { "en": "AI Side Hustle / YouTube", "ko": "AI 부업 · 쇼츠 자동화", "ja": "AI副業・自動化", "es": "Ingresos / YouTube IA" },
+          "displayLabel": {
+            "en": "AI Side Hustle / YouTube",
+            "ko": "AI 부업 · 쇼츠 자동화",
+            "ja": "AI副業・自動化",
+            "es": "Ingresos / YouTube IA"
+          },
           "color": "#f59e0b",
-          "points": [48, 51, 55, 58, 62, 65, 68, 70, 74, 79, 82, 85],
+          "points": [
+            48,
+            51,
+            55,
+            58,
+            62,
+            65,
+            68,
+            70,
+            74,
+            79,
+            82,
+            85
+          ],
           "growthLabel": "+49%",
           "takeaway": {
             "en": "High search volume driven by YouTube automation videos — making zero-hype reality checks crucial.",
@@ -857,9 +1130,27 @@
         },
         {
           "keyword": "Gemini Notebook",
-          "displayLabel": { "en": "Gemini Notebook (NotebookLM)", "ko": "Gemini Notebook (노트북LM)", "ja": "Gemini Notebook", "es": "Gemini Notebook" },
+          "displayLabel": {
+            "en": "Gemini Notebook (NotebookLM)",
+            "ko": "Gemini Notebook (노트북LM)",
+            "ja": "Gemini Notebook",
+            "es": "Gemini Notebook"
+          },
           "color": "#10b981",
-          "points": [32, 36, 40, 45, 50, 54, 59, 63, 67, 71, 74, 78],
+          "points": [
+            32,
+            36,
+            40,
+            45,
+            50,
+            54,
+            59,
+            63,
+            67,
+            71,
+            74,
+            78
+          ],
           "growthLabel": "+78%",
           "takeaway": {
             "en": "Favorite $0 study & PDF verification companion for students, researchers, and creators.",
@@ -868,9 +1159,27 @@
         },
         {
           "keyword": "AI Game Dev",
-          "displayLabel": { "en": "Make Games with AI", "ko": "AI 게임 만들기", "ja": "AIゲーム制作", "es": "Crear Juegos con IA" },
+          "displayLabel": {
+            "en": "Make Games with AI",
+            "ko": "AI 게임 만들기",
+            "ja": "AIゲーム制作",
+            "es": "Crear Juegos con IA"
+          },
           "color": "#ef4444",
-          "points": [22, 26, 31, 37, 42, 47, 52, 57, 61, 66, 70, 75],
+          "points": [
+            22,
+            26,
+            31,
+            37,
+            42,
+            47,
+            52,
+            57,
+            61,
+            66,
+            70,
+            75
+          ],
           "growthLabel": "+108%",
           "takeaway": {
             "en": "Rapid growth in 1-person HTML5, Three.js, and Godot 4 indie prototypes shipped with AI.",
@@ -885,85 +1194,121 @@
       "id": "pulse-ko-vibe-coding-games-1",
       "category": "vibe-coding-games",
       "lang": "ko",
+      "title": "“쉽게 돈 벌던 호시절 끝났다” 바이브 코딩의 변곡점",
+      "source": "포춘코리아",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE00UFVOWmYwanh5MFVudjJYZVVUdldXa25lSDhyd09BcEJ3Z3Q2NVlYdlBpb3d1YmxIakRFMWZFakh1enJhcXZ2Ykt2eVB4bS0xamRFOGFTcUYyQjA1bFc4ZnBZS05zMWh0d21WQmQ3QkRHQdIBdkFVX3lxTE55M1dCVzd0VExFSWozT3ozTjJNMkxpSzEyUGJvZXgyN0VaaThTZVVDVkRUaU9uc2tDZ1h1MjZTMmtIUXVJX0VnVjFZQjFhemc1d1J3ek5leTBlMUMyN042cXVFUFN4V19mZFZjSGhUUkNfZEdNU2c?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "3년 뒤 기업용 앱 절반은 '바이브 코딩'…비개발자 시대 온다",
+      "source": "지디넷코리아",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rb2U0d3hnZUJ6VFgtcWpWdnY4QU8wWkpVZEJoZ085Zmo0Y2RTaldoWFJLRVg0OGxKZWNZMUd1R0FjOTg0YmNzMVpGUFlIbUZOaVVEZ0t3?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-5",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "AI 부업으로 가장 쉽게 돈 번 사람의 정체",
+      "source": "판다랭크",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE44RVc2NGNtSldoVjRtYWJlckVEOHFyR1ZnZGFvXzdqY1doakEwUTl1STNoX3NXSFhveFFnU3RNNU5tM2VjQ1pB?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-ko-ai-tips-6",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 그록 빌드(구 커서) 에이전트, 슬랙 스레드에서 팀이 함께 이끌기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5zX1NrQUppdnhTZTFJWnZvWWpGY0Y0Wm4zN0xQS1Z2UHJuOVRjQ0c5cE9ZNWFCeTk2UUZuRzJJQW14d182NkdJZTFuMG4wVFk?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 힉스필드 뮤지컬 카드로 아빠 생신 노래 영상 선물하기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1NaTctRTdxZ0RzOGZJWndnWWkyV1Nrd2pPLVNKcWNybU0zSHpaRlFZaXVvMmJTZktEM1NhQ1Rxc2NWVFRHOEYyU283cVAtRjg?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-13",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Teen Founder's Viral AI Side Hustle Fades",
+      "source": "Briefs Finance",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbXdMUENNWGxCNUhEbjB0YXJWWmJRUUs4a21VSlp0X0pZZm9uRTNvRVQ1UzVqSXR6UEJ5aXpwNG5EYVZTZE9vYXc2V0dpVEtUTVRfS2N3c2hxUjJyWW1ReVRFMGwzQUZLVkhMLUVrcnVkQVBLbktTUU84WXllNXJoQV8wcXE?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-en-ai-tips-16",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "Qblox Reports 6.1 Microsecond GPU Round-Trip Latency With NVIDIA NVQLink and DGX Spark",
+      "source": "Quantum Computing Report",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT3owWWpUZ0Nxd3RJd0licDdGYjNReHNNX1haendwQ3NBN3czN01Bdk5WQ3RSNkNldGtvT2JTY2JUN01jN2NER0hSZU9tWE4wMVE1YkhjV181T3FvNjNQSjNHMVI4OVFHdjdBanZtc2lfVTZuR3MwQmFlbFhzdVpMOTREd01ncm1Ncm02bWpOWklMY1Fud1ZIVEhJY2NHOFdkdXQtV1phUE1nX3FMaXN3TDNpMnptM2JoOWMzdGR1d9IBxAFBVV95cUxOZ0htRWx0aGdkblJ5ZzhzNzFVSUR4X09aZ0VicUJ5eTFlWUZhTEVCZVQwZVluMDFLU1RIN0RUVEtQd0hGMGU4VGdoeXpoWlJaZURTcU85XzF0ckpEU2w3VWVhcV9OMy1ZakRYVWE5THdQcmhiREZfQ0JKNE9HUnhJcUNzaGtQYkZDbkt1NW1LNWZrLWNPd2QtVldtQTVUZ2prNGhCdFh4SFMxNEIxZnJ4ZHFaM1hsNlRvMUxUakJwRjdlOEpU?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-9",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Nintendo game cartridges just joined the vibe-coding party thanks to Epilogue",
+      "source": "The Verge",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0g5WUM2NkZIM2hCc2RZSkV6dWptZi1FVHNzaFFseVJHWHJHcGtFajhKZkd1dms4QlhPWlpsVkZmaGE1M05VV0tqeWdtMVhCVS1jYTI2MkhnM3ZWOGZRNmFnN3prbFNteV9qVm9ibXlKQm0tTFVGZTVRa1RqeF9YYVk3S2RqYVB0TVpzS2wwNnZ5bmJtX3R2RVgydlRkQUhuUDJtUm9tNUZaNERi?oc=5",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-12",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
+      "source": "CNBC",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTEhHYWVuUEVxYnZTX3VTNmxnTFNxcjFGNkVNNmZrb1RtOEFVanVjTk14ZWRjc040OU5iSjl6Uy1VUldHLVRSeDhMN0Y3Q0FvYTM2RkFyajdfSlYtSU9VMzNhWDlYWExoZnAwRzZBWnkzeUZNdjNkdWg5bHRpVkZ3azN3SzDSAYoBQVVfeXFMT1lYY0tvM2JxVVlZWlFvbGJmdVotVmJPemRUQXRiNnlpd2tacVhLeGN6S3pveF9EUTh5T0kxSUU0dTBZUFFXUFdYZ2tFd2FoNTBPcXB4WmNrU1RYekc1OGhSeTBHam1QS0VkeXdJRl9WOGgybEtrT2hhOGNXQ0VZYTg0ZVlDOC1VaG5n?oc=5",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-tips-17",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "Artificial Analysis: Inkling 2 Mini matches Qwen3.8 27B’s score, runs 1.6× faster in DGX Spark NVFP4 test",
+      "source": "Digg",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE41SDVtMVNGMldfZWxwSVVoZHNHSW5udVcxTk9yNUQxVFhzdnVGRXpJdkJZcDBLODFpV3R4SjlOM1A2QQ?oc=5",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 피그마 에이전트로 프레임 이어 프로토타입 만들기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE8xWWluSkQwOVRGR00zalQ4eW1RRkcxVVRzTnlwUG4tQVZWbkIyU2V3UEt1RU5hVGdNalpweG10ZGpWVENOeW9kUGFvczQxaGs?oc=5",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
+      "category": "vibe-coding-games",
+      "lang": "ko",
       "title": "한국외대, 바이브코딩 경진대회서 캠퍼스 AI 서비스 선보여…735명 참가",
       "source": "교수신문",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFB5WUh1dmwyWDVkZnJsWVFGVGZkSGZpeVlCRUZ6VDAtcFk5V1JxVHRzZlRSd0k3Yl85WkxvZzZtTENpejZ6UGV5eGdKMUtOOE5tdDJoR3pIc3ViZmJzcktDT3hqR2tWcEE?oc=5",
       "publishedAt": "2026-12-10"
     },
     {
-      "id": "pulse-ko-ai-tips-6",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 서치 콘솔 API로 AI 검색 클릭 데이터 자동으로 받기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1jaW1lbUhpYVJicmxGSFp3U1NGczl0UHJ1QnNlaC1ROW9XTEUwa0daclhoUnUyVlk0N2pycXFtOW5VUWFYNkR6WVNpbFNfN28?oc=5",
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "pulse-ko-ai-tips-7",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 포멜리로 매장 사진을 세로형 홍보 영상으로 만들기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE12TTRrRDhnX3lOR2JOODFVZWhBR1AyaFY1cGYtUzR0MDJ3dFltWjFxQWJKRTJJc3ltbEtGYUxLal93RUQxNlhQUDUxZ1hmRFk?oc=5",
-      "publishedAt": "2026-12-10"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "취재현장 찰나 선명히… 사진기자가 바이브 코딩으로 앱 제작",
-      "source": "한국기자협회",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1Wc2otaHhQTFZuX3BEZFZ5ci1iV0l0TmozVnpNYU1SMXZWdDhhNW5PWEVZSl9aMm9SbDRHSG5MVzFLWGFJYXBRVW42X2daWFYxb3YzTVZQa0FtWTIxRDA3Yg?oc=5",
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 주스원을 클로드에 연결해 웹 디자인 시안 받기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBpV1hRMlk3MlRFbE4wa0VmVVNXSGEzUnlQd3NTMHJjZWtuR2EyTzNVb3o1UTcxNEczZ1d0QmYteldlNktrVnM3UURkQ2lYaUE?oc=5",
-      "publishedAt": "2026-12-09"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "김우슬·안정호 인하대병원 전공의, 바이브코딩 경연대회 최우수상 수상",
-      "source": "의협신문",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1YZjRZazMxZzg4MDZsNzBoLTh6Tno3OWRPOUk4UUI4dmdLb1U2V2kyZjBocXlfVFVRZm9RTDFNUGhGODEzdWJKWnNoOHpydFQzS0ZkYkFIbzhLSUpvSlRhR1RqRzcyY0JKdUNJcURRUlphdw?oc=5",
-      "publishedAt": "2026-12-08"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-9",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "Top Treasury Official Is Too Busy Vibe Coding a Crappy Video Game Clone Instead of Addressing a Historic Hack",
-      "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNTFhhT0FnN2NFQmNUZzA0dEstRFFPcGRNY0lqZEJkZnZPY05sanZ5dlppV0FyVzJNZkxZVzUwN2c1LXlpWm5IZkhieF92a2VMWndNVFRFSXdSYnJMUVpNR0Vic2xhWXhHY2lTOTNJWndpZWpuV1NlNmpYMFlZN1M2YUhtMk5JRy1aWnJn?oc=5",
-      "publishedAt": "2026-11-27"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-13",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Best AI Side Hustles: 11 Proven Ways to Make Money (2027)",
-      "source": "Shopify",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5sMHNIUXlZZkVfQXpTSGVvSWxRbEpxemI3WlRjUDVFbzBocUpsRFFBNWl5M2I0WFRwOG1qWVdoeEk0RUFLNFh0LW9fTjFqczBZeVZQSEtWVQ?oc=5",
-      "publishedAt": "2026-11-26"
-    },
-    {
-      "id": "pulse-en-ai-tips-16",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "Experimental XNU Linux project boots macOS 27 on NVIDIA DGX Spark without a separate virtual machine",
-      "source": "TweakTown",
-      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNbnJnTnBlbmwyVUE3S204Q1VJMTFWX0h5djF6NjFwZ29lTlBYcUdpdV9tal92ckhKUWRDMlZDSGE2VXI4cVNlRlBjLUpJcXZsb3A0eWdWdnF5dmh2MDM3QXE5Yy1WMG5vajNUdXFhMU85UlFFRkpGZG9VUndsc09MOUs2TGUzVTMtS3JUelR2Zml6NXN5WmlIX2dBVVFqdGJxaGo4VVpsY3hGc3BCTU1JT0V3MS1vc3pucE9wUnZLd1JqNUFwd19hQWFJTGZlX2tFaDlPYThYNHp3MVBlTGRBd2NFUQ?oc=5",
-      "publishedAt": "2026-11-24"
-    },
-    {
       "id": "pulse-en-vibe-coding-games-10",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Treasury CIO Vibe Codes Video Game Amid Cyberattack",
+      "source": "Gizmodo",
+      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWm8zZEItLXdnY3c4S3ptZjNZMkpwNW9DSVZ0WTJpQl9FOGRqb2czRXBQYTU3bzAwVWdDQV9jMHFnUjJwOE1PbHpscUF3NFdLQVlGMVRfWXJwekc4YlRCTzFmYld6MDhnbU51Y3V4V191MW1NcWlWZG93XzM3bEF2R3FtdEI1TzFwZ25pNE5uUU55YmRJNkU0UTdNMk52eUNvN1hNemhBcU5iZ2sydnVR?oc=5",
+      "publishedAt": "2026-11-25"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-11",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Full-Stack Vibe Coding",
@@ -972,31 +1317,13 @@
       "publishedAt": "2026-11-23"
     },
     {
-      "id": "pulse-en-ai-side-hustle-12",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Could your AI side hustle put your freelance status at risk?",
-      "source": "Training Journal",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
-      "publishedAt": "2026-11-18"
-    },
-    {
-      "id": "pulse-en-ai-tips-17",
+      "id": "pulse-en-ai-tips-18",
       "category": "ai-tips",
       "lang": "en",
       "title": "DGX Spark HPC Developer Kit: 4 Nodes, 512 GB",
       "source": "shattered.io",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdmo0ODVzektiWTB6VDJDbmNZRklWNllpOVVLUmdRSDNSdXFJMXdpV0tqT0tnejFFbGFFN1JfSm5NOEVSSFQxVGw3SUxwWW51WEx0UWI0ZTI4NENTZmNrdFJndkplZmtzSDc0UDZZVEpxbGt6OWQ1eWMzdkFWNWRxb3l1cmtaODdP?oc=5",
       "publishedAt": "2026-11-18"
-    },
-    {
-      "id": "pulse-ko-ai-side-hustle-5",
-      "category": "ai-side-hustle",
-      "lang": "ko",
-      "title": "[최봉혁의ESG경영칼럼]AI 시대, 장애인 직업의 미래②…AI 자동화는 누구의 노동을 싸게 만드는가:장애인인식개선신문",
-      "source": "장애인인식개선신문",
-      "url": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE5EWUszOFRnWV9tRVJidUg2LURKQkpaTnJxeU5RbmJRdnMxUzd1V0Z6bjZ2czVoYkJ3alM1ZEo4bjZqTFnSAV9BVV95cUxQX0RGTWVqM2J5anpDaC11SXNLVVZEaDZFZmx3RU5VTVFTQjRFUlZRSDRKQkpjMmwxaS1tc2JyWVVQZlBMVHlxcmhLcF80bkJsVFYwS1FEYWJENDlCNjN3Zw?oc=5",
-      "publishedAt": "2026-11-10"
     },
     {
       "id": "pulse-ko-ai-side-hustle-4",
@@ -1008,31 +1335,22 @@
       "publishedAt": "2026-11-06"
     },
     {
-      "id": "pulse-en-vibe-coding-games-11",
-      "category": "vibe-coding-games",
+      "id": "pulse-en-ai-side-hustle-14",
+      "category": "ai-side-hustle",
       "lang": "en",
-      "title": "Simon Willison: The October Inflection Point for Vibe Game D...",
-      "source": "Kottke.org",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WakRLaGhaS0pfOXhaSEVVb2dad1ZhVzJ1b3Brc0RCaUhJam43UmFSNHhqcVNNWm9FeGhZaWphMEVhZUhvbnNqNy1KanpReWRHZG9xQ3dWelhKZ0lCUEFBUnVnUHJWWGJ0SWc?oc=5",
-      "publishedAt": "2026-11-02"
+      "title": "Could Your Face Become Your Next AI Side Hustle?",
+      "source": "Iredell Free News",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXVBLU5xQjc3cC1CNHVhcjlhT1lPemVnaTlDMnV3ZXhlb1FvR2xkOFlMODYwdEk5VHBNNFl4QnBPQnZpaFJWTUlPbHpwMmVrV3RkSHpDUXNiRjZYcUNzUkNxczFoN21KTHRuQXdGaG9KN3RCMEJ6a1BNTUNEQ3k1VmhKQjV3eHNSZW5uekJJRHNZbmg3dDNYRFNydUE?oc=5",
+      "publishedAt": "2026-11-03"
     },
     {
-      "id": "pulse-en-free-courses-14",
+      "id": "pulse-en-free-courses-15",
       "category": "free-courses",
       "lang": "en",
       "title": "UMSL partners with Scale AI to offer free AI course for K-12 teachers nationwide",
       "source": "The Business Journals",
       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQnA0LWE2WnpLMmUtd0FwcHVqVDBRX3dYMVdIMDVMRlNfSEh3U1pRV0pNRWZ5Y1htTDh3VFV6V0VfT2xORklid1dtM3c3OFJESjR3cXZ5UjVuS3FLcWNNVEJsdTREQkRjRDdyWjhHc2VaLTJmMFQ2TUlXdElwelFDc0hMTVRQa1F3Y3dCaHBkcUlZbjJmazdWNG56d3NIcWR3ZlNNSFNn?oc=5",
       "publishedAt": "2026-10-30"
-    },
-    {
-      "id": "pulse-en-free-courses-15",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Stanford professors Sebastian Thrun and Peter Norvig opened their artificial intelligence course to the w",
-      "source": "The Times of India",
-      "url": "https://news.google.com/rss/articles/CBMi3gJBVV95cUxNTnBmazI2Q08wel9MNC1PaUdtQkxhem02ZDFlNVpFdjFyQVQ4Ui1OcjdSTm16MUlHQV8tdEJKMGRmU2hHOVdDU1RMS1U5cldUblNYTnlMUmpDVnBjdmROM3BoN3VadEwydGx4YXl3dXNiTDJ4eWhEMGhJbTEwNk16SllHRUNZaW1mbXpYYjVBb0g4YlVCZDJoTmlYN0c5NTA2RHE2VkdId0NYVmlwQVJNa09Ub2h3am1OZFVRSzVFOTFla243X1VEV3dFVVZOTWprZGdvQnNfZHp3SHF3c0FhYTVqazhJMjBDOUcyZVZMeVdjQTVpdnBBbjY3SVo0WXRoWkQyRXBWcXhROU9CaFl4UjBnNzRoVmI3MjZRR2Vsb0xmLW5KZU9yMktfa2xDQ0Fub2ctMld0OW1XR0ttUEVKOW1VdVhRN281XzN0VzFmd0VTVVRZMHlQT2RVX0MtQdIB4wJBVV95cUxQNFd3T1NYQlphcG9hNEVKWlJHN25oVjZFbmNnMzBEMWlDM0Q5SmdpbzVvSjcxUVc5cURPYkRuVldmclJSVXJYazBIOXRxU18wWEZGajFubXF1WkVkaEJGTENJNkFQQzY3cGZPNWE5U0dWZXZQbWJGam5RT0pDOWJSOXR4R3M5cWtPWFVndDlfb1FsRDMwYXRVem5ualVzVHJpdldNaHBnRlFJQkRicGM1WlM2MTc5aXNPRmh1TTVyamtkb3NDNkRscnF1Q29kcERSRUlJSTdwWjR3MHkxRjltaTk0d3lSV3lLcW9ieUYwWTJZb1VPYWVrYTV3UDJtU3c1Y1AwTC1POTI3RG9xSXh4NEFoWmZGeE5kU05ZVzNjQzlzZDhjSmtIT3hEcGFiS3A3Rk1jOHMzNlJlVHI0bGdicUxYaWdyU19TWl9MSHVIbHJEN1hCaW5SOW55WERWM3FXd3M4?oc=5",
-      "publishedAt": "2026-10-29"
     }
   ]
 }
