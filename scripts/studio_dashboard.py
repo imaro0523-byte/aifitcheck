@@ -1284,6 +1284,7 @@ fetchState(false);
 
 let PROMO_DATA = { pack: { channels: [] }, tracker: {} };
 let PROMO_TIER = "all";
+const esc = (v) => escapeHtml(v);
 
 function switchMainView(view) {
   const isPromo = view === "promo";
@@ -1313,7 +1314,8 @@ async function loadPipelineStatus() {
     prBanner.style.background = "rgba(245,158,11,0.14)";
     prBanner.style.borderColor = "rgba(245,158,11,0.5)";
     prBanner.style.color = "#fde68a";
-    prBanner.innerHTML = `<strong>🔔 GitHub 자동 생성 PR ${prs.length}건이 Merge(승인) 대기 중입니다!</strong> (보안 정책상 main 직접 푸시 대신 PR로 안전 대기) — ` +
+    prBanner.innerHTML = `<strong>🔔 자동 수집된 최신 뉴스·데이터 ${prs.length}건이 사이트 반영 대기 중입니다!</strong><br/>` +
+      `<span style="font-size:12px;opacity:0.9;">(반영 방법: 아래 링크 클릭 → GitHub 페이지 맨 아래 초록색 <strong>[Merge pull request]</strong> → <strong>[Confirm merge]</strong> 클릭하면 2분 내 aispeclab.com에 자동 게시됩니다)</span><br/>` +
       prs.map(pr => `<a href="${esc(pr.url)}" target="_blank" rel="noopener noreferrer">#${pr.number} ${esc(pr.title)} ↗</a>`).join(" &nbsp;|&nbsp; ");
   } else {
     prBanner.className = "alert show ok";
