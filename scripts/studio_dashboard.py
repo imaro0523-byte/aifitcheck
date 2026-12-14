@@ -40,6 +40,9 @@ SCRIPTS_DIR = ROOT / "scripts"
 VIDEOS_DIR = ROOT / "shorts-videos"
 PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
 HISTORY_PATH = VIDEOS_DIR / "upload-history.json"
+PROMO_DIR = ROOT / "promo-kits"
+PROMO_PACK_PATH = PROMO_DIR / "global-promo-pack.json"
+PROMO_TRACKER_PATH = PROMO_DIR / "submission-tracker.json"
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
 if not PYTHON_EXE.exists():
     PYTHON_EXE = Path(sys.executable)
@@ -67,6 +70,40 @@ def load_upload_history() -> list[dict]:
         return data if isinstance(data, list) else []
     except Exception:
         return []
+
+
+def load_promo_pack() -> dict:
+    if not PROMO_PACK_PATH.exists():
+        try:
+            subprocess.run(
+                ["node", str(SCRIPTS_DIR / "generate-global-promo-kit.mjs")],
+                cwd=str(ROOT),
+                check=False,
+                timeout=30,
+            )
+        except Exception:
+            pass
+    if not PROMO_PACK_PATH.exists():
+        return {"generatedAt": "", "channels": [], "stats": {}}
+    try:
+        return json.loads(PROMO_PACK_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {"generatedAt": "", "channels": [], "stats": {}}
+
+
+def load_promo_tracker() -> dict:
+    if not PROMO_TRACKER_PATH.exists():
+        return {}
+    try:
+        data = json.loads(PROMO_TRACKER_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def save_promo_tracker(tracker: dict) -> None:
+    PROMO_DIR.mkdir(parents=True, exist_ok=True)
+    PROMO_TRACKER_PATH.write_text(json.dumps(tracker, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
 def count_uploads_today_kst(history: list[dict]) -> int:
@@ -480,6 +517,14 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   }
   .history-card a { color: #60a5fa; text-decoration: none; font-weight: 700; }
   .history-card a:hover { text-decoration: underline; }
+  .promo-wrap { max-width: 1280px; margin: 0 auto; padding: 20px; display: none; }
+  .promo-wrap.show { display: block; }
+  .promo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); gap: 16px; margin-top: 16px; }
+  @media (max-width: 600px) { .promo-grid { grid-template-columns: 1fr; } }
+  .promo-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .promo-card.done { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
+  .promo-pre { background: #070e1d; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12px; color: #cbd5e1; white-space: pre-wrap; max-height: 180px; overflow-y: auto; line-height: 1.5; }
+  .promo-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 </style>
 </head>
 <body>
@@ -488,10 +533,12 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     <div class="brand-badge">⚡</div>
     <div>
       <div>AISpecLab <span style="color:#60a5fa">Creator Studio</span></div>
-      <div style="font-size:11px;color:var(--muted);font-weight:500;">100% 로컬 승인 &amp; YouTube API 예약 발행 대시보드 (127.0.0.1)</div>
+      <div style="font-size:11px;color:var(--muted);font-weight:500;">100% 로컬 승인 &amp; YouTube API + 글로벌 무료 홍보 대시보드 (127.0.0.1)</div>
     </div>
   </div>
   <div class="header-right">
+    <button id="btnViewStudio" class="btn-primary" style="padding:8px 13px;font-size:12px;">🎬 쇼츠 스튜디오</button>
+    <button id="btnViewPromo" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">🌍 글로벌 무료 홍보</button>
     <span id="authPill" class="pill warn">YouTube API 확인 중...</span>
     <span id="quotaPill" class="pill blue">오늘 업로드 0 / 6편</span>
     <span id="creditPill" class="pill ok">💳 이번 달 API $0.00 / $10</span>
@@ -501,7 +548,35 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   </div>
 </header>
 
-<div class="layout">
+<section id="promoView" class="promo-wrap">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">🌍 AISpecLab 글로벌 무료 홍보 허브 (0원 · 14개 핵심 채널)</h2>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">
+          Hacker News · Reddit · Dev.to · Medium · Product Hunt · 무료 AI 디렉토리 · 한/일/스페인어 커뮤니티 맞춤 문구 원클릭 복사 + 진행 체크
+        </div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span id="promoProgressPill" class="pill ok">완료 0 / 14</span>
+        <button id="btnIndexNowPing" class="btn-primary" style="padding:8px 13px;font-size:12px;">⚡ IndexNow 글로벌 즉시 색인</button>
+        <button id="btnPromoRefresh" class="btn-ghost" style="padding:8px 13px;font-size:12px;">🔄 최신 데이터로 문구 재생성</button>
+      </div>
+    </div>
+    <div id="promoAlert" class="alert"></div>
+    <div class="promo-filter-row">
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="all">전체 보기</button>
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="community">🔥 글로벌 커뮤니티 (HN·Reddit)</button>
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="syndication">📝 무료 블로그 연동 (Dev.to·Medium)</button>
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="directory">🏆 무료 디렉토리 (PH·AlternativeTo·Awesome)</button>
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="social">🐦 X·Bluesky 스레드</button>
+      <button type="button" class="btn-ghost promo-tier-btn" data-ptier="regional">🌏 한·일·스페인어</button>
+    </div>
+    <div id="promoGrid" class="promo-grid"></div>
+  </div>
+</section>
+
+<div id="studioView" class="layout">
   <aside class="card">
     <div class="tabs">
       <button id="tabVideos" class="tab active">🎥 검수 영상 (<span id="cntVideos">0</span>)</button>
@@ -1019,6 +1094,128 @@ document.getElementById("tabScripts").addEventListener("click", () => {
 
 document.getElementById("inpSchedule").value = defaultTomorrow1800Kst();
 fetchState(false);
+
+let PROMO_DATA = { pack: { channels: [] }, tracker: {} };
+let PROMO_TIER = "all";
+
+function switchMainView(view) {
+  const isPromo = view === "promo";
+  document.getElementById("promoView").classList.toggle("show", isPromo);
+  document.getElementById("studioView").style.display = isPromo ? "none" : "grid";
+  document.getElementById("btnViewStudio").className = isPromo ? "btn-ghost" : "btn-primary";
+  document.getElementById("btnViewPromo").className = isPromo ? "btn-primary" : "btn-ghost";
+  if (isPromo) loadPromoHub();
+}
+
+function showPromoMsg(ok, msg) {
+  const el = document.getElementById("promoAlert");
+  el.className = "alert show " + (ok ? "ok" : "err");
+  el.textContent = msg;
+}
+
+async function loadPromoHub() {
+  const res = await fetch("/api/promo");
+  const data = await res.json();
+  if (!data.ok) return;
+  PROMO_DATA = data;
+  renderPromoGrid();
+}
+
+function renderPromoGrid() {
+  const channels = (PROMO_DATA.pack && PROMO_DATA.pack.channels) || [];
+  const tracker = PROMO_DATA.tracker || {};
+  const doneCount = channels.filter(c => !!tracker[c.id]).length;
+  document.getElementById("promoProgressPill").textContent = `완료 ${doneCount} / ${channels.length}`;
+
+  const filtered = PROMO_TIER === "all" ? channels : channels.filter(c => c.tier === PROMO_TIER);
+  const grid = document.getElementById("promoGrid");
+  grid.innerHTML = "";
+
+  filtered.forEach(ch => {
+    const isDone = !!tracker[ch.id];
+    const card = document.createElement("div");
+    card.className = "promo-card" + (isDone ? " done" : "");
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+        <div>
+          <span class="pill blue" style="font-size:10px;padding:3px 8px;">${esc(ch.region)} · ${esc(ch.cost)}</span>
+          <div style="font-size:15px;font-weight:800;margin-top:6px;">${esc(ch.name)}</div>
+          <div style="font-size:11px;color:#fcd34d;margin-top:2px;">${esc(ch.impact)}</div>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;color:${isDone ? '#6ee7b7' : '#cbd5e1'};">
+          <input type="checkbox" ${isDone ? "checked" : ""} style="accent-color:#10b981;width:16px;height:16px;" />
+          <span>${isDone ? "등록 완료" : "대기 중"}</span>
+        </label>
+      </div>
+      <div style="font-size:12px;color:#93c5fd;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.28);padding:8px 10px;border-radius:10px;line-height:1.45;">
+        💡 ${esc(ch.tips)}
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;">제목 (Title)</div>
+        <div class="promo-pre" style="max-height:60px;">${esc(ch.title)}</div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;">본문 / 복붙 패키지</div>
+        <div class="promo-pre">${esc(ch.body)}</div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:4px;">
+        <a href="${esc(ch.submitUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="text-decoration:none;padding:7px 12px;font-size:12px;border-radius:10px;">🚀 등록 페이지 열기 ↗</a>
+        <button type="button" class="btn-ghost copy-title-btn" style="padding:7px 10px;font-size:12px;">📋 제목 복사</button>
+        <button type="button" class="btn-ghost copy-body-btn" style="padding:7px 10px;font-size:12px;">📄 본문 복사</button>
+      </div>
+    `;
+    card.querySelector('input[type="checkbox"]').addEventListener("change", async (e) => {
+      const res = await fetch("/api/promo-toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: ch.id, done: e.target.checked }),
+      });
+      const out = await res.json();
+      if (out.ok) {
+        PROMO_DATA.tracker = out.tracker;
+        renderPromoGrid();
+      }
+    });
+    card.querySelector(".copy-title-btn").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(ch.title);
+      e.target.textContent = "✅ 제목 복사됨";
+      setTimeout(() => e.target.textContent = "📋 제목 복사", 1500);
+    });
+    card.querySelector(".copy-body-btn").addEventListener("click", async (e) => {
+      await navigator.clipboard.writeText(ch.body);
+      e.target.textContent = "✅ 본문 복사됨";
+      setTimeout(() => e.target.textContent = "📄 본문 복사", 1500);
+    });
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById("btnViewStudio").addEventListener("click", () => switchMainView("studio"));
+document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
+document.querySelectorAll(".promo-tier-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    PROMO_TIER = btn.dataset.ptier;
+    renderPromoGrid();
+  });
+});
+document.getElementById("btnPromoRefresh").addEventListener("click", async () => {
+  showPromoMsg(true, "최신 뉴스·랭킹·장비 데이터로 글로벌 홍보 문구를 재생성 중...");
+  const res = await fetch("/api/promo-refresh", { method: "POST" });
+  const data = await res.json();
+  if (data.ok) {
+    PROMO_DATA = data;
+    renderPromoGrid();
+    showPromoMsg(true, `✅ 최신 데이터 기준으로 ${data.pack.channels.length}개 글로벌 홍보 패키지를 재생성했습니다!`);
+  } else {
+    showPromoMsg(false, data.error || "재생성 실패");
+  }
+});
+document.getElementById("btnIndexNowPing").addEventListener("click", async () => {
+  showPromoMsg(true, "Bing · ChatGPT Search · DuckDuckGo · Yandex IndexNow API에 10개 언어 URL 전송 중...");
+  const res = await fetch("/api/indexnow-ping", { method: "POST" });
+  const data = await res.json();
+  showPromoMsg(!!data.ok, data.message || data.error || "완료");
+});
 </script>
 </body>
 </html>
@@ -1122,6 +1319,13 @@ class StudioHandler(BaseHTTPRequestHandler):
                         "autopilot": auto_mod.load_config(),
                     }
                 )
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/promo":
+            try:
+                self._send_json({"ok": True, "pack": load_promo_pack(), "tracker": load_promo_tracker()})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
@@ -1276,6 +1480,53 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "job": job})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 409)
+            return
+
+        if path == "/api/promo-toggle":
+            try:
+                body = self._read_json()
+                cid = str(body.get("id", "")).strip()
+                if not cid:
+                    self._send_json({"ok": False, "error": "Missing channel id"}, 400)
+                    return
+                tracker = load_promo_tracker()
+                tracker[cid] = bool(body.get("done", False))
+                save_promo_tracker(tracker)
+                self._send_json({"ok": True, "tracker": tracker})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/promo-refresh":
+            try:
+                proc = subprocess.run(
+                    ["node", str(SCRIPTS_DIR / "generate-global-promo-kit.mjs")],
+                    cwd=str(ROOT),
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                if proc.returncode != 0:
+                    self._send_json({"ok": False, "error": proc.stderr or proc.stdout}, 500)
+                    return
+                self._send_json({"ok": True, "pack": load_promo_pack(), "tracker": load_promo_tracker()})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/indexnow-ping":
+            try:
+                proc = subprocess.run(
+                    ["node", str(SCRIPTS_DIR / "ping-indexnow.mjs")],
+                    cwd=str(ROOT),
+                    capture_output=True,
+                    text=True,
+                    timeout=30,
+                )
+                out = (proc.stdout or proc.stderr or "").strip()
+                self._send_json({"ok": proc.returncode == 0, "message": out or "IndexNow 완료"})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
         if path == "/api/refresh-scripts":

@@ -35,6 +35,10 @@ export async function generateMetadata({
     alternatesLanguages[loc] = buildCanonicalUrl(`/${loc}/`);
   }
 
+  const ogImageUrl = lang === 'ko' ? '/og-image-ko.png' : '/og-image.png';
+  const rssFile =
+    lang === 'ko' || lang === 'ja' || lang === 'es' ? `/rss-${lang}.xml` : '/rss-en.xml';
+
   return {
     title: {
       default: dict.meta.siteTitle,
@@ -47,6 +51,9 @@ export async function generateMetadata({
         ...alternatesLanguages,
         'x-default': buildCanonicalUrl('/en/'),
       },
+      types: {
+        'application/rss+xml': buildCanonicalUrl(rssFile),
+      },
     },
     openGraph: {
       title: dict.meta.siteTitle,
@@ -55,6 +62,20 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       type: 'website',
       url: buildCanonicalUrl(`/${lang}/`),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: dict.meta.siteTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: dict.meta.siteTitle,
+      description: dict.meta.siteDescription,
+      images: [ogImageUrl],
     },
   };
 }

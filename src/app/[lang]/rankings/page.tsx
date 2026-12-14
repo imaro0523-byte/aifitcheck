@@ -11,6 +11,7 @@ import {
 import { RANKINGS } from '@/lib/catalog';
 import { getRankingsUiCopy } from '@/lib/rankings-i18n';
 import { RankingsExplorer } from '@/components/rankings/RankingsExplorer';
+import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -98,6 +99,14 @@ export default async function RankingsPage({
       <RankingsExplorer locale={lang} catalog={RANKINGS} />
 
       <AdSlot slotId="rankings-mid-leaderboard" variant="horizontal" />
+
+      {/* Share Bar */}
+      <SocialShareBar
+        locale={lang}
+        url={buildCanonicalUrl(`/${lang}/rankings/`)}
+        title={copy.metaTitle}
+        hashtags={['AI', 'LocalAI', 'LLM', 'AISpecLab']}
+      />
 
       {/* Hardware Scanner CTA */}
       <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:p-8">

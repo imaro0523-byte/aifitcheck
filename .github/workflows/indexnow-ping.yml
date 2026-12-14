@@ -1,0 +1,37 @@
+name: IndexNow Instant Global Search Ping
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/*.json'
+      - 'public/rss*.xml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-ping
+  cancel-in-progress: true
+
+jobs:
+  ping:
+    name: Notify Bing, ChatGPT Search, DuckDuckGo & Yandex via IndexNow
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Wait 90s for Cloudflare Pages static deploy
+        if: github.event_name == 'push'
+        run: sleep 90
+
+      - name: Ping IndexNow API
+        run: node scripts/ping-indexnow.mjs

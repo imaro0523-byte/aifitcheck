@@ -36,6 +36,7 @@ daily-news-report.md
 /shorts-videos/
 /shorts-assets/
 /shorts-secrets/
+/promo-kits/
 /.venv-shorts/
 client_secret*.json
 youtube_token*.json

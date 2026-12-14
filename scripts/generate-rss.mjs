@@ -235,3 +235,102 @@ ${xmlItems}
 const outPath = path.resolve('public/rss.xml');
 fs.writeFileSync(outPath, rssXml, 'utf8');
 console.log(`Generated ${outPath} with ${items.length} items for ${SITE_URL}`);
+
+// Also emit clean per-language RSS feeds (`rss-en.xml`, `rss-ko.xml`, `rss-ja.xml`, `rss-es.xml`)
+// for global syndication (Dev.to, Hashnode, Feedly, Flipboard, Apple/Google News).
+function buildLangFeed(lang, channelTitle, channelDesc, langItems) {
+  const selfUrl = `${SITE_URL}/rss-${lang}.xml`;
+  const body = langItems
+    .map(
+      (item) => `    <item>
+      <title>${escapeXml(item.title)}</title>
+      <link>${escapeXml(item.link)}</link>
+      <guid isPermaLink="true">${escapeXml(item.link)}</guid>
+      <description>${escapeXml(item.description)}</description>
+      <pubDate>${pubDate}</pubDate>
+    </item>`
+    )
+    .join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${escapeXml(channelTitle)}</title>
+    <link>${escapeXml(`${SITE_URL}/${lang}/`)}</link>
+    <description>${escapeXml(channelDesc)}</description>
+    <language>${lang}</language>
+    <lastBuildDate>${pubDate}</lastBuildDate>
+    <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
+${body}
+  </channel>
+</rss>
+`;
+  const target = path.resolve(`public/rss-${lang}.xml`);
+  fs.writeFileSync(target, xml, 'utf8');
+  console.log(`Generated ${target} with ${langItems.length} items`);
+}
+
+const langFeedConfigs = [
+  {
+    lang: 'en',
+    title: 'AISpecLab — Local & Cloud AI Hardware Compatibility (English)',
+    desc: '100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.',
+  },
+  {
+    lang: 'ko',
+    title: 'AISpecLab — 로컬 AI 사양 진단 · 장비 비교 · 데일리 브리핑 (한국어)',
+    desc: '100% 브라우저 로컬 진단, 맥미니·DGX 스파크 vs 클라우드 비교, AI 랭킹·검색 트렌드·데일리 뉴스.',
+  },
+  {
+    lang: 'ja',
+    title: 'AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)',
+    desc: 'ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。',
+  },
+  {
+    lang: 'es',
+    title: 'AISpecLab — Test de Hardware IA Local y Noticias IA (Español)',
+    desc: 'Diagnóstico WebGPU 100% local, calculadora PC vs Cloud AI, rankings y boletín diario.',
+  },
+];
+
+for (const cfg of langFeedConfigs) {
+  const L = cfg.lang;
+  const pick = (obj) => (obj && (obj[L] || obj.en)) || '';
+  const langItems = [
+    {
+      title: cfg.title,
+      link: `${SITE_URL}/${L}/`,
+      description: cfg.desc,
+    },
+    {
+      title: `AISpecLab — Local & Cloud AI Rankings (${L.toUpperCase()})`,
+      link: `${SITE_URL}/${L}/rankings/`,
+      description: cfg.desc,
+    },
+    {
+      title: `AISpecLab — Mac mini, MacBook & DGX Spark vs Cloud AI (${L.toUpperCase()})`,
+      link: `${SITE_URL}/${L}/roi/`,
+      description: cfg.desc,
+    },
+    {
+      title: `AISpecLab — AI Search Trends, Free Courses & Vibe Coding (${L.toUpperCase()})`,
+      link: `${SITE_URL}/${L}/trends/`,
+      description: cfg.desc,
+    },
+    ...(newsCatalog.issues || []).slice(0, 15).map((issue) => ({
+      title: pick(issue.title),
+      link: `${SITE_URL}/${L}/news/${issue.slug}/`,
+      description: pick(issue.subtitle),
+    })),
+    ...guides.map((g) => ({
+      title: pick(g.title),
+      link: `${SITE_URL}/${L}/guides/${g.slug}/`,
+      description: pick(g.summary),
+    })),
+    ...topDevices.slice(0, 8).map((d) => ({
+      title: `${d.name} — Local AI Compatibility`,
+      link: `${SITE_URL}/${L}/device/${d.slug}/`,
+      description: pick(d.architectureTip),
+    })),
+  ];
+  buildLangFeed(L, cfg.title, cfg.desc, langItems);
+}

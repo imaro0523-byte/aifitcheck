@@ -12,6 +12,7 @@ import { TRENDS_CATALOG } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import { TrendsExplorer } from '@/components/trends/TrendsExplorer';
+import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -96,6 +97,14 @@ export default async function AiTrendsPage({
       <TrendsExplorer locale={lang} catalog={TRENDS_CATALOG} />
 
       <AdSlot slotId="trends-mid-leaderboard" variant="horizontal" />
+
+      {/* Share Bar */}
+      <SocialShareBar
+        locale={lang}
+        url={buildCanonicalUrl(`/${lang}/trends/`)}
+        title={copy.metaTitle}
+        hashtags={['VibeCoding', 'AI', 'LocalAI', 'AISpecLab']}
+      />
 
       {/* ROI Calculator Cross-Promo Banner */}
       <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:p-8">

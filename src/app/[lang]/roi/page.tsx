@@ -22,6 +22,7 @@ import {
 } from '@/lib/catalog';
 import { getRoiUiCopy } from '@/lib/roi-data';
 import { HardwareRoiCalculator } from '@/components/roi/HardwareRoiCalculator';
+import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -145,6 +146,14 @@ export default async function HardwareRoiPage({
           ))}
         </div>
       </section>
+
+      {/* Share Bar */}
+      <SocialShareBar
+        locale={lang}
+        url={buildCanonicalUrl(`/${lang}/roi/`)}
+        title={copy.metaTitle}
+        hashtags={['LocalAI', 'MacMini', 'DGXSpark', 'AISpecLab']}
+      />
 
       {/* Bottom CTAs */}
       <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-blue-600 p-6 text-white sm:flex-row sm:items-center sm:p-8">

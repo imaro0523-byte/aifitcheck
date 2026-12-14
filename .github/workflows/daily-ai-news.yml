@@ -68,7 +68,7 @@ jobs:
           add-paths: |
             src/data/news.json
             src/data/trends.json
-            public/rss.xml
+            public/rss*.xml
           commit-message: 'chore(news): publish daily AI briefing issue'
           title: 'chore(news): Daily AI Briefing & Community Digest'
           body-path: daily-news-report.md
