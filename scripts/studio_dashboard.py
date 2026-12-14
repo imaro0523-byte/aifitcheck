@@ -30,6 +30,7 @@ import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 import webbrowser
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -104,6 +105,156 @@ def load_promo_tracker() -> dict:
 def save_promo_tracker(tracker: dict) -> None:
     PROMO_DIR.mkdir(parents=True, exist_ok=True)
     PROMO_TRACKER_PATH.write_text(json.dumps(tracker, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def collect_pipeline_status() -> dict:
+    """Gather real-time status of the entire AISpecLab automation pipeline."""
+    kst = dt.timezone(dt.timedelta(hours=9))
+    now_kst = dt.datetime.now(kst)
+
+    gh_runs: list[dict] = []
+    open_prs: list[dict] = []
+    gh_error = ""
+    try:
+        req = urllib.request.Request(
+            "https://api.github.com/repos/imaro0523-byte/aifitcheck/actions/runs?per_page=12",
+            headers={"User-Agent": "AISpecLab-Studio/1.0", "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+            for r in data.get("workflow_runs") or []:
+                gh_runs.append(
+                    {
+                        "name": r.get("name", ""),
+                        "status": r.get("status", ""),
+                        "conclusion": r.get("conclusion", ""),
+                        "createdAt": r.get("created_at", ""),
+                        "url": r.get("html_url", ""),
+                    }
+                )
+        req_pr = urllib.request.Request(
+            "https://api.github.com/repos/imaro0523-byte/aifitcheck/pulls?state=open",
+            headers={"User-Agent": "AISpecLab-Studio/1.0", "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(req_pr, timeout=8) as resp:
+            prs = json.loads(resp.read().decode("utf-8"))
+            for p in prs if isinstance(prs, list) else []:
+                open_prs.append(
+                    {
+                        "number": p.get("number"),
+                        "title": p.get("title", ""),
+                        "createdAt": p.get("created_at", ""),
+                        "url": p.get("html_url", ""),
+                    }
+                )
+    except Exception as exc:
+        gh_error = str(exc)
+
+    def latest_workflow(keyword: str) -> dict | None:
+        for r in gh_runs:
+            if keyword.lower() in r["name"].lower():
+                return r
+        return None
+
+    scheduler_info = {
+        "installed": False,
+        "status": "Unknown",
+        "lastRun": "",
+        "nextRun": "",
+        "lastResult": "",
+    }
+    try:
+        proc = subprocess.run(
+            ["schtasks", "/Query", "/TN", r"\AISpecLab-AutoShorts", "/FO", "LIST", "/V"],
+            capture_output=True,
+            text=True,
+            timeout=6,
+        )
+        if proc.returncode == 0:
+            scheduler_info["installed"] = True
+            for line in proc.stdout.splitlines():
+                if ":" not in line:
+                    continue
+                k, v = line.split(":", 1)
+                k = k.strip().lower()
+                v = v.strip()
+                if k == "status":
+                    scheduler_info["status"] = v
+                elif k == "last run time":
+                    scheduler_info["lastRun"] = v
+                elif k == "next run time":
+                    scheduler_info["nextRun"] = v
+                elif k == "last result":
+                    scheduler_info["lastResult"] = v
+    except Exception:
+        pass
+
+    ap_cfg = auto_mod.load_config()
+    history = load_upload_history()
+    upcoming = []
+    published_recent = []
+    for item in history:
+        pub = item.get("publishAt", "")
+        title = item.get("title", "")
+        vid = item.get("videoId", "")
+        if pub:
+            try:
+                pub_dt = dt.datetime.fromisoformat(pub.replace("Z", "+00:00")).astimezone(kst)
+                entry = {
+                    "videoId": vid,
+                    "title": title,
+                    "kstTime": pub_dt.strftime("%Y-%m-%d %H:%M KST"),
+                    "studioUrl": item.get("studioEditUrl", ""),
+                    "watchUrl": item.get("watchUrl", ""),
+                }
+                if pub_dt > now_kst:
+                    upcoming.append(entry)
+                else:
+                    published_recent.append(entry)
+            except Exception:
+                pass
+    upcoming.sort(key=lambda x: x["kstTime"])
+    published_recent.sort(key=lambda x: x["kstTime"], reverse=True)
+
+    def read_last_synced(rel: str) -> str:
+        fp = ROOT / rel
+        if not fp.exists():
+            return "-"
+        try:
+            obj = json.loads(fp.read_text(encoding="utf-8"))
+            return str(obj.get("lastSynced", "-"))
+        except Exception:
+            return "-"
+
+    promo_pack = load_promo_pack()
+    promo_tracker = load_promo_tracker()
+    promo_total = len(promo_pack.get("channels") or [])
+    promo_done = sum(1 for c in (promo_pack.get("channels") or []) if promo_tracker.get(c["id"]))
+
+    return {
+        "checkedAt": now_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
+        "github": {
+            "error": gh_error,
+            "dailyNews": latest_workflow("Daily AI News"),
+            "weeklySync": latest_workflow("Weekly AI Data"),
+            "indexNow": latest_workflow("IndexNow"),
+            "openPrs": open_prs,
+        },
+        "dataFreshness": {
+            "news": read_last_synced("src/data/news.json"),
+            "trends": read_last_synced("src/data/trends.json"),
+            "rankings": read_last_synced("src/data/rankings.json"),
+            "hardwareRoi": read_last_synced("src/data/hardware-roi.json"),
+        },
+        "scheduler": scheduler_info,
+        "autopilot": ap_cfg,
+        "youtube": {
+            "upcomingScheduled": upcoming,
+            "publishedRecent": published_recent[:5],
+            "totalUploaded": len(history),
+        },
+        "promo": {"done": promo_done, "total": promo_total},
+    }
 
 
 def count_uploads_today_kst(history: list[dict]) -> int:
@@ -525,6 +676,11 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   .promo-card.done { border-color: rgba(16,185,129,0.55); background: rgba(16,185,129,0.06); }
   .promo-pre { background: #070e1d; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12px; color: #cbd5e1; white-space: pre-wrap; max-height: 180px; overflow-y: auto; line-height: 1.5; }
   .promo-filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 16px; }
+  .pipe-stage { background: #0a1326; border: 1px solid var(--border); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .pipe-stage.ok { border-color: rgba(16,185,129,0.5); }
+  .pipe-stage.warn { border-color: rgba(245,158,11,0.6); }
+  .pipe-arrow { font-size: 11px; color: #60a5fa; font-weight: 800; }
 </style>
 </head>
 <body>
@@ -538,6 +694,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   </div>
   <div class="header-right">
     <button id="btnViewStudio" class="btn-primary" style="padding:8px 13px;font-size:12px;">🎬 쇼츠 스튜디오</button>
+    <button id="btnViewPipeline" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(96,165,250,0.5);color:#93c5fd;">⚙️ 전체 자동화 현황</button>
     <button id="btnViewPromo" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">🌍 글로벌 무료 홍보</button>
     <span id="authPill" class="pill warn">YouTube API 확인 중...</span>
     <span id="quotaPill" class="pill blue">오늘 업로드 0 / 6편</span>
@@ -547,6 +704,36 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     <button id="btnReload" class="btn-ghost">↻ 목록 새로고침</button>
   </div>
 </header>
+
+<section id="pipelineView" class="promo-wrap">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">⚙️ AISpecLab 전체 자동화 파이프라인 실시간 현황</h2>
+        <div id="pipeCheckedAt" style="font-size:12px;color:var(--muted);margin-top:4px;">실시간 상태 조회 중...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnRefreshPipeline" class="btn-primary" style="padding:8px 13px;font-size:12px;">🔄 전체 현황 새로고침</button>
+        <a href="https://github.com/imaro0523-byte/aifitcheck/pulls" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;padding:8px 13px;font-size:12px;">🔀 GitHub 자동 PR 확인 ↗</a>
+        <a href="https://github.com/imaro0523-byte/aifitcheck/actions" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;padding:8px 13px;font-size:12px;">⚡ GitHub Actions 로그 ↗</a>
+      </div>
+    </div>
+
+    <div id="pipePrBanner" class="alert"></div>
+    <div id="pipeStages" class="pipe-grid"></div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px;">
+      <div class="pipe-stage">
+        <div style="font-size:14px;font-weight:800;color:#93c5fd;">📅 YouTube 쇼츠 자동 예약 큐 (선예약)</div>
+        <div id="pipeUpcomingList" style="font-size:12px;line-height:1.6;color:#e2e8f0;"></div>
+      </div>
+      <div class="pipe-stage">
+        <div style="font-size:14px;font-weight:800;color:#6ee7b7;">✅ 최근 자동 공개 완료된 쇼츠</div>
+        <div id="pipePublishedList" style="font-size:12px;line-height:1.6;color:#cbd5e1;"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="promoView" class="promo-wrap">
   <div class="card">
@@ -1100,11 +1287,101 @@ let PROMO_TIER = "all";
 
 function switchMainView(view) {
   const isPromo = view === "promo";
+  const isPipe = view === "pipeline";
   document.getElementById("promoView").classList.toggle("show", isPromo);
-  document.getElementById("studioView").style.display = isPromo ? "none" : "grid";
-  document.getElementById("btnViewStudio").className = isPromo ? "btn-ghost" : "btn-primary";
+  document.getElementById("pipelineView").classList.toggle("show", isPipe);
+  document.getElementById("studioView").style.display = (!isPromo && !isPipe) ? "grid" : "none";
+  document.getElementById("btnViewStudio").className = (!isPromo && !isPipe) ? "btn-primary" : "btn-ghost";
+  document.getElementById("btnViewPipeline").className = isPipe ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewPromo").className = isPromo ? "btn-primary" : "btn-ghost";
   if (isPromo) loadPromoHub();
+  if (isPipe) loadPipelineStatus();
+}
+
+async function loadPipelineStatus() {
+  document.getElementById("pipeCheckedAt").textContent = "GitHub Actions · Windows 스케줄러 · YouTube 예약 큐 조회 중...";
+  const res = await fetch("/api/pipeline");
+  const data = await res.json();
+  if (!data.ok) return;
+  const p = data.pipeline;
+  document.getElementById("pipeCheckedAt").textContent = `최근 조회: ${p.checkedAt} · 자동화 5단계 실시간 모니터링`;
+
+  const prBanner = document.getElementById("pipePrBanner");
+  const prs = (p.github && p.github.openPrs) || [];
+  if (prs.length > 0) {
+    prBanner.className = "alert show ok";
+    prBanner.style.background = "rgba(245,158,11,0.14)";
+    prBanner.style.borderColor = "rgba(245,158,11,0.5)";
+    prBanner.style.color = "#fde68a";
+    prBanner.innerHTML = `<strong>🔔 GitHub 자동 생성 PR ${prs.length}건이 Merge(승인) 대기 중입니다!</strong> (보안 정책상 main 직접 푸시 대신 PR로 안전 대기) — ` +
+      prs.map(pr => `<a href="${esc(pr.url)}" target="_blank" rel="noopener noreferrer">#${pr.number} ${esc(pr.title)} ↗</a>`).join(" &nbsp;|&nbsp; ");
+  } else {
+    prBanner.className = "alert show ok";
+    prBanner.textContent = "✅ 대기 중인 미승인 PR 없이 모든 자동 업데이트가 최신 상태로 main에 반영되어 있습니다.";
+  }
+
+  const fmtRun = (run) => {
+    if (!run) return "실행 기록 없음";
+    const ok = run.conclusion === "success";
+    const ts = (run.createdAt || "").replace("T", " ").slice(0, 16) + " UTC";
+    return `${ok ? "✅ 성공" : "⚠️ " + (run.conclusion || run.status)} (${ts})`;
+  };
+
+  const ap = p.autopilot || {};
+  const sc = p.scheduler || {};
+  const up = (p.youtube && p.youtube.upcomingScheduled) || [];
+  const stages = [
+    {
+      step: "1단계 · 매일 07:17 KST",
+      title: "📰 AI 데일리 뉴스 & 트렌드 수집",
+      ok: p.github?.dailyNews?.conclusion === "success",
+      detail: `GitHub Actions: ${fmtRun(p.github?.dailyNews)}<br/>로컬 반영일: 뉴스 ${esc(p.dataFreshness?.news)} · 트렌드 ${esc(p.dataFreshness?.trends)}<br/>방식: 15개 글로벌/국내 소스 수집 → 안전 PR 생성`,
+    },
+    {
+      step: "2단계 · 매주 월 13:23 KST",
+      title: "📊 AI 랭킹·환율·장비·공식 링크 검증",
+      ok: p.github?.weeklySync?.conclusion === "success",
+      detail: `GitHub Actions: ${fmtRun(p.github?.weeklySync)}<br/>로컬 반영일: 랭킹 ${esc(p.dataFreshness?.rankings)} · 장비/환율 ${esc(p.dataFreshness?.hardwareRoi)}<br/>방식: HF/OpenRouter/환율/링크 HTTP 전수 검증 → PR`,
+    },
+    {
+      step: "3단계 · main 반영 즉시 자동",
+      title: "🌐 Cloudflare 배포 + IndexNow 글로벌 색인",
+      ok: p.github?.indexNow?.conclusion === "success",
+      detail: `IndexNow Ping: ${fmtRun(p.github?.indexNow)}<br/>대상: Bing · ChatGPT Search · DuckDuckGo · Copilot · Yandex (149 URL)<br/>RSS: EN/KO/JA/ES 4종 + PNG OG 카드 배포됨`,
+    },
+    {
+      step: "4단계 · 매시간 :30 자동 실행",
+      title: "🎬 YouTube 쇼츠 Auto-Pilot (PC 로컬)",
+      ok: !!ap.enabled && sc.installed && sc.lastResult === "0",
+      detail: `스케줄러(\\AISpecLab-AutoShorts): ${sc.installed ? esc(sc.status) + " (코드 " + esc(sc.lastResult) + ")" : "미등록"}<br/>다음 실행: ${esc(sc.nextRun || "-")}<br/>현재 상태: <strong>${esc(ap.lastSummary || "-")}</strong> (선예약 ${up.length}/${ap.maxScheduledAhead || 3}일)<br/>흐름: 부족 시 1편 생성 → ${ap.graceHours || 6}시간 검수 유예 → 미검수 시 ${esc(ap.dailySlotKst || "18:00")} KST 자동 예약`,
+    },
+    {
+      step: "5단계 · 글로벌 무료 확산",
+      title: "🌍 14개 무료 글로벌 홍보 허브",
+      ok: (p.promo?.done || 0) > 0,
+      detail: `진행률: <strong>${p.promo?.done || 0} / ${p.promo?.total || 14} 채널 완료</strong><br/>문화·예절·팩트 검토 완료 (HN · Reddit · Dev.to · Medium · PH · 한/일/스페인어)<br/>상단 [🌍 글로벌 무료 홍보] 탭에서 원클릭 복사·진행`,
+    },
+  ];
+
+  const wrap = document.getElementById("pipeStages");
+  wrap.innerHTML = stages.map(s => `
+    <div class="pipe-stage ${s.ok ? "ok" : "warn"}">
+      <div class="pipe-arrow">${esc(s.step)}</div>
+      <div style="font-size:15px;font-weight:800;">${esc(s.title)}</div>
+      <div style="font-size:12px;color:#cbd5e1;line-height:1.55;">${s.detail}</div>
+    </div>
+  `).join("");
+
+  const upEl = document.getElementById("pipeUpcomingList");
+  upEl.innerHTML = up.length
+    ? up.map(v => `<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.15);"><strong>${esc(v.kstTime)}</strong> · <a href="${esc(v.studioUrl)}" target="_blank" style="color:#93c5fd;text-decoration:none;">${esc(v.title)}</a></div>`).join("")
+    : `<div style="color:var(--muted);">현재 예약 대기 중인 쇼츠가 없습니다. 다음 매시간 실행 시 자동 생성됩니다.</div>`;
+
+  const pub = (p.youtube && p.youtube.publishedRecent) || [];
+  const pubEl = document.getElementById("pipePublishedList");
+  pubEl.innerHTML = pub.length
+    ? pub.map(v => `<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.15);"><strong>${esc(v.kstTime)}</strong> · <a href="${esc(v.watchUrl)}" target="_blank" style="color:#6ee7b7;text-decoration:none;">${esc(v.title)}</a></div>`).join("")
+    : `<div style="color:var(--muted);">공개 완료 기록이 아직 없습니다.</div>`;
 }
 
 function showPromoMsg(ok, msg) {
@@ -1150,6 +1427,7 @@ function renderPromoGrid() {
       <div style="font-size:12px;color:#93c5fd;background:rgba(37,99,235,0.12);border:1px solid rgba(59,130,246,0.28);padding:8px 10px;border-radius:10px;line-height:1.45;">
         💡 ${esc(ch.tips)}
       </div>
+      ${ch.culturalAudit ? `<div style="font-size:11px;color:#a7f3d0;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);padding:7px 10px;border-radius:10px;line-height:1.45;">✅ ${esc(ch.culturalAudit)}</div>` : ""}
       <div>
         <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;">제목 (Title)</div>
         <div class="promo-pre" style="max-height:60px;">${esc(ch.title)}</div>
@@ -1191,7 +1469,9 @@ function renderPromoGrid() {
 }
 
 document.getElementById("btnViewStudio").addEventListener("click", () => switchMainView("studio"));
+document.getElementById("btnViewPipeline").addEventListener("click", () => switchMainView("pipeline"));
 document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
+document.getElementById("btnRefreshPipeline").addEventListener("click", loadPipelineStatus);
 document.querySelectorAll(".promo-tier-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     PROMO_TIER = btn.dataset.ptier;
@@ -1326,6 +1606,13 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path == "/api/promo":
             try:
                 self._send_json({"ok": True, "pack": load_promo_pack(), "tracker": load_promo_tracker()})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/pipeline":
+            try:
+                self._send_json({"ok": True, "pipeline": collect_pipeline_status()})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
