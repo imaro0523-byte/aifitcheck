@@ -750,14 +750,29 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     </div>
 
     <div id="fbSourcePills" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"></div>
+    <div id="fbLaunchedBar" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(15,23,42,0.7);border:1px solid var(--border);align-items:center;"></div>
     <div id="fbAlert" class="alert"></div>
 
-    <!-- Humble Reply & Fact-Check Simulator -->
+    <!-- External Platform Comment Import & Humble Reply Triage -->
     <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#0a1326;border:1px solid rgba(59,130,246,0.32);">
-      <div style="font-size:12px;font-weight:800;color:#93c5fd;">🧪 댓글 톤·팩트체크 미리 테스트 (예: 오류 지적이나 아이디어 댓글 입력)</div>
+      <div style="font-size:12px;font-weight:800;color:#93c5fd;">📥 외부 채널(Product Hunt · Medium · AlternativeTo · Reddit · 이메일 등) 댓글 붙여넣기 → 팩트 판별 &amp; 대댓글 작성</div>
+      <div style="display:grid;grid-template-columns:160px 140px 1fr;gap:8px;margin-top:8px;">
+        <select id="selFbSource" style="border-radius:10px;border:1px solid var(--border);background:#081022;color:var(--text);padding:8px 10px;font-size:12px;">
+          <option value="Product Hunt">Product Hunt</option>
+          <option value="Medium">Medium</option>
+          <option value="AlternativeTo">AlternativeTo</option>
+          <option value="Reddit">Reddit</option>
+          <option value="Uneed / SaaSHub / BetaList">Uneed / SaaSHub / BetaList</option>
+          <option value="GeekNews">GeekNews</option>
+          <option value="이메일 / 기타">이메일 / 기타</option>
+        </select>
+        <input id="inpFbAuthor" type="text" placeholder="작성자 (선택)" />
+        <input id="inpFbUrl" type="text" placeholder="원문 댓글 링크 URL (선택)" />
+      </div>
       <div style="display:flex;gap:8px;margin-top:8px;">
-        <input id="inpFbTest" type="text" placeholder="예: 맥미니 M4 24GB 속도 계산이 좀 다른 것 같은데요? / RTX 5060 Ti 추가해주세요" style="flex:1;" />
-        <button id="btnFbTest" class="btn-ghost" style="white-space:nowrap;padding:8px 12px;font-size:12px;">✨ 판별 &amp; 대댓글 시뮬레이션</button>
+        <input id="inpFbTest" type="text" placeholder="들어온 댓글·문의·오류 제보 내용을 붙여넣어 주세요..." style="flex:1;" />
+        <button id="btnFbImport" class="btn-primary" style="white-space:nowrap;padding:8px 12px;font-size:12px;">📥 인박스 저장 &amp; 판별</button>
+        <button id="btnFbTest" class="btn-ghost" style="white-space:nowrap;padding:8px 12px;font-size:12px;">🧪 테스트만 보기</button>
       </div>
       <div id="fbTestResult" style="margin-top:10px;display:none;font-size:12px;line-height:1.55;padding:10px;border-radius:10px;background:#070e1d;border:1px solid var(--border);"></div>
     </div>
@@ -1366,8 +1381,16 @@ async function loadFeedbackInbox(runSync) {
   document.getElementById("fbSourcePills").innerHTML = [
     `<span class="pill blue">YouTube: ${esc(st.youtube || "대기")}</span>`,
     `<span class="pill ok">웹앱 문의(GitHub): ${esc(st.github || "대기")}</span>`,
-    `<span class="pill warn">Dev.to: ${esc(st.devto || "대기")}</span>`,
+    `<span class="pill ok">Dev.to: ${esc(st.devto || "대기")}</span>`,
+    `<span class="pill blue">Hacker News: ${esc(st.hackernews || "대기")}</span>`,
+    `<span class="pill ok">Medium: ${esc(st.medium || "대기")}</span>`,
+    `<span class="pill warn">웹 언급 RSS: ${esc(st.webMentions || "대기")}</span>`,
   ].join("");
+
+  const launched = inbox.launchedChannels || [];
+  document.getElementById("fbLaunchedBar").innerHTML =
+    `<span style="font-size:11px;font-weight:800;color:#cbd5e1;margin-right:4px;">🚀 등록 완료 채널 알림 바로가기:</span>` +
+    launched.map(ch => `<a href="${esc(ch.url)}" target="_blank" rel="noopener noreferrer" class="pill blue" style="text-decoration:none;font-size:11px;padding:4px 9px;" title="${esc(ch.mode)}">${esc(ch.name)} ↗</a>`).join("");
 
   if (runSync) {
     showFbMsg(true, `✅ 최신 댓글·문의 수집 완료! 신규 ${data.newCount || 0}건 (YouTube · 웹앱 문의 · Dev.to 모두 확인됨)`);
@@ -1641,6 +1664,31 @@ document.getElementById("btnViewFeedback").addEventListener("click", () => switc
 document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
 document.getElementById("btnRefreshPipeline").addEventListener("click", loadPipelineStatus);
 document.getElementById("btnSyncFeedback").addEventListener("click", () => loadFeedbackInbox(true));
+document.getElementById("btnFbImport").addEventListener("click", async () => {
+  const txt = document.getElementById("inpFbTest").value.trim();
+  if (!txt) return;
+  showFbMsg(true, "외부 채널 댓글을 AI 팩트·가치 판별 후 인박스에 저장 중...");
+  const res = await fetch("/api/feedback-import", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      sourceName: document.getElementById("selFbSource").value,
+      author: document.getElementById("inpFbAuthor").value,
+      contextUrl: document.getElementById("inpFbUrl").value,
+      text: txt,
+    }),
+  });
+  const data = await res.json();
+  if (data.ok) {
+    document.getElementById("inpFbTest").value = "";
+    document.getElementById("inpFbAuthor").value = "";
+    document.getElementById("inpFbUrl").value = "";
+    showFbMsg(true, "✅ 외부 댓글을 AI 판별 + 따뜻한 대댓글 초안과 함께 인박스에 저장했습니다!");
+    loadFeedbackInbox(false);
+  } else {
+    showFbMsg(false, data.error || "저장 실패");
+  }
+});
 document.getElementById("btnFbTest").addEventListener("click", async () => {
   const txt = document.getElementById("inpFbTest").value.trim();
   if (!txt) return;
@@ -1814,7 +1862,9 @@ class StudioHandler(BaseHTTPRequestHandler):
 
         if path == "/api/feedback":
             try:
-                self._send_json({"ok": True, "inbox": fb_mod.load_inbox()})
+                inbox = fb_mod.load_inbox()
+                inbox["launchedChannels"] = fb_mod.LAUNCHED_CHANNELS
+                self._send_json({"ok": True, "inbox": inbox})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
@@ -2032,6 +2082,20 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "item": item})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/feedback-import":
+            try:
+                body = self._read_json()
+                item = fb_mod.import_manual_feedback(
+                    str(body.get("sourceName", "Product Hunt")),
+                    str(body.get("author", "")),
+                    str(body.get("contextUrl", "")),
+                    str(body.get("text", "")),
+                )
+                self._send_json({"ok": True, "item": item})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 400)
             return
 
         if path == "/api/feedback-test":

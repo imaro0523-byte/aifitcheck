@@ -46,9 +46,74 @@ KST = dt.timezone(dt.timedelta(hours=9))
 DEFAULT_CONFIG = {
     "githubRepo": "imaro0523-byte/aifitcheck",
     "devtoUsername": "_5641bfd26c43aa2add69d",
+    "mediumUsername": "imaro0523",
+    "hnUsername": "Aispeclab",
     "youtubeChannelId": yt_mod.EXPECTED_CHANNEL_ID,
     "geminiModel": "gemini-3.5-flash-lite",
 }
+
+LAUNCHED_CHANNELS = [
+    {
+        "id": "product-hunt",
+        "name": "Product Hunt",
+        "mode": "알림 확인 + 붙여넣기 판별",
+        "url": "https://www.producthunt.com/products/aispeclab?launch=aispeclab",
+    },
+    {
+        "id": "medium",
+        "name": "Medium (3편)",
+        "mode": "RSS 확인 + 알림함",
+        "url": "https://medium.com/me/notifications",
+    },
+    {
+        "id": "alternativeto",
+        "name": "AlternativeTo",
+        "mode": "승인·리뷰 확인",
+        "url": "https://alternativeto.net/user/profile/",
+    },
+    {
+        "id": "uneed",
+        "name": "Uneed",
+        "mode": "대시보드 확인",
+        "url": "https://www.uneed.best/edit/waiting-line/91768?new=true&tab=media",
+    },
+    {
+        "id": "saashub",
+        "name": "SaaSHub",
+        "mode": "등록 상태 확인",
+        "url": "https://www.saashub.com/",
+    },
+    {
+        "id": "betalist",
+        "name": "BetaList",
+        "mode": "제출 상태 확인",
+        "url": "https://betalist.com/submissions/210250/wizard/review",
+    },
+    {
+        "id": "devto",
+        "name": "Dev.to",
+        "mode": "API 자동 수집 중",
+        "url": "https://dev.to/notifications",
+    },
+    {
+        "id": "reddit",
+        "name": "Reddit",
+        "mode": "인박스 확인 + 붙여넣기",
+        "url": "https://www.reddit.com/message/inbox",
+    },
+    {
+        "id": "hackernews",
+        "name": "Hacker News",
+        "mode": "Algolia API 자동 감시 중",
+        "url": "https://news.ycombinator.com/threads?id=Aispeclab",
+    },
+    {
+        "id": "geeknews",
+        "name": "GeekNews (12/21~)",
+        "mode": "프로필 완료 · 7일 대기",
+        "url": "https://news.hada.io/@aispeclab",
+    },
+]
 
 
 def load_local_env() -> None:
@@ -276,6 +341,138 @@ def fetch_devto_comments(username: str) -> tuple[list[dict], str]:
         return items, f"조회 실패: {str(exc)[:140]}"
 
 
+def fetch_hn_mentions(hn_username: str) -> tuple[list[dict], str]:
+    items: list[dict] = []
+    try:
+        data = http_get_json(
+            "https://hn.algolia.com/api/v1/search_by_date?query=aispeclab&tags=(story,comment)&hitsPerPage=20"
+        )
+        hits = (data or {}).get("hits") if isinstance(data, dict) else []
+        for h in hits or []:
+            author = (h.get("author") or "").strip()
+            if hn_username and author.lower() == hn_username.lower():
+                continue
+            oid = str(h.get("objectID") or "")
+            raw_text = h.get("comment_text") or h.get("story_text") or h.get("title") or ""
+            text = strip_html(raw_text)
+            story_title = h.get("story_title") or h.get("title") or "Hacker News Discussion"
+            hit_url = str(h.get("url") or "")
+            if not oid or not text:
+                continue
+            if "aispeclab" not in f"{text} {story_title} {hit_url}".lower():
+                continue
+            items.append(
+                {
+                    "id": f"hn:{oid}",
+                    "source": "hackernews",
+                    "sourceLabel": "Hacker News 댓글/언급",
+                    "externalId": oid,
+                    "author": author or "HN User",
+                    "contextTitle": f"HN: {story_title}",
+                    "contextUrl": f"https://news.ycombinator.com/item?id={oid}",
+                    "text": text[:1800],
+                    "createdAt": h.get("created_at", ""),
+                    "canAutoReply": False,
+                    "alreadyRepliedRemote": False,
+                }
+            )
+        return items, f"정상 감시 (외부 언급 {len(items)}건)"
+    except Exception as exc:
+        return items, f"조회 실패: {str(exc)[:140]}"
+
+
+def check_medium_rss(medium_username: str) -> str:
+    if not medium_username:
+        return "Medium 계정 미설정"
+    try:
+        req = urllib.request.Request(
+            f"https://medium.com/feed/@{urllib.parse.quote(medium_username)}",
+            headers={"User-Agent": "AISpecLab-FeedbackTriage/1.0 (+https://aispeclab.com)"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            xml = resp.read().decode("utf-8", errors="ignore")
+        cnt = len(re.findall(r"<item\b", xml, flags=re.I))
+        return f"정상 연결 (발행 글 {cnt}편 확인 · 댓글은 알림함/붙여넣기 연동)"
+    except Exception as exc:
+        return f"조회 실패: {str(exc)[:120]}"
+
+
+def fetch_web_mentions() -> tuple[list[dict], str]:
+    items: list[dict] = []
+    try:
+        req = urllib.request.Request(
+            "https://news.google.com/rss/search?q=%22aispeclab.com%22+OR+%22AISpecLab%22",
+            headers={"User-Agent": "AISpecLab-FeedbackTriage/1.0 (+https://aispeclab.com)"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            xml = resp.read().decode("utf-8", errors="ignore")
+        blocks = re.findall(r"<item\b[^>]*>([\s\S]*?)</item>", xml, flags=re.I)
+        for idx, blk in enumerate(blocks[:10]):
+            tm = re.search(r"<title[^>]*>([\s\S]*?)</title>", blk, flags=re.I)
+            lm = re.search(r"<link[^>]*>([\s\S]*?)</link>", blk, flags=re.I)
+            pm = re.search(r"<pubDate[^>]*>([\s\S]*?)</pubDate>", blk, flags=re.I)
+            title = strip_html(tm.group(1) if tm else "")
+            url = strip_html(lm.group(1) if lm else "")
+            if not title or "aispeclab" not in (title + " " + url).lower():
+                continue
+            items.append(
+                {
+                    "id": f"web:{abs(hash(url or title)) % 10**9}",
+                    "source": "web-mention",
+                    "sourceLabel": "웹·뉴스 언급",
+                    "externalId": str(idx),
+                    "author": "Web Mention",
+                    "contextTitle": title[:140],
+                    "contextUrl": url or "https://aispeclab.com/",
+                    "text": title,
+                    "createdAt": strip_html(pm.group(1) if pm else ""),
+                    "canAutoReply": False,
+                    "alreadyRepliedRemote": False,
+                }
+            )
+        return items, f"정상 감시 (외부 웹 언급 {len(items)}건)"
+    except Exception as exc:
+        return items, f"조회 실패: {str(exc)[:120]}"
+
+
+def import_manual_feedback(source_name: str, author: str, context_url: str, text: str) -> dict:
+    """Import a comment/review from Product Hunt, Medium, AlternativeTo, Reddit, BetaList, or email into the approval inbox."""
+    text = text.strip()
+    if not text:
+        raise ValueError("댓글 또는 문의 내용을 입력해 주세요.")
+    cfg = load_config()
+    inbox = load_inbox()
+    now_kst = dt.datetime.now(KST)
+    iid = f"manual:{now_kst.strftime('%Y%m%d%H%M%S')}"
+    raw = {
+        "id": iid,
+        "source": source_name.lower().replace(" ", "-"),
+        "sourceLabel": f"{source_name} (수동 접수)",
+        "externalId": iid,
+        "author": author.strip() or f"{source_name} 사용자",
+        "contextTitle": f"{source_name} 피드백·댓글",
+        "contextUrl": context_url.strip() or "https://aispeclab.com/",
+        "text": text[:2000],
+        "createdAt": now_kst.isoformat(),
+        "canAutoReply": False,
+        "alreadyRepliedRemote": False,
+    }
+    triage = evaluate_item_with_gemini(raw, load_site_grounding_summary(), cfg["geminiModel"])
+    item = {
+        **raw,
+        **triage,
+        "ownerStatus": "new",
+        "replyStatus": "pending",
+        "repliedAt": "",
+        "ownerNote": "",
+        "syncedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
+    }
+    inbox["items"] = [item] + [x for x in inbox.get("items", []) if x.get("id") != iid]
+    inbox["launchedChannels"] = LAUNCHED_CHANNELS
+    save_inbox(inbox)
+    return item
+
+
 def load_site_grounding_summary() -> str:
     """Compact factual snapshot of AISpecLab's catalogs so Gemini fact-checks accurately."""
     parts = [
@@ -445,9 +642,12 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
     yt_items, yt_status = fetch_youtube_comments(cfg["youtubeChannelId"])
     gh_items, gh_status = fetch_github_issues(cfg["githubRepo"])
     devto_items, devto_status = fetch_devto_comments(cfg["devtoUsername"])
+    hn_items, hn_status = fetch_hn_mentions(cfg.get("hnUsername", "Aispeclab"))
+    web_items, web_status = fetch_web_mentions()
+    medium_status = check_medium_rss(cfg.get("mediumUsername", "imaro0523"))
 
     grounding = load_site_grounding_summary()
-    all_fetched = yt_items + gh_items + devto_items
+    all_fetched = yt_items + gh_items + devto_items + hn_items + web_items
     new_count = 0
 
     for raw in all_fetched:
@@ -503,7 +703,11 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
         "youtube": yt_status,
         "github": gh_status,
         "devto": devto_status,
+        "hackernews": hn_status,
+        "medium": medium_status,
+        "webMentions": web_status,
     }
+    inbox["launchedChannels"] = LAUNCHED_CHANNELS
     inbox["items"] = items_sorted[:200]
     save_inbox(inbox)
     return {"inbox": inbox, "newCount": new_count}
