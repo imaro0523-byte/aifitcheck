@@ -288,20 +288,18 @@ AISpecLab is a browser-based hardware compatibility checker and cost comparison 
     id: 'saashub-uneed-directories',
     tier: 'directory',
     region: 'GLOBAL (EN)',
-    name: 'SaaSHub · Uneed · Futurepedia · Toolify · BetaList (무료 디렉토리 5곳)',
+    name: 'SaaSHub · Uneed · BetaList (검증 완료 100% 무료 디렉토리 3곳)',
     cost: '100% Free Queue',
     impact: '★★★★☆ (초기 도메인 신뢰도/백링크 확보)',
     submitUrl: 'https://www.saashub.com/services/submit',
-    culturalAudit: '검토 완료: 객관적·간결한 영문 디렉토리 규격 문구, 유료 옵션 결제 없이 Free Queue만 선택하도록 안내. (SimpleLister는 도메인 오염 확인되어 제거함)',
-    tips: '아래 5개 무료 디렉토리에 Free 옵션만 선택해서 순서대로 등록하세요 (유료 스킵 결제 불필요).',
+    culturalAudit: '검토 완료: 직접 접속 검증을 통해 유료 전용(Toolify $99)·404(Futurepedia)·도메인 오염(SimpleLister) 사이트를 모두 제외하고 100% 무료 큐가 확인된 3곳만 엄선했습니다.',
+    tips: 'SaaSHub 완료! Uneed와 BetaList는 Google 로그인 후 반드시 Free 옵션만 선택하세요.',
     title: `AISpecLab — Free Local AI Hardware Compatibility & PC vs Cloud Calculator`,
     urlToSubmit: `${SITE_URL}/en/`,
-    body: `Free Submission Links (select Free tier only):
-1. SaaSHub:       https://www.saashub.com/services/submit
-2. Uneed:         https://www.uneed.best/submit-a-tool
-3. Futurepedia:   https://www.futurepedia.io/submit-tool
-4. Toolify:       https://www.toolify.ai/submit
-5. BetaList:      https://betalist.com/submit
+    body: `Verified 100% Free Submission Links (select Free tier only):
+1. SaaSHub:  https://www.saashub.com/services/submit  (완료)
+2. Uneed:    https://www.uneed.best/submit-a-tool     (Free line 확인됨)
+3. BetaList: https://betalist.com/submit              (Free standard 확인됨)
 
 Standard Copy (copy-paste ready):
 - Name: AISpecLab
