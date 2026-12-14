@@ -8,6 +8,7 @@ import {
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary } from '@/lib/i18n';
+import { ContactFeedbackForm } from '@/components/ContactFeedbackForm';
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((lang) => ({ lang }));
@@ -58,6 +59,8 @@ export default async function ContactPage({
           {page.subtitle}
         </p>
       </header>
+
+      <ContactFeedbackForm locale={lang} />
 
       {page.sections.map((sec, idx) => (
         <section

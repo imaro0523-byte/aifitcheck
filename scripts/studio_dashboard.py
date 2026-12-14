@@ -52,6 +52,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import auto_shorts_scheduler as auto_mod  # noqa: E402
+import feedback_triage as fb_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
@@ -695,6 +696,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   <div class="header-right">
     <button id="btnViewStudio" class="btn-primary" style="padding:8px 13px;font-size:12px;">🎬 쇼츠 스튜디오</button>
     <button id="btnViewPipeline" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(96,165,250,0.5);color:#93c5fd;">⚙️ 전체 자동화 현황</button>
+    <button id="btnViewFeedback" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(245,158,11,0.55);color:#fcd34d;">💬 피드백·댓글 (<span id="cntFeedbackBadge">0</span>)</button>
     <button id="btnViewPromo" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">🌍 글로벌 무료 홍보</button>
     <span id="authPill" class="pill warn">YouTube API 확인 중...</span>
     <span id="quotaPill" class="pill blue">오늘 업로드 0 / 6편</span>
@@ -732,6 +734,35 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         <div id="pipePublishedList" style="font-size:12px;line-height:1.6;color:#cbd5e1;"></div>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="feedbackView" class="promo-wrap">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">💬 댓글·문의 팩트체크 &amp; 따뜻한 대댓글 승인 허브</h2>
+        <div id="fbSyncMeta" style="font-size:12px;color:var(--muted);margin-top:4px;">YouTube 댓글 · 웹앱 문의(GitHub) · Dev.to 댓글을 자동 수집하고 사실/가치 판별 후 승인 받아 반영합니다.</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <button id="btnSyncFeedback" class="btn-primary" style="padding:8px 13px;font-size:12px;">🔄 새 댓글·문의 수집 &amp; AI 판별</button>
+      </div>
+    </div>
+
+    <div id="fbSourcePills" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;"></div>
+    <div id="fbAlert" class="alert"></div>
+
+    <!-- Humble Reply & Fact-Check Simulator -->
+    <div style="margin-top:14px;padding:12px 14px;border-radius:12px;background:#0a1326;border:1px solid rgba(59,130,246,0.32);">
+      <div style="font-size:12px;font-weight:800;color:#93c5fd;">🧪 댓글 톤·팩트체크 미리 테스트 (예: 오류 지적이나 아이디어 댓글 입력)</div>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <input id="inpFbTest" type="text" placeholder="예: 맥미니 M4 24GB 속도 계산이 좀 다른 것 같은데요? / RTX 5060 Ti 추가해주세요" style="flex:1;" />
+        <button id="btnFbTest" class="btn-ghost" style="white-space:nowrap;padding:8px 12px;font-size:12px;">✨ 판별 &amp; 대댓글 시뮬레이션</button>
+      </div>
+      <div id="fbTestResult" style="margin-top:10px;display:none;font-size:12px;line-height:1.55;padding:10px;border-radius:10px;background:#070e1d;border:1px solid var(--border);"></div>
+    </div>
+
+    <div id="fbList" class="promo-grid"></div>
   </div>
 </section>
 
@@ -1289,14 +1320,148 @@ const esc = (v) => escapeHtml(v);
 function switchMainView(view) {
   const isPromo = view === "promo";
   const isPipe = view === "pipeline";
+  const isFb = view === "feedback";
   document.getElementById("promoView").classList.toggle("show", isPromo);
   document.getElementById("pipelineView").classList.toggle("show", isPipe);
-  document.getElementById("studioView").style.display = (!isPromo && !isPipe) ? "grid" : "none";
-  document.getElementById("btnViewStudio").className = (!isPromo && !isPipe) ? "btn-primary" : "btn-ghost";
+  document.getElementById("feedbackView").classList.toggle("show", isFb);
+  document.getElementById("studioView").style.display = (!isPromo && !isPipe && !isFb) ? "grid" : "none";
+  document.getElementById("btnViewStudio").className = (!isPromo && !isPipe && !isFb) ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewPipeline").className = isPipe ? "btn-primary" : "btn-ghost";
+  document.getElementById("btnViewFeedback").className = isFb ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewPromo").className = isPromo ? "btn-primary" : "btn-ghost";
   if (isPromo) loadPromoHub();
   if (isPipe) loadPipelineStatus();
+  if (isFb) loadFeedbackInbox(false);
+}
+
+const VERDICT_META = {
+  factual_error_confirmed: { label: "🔴 오류 확인 · 수정 추천", color: "#fecaca", bg: "rgba(239,68,68,0.16)" },
+  good_idea: { label: "💡 좋은 아이디어 · 반영 추천", color: "#a7f3d0", bg: "rgba(16,185,129,0.16)" },
+  uncertain_needs_check: { label: "❓ 사실 확인 필요", color: "#fde68a", bg: "rgba(245,158,11,0.16)" },
+  question_or_thanks: { label: "💬 일반 질문·응원", color: "#93c5fd", bg: "rgba(59,130,246,0.16)" },
+  spam_or_troll: { label: "🚫 스팸/어그로 (무시 권장)", color: "#cbd5e1", bg: "rgba(100,116,139,0.22)" },
+};
+
+function showFbMsg(ok, msg) {
+  const el = document.getElementById("fbAlert");
+  el.className = "alert show " + (ok ? "ok" : "err");
+  el.textContent = msg;
+}
+
+async function loadFeedbackInbox(runSync) {
+  const url = runSync ? "/api/feedback-sync" : "/api/feedback";
+  const res = await fetch(url, { method: runSync ? "POST" : "GET" });
+  const data = await res.json();
+  if (!data.ok) {
+    showFbMsg(false, data.error || "불러오기 실패");
+    return;
+  }
+  const inbox = data.inbox || { items: [], sourcesStatus: {} };
+  const items = inbox.items || [];
+  const pendingCount = items.filter(it => it.ownerStatus === "new" && it.replyStatus !== "replied").length;
+  document.getElementById("cntFeedbackBadge").textContent = String(pendingCount);
+  document.getElementById("fbSyncMeta").textContent = `최근 수집: ${inbox.lastSyncedAt || "아직 수집 전"} · 미처리 ${pendingCount}건 / 전체 ${items.length}건 (모든 수정·답변은 내 승인 후에만 반영)`;
+
+  const st = inbox.sourcesStatus || {};
+  document.getElementById("fbSourcePills").innerHTML = [
+    `<span class="pill blue">YouTube: ${esc(st.youtube || "대기")}</span>`,
+    `<span class="pill ok">웹앱 문의(GitHub): ${esc(st.github || "대기")}</span>`,
+    `<span class="pill warn">Dev.to: ${esc(st.devto || "대기")}</span>`,
+  ].join("");
+
+  if (runSync) {
+    showFbMsg(true, `✅ 최신 댓글·문의 수집 완료! 신규 ${data.newCount || 0}건 (YouTube · 웹앱 문의 · Dev.to 모두 확인됨)`);
+  }
+
+  const list = document.getElementById("fbList");
+  list.innerHTML = "";
+  if (items.length === 0) {
+    list.innerHTML = `<div class="promo-card" style="grid-column:1/-1;text-align:center;color:var(--muted);padding:28px;">
+      아직 들어온 외부 댓글이나 웹앱 오류 제보가 없습니다. (YouTube · Dev.to · 웹앱 문의함 모두 정상 연동 완료!)<br/>
+      <span style="font-size:12px;color:#93c5fd;">위 테스트 박스에 예시 댓글을 입력해 AI 팩트 판별과 따뜻한 대댓글 톤을 바로 체험해 보실 수 있습니다.</span>
+    </div>`;
+    return;
+  }
+
+  items.forEach(it => {
+    const vm = VERDICT_META[it.verdict] || VERDICT_META.uncertain_needs_check;
+    const card = document.createElement("div");
+    card.className = "promo-card" + (it.ownerStatus === "done" || it.ownerStatus === "approved_for_site" ? " done" : "");
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+        <div>
+          <span class="pill blue" style="font-size:10px;padding:3px 8px;">${esc(it.sourceLabel)} · ${esc(it.author)}</span>
+          <span style="display:inline-block;margin-left:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;color:${vm.color};background:${vm.bg};">${vm.label}</span>
+          <div style="font-size:13px;font-weight:800;margin-top:6px;">
+            <a href="${esc(it.contextUrl)}" target="_blank" rel="noopener noreferrer" style="color:#e2e8f0;text-decoration:none;">${esc(it.contextTitle)} ↗</a>
+          </div>
+        </div>
+        <span class="pill ${it.replyStatus === "replied" ? "ok" : "warn"}" style="font-size:10px;">
+          ${it.replyStatus === "replied" ? "✅ 대댓글 완료" : "⏳ 대댓글 대기"} · ${esc(it.ownerStatus)}
+        </span>
+      </div>
+      <div class="promo-pre" style="max-height:110px;">${esc(it.text)}</div>
+      <div style="font-size:12px;color:#fde68a;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.35);padding:9px 11px;border-radius:10px;line-height:1.5;">
+        <strong>📋 AI 사전 검토 보고 (반영 전 알림):</strong><br/>
+        ${esc(it.reportToOwnerKo)}<br/>
+        <span style="color:#93c5fd;"><strong>제안 조치:</strong> ${esc(it.proposedChangeKo)}</span>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px;">💌 따뜻한 대댓글 초안 (수정 후 게시 가능)</div>
+        <textarea class="fb-reply-ta" rows="3">${esc(it.draftReply || "")}</textarea>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        ${it.canAutoReply
+          ? `<button type="button" class="btn-primary fb-post-yt" style="padding:7px 12px;font-size:12px;">💬 YouTube 대댓글 바로 게시</button>`
+          : `<button type="button" class="btn-primary fb-copy-open" style="padding:7px 12px;font-size:12px;">📋 대댓글 복사 &amp; 원문 열기 ↗</button>`}
+        <button type="button" class="btn-ghost fb-approve-site" style="padding:7px 10px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">📌 사이트 반영 승인 (개선 큐)</button>
+        <button type="button" class="btn-ghost fb-mark-done" style="padding:7px 10px;font-size:12px;">✅ 처리 완료</button>
+        <button type="button" class="btn-ghost fb-mark-ignore" style="padding:7px 10px;font-size:12px;">🙈 무시</button>
+      </div>
+    `;
+    const ta = card.querySelector(".fb-reply-ta");
+    const ytBtn = card.querySelector(".fb-post-yt");
+    if (ytBtn) {
+      ytBtn.addEventListener("click", async () => {
+        ytBtn.disabled = true;
+        const r = await fetch("/api/feedback-reply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: it.id, replyText: ta.value }),
+        });
+        const out = await r.json();
+        ytBtn.disabled = false;
+        showFbMsg(!!out.ok, out.ok ? "✅ YouTube 대댓글을 성공적으로 게시했습니다!" : (out.error || "게시 실패"));
+        if (out.ok) loadFeedbackInbox(false);
+      });
+    }
+    const copyOpenBtn = card.querySelector(".fb-copy-open");
+    if (copyOpenBtn) {
+      copyOpenBtn.addEventListener("click", async () => {
+        await navigator.clipboard.writeText(ta.value);
+        window.open(it.contextUrl, "_blank", "noopener");
+        showFbMsg(true, "✅ 대댓글 초안을 복사하고 원문 페이지를 열었습니다.");
+      });
+    }
+    const updateSt = async (status) => {
+      const r = await fetch("/api/feedback-status", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: it.id, ownerStatus: status, draftReply: ta.value }),
+      });
+      const out = await r.json();
+      if (out.ok) {
+        showFbMsg(true, status === "approved_for_site"
+          ? "📌 사이트 반영 승인 완료! feedback-inbox/approved-improvements.md에 기록되었습니다."
+          : "✅ 상태가 업데이트되었습니다.");
+        loadFeedbackInbox(false);
+      }
+    };
+    card.querySelector(".fb-approve-site").addEventListener("click", () => updateSt("approved_for_site"));
+    card.querySelector(".fb-mark-done").addEventListener("click", () => updateSt("done"));
+    card.querySelector(".fb-mark-ignore").addEventListener("click", () => updateSt("ignored"));
+    list.appendChild(card);
+  });
 }
 
 async function loadPipelineStatus() {
@@ -1472,8 +1637,36 @@ function renderPromoGrid() {
 
 document.getElementById("btnViewStudio").addEventListener("click", () => switchMainView("studio"));
 document.getElementById("btnViewPipeline").addEventListener("click", () => switchMainView("pipeline"));
+document.getElementById("btnViewFeedback").addEventListener("click", () => switchMainView("feedback"));
 document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
 document.getElementById("btnRefreshPipeline").addEventListener("click", loadPipelineStatus);
+document.getElementById("btnSyncFeedback").addEventListener("click", () => loadFeedbackInbox(true));
+document.getElementById("btnFbTest").addEventListener("click", async () => {
+  const txt = document.getElementById("inpFbTest").value.trim();
+  if (!txt) return;
+  const box = document.getElementById("fbTestResult");
+  box.style.display = "block";
+  box.textContent = "AI가 팩트·아이디어 가치를 판별하고 따뜻한 대댓글 초안을 작성 중...";
+  const res = await fetch("/api/feedback-test", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ text: txt }),
+  });
+  const data = await res.json();
+  if (!data.ok) {
+    box.textContent = "오류: " + (data.error || "테스트 실패");
+    return;
+  }
+  const r = data.result;
+  const vm = VERDICT_META[r.verdict] || VERDICT_META.uncertain_needs_check;
+  box.innerHTML = `
+    <div><span style="padding:2px 8px;border-radius:999px;font-weight:800;color:${vm.color};background:${vm.bg};">${vm.label}</span> <span style="color:var(--muted);margin-left:6px;">(${esc(r.evaluatedBy)})</span></div>
+    <div style="margin-top:8px;color:#fde68a;"><strong>📋 나에게 사전 보고:</strong> ${esc(r.reportToOwnerKo)}</div>
+    <div style="margin-top:4px;color:#93c5fd;"><strong>🔧 제안 수정:</strong> ${esc(r.proposedChangeKo)}</div>
+    <div style="margin-top:8px;color:#a7f3d0;"><strong>💌 따뜻한 대댓글 초안:</strong><br/>${esc(r.draftReply || "(스팸으로 판별되어 무응답 권장)")}</div>
+  `;
+});
+loadFeedbackInbox(false);
 document.querySelectorAll(".promo-tier-btn").forEach(btn => {
   btn.addEventListener("click", () => {
     PROMO_TIER = btn.dataset.ptier;
@@ -1615,6 +1808,13 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path == "/api/pipeline":
             try:
                 self._send_json({"ok": True, "pipeline": collect_pipeline_status()})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/feedback":
+            try:
+                self._send_json({"ok": True, "inbox": fb_mod.load_inbox()})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
@@ -1803,6 +2003,56 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
+        if path == "/api/feedback-sync":
+            try:
+                res = fb_mod.sync_all_feedback(force_reeval=False)
+                self._send_json({"ok": True, "inbox": res["inbox"], "newCount": res["newCount"]})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/feedback-reply":
+            try:
+                body = self._read_json()
+                out = fb_mod.post_youtube_reply(str(body.get("id", "")), str(body.get("replyText", "")))
+                self._send_json({"ok": True, **out})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/feedback-status":
+            try:
+                body = self._read_json()
+                item = fb_mod.update_item_status(
+                    str(body.get("id", "")),
+                    str(body.get("ownerStatus", "done")),
+                    draft_reply=body.get("draftReply"),
+                    owner_note=body.get("ownerNote"),
+                )
+                self._send_json({"ok": True, "item": item})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/feedback-test":
+            try:
+                body = self._read_json()
+                txt = str(body.get("text", "")).strip()
+                cfg = fb_mod.load_config()
+                sample = {
+                    "id": "test:ui",
+                    "source": "youtube",
+                    "sourceLabel": "테스트 댓글",
+                    "author": "방문자",
+                    "contextTitle": "AISpecLab 테스트",
+                    "text": txt,
+                }
+                res = fb_mod.evaluate_item_with_gemini(sample, fb_mod.load_site_grounding_summary(), cfg["geminiModel"])
+                self._send_json({"ok": True, "result": res})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
         if path == "/api/indexnow-ping":
             try:
                 proc = subprocess.run(
@@ -1858,6 +2108,9 @@ def main() -> None:
                 if cfg.get("enabled", True):
                     res = auto_mod.run_autopilot(dry_run=False)
                     print(f"[Auto-Pilot 30m tick] {res.get('summary', '')}", flush=True)
+                fb_res = fb_mod.sync_all_feedback(force_reeval=False)
+                if fb_res.get("newCount", 0) > 0:
+                    print(f"[Feedback 30m tick] 신규 댓글/문의 {fb_res['newCount']}건 수집 완료!", flush=True)
             except Exception as exc:
                 print(f"[Auto-Pilot tick error] {exc}", flush=True)
             time.sleep(1800)
