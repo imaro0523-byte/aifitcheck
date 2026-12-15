@@ -188,10 +188,88 @@ const ES_TRENDS: TrendsUiCopy = {
   homeCardCta: 'Explorar Tendencias IA',
 };
 
+const ZH_CN_TRENDS: TrendsUiCopy = {
+  ...EN_TRENDS,
+  navLabel: 'AI 趋势',
+  metaTitle: 'AI 搜索热词趋势 · 实用技巧 · 核验免费官方课程 · AI 做游戏 (Vibe Coding)',
+  badge: 'AI 搜索趋势 · Vibe Coding · AI 副业真相 · 官方免费课',
+  heroTitle: 'AI 热门搜索趋势 · AI 做游戏 · 免费官方课与实用技巧',
+  heroSubtitle:
+    '用折线图直观对比热门大模型、Mac mini/DGX Spark 与 Vibe Coding 的 12 个月搜索热度，并附定期核验的免费官方课程与推荐电脑配置判定。',
+  roiBannerTitle: '买 Mac mini / DGX Spark 还是付云端订阅更划算？',
+  roiBannerCta: '对比硬件 vs 订阅',
+  homeCardBadge: '热词趋势 · VIBE CODING · 免费官方课 · AI 技巧',
+  homeCardTitle: 'AI 搜索热词趋势 · AI 做游戏 · 官方免费课 · 实用攻略',
+  homeCardSubtitle:
+    'AI 关键词热度走势图、1 小时 AI 做小游戏实战、去水分副业分析与已核验 100% 免费官方课程。',
+  homeCardCta: '查看 AI 趋势中心',
+};
+
+const ZH_TW_TRENDS: TrendsUiCopy = {
+  ...EN_TRENDS,
+  navLabel: 'AI 趨勢',
+  metaTitle: 'AI 搜尋趨勢 · 實用技巧 · 驗證免費官方課程 · AI 做遊戲 (Vibe Coding)',
+  badge: 'AI 搜尋趨勢 · Vibe Coding · AI 副業真相 · 免費官方課',
+  heroTitle: 'AI 搜尋熱度趨勢 · 遊戲製作 · 免費官方課與實戰技巧',
+  heroSubtitle:
+    '透過互動走勢圖掌握熱門模型、Mac mini/DGX Spark 與 Vibe Coding 熱度變化，搭配定期驗證的官方免費課程與對應電腦規格判定。',
+  roiBannerTitle: '買 Mac mini / DGX Spark 還是付雲端月費划算？',
+  roiBannerCta: '比較買機 vs 訂閱',
+  homeCardBadge: '搜尋趨勢 · VIBE CODING · 免費官方課 · 實戰技巧',
+  homeCardTitle: 'AI 搜尋趨勢 · AI 獨立遊戲 · 官方免費課 · 實戰指南',
+  homeCardSubtitle:
+    '互動式 AI 搜尋熱度圖表、1 小時 Vibe Coding 做遊戲攻略、理性副業分析與已驗證 100% 免費官方課。',
+  homeCardCta: '探索 AI 趨勢中心',
+};
+
+const VI_TRENDS: TrendsUiCopy = {
+  ...EN_TRENDS,
+  navLabel: 'Xu hướng AI',
+  metaTitle: 'Xu Hướng Tìm Kiếm AI · Vibe Coding Làm Game · Khóa Học Miễn Phí Chính Thức',
+  badge: 'Xu hướng AI · Vibe Coding · Khóa học miễn phí · Mẹo AI',
+  heroTitle: 'Xu Hướng AI, Làm Game Vibe Coding & Khóa Học Chính Thức Miễn Phí',
+  roiBannerTitle: 'Nên mua Mac mini / DGX Spark hay trả phí Cloud AI?',
+  roiBannerCta: 'So sánh Mua máy vs Cloud',
+  homeCardBadge: 'XU HƯỚNG · VIBE CODING · KHÓA HỌC MIỄN PHÍ',
+  homeCardTitle: 'Xu Hướng Tìm Kiếm AI · Làm Game · Khóa Học Miễn Phí Đã Xác Minh',
+  homeCardCta: 'Khám phá Xu hướng AI',
+};
+
+const ID_TRENDS: TrendsUiCopy = {
+  ...EN_TRENDS,
+  navLabel: 'Tren AI',
+  metaTitle: 'Tren Pencarian AI · Vibe Coding Game · Kursus Resmi Gratis Terverifikasi',
+  badge: 'Tren AI · Vibe Coding · Kursus Resmi Gratis · Tips AI',
+  heroTitle: 'Tren Pencarian AI, Bikin Game & Kursus Resmi 100% Gratis',
+  roiBannerTitle: 'Beli Mac mini / DGX Spark atau Langganan Cloud AI?',
+  roiBannerCta: 'Bandingkan PC vs Cloud',
+  homeCardBadge: 'TREN AI · VIBE CODING · KURSUS GRATIS',
+  homeCardTitle: 'Tren Pencarian AI · Bikin Game AI · Kursus Resmi Terverifikasi',
+  homeCardCta: 'Jelajahi Tren AI',
+};
+
+const TH_TRENDS: TrendsUiCopy = {
+  ...EN_TRENDS,
+  navLabel: 'เทรนด์ AI',
+  metaTitle: 'เทรนด์ค้นหา AI · สร้างเกม Vibe Coding · คอร์สฟรีทางการที่ตรวจสอบแล้ว',
+  badge: 'เทรนด์ AI · Vibe Coding · คอร์สฟรีทางการ · ทิปใช้งาน',
+  heroTitle: 'เทรนด์ค้นหา AI, สร้างเกมด้วย AI และคอร์สทางการฟรี 100%',
+  roiBannerTitle: 'ซื้อ Mac mini / DGX Spark หรือจ่าย Cloud AI คุ้มกว่า?',
+  roiBannerCta: 'เทียบซื้อเครื่อง vs คลาวด์',
+  homeCardBadge: 'เทรนด์ AI · VIBE CODING · คอร์สฟรีทางการ',
+  homeCardTitle: 'เทรนด์ค้นหา AI · สร้างเกม · คอร์สฟรีทางการที่ตรวจสอบแล้ว',
+  homeCardCta: 'ดูศูนย์รวมเทรนด์ AI',
+};
+
 const TRENDS_COPY_MAP: Partial<Record<Locale, TrendsUiCopy>> = {
   en: EN_TRENDS,
   ko: KO_TRENDS,
   ja: JA_TRENDS,
+  'zh-cn': ZH_CN_TRENDS,
+  'zh-tw': ZH_TW_TRENDS,
+  vi: VI_TRENDS,
+  id: ID_TRENDS,
+  th: TH_TRENDS,
   es: ES_TRENDS,
 };
 

@@ -17,6 +17,18 @@ export const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   KR: 'ko',
   // Japanese
   JP: 'ja',
+  // Simplified Chinese (Mainland China)
+  CN: 'zh-cn',
+  // Traditional Chinese (Taiwan, Hong Kong, Macau)
+  TW: 'zh-tw',
+  HK: 'zh-tw',
+  MO: 'zh-tw',
+  // Southeast Asia
+  VN: 'vi',
+  ID: 'id',
+  TH: 'th',
+  LA: 'th',
+  BN: 'id',
   // Hindi (India)
   IN: 'hi',
   // Arabic (MENA)
@@ -81,10 +93,12 @@ export const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   PR: 'es',
 };
 
-/** Multilingual European countries where browser language disambiguates best */
+/** Multilingual countries where browser language disambiguates best */
 const MULTILINGUAL_COUNTRIES: Record<string, Locale[]> = {
   CH: ['de', 'fr', 'it'],
   BE: ['fr', 'de'],
+  SG: ['en', 'zh-cn', 'zh-tw'],
+  MY: ['en', 'zh-cn', 'id'],
 };
 
 export function getSavedUserLocale(): Locale | null {
@@ -116,7 +130,33 @@ export function detectLocaleFromBrowser(): Locale | null {
 
   for (const raw of candidates) {
     if (!raw) continue;
-    const prefix = raw.toLowerCase().split('-')[0];
+    const normalized = raw.toLowerCase().replace(/_/g, '-');
+
+    // Distinguish Traditional Chinese (TW/HK/MO/Hant) vs Simplified Chinese (CN/SG/Hans/zh)
+    if (
+      normalized === 'zh-tw' ||
+      normalized === 'zh-hk' ||
+      normalized === 'zh-mo' ||
+      normalized.startsWith('zh-hant')
+    ) {
+      return 'zh-tw';
+    }
+    if (
+      normalized === 'zh' ||
+      normalized === 'zh-cn' ||
+      normalized === 'zh-sg' ||
+      normalized.startsWith('zh-hans') ||
+      normalized.startsWith('zh-')
+    ) {
+      return 'zh-cn';
+    }
+
+    // Malay browsers fall back cleanly to Indonesian when not English
+    if (normalized === 'ms' || normalized.startsWith('ms-')) {
+      return 'id';
+    }
+
+    const prefix = normalized.split('-')[0];
     if (isValidLocale(prefix)) {
       return prefix;
     }

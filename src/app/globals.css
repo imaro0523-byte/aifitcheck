@@ -7,7 +7,7 @@
   --color-safe-green: #10B981;
   --color-caution-amber: #F59E0B;
   --color-scam-red: #EF4444;
-  --font-sans: var(--font-inter), "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic", "Meiryo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter), "PingFang SC", "PingFang TC", "Microsoft YaHei", "Microsoft JhengHei", "Apple SD Gothic Neo", "Malgun Gothic", "Hiragino Sans", "Yu Gothic", "Meiryo", "Leelawadee UI", "Thonburi", "Noto Sans SC", "Noto Sans TC", "Noto Sans Thai", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 @layer base {

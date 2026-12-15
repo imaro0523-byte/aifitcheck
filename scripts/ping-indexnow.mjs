@@ -20,7 +20,24 @@ const INDEXNOW_KEY = 'a15ec1ab2026f9d4c8e7b3a05421e9c2';
 const KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 const DRY_RUN = process.argv.includes('--dry-run');
 
-const LOCALES = ['en', 'ko', 'ja', 'es', 'hi', 'ar', 'fr', 'de', 'pt', 'it'];
+const LOCALES = [
+  'en',
+  'ko',
+  'ja',
+  'zh-cn',
+  'zh-tw',
+  'vi',
+  'id',
+  'th',
+  'es',
+  'hi',
+  'ar',
+  'fr',
+  'de',
+  'pt',
+  'it',
+];
+const PRIORITY_LOCALES = ['en', 'ko', 'ja', 'zh-cn', 'zh-tw', 'vi', 'id', 'th', 'es'];
 const CORE_PATHS = ['', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
 const PRIORITY_DEVICES = [
   'nvidia-dgx-spark-128gb',
@@ -43,11 +60,11 @@ function collectUrls() {
     }
   }
 
-  // Latest 5 news issues x primary 4 locales (20 URLs)
+  // Latest 5 news issues x priority locales
   try {
     const news = JSON.parse(fs.readFileSync(path.resolve('src/data/news.json'), 'utf8'));
     for (const issue of (news.issues || []).slice(0, 5)) {
-      for (const lang of ['en', 'ko', 'ja', 'es']) {
+      for (const lang of PRIORITY_LOCALES) {
         urls.add(`${SITE_URL}/${lang}/news/${issue.slug}/`);
       }
     }
@@ -55,9 +72,9 @@ function collectUrls() {
     // non-fatal
   }
 
-  // Top viral hardware pages x primary 4 locales (32 URLs)
+  // Top viral hardware pages x priority locales
   for (const slug of PRIORITY_DEVICES) {
-    for (const lang of ['en', 'ko', 'ja', 'es']) {
+    for (const lang of PRIORITY_LOCALES) {
       urls.add(`${SITE_URL}/${lang}/device/${slug}/`);
     }
   }

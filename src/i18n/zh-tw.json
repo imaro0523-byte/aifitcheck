@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "siteTitle": "AISpecLab — 你的電腦、Mac 或手機跑得動哪些本地 AI？",
+    "siteDescription": "100% 瀏覽器本地免費檢測顯示卡 VRAM 與記憶體，零上傳隱私保障，立即查詢 Qwen、DeepSeek、Llama、FLUX、Whisper 相容度、防詐官方載點與雲端 AI 攻略。",
+    "cloudAiTitle": "雲端 AI 指南 — 0 元免費黃金組合、月付 $20 方案與關閉訓練隱私設定",
+    "cloudAiDescription": "比較 100% 免費雲端 AI 黃金組合（Gemini 免費版、Gemini Notebook、ChatGPT 搜尋、Claude）、月付 $20 Pro 方案、本地 vs 雲端對照與 10 秒關閉資料訓練教學。",
+    "guidesTitle": "本地 AI 深度指南 — 顯示卡選購、LM Studio vs Ollama 與資安防詐",
+    "guidesDescription": "實測導向的本地 AI 工程指南：VRAM/統一記憶體規劃、LM Studio 與 Ollama 比較、避開假下載廣告與混合隱私工作流。",
+    "aboutTitle": "關於 AISpecLab — 評分方法論與權威資料來源",
+    "aboutDescription": "了解 AISpecLab 如何計算作業系統安全記憶體餘裕、推論速度 (tok/s) 與雲端等效智商，資料對標 Hugging Face、LMArena、LiveBench 與 OpenRouter。",
+    "privacyTitle": "隱私權政策 — 100% 瀏覽器本地檢測保證",
+    "privacyDescription": "AISpecLab 的所有 WebGPU、WebGL2 與深度規格解析皆在您的瀏覽器本機執行，絕不上傳任何硬體遙測資訊。",
+    "disclaimerTitle": "免責聲明 — 硬體速度估算與官方第三方連結",
+    "disclaimerDescription": "關於本地 AI 效能估算、開源授權條款及第三方官方下載連結的重要說明。",
+    "contactTitle": "聯絡我們與詐騙連結檢舉",
+    "contactDescription": "檢舉失效官方連結、假冒 AI 惡意下載廣告，或建議新增顯示卡、Mac 與模型。"
+  },
+  "nav": {
+    "home": "AI 規格檢測",
+    "cloudAi": "雲端 AI 指南",
+    "guides": "深度指南",
+    "about": "關於本站",
+    "privacy": "隱私權",
+    "disclaimer": "免責聲明",
+    "contact": "回報與聯絡",
+    "darkMode": "切換深色模式",
+    "lightMode": "切換淺色模式",
+    "language": "語言",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單"
+  },
+  "langBanner": {
+    "suggestion": "已依您的地區與瀏覽器設定推薦繁體中文版，要立即切換嗎？",
+    "switchButton": "切換為繁體中文",
+    "dismissButton": "關閉"
+  },
+  "hero": {
+    "privacyBadge": "100% 瀏覽器本地檢測 · 零伺服器上傳",
+    "title": "你的電腦、Mac 或手機，實際跑得動哪些本地 AI？",
+    "subtitle": "3 秒本機 WebGPU 隱私檢測，嚴格保留作業系統安全記憶體餘裕，對標雲端 AI 等效實力，並附上防詐官方安全下載連結。",
+    "scanButton": "立即免費檢測我的硬體",
+    "scanningStatus": "正在瀏覽器本機執行 2 秒 WebGPU 檢測…",
+    "reScanButton": "重新檢測"
+  },
+  "scanner": {
+    "scoreLabel": "本地 AI 綜合分數",
+    "gradeLabel": "評級",
+    "detectedGpu": "偵測到的硬體",
+    "vramLabel": "獨立顯示記憶體 (VRAM)",
+    "unifiedMemoryLabel": "統一記憶體 / 裝置記憶體",
+    "ramLabel": "系統記憶體 (RAM)",
+    "usableMemoryLabel": "系統安全可用 AI 記憶體",
+    "cpuLabel": "CPU 執行緒",
+    "multiGpuLabel": "多顯卡數量",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU 高效能獨顯自動喚醒",
+      "webgpu-low-power": "WebGPU 標準介面",
+      "webgl2-fallback": "WebGL2 相容模式靜默回退",
+      "deep-scan-paste": "唯讀深度檢測已驗證",
+      "manual-selection": "手動選擇常見市售型號",
+      "url-query": "分享連結規格快照"
+    },
+    "webglFallbackNote": "目前瀏覽器採用 WebGL2 相容模式，已在本機安全估算規格且零錯誤。您隨時可在下方手動選擇確切的顯示卡或機型。",
+    "benchmarkCompleteNote": "已在您的瀏覽器本機完成 2 秒 WebGPU 算力測試。",
+    "manualOverrideNote": "目前依所選裝置規格模擬中 — 所有運算皆於本機執行。"
+  },
+  "dualGpuAlert": {
+    "title": "隱藏的獨立 RTX / Radeon 顯示卡？瀏覽器省電模式提醒",
+    "body": "Windows 筆電或桌機瀏覽器為了省電，常會將獨立顯卡藏在內顯（Intel UHD / Iris Xe / AMD 內顯）後方。透過下方方案 A 或方案 B 即可解鎖真實本地 AI 分數。",
+    "optionAButton": "方案 A：一鍵手動選擇我的顯示卡",
+    "optionBButton": "方案 B：免安裝安全深度檢測",
+    "b1Title": "B-1 · 工作管理員 3 步驟查看（完全免指令）",
+    "b1Steps": [
+      "在 Windows 按下 Ctrl + Shift + Esc 開啟工作管理員。",
+      "點選左側「效能」分頁（折線圖圖示）。",
+      "檢視 GPU 1（例如 NVIDIA RTX 4060）與「專用 GPU 記憶體」，再回方案 A 選取即可。"
+    ],
+    "b2Title": "B-2 · 透明唯讀深度檢測（防 ClickFix 安全認證）",
+    "b2Subtitle": "100% 純唯讀本機查詢，結果僅複製至剪貼簿 — 零下載、零 curl/iwr/iex、零 Base64 混淆。透過 nvidia-smi 與 64 位元登錄檔避開 Windows 4GB 顯存讀取上限。",
+    "b2SafetyBadge": "防 ClickFix 驗證 · 純唯讀 · 零網路連線",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS 終端機",
+    "copyCommand": "複製純唯讀指令",
+    "copied": "已複製!",
+    "pasteLabel": "將複製的規格文字貼上於此（100% 本機解析）",
+    "pastePlaceholder": "範例：\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "解析並套用真實硬體規格",
+    "parseSuccess": "已於本機套用真實硬體！顯示卡、VRAM 與記憶體已更新。",
+    "parseError": "無法辨識顯示卡或記憶體數值。請貼上完整輸出，或直接輸入如 'RTX 4060 8GB 16GB RAM'。"
+  },
+  "devicePicker": {
+    "title": "或直接以市售產品名稱搜尋裝置",
+    "searchPlaceholder": "試著輸入 \"RTX 4060\"、\"MacBook Air M4\"、\"Mac mini\"、\"iPhone 16 Pro\"…",
+    "quickPopularLabel": "熱門裝置快速選取：",
+    "allCategories": "全部",
+    "categoryLabels": {
+      "desktop-gpu": "桌機顯示卡",
+      "laptop-gpu": "筆電顯示卡",
+      "apple-silicon": "蘋果 Mac",
+      "integrated-gpu": "內顯文書機",
+      "smartphone": "智慧型手機"
+    },
+    "noResults": "找不到符合的裝置，請嘗試搜尋顯示卡型號（如 RTX 4060）或手機／Mac 型號。",
+    "customRamLabel": "系統記憶體 (GB)",
+    "multiGpuHint": "桌機多顯卡並聯（1張 / 2張 / 4張）"
+  },
+  "share": {
+    "copyLink": "複製分享連結",
+    "linkCopied": "已複製分享連結!",
+    "downloadCard": "下載 PNG 規格評測卡",
+    "generatingCard": "正在本機產生 PNG…",
+    "cardDownloaded": "PNG 卡片已儲存!"
+  },
+  "hybridReport": {
+    "sectionTitle": "本地 AI + 雲端 AI 混合實用建議",
+    "lowSpecTitle": "省時首選：輕量離線筆記搭配 100% 免費雲端 AI 黃金組合",
+    "lowSpecBody": "您的裝置建議保持輕量 — 離線僅執行 1B–3B 精巧模型處理短筆記，日常主力善用 0 元免費雲端 AI 黃金組合（Gemini 免費版 + Gemini Notebook + ChatGPT 搜尋 + Claude）即可享有旗艦體驗。",
+    "lowSpecCta": "開啟 100% 免費雲端 AI 黃金組合 →",
+    "midSpecTitle": "高 CP 值混合甜蜜點 — 流暢 7B–14B 本地 AI + 免費雲端輔助",
+    "midSpecBody": "您的硬體能完全離線流暢執行 7B–14B 模型處理機密文件、日常對話與程式輔助，即時聯網搜尋與重度任務再交給免費雲端 AI。",
+    "highSpecTitle": "旗艦級本地 AI 工作站 — 每月最高省下 NT$650 ($20) 訂閱費！",
+    "highSpecBody": "您的硬體可完全離線跑動 14B–32B+ 推理、寫程式與 FLUX 繪圖模型。機密資料 100% 留在自己機器上，僅在需要即時上網查詢時使用雲端。",
+    "savingsBadge": "預估省下訂閱費",
+    "usableMemoryNote": "已依嚴謹作業系統安全餘裕計算（獨立 VRAM − 1GB · 蘋果統一記憶體 70% · 手機記憶體 60%）。",
+    "cloudEquivExplainer": "每個本地模型皆標示雲端 AI 等效實力，下載前就能準確掌握實際水準。",
+    "runnableSummary": "個適合您硬體執行的本地模型"
+  },
+  "tabs": {
+    "chat": "對話與文件",
+    "coding": "程式開發",
+    "image": "AI 繪圖",
+    "voiceVideo": "語音與影片",
+    "mobile": "手機離線 App",
+    "mobileAutoPinnedBadge": "手機專屬置頂"
+  },
+  "modelCard": {
+    "statusOptimal": "最佳流暢",
+    "statusRunnable": "可順暢執行",
+    "statusPartialOffload": "顯卡+記憶體混合卸載 · 較慢",
+    "statusTooHeavy": "規格不足",
+    "speedLightning": "極速秒回",
+    "speedSmooth": "流暢好用",
+    "speedUsable": "堪用",
+    "speedTooSlow": "速度過慢",
+    "diskLabel": "硬碟空間",
+    "downloadTimeLabel": "100M 下載約",
+    "minUnit": "分鐘",
+    "quantLabel": "量化",
+    "shortChatOk": "短對話記憶體充裕",
+    "longPdfWarning": "超長 PDF (32K+) 可能變慢 — 建議適度縮短上下文長度",
+    "powerAdapterTip": "筆電提醒：請插上電源供應器以發揮完整顯卡效能",
+    "closeAppsTip": "手機提醒：執行前關閉背景 App 以避免系統記憶體不足閃退",
+    "amdIntelWindowsTip": "Windows AMD/Intel 提醒：文字對話建議使用 LM Studio (Vulkan)；繪圖與影片建議優先使用雲端 AI。",
+    "koreanFluentBadge": "韓文特化",
+    "cloudEquivPrefix": "等效實力",
+    "installButton": "防詐官方安裝",
+    "detailsLink": "模型規格",
+    "memoryReqLabel": "安全記憶體需求"
+  },
+  "installModal": {
+    "titlePrefix": "防詐官方安裝盾牌",
+    "scamBannerTitle": "資安防詐警告：小心搜尋結果頂部的假冒下載廣告與收費套殼 App",
+    "scamBannerBody": "惡意軟體集團常購買搜尋廣告冒充 LM Studio、Ollama 與手機離線 AI 應用程式。請務必僅由下方已驗證的官方網域下載。",
+    "verifiedSafeBadge": "已驗證官方來源",
+    "lastVerifiedLabel": "最後驗證",
+    "guiTabLabel": "新手圖形介面 (GUI)",
+    "cliTabLabel": "一鍵指令安裝 (Ollama)",
+    "mobileTabLabel": "官方行動商店",
+    "copyCommand": "複製指令",
+    "copied": "已複製!",
+    "openOfficialLink": "前往官方下載頁",
+    "troubleshootTitle": "3 行快速排解常見問題",
+    "troubleshootItems": [
+      {
+        "q": "macOS 顯示「無法打開 App，因為無法驗證開發者」",
+        "a": "請確認是從上方官方連結下載，接著打開「系統設定 → 隱私權與安全性」，捲到底部點擊「強制打開」。"
+      },
+      {
+        "q": "Windows 上顯示卡使用率維持 0% 或產字非常慢",
+        "a": "請更新 NVIDIA 官方驅動程式、接上筆電電源，並在 LM Studio 中將 GPU Offload 層數拉到最大。"
+      },
+      {
+        "q": "iPhone / Android 載入模型時突然閃退 (OOM)",
+        "a": "請先滑掉佔記憶體的背景 App（瀏覽器分頁、遊戲），改選較小的 Q4_K_M 模型（1.5B–3B）以控制在手機記憶體 60% 以內。"
+      }
+    ],
+    "reportButton": "檢舉假廣告 / 失效連結",
+    "reportPanelTitle": "檢舉失效連結或詐騙廣告（零後端隱私安全）",
+    "reportPlaceholder": "請描述您看到的失效網址或可疑仿冒網域…",
+    "reportGitHubButton": "開啟預填 GitHub Issue",
+    "reportCopyButton": "複製檢舉內容",
+    "reportCopied": "已複製檢舉文字!",
+    "close": "關閉"
+  },
+  "cloudAiPage": {
+    "badge": "零硬體門檻 · 僅收錄已驗證官方連結",
+    "heroTitle": "雲端 AI 分級攻略與 10 秒關閉資料訓練設定",
+    "heroSubtitle": "不論是十年舊筆電還是雙顯卡工作站，都能安全搭配免費與月付 $20 雲端 AI，並確保工作內容不會被拿去訓練公開模型。",
+    "freeComboTitle": "100% 免費方案黃金組合",
+    "freeComboSubtitle": "免綁信用卡 — 搭配這些官方免費工具，一次搞定日常對話、寫作、即時搜尋與 50 份 PDF 研讀。",
+    "pro20Title": "月付 $20 Pro 方案橫向比較",
+    "pro20Subtitle": "如果只打算訂閱一個付費方案，請對應您每天最核心的工作流程。",
+    "perMonth": "/月",
+    "freeForever": "核心功能免費",
+    "matrixTitle": "本地 AI vs 雲端 AI 核心比較表",
+    "matrixColCriterion": "比較項目",
+    "matrixColLocal": "本地 AI（於自有裝置執行）",
+    "matrixColCloud": "雲端 AI（網頁 / App）",
+    "optOutTitle": "10 秒「關閉 AI 模型訓練 (Opt-Out)」隱私設定指南",
+    "optOutSubtitle": "把工作筆記或草稿貼進任何雲端對話前，先照著以下路徑關閉訓練授權。",
+    "optOutPathLabel": "精確設定路徑",
+    "optOutPrivacyLink": "官方隱私政策",
+    "officialWebButton": "官方網頁",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "已驗證"
+  },
+  "seoHome": {
+    "guideTitle": "實戰級本地 AI 硬體相容評估的核心原理",
+    "guideSections": [
+      {
+        "heading": "為什麼只看規格表 VRAM 容易讓新手踩雷",
+        "body": "作業系統、桌面合成器與瀏覽器分頁本身就會預佔記憶體。AISpecLab 採用嚴格安全餘裕 — 桌機/筆電獨顯扣 1.0 GB、蘋果統一記憶體上限 70%、手機記憶體上限 60% — 讓推薦的模型下載後真的能順跑不崩潰。"
+      },
+      {
+        "heading": "GPU + 系統記憶體混合卸載 (Partial Offload) 說明",
+        "body": "當 Q4_K_M 模型只比顯卡 VRAM 略大（最多超出 40%）且系統 RAM 足夠時，llama.cpp、LM Studio 與 Ollama 會將部分層數卸載至 RAM 執行。我們會精準標註為「混合卸載 · 較慢」，而不是直接判死刑。"
+      },
+      {
+        "heading": "遠離假冒本地 AI 下載廣告與收費詐騙 App",
+        "body": "詐騙集團經常透過搜尋廣告冒充 LM Studio 與 Ollama 官網，或在手機商店推出每週高價扣款的套殼 App。本站所有連結均定期核對官方網域、GitHub、Hugging Face 與官方商店。"
+      }
+    ],
+    "faqTitle": "常見問題 (FAQ)",
+    "faqs": [
+      {
+        "q": "AISpecLab 會將我的硬體規格或檢測文字上傳至任何伺服器嗎？",
+        "a": "絕不會。AISpecLab 是 100% 純靜態網站，WebGPU 偵測、WebGL2 回退、文字解析與 PNG 評測卡產生完全在您的瀏覽器本機記憶體中執行。"
+      },
+      {
+        "q": "為什麼我的電競筆電顯示 Intel UHD 或 AMD 內顯，而不是 NVIDIA RTX 獨顯？",
+        "a": "Windows 省電機制會自動將瀏覽器導向內顯。點擊上方琥珀色提示框的「方案 B：免安裝安全深度檢測」透過工作管理員或貼上唯讀 nvidia-smi 輸出即可。"
+      },
+      {
+        "q": "為什麼 AISpecLab 預設以 Q4_K_M 量化作為品質底線？",
+        "a": "過低的 2-bit 或 3-bit 量化雖省記憶體，卻會導致嚴重幻覺與程式錯誤。Q4_K_M 在記憶體需求減半的同時仍保留約 97%+ 的原始 FP16 智商。"
+      },
+      {
+        "q": "我可以在 iPhone 或 Android 手機上完全離線跑本地 AI 嗎？",
+        "a": "可以！主流 8GB–16GB 手機可透過 PocketPal AI、MLC Chat 或 Draw Things 等免費開源 App 離線執行 1.5B–3.8B 模型。建議先關閉背景 App 以防系統清記憶體。"
+      },
+      {
+        "q": "如果我的電腦評分低於 40 分怎麼辦？",
+        "a": "不必立刻花大錢買高階顯示卡！歡迎前往「雲端 AI 指南」使用 100% 免費黃金組合，並照著 10 秒隱私教學關閉資料訓練。"
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "AI 規格檢測",
+    "specsTitle": "硬體 AI 關鍵規格",
+    "architectureTipTitle": "架構與推論引擎最佳化提示",
+    "highlightsTitle": "本地 AI 實戰重點整理",
+    "compatibleModelsTitle": "此裝置最推薦的本地 AI 模型",
+    "checkYourDeviceCta": "以此裝置開啟即時互動檢測面板",
+    "runnableModelsCount": "可執行模型數"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "AI 規格檢測",
+    "requirementsTitle": "硬體需求與效能基準",
+    "bestForTitle": "最適合的使用情境",
+    "limitationsTitle": "誠實的限制說明",
+    "installSectionTitle": "防詐官方安全安裝指南",
+    "compatibleDevicesTitle": "能順暢執行此模型的熱門裝置",
+    "testMyDeviceCta": "測試我的裝置跑不跑得動此模型"
+  },
+  "trustPages": {
+    "about": {
+      "title": "關於 AISpecLab 與評分方法論",
+      "subtitle": "透明且基於真實記憶體頻寬工程公式的檢測平台，幫您省去白載大檔、誤點詐騙廣告與多餘訂閱費。",
+      "sections": [
+        {
+          "heading": "我們的理念",
+          "paragraphs": [
+            "本地開源 AI 發展神速，但一般電腦、Mac 與手機使用者仍常面對難懂術語（VRAM、統一記憶體、GGUF 量化、CUDA vs Metal）與危險的仿冒安裝包廣告。",
+            "AISpecLab 以 100% 瀏覽器本機無上傳檢測為核心，搭配務實的作業系統記憶體餘裕、雲端等效實力對照與 0 元免費雲端替代方案。"
+          ]
+        },
+        {
+          "heading": "速度與安全記憶體計算方式",
+          "paragraphs": [
+            "大語言模型逐字生成主要受限於記憶體頻寬。我們以實際記憶體頻寬 (GB/s) 除以量化權重大小來估算 tok/s，並計入多顯卡效率與混合卸載衰減。",
+            "每次建議均強制保留作業系統緩衝：獨立顯卡扣除 1.0 GB、蘋果統一記憶體保留 30%、智慧型手機保留 40% 以防系統強制終止。"
+          ]
+        }
+      ],
+      "sourcesTitle": "權威基準與公開資料來源",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "官方模型權重、參數量、量化檔案大小與開源授權", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "人類盲測 Elo 排行，作為雲端等效實力對照基準", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "無污染推理、程式設計與數學評測基準", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "前沿雲端模型上下文視窗與費率參考", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "隱私權政策 — 100% 瀏覽器本地檢測",
+      "subtitle": "您的顯示卡型號、記憶體容量、深度檢測剪貼簿內容與 PNG 卡片絕不離開您的裝置。",
+      "sections": [
+        {
+          "heading": "零硬體遙測純靜態架構",
+          "paragraphs": [
+            "AISpecLab 部署於 Cloudflare Pages，為 100% 純靜態網站，無後端 API 與硬體資料庫。WebGPU 偵測、計算與卡片匯出全於瀏覽器本機記憶體執行。",
+            "深淺色主題與語言偏好僅存於本機 localStorage／sessionStorage，絕不傳送至任何伺服器。"
+          ]
+        },
+        {
+          "heading": "防 ClickFix 安全保證",
+          "paragraphs": [
+            "Windows PowerShell 與 macOS 終端機深度檢測指令皆為簡短明文、100% 純唯讀查詢，僅將結果複製到剪貼簿，絕無聯網呼叫、下載檔案或混淆編碼。"
+          ]
+        },
+        {
+          "heading": "廣告與第三方官方連結",
+          "paragraphs": [
+            "為維持 AISpecLab 永久免費，頁面預留固定高度廣告版位；外部官方下載連結將直接前往各開發團隊官網並適用其隱私權政策。"
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "免責聲明與安全提醒",
+      "subtitle": "關於推論速度估算、硬體基準與第三方軟體的重要說明。",
+      "sections": [
+        {
+          "heading": "效能估算說明",
+          "paragraphs": [
+            "每秒字元數 (tok/s)、繪圖秒數與本地 AI 分數係依據硬體規格與輕量 WebGPU 探測推算。實際速度會受散熱條件、筆電功耗限制、驅動版本與上下文長度影響。"
+          ]
+        },
+        {
+          "heading": "第三方商標與官方連結",
+          "paragraphs": [
+            "所有產品名稱與商標（NVIDIA、Apple、AMD、Intel、Meta、OpenAI、Anthropic、Google、Qwen、DeepSeek、LM Studio、Ollama 等）均屬各原權利人所有。AISpecLab 為獨立教育與相容性評估工具。",
+            "我們定期驗證所有官方載點以防范假冒廣告，但使用者下載與商業使用前仍須自行確認網址並遵守各模型授權條款。"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "聯絡我們與防詐連結檢舉",
+      "subtitle": "歡迎檢舉仿冒惡意下載廣告、失效連結或建議補齊最新顯示卡與模型。",
+      "sections": [
+        {
+          "heading": "聯絡方式（零追蹤靜態流程）",
+          "paragraphs": [
+            "因 AISpecLab 採無帳號、無後端表單的隱私靜態架構，我們透過公開 Issue 與下方結構化表單受理錯誤修正、新機建議與詐騙網址檢舉。",
+            "請附上裝置或模型名稱、可疑／失效網址與作業系統版本，方便我們迅速核實修正。"
+          ]
+        }
+      ],
+      "reportCtaLabel": "前往 GitHub 提交回報或硬體建議"
+    }
+  },
+  "specCard": {
+    "title": "本地 AI 硬體體檢報告卡",
+    "scoreLabel": "本地 AI 分數",
+    "gradeLabel": "評級",
+    "vramRamLabel": "記憶體",
+    "topMatchLabel": "最佳本地 AI 推薦",
+    "privacyBadge": "100% 瀏覽器本地檢測",
+    "watermarkPrefix": "免費檢測於"
+  },
+  "footer": {
+    "tagline": "重視隱私的本地 AI 與雲端 AI 硬體相容檢測平台，提供防詐驗證官方載點。",
+    "privacyNote": "100% 瀏覽器本地檢測 · 零上傳",
+    "productTitle": "工具導覽",
+    "trustTitle": "信任與條款",
+    "languagesTitle": "選擇語言",
+    "copyright": "© 2026 AISpecLab. 所有硬體檢測皆 100% 於您的瀏覽器本機執行。"
+  },
+  "guidesPage": {
+    "badge": "原創硬體實測指南 · 2026 持續更新",
+    "heroTitle": "本地 AI 與硬體選購深度指南",
+    "heroSubtitle": "淺顯易懂的實戰攻略：顯示卡 VRAM 與 Mac 記憶體挑選、LM Studio vs Ollama、防詐資安與混合工作流。",
+    "readTimeSuffix": "分鐘閱讀",
+    "updatedLabel": "更新日期",
+    "keyTakeawaysTitle": "核心重點",
+    "readGuideCta": "閱讀完整指南",
+    "backToGuides": "返回全部指南",
+    "tryScannerCta": "免費檢測我的硬體"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "找不到此頁面",
+    "description": "您造訪的硬體或模型頁面不存在，請從下方選擇偏好的語言返回首頁。",
+    "chooseLanguage": "選擇語言"
+  }
+}

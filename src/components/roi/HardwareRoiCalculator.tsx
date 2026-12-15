@@ -67,21 +67,94 @@ interface ComputedMachineMetrics {
   topImage: ModelRecommendation | null;
 }
 
-function formatMoney(amount: number, isKrw: boolean): string {
+type CurrencyCode = 'USD' | 'KRW' | 'CNY' | 'TWD' | 'VND' | 'IDR' | 'THB';
+
+interface CurrencyConfig {
+  code: CurrencyCode;
+  label: string;
+  rateFromUsd: number;
+  priceStep: number;
+  elecStep: number;
+  cloudStep: number;
+  defaultElecPerKwh: number;
+}
+
+const CURRENCIES: Record<CurrencyCode, CurrencyConfig> = {
+  USD: { code: 'USD', label: 'USD ($)', rateFromUsd: 1, priceStep: 50, elecStep: 0.02, cloudStep: 5, defaultElecPerKwh: 0.16 },
+  KRW: { code: 'KRW', label: 'KRW (₩)', rateFromUsd: 1450, priceStep: 50000, elecStep: 10, cloudStep: 5000, defaultElecPerKwh: 200 },
+  CNY: { code: 'CNY', label: 'CNY (¥)', rateFromUsd: 7.25, priceStep: 200, elecStep: 0.1, cloudStep: 20, defaultElecPerKwh: 0.6 },
+  TWD: { code: 'TWD', label: 'TWD (NT$)', rateFromUsd: 32.5, priceStep: 1000, elecStep: 0.5, cloudStep: 100, defaultElecPerKwh: 3.5 },
+  VND: { code: 'VND', label: 'VND (₫)', rateFromUsd: 25400, priceStep: 500000, elecStep: 200, cloudStep: 50000, defaultElecPerKwh: 2500 },
+  IDR: { code: 'IDR', label: 'IDR (Rp)', rateFromUsd: 15900, priceStep: 500000, elecStep: 100, cloudStep: 50000, defaultElecPerKwh: 1500 },
+  THB: { code: 'THB', label: 'THB (฿)', rateFromUsd: 34.5, priceStep: 1000, elecStep: 0.5, cloudStep: 100, defaultElecPerKwh: 4.5 },
+};
+
+function defaultCurrencyForLocale(locale: Locale): CurrencyCode {
+  if (locale === 'ko') return 'KRW';
+  if (locale === 'zh-cn') return 'CNY';
+  if (locale === 'zh-tw') return 'TWD';
+  if (locale === 'vi') return 'VND';
+  if (locale === 'id') return 'IDR';
+  if (locale === 'th') return 'THB';
+  return 'USD';
+}
+
+function convertPresetPrice(preset: HardwareRoiPreset, currency: CurrencyCode): number {
+  if (currency === 'USD') return preset.priceUsd;
+  if (currency === 'KRW') return preset.priceKrw;
+  const cfg = CURRENCIES[currency];
+  return Math.round((preset.priceUsd * cfg.rateFromUsd) / cfg.priceStep) * cfg.priceStep;
+}
+
+function convertCloudPreset(
+  cp: { monthlyUsd: number; monthlyKrw: number },
+  currency: CurrencyCode,
+): number {
+  if (currency === 'USD') return cp.monthlyUsd;
+  if (currency === 'KRW') return cp.monthlyKrw;
+  const cfg = CURRENCIES[currency];
+  return Math.round((cp.monthlyUsd * cfg.rateFromUsd) / cfg.cloudStep) * cfg.cloudStep;
+}
+
+function formatMoney(amount: number, currency: CurrencyCode): string {
   const rounded = Math.round(amount);
   const abs = Math.abs(rounded);
   const sign = rounded < 0 ? '-' : '';
-  if (isKrw) {
-    if (abs >= 10000) {
-      const man = Math.round(abs / 1000) / 10;
-      const manStr = Number.isInteger(man)
-        ? man.toLocaleString('en-US')
-        : man.toFixed(1);
-      return `${sign}${manStr}만 원`;
-    }
-    return `${sign}${abs.toLocaleString('en-US')}원`;
+  switch (currency) {
+    case 'KRW':
+      if (abs >= 10000) {
+        const man = Math.round(abs / 1000) / 10;
+        const manStr = Number.isInteger(man) ? man.toLocaleString('en-US') : man.toFixed(1);
+        return `${sign}${manStr}만 원`;
+      }
+      return `${sign}${abs.toLocaleString('en-US')}원`;
+    case 'CNY':
+      return `${sign}¥${abs.toLocaleString('en-US')}`;
+    case 'TWD':
+      return `${sign}NT$${abs.toLocaleString('en-US')}`;
+    case 'VND':
+      if (abs >= 1_000_000) {
+        const tr = Math.round(abs / 100_000) / 10;
+        return `${sign}${tr.toLocaleString('en-US')}tr ₫`;
+      }
+      if (abs >= 1000) {
+        return `${sign}${Math.round(abs / 1000).toLocaleString('en-US')}k ₫`;
+      }
+      return `${sign}${abs.toLocaleString('en-US')}₫`;
+    case 'IDR':
+      if (abs >= 1_000_000) {
+        const jt = Math.round(abs / 100_000) / 10;
+        return `${sign}Rp${jt.toLocaleString('en-US')}jt`;
+      }
+      if (abs >= 1000) {
+        return `${sign}Rp${Math.round(abs / 1000).toLocaleString('en-US')}rb`;
+      }
+      return `${sign}Rp${abs.toLocaleString('en-US')}`;
+    case 'THB':
+      return `${sign}฿${abs.toLocaleString('en-US')}`;
+    default:
+      return `${sign}$${abs.toLocaleString('en-US')}`;
   }
-  return `${sign}$${abs.toLocaleString('en-US')}`;
 }
 
 function formatSpeed(rec: ModelRecommendation | null): string {
@@ -108,7 +181,9 @@ export function HardwareRoiCalculator({
   cloudServices,
   hardwareCatalog,
 }: HardwareRoiCalculatorProps) {
-  const isKrw = locale === 'ko';
+  const localCurrency = defaultCurrencyForLocale(locale);
+  const [currency, setCurrency] = useState<CurrencyCode>(localCurrency);
+  const currCfg = CURRENCIES[currency];
   const copy = getRoiUiCopy(locale);
   const calculatorRef = useRef<HTMLDivElement>(null);
 
@@ -127,30 +202,58 @@ export function HardwareRoiCalculator({
   const initialCompare = getRoiPresetBySlug('nvidia-dgx-spark-128gb');
 
   const [primaryPrice, setPrimaryPrice] = useState<number>(
-    isKrw ? initialPrimary.priceKrw : initialPrimary.priceUsd,
+    convertPresetPrice(initialPrimary, localCurrency),
   );
   const [comparePrice, setComparePrice] = useState<number>(
-    isKrw ? initialCompare.priceKrw : initialCompare.priceUsd,
+    convertPresetPrice(initialCompare, localCurrency),
   );
   const [dailyHours, setDailyHours] = useState<number>(3);
   const [server24x7, setServer24x7] = useState<boolean>(false);
-  const [electricityRate, setElectricityRate] = useState<number>(isKrw ? 200 : 0.16);
+  const [electricityRate, setElectricityRate] = useState<number>(
+    CURRENCIES[localCurrency].defaultElecPerKwh,
+  );
   const [horizonYears, setHorizonYears] = useState<number>(3);
   const [cloudPresetId, setCloudPresetId] = useState<string>('dual-40');
   const [monthlyCloudSpend, setMonthlyCloudSpend] = useState<number>(
-    isKrw ? 58000 : 40,
+    convertCloudPreset(
+      CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === 'dual-40') ?? {
+        monthlyUsd: 40,
+        monthlyKrw: 58000,
+      },
+      localCurrency,
+    ),
   );
+
+  const switchCurrency = (next: CurrencyCode) => {
+    if (next === currency) return;
+    setCurrency(next);
+    const p1 = presets.find((x) => x.deviceSlug === primarySlug) ?? getRoiPresetBySlug(primarySlug);
+    const p2 = presets.find((x) => x.deviceSlug === compareSlug) ?? getRoiPresetBySlug(compareSlug);
+    setPrimaryPrice(convertPresetPrice(p1, next));
+    setComparePrice(convertPresetPrice(p2, next));
+    setElectricityRate(CURRENCIES[next].defaultElecPerKwh);
+    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === cloudPresetId);
+    if (cp) {
+      setMonthlyCloudSpend(convertCloudPreset(cp, next));
+    } else {
+      const usdApprox = monthlyCloudSpend / CURRENCIES[currency].rateFromUsd;
+      setMonthlyCloudSpend(
+        Math.round((usdApprox * CURRENCIES[next].rateFromUsd) / CURRENCIES[next].cloudStep) *
+          CURRENCIES[next].cloudStep,
+      );
+    }
+  };
 
   const selectPrimary = (slug: string) => {
     const p = presets.find((x) => x.deviceSlug === slug) ?? getRoiPresetBySlug(slug);
     setPrimarySlug(slug);
-    setPrimaryPrice(isKrw ? p.priceKrw : p.priceUsd);
+    setPrimaryPrice(convertPresetPrice(p, currency));
   };
 
   const selectCompare = (slug: string) => {
     const p = presets.find((x) => x.deviceSlug === slug) ?? getRoiPresetBySlug(slug);
     setCompareSlug(slug);
-    setComparePrice(isKrw ? p.priceKrw : p.priceUsd);
+    setComparePrice(convertPresetPrice(p, currency));
   };
 
   const jumpToCalculatorWith = (slug: string) => {
@@ -166,7 +269,7 @@ export function HardwareRoiCalculator({
     const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === m.cloudPresetId);
     if (cp) {
       setCloudPresetId(cp.id);
-      setMonthlyCloudSpend(isKrw ? cp.monthlyKrw : cp.monthlyUsd);
+      setMonthlyCloudSpend(convertCloudPreset(cp, currency));
     }
   };
 
@@ -174,7 +277,7 @@ export function HardwareRoiCalculator({
     const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === presetId);
     if (!cp) return;
     setCloudPresetId(cp.id);
-    setMonthlyCloudSpend(isKrw ? cp.monthlyKrw : cp.monthlyUsd);
+    setMonthlyCloudSpend(convertCloudPreset(cp, currency));
   };
 
   const horizonMonths = horizonYears * 12;
@@ -465,7 +568,7 @@ export function HardwareRoiCalculator({
                   const dev = deviceMap.get(preset.deviceSlug);
                   if (!dev) return null;
                   const isSelected = panel.selectedSlug === preset.deviceSlug;
-                  const priceVal = isKrw ? preset.priceKrw : preset.priceUsd;
+                  const priceVal = convertPresetPrice(preset, currency);
                   return (
                     <button
                       key={preset.deviceSlug}
@@ -494,7 +597,7 @@ export function HardwareRoiCalculator({
                         </p>
                       </div>
                       <p className="mt-2 text-xs font-extrabold text-slate-800 dark:text-slate-200">
-                        {formatMoney(priceVal, isKrw)}
+                        {formatMoney(priceVal, currency)}
                       </p>
                     </button>
                   );
@@ -506,22 +609,40 @@ export function HardwareRoiCalculator({
 
         {/* Interactive Controls */}
         <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
-            <Calculator className="h-5 w-5" aria-hidden="true" />
-            <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
-              {copy.settingsTitle}
-            </h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+              <Calculator className="h-5 w-5" aria-hidden="true" />
+              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                {copy.settingsTitle}
+              </h2>
+            </div>
+            <div className="flex flex-wrap items-center gap-1 rounded-xl border border-slate-200 bg-slate-50 p-1 dark:border-slate-700 dark:bg-slate-950">
+              {(['USD', 'KRW', 'CNY', 'TWD', 'VND', 'IDR', 'THB'] as CurrencyCode[]).map((c) => (
+                <button
+                  key={c}
+                  type="button"
+                  onClick={() => switchCurrency(c)}
+                  className={`rounded-lg px-2 py-1 text-[11px] font-bold transition ${
+                    currency === c
+                      ? 'bg-blue-600 text-white shadow-2xs'
+                      : 'text-slate-600 hover:bg-slate-200 dark:text-slate-300 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {CURRENCIES[c].label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-4">
             <div>
               <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
-                {copy.priceLabel}
+                {copy.priceLabel} ({currCfg.code})
               </label>
               <input
                 type="number"
                 min={0}
-                step={isKrw ? 50000 : 50}
+                step={currCfg.priceStep}
                 value={primaryPrice}
                 onChange={(e) =>
                   setPrimaryPrice(Math.max(0, Number(e.target.value) || 0))
@@ -532,12 +653,12 @@ export function HardwareRoiCalculator({
 
             <div>
               <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
-                {copy.comparePriceLabel}
+                {copy.comparePriceLabel} ({currCfg.code})
               </label>
               <input
                 type="number"
                 min={0}
-                step={isKrw ? 50000 : 50}
+                step={currCfg.priceStep}
                 value={comparePrice}
                 onChange={(e) =>
                   setComparePrice(Math.max(0, Number(e.target.value) || 0))
@@ -548,12 +669,12 @@ export function HardwareRoiCalculator({
 
             <div>
               <label className="block text-xs font-bold text-slate-600 dark:text-slate-300">
-                {copy.electricityRateLabel}
+                {copy.electricityRateLabel} ({currCfg.code}/kWh)
               </label>
               <input
                 type="number"
                 min={0}
-                step={isKrw ? 10 : 0.02}
+                step={currCfg.elecStep}
                 value={electricityRate}
                 onChange={(e) =>
                   setElectricityRate(Math.max(0, Number(e.target.value) || 0))
@@ -656,7 +777,7 @@ export function HardwareRoiCalculator({
                 <input
                   type="number"
                   min={0}
-                  step={isKrw ? 5000 : 5}
+                  step={currCfg.cloudStep}
                   value={monthlyCloudSpend}
                   onChange={(e) => {
                     setCloudPresetId('custom');
@@ -706,8 +827,8 @@ export function HardwareRoiCalculator({
               </h2>
             </div>
             <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-bold text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
-              Cloud: {formatMoney(monthlyCloudSpend, isKrw)}
-              {copy.perMonthSuffix} → {formatMoney(totalCloudCost, isKrw)}
+              Cloud: {formatMoney(monthlyCloudSpend, currency)}
+              {copy.perMonthSuffix} → {formatMoney(totalCloudCost, currency)}
             </span>
           </div>
 
@@ -753,12 +874,12 @@ export function HardwareRoiCalculator({
                       {row.label}
                     </span>
                     <span className="font-bold text-slate-700 dark:text-slate-300">
-                      {formatMoney(row.total, isKrw)}
+                      {formatMoney(row.total, currency)}
                       {row.power > 0 && (
                         <span className="ms-1.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
                           ({copy.hardwareUpfrontLabel}{' '}
-                          {formatMoney(row.upfront, isKrw)} +{' '}
-                          {copy.cumulativePowerLabel} {formatMoney(row.power, isKrw)})
+                          {formatMoney(row.upfront, currency)} +{' '}
+                          {copy.cumulativePowerLabel} {formatMoney(row.power, currency)})
                         </span>
                       )}
                     </span>
@@ -803,7 +924,7 @@ export function HardwareRoiCalculator({
                       }`}
                     >
                       {saves ? copy.savesMoneyLabel : copy.costsMoreLabel}{' '}
-                      {formatMoney(Math.abs(data.netDiffVsCloud), isKrw)}
+                      {formatMoney(Math.abs(data.netDiffVsCloud), currency)}
                     </span>
                   </div>
 
@@ -814,7 +935,7 @@ export function HardwareRoiCalculator({
                       </dt>
                       <dd className="mt-0.5 flex items-center gap-1 font-extrabold text-slate-900 dark:text-white">
                         <Zap className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
-                        {formatMoney(data.monthlyPowerCost, isKrw)}
+                        {formatMoney(data.monthlyPowerCost, currency)}
                         {copy.perMonthSuffix}
                       </dd>
                     </div>

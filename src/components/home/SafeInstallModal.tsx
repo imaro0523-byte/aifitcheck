@@ -19,6 +19,7 @@ import {
 import type { Dictionary, Locale, LocalModelSpec } from '@/types/schema';
 import { REPORT_ISSUE_BASE_URL, SITE_NAME } from '@/lib/site-config';
 import { pickList, pickText } from '@/lib/i18n';
+import { ChinaModelScopeHint } from '@/components/RegionalAccessBanner';
 
 interface SafeInstallModalProps {
   model: LocalModelSpec | null;
@@ -153,6 +154,9 @@ export function SafeInstallModal({
               </div>
             </div>
           </div>
+
+          {/* China ModelScope Direct Download Hint */}
+          <ChinaModelScopeHint locale={locale} modelName={model.name} />
 
           {/* Guide Tabs */}
           <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3 dark:border-slate-800">

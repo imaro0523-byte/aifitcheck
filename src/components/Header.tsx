@@ -5,7 +5,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, Globe, Menu, ShieldCheck, X } from 'lucide-react';
 import type { Locale } from '@/types/schema';
-import { LOCALE_META, SITE_NAME, SUPPORTED_LOCALES } from '@/lib/site-config';
+import {
+  LOCALE_META,
+  SITE_NAME,
+  stripLocalePrefix,
+  SUPPORTED_LOCALES,
+} from '@/lib/site-config';
 import { saveUserPreferredLocale } from '@/lib/geo-locale';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
@@ -29,8 +34,6 @@ interface HeaderProps {
   locale: Locale;
   labels: HeaderNavLabels;
 }
-
-const LOCALE_PATH_REGEX = /^\/(en|ko|ja|es|hi|ar|fr|de|pt|it)(\/|$)/;
 
 export function Header({ locale, labels }: HeaderProps) {
   const pathname = usePathname() || `/${locale}/`;
@@ -59,7 +62,7 @@ export function Header({ locale, labels }: HeaderProps) {
     };
   }, []);
 
-  const restPath = pathname.replace(LOCALE_PATH_REGEX, '/');
+  const restPath = stripLocalePrefix(pathname);
   const buildLocaleHref = (target: Locale) =>
     `/${target}${restPath === '/' ? '/' : restPath}`;
 
@@ -123,7 +126,7 @@ export function Header({ locale, labels }: HeaderProps) {
         </nav>
 
         <div className="flex items-center gap-2">
-          {/* 10-Locale Compact Dropdown Switcher */}
+          {/* 15-Locale Compact Dropdown Switcher */}
           <div ref={langDropdownRef} className="relative">
             <button
               type="button"
@@ -145,7 +148,7 @@ export function Header({ locale, labels }: HeaderProps) {
               <div
                 role="menu"
                 data-testid="lang-switcher-menu"
-                className="absolute end-0 mt-2 w-64 rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+                className="absolute end-0 mt-2 max-h-[75vh] w-72 overflow-y-auto rounded-xl border border-slate-200 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900"
               >
                 <div className="grid grid-cols-2 gap-1">
                   {SUPPORTED_LOCALES.map((loc) => (

@@ -49,6 +49,36 @@ const items = [
       'ブラウザ内完結・データ送信ゼロで最適なローカルAIとクラウドAIを安全に診断します。',
   },
   {
+    title: 'AISpecLab — 电脑/Mac/手机本地 AI 配置免费检测 (简体中文)',
+    link: `${SITE_URL}/zh-cn/`,
+    description:
+      '100% 浏览器本地 WebGPU 硬件检测，支持 Qwen、DeepSeek、Llama 兼容性评估与魔搭 ModelScope 官方直连指南。',
+  },
+  {
+    title: 'AISpecLab — 電腦／Mac／手機本地 AI 規格免費檢測 (繁體中文)',
+    link: `${SITE_URL}/zh-tw/`,
+    description:
+      '100% 瀏覽器本地隱私檢測顯示卡 VRAM 與記憶體，搭配防詐官方載點與新台幣 NT$ 買機試算。',
+  },
+  {
+    title: 'AISpecLab — Kiểm tra phần cứng Local AI miễn phí (Tiếng Việt)',
+    link: `${SITE_URL}/vi/`,
+    description:
+      'Chẩn đoán WebGPU 100% cục bộ trên trình duyệt cho PC, Mac và điện thoại kèm Combo Cloud AI miễn phí.',
+  },
+  {
+    title: 'AISpecLab — Cek Spesifikasi Local AI Gratis (Bahasa Indonesia)',
+    link: `${SITE_URL}/id/`,
+    description:
+      'Pemeriksaan WebGPU 100% lokal di browser untuk PC, Mac, dan HP Android lengkap dengan panduan Cloud AI gratis.',
+  },
+  {
+    title: 'AISpecLab — เช็กสเปก Local AI ฟรีในเบราว์เซอร์ (ภาษาไทย)',
+    link: `${SITE_URL}/th/`,
+    description:
+      'ตรวจสเปก WebGPU 100% ในเครื่องสำหรับคอมพิวเตอร์ Mac และมือถือ พร้อมลิงก์ทางการปลอดภัยและคู่มือ Cloud AI ฟรี',
+  },
+  {
     title: 'AISpecLab — Test de IA Local y Guía Cloud AI (ES)',
     link: `${SITE_URL}/es/`,
     description:
@@ -284,6 +314,31 @@ const langFeedConfigs = [
     lang: 'ja',
     title: 'AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)',
     desc: 'ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。',
+  },
+  {
+    lang: 'zh-cn',
+    title: 'AISpecLab — 本地 AI 配置检测 · 硬件对比 · AI 日报 (简体中文)',
+    desc: '100% 浏览器本地检测，支持 Qwen/DeepSeek、Mac mini/DGX Spark 人民币成本对比与魔搭 ModelScope 官方直连指南。',
+  },
+  {
+    lang: 'zh-tw',
+    title: 'AISpecLab — 本地 AI 規格檢測 · 買機試算 · AI 日報 (繁體中文)',
+    desc: '100% 瀏覽器本地隱私檢測顯示卡與記憶體，支援新台幣 NT$ 買機試算、AI 排行榜與最新 AI 簡報。',
+  },
+  {
+    lang: 'vi',
+    title: 'AISpecLab — Kiểm tra cấu hình Local AI · So sánh PC vs Cloud (Tiếng Việt)',
+    desc: 'Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.',
+  },
+  {
+    lang: 'id',
+    title: 'AISpecLab — Cek Spek Local AI · Kalkulator PC vs Cloud (Bahasa Indonesia)',
+    desc: 'Diagnosis WebGPU 100% lokal di browser, kalkulator harga perangkat Rupiah, dan combo Cloud AI gratis.',
+  },
+  {
+    lang: 'th',
+    title: 'AISpecLab — เช็กสเปก Local AI · เทียบซื้อเครื่อง vs คลาวด์ (ภาษาไทย)',
+    desc: 'สแกนสเปก WebGPU 100% ในเบราว์เซอร์ คำนวณความคุ้มค่าเป็นเงินบาท และสูตร Cloud AI ฟรี 100%',
   },
   {
     lang: 'es',

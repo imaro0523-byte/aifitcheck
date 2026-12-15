@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "siteTitle": "AISpecLab — AI Lokal Apa yang Lancar di PC, Mac, atau HP Anda?",
+    "siteDescription": "Cek spesifikasi perangkat 100% lokal di browser tanpa unggah ke server: kecocokan Llama, Qwen, DeepSeek, FLUX, Whisper, tautan unduhan resmi anti-penipuan, dan panduan Cloud AI gratis.",
+    "cloudAiTitle": "Panduan Cloud AI — Kombinasi Gratis 100%, Paket Pro $20 & Privasi Opt-Out",
+    "cloudAiDescription": "Bandingkan kombinasi Cloud AI 100% gratis (Gemini Free, Gemini Notebook, ChatGPT Search, Claude), paket Pro $20/bulan, matriks Lokal vs Cloud, dan cara matikan pelatihan data dalam 10 detik.",
+    "guidesTitle": "Panduan Mendalam Local AI — Pilih VRAM, LM Studio vs Ollama & Keamanan",
+    "guidesDescription": "Panduan teknis praktis menjalankan AI lokal secara aman: perhitungan VRAM/RAM, perbandingan LM Studio vs Ollama, menghindari iklan malware palsu, dan alur kerja privat.",
+    "aboutTitle": "Tentang AISpecLab — Metodologi & Sumber Benchmark Resmi",
+    "aboutDescription": "Pelajari cara AISpecLab menghitung margin VRAM aman, estimasi kecepatan tok/s, dan kesetaraan kecerdasan Cloud AI dari Hugging Face, LMArena, LiveBench, dan OpenRouter.",
+    "privacyTitle": "Kebijakan Privasi — Jaminan Pemindaian 100% Lokal di Browser",
+    "privacyDescription": "Seluruh pemeriksaan WebGPU, WebGL2, dan analisis spesifikasi di AISpecLab berjalan sepenuhnya di browser Anda tanpa mengirim data perangkat ke server.",
+    "disclaimerTitle": "Penafian — Estimasi Perangkat Keras & Tautan Resmi Pihak Ketiga",
+    "disclaimerDescription": "Informasi penting mengenai estimasi kecepatan AI lokal, lisensi open-source, dan tautan unduhan resmi.",
+    "contactTitle": "Kontak & Laporan Tautan Penipuan",
+    "contactDescription": "Laporkan tautan resmi rusak, iklan malware AI palsu, atau usulkan GPU, Mac, dan model AI baru."
+  },
+  "nav": {
+    "home": "Cek Spek AI",
+    "cloudAi": "Cloud AI Gratis",
+    "guides": "Panduan AI",
+    "about": "Tentang",
+    "privacy": "Privasi",
+    "disclaimer": "Penafian",
+    "contact": "Kontak",
+    "darkMode": "Mode gelap",
+    "lightMode": "Mode terang",
+    "language": "Bahasa",
+    "openMenu": "Buka menu",
+    "closeMenu": "Tutup menu"
+  },
+  "langBanner": {
+    "suggestion": "Ingin membuka AISpecLab dalam Bahasa Indonesia sesuai wilayah Anda?",
+    "switchButton": "Ganti ke Bahasa Indonesia",
+    "dismissButton": "Tutup"
+  },
+  "hero": {
+    "privacyBadge": "100% Lokal di Browser · Tanpa Unggah Server",
+    "title": "Model AI Lokal Apa yang Benar-Benar Lancar di Perangkat Anda?",
+    "subtitle": "Diagnosis WebGPU instan dan privat dengan margin memori OS yang realistis, perbandingan setara Cloud AI, serta tautan unduhan resmi anti-penipuan.",
+    "scanButton": "Pindai Perangkat Saya Gratis",
+    "scanningStatus": "Menjalankan uji WebGPU lokal 2 detik…",
+    "reScanButton": "Pindai Ulang"
+  },
+  "scanner": {
+    "scoreLabel": "Skor AI Lokal",
+    "gradeLabel": "Peringkat",
+    "detectedGpu": "Perangkat Terdeteksi",
+    "vramLabel": "VRAM Khusus",
+    "unifiedMemoryLabel": "Memori Terpadu / RAM Perangkat",
+    "ramLabel": "RAM Sistem",
+    "usableMemoryLabel": "Memori AI Aman Tersedia",
+    "cpuLabel": "Thread CPU",
+    "multiGpuLabel": "Jumlah Multi-GPU",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU Otomatis GPU Performa Tinggi",
+      "webgpu-low-power": "Adaptor WebGPU Standar",
+      "webgl2-fallback": "Mode Kompatibilitas WebGL2",
+      "deep-scan-paste": "Terverifikasi lewat Perintah Baca-Saja",
+      "manual-selection": "Pilihan Manual Perangkat Konsumen",
+      "url-query": "Ringkasan Spek dari Tautan"
+    },
+    "webglFallbackNote": "Browser menggunakan mode WebGL2 — spesifikasi diestimasi secara lokal tanpa error. Anda bisa memilih GPU atau HP spesifik di bawah kapan saja.",
+    "benchmarkCompleteNote": "Uji komputasi WebGPU 2 detik selesai secara lokal di browser Anda.",
+    "manualOverrideNote": "Menggunakan spesifikasi perangkat pilihan — seluruh perhitungan 100% lokal."
+  },
+  "dualGpuAlert": {
+    "title": "GPU RTX Terpisah Tidak Terdeteksi? Peringatan Mode Hemat Daya Browser",
+    "body": "Browser Windows sering menyembunyikan GPU laptop RTX/Radeon di balik grafis terintegrasi (Intel UHD / Iris Xe / AMD Radeon) demi menghemat baterai. Buka skor asli Anda lewat Opsi A atau B.",
+    "optionAButton": "Opsi A: Pilih GPU Saya Secara Manual (1 Klik)",
+    "optionBButton": "Opsi B: Pindai Mendalam Aman Tanpa Instalasi",
+    "b1Title": "B-1 · Cek 3 Langkah di Task Manager (Tanpa Perintah)",
+    "b1Steps": [
+      "Tekan Ctrl + Shift + Esc di Windows untuk membuka Task Manager.",
+      "Klik tab Performance (ikon grafik) di sisi kiri.",
+      "Lihat GPU 1 (mis. NVIDIA RTX 4060) dan Dedicated GPU Memory, lalu pilih di Opsi A."
+    ],
+    "b2Title": "B-2 · Perintah Baca-Saja Transparan (Aman Anti-ClickFix)",
+    "b2Subtitle": "100% perintah baca-saja yang menyalin teks ke clipboard — tanpa unduhan, tanpa curl/iwr/iex, tanpa Base64. Membaca VRAM > 4GB secara akurat via nvidia-smi & Registry 64-bit.",
+    "b2SafetyBadge": "Anti-ClickFix · Baca-Saja · 0 Koneksi Jaringan",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS Terminal",
+    "copyCommand": "Salin Perintah Baca-Saja",
+    "copied": "Tersalin!",
+    "pasteLabel": "Tempel Hasil Spek di Sini (Diproses 100% Lokal)",
+    "pastePlaceholder": "Contoh:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "Analisis & Terapkan Spek Asli",
+    "parseSuccess": "Perangkat keras asli diterapkan secara lokal! GPU, VRAM, dan RAM diperbarui.",
+    "parseError": "Tidak dapat membaca GPU atau memori. Tempel seluruh output perintah atau ketik mis. 'RTX 4060 8GB 16GB RAM'."
+  },
+  "devicePicker": {
+    "title": "Atau Cari Perangkat Berdasarkan Nama Produk",
+    "searchPlaceholder": "Coba \"RTX 4060\", \"MacBook Air M4\", \"iPhone 16 Pro\", \"Galaxy S25\"…",
+    "quickPopularLabel": "Perangkat Populer:",
+    "allCategories": "Semua",
+    "categoryLabels": {
+      "desktop-gpu": "GPU Desktop",
+      "laptop-gpu": "GPU Laptop",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "Grafis Terintegrasi",
+      "smartphone": "Smartphone"
+    },
+    "noResults": "Perangkat tidak ditemukan. Coba cari model GPU (mis. RTX 4060) atau nama HP.",
+    "customRamLabel": "RAM Sistem (GB)",
+    "multiGpuHint": "Gabungan Multi-GPU Desktop (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "Salin Tautan",
+    "linkCopied": "Tautan Tersalin!",
+    "downloadCard": "Unduh Kartu Spek PNG",
+    "generatingCard": "Membuat PNG…",
+    "cardDownloaded": "Kartu PNG Tersimpan!"
+  },
+  "hybridReport": {
+    "sectionTitle": "Rekomendasi Gabungan Local AI + Cloud AI",
+    "lowSpecTitle": "Hemat Waktu: Padukan Catatan Offline Ringan dengan Cloud AI 100% Gratis",
+    "lowSpecBody": "Jaga perangkat tetap ringan — jalankan model 1B–3B offline untuk catatan cepat, lalu manfaatkan Kombinasi Emas Cloud AI Rp0/bulan (Gemini Free + Gemini Notebook + ChatGPT Search + Claude) untuk kecerdasan terbaik.",
+    "lowSpecCta": "Buka Kombinasi Emas Cloud AI 100% Gratis →",
+    "midSpecTitle": "Titik Manis Hibrida — Local AI 7B–14B Lancar + Cadangan Cloud Gratis",
+    "midSpecBody": "Perangkat Anda lancar menjalankan model 7B–14B offline untuk dokumen pribadi, obrolan harian, dan coding tanpa unggah cloud, sementara Cloud AI gratis menangani pencarian web real-time.",
+    "highSpecTitle": "Workstation AI Lokal Tangguh — Hemat hingga $20/bulan (~Rp320rb) Langganan!",
+    "highSpecBody": "Perangkat Anda sanggup menjalankan model penalaran & coding 14B–32B+ serta generator gambar FLUX sepenuhnya offline. Simpan data sensitif 100% lokal.",
+    "savingsBadge": "Estimasi Hemat Biaya",
+    "usableMemoryNote": "Dihitung dengan margin keamanan OS ketat (VRAM Khusus − 1GB · Apple Silicon 70% · HP 60%).",
+    "cloudEquivExplainer": "Setiap model menampilkan kesetaraan kecerdasan Cloud AI agar Anda tahu kualitasnya sebelum mengunduh.",
+    "runnableSummary": "model yang cocok untuk perangkat Anda"
+  },
+  "tabs": {
+    "chat": "Chat & Dokumen",
+    "coding": "Coding",
+    "image": "Gambar AI",
+    "voiceVideo": "Suara & Video",
+    "mobile": "App AI HP Offline",
+    "mobileAutoPinnedBadge": "Prioritas HP"
+  },
+  "modelCard": {
+    "statusOptimal": "Optimal",
+    "statusRunnable": "Bisa Jalan",
+    "statusPartialOffload": "Offload GPU+RAM · Lebih Lambat",
+    "statusTooHeavy": "Terlalu Berat",
+    "speedLightning": "Super Cepat",
+    "speedSmooth": "Lancar",
+    "speedUsable": "Cukup Baik",
+    "speedTooSlow": "Terlalu Lambat",
+    "diskLabel": "Penyimpanan",
+    "downloadTimeLabel": "Unduh 100Mbps",
+    "minUnit": "mnt",
+    "quantLabel": "Kuantisasi",
+    "shortChatOk": "Chat singkat berjalan lega",
+    "longPdfWarning": "PDF panjang (32K+) bisa melambat — kurangi panjang konteks",
+    "powerAdapterTip": "Tips laptop: Colokkan charger agar GPU berjalan penuh",
+    "closeAppsTip": "Tips HP: Tutup aplikasi latar belakang agar tidak crash (OOM)",
+    "amdIntelWindowsTip": "Catatan Windows AMD/Intel: Chat lancar via LM Studio (Vulkan); Gambar/Video lebih mudah lewat Cloud AI.",
+    "koreanFluentBadge": "Fasih Korea",
+    "cloudEquivPrefix": "Setara",
+    "installButton": "Instal Resmi Aman",
+    "detailsLink": "Detail Model",
+    "memoryReqLabel": "Memori Aman"
+  },
+  "installModal": {
+    "titlePrefix": "Perisai Instalasi Resmi Aman",
+    "scamBannerTitle": "Peringatan Anti-Penipuan: Waspada Iklan Google Palsu & App Tiruan",
+    "scamBannerBody": "Pelaku malware sering membeli iklan pencarian palsu yang menyamar sebagai LM Studio, Ollama, atau aplikasi AI offline. Selalu unduh hanya dari domain resmi terverifikasi di bawah ini.",
+    "verifiedSafeBadge": "Sumber Resmi Terverifikasi",
+    "lastVerifiedLabel": "Terakhir Dicek",
+    "guiTabLabel": "Aplikasi GUI Mudah",
+    "cliTabLabel": "CLI 1-Klik (Ollama)",
+    "mobileTabLabel": "Toko Aplikasi Resmi",
+    "copyCommand": "Salin Perintah",
+    "copied": "Tersalin!",
+    "openOfficialLink": "Buka Unduhan Resmi",
+    "troubleshootTitle": "3 Solusi Cepat Masalah Umum",
+    "troubleshootItems": [
+      {
+        "q": "macOS menampilkan 'App tidak dapat dibuka karena pengembang tidak terverifikasi'",
+        "a": "Buka System Settings → Privacy & Security, gulir ke bawah, lalu klik 'Open Anyway' untuk aplikasi yang diunduh dari tautan resmi di atas."
+      },
+      {
+        "q": "Penggunaan GPU di Windows tetap 0% atau respon sangat lambat",
+        "a": "Perbarui driver NVIDIA, colokkan charger laptop, dan atur GPU Offload ke Max Layers di LM Studio."
+      },
+      {
+        "q": "Aplikasi iPhone / Android tiba-tiba keluar saat memuat model (OOM)",
+        "a": "Tutup aplikasi berat di latar belakang (browser, game) dan pilih model Q4_K_M lebih kecil (1.5B–3B) agar muat dalam 60% RAM HP."
+      }
+    ],
+    "reportButton": "Laporkan Iklan Palsu / Link Rusak",
+    "reportPanelTitle": "Laporkan Tautan Rusak atau Iklan Mencurigakan (Tanpa Server)",
+    "reportPlaceholder": "Jelaskan URL rusak atau domain iklan palsu yang Anda temui…",
+    "reportGitHubButton": "Buka GitHub Issue Otomatis",
+    "reportCopyButton": "Salin Teks Laporan",
+    "reportCopied": "Laporan Tersalin!",
+    "close": "Tutup"
+  },
+  "cloudAiPage": {
+    "badge": "Tanpa Batas Perangkat · Hanya Tautan Resmi",
+    "heroTitle": "Panduan Cloud AI & Cara Matikan Pelatihan Data dalam 10 Detik",
+    "heroSubtitle": "Baik memakai laptop lama maupun PC RTX, gabungkan layanan Cloud AI Gratis & Pro $20 secara aman tanpa membiarkan obrolan kerja melatih model publik.",
+    "freeComboTitle": "Kombinasi Emas Cloud AI 100% Gratis",
+    "freeComboSubtitle": "Tanpa kartu kredit — gabungkan alat resmi gratis ini untuk chat harian, penulisan, riset real-time, dan studi 50 PDF.",
+    "pro20Title": "Perbandingan Paket Pro $20/bulan",
+    "pro20Subtitle": "Jika hanya berlangganan satu paket berbayar, sesuaikan dengan aktivitas utama harian Anda.",
+    "perMonth": "/bln",
+    "freeForever": "Gratis 100% Fitur Inti",
+    "matrixTitle": "Matriks Perbandingan Local AI vs Cloud AI",
+    "matrixColCriterion": "Faktor",
+    "matrixColLocal": "Local AI (Di Perangkat Anda)",
+    "matrixColCloud": "Cloud AI (Web / Aplikasi)",
+    "optOutTitle": "Panduan 10 Detik 'Matikan Pelatihan AI (Opt-Out)'",
+    "optOutSubtitle": "Sebelum menempel catatan kerja ke chat cloud, aktifkan pengaturan privasi berikut.",
+    "optOutPathLabel": "Lokasi Pengaturan Tepat",
+    "optOutPrivacyLink": "Kebijakan Privasi Resmi",
+    "officialWebButton": "Web Resmi",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "Terverifikasi"
+  },
+  "seoHome": {
+    "guideTitle": "Cara Kerja Pencocokan Perangkat Keras Local AI yang Realistis",
+    "guideSections": [
+      {
+        "heading": "Mengapa Angka VRAM Mentah Sering Menyesatkan Pemula",
+        "body": "Sistem operasi, tampilan layar, dan tab browser selalu memakan memori sebelum model AI dimuat. AISpecLab menerapkan margin ketat — mengurangi 1.0 GB dari VRAM khusus, membatasi 70% memori terpadu Apple Silicon, dan 60% RAM HP — agar model berjalan stabil tanpa crash."
+      },
+      {
+        "heading": "Penjelasan Offloading Hibrida GPU + RAM",
+        "body": "Ketika model Q4_K_M sedikit melebihi VRAM GPU (hingga 40%) tetapi RAM sistem mencukupi, llama.cpp, LM Studio, dan Ollama membagi sisa lapisan ke RAM CPU. AISpecLab menandainya akurat sebagai 'Offload GPU+RAM'."
+      },
+      {
+        "heading": "Tetap Aman dari Iklan Local AI Palsu & Aplikasi Penipuan",
+        "body": "Penyerang sering meniru situs resmi LM Studio dan Ollama di iklan pencarian. Setiap tautan di AISpecLab diverifikasi berkala terhadap domain resmi, GitHub, Hugging Face, dan toko aplikasi resmi."
+      }
+    ],
+    "faqTitle": "Pertanyaan yang Sering Diajukan (FAQ)",
+    "faqs": [
+      {
+        "q": "Apakah AISpecLab mengunggah spesifikasi perangkat saya ke server?",
+        "a": "Tidak pernah. AISpecLab adalah situs statis 100%. Deteksi WebGPU, fallback WebGL2, analisis teks, dan pembuatan kartu PNG berjalan murni di memori browser Anda."
+      },
+      {
+        "q": "Mengapa laptop gaming saya terdeteksi Intel UHD atau AMD Radeon, bukan NVIDIA RTX?",
+        "a": "Mode hemat daya Windows mengarahkan browser ke grafis terintegrasi. Klik 'Opsi B: Pindai Mendalam Aman' di spanduk kuning untuk mengecek Task Manager atau menempel hasil perintah baca-saja."
+      },
+      {
+        "q": "Mengapa AISpecLab merekomendasikan kuantisasi Q4_K_M sebagai standar minimal?",
+        "a": "Kuantisasi 2-bit atau 3-bit memang kecil tetapi mudah berhalusinasi dan merusak kode. Q4_K_M mempertahankan ~97%+ kecerdasan asli FP16 dengan kebutuhan memori hampir setengahnya."
+      },
+      {
+        "q": "Bisakah menjalankan Local AI offline di iPhone atau HP Android?",
+        "a": "Bisa! HP RAM 8GB–16GB modern sanggup menjalankan model 1.5B–3.8B offline lewat PocketPal AI, MLC Chat, atau Draw Things. Tutup aplikasi latar belakang terlebih dahulu."
+      },
+      {
+        "q": "Bagaimana jika skor PC saya di bawah 40?",
+        "a": "Tidak perlu langsung membeli GPU mahal. Buka Panduan Cloud AI kami untuk Kombinasi Emas 100% Gratis lengkap dengan langkah privasi 10 detik."
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "Cek Spek AI",
+    "specsTitle": "Spesifikasi AI Perangkat Keras",
+    "architectureTipTitle": "Tips Optimasi Arsitektur & Runtime",
+    "highlightsTitle": "Poin Penting Penggunaan Local AI",
+    "compatibleModelsTitle": "Model Local AI Rekomendasi untuk Perangkat Ini",
+    "checkYourDeviceCta": "Buka Dasbor Interaktif dengan Perangkat Ini",
+    "runnableModelsCount": "Model Dapat Dijalankan"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "Cek Spek AI",
+    "requirementsTitle": "Kebutuhan Perangkat Keras & Benchmark",
+    "bestForTitle": "Cocok Untuk",
+    "limitationsTitle": "Keterbatasan Nyata",
+    "installSectionTitle": "Panduan Instalasi Resmi Anti-Penipuan",
+    "compatibleDevicesTitle": "Perangkat Populer yang Lancar Menjalankan Model Ini",
+    "testMyDeviceCta": "Uji Perangkat Saya dengan Model Ini"
+  },
+  "trustPages": {
+    "about": {
+      "title": "Tentang AISpecLab & Metodologi Penilaian",
+      "subtitle": "Perhitungan perangkat keras berbasis teknik yang transparan agar Anda terhindar dari unduhan gagal, iklan malware, dan langganan sia-sia.",
+      "sections": [
+        {
+          "heading": "Misi Kami",
+          "paragraphs": [
+            "Local AI berkembang pesat, namun pengguna PC, Mac, dan HP sering bingung dengan istilah VRAM, GGUF, CUDA/Metal, serta tautan tiruan berbahaya.",
+            "AISpecLab menghadirkan pemeriksaan 100% privat di browser dengan margin memori realistis dan alternatif Cloud AI gratis untuk perangkat berspesifikasi rendah."
+          ]
+        },
+        {
+          "heading": "Cara Menghitung Kecepatan & Memori Aman",
+          "paragraphs": [
+            "Kecepatan generasi teks LLM bergantung pada bandwidth memori (GB/s) dibagi ukuran bobot model terkuantisasi, disesuaikan untuk Multi-GPU dan offload RAM.",
+            "Setiap rekomendasi menyisakan cadangan OS ketat: 1.0 GB untuk GPU khusus, 30% untuk Apple Silicon, dan 40% untuk smartphone."
+          ]
+        }
+      ],
+      "sourcesTitle": "Benchmark & Sumber Data Terpercaya",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "Bobot model resmi, jumlah parameter, ukuran kuantisasi, dan lisensi", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Peringkat Elo preferensi manusia untuk kesetaraan Cloud AI", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "Evaluasi penalaran, coding, dan matematika bebas kontaminasi", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "Referensi jendela konteks dan harga model Cloud AI", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "Kebijakan Privasi — Pemindaian 100% Lokal",
+      "subtitle": "Model GPU, kapasitas RAM, hasil clipboard, dan kartu PNG Anda tidak pernah meninggalkan perangkat Anda.",
+      "sections": [
+        {
+          "heading": "Arsitektur Statis Tanpa Telemetri",
+          "paragraphs": [
+            "AISpecLab berjalan sebagai situs statis 100% di Cloudflare Pages tanpa API backend dan tanpa basis data perangkat.",
+            "Preferensi tema gelap/terang dan bahasa hanya disimpan secara lokal di localStorage browser Anda."
+          ]
+        },
+        {
+          "heading": "Jaminan Anti-ClickFix",
+          "paragraphs": [
+            "Perintah opsional Windows PowerShell dan macOS Terminal bersifat singkat, mudah dibaca, 100% baca-saja, tanpa panggilan jaringan atau unduhan file."
+          ]
+        },
+        {
+          "heading": "Iklan & Tautan Resmi Pihak Ketiga",
+          "paragraphs": [
+            "Untuk menjaga AISpecLab tetap gratis, kami menyediakan slot iklan bertinggi tetap; tautan resmi mengarah langsung ke situs pengembang masing-masing."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Penafian & Pemberitahuan Keamanan",
+      "subtitle": "Informasi penting terkait estimasi kecepatan, benchmark perangkat, dan perangkat lunak pihak ketiga.",
+      "sections": [
+        {
+          "heading": "Estimasi Performa",
+          "paragraphs": [
+            "Angka tok/s, detik pembuatan gambar, dan skor merupakan estimasi teknis. Kinerja aktual bergantung pada pendinginan, daya laptop, driver, dan panjang konteks."
+          ]
+        },
+        {
+          "heading": "Merek Dagang & Tautan Resmi",
+          "paragraphs": [
+            "Semua nama produk dan merek (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LM Studio, Ollama, dll.) adalah milik pemegang hak masing-masing.",
+            "Meskipun tautan resmi diverifikasi rutin, pengguna tetap bertanggung jawab memeriksa URL dan mematuhi lisensi tiap model sebelum mengunduh."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Kontak & Laporan Anti-Penipuan",
+      "subtitle": "Bantu jaga keamanan komunitas Local AI dengan melaporkan iklan malware palsu, link rusak, atau perangkat yang belum terdaftar.",
+      "sections": [
+        {
+          "heading": "Cara Menghubungi Kami (Tanpa Pelacakan)",
+          "paragraphs": [
+            "Karena AISpecLab beroperasi sebagai situs statis tanpa akun pengguna, laporan bug dan saran diterima melalui formulir GitHub Issue publik di bawah ini.",
+            "Sertakan nama perangkat/model, URL rusak atau mencurigakan, dan versi OS agar kami bisa segera memverifikasi dan memperbarui."
+          ]
+        }
+      ],
+      "reportCtaLabel": "Kirim Laporan atau Saran di GitHub"
+    }
+  },
+  "specCard": {
+    "title": "Kartu Laporan Perangkat Local AI",
+    "scoreLabel": "SKOR LOCAL AI",
+    "gradeLabel": "PERINGKAT",
+    "vramRamLabel": "MEMORI",
+    "topMatchLabel": "REKOMENDASI TERBAIK",
+    "privacyBadge": "100% Lokal di Browser",
+    "watermarkPrefix": "Diperiksa gratis di"
+  },
+  "footer": {
+    "tagline": "Platform cek kompatibilitas Local AI & Cloud AI yang menjaga privasi lengkap dengan tautan unduhan resmi anti-penipuan.",
+    "privacyNote": "100% Lokal di Browser · Tanpa Unggah",
+    "productTitle": "Alat",
+    "trustTitle": "Kepercayaan & Legal",
+    "languagesTitle": "Bahasa",
+    "copyright": "© 2026 AISpecLab. Seluruh cek perangkat keras berjalan 100% lokal di browser Anda."
+  },
+  "guidesPage": {
+    "badge": "Panduan Teknis Asli · Diperbarui 2026",
+    "heroTitle": "Panduan Mendalam Local AI & Perangkat Keras",
+    "heroSubtitle": "Panduan lugas bebas jargon mengenai kapasitas GPU/RAM, instalasi aman, anti-penipuan, dan alur kerja hibrida.",
+    "readTimeSuffix": "mnt baca",
+    "updatedLabel": "Diperbarui",
+    "keyTakeawaysTitle": "Poin Penting",
+    "readGuideCta": "Baca Panduan Lengkap",
+    "backToGuides": "Kembali ke Semua Panduan",
+    "tryScannerCta": "Pindai Perangkat Gratis"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Halaman Tidak Ditemukan",
+    "description": "Halaman perangkat atau model yang Anda cari tidak tersedia. Pilih bahasa Anda di bawah untuk kembali.",
+    "chooseLanguage": "Pilih bahasa"
+  }
+}

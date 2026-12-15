@@ -584,10 +584,200 @@ const IT_COPY: UiEnhancementsCopy = {
   },
 };
 
+const ZH_CN_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: '恢复我的电脑配置',
+    presetActiveBadge: '正在模拟所选设备',
+    clickAgainToResetHint: '再次点击可取消选择并回到你的真实设备',
+    myPcDetectedTag: '我的设备',
+    toggleOpenLabel: '按型号搜索 / 切换设备',
+    toggleCloseLabel: '收起',
+    collapsedHint: '82 款显卡、Mac 与手机 · 支持自定义内存 / 多卡',
+  },
+  modelControls: {
+    filterLabel: '兼容性筛选',
+    sortLabel: '排序方式',
+    filters: {
+      all: '全部',
+      'runnable-only': '仅看可运行',
+      'optimal-only': '仅看流畅推荐',
+      'too-heavy-only': '显存不足',
+    },
+    sorts: {
+      popularity: '默认推荐（热门）',
+      'status-best': '适配度优先（流畅 → 不足）',
+      'status-heavy': '高配置优先（不足 → 流畅）',
+      'disk-asc': '占用最小 / 轻量优先',
+      'disk-desc': '参数更大 / 重量优先',
+      'speed-best': '预估速度最快优先',
+    },
+    showingCount: (shown, total) => `共 ${total} 个模型，当前显示 ${shown} 个`,
+    emptyTitle: '当前筛选条件下暂无匹配模型',
+    emptyBody: '请重置筛选查看全部模型，或直接试用 100% 免费云端 AI 组合。',
+    resetFilterButton: '显示全部模型',
+  },
+  homeComboPreview: {
+    label: '推荐 0 元云端 + 本地黄金组合',
+    summary: '按任务拆分到不同免费 AI，绕开单一平台每日限额：',
+    steps: [
+      { tool: 'DeepSeek / 通义千问', role: '国内直连免费主力对话与推理' },
+      { tool: 'Kimi / Gemini Notebook', role: '超长 PDF 资料精读' },
+      { tool: 'Claude / ChatGPT', role: '国际润色写作与代码辅助' },
+      { tool: '本地 AI (Ollama)', role: '隐私文档 100% 离线处理' },
+    ],
+  },
+};
+
+const ZH_TW_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: '恢復我的電腦規格',
+    presetActiveBadge: '正在模擬所選裝置',
+    clickAgainToResetHint: '再次點擊即可取消並回到你的真實規格',
+    myPcDetectedTag: '我的裝置',
+    toggleOpenLabel: '依名稱搜尋 / 切換裝置',
+    toggleCloseLabel: '收合',
+    collapsedHint: '82 款顯示卡、Mac 與手機 · 支援自訂記憶體 / 多顯卡',
+  },
+  modelControls: {
+    filterLabel: '相容性篩選',
+    sortLabel: '排序方式',
+    filters: {
+      all: '全部',
+      'runnable-only': '僅看可執行',
+      'optimal-only': '僅看最佳流暢',
+      'too-heavy-only': '規格不足',
+    },
+    sorts: {
+      popularity: '推薦順序（熱門）',
+      'status-best': '最佳相容優先（流暢 → 不足）',
+      'status-heavy': '需求最高優先（不足 → 流暢）',
+      'disk-asc': '硬碟空間最小優先',
+      'disk-desc': '硬碟空間最大優先',
+      'speed-best': '預估速度最快優先',
+    },
+    showingCount: (shown, total) => `共 ${total} 個模型，顯示 ${shown} 個`,
+    emptyTitle: '此分類中沒有符合篩選條件的模型',
+    emptyBody: '請重設篩選查看所有模型，或試用 100% 免費雲端 AI 黃金組合。',
+    resetFilterButton: '顯示全部模型',
+  },
+};
+
+const VI_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Quay lại PC của tôi',
+    presetActiveBadge: 'Đang mô phỏng thiết bị',
+    clickAgainToResetHint: 'Nhấp lại để bỏ chọn và quay về cấu hình máy của bạn',
+    myPcDetectedTag: 'Máy của tôi',
+    toggleOpenLabel: 'Tìm / Đổi thiết bị',
+    toggleCloseLabel: 'Thu gọn',
+    collapsedHint: '82 GPU, Mac & Điện thoại · Tùy chỉnh RAM / Multi-GPU',
+  },
+  modelControls: {
+    filterLabel: 'Lọc tương thích',
+    sortLabel: 'Sắp xếp',
+    filters: {
+      all: 'Tất cả',
+      'runnable-only': 'Chỉ chạy được',
+      'optimal-only': 'Chỉ tối ưu',
+      'too-heavy-only': 'Quá nặng',
+    },
+    sorts: {
+      popularity: 'Đề xuất (Phổ biến)',
+      'status-best': 'Phù hợp nhất (Tối ưu → Nặng)',
+      'status-heavy': 'Nặng nhất trước',
+      'disk-asc': 'Nhẹ nhất / Ít dung lượng nhất',
+      'disk-desc': 'Dung lượng lớn nhất trước',
+      'speed-best': 'Tốc độ ước tính nhanh nhất',
+    },
+    showingCount: (shown, total) => `Hiển thị ${shown} / ${total} mô hình`,
+    emptyTitle: 'Không có mô hình nào khớp bộ lọc này',
+    emptyBody: 'Đặt lại bộ lọc để xem tất cả, hoặc dùng Combo Cloud AI miễn phí 100%.',
+    resetFilterButton: 'Hiện tất cả mô hình',
+  },
+};
+
+const ID_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'Kembali ke PC Saya',
+    presetActiveBadge: 'Simulasi Preset Aktif',
+    clickAgainToResetHint: 'Klik lagi untuk membatalkan dan kembali ke spek PC Anda',
+    myPcDetectedTag: 'PC Saya',
+    toggleOpenLabel: 'Cari / Ganti Perangkat',
+    toggleCloseLabel: 'Tutup',
+    collapsedHint: '82 GPU, Mac & HP · Atur RAM / Multi-GPU manual',
+  },
+  modelControls: {
+    filterLabel: 'Filter Kompatibilitas',
+    sortLabel: 'Urutkan',
+    filters: {
+      all: 'Semua',
+      'runnable-only': 'Bisa Jalan Saja',
+      'optimal-only': 'Optimal Saja',
+      'too-heavy-only': 'Terlalu Berat',
+    },
+    sorts: {
+      popularity: 'Rekomendasi (Populer)',
+      'status-best': 'Paling Cocok (Optimal → Berat)',
+      'status-heavy': 'Paling Berat Dulu',
+      'disk-asc': 'Ukuran Terkecil / Paling Ringan',
+      'disk-desc': 'Ukuran Terbesar Dulu',
+      'speed-best': 'Estimasi Tercepat',
+    },
+    showingCount: (shown, total) => `Menampilkan ${shown} dari ${total} model`,
+    emptyTitle: 'Tidak ada model yang cocok dengan filter ini',
+    emptyBody: 'Reset filter untuk melihat semua model, atau coba Combo Cloud AI 100% Gratis.',
+    resetFilterButton: 'Tampilkan Semua Model',
+  },
+};
+
+const TH_COPY: UiEnhancementsCopy = {
+  ...EN_COPY,
+  picker: {
+    resetToMyPc: 'กลับไปใช้สเปกเครื่องฉัน',
+    presetActiveBadge: 'กำลังจำลองรุ่นที่เลือก',
+    clickAgainToResetHint: 'คลิกซ้ำเพื่อยกเลิกและกลับไปใช้สเปกเครื่องจริงของคุณ',
+    myPcDetectedTag: 'เครื่องของฉัน',
+    toggleOpenLabel: 'ค้นหา / เปลี่ยนอุปกรณ์',
+    toggleCloseLabel: 'ซ่อน',
+    collapsedHint: '82 การ์ดจอ, Mac และมือถือ · ปรับ RAM / Multi-GPU เองได้',
+  },
+  modelControls: {
+    filterLabel: 'ตัวกรองความเข้ากันได้',
+    sortLabel: 'เรียงตาม',
+    filters: {
+      all: 'ทั้งหมด',
+      'runnable-only': 'เฉพาะที่รันได้',
+      'optimal-only': 'เฉพาะที่ลื่นที่สุด',
+      'too-heavy-only': 'สเปกไม่พอ',
+    },
+    sorts: {
+      popularity: 'แนะนำ (ยอดนิยม)',
+      'status-best': 'เข้ากันดีที่สุด (ลื่น → ไม่พอ)',
+      'status-heavy': 'สเปกสูงก่อน (ไม่พอ → ลื่น)',
+      'disk-asc': 'ไฟล์เล็กสุด / เบาสุดก่อน',
+      'disk-desc': 'ไฟล์ใหญ่สุดก่อน',
+      'speed-best': 'ความเร็วโดยประมาณสูงสุด',
+    },
+    showingCount: (shown, total) => `แสดง ${shown} จาก ${total} โมเดล`,
+    emptyTitle: 'ไม่พบโมเดลที่ตรงกับตัวกรองนี้',
+    emptyBody: 'รีเซ็ตตัวกรองเพื่อดูทั้งหมด หรือลองใช้ชุด Cloud AI ฟรี 100%',
+    resetFilterButton: 'แสดงโมเดลทั้งหมด',
+  },
+};
+
 const COPY_BY_LOCALE: Record<Locale, UiEnhancementsCopy> = {
   en: EN_COPY,
   ko: KO_COPY,
   ja: JA_COPY,
+  'zh-cn': ZH_CN_COPY,
+  'zh-tw': ZH_TW_COPY,
+  vi: VI_COPY,
+  id: ID_COPY,
+  th: TH_COPY,
   es: ES_COPY,
   hi: HI_COPY,
   ar: AR_COPY,

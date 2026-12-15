@@ -443,10 +443,94 @@ const ES_ROI: RoiUiCopy = {
   homeCardCta: 'Comparar PC vs Nube',
 };
 
+const ZH_CN_ROI: RoiUiCopy = {
+  ...EN_ROI,
+  navLabel: '硬件 vs 订阅',
+  metaTitle: 'Mac mini · MacBook · DGX Spark 买硬件还是付云端订阅？实测水平与回本计算器',
+  metaDescription:
+    '对比 Mac mini M4、MacBook Pro、Mac Studio M5 Max 与 NVIDIA DGX Spark 本地 AI 真实智商水平（Reddit 玩家口碑汇总）及购机+电费 vs 云端月付订阅回本周期。',
+  badge: 'Mac mini · MacBook · DGX Spark vs 云端订阅',
+  heroTitle: '买本地 AI 硬件还是按月付费云端？一算便知',
+  heroSubtitle:
+    '先看 Reddit 玩家实测：Mac mini、MacBook 与 DGX Spark 跑本地模型相当于云端什么水准，再用下方计算器对比购机成本、电费与云端订阅费。',
+  homeCardBadge: 'MAC MINI · MACBOOK · DGX SPARK',
+  homeCardTitle: 'Mac mini · DGX Spark 到底能跑多强？购机+电费 vs 云端订阅对比',
+  homeCardSubtitle:
+    '汇总社区实测的本地 vs 云端差距，并用本地货币一键算清硬件+电费与月付订阅的回本周期。',
+  homeCardCta: '对比硬件 vs 订阅',
+};
+
+const ZH_TW_ROI: RoiUiCopy = {
+  ...EN_ROI,
+  navLabel: '買機 vs 訂閱',
+  metaTitle: 'Mac mini · MacBook · DGX Spark 買硬體還是付雲端月費？實測水準與回本試算',
+  metaDescription:
+    '整理 Mac mini M4、MacBook Pro、Mac Studio M5 Max 與 NVIDIA DGX Spark 跑本地 AI 的真實體感水準，並試算主機價格＋電費 vs 雲端月租費。',
+  badge: 'Mac mini · MacBook · DGX Spark vs 雲端月費',
+  heroTitle: '買本地 AI 主機 vs 付雲端月費，哪個划算？',
+  heroSubtitle:
+    '先看 Reddit 實測整理：Mac mini、MacBook 與 DGX Spark 跑本地 AI 大約相當於雲端什麼等級，再比較主機費用、電費與雲端月租回本年數。',
+  homeCardBadge: 'MAC MINI · MACBOOK · DGX SPARK',
+  homeCardTitle: 'Mac mini・DGX Spark 跑得動多強的 AI？主機＋電費 vs 雲端訂閱比較',
+  homeCardSubtitle:
+    '彙整實測心得比較本地與雲端體感差距，並支援新台幣 NT$ 換算主機與電費回本週期。',
+  homeCardCta: '比較買機 vs 訂閱',
+};
+
+const VI_ROI: RoiUiCopy = {
+  ...EN_ROI,
+  navLabel: 'Mua máy vs Cloud',
+  metaTitle: 'Mac mini, MacBook & DGX Spark vs Gói Cloud AI — Tính chi phí & Hoàn vốn',
+  badge: 'Mac mini · MacBook · DGX Spark vs Cloud AI',
+  heroTitle: 'Mua máy chạy Local AI hay trả phí Cloud AI hàng tháng?',
+  heroSubtitle:
+    'Xem mức độ thông minh thực tế của Local AI trên Mac mini, MacBook, DGX Spark so với ChatGPT/Claude theo cộng đồng Reddit, kèm máy tính giá máy + tiền điện theo VNĐ/USD.',
+  homeCardBadge: 'MAC MINI · MACBOOK · DGX SPARK',
+  homeCardTitle: 'Mac mini & DGX Spark chạy AI mạnh cỡ nào? So sánh giá máy + điện vs Cloud',
+  homeCardSubtitle:
+    'Tổng hợp đánh giá thực tế từ Reddit cùng công cụ tính tiền máy, tiền điện và thời gian hoàn vốn so với gói Cloud AI.',
+  homeCardCta: 'So sánh Mua máy vs Cloud',
+};
+
+const ID_ROI: RoiUiCopy = {
+  ...EN_ROI,
+  navLabel: 'PC vs Cloud',
+  metaTitle: 'Mac mini, MacBook & DGX Spark vs Langganan Cloud AI — Hitung Biaya & Balik Modal',
+  badge: 'Mac mini · MacBook · DGX Spark vs Cloud AI',
+  heroTitle: 'Beli Hardware AI Lokal atau Langganan Cloud AI Bulanan?',
+  heroSubtitle:
+    'Lihat perbandingan nyata kualitas AI lokal di Mac mini, MacBook & DGX Spark vs ChatGPT/Claude dari pengguna Reddit, lengkap dengan kalkulator harga + listrik dalam Rupiah/USD.',
+  homeCardBadge: 'MAC MINI · MACBOOK · DGX SPARK',
+  homeCardTitle: 'Seberapa Kuat Mac mini & DGX Spark untuk AI? Biaya + Listrik vs Cloud',
+  homeCardSubtitle:
+    'Rangkuman ulasan nyata Reddit dan kalkulator biaya perangkat, listrik, serta titik impas dibanding langganan Cloud AI.',
+  homeCardCta: 'Bandingkan PC vs Cloud',
+};
+
+const TH_ROI: RoiUiCopy = {
+  ...EN_ROI,
+  navLabel: 'ซื้อเครื่อง vs คลาวด์',
+  metaTitle: 'Mac mini, MacBook และ DGX Spark เทียบค่าสมัคร Cloud AI — คำนวณคุ้มทุน',
+  badge: 'Mac mini · MacBook · DGX Spark vs Cloud AI',
+  heroTitle: 'ซื้อเครื่องรัน Local AI เอง หรือจ่ายรายเดือน Cloud AI คุ้มกว่า?',
+  heroSubtitle:
+    'ดูระดับความฉลาดจริงของ Local AI บน Mac mini, MacBook และ DGX Spark เทียบกับ ChatGPT/Claude จากผู้ใช้จริง พร้อมเครื่องคำนวณค่าเครื่อง + ค่าไฟเป็นเงินบาท/ดอลลาร์',
+  homeCardBadge: 'MAC MINI · MACBOOK · DGX SPARK',
+  homeCardTitle: 'Mac mini และ DGX Spark รัน AI ได้แค่ไหน? เทียบค่าเครื่อง+ค่าไฟ vs คลาวด์',
+  homeCardSubtitle:
+    'สรุปรีวิวผู้ใช้จริงจาก Reddit พร้อมเครื่องคำนวณราคา ค่าไฟ และจุดคุ้มทุนเทียบค่าสมาชิกรายเดือน',
+  homeCardCta: 'เทียบซื้อเครื่อง vs คลาวด์',
+};
+
 const ROI_COPY_MAP: Partial<Record<Locale, RoiUiCopy>> = {
   en: EN_ROI,
   ko: KO_ROI,
   ja: JA_ROI,
+  'zh-cn': ZH_CN_ROI,
+  'zh-tw': ZH_TW_ROI,
+  vi: VI_ROI,
+  id: ID_ROI,
+  th: TH_ROI,
   es: ES_ROI,
 };
 

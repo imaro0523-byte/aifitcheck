@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "siteTitle": "AISpecLab — PC, Mac hay điện thoại của bạn chạy được AI cục bộ nào?",
+    "siteDescription": "Kiểm tra phần cứng 100% ngay trên trình duyệt không gửi dữ liệu lên máy chủ: xem độ tương thích Llama, Qwen, DeepSeek, FLUX, Whisper, liên kết tải chính thức chống lừa đảo và combo Cloud AI miễn phí.",
+    "cloudAiTitle": "Hướng dẫn Cloud AI — Combo miễn phí 0đ, gói Pro $20 & Tắt huấn luyện dữ liệu",
+    "cloudAiDescription": "So sánh combo Cloud AI miễn phí 100% (Gemini Free, Gemini Notebook, ChatGPT Search, Claude), gói Pro $20/tháng, bảng so sánh Local vs Cloud và cách tắt thu thập dữ liệu trong 10 giây.",
+    "guidesTitle": "Hướng dẫn chuyên sâu Local AI — Chọn VRAM, LM Studio vs Ollama & Bảo mật",
+    "guidesDescription": "Cẩm nang kỹ thuật thực tế để chạy Local AI an toàn: tính toán VRAM/RAM, so sánh LM Studio và Ollama, tránh quảng cáo mã độc giả mạo và quy trình làm việc bảo mật.",
+    "aboutTitle": "Giới thiệu AISpecLab — Phương pháp tính điểm & Nguồn chuẩn mực",
+    "aboutDescription": "Tìm hiểu cách AISpecLab tính phần dư VRAM an toàn, tốc độ tok/s và mức trí tuệ tương đương Cloud AI dựa trên Hugging Face, LMArena, LiveBench và OpenRouter.",
+    "privacyTitle": "Chính sách quyền riêng tư — Cam kết quét 100% cục bộ trên trình duyệt",
+    "privacyDescription": "Mọi thao tác kiểm tra WebGPU, WebGL2 và phân tích cấu hình trên AISpecLab đều chạy hoàn toàn trong trình duyệt của bạn, không tải dữ liệu lên máy chủ.",
+    "disclaimerTitle": "Tuyên bố miễn trừ — Ước tính phần cứng & Liên kết chính thức",
+    "disclaimerDescription": "Thông tin quan trọng về ước tính tốc độ AI cục bộ, giấy phép mã nguồn mở và liên kết tải từ bên thứ ba.",
+    "contactTitle": "Liên hệ & Báo cáo liên kết lừa đảo",
+    "contactDescription": "Báo cáo liên kết chính thức bị lỗi, quảng cáo mã độc AI giả mạo hoặc đề xuất thêm GPU, Mac và mô hình mới."
+  },
+  "nav": {
+    "home": "Kiểm tra AI",
+    "cloudAi": "Cloud AI miễn phí",
+    "guides": "Hướng dẫn",
+    "about": "Giới thiệu",
+    "privacy": "Quyền riêng tư",
+    "disclaimer": "Miễn trừ",
+    "contact": "Liên hệ",
+    "darkMode": "Chế độ tối",
+    "lightMode": "Chế độ sáng",
+    "language": "Ngôn ngữ",
+    "openMenu": "Mở menu",
+    "closeMenu": "Đóng menu"
+  },
+  "langBanner": {
+    "suggestion": "Bạn có muốn xem AISpecLab bằng Tiếng Việt theo khu vực của mình không?",
+    "switchButton": "Chuyển sang Tiếng Việt",
+    "dismissButton": "Đóng"
+  },
+  "hero": {
+    "privacyBadge": "Quét 100% trên trình duyệt · Không gửi lên máy chủ",
+    "title": "Thiết bị của bạn thực sự chạy mượt mô hình AI cục bộ nào?",
+    "subtitle": "Chẩn đoán WebGPU tức thì ngay trên máy với mức dự phòng bộ nhớ hệ điều hành thực tế, quy đổi tương đương Cloud AI và liên kết tải chính thức chống lừa đảo.",
+    "scanButton": "Quét phần cứng miễn phí ngay",
+    "scanningStatus": "Đang chạy kiểm tra WebGPU cục bộ trong 2 giây…",
+    "reScanButton": "Quét lại"
+  },
+  "scanner": {
+    "scoreLabel": "Điểm AI cục bộ",
+    "gradeLabel": "Xếp hạng",
+    "detectedGpu": "Phần cứng phát hiện",
+    "vramLabel": "VRAM rời",
+    "unifiedMemoryLabel": "Bộ nhớ hợp nhất / RAM máy",
+    "ramLabel": "RAM hệ thống",
+    "usableMemoryLabel": "Bộ nhớ AI khả dụng an toàn",
+    "cpuLabel": "Luồng CPU",
+    "multiGpuLabel": "Số lượng GPU",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU tự đánh thức GPU hiệu năng cao",
+      "webgpu-low-power": "WebGPU chuẩn trình duyệt",
+      "webgl2-fallback": "Chế độ tương thích WebGL2",
+      "deep-scan-paste": "Đã xác minh qua lệnh đọc an toàn",
+      "manual-selection": "Chọn thủ công theo tên thiết bị",
+      "url-query": "Cấu hình từ liên kết chia sẻ"
+    },
+    "webglFallbackNote": "Trình duyệt đang dùng chế độ WebGL2 — thông số được ước tính cục bộ không lỗi. Bạn có thể chọn đúng GPU hoặc điện thoại bên dưới bất cứ lúc nào.",
+    "benchmarkCompleteNote": "Đã hoàn tất bài đo nhanh WebGPU 2 giây ngay trong trình duyệt của bạn.",
+    "manualOverrideNote": "Đang mô phỏng theo thiết bị đã chọn — mọi phép tính chạy 100% cục bộ."
+  },
+  "dualGpuAlert": {
+    "title": "Laptop có card RTX rời nhưng không hiện? Cảnh báo tiết kiệm pin trình duyệt",
+    "body": "Trình duyệt Windows thường ẩn GPU rời RTX/Radeon sau card tích hợp (Intel UHD / Iris Xe / AMD Radeon) để tiết kiệm pin. Mở khóa điểm AI thực bằng Cách A hoặc Cách B bên dưới.",
+    "optionAButton": "Cách A: Chọn thủ công GPU của tôi (1 cú nhấp)",
+    "optionBButton": "Cách B: Quét sâu an toàn không cần cài phần mềm",
+    "b1Title": "B-1 · Xem nhanh 3 bước trong Task Manager (Không cần lệnh)",
+    "b1Steps": [
+      "Nhấn Ctrl + Shift + Esc trên Windows để mở Task Manager.",
+      "Chọn thẻ Performance (biểu tượng đồ thị) ở cột bên trái.",
+      "Xem mục GPU 1 (VD: NVIDIA RTX 4060) và Dedicated GPU Memory, sau đó chọn trong Cách A."
+    ],
+    "b2Title": "B-2 · Lệnh kiểm tra chỉ đọc minh bạch (An toàn chống ClickFix)",
+    "b2Subtitle": "100% chỉ đọc thông số máy và chép vào clipboard — không tải tệp, không curl/iwr/iex, không Base64. Đọc đúng VRAM > 4GB qua nvidia-smi và Registry 64-bit.",
+    "b2SafetyBadge": "Chống ClickFix · Chỉ đọc · 0 kết nối mạng",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS Terminal",
+    "copyCommand": "Sao chép lệnh chỉ đọc",
+    "copied": "Đã sao chép!",
+    "pasteLabel": "Dán kết quả vừa sao chép vào đây (Phân tích 100% cục bộ)",
+    "pastePlaceholder": "Ví dụ:\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "Phân tích & Áp dụng cấu hình thật",
+    "parseSuccess": "Đã áp dụng cấu hình phần cứng thật cục bộ! GPU, VRAM và RAM đã cập nhật.",
+    "parseError": "Không nhận diện được GPU hoặc dung lượng bộ nhớ. Hãy dán toàn bộ kết quả lệnh hoặc nhập VD: 'RTX 4060 8GB 16GB RAM'."
+  },
+  "devicePicker": {
+    "title": "Hoặc tìm thiết bị theo tên thương mại",
+    "searchPlaceholder": "Thử \"RTX 4060\", \"MacBook Air M4\", \"iPhone 16 Pro\", \"Galaxy S25\"…",
+    "quickPopularLabel": "Thiết bị phổ biến:",
+    "allCategories": "Tất cả",
+    "categoryLabels": {
+      "desktop-gpu": "GPU máy bàn",
+      "laptop-gpu": "GPU laptop",
+      "apple-silicon": "Apple Mac",
+      "integrated-gpu": "Card tích hợp",
+      "smartphone": "Điện thoại"
+    },
+    "noResults": "Không tìm thấy thiết bị phù hợp. Thử tìm theo mã GPU (VD: RTX 4060) hoặc tên điện thoại.",
+    "customRamLabel": "RAM hệ thống (GB)",
+    "multiGpuHint": "Gộp nhiều GPU máy bàn (1x / 2x / 4x)"
+  },
+  "share": {
+    "copyLink": "Sao chép liên kết",
+    "linkCopied": "Đã chép liên kết!",
+    "downloadCard": "Tải thẻ cấu hình PNG",
+    "generatingCard": "Đang tạo ảnh PNG…",
+    "cardDownloaded": "Đã lưu ảnh PNG!"
+  },
+  "hybridReport": {
+    "sectionTitle": "Gợi ý kết hợp Local AI + Cloud AI thực tế",
+    "lowSpecTitle": "Tiết kiệm thời gian: Kết hợp AI nhẹ ngoại tuyến với Combo Cloud AI miễn phí 100%",
+    "lowSpecBody": "Thiết bị của bạn nên giữ nhẹ — chỉ chạy mô hình 1B–3B ngoại tuyến cho ghi chú nhanh, còn việc chính hãy dùng Combo Cloud AI miễn phí 0đ/tháng (Gemini Free + Gemini Notebook + ChatGPT Search + Claude) để có sức mạnh cao nhất.",
+    "lowSpecCta": "Mở Combo Cloud AI miễn phí 100% →",
+    "midSpecTitle": "Điểm ngọt cân bằng — Chạy mượt Local AI 7B–14B + Dự phòng Cloud miễn phí",
+    "midSpecBody": "Phần cứng của bạn chạy mượt các mô hình 7B–14B hoàn toàn ngoại tuyến cho tài liệu riêng tư, trò chuyện và lập trình, đồng thời dùng Cloud AI miễn phí khi cần tìm kiếm web thời gian thực.",
+    "highSpecTitle": "Trạm AI cục bộ mạnh mẽ — Tiết kiệm đến $20/tháng (~500k₫) phí đăng ký!",
+    "highSpecBody": "Máy của bạn chạy mượt mô hình suy luận, lập trình 14B–32B+ và tạo ảnh FLUX hoàn toàn ngoại tuyến. Giữ dữ liệu nhạy cảm 100% trên máy và chỉ dùng Cloud khi cần tra cứu trực tuyến.",
+    "savingsBadge": "Ước tính tiết kiệm phí",
+    "usableMemoryNote": "Đã tính mức dự phòng hệ điều hành chặt chẽ (VRAM rời − 1GB · Apple Silicon 70% · Điện thoại 60%).",
+    "cloudEquivExplainer": "Mỗi mô hình đều hiển thị mức trí tuệ tương đương Cloud AI để bạn biết rõ chất lượng trước khi tải.",
+    "runnableSummary": "mô hình chạy được trên phần cứng của bạn"
+  },
+  "tabs": {
+    "chat": "Chat & Tài liệu",
+    "coding": "Lập trình",
+    "image": "Tạo ảnh",
+    "voiceVideo": "Giọng nói & Video",
+    "mobile": "App AI điện thoại",
+    "mobileAutoPinnedBadge": "Ghim cho di động"
+  },
+  "modelCard": {
+    "statusOptimal": "Tối ưu",
+    "statusRunnable": "Chạy tốt",
+    "statusPartialOffload": "Chia tải GPU+RAM · Chậm hơn",
+    "statusTooHeavy": "Quá nặng",
+    "speedLightning": "Siêu nhanh",
+    "speedSmooth": "Mượt mà",
+    "speedUsable": "Dùng được",
+    "speedTooSlow": "Quá chậm",
+    "diskLabel": "Dung lượng",
+    "downloadTimeLabel": "Tải 100Mbps",
+    "minUnit": "phút",
+    "quantLabel": "Lượng tử",
+    "shortChatOk": "Chat ngắn chạy gọn gàng",
+    "longPdfWarning": "PDF dài (32K+) có thể chậm — hãy giảm độ dài ngữ cảnh",
+    "powerAdapterTip": "Mẹo laptop: Cắm sạc để GPU chạy hết công suất",
+    "closeAppsTip": "Mẹo điện thoại: Đóng ứng dụng chạy nền để tránh bị tràn RAM",
+    "amdIntelWindowsTip": "Lưu ý Windows AMD/Intel: Chat rất tốt qua LM Studio (Vulkan); Tạo ảnh/Video nên dùng Cloud AI.",
+    "koreanFluentBadge": "Giỏi tiếng Hàn",
+    "cloudEquivPrefix": "Trí tuệ",
+    "installButton": "Cài chính thức an toàn",
+    "detailsLink": "Chi tiết",
+    "memoryReqLabel": "Bộ nhớ an toàn"
+  },
+  "installModal": {
+    "titlePrefix": "Khiên cài đặt chính thức an toàn",
+    "scamBannerTitle": "Cảnh báo chống lừa đảo: Tránh quảng cáo Google giả mạo & App ăn theo",
+    "scamBannerBody": "Kẻ xấu thường mua quảng cáo tìm kiếm giả mạo LM Studio, Ollama và ứng dụng AI ngoại tuyến để phát tán mã độc. Luôn tải từ tên miền chính thức đã xác minh bên dưới.",
+    "verifiedSafeBadge": "Nguồn chính thức đã xác minh",
+    "lastVerifiedLabel": "Kiểm tra lần cuối",
+    "guiTabLabel": "Giao diện dễ dùng (GUI)",
+    "cliTabLabel": "1-Click CLI (Ollama)",
+    "mobileTabLabel": "Kho ứng dụng chính thức",
+    "copyCommand": "Chép lệnh",
+    "copied": "Đã chép!",
+    "openOfficialLink": "Mở trang tải chính thức",
+    "troubleshootTitle": "3 mẹo xử lý nhanh lỗi thường gặp",
+    "troubleshootItems": [
+      {
+        "q": "macOS báo 'Không thể mở ứng dụng vì không xác minh được nhà phát triển'",
+        "a": "Vào System Settings → Privacy & Security, cuộn xuống dưới cùng và bấm 'Open Anyway' cho ứng dụng tải đúng từ liên kết chính thức ở trên."
+      },
+      {
+        "q": "GPU trên Windows vẫn ở 0% hoặc phản hồi cực chậm",
+        "a": "Cập nhật driver NVIDIA mới nhất, cắm sạc laptop và bật GPU Offload lên mức tối đa trong LM Studio."
+      },
+      {
+        "q": "Ứng dụng trên iPhone / Android tự thoát khi nạp mô hình (OOM)",
+        "a": "Đóng các ứng dụng nền nặng (trình duyệt, game) và chọn mô hình Q4_K_M nhỏ hơn (1.5B–3B) trong phạm vi 60% RAM điện thoại."
+      }
+    ],
+    "reportButton": "Báo link lỗi / quảng cáo lừa đảo",
+    "reportPanelTitle": "Báo cáo liên kết hỏng hoặc quảng cáo giả (Không lưu dấu vết)",
+    "reportPlaceholder": "Mô tả URL bị lỗi hoặc tên miền quảng cáo đáng ngờ bạn gặp…",
+    "reportGitHubButton": "Mở biểu mẫu GitHub điền sẵn",
+    "reportCopyButton": "Sao chép nội dung báo cáo",
+    "reportCopied": "Đã sao chép!",
+    "close": "Đóng"
+  },
+  "cloudAiPage": {
+    "badge": "Không giới hạn phần cứng · Chỉ liên kết chính thức",
+    "heroTitle": "Hướng dẫn Cloud AI theo nhu cầu & Tắt huấn luyện dữ liệu trong 10 giây",
+    "heroSubtitle": "Dù dùng laptop cũ hay máy trạm RTX, hãy phối hợp đúng công cụ Cloud AI miễn phí & gói $20/tháng mà không để dữ liệu cá nhân bị dùng huấn luyện mô hình công khai.",
+    "freeComboTitle": "Combo Vàng Cloud AI Miễn Phí 100%",
+    "freeComboSubtitle": "Không cần thẻ tín dụng — kết hợp các công cụ chính thức miễn phí này cho chat, viết lách, tìm kiếm thời gian thực và học từ 50 tệp PDF.",
+    "pro20Title": "So sánh gói Pro $20/tháng",
+    "pro20Subtitle": "Nếu chỉ trả tiền cho 1 gói duy nhất, hãy chọn đúng theo công việc chính hằng ngày của bạn.",
+    "perMonth": "/tháng",
+    "freeForever": "Cốt lõi miễn phí 100%",
+    "matrixTitle": "Bảng so sánh Local AI vs Cloud AI",
+    "matrixColCriterion": "Tiêu chí",
+    "matrixColLocal": "Local AI (Trên máy của bạn)",
+    "matrixColCloud": "Cloud AI (Web / App)",
+    "optOutTitle": "Hướng dẫn 10 giây 'Tắt huấn luyện AI (Opt-Out)'",
+    "optOutSubtitle": "Trước khi dán tài liệu công việc vào AI đám mây, hãy tắt đúng các công tắc quyền riêng tư này.",
+    "optOutPathLabel": "Đường dẫn cài đặt chính xác",
+    "optOutPrivacyLink": "Chính sách quyền riêng tư chính thức",
+    "officialWebButton": "Trang Web chính thức",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "Đã xác minh"
+  },
+  "seoHome": {
+    "guideTitle": "Cách đánh giá tương thích phần cứng Local AI sát thực tế",
+    "guideSections": [
+      {
+        "heading": "Vì sao nhìn VRAM trên giấy dễ khiến người mới chọn sai",
+        "body": "Hệ điều hành, màn hình và trình duyệt luôn chiếm sẵn bộ nhớ trước khi tải mô hình AI. AISpecLab áp dụng mức dự phòng nghiêm ngặt — trừ 1.0 GB cho VRAM rời, giới hạn 70% bộ nhớ hợp nhất Apple Silicon và 60% RAM điện thoại — giúp mô hình chạy ổn định không văng ứng dụng."
+      },
+      {
+        "heading": "Giải thích cơ chế chia tải GPU + RAM (Partial Offload)",
+        "body": "Khi mô hình Q4_K_M chỉ vượt VRAM tối đa 40% và máy có nhiều RAM hệ thống, llama.cpp, LM Studio và Ollama có thể chuyển phần lớp còn lại sang RAM. Chúng tôi gắn nhãn rõ 'Chia tải GPU+RAM · Chậm hơn' thay vì chặn hoàn toàn."
+      },
+      {
+        "heading": "Tự bảo vệ trước quảng cáo AI giả mạo & App lừa đảo",
+        "body": "Kẻ tấn công thường giả mạo LM Studio, Ollama trên quảng cáo tìm kiếm và tung app thu phí cắt cổ trên điện thoại. Mọi liên kết trên AISpecLab đều được kiểm tra định kỳ tới tên miền và kho ứng dụng chính thức."
+      }
+    ],
+    "faqTitle": "Câu hỏi thường gặp (FAQ)",
+    "faqs": [
+      {
+        "q": "AISpecLab có gửi thông số phần cứng của tôi lên máy chủ không?",
+        "a": "Không bao giờ. AISpecLab là trang web tĩnh 100%. Mọi thao tác quét WebGPU, WebGL2, phân tích lệnh và xuất ảnh PNG đều chạy thuần trong bộ nhớ trình duyệt."
+      },
+      {
+        "q": "Tại sao laptop gaming lại hiện Intel UHD hoặc AMD Radeon thay vì NVIDIA RTX?",
+        "a": "Chế độ tiết kiệm pin Windows tự điều hướng trình duyệt dùng card tích hợp. Hãy bấm 'Cách B: Quét sâu an toàn' ở khung màu vàng để xem Task Manager hoặc dán kết quả lệnh chỉ đọc."
+      },
+      {
+        "q": "Vì sao AISpecLab khuyên dùng mức lượng tử Q4_K_M làm chuẩn tối thiểu?",
+        "a": "Các bản nén 2-bit hay 3-bit nhẹ hơn nhưng dễ bịa thông tin và viết sai mã. Q4_K_M giữ lại ~97%+ trí tuệ gốc FP16 trong khi giảm gần một nửa dung lượng bộ nhớ."
+      },
+      {
+        "q": "Có chạy được Local AI ngoại tuyến trên iPhone hoặc điện thoại Android không?",
+        "a": "Có! Điện thoại RAM 8GB–16GB hiện nay chạy tốt mô hình 1.5B–3.8B ngoại tuyến qua PocketPal AI, MLC Chat hoặc Draw Things. Nhớ đóng app nền trước khi chạy."
+      },
+      {
+        "q": "Nếu máy tính tôi dưới 40 điểm thì sao?",
+        "a": "Bạn không cần vội mua GPU đắt tiền. Hãy mở trang Cloud AI miễn phí để dùng Combo Vàng 0đ/tháng kèm hướng dẫn bảo mật quyền riêng tư trong 10 giây."
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "Kiểm tra AI",
+    "specsTitle": "Thông số AI phần cứng",
+    "architectureTipTitle": "Mẹo tối ưu kiến trúc & trình chạy",
+    "highlightsTitle": "Đánh giá thực tế cho Local AI",
+    "compatibleModelsTitle": "Mô hình Local AI khuyên dùng cho thiết bị này",
+    "checkYourDeviceCta": "Mở bảng kiểm tra tương tác với thiết bị này",
+    "runnableModelsCount": "Mô hình chạy được"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "Kiểm tra AI",
+    "requirementsTitle": "Yêu cầu phần cứng & Hiệu năng",
+    "bestForTitle": "Phù hợp nhất cho",
+    "limitationsTitle": "Hạn chế thực tế",
+    "installSectionTitle": "Hướng dẫn cài đặt chính thức an toàn",
+    "compatibleDevicesTitle": "Thiết bị phổ biến chạy mượt mô hình này",
+    "testMyDeviceCta": "Thử kiểm tra máy của tôi với mô hình này"
+  },
+  "trustPages": {
+    "about": {
+      "title": "Giới thiệu AISpecLab & Phương pháp đánh giá",
+      "subtitle": "Công thức kỹ thuật minh bạch giúp người dùng tránh tải nhầm tệp nặng, tránh quảng cáo mã độc và tiết kiệm chi phí thuê bao.",
+      "sections": [
+        {
+          "heading": "Sứ mệnh của chúng tôi",
+          "paragraphs": [
+            "AI mã nguồn mở phát triển rất nhanh, nhưng người dùng PC, Mac và điện thoại phổ thông vẫn dễ bối rối trước VRAM, GGUF, CUDA/Metal và các trang tải giả mạo.",
+            "AISpecLab cung cấp công cụ chẩn đoán 100% riêng tư ngay trên trình duyệt kèm biên an toàn bộ nhớ thực tế và giải pháp Cloud AI miễn phí cho máy cấu hình thấp."
+          ]
+        },
+        {
+          "heading": "Cách tính tốc độ & Bộ nhớ an toàn",
+          "paragraphs": [
+            "Tốc độ sinh chữ của LLM phụ thuộc chủ yếu vào băng thông bộ nhớ (GB/s) chia cho kích thước trọng số đã lượng tử, có điều chỉnh cho Multi-GPU và chia tải RAM.",
+            "Mọi gợi ý đều trừ sẵn phần dự phòng hệ điều hành: 1.0 GB cho GPU rời, 30% cho Apple Silicon và 40% cho điện thoại."
+          ]
+        }
+      ],
+      "sourcesTitle": "Nguồn dữ liệu & Bảng xếp hạng uy tín",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "Trọng số chính thức, số tham số, kích thước lượng tử và giấy phép", "url": "https://huggingface.co" },
+        { "name": "LMArena (Chatbot Arena)", "role": "Bảng xếp hạng Elo do người dùng đánh giá để quy đổi tương đương Cloud AI", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "Bài đánh giá suy luận, lập trình và toán học chống rò rỉ dữ liệu", "url": "https://livebench.ai" },
+        { "name": "OpenRouter Public Catalog", "role": "Chuẩn so sánh ngữ cảnh và chi phí các mô hình Cloud AI", "url": "https://openrouter.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "Chính sách quyền riêng tư — Quét 100% cục bộ",
+      "subtitle": "Tên GPU, dung lượng RAM, kết quả kiểm tra và ảnh thẻ cấu hình không bao giờ rời khỏi máy bạn.",
+      "sections": [
+        {
+          "heading": "Kiến trúc tĩnh không thu thập phần cứng",
+          "paragraphs": [
+            "AISpecLab vận hành như một trang web tĩnh 100% trên Cloudflare Pages, không có API máy chủ và không lưu cơ sở dữ liệu thiết bị.",
+            "Tùy chọn giao diện sáng/tối và ngôn ngữ chỉ lưu cục bộ trong localStorage trình duyệt của bạn."
+          ]
+        },
+        {
+          "heading": "Cam kết chống ClickFix",
+          "paragraphs": [
+            "Các lệnh kiểm tra tùy chọn cho Windows PowerShell và macOS Terminal đều ngắn gọn, rõ ràng, 100% chỉ đọc và chỉ sao chép vào clipboard cục bộ."
+          ]
+        },
+        {
+          "heading": "Quảng cáo & Liên kết bên thứ ba",
+          "paragraphs": [
+            "Để duy trì dịch vụ miễn phí, trang có thể hiển thị khung quảng cáo chiều cao cố định; các liên kết tải chính thức dẫn thẳng đến trang của nhà phát triển."
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "Tuyên bố miễn trừ & Lưu ý an toàn",
+      "subtitle": "Thông tin quan trọng về ước tính tốc độ, chuẩn đo phần cứng và phần mềm bên thứ ba.",
+      "sections": [
+        {
+          "heading": "Ước tính hiệu năng",
+          "paragraphs": [
+            "Tốc độ tok/s, thời gian tạo ảnh và điểm số là ước tính kỹ thuật dựa trên thông số phần cứng. Hiệu năng thực tế phụ thuộc tản nhiệt, công suất sạc, driver và độ dài ngữ cảnh."
+          ]
+        },
+        {
+          "heading": "Nhãn hiệu & Liên kết chính thức",
+          "paragraphs": [
+            "Mọi tên thương hiệu (NVIDIA, Apple, AMD, Intel, Meta, OpenAI, Anthropic, Google, Qwen, DeepSeek, LM Studio, Ollama...) thuộc quyền sở hữu của chủ sở hữu tương ứng.",
+            "Dù chúng tôi kiểm tra định kỳ mọi liên kết chính thức, người dùng vẫn cần xác nhận URL và tuân thủ giấy phép từng mô hình trước khi tải."
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "Liên hệ & Báo cáo chống lừa đảo",
+      "subtitle": "Cùng bảo vệ cộng đồng Local AI bằng cách báo cáo quảng cáo độc hại, liên kết lỗi hoặc đề xuất thiết bị mới.",
+      "sections": [
+        {
+          "heading": "Cách liên hệ (Quy trình tĩnh không theo dõi)",
+          "paragraphs": [
+            "Vì AISpecLab không dùng tài khoản hay biểu mẫu máy chủ, chúng tôi tiếp nhận báo lỗi và góp ý qua biểu mẫu GitHub công khai ngay bên dưới.",
+            "Hãy ghi rõ tên thiết bị/mô hình, đường dẫn lỗi hoặc đáng ngờ để chúng tôi kiểm chứng và cập nhật nhanh nhất."
+          ]
+        }
+      ],
+      "reportCtaLabel": "Gửi báo cáo hoặc đề xuất trên GitHub"
+    }
+  },
+  "specCard": {
+    "title": "Phiếu Đánh Giá Phần Cứng Local AI",
+    "scoreLabel": "ĐIỂM LOCAL AI",
+    "gradeLabel": "HẠNG",
+    "vramRamLabel": "BỘ NHỚ",
+    "topMatchLabel": "LOCAL AI PHÙ HỢP NHẤT",
+    "privacyBadge": "Quét 100% trên trình duyệt",
+    "watermarkPrefix": "Kiểm tra miễn phí tại"
+  },
+  "footer": {
+    "tagline": "Nền tảng kiểm tra tương thích Local AI & Cloud AI ưu tiên quyền riêng tư kèm liên kết tải chính thức chống lừa đảo.",
+    "privacyNote": "Quét 100% cục bộ · 0 dữ liệu gửi lên máy chủ",
+    "productTitle": "Công cụ",
+    "trustTitle": "Minh bạch & Pháp lý",
+    "languagesTitle": "Ngôn ngữ",
+    "copyright": "© 2026 AISpecLab. Mọi phép kiểm tra phần cứng đều chạy 100% ngay trong trình duyệt của bạn."
+  },
+  "guidesPage": {
+    "badge": "Hướng dẫn kỹ thuật gốc · Cập nhật 2026",
+    "heroTitle": "Cẩm nang chuyên sâu Local AI & Phần cứng",
+    "heroSubtitle": "Hướng dẫn dễ hiểu về chọn GPU/RAM, cài đặt công cụ chính thức, phòng tránh mã độc và tối ưu chi phí AI.",
+    "readTimeSuffix": "phút đọc",
+    "updatedLabel": "Cập nhật",
+    "keyTakeawaysTitle": "Điểm chính cần nhớ",
+    "readGuideCta": "Đọc hướng dẫn đầy đủ",
+    "backToGuides": "Quay lại danh sách",
+    "tryScannerCta": "Quét máy của tôi miễn phí"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Không tìm thấy trang",
+    "description": "Trang thiết bị hoặc mô hình bạn tìm không tồn tại. Hãy chọn ngôn ngữ bên dưới để quay về trang chủ.",
+    "chooseLanguage": "Chọn ngôn ngữ"
+  }
+}

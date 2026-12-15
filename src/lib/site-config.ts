@@ -44,6 +44,11 @@ export const SUPPORTED_LOCALES: readonly Locale[] = [
   'en',
   'ko',
   'ja',
+  'zh-cn',
+  'zh-tw',
+  'vi',
+  'id',
+  'th',
   'es',
   'hi',
   'ar',
@@ -66,9 +71,14 @@ export const LOCALE_META: Record<
     regionHint: string;
   }
 > = {
-  en: { label: 'English', nativeLabel: 'English', htmlLang: 'en', ogLocale: 'en_US', dir: 'ltr', regionHint: 'Global' },
+  en: { label: 'English', nativeLabel: 'English', htmlLang: 'en', ogLocale: 'en_US', dir: 'ltr', regionHint: 'Global / SG / PH' },
   ko: { label: 'Korean', nativeLabel: '한국어', htmlLang: 'ko', ogLocale: 'ko_KR', dir: 'ltr', regionHint: 'KR' },
   ja: { label: 'Japanese', nativeLabel: '日本語', htmlLang: 'ja', ogLocale: 'ja_JP', dir: 'ltr', regionHint: 'JP' },
+  'zh-cn': { label: 'Simplified Chinese', nativeLabel: '简体中文', htmlLang: 'zh-CN', ogLocale: 'zh_CN', dir: 'ltr', regionHint: 'CN / SG' },
+  'zh-tw': { label: 'Traditional Chinese', nativeLabel: '繁體中文', htmlLang: 'zh-TW', ogLocale: 'zh_TW', dir: 'ltr', regionHint: 'TW / HK' },
+  vi: { label: 'Vietnamese', nativeLabel: 'Tiếng Việt', htmlLang: 'vi', ogLocale: 'vi_VN', dir: 'ltr', regionHint: 'VN' },
+  id: { label: 'Indonesian', nativeLabel: 'Bahasa Indonesia', htmlLang: 'id', ogLocale: 'id_ID', dir: 'ltr', regionHint: 'ID / MY' },
+  th: { label: 'Thai', nativeLabel: 'ภาษาไทย', htmlLang: 'th', ogLocale: 'th_TH', dir: 'ltr', regionHint: 'TH' },
   es: { label: 'Spanish', nativeLabel: 'Español', htmlLang: 'es', ogLocale: 'es_ES', dir: 'ltr', regionHint: 'ES / LATAM' },
   hi: { label: 'Hindi', nativeLabel: 'हिन्दी', htmlLang: 'hi', ogLocale: 'hi_IN', dir: 'ltr', regionHint: 'IN' },
   ar: { label: 'Arabic', nativeLabel: 'العربية', htmlLang: 'ar', ogLocale: 'ar_SA', dir: 'rtl', regionHint: 'MENA' },
@@ -80,6 +90,14 @@ export const LOCALE_META: Record<
 
 export function isValidLocale(value: string): value is Locale {
   return (SUPPORTED_LOCALES as readonly string[]).includes(value);
+}
+
+const LOCALE_PATH_REGEX = new RegExp(
+  `^\\/(${SUPPORTED_LOCALES.join('|')})(\\/|$)`
+);
+
+export function stripLocalePrefix(pathname: string): string {
+  return pathname.replace(LOCALE_PATH_REGEX, '/');
 }
 
 export function buildCanonicalUrl(path: string): string {

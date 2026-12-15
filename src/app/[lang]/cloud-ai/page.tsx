@@ -21,6 +21,7 @@ import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import { CLOUD_AI_CATALOG } from '@/lib/catalog';
 import { getUiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
 import { AdSlot } from '@/components/AdSlot';
+import { RegionalAccessBanner } from '@/components/RegionalAccessBanner';
 
 export function generateStaticParams() {
   return SUPPORTED_LOCALES.map((lang) => ({ lang }));
@@ -78,6 +79,9 @@ export default async function CloudAiPage({
           {copy.heroSubtitle}
         </p>
       </section>
+
+      {/* Regional Access Helper (China VPN-free Cloud AI & SEA Tips) */}
+      <RegionalAccessBanner locale={lang} context="cloud-ai" />
 
       {/* Section 1: 100% Free Tier Golden Combo */}
       <section className="space-y-6">

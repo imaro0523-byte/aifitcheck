@@ -24,6 +24,31 @@ const LABELS: Partial<
     copy: 'リンクをコピー',
     copied: 'コピー完了!',
   },
+  'zh-cn': {
+    heading: '觉得有用？分享给身边的本地 AI 玩家',
+    copy: '复制链接',
+    copied: '已复制!',
+  },
+  'zh-tw': {
+    heading: '覺得實用嗎？分享給關注本地 AI 的朋友',
+    copy: '複製連結',
+    copied: '已複製!',
+  },
+  vi: {
+    heading: 'Thấy hữu ích? Chia sẻ với cộng đồng của bạn',
+    copy: 'Sao chép liên kết',
+    copied: 'Đã sao chép!',
+  },
+  id: {
+    heading: 'Bermanfaat? Bagikan ke komunitas AI Anda',
+    copy: 'Salin Tautan',
+    copied: 'Tersalin!',
+  },
+  th: {
+    heading: 'เห็นว่ามีประโยชน์ไหม? แชร์ให้เพื่อนสาย AI เลย',
+    copy: 'คัดลอกลิงก์',
+    copied: 'คัดลอกแล้ว!',
+  },
   es: {
     heading: '¿Te resultó útil? Compártelo con tu comunidad',
     copy: 'Copiar enlace',
@@ -49,7 +74,35 @@ export function SocialShareBar({
   const encTitle = encodeURIComponent(title);
   const encTags = encodeURIComponent(hashtags.join(','));
 
+  const regionalLinks =
+    locale === 'zh-cn'
+      ? [
+          {
+            name: '微博 Weibo',
+            href: `https://service.weibo.com/share/share.php?url=${encUrl}&title=${encTitle}`,
+            cls: 'hover:border-rose-500 hover:text-rose-600 dark:hover:text-rose-400',
+          },
+        ]
+      : locale === 'zh-tw' || locale === 'th' || locale === 'ja'
+        ? [
+            {
+              name: 'LINE',
+              href: `https://social-plugins.line.me/lineit/share?url=${encUrl}`,
+              cls: 'hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400',
+            },
+          ]
+        : locale === 'id' || locale === 'vi'
+          ? [
+              {
+                name: 'WhatsApp',
+                href: `https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${url}`)}`,
+                cls: 'hover:border-emerald-500 hover:text-emerald-600 dark:hover:text-emerald-400',
+              },
+            ]
+          : [];
+
   const links = [
+    ...regionalLinks,
     {
       name: 'X (Twitter)',
       href: `https://twitter.com/intent/tweet?text=${encTitle}&url=${encUrl}&hashtags=${encTags}`,

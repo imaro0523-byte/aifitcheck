@@ -194,6 +194,11 @@ const ES_NEWS: NewsUiCopy = {
 };
 
 const EXTRA_NAV_LABELS: Partial<Record<Locale, string>> = {
+  'zh-cn': 'AI 日报',
+  'zh-tw': 'AI 日報',
+  vi: 'Tin tức AI',
+  id: 'Berita AI',
+  th: 'ข่าว AI',
   hi: 'AI न्यूज़',
   ar: 'أخبار AI',
   fr: 'Actu IA',
@@ -202,10 +207,54 @@ const EXTRA_NAV_LABELS: Partial<Record<Locale, string>> = {
   it: 'News IA',
 };
 
+const ZH_CN_NEWS: NewsUiCopy = {
+  ...EN_NEWS,
+  navLabel: 'AI 日报',
+  metaTitle: '每日 AI 简报与玩家实测口碑 — 本地开源与云端大模型',
+  badge: '每日 AI 简报 · 社区实测',
+  heroTitle: '每日 AI 简报与社区真实评价',
+  heroSubtitle: '每日精选开源大模型发布、Reddit r/LocalLLaMA 与 Hacker News 真实反馈，重点拆解对你自己电脑/Mac 的实际影响。',
+  lastSyncedLabel: '最新一期',
+  latestIssueBadge: '最新简报',
+  readTimeSuffix: '分钟阅读',
+  allCategories: '全部',
+  tldrTitle: '今日 3 行速览',
+  readFullIssueCta: '阅读完整简报',
+  backToNewsCta: '返回全部简报',
+  homeStripTitle: 'AI 每日简报',
+  homeStripSubtitle: '每天一分钟看懂最新 AI 动态、玩家真实吐槽与本地电脑实操建议。',
+  viewAllIssuesCta: '查看全部',
+  scannerBannerTitle: '今天的热门新模型，你的电脑跑得动吗？',
+  scannerBannerCta: '3 秒检测我的电脑 →',
+};
+
+const ZH_TW_NEWS: NewsUiCopy = {
+  ...EN_NEWS,
+  navLabel: 'AI 日報',
+  metaTitle: '每日 AI 簡報與社群實測口碑 — 本地開源與雲端模型',
+  badge: '每日 AI 簡報 · 社群實測',
+  heroTitle: '每日 AI 簡報與玩家真實評價',
+  heroSubtitle: '每日精選開源模型發布、Reddit r/LocalLLaMA 與 Hacker News 真實回饋，直接整理對你電腦與 Mac 的實用影響。',
+  lastSyncedLabel: '最新一期',
+  latestIssueBadge: '最新簡報',
+  readTimeSuffix: '分鐘閱讀',
+  allCategories: '全部',
+  tldrTitle: '今日 3 行重點',
+  readFullIssueCta: '閱讀完整簡報',
+  backToNewsCta: '返回全部簡報',
+  homeStripTitle: 'AI 每日簡報',
+  homeStripSubtitle: '每天 1 分鐘掌握最新 AI 動態、真實玩家評價與本地硬體影響。',
+  viewAllIssuesCta: '查看全部',
+  scannerBannerTitle: '今天的熱門新模型，你的電腦跑得動嗎？',
+  scannerBannerCta: '3 秒檢測我的電腦 →',
+};
+
 export function getNewsUiCopy(locale: Locale): NewsUiCopy {
   if (locale === 'ko') return KO_NEWS;
   if (locale === 'ja') return JA_NEWS;
   if (locale === 'es') return ES_NEWS;
+  if (locale === 'zh-cn') return ZH_CN_NEWS;
+  if (locale === 'zh-tw') return ZH_TW_NEWS;
   const extraNav = EXTRA_NAV_LABELS[locale];
   return extraNav ? { ...EN_NEWS, navLabel: extraNav } : EN_NEWS;
 }

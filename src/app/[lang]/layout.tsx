@@ -32,12 +32,21 @@ export async function generateMetadata({
   const dict = getDictionary(lang);
   const alternatesLanguages: Record<string, string> = {};
   for (const loc of SUPPORTED_LOCALES) {
-    alternatesLanguages[loc] = buildCanonicalUrl(`/${loc}/`);
+    alternatesLanguages[LOCALE_META[loc].htmlLang] = buildCanonicalUrl(`/${loc}/`);
   }
 
   const ogImageUrl = lang === 'ko' ? '/og-image-ko.png' : '/og-image.png';
   const rssFile =
-    lang === 'ko' || lang === 'ja' || lang === 'es' ? `/rss-${lang}.xml` : '/rss-en.xml';
+    lang === 'ko' ||
+    lang === 'ja' ||
+    lang === 'es' ||
+    lang === 'zh-cn' ||
+    lang === 'zh-tw' ||
+    lang === 'vi' ||
+    lang === 'id' ||
+    lang === 'th'
+      ? `/rss-${lang}.xml`
+      : '/rss-en.xml';
 
   return {
     title: {

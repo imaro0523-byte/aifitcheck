@@ -1,0 +1,397 @@
+{
+  "meta": {
+    "siteTitle": "AISpecLab — 你的电脑、Mac 或手机能流畅跑哪些本地 AI？",
+    "siteDescription": "100% 浏览器本地免费检测显卡显存与内存，零上传隐私保护，一键查看 Qwen、DeepSeek、Llama、FLUX、Whisper 真实兼容度、防假广告官方下载与国内直连云端 AI 方案。",
+    "cloudAiTitle": "云端 AI 指南 — 0 元免费黄金组合、月付 $20 方案与关闭训练隐私设置",
+    "cloudAiDescription": "对比 100% 免费云端 AI 组合（含国内直连 DeepSeek / 通义千问 Qwen / Kimi 与全球主流模型）、月付 Pro 方案、本地 vs 云端矩阵及 10 秒关闭数据训练步骤。",
+    "guidesTitle": "本地 AI 硬件深度指南 — 显存选购、LM Studio vs Ollama 与防诈安全",
+    "guidesDescription": "实测导向的本地 AI 工程指南：显存/统一内存容量规划、LM Studio 与 Ollama 对比、避开假冒下载广告与混合隐私工作流。",
+    "aboutTitle": "关于 AISpecLab — 评估方法论与权威基准来源",
+    "aboutDescription": "了解 AISpecLab 如何计算系统安全显存余量、推理速度 (tok/s) 与云端智商等效等级，数据参考 Hugging Face、LMArena、LiveBench 与 OpenRouter。",
+    "privacyTitle": "隐私政策 — 100% 浏览器本地检测承诺",
+    "privacyDescription": "AISpecLab 的所有 WebGPU、WebGL2 与深度配置解析均在您的浏览器本地完成，绝不向任何服务器上传硬件信息。",
+    "disclaimerTitle": "免责声明 — 性能估算说明与官方第三方链接",
+    "disclaimerDescription": "关于本地 AI 速度估算、开源模型许可证及官方第三方下载链接的重要说明。",
+    "contactTitle": "联系我们与仿冒下载链接举报",
+    "contactDescription": "举报失效的官方下载链接、假冒 AI 恶意广告，或建议新增显卡、Mac 与模型。"
+  },
+  "nav": {
+    "home": "AI 配置检测",
+    "cloudAi": "云端 AI 指南",
+    "guides": "深度指南",
+    "about": "关于本站",
+    "privacy": "隐私承诺",
+    "disclaimer": "免责声明",
+    "contact": "报错与联系",
+    "darkMode": "切换深色模式",
+    "lightMode": "切换浅色模式",
+    "language": "语言",
+    "openMenu": "打开菜单",
+    "closeMenu": "关闭菜单"
+  },
+  "langBanner": {
+    "suggestion": "已根据您的地区与浏览器语言推荐简体中文版，是否立即切换？",
+    "switchButton": "切换至简体中文",
+    "dismissButton": "关闭"
+  },
+  "hero": {
+    "privacyBadge": "100% 浏览器本地检测 · 零服务器上传 · 无需翻墙",
+    "title": "你的电脑、Mac 或手机，实际能跑哪些本地 AI？",
+    "subtitle": "3 秒本地 WebGPU 无感检测，严格扣除系统安全显存余量，对比云端大模型等效智商，并提供防假广告的官方安全下载链接（支持魔搭 ModelScope 指引）。",
+    "scanButton": "立即免费检测我的设备",
+    "scanningStatus": "正在浏览器本地执行 2 秒 WebGPU 检测…",
+    "reScanButton": "重新检测"
+  },
+  "scanner": {
+    "scoreLabel": "本地 AI 综合得分",
+    "gradeLabel": "等级",
+    "detectedGpu": "识别到的硬件",
+    "vramLabel": "独立显存 (VRAM)",
+    "unifiedMemoryLabel": "统一内存 / 设备内存",
+    "ramLabel": "系统内存 (RAM)",
+    "usableMemoryLabel": "系统安全可用 AI 显存",
+    "cpuLabel": "CPU 线程",
+    "multiGpuLabel": "多卡数量",
+    "sourceLabels": {
+      "webgpu-high-perf": "WebGPU 高性能独显自动唤醒",
+      "webgpu-low-power": "WebGPU 标准适配器",
+      "webgl2-fallback": "WebGL2 兼容模式静默回退",
+      "deep-scan-paste": "只读深度检测已核验",
+      "manual-selection": "手动选择常见设备型号",
+      "url-query": "分享链接配置快照"
+    },
+    "webglFallbackNote": "当前浏览器使用 WebGL2 兼容模式，配置在本地估算完成且无报错。你随时可以在下方直接搜索选择自己的显卡或设备。",
+    "benchmarkCompleteNote": "已在您的浏览器本地完成 2 秒 WebGPU 算力评估。",
+    "manualOverrideNote": "当前正按所选设备参数模拟 — 所有计算均在本地完成。"
+  },
+  "dualGpuAlert": {
+    "title": "未识别到独立 RTX/Radeon 显卡？浏览器省电模式提示",
+    "body": "Windows 笔记本或台式机浏览器默认走核显（Intel UHD / Iris Xe / AMD 核显）以省电，导致真实独显被隐藏。可通过下方方案 A 或方案 B 一秒解锁真实本地 AI 分数。",
+    "optionAButton": "方案 A：一键手动选择我的显卡",
+    "optionBButton": "方案 B：免安装安全深度检测",
+    "b1Title": "B-1 · 3 步任务管理器查看法（无需敲命令）",
+    "b1Steps": [
+      "在 Windows 上按 Ctrl + Shift + Esc 打开任务管理器。",
+      "点击左侧“性能”标签页（折线图图标）。",
+      "查看 GPU 1（如 NVIDIA RTX 4060）及“专用 GPU 内存”，再回到方案 A 选择即可。"
+    ],
+    "b2Title": "B-2 · 透明只读深度检测（防 ClickFix 安全认证）",
+    "b2Subtitle": "100% 纯只读本机查询，结果仅复制到剪贴板 — 绝无下载、绝无 curl/iwr/iex、绝无 Base64 混淆。通过 nvidia-smi 与 64 位注册表绕过 Windows 4GB 显存读取上限。",
+    "b2SafetyBadge": "防 ClickFix 安全核验 · 纯只读 · 零联网请求",
+    "windowsTab": "Windows PowerShell",
+    "macosTab": "macOS 终端",
+    "copyCommand": "复制纯只读检测命令",
+    "copied": "已复制!",
+    "pasteLabel": "将复制的配置文本粘贴到此处（100% 本地解析）",
+    "pastePlaceholder": "示例：\nNVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB\nRAM_BYTES=17179869184",
+    "parseButton": "本地解析并应用真实配置",
+    "parseSuccess": "已成功在本地应用真实硬件！显卡、显存与内存已更新。",
+    "parseError": "未能识别显卡或显存数值。请粘贴完整输出，或直接输入如 'RTX 4060 8GB 16GB RAM'。"
+  },
+  "devicePicker": {
+    "title": "或直接按常见产品名搜索你的设备",
+    "searchPlaceholder": "试试搜索 \"RTX 4060\"、\"MacBook Air M4\"、\"Mac mini\"、\"iPhone 16 Pro\"…",
+    "quickPopularLabel": "热门设备快捷入口：",
+    "allCategories": "全部",
+    "categoryLabels": {
+      "desktop-gpu": "台式机显卡",
+      "laptop-gpu": "笔记本显卡",
+      "apple-silicon": "苹果 Mac",
+      "integrated-gpu": "核显轻薄本",
+      "smartphone": "智能手机"
+    },
+    "noResults": "未找到匹配的设备。请尝试输入显卡型号（如 RTX 4060）或手机/Mac 型号。",
+    "customRamLabel": "系统内存 (GB)",
+    "multiGpuHint": "台式机多卡互联（1卡 / 2卡 / 4卡）"
+  },
+  "share": {
+    "copyLink": "复制配置分享链接",
+    "linkCopied": "分享链接已复制!",
+    "downloadCard": "下载 PNG 配置体检卡",
+    "generatingCard": "正在本地生成 PNG…",
+    "cardDownloaded": "PNG 卡片已保存!"
+  },
+  "hybridReport": {
+    "sectionTitle": "本地 AI + 云端 AI 混合实用建议",
+    "lowSpecTitle": "省时省心：轻度离线记事 + 0 元免费云端 AI 黄金组合",
+    "lowSpecBody": "您的设备适合轻装上阵 — 离线仅运行 1B–3B 轻量模型处理短笔记，日常主力直接用 0 元免费云端 AI（国内直连 DeepSeek / 通义千问 Qwen / Kimi，或国际版 Gemini / Claude）即可获得旗舰级体验。",
+    "lowSpecCta": "查看 100% 免费云端 AI 黄金组合 →",
+    "midSpecTitle": "高性价比混合甜点区间 — 流畅 7B–14B 本地 AI + 免费云端互补",
+    "midSpecBody": "您的硬件可在完全离线环境下顺畅运行 Qwen / DeepSeek 7B–14B 处理隐私文档、日常对话与代码辅助，需要联网搜索或超重推理时再交给免费云端 AI。",
+    "highSpecTitle": "旗舰级本地 AI 工作站 — 每年可省数百元至上千元订阅费！",
+    "highSpecBody": "您的设备可完全离线畅跑 14B–32B+ 推理、编程与 FLUX 绘图模型。把敏感文档与代码 100% 留在本地，仅在需要实时联网检索时调用云端。",
+    "savingsBadge": "预计节省订阅费",
+    "usableMemoryNote": "已按严格系统安全余量计算（独立显存 − 1GB · 苹果统一内存 70% · 手机内存 60%）。",
+    "cloudEquivExplainer": "每个本地模型都标注了对应的云端大模型等效智商，下载前就能看清真实水平。",
+    "runnableSummary": "个适配您当前设备的本地模型"
+  },
+  "tabs": {
+    "chat": "对话与文档",
+    "coding": "代码编程",
+    "image": "AI 绘图",
+    "voiceVideo": "语音与视频",
+    "mobile": "手机离线 App",
+    "mobileAutoPinnedBadge": "手机端置顶"
+  },
+  "modelCard": {
+    "statusOptimal": "流畅推荐",
+    "statusRunnable": "可稳定运行",
+    "statusPartialOffload": "显存+内存混合卸载 · 稍慢",
+    "statusTooHeavy": "显存不足",
+    "speedLightning": "极速秒出",
+    "speedSmooth": "流畅好用",
+    "speedUsable": "基本可用",
+    "speedTooSlow": "速度过慢",
+    "diskLabel": "硬盘占用",
+    "downloadTimeLabel": "百兆下载约",
+    "minUnit": "分钟",
+    "quantLabel": "量化",
+    "shortChatOk": "短对话内存充裕",
+    "longPdfWarning": "超长 PDF (32K+) 可能明显变慢 — 建议调低上下文长度",
+    "powerAdapterTip": "笔记本提示：插上原装电源适配器才能发挥完整显卡性能",
+    "closeAppsTip": "手机提示：运行前清理后台应用，避免系统杀后台闪退",
+    "amdIntelWindowsTip": "Windows AMD/Intel 提示：聊天推荐 LM Studio (Vulkan)；绘图/视频建议优先用云端。",
+    "koreanFluentBadge": "韩语特化",
+    "cloudEquivPrefix": "等效智商",
+    "installButton": "官方安全安装",
+    "detailsLink": "模型参数",
+    "memoryReqLabel": "安全内存需求"
+  },
+  "installModal": {
+    "titlePrefix": "防诈官方安装指引",
+    "scamBannerTitle": "防骗提醒：警惕搜索引擎顶部假冒下载广告与收费套壳 App",
+    "scamBannerBody": "恶意团伙常在搜索广告中伪装成 LM Studio、Ollama 或手机离线 AI 客户端。请务必仅通过下方核验过的官方域名（中国大陆模型权重优先推荐阿里官方魔搭社区 ModelScope）获取。",
+    "verifiedSafeBadge": "已核验官方来源",
+    "lastVerifiedLabel": "最近核验",
+    "guiTabLabel": "小白图形界面 (GUI)",
+    "cliTabLabel": "一键命令行 (Ollama)",
+    "mobileTabLabel": "官方应用商店",
+    "copyCommand": "复制命令",
+    "copied": "已复制!",
+    "openOfficialLink": "打开官方下载页",
+    "troubleshootTitle": "3 行快速排错 FAQ",
+    "troubleshootItems": [
+      {
+        "q": "macOS 提示“无法打开应用，因为无法验证开发者”",
+        "a": "请确认是从上方官方链接下载，然后进入“系统设置 → 隐私与安全性”，拉到底部点击“仍要打开”。"
+      },
+      {
+        "q": "Windows 上显卡占用始终为 0% 或出字特别慢",
+        "a": "请更新 NVIDIA 官方驱动、插上笔记本电源，并在 LM Studio 中将 GPU Offload 层数拉满。"
+      },
+      {
+        "q": "iPhone / 安卓手机加载模型时直接闪退 (OOM)",
+        "a": "请先划掉浏览器和游戏等后台应用，并改选体积更小的 Q4_K_M 模型（1.5B–3B）以控制在手机内存 60% 以内。"
+      }
+    ],
+    "reportButton": "举报仿冒广告 / 失效链接",
+    "reportPanelTitle": "举报失效链接或假广告（零后端隐私安全）",
+    "reportPlaceholder": "请描述看到的失效网址或可疑仿冒域名…",
+    "reportGitHubButton": "一键填入 GitHub Issue",
+    "reportCopyButton": "复制举报内容",
+    "reportCopied": "已复制举报文本!",
+    "close": "关闭"
+  },
+  "cloudAiPage": {
+    "badge": "无硬件限制 · 仅收录官方直连链接",
+    "heroTitle": "分场景云端 AI 指南与 10 秒关闭数据训练设置",
+    "heroSubtitle": "无论你的电脑用了 10 年还是配有双卡工作站，合理搭配免费云端 AI 与本地模型，并在粘贴工作资料前 10 秒关闭模型训练权限。",
+    "freeComboTitle": "100% 免费云端 AI 黄金组合",
+    "freeComboSubtitle": "无需绑卡 — 组合多家官方免费额度，覆盖日常问答、深度写作、联网搜索与长 PDF 研读（中国大陆用户也可直接选用 DeepSeek / 通义千问 / Kimi）。",
+    "pro20Title": "月付 $20 Pro 会员横向对比",
+    "pro20Subtitle": "如果只打算订阅一个付费会员，请按最核心的日常工作流来选。",
+    "perMonth": "/月",
+    "freeForever": "核心功能永久免费",
+    "matrixTitle": "本地 AI vs 云端 AI 核心对比矩阵",
+    "matrixColCriterion": "对比维度",
+    "matrixColLocal": "本地 AI（装在自己设备）",
+    "matrixColCloud": "云端 AI（网页 / App）",
+    "optOutTitle": "10 秒“关闭 AI 训练隐私授权 (Opt-Out)”设置指南",
+    "optOutSubtitle": "在输入公司文件或草稿前，先按以下精确路径关闭对话用于模型训练。",
+    "optOutPathLabel": "精确设置路径",
+    "optOutPrivacyLink": "官方隐私政策",
+    "officialWebButton": "官方网页版",
+    "iosButton": "App Store",
+    "androidButton": "Google Play",
+    "verifiedLabel": "已核验"
+  },
+  "seoHome": {
+    "guideTitle": "为什么我们的本地 AI 硬件评估更贴近实战",
+    "guideSections": [
+      {
+        "heading": "为什么直接看标称显存容量容易踩坑",
+        "body": "操作系统、桌面渲染与浏览器本身就会占用显存和内存。AISpecLab 强制扣除安全余量 — Windows/Linux 独显扣除 1.0 GB、苹果统一内存按 70% 上限、手机内存按 60% 上限计算 — 确保推荐的模型下载后能稳跑不闪退。"
+      },
+      {
+        "heading": "显存+内存混合卸载 (Partial Offload) 原理解析",
+        "body": "当 Q4_K_M 模型体积仅超出独显 40% 以内且系统内存充裕时，llama.cpp、LM Studio 与 Ollama 可将剩余层卸载到内存协同运行。我们会如实标注“混合卸载 · 稍慢”，不会一刀切直接否决。"
+      },
+      {
+        "heading": "避开假冒本地 AI 下载广告与恶意安装包",
+        "body": "钓鱼团伙经常购买搜索广告伪装 LM Studio 和 Ollama 官方站。AISpecLab 仅收录经每周自动检测的官方域名、GitHub 仓库、Hugging Face 及国内用户可直接访问的魔搭社区 ModelScope 指南。"
+      }
+    ],
+    "faqTitle": "常见问题 (FAQ)",
+    "faqs": [
+      {
+        "q": "AISpecLab 会把我的显卡配置或检测文本上传到服务器吗？",
+        "a": "绝不上传。AISpecLab 是 100% 纯静态网站，WebGPU 检测、WebGL2 回退、命令解析与 PNG 卡片生成全部在您浏览器本地内存中运行。"
+      },
+      {
+        "q": "为什么我的游戏本识别出来是 Intel 核显而不是 NVIDIA RTX 独显？",
+        "a": "Windows 省电机制默认让浏览器使用核显。点击上方黄色提示栏中的“方案 B：免安装安全深度检测”查看任务管理器或粘贴只读命令结果即可。"
+      },
+      {
+        "q": "为什么默认推荐 Q4_K_M 量化起步？",
+        "a": "2-bit 或 3-bit 过度量化虽省显存，但极易产生严重幻觉和写错代码。Q4_K_M 在内存减半的同时能保留原版 FP16 约 97%+ 的智商表现。"
+      },
+      {
+        "q": "中国大陆访问 Hugging Face 很慢或打不开怎么办？",
+        "a": "建议优先使用阿里巴巴官方开源社区魔搭 ModelScope (modelscope.cn) 下载完全一致的 Qwen、DeepSeek、Llama 官方 GGUF 权重，或直接通过 Ollama 命令行拉取。"
+      },
+      {
+        "q": "如果我的电脑得分不到 40 分怎么办？",
+        "a": "完全不必急着花钱买昂贵显卡。请前往“云端 AI 指南”查看 0 元免费黄金组合（国内直连 DeepSeek / 通义千问 Qwen / Kimi，国际版 Gemini / Claude）以及 10 秒隐私防训练设置。"
+      }
+    ]
+  },
+  "deviceDetail": {
+    "breadcrumbHome": "AI 配置检测",
+    "specsTitle": "硬件 AI 关键参数",
+    "architectureTipTitle": "架构与推理引擎优化建议",
+    "highlightsTitle": "本地 AI 实测要点",
+    "compatibleModelsTitle": "最适合此设备的本地 AI 模型推荐",
+    "checkYourDeviceCta": "用此设备打开实时互动检测面板",
+    "runnableModelsCount": "可运行模型数"
+  },
+  "modelDetail": {
+    "breadcrumbHome": "AI 配置检测",
+    "requirementsTitle": "硬件配置要求与基准表现",
+    "bestForTitle": "最适合的应用场景",
+    "limitationsTitle": "诚实的局限性说明",
+    "installSectionTitle": "防诈官方安装步骤",
+    "compatibleDevicesTitle": "可流畅运行此模型的热门设备",
+    "testMyDeviceCta": "检测我的设备能否运行此模型"
+  },
+  "trustPages": {
+    "about": {
+      "title": "关于 AISpecLab 与评分方法论",
+      "subtitle": "透明、基于真实带宽与显存工程数学的评估工具，帮你省去白下几十 GB 模型、误点钓鱼广告和冤枉订阅费。",
+      "sections": [
+        {
+          "heading": "我们的初衷",
+          "paragraphs": [
+            "本地开源大模型进步神速，但普通电脑、Mac 和手机用户仍常常被显存、统一内存、GGUF 量化、CUDA/Metal 等术语和搜索假广告劝退。",
+            "AISpecLab 以 100% 浏览器本地无上传检测为核心，结合严谨的系统内存安全余量与云端等效智商对比，让每个人 3 秒看懂自己的设备到底适合跑什么。"
+          ]
+        },
+        {
+          "heading": "我们如何计算速度与安全内存",
+          "paragraphs": [
+            "大模型逐字生成主要受限于内存带宽。我们基于实测显存/统一内存带宽 (GB/s) 除以量化权重读取量来推算 tok/s，并考虑多卡效率与混合卸载折扣。",
+            "所有推荐严格保留系统余量：独立显卡预留 1.0 GB、苹果统一内存预留 30%、智能手机预留 40% 防止系统强杀。"
+          ]
+        }
+      ],
+      "sourcesTitle": "权威基准与公开数据来源",
+      "sources": [
+        { "name": "Hugging Face Hub", "role": "官方模型权重、参数量、量化体积与开源许可证", "url": "https://huggingface.co" },
+        { "name": "魔搭社区 ModelScope", "role": "中国大陆官方直连开源模型镜像与 Qwen/DeepSeek 权重", "url": "https://modelscope.cn" },
+        { "name": "LMArena (Chatbot Arena)", "role": "人类盲测 Elo 排名，用于校对云端智商等效等级", "url": "https://lmarena.ai" },
+        { "name": "LiveBench", "role": "无数据污染的推理、代码与数学评测基准", "url": "https://livebench.ai" }
+      ]
+    },
+    "privacy": {
+      "title": "隐私政策 — 100% 浏览器本地检测",
+      "subtitle": "你的显卡型号、内存大小、剪贴板解析内容与配置卡片绝不会离开你的设备。",
+      "sections": [
+        {
+          "heading": "零硬件遥测纯静态架构",
+          "paragraphs": [
+            "AISpecLab 是部署在 Cloudflare Pages 上的 100% 静态网站，无后端 API、无账号系统、无硬件数据库。WebGPU 识别与计算全部在浏览器本地完成。",
+            "深浅色主题与语言偏好仅保存在您本机的 localStorage/sessionStorage 中，绝不外传。"
+          ]
+        },
+        {
+          "heading": "防 ClickFix 安全承诺",
+          "paragraphs": [
+            "我们提供的 Windows PowerShell 与 macOS 终端深度检测命令均为简短、明文、100% 只读查询，仅将结果复制到本地剪贴板，绝不包含任何联网下载或混淆脚本。"
+          ]
+        },
+        {
+          "heading": "广告与第三方官方链接",
+          "paragraphs": [
+            "为保持工具永久免费，页面可能预留固定高度的广告位；所有外部官方下载链接均直接跳转至第三方官网并遵循其各自隐私条款。"
+          ]
+        }
+      ]
+    },
+    "disclaimer": {
+      "title": "免责声明与安全提示",
+      "subtitle": "关于速度估算、硬件基准及第三方开源软件的重要说明。",
+      "sections": [
+        {
+          "heading": "性能估算说明",
+          "paragraphs": [
+            "页面展示的生成速度 (tok/s)、出图耗时与本地 AI 得分均基于硬件参数与浏览器轻量算力推算。实际表现会因散热、笔记本功耗墙、驱动版本、量化格式及上下文长度而有所不同。"
+          ]
+        },
+        {
+          "heading": "第三方商标与官方链接",
+          "paragraphs": [
+            "所有品牌名称与商标（NVIDIA、Apple、AMD、Intel、Qwen、DeepSeek、Meta、OpenAI、Anthropic、Google、LM Studio、Ollama 等）均归其各自所有者所有。本站为独立科普与兼容性评估工具。",
+            "尽管我们每周自动核验官方下载网址以防范假广告，用户在下载及商业使用前仍需自行确认网址并遵守相应模型许可协议。"
+          ]
+        }
+      ]
+    },
+    "contact": {
+      "title": "报错联系与仿冒链接举报",
+      "subtitle": "欢迎举报假冒 AI 下载广告、失效链接或提出新硬件/新模型建议。",
+      "sections": [
+        {
+          "heading": "如何联系我们（零追踪静态流程）",
+          "paragraphs": [
+            "由于 AISpecLab 坚持无账号、无后端表单的隐私架构，我们通过公开 Issue 与下方结构化反馈表单受理纠错、新机建议与诈骗网址举报。",
+            "请尽量附上具体设备或模型名称、可疑/失效链接及系统版本，方便我们尽快核验更新。"
+          ]
+        }
+      ],
+      "reportCtaLabel": "前往 GitHub 提交反馈或硬件建议"
+    }
+  },
+  "specCard": {
+    "title": "本地 AI 硬件体检报告",
+    "scoreLabel": "本地 AI 得分",
+    "gradeLabel": "等级",
+    "vramRamLabel": "显存 / 内存",
+    "topMatchLabel": "最佳本地 AI 推荐",
+    "privacyBadge": "100% 浏览器本地检测",
+    "watermarkPrefix": "免费检测："
+  },
+  "footer": {
+    "tagline": "注重隐私的本地 AI 与云端 AI 硬件兼容性评估平台，内置防假广告官方下载核验。",
+    "privacyNote": "100% 浏览器本地检测 · 零上传",
+    "productTitle": "实用工具",
+    "trustTitle": "信任与声明",
+    "languagesTitle": "切换语言",
+    "copyright": "© 2026 AISpecLab. 所有硬件检测均在您的浏览器本地完成。"
+  },
+  "guidesPage": {
+    "badge": "原创硬件实测指南 · 2026 持续更新",
+    "heroTitle": "本地 AI 与硬件选购深度指南",
+    "heroSubtitle": "通俗易懂的实操攻略：显卡显存与 Mac 内存选型、LM Studio vs Ollama、防钓鱼安全指南与混合工作流。",
+    "readTimeSuffix": "分钟阅读",
+    "updatedLabel": "更新于",
+    "keyTakeawaysTitle": "核心要点",
+    "readGuideCta": "阅读完整指南",
+    "backToGuides": "返回全部指南",
+    "tryScannerCta": "免费检测我的设备"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "未找到该页面",
+    "description": "您访问的设备或模型页面不存在，请从下方选择语言返回首页。",
+    "chooseLanguage": "选择语言"
+  }
+}

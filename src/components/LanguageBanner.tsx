@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Globe, X } from 'lucide-react';
 import type { Locale } from '@/types/schema';
-import { LOCALE_META } from '@/lib/site-config';
+import { LOCALE_META, stripLocalePrefix } from '@/lib/site-config';
 import {
   getSavedUserLocale,
   resolvePreferredLocale,
@@ -34,6 +34,31 @@ const BANNER_COPY: Record<
     message: '地域・ブラウザ設定に合わせて日本語版をご覧になりますか？',
     button: '日本語に切り替え',
     dismiss: '言語バナーを閉じる',
+  },
+  'zh-cn': {
+    message: '已根据您的地区与浏览器语言推荐简体中文版，是否立即切换？',
+    button: '切换至简体中文',
+    dismiss: '关闭语言提示',
+  },
+  'zh-tw': {
+    message: '已依您的地區與瀏覽器設定推薦繁體中文版，要立即切換嗎？',
+    button: '切換為繁體中文',
+    dismiss: '關閉語言提示',
+  },
+  vi: {
+    message: 'Bạn có muốn xem AISpecLab bằng Tiếng Việt theo khu vực của mình không?',
+    button: 'Chuyển sang Tiếng Việt',
+    dismiss: 'Đóng gợi ý ngôn ngữ',
+  },
+  id: {
+    message: 'Ingin membuka AISpecLab dalam Bahasa Indonesia sesuai wilayah Anda?',
+    button: 'Ganti ke Bahasa Indonesia',
+    dismiss: 'Tutup saran bahasa',
+  },
+  th: {
+    message: 'ต้องการใช้งาน AISpecLab เป็นภาษาไทยตามภูมิภาคของคุณหรือไม่?',
+    button: 'เปลี่ยนเป็นภาษาไทย',
+    dismiss: 'ปิดแถบแนะนำภาษา',
   },
   es: {
     message: '¿Prefieres ver AISpecLab en español según tu región?',
@@ -72,8 +97,6 @@ const BANNER_COPY: Record<
   },
 };
 
-const LOCALE_PATH_REGEX = /^\/(en|ko|ja|es|hi|ar|fr|de|pt|it)(\/|$)/;
-
 export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
   const pathname = usePathname() || `/${currentLocale}/`;
   const [suggestedLocale, setSuggestedLocale] = useState<Locale | null>(null);
@@ -111,7 +134,7 @@ export function LanguageBanner({ currentLocale }: LanguageBannerProps) {
   }
 
   const copy = BANNER_COPY[suggestedLocale];
-  const restPath = pathname.replace(LOCALE_PATH_REGEX, '/');
+  const restPath = stripLocalePrefix(pathname);
   const targetHref = `/${suggestedLocale}${restPath === '/' ? '/' : restPath}`;
 
   const handleDismiss = () => {

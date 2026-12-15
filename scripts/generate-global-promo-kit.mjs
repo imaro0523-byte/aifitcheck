@@ -425,6 +425,76 @@ También incluye:
 
 Cualquier sugerencia de hardware o corrección en los cálculos es más que bienvenida.`,
   },
+  {
+    id: 'china-v2ex-juejin',
+    tier: 'regional',
+    region: 'CHINA (ZH-CN)',
+    name: '중국 본토 — V2EX (/go/share) · 稀土掘金 (Juejin) · Linux.do',
+    cost: '100% Free',
+    impact: '★★★★★ (로컬 AI·Qwen·DeepSeek 실사용자 세계 최대권)',
+    submitUrl: 'https://www.v2ex.com/new/share',
+    culturalAudit: '검토 완료: 정중한 간체 중국어(简体中文), GFW 비차단·魔搭 ModelScope 직결 안내, 과장/광고성 어조 배제 및 V2EX /go/share 제작자 공유 예절 준수.',
+    tips: 'V2EX는 반드시 分享创造(/go/share) 노드에 올리고, 稀土掘金(juejin.cn)에도 기술 공유 글로 올리면 중국 로컬 AI 개발자 유입이 매우 좋습니다.',
+    title: `做了一个 100% 浏览器本地检测工具：3 秒测出你的显卡/Mac 能跑哪些本地 AI（附魔搭 ModelScope 指引与硬件成本对比）`,
+    urlToSubmit: `${SITE_URL}/zh-cn/`,
+    body: `最近身边的朋友经常问两个问题：“我的 RTX 4060 / Mac mini M4 到底能流畅跑多大参数的 Qwen/DeepSeek？” 以及 “买 Mac mini 或 DGX Spark 跑本地大模型，相比按月付费云端划算吗？”
+
+于是做了一个 **100% 纯静态、零服务器上传** 的免费小工具 **AISpecLab**（简体中文版：${SITE_URL}/zh-cn/），针对国内网络环境也做了专门适配：
+
+- **纯浏览器本地 WebGPU 检测**：零 Google 字体/外部 API 阻塞，硬件信息绝不上传；若浏览器隐藏独显，也可按型号选择 82 款显卡/Mac/手机或使用透明只读命令解析。
+- **保守系统安全余量**：独显扣除 1GB、苹果统一内存按 70%、手机按 60% 计算，并支持显存+内存混合卸载（+40%）提示与 tok/s 带宽速度估算。
+- **国内访问友好**：安装指引内置阿里官方 **魔搭社区 ModelScope** 直连检索提示（避开假冒下载广告），云端推荐也涵盖无需梯子直连的 DeepSeek / 通义千问 / Kimi。
+- **硬件 vs 订阅计算器（支持人民币 ¥）**（${SITE_URL}/zh-cn/roi/）：对比 Mac mini M4、Mac Studio M5 Max、DGX Spark 的购机+电费与月付订阅回本周期。
+
+欢迎各位提意见，如果有希望补充的显卡、Mac 型号或带宽估算偏差，直接回复即可，核实后马上更新！`,
+  },
+  {
+    id: 'taiwan-ithome-ptt',
+    tier: 'regional',
+    region: 'TAIWAN (ZH-TW)',
+    name: '대만 — iThome 邦幫忙 · PTT (PC_Shopping/Mac) · Threads TW',
+    cost: '100% Free',
+    impact: '★★★★☆ (대만 PC·하드웨어·Mac 커뮤니티 참여도 최상)',
+    submitUrl: 'https://ithelp.ithome.com.tw/',
+    culturalAudit: '검토 완료: 정통 대만 번체 용어(顯示卡·記憶體·筆電·新台幣 NT$) 전면 적용(본토 용어 혼용 0건), 진솔한 개발 공유 톤.',
+    tips: 'iThome 邦幫忙이나 Threads TW에 공유하세요. 대만 유저는 顯示卡/記憶體 표기와 新台幣(NT$) 계산기에 매우 우호적으로 반응합니다.',
+    title: `[分享] 做了一個 100% 瀏覽器本地檢測工具 AISpecLab：3 秒測顯卡/Mac 跑得動哪些本地 AI + 新台幣買機 vs 訂閱試算`,
+    urlToSubmit: `${SITE_URL}/zh-tw/`,
+    body: `大家好，最近常看到討論「手上的 RTX 4060／Mac mini M4 到底跑得動哪些開源本地 AI？」以及「買 Mac mini 或 DGX Spark 跑本地模型，跟每個月付 ChatGPT／Claude 相比划不划算？」，因此整理做了一個 **100% 瀏覽器本機執行、零資料上傳** 的免費工具 **AISpecLab**（繁體中文版：${SITE_URL}/zh-tw/）。
+
+幾個重點功能：
+1. **3 秒 WebGPU 本地硬體檢測**：嚴格保留作業系統安全餘裕（獨顯扣 1GB、蘋果統一記憶體 70%、手機 60%），減少下載數十 GB 模型卻閃退的情況。
+2. **買機 vs 雲端月費試算（支援新台幣 NT$）**（${SITE_URL}/zh-tw/roi/）：整理 Reddit 實測對標雲端水準，並可即時切換新台幣 NT$／美元比較主機費、電費與回本時間。
+3. **防詐官方下載連結**：針對搜尋引擎常見的仿冒 LM Studio／Ollama 假廣告，每週自動檢核所有官方網域載點。
+
+如果大家發現顯示卡參數、頻寬估算有誤，或有希望補上的筆電／顯卡型號，都非常歡迎指教回饋！`,
+  },
+  {
+    id: 'sea-vietnam-indonesia-thailand',
+    tier: 'regional',
+    region: 'SOUTHEAST ASIA (VI / ID / TH)',
+    name: '동남아 — Vietnam (Viblo / Tinh tế) · Indonesia & Thailand Tech Communities',
+    cost: '100% Free',
+    impact: '★★★★☆ (베트남·인니·태국 급성장 AI 개발자/학생층)',
+    submitUrl: 'https://viblo.asia/',
+    culturalAudit: '검토 완료: 베트남어(VI)·인도네시아어(ID)·태국어(TH) 3국 현지화 버전을 각각 제공하며 저사양 노트북·안드로이드·현지 통화(VNĐ/Rp/฿) 실용성 중심.',
+    tips: '베트남은 Viblo.asia / Tinhte.vn, 인도네시아·태국은 개발자 Facebook/Discord/Reddit 커뮤니티에 해당 국가 언어 문구만 복사해 공유하세요.',
+    title: `[VI/ID/TH] AISpecLab — Công cụ kiểm tra PC/Mac/điện thoại chạy Local AI 100% trên trình duyệt (Hỗ trợ Tiếng Việt, Indonesia & ไทย)`,
+    urlToSubmit: `${SITE_URL}/vi/`,
+    body: `=== [Tiếng Việt — Viblo / Tinh tế] ===
+Mình vừa ra mắt **AISpecLab** (${SITE_URL}/vi/), công cụ web miễn phí chạy 100% ngay trên trình duyệt (không gửi dữ liệu cấu hình lên máy chủ) giúp kiểm tra xem laptop, PC, Mac hay điện thoại Android của bạn chạy mượt được những mô hình Local AI nào (Qwen, DeepSeek, Llama, FLUX, Whisper).
+- Tự trừ mức dự phòng RAM/VRAM thực tế của hệ điều hành để tránh tải nhầm mô hình bị văng.
+- Có sẵn máy tính so sánh chi phí mua Mac mini / PC vs thuê Cloud AI tính trực tiếp bằng **VNĐ** (${SITE_URL}/vi/roi/) và **Combo Cloud AI miễn phí 0đ** cho máy VRAM thấp (${SITE_URL}/vi/cloud-ai/).
+Rất mong nhận được góp ý từ anh em để bổ sung thêm các mẫu laptop và điện thoại phổ biến!
+
+=== [Bahasa Indonesia — Komunitas Tech ID / MY] ===
+Halo teman-teman! Saya baru merilis **AISpecLab** (${SITE_URL}/id/), alat web gratis 100% lokal di browser (tanpa unggah data ke server) untuk mengecek model Local AI apa saja yang lancar di laptop, PC, Mac, atau HP Android Anda.
+- Dilengkapi kalkulator beli perangkat (Mac mini / RTX / DGX Spark) vs langganan Cloud AI dalam **Rupiah (Rp)** (${SITE_URL}/id/roi/) serta panduan **Combo Cloud AI 100% Gratis** (${SITE_URL}/id/cloud-ai/).
+Masukan untuk tambahan spesifikasi laptop/HP sangat saya tunggu!
+
+=== [ภาษาไทย — ชุมชนนักพัฒนาและผู้ใช้ AI ไทย] ===
+ขอแนะนำ **AISpecLab** (${SITE_URL}/th/) เว็บเครื่องมือฟรีที่เช็กสเปกคอมพิวเตอร์ Mac และมือถือในเบราว์เซอร์ 100% (ไม่อัปโหลดข้อมูลขึ้นเซิร์ฟเวอร์) เพื่อดูว่าเครื่องของคุณรัน Local AI รุ่นไหนได้จริง พร้อมเครื่องคำนวณเทียบค่าเครื่อง+ค่าไฟเป็น **เงินบาท (฿)** (${SITE_URL}/th/roi/) และชุด **Cloud AI ฟรี 100%** (${SITE_URL}/th/cloud-ai/) ยินดีรับฟังทุกคำแนะนำเพื่อปรับปรุงเพิ่มเติมครับ!`,
+  },
 ];
 
 const pack = {
@@ -433,8 +503,19 @@ const pack = {
   stats: {
     devices: deviceCount,
     models: modelCount,
-    locales: 10,
-    rssFeeds: ['rss.xml', 'rss-en.xml', 'rss-ko.xml', 'rss-ja.xml', 'rss-es.xml'],
+    locales: 15,
+    rssFeeds: [
+      'rss.xml',
+      'rss-en.xml',
+      'rss-ko.xml',
+      'rss-ja.xml',
+      'rss-zh-cn.xml',
+      'rss-zh-tw.xml',
+      'rss-vi.xml',
+      'rss-id.xml',
+      'rss-th.xml',
+      'rss-es.xml',
+    ],
     latestNewsSlug: latestIssue?.slug || null,
   },
   channels,

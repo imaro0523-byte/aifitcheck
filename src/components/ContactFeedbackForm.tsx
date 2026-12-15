@@ -78,6 +78,196 @@ const COPY_MAP: Partial<
     copyBtn: '작성 내용 복사',
     copiedBtn: '복사됨!',
   },
+  'zh-cn': {
+    title: '报错纠错 · 提交改进建议',
+    subtitle:
+      '如果发现硬件参数/价格过期、官方链接失效，或希望新增显卡/Mac/模型，欢迎反馈！每条反馈都会经事实核查与人工审核后更新。',
+    promise:
+      '诚实核查原则：确认为误写将立即修正并致谢；尚需进一步实测的内容也会坦诚说明正在核实。',
+    kindLabel: '选择反馈类型',
+    kinds: {
+      'spec-correction': {
+        label: '参数 · 价格纠错',
+        prefix: '[参数纠错]',
+        placeholder: '例：Mac mini M4 Pro 的带宽或当前参考价有更新...',
+      },
+      'idea-request': {
+        label: '功能建议 · 新增设备/模型',
+        prefix: '[新增建议]',
+        placeholder: '例：希望能加入 RTX 5060 Ti 16GB 或 Qwen 最新模型...',
+      },
+      'scam-report': {
+        label: '仿冒下载广告 · 失效链接举报',
+        prefix: '[链接举报]',
+        placeholder: '例：搜索引擎顶部出现仿冒 Ollama 安装包广告...',
+      },
+      general: {
+        label: '其他咨询',
+        prefix: '[咨询]',
+        placeholder: '欢迎留下您的问题或使用建议。',
+      },
+    },
+    targetLabel: '相关页面 · 设备 · 模型名称（选填）',
+    targetPlaceholder: '例：Mac mini M4 24GB、/zh-cn/roi/、Qwen 2.5 32B',
+    detailLabel: '详细说明',
+    sourceLabel: '参考官方来源 URL（选填）',
+    sourcePlaceholder: 'https://...',
+    submitBtn: '自动填入并提交至 GitHub',
+    copyBtn: '复制反馈内容',
+    copiedBtn: '已复制!',
+  },
+  'zh-tw': {
+    title: '回報錯誤 · 提供改進建議',
+    subtitle:
+      '若發現顯示卡／記憶體規格或價格過期、官方連結失效，或想許願新增機型與功能，歡迎告訴我們！所有回報都會經查證審核後更新。',
+    promise:
+      '誠實查證原則：確認有誤一定立即修正並致謝；尚待實測確認的項目也會坦白告知查核進度。',
+    kindLabel: '選擇回報類型',
+    kinds: {
+      'spec-correction': {
+        label: '錯誤 · 規格／價格修正',
+        prefix: '[規格修正]',
+        placeholder: '例：Mac mini M4 Pro 的記憶體頻寬或市價已調整...',
+      },
+      'idea-request': {
+        label: '改進點子 · 新增設備／模型',
+        prefix: '[新增建議]',
+        placeholder: '例：希望加入 RTX 5060 Ti 16GB 或更多筆電型號...',
+      },
+      'scam-report': {
+        label: '假廣告 · 詐騙／失效連結檢舉',
+        prefix: '[詐騙連結檢舉]',
+        placeholder: '例：搜尋結果出現仿冒 Ollama 官方的下載廣告...',
+      },
+      general: {
+        label: '其他問題',
+        prefix: '[詢問]',
+        placeholder: '歡迎留下任何想法或使用疑問。',
+      },
+    },
+    targetLabel: '相關頁面 · 裝置 · 模型名稱（選填）',
+    targetPlaceholder: '例：Mac mini M4 24GB、/zh-tw/roi/、Qwen 2.5 32B',
+    detailLabel: '詳細說明',
+    sourceLabel: '參考官方來源網址（選填）',
+    sourcePlaceholder: 'https://...',
+    submitBtn: '自動帶入並送出至 GitHub',
+    copyBtn: '複製回報內容',
+    copiedBtn: '已複製!',
+  },
+  vi: {
+    title: 'Báo lỗi thông số · Góp ý cải thiện',
+    subtitle:
+      'Phát hiện thông số GPU/RAM sai, giá đã đổi, liên kết lỗi hoặc muốn thêm thiết bị mới? Mọi góp ý đều được kiểm chứng trước khi cập nhật.',
+    promise:
+      'Cam kết minh bạch: Nếu sai, chúng tôi nhận lỗi, sửa ngay và cảm ơn bạn; nếu cần kiểm tra thêm sẽ phản hồi trung thực.',
+    kindLabel: 'Chọn loại phản hồi',
+    kinds: {
+      'spec-correction': {
+        label: 'Sửa lỗi thông số / giá',
+        prefix: '[Spec Fix]',
+        placeholder: 'VD: Băng thông hoặc giá của Mac mini M4 Pro đã thay đổi...',
+      },
+      'idea-request': {
+        label: 'Đề xuất thiết bị / tính năng',
+        prefix: '[Feature Idea]',
+        placeholder: 'VD: Mong bổ sung RTX 4050 Laptop hoặc mẫu điện thoại mới...',
+      },
+      'scam-report': {
+        label: 'Báo link giả mạo / link hỏng',
+        prefix: '[Scam / Link]',
+        placeholder: 'VD: Quảng cáo tải Ollama giả mạo hoặc liên kết gốc bị lỗi...',
+      },
+      general: {
+        label: 'Câu hỏi khác',
+        prefix: '[Inquiry]',
+        placeholder: 'Nhập câu hỏi hoặc góp ý của bạn tại đây.',
+      },
+    },
+    targetLabel: 'Trang · Thiết bị · Mô hình liên quan (Tùy chọn)',
+    targetPlaceholder: 'VD: RTX 4060 8GB, /vi/roi/, Qwen 2.5 7B',
+    detailLabel: 'Nội dung chi tiết',
+    sourceLabel: 'Đường dẫn nguồn tham khảo (Tùy chọn)',
+    sourcePlaceholder: 'https://...',
+    submitBtn: 'Mở biểu mẫu điền sẵn trên GitHub',
+    copyBtn: 'Sao chép nội dung',
+    copiedBtn: 'Đã sao chép!',
+  },
+  id: {
+    title: 'Laporkan Kesalahan · Kirim Saran',
+    subtitle:
+      'Menemukan spesifikasi/harga usang, tautan rusak, atau ingin menambahkan perangkat/model baru? Setiap laporan diverifikasi sebelum diperbarui.',
+    promise:
+      'Komitmen Jujur: Jika data kami salah, kami akui, segera perbaiki, dan berterima kasih. Jika masih perlu dicek, kami akan sampaikan apa adanya.',
+    kindLabel: 'Pilih Jenis Laporan',
+    kinds: {
+      'spec-correction': {
+        label: 'Koreksi Spesifikasi / Harga',
+        prefix: '[Spec Fix]',
+        placeholder: 'Contoh: Harga atau bandwidth Mac mini M4 Pro sudah berubah...',
+      },
+      'idea-request': {
+        label: 'Saran Fitur / Perangkat Baru',
+        prefix: '[Feature Idea]',
+        placeholder: 'Contoh: Tolong tambahkan laptop RTX 4050 atau HP Android baru...',
+      },
+      'scam-report': {
+        label: 'Laporkan Iklan Palsu / Link Rusak',
+        prefix: '[Scam / Link]',
+        placeholder: 'Contoh: Ada iklan unduhan Ollama palsu atau tautan resmi rusak...',
+      },
+      general: {
+        label: 'Pertanyaan Umum',
+        prefix: '[Inquiry]',
+        placeholder: 'Tulis pertanyaan atau masukan Anda di sini.',
+      },
+    },
+    targetLabel: 'Halaman · Perangkat · Model Terkait (Opsional)',
+    targetPlaceholder: 'Contoh: RTX 4060 8GB, /id/roi/, Qwen 2.5 7B',
+    detailLabel: 'Detail Laporan',
+    sourceLabel: 'URL Sumber Resmi Referensi (Opsional)',
+    sourcePlaceholder: 'https://...',
+    submitBtn: 'Buka Laporan Otomatis di GitHub',
+    copyBtn: 'Salin Laporan',
+    copiedBtn: 'Tersalin!',
+  },
+  th: {
+    title: 'แจ้งแก้ไขข้อมูล · เสนอไอเดียปรับปรุง',
+    subtitle:
+      'พบสเปกหรือราคาที่ไม่อัปเดต ลิงก์เสีย หรืออยากให้เพิ่มการ์ดจอ/รุ่นอุปกรณ์ใหม่? ทุกข้อเสนอจะถูกตรวจสอบข้อเท็จจริงก่อนอัปเดตจริง',
+    promise:
+      'หลักความจริงใจ: หากข้อมูลผิดพลาด เราจะยอมรับ แก้ไขทันที และขอบคุณผู้แจ้ง หากต้องตรวจสอบเพิ่มจะแจ้งตามตรง',
+    kindLabel: 'เลือกประเภทเรื่อง',
+    kinds: {
+      'spec-correction': {
+        label: 'แก้ไขสเปก / ราคา',
+        prefix: '[Spec Fix]',
+        placeholder: 'เช่น ราคาหรือแบนด์วิดท์ของ Mac mini M4 Pro เปลี่ยนไปแล้ว...',
+      },
+      'idea-request': {
+        label: 'เสนอฟีเจอร์ / ขอเพิ่มรุ่นอุปกรณ์',
+        prefix: '[Feature Idea]',
+        placeholder: 'เช่น อยากให้เพิ่มโน้ตบุ๊ก RTX 4050 หรือรุ่นมือถือใหม่...',
+      },
+      'scam-report': {
+        label: 'แจ้งลิงก์ปลอม / ลิงก์เสีย',
+        prefix: '[Scam / Link]',
+        placeholder: 'เช่น พบโฆษณาดาวน์โหลด Ollama ปลอม หรือลิงก์ทางการเปิดไม่ได้...',
+      },
+      general: {
+        label: 'สอบถามทั่วไป',
+        prefix: '[Inquiry]',
+        placeholder: 'พิมพ์คำถามหรือข้อเสนอแนะของคุณที่นี่',
+      },
+    },
+    targetLabel: 'หน้าเว็บ · อุปกรณ์ · ชื่อโมเดลที่เกี่ยวข้อง (ไม่บังคับ)',
+    targetPlaceholder: 'เช่น RTX 4060 8GB, /th/roi/, Qwen 2.5 7B',
+    detailLabel: 'รายละเอียดเพิ่มเติม',
+    sourceLabel: 'ลิงก์อ้างอิงจากแหล่งทางการ (ไม่บังคับ)',
+    sourcePlaceholder: 'https://...',
+    submitBtn: 'เปิดแบบฟอร์มส่งเรื่องบน GitHub',
+    copyBtn: 'คัดลอกข้อความรายงาน',
+    copiedBtn: 'คัดลอกแล้ว!',
+  },
   en: {
     title: 'Report an Error or Suggest an Improvement',
     subtitle:

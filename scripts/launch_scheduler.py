@@ -1,0 +1,356 @@
+#!/usr/bin/env python3
+"""
+AISpecLab Dated Launch Scheduler & Daily Automated Reminder Runner.
+
+Keeps every remaining global launch & maintenance milestone on track by exact date:
+- Persists checklist state in `promo-kit/schedule-state.json`
+- Auto-syncs with `promo-kit/promo-tracker.json`
+- Daily `--daily-check` runs:
+  1) `feedback_triage.py --sync` (all 6 auto-monitored comment/mention channels)
+  2) `node scripts/ping-indexnow.mjs` (keeps Bing China/Taiwan/SEA & ChatGPT Search fresh)
+  3) GitHub open PR check
+  4) Today's D-Day / overdue milestone check -> native Windows toast notification (only when action is due!)
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import subprocess
+import sys
+import urllib.request
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPTS_DIR = ROOT / "scripts"
+PROMO_DIR = ROOT / "promo-kits"
+STATE_PATH = PROMO_DIR / "schedule-state.json"
+TRACKER_PATH = PROMO_DIR / "submission-tracker.json"
+LAST_CHECK_PATH = PROMO_DIR / "last-daily-check.json"
+PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
+if not PYTHON_EXE.exists():
+    PYTHON_EXE = Path(sys.executable)
+
+KST = dt.timezone(dt.timedelta(hours=9))
+GITHUB_REPO = "imaro0523-byte/aifitcheck"
+
+DEFAULT_MILESTONES: list[dict[str, Any]] = [
+    {
+        "id": "ph-post-launch",
+        "dueDate": "2026-12-15",
+        "category": "follow-up",
+        "title": "Product Hunt 런칭 결과·댓글 확인 & 감사 답변",
+        "detail": "어제(12/14 17:01 KST) 공개된 Product Hunt 페이지의 댓글·업보트를 확인하고, 댓글이 있으면 [💬 피드백·댓글] 붙여넣기로 따뜻한 감사 대댓글을 남겨주세요.",
+        "actionUrl": "https://www.producthunt.com/products/aispeclab?launch=aispeclab",
+        "promoChannelId": None,
+        "policyNote": "댓글 응답은 런칭 48시간 내 반응률이 가장 높습니다.",
+    },
+    {
+        "id": "betalist-confirm",
+        "dueDate": "2026-12-15",
+        "category": "directory",
+        "title": "BetaList 무료 제출 완료 최종 확인 (10초)",
+        "detail": "리뷰 화면에서 Free 제출 버튼이 완료 처리되었는지 최종 확인해 주세요.",
+        "actionUrl": "https://betalist.com/submissions/210250/wizard/review",
+        "promoChannelId": None,
+        "policyNote": "무료 심사 대기열 등록 확인용",
+    },
+    {
+        "id": "warmup-day1",
+        "dueDate": "2026-12-15",
+        "category": "warmup",
+        "title": "Reddit r/LocalLLaMA & Hacker News 워밍업 1일차",
+        "detail": "홍보 링크 없이 다른 사람 글에 진심 어린 짧은 댓글 1~2개만 남겨주세요 (Reddit 카르마 5+ · HN /showlim 해제 준비).",
+        "actionUrl": "https://www.reddit.com/r/LocalLLaMA/new/",
+        "promoChannelId": None,
+        "policyNote": "인간 참여 정책 준수 — 자동 봇 댓글 절대 금지",
+    },
+    {
+        "id": "asia-cn-tw-sea-promo",
+        "dueDate": "2026-12-16",
+        "category": "regional",
+        "title": "중화권(V2EX·iThome) & 동남아(Viblo·SEA) 무료 홍보 배포",
+        "detail": "방금 추가한 15개 언어(简体/繁體/VI/ID/TH), 중국 ModelScope 직결, 대만 NT$·동남아 통화 계산기를 [🌍 글로벌 무료 홍보] 탭 원고로 공유하세요.",
+        "actionUrl": "https://www.v2ex.com/new/share",
+        "promoChannelId": "china-v2ex-juejin",
+        "policyNote": "V2EX는 /go/share 노드, 대만 iThome은 정통 번체 원고 사용",
+    },
+    {
+        "id": "warmup-day2-3",
+        "dueDate": "2026-12-17",
+        "category": "warmup",
+        "title": "Reddit/HN 워밍업 마무리 + 일본 Zenn/Qiita & GitHub Awesome PR",
+        "detail": "Reddit 카르마가 5 이상 되었는지 확인하고, 여유가 되면 일본 Zenn·Qiita 또는 GitHub Awesome Local AI 목록에 영구 백링크 PR을 보내세요.",
+        "actionUrl": "https://github.com/search?q=awesome+local+ai+OR+awesome+ollama&type=repositories",
+        "promoChannelId": "github-awesome-lists",
+        "policyNote": "각 레포 CONTRIBUTING.md 알파벳 순·1줄 규격 준수",
+    },
+    {
+        "id": "reddit-hn-launch",
+        "dueDate": "2026-12-19",
+        "category": "launch-dday",
+        "title": "🔥 [D-Day] Reddit (r/LocalLLaMA · r/macmini) & Show HN 본등록",
+        "detail": "워밍업 완료 시점! [🌍 글로벌 무료 홍보] 탭에서 문화·예절 검수를 마친 텍스트 포스트(표 포함)를 복사해 Reddit과 Hacker News(Show HN)에 등록하세요.",
+        "actionUrl": "https://news.ycombinator.com/submit",
+        "promoChannelId": "hacker-news-show",
+        "policyNote": "HN은 미국 동부 오전 9~11시(한국 밤 11시~새벽 1시) 등록 추천",
+    },
+    {
+        "id": "geeknews-launch",
+        "dueDate": "2026-12-21",
+        "category": "launch-dday",
+        "title": "🔥 [D-Day] GeekNews (Show GN) 7일 제한 해제 — 직접 등록일!",
+        "detail": "가입 7일 경과로 글쓰기 제한이 풀리는 날입니다! GeekNews는 AI 대리 포스팅 금지 정책이므로 사용자님이 직접 [🌍 글로벌 무료 홍보] 원고를 복사해 등록해 주세요 (Disquiet 동시 등록 추천).",
+        "actionUrl": "https://news.hada.io/write",
+        "promoChannelId": "korea-geeknews-disquiet",
+        "policyNote": "GeekNews AI 대리 금지 정책 준수 — 반드시 사용자 직접 등록",
+    },
+    {
+        "id": "global-wave2-adsense",
+        "dueDate": "2026-12-24",
+        "category": "growth",
+        "title": "스페인어권·X/Bluesky 확산 & 트래픽/애드센스 심사 시점 점검",
+        "detail": "Google Search Console·Bing·Naver 유입 추이와 일 방문자 수를 점검하고, 기준이 안정되면 Google AdSense 심사를 신청하세요.",
+        "actionUrl": "https://search.google.com/search-console",
+        "promoChannelId": "x-bluesky-threads-en",
+        "policyNote": "콘텐츠 15개 언어·2,100+ 페이지 정적 배포 완료 상태",
+    },
+]
+
+
+def load_json(path: Path, default: Any) -> Any:
+    if not path.exists():
+        return default
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return default
+
+
+def save_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def get_schedule_status() -> dict[str, Any]:
+    now_kst = dt.datetime.now(KST)
+    today = now_kst.date()
+    state = load_json(STATE_PATH, {"completed": {}})
+    completed_map: dict[str, bool] = dict(state.get("completed") or {})
+    tracker = load_json(TRACKER_PATH, {})
+    last_check = load_json(LAST_CHECK_PATH, {})
+
+    items: list[dict[str, Any]] = []
+    due_today_or_overdue: list[dict[str, Any]] = []
+
+    for m in DEFAULT_MILESTONES:
+        mid = m["id"]
+        promo_id = m.get("promoChannelId")
+        done = bool(completed_map.get(mid)) or (bool(promo_id) and bool(tracker.get(promo_id)))
+        due_dt = dt.date.fromisoformat(m["dueDate"])
+        delta_days = (due_dt - today).days
+
+        if done:
+            urgency = "done"
+            dday_label = "완료"
+        elif delta_days < 0:
+            urgency = "overdue"
+            dday_label = f"D+{abs(delta_days)} (진행 필요)"
+        elif delta_days == 0:
+            urgency = "today"
+            dday_label = "🔥 오늘 실행!"
+        elif delta_days <= 2:
+            urgency = "soon"
+            dday_label = f"D-{delta_days}"
+        else:
+            urgency = "upcoming"
+            dday_label = f"D-{delta_days}"
+
+        entry = {
+            **m,
+            "done": done,
+            "deltaDays": delta_days,
+            "urgency": urgency,
+            "ddayLabel": dday_label,
+        }
+        items.append(entry)
+        if not done and delta_days <= 0:
+            due_today_or_overdue.append(entry)
+
+    # Check Windows Task Scheduler status for \AISpecLab-LaunchReminder
+    reminder_task = {"installed": False, "status": "미등록", "nextRun": "-"}
+    try:
+        proc = subprocess.run(
+            ["schtasks", "/Query", "/TN", "\\AISpecLab-LaunchReminder", "/FO", "LIST", "/V"],
+            capture_output=True,
+            text=True,
+            timeout=6,
+        )
+        if proc.returncode == 0:
+            reminder_task["installed"] = True
+            for line in proc.stdout.splitlines():
+                if ":" not in line:
+                    continue
+                k, v = [p.strip() for p in line.split(":", 1)]
+                if k in ("Status", "상태"):
+                    reminder_task["status"] = v
+                elif k in ("Next Run Time", "다음 실행 시간"):
+                    reminder_task["nextRun"] = v
+    except Exception:
+        pass
+
+    return {
+        "todayKst": today.isoformat(),
+        "checkedAt": now_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
+        "doneCount": sum(1 for x in items if x["done"]),
+        "totalCount": len(items),
+        "dueCount": len(due_today_or_overdue),
+        "dueItems": due_today_or_overdue,
+        "items": items,
+        "reminderTask": reminder_task,
+        "lastDailyCheck": last_check,
+    }
+
+
+def toggle_milestone(milestone_id: str, done: bool) -> dict[str, Any]:
+    state = load_json(STATE_PATH, {"completed": {}})
+    completed = dict(state.get("completed") or {})
+    completed[milestone_id] = bool(done)
+    state["completed"] = completed
+    state["updatedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
+    save_json(STATE_PATH, state)
+
+    # Sync linked promo channel if marking done
+    for m in DEFAULT_MILESTONES:
+        if m["id"] == milestone_id and m.get("promoChannelId") and done:
+            tracker = load_json(TRACKER_PATH, {})
+            tracker[m["promoChannelId"]] = True
+            save_json(TRACKER_PATH, tracker)
+            break
+
+    return get_schedule_status()
+
+
+def fetch_open_github_prs() -> list[dict[str, Any]]:
+    try:
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{GITHUB_REPO}/pulls?state=open&per_page=10",
+            headers={"User-Agent": "AISpecLab-Scheduler/1.0", "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        return [{"number": p.get("number"), "title": p.get("title"), "url": p.get("html_url")} for p in data]
+    except Exception:
+        return []
+
+
+def send_windows_toast(title: str, message: str) -> bool:
+    """Display a clean native Windows notification (non-blocking, zero external deps)."""
+    safe_title = title.replace("'", " ").replace('"', " ")
+    safe_msg = message.replace("'", " ").replace('"', " ")
+    ps_script = f"""
+Add-Type -AssemblyName System.Windows.Forms
+Add-Type -AssemblyName System.Drawing
+$n = New-Object System.Windows.Forms.NotifyIcon
+$n.Icon = [System.Drawing.SystemIcons]::Information
+$n.BalloonTipTitle = '{safe_title}'
+$n.BalloonTipText = '{safe_msg}'
+$n.Visible = $true
+$n.ShowBalloonTip(9000)
+Start-Sleep -Milliseconds 1500
+$n.Dispose()
+"""
+    try:
+        subprocess.run(
+            ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_script],
+            capture_output=True,
+            timeout=12,
+        )
+        return True
+    except Exception:
+        return False
+
+
+def run_daily_check(notify: bool = False, ping_indexnow: bool = True) -> dict[str, Any]:
+    now_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
+    log: dict[str, Any] = {
+        "ranAt": now_str,
+        "feedbackSync": "skipped",
+        "indexNow": "skipped",
+        "openPrCount": 0,
+        "dueCount": 0,
+        "notified": False,
+    }
+
+    # 1. Sync feedback inbox across all 6 live channels
+    try:
+        p = subprocess.run(
+            [str(PYTHON_EXE), str(SCRIPTS_DIR / "feedback_triage.py"), "--sync"],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=45,
+        )
+        first_line = (p.stdout or p.stderr or "").strip().splitlines()[0] if (p.stdout or p.stderr) else "ok"
+        log["feedbackSync"] = first_line[:160]
+    except Exception as exc:
+        log["feedbackSync"] = f"error: {exc}"
+
+    # 2. Ping IndexNow (Bing China/Taiwan/SEA + ChatGPT Search)
+    if ping_indexnow:
+        try:
+            p = subprocess.run(
+                ["node", str(SCRIPTS_DIR / "ping-indexnow.mjs")],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            lines = [ln.strip() for ln in (p.stdout or p.stderr or "").splitlines() if ln.strip()]
+            log["indexNow"] = (lines[-1] if lines else "done")[:160]
+        except Exception as exc:
+            log["indexNow"] = f"error: {exc}"
+
+    # 3. Check open PRs + schedule due items
+    open_prs = fetch_open_github_prs()
+    log["openPrCount"] = len(open_prs)
+    sched = get_schedule_status()
+    due_items = sched["dueItems"]
+    log["dueCount"] = len(due_items)
+
+    # 4. Notify ONLY when something actually needs attention today
+    if notify and (due_items or open_prs):
+        parts: list[str] = []
+        if due_items:
+            parts.append(f"오늘 예정 {len(due_items)}건: {due_items[0]['title']}")
+        if open_prs:
+            parts.append(f"미병합 자동 PR {len(open_prs)}건")
+        parts.append("Creator Studio(127.0.0.1:43123)에서 확인하세요.")
+        log["notified"] = send_windows_toast("AISpecLab 오늘의 일정 알림", " | ".join(parts))
+
+    save_json(LAST_CHECK_PATH, log)
+    return {"log": log, "schedule": get_schedule_status()}
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="AISpecLab Dated Launch Scheduler")
+    parser.add_argument("--daily-check", action="store_true", help="Run daily sync, IndexNow ping & due-item check")
+    parser.add_argument("--notify", action="store_true", help="Show Windows notification if tasks/PRs are due")
+    parser.add_argument("--skip-indexnow", action="store_true", help="Skip IndexNow ping during check")
+    args = parser.parse_args()
+
+    if args.daily_check:
+        res = run_daily_check(notify=args.notify, ping_indexnow=not args.skip_indexnow)
+        print(json.dumps(res["log"], ensure_ascii=False, indent=2))
+    else:
+        st = get_schedule_status()
+        print(f"[schedule] {st['todayKst']} | Done: {st['doneCount']}/{st['totalCount']} | Due today: {st['dueCount']}")
+        for it in st["items"]:
+            mark = "DONE" if it["done"] else it["ddayLabel"]
+            print(f"  - [{it['dueDate']}] ({mark}) {it['title']}")
+
+
+if __name__ == "__main__":
+    main()

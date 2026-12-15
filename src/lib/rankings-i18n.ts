@@ -343,10 +343,110 @@ const IT_RANKINGS: RankingsUiCopy = {
   checkMyPcCta: 'Compatibilità PC →',
 };
 
+const ZH_CN_RANKINGS: RankingsUiCopy = {
+  ...EN_RANKINGS,
+  navLabel: 'AI 排行榜',
+  metaTitle: '2026 全球 AI 模型权威排行榜 — 本地开源 · 云端旗舰 · 综合总榜',
+  metaDescription:
+    '按对话、推理、代码、绘图、语音与视频分类，对比全球最强本地开源 AI、云端 AI 与综合排名，数据源自 LMArena、LiveBench 与 Artificial Analysis。',
+  badge: 'LMArena · LiveBench · Artificial Analysis 权威综合榜',
+  heroTitle: '全球本地 AI · 云端 AI · 综合实力排行榜',
+  heroSubtitle:
+    '不局限于单台电脑配置，一眼看清当前全球最强的本地开源模型（Qwen、DeepSeek、Llama 等）、云端旗舰模型与合并总榜。',
+  categories: {
+    chat: '综合对话',
+    reasoning: '推理与数学',
+    coding: '代码编程',
+    image: 'AI 绘图',
+    audio: '语音与音频',
+    video: '视频生成',
+  },
+  checkMyPcCta: '测测我的电脑能否运行 →',
+  officialSiteCta: '访问官网',
+};
+
+const ZH_TW_RANKINGS: RankingsUiCopy = {
+  ...EN_RANKINGS,
+  navLabel: 'AI 排行榜',
+  metaTitle: '2026 全球 AI 模型權威排行榜 — 本地開源 · 雲端旗艦 · 綜合總榜',
+  metaDescription:
+    '依對話、推理、程式設計、繪圖、語音與影片分類，完整對照全球最強本地 AI、雲端 AI 與合併總榜，參考 LMArena、LiveBench 與 Artificial Analysis。',
+  badge: 'LMArena · LiveBench · Artificial Analysis 權威總覽',
+  heroTitle: '全球本地 AI · 雲端 AI · 綜合實力排行榜',
+  heroSubtitle:
+    '不受限於單機硬體，直接看清現今最強的開源本地模型、雲端旗艦模型與雙邊合併總排名。',
+  categories: {
+    chat: '日常對話',
+    reasoning: '推理與數學',
+    coding: '程式開發',
+    image: 'AI 繪圖',
+    audio: '語音與音訊',
+    video: '影片生成',
+  },
+  checkMyPcCta: '測測我的電腦跑得動嗎 →',
+  officialSiteCta: '官方網站',
+};
+
+const VI_RANKINGS: RankingsUiCopy = {
+  ...EN_RANKINGS,
+  navLabel: 'Bảng xếp hạng AI',
+  metaTitle: 'Bảng Xếp Hạng AI Toàn Cầu 2026 — Local AI, Cloud AI & Tổng Hợp',
+  heroTitle: 'Bảng Xếp Hạng Toàn Cầu: Local AI, Cloud AI & Tổng Hợp',
+  categories: {
+    chat: 'Chat tổng quát',
+    reasoning: 'Suy luận & Toán',
+    coding: 'Lập trình',
+    image: 'Tạo ảnh AI',
+    audio: 'Giọng nói & Âm thanh',
+    video: 'Tạo video AI',
+  },
+  checkMyPcCta: 'Kiểm tra trên máy tôi →',
+  officialSiteCta: 'Trang chính thức',
+};
+
+const ID_RANKINGS: RankingsUiCopy = {
+  ...EN_RANKINGS,
+  navLabel: 'Peringkat AI',
+  metaTitle: 'Peringkat AI Global 2026 — Local AI, Cloud AI & Gabungan',
+  heroTitle: 'Peringkat Global: Local AI, Cloud AI & Gabungan',
+  categories: {
+    chat: 'Chat Umum',
+    reasoning: 'Penalaran & Matematika',
+    coding: 'Coding',
+    image: 'Gambar AI',
+    audio: 'Suara & Audio',
+    video: 'Video AI',
+  },
+  checkMyPcCta: 'Cek Kompatibilitas PC →',
+  officialSiteCta: 'Situs Resmi',
+};
+
+const TH_RANKINGS: RankingsUiCopy = {
+  ...EN_RANKINGS,
+  navLabel: 'อันดับ AI',
+  metaTitle: 'อันดับโมเดล AI โลก 2026 — Local AI, Cloud AI และอันดับรวม',
+  heroTitle: 'อันดับโมเดล AI โลก: Local AI, Cloud AI และอันดับรวม',
+  categories: {
+    chat: 'แชตทั่วไป',
+    reasoning: 'เหตุผลและคณิตศาสตร์',
+    coding: 'เขียนโค้ด',
+    image: 'สร้างภาพ AI',
+    audio: 'เสียงและพูด',
+    video: 'สร้างวิดีโอ AI',
+  },
+  checkMyPcCta: 'เช็กความเข้ากันได้บนเครื่องฉัน →',
+  officialSiteCta: 'เว็บไซต์ทางการ',
+};
+
 const RANKINGS_UI_BY_LOCALE: Record<Locale, RankingsUiCopy> = {
   en: EN_RANKINGS,
   ko: KO_RANKINGS,
   ja: JA_RANKINGS,
+  'zh-cn': ZH_CN_RANKINGS,
+  'zh-tw': ZH_TW_RANKINGS,
+  vi: VI_RANKINGS,
+  id: ID_RANKINGS,
+  th: TH_RANKINGS,
   es: ES_RANKINGS,
   hi: HI_RANKINGS,
   ar: AR_RANKINGS,

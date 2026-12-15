@@ -43,6 +43,7 @@ import type {
   SpeedTier,
 } from '@/types/schema';
 import { SITE_URL } from '@/lib/site-config';
+import { RegionalAccessBanner } from '@/components/RegionalAccessBanner';
 import { TRENDS_CATALOG } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import {
@@ -804,6 +805,9 @@ export function HomeDashboard({
           )}
         </div>
       </section>
+
+      {/* Regional Accessibility & Mirror Helper (China / Taiwan / SEA) */}
+      <RegionalAccessBanner locale={locale} context="home" />
 
       {/* Dual-GPU Laptop Protection & Read-Only Deep Scan */}
       <DualGpuBanner

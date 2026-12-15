@@ -100,6 +100,31 @@ export default async function GuideDetailPage({
       cons: '注意点・デメリット (Cons)',
       related: '関連ハードウェア・AIモデルを診断',
     },
+    'zh-cn': {
+      pros: '社区玩家好评要点 (Pros)',
+      cons: '真实短板与注意事项 (Cons)',
+      related: '检测相关硬件与本地 AI 模型',
+    },
+    'zh-tw': {
+      pros: '社群玩家好評優點 (Pros)',
+      cons: '實測注意事項與缺點 (Cons)',
+      related: '檢測相關硬體與本地 AI 模型',
+    },
+    vi: {
+      pros: 'Ưu điểm cộng đồng đánh giá cao (Pros)',
+      cons: 'Lưu ý & Hạn chế thực tế (Cons)',
+      related: 'Kiểm tra phần cứng & mô hình AI liên quan',
+    },
+    id: {
+      pros: 'Kelebihan Menurut Pengguna Nyata (Pros)',
+      cons: 'Catatan & Keterbatasan Nyata (Cons)',
+      related: 'Periksa Perangkat & Model AI Terkait',
+    },
+    th: {
+      pros: 'ข้อดีจากผู้ใช้จริง (Pros)',
+      cons: 'ข้อควรระวังและข้อจำกัดจริง (Cons)',
+      related: 'ตรวจสเปกฮาร์ดแวร์และโมเดล AI ที่เกี่ยวข้อง',
+    },
     es: {
       pros: 'Puntos Fuertes de la Comunidad (Pros)',
       cons: 'Precauciones Reales (Contras)',

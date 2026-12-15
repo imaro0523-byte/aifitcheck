@@ -53,6 +53,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import auto_shorts_scheduler as auto_mod  # noqa: E402
 import feedback_triage as fb_mod  # noqa: E402
+import launch_scheduler as sched_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
@@ -723,6 +724,18 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
 
     <div id="pipePrBanner" class="alert"></div>
     <div id="pipeStages" class="pipe-grid"></div>
+
+    <div class="pipe-stage" style="margin-top:18px;border-color:rgba(59,130,246,0.45);">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <div style="font-size:15px;font-weight:800;color:#93c5fd;">📅 시일별 남은 런칭·확산 일정 &amp; 매일 10:00 자동 알림</div>
+          <div id="schedMeta" style="font-size:12px;color:var(--muted);margin-top:3px;">일정 불러오는 중...</div>
+        </div>
+        <button id="btnRunDailyCheck" class="btn-primary" style="padding:7px 12px;font-size:12px;">⚡ 지금 데일리 자동 점검 실행 (피드백+IndexNow)</button>
+      </div>
+      <div id="schedAlert" class="alert"></div>
+      <div id="schedList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px;margin-top:10px;"></div>
+    </div>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:18px;">
       <div class="pipe-stage">
@@ -1535,9 +1548,9 @@ async function loadPipelineStatus() {
     },
     {
       step: "3단계 · main 반영 즉시 자동",
-      title: "🌐 Cloudflare 배포 + IndexNow 글로벌 색인",
+      title: "🌐 Cloudflare 배포 + 15개 언어 IndexNow 색인",
       ok: p.github?.indexNow?.conclusion === "success",
-      detail: `IndexNow Ping: ${fmtRun(p.github?.indexNow)}<br/>대상: Bing · ChatGPT Search · DuckDuckGo · Copilot · Yandex (149 URL)<br/>RSS: EN/KO/JA/ES 4종 + PNG OG 카드 배포됨`,
+      detail: `IndexNow Ping: ${fmtRun(p.github?.indexNow)}<br/>대상: Bing(중국 본토 직결)·ChatGPT Search·DuckDuckGo·Copilot (15개 언어 · 220+ URL)<br/>RSS: EN/KO/JA/ZH-CN/ZH-TW/VI/ID/TH/ES 10종 + PNG OG 카드`,
     },
     {
       step: "4단계 · 매시간 :30 자동 실행",
@@ -1546,10 +1559,10 @@ async function loadPipelineStatus() {
       detail: `스케줄러(\\AISpecLab-AutoShorts): ${sc.installed ? esc(sc.status) + " (코드 " + esc(sc.lastResult) + ")" : "미등록"}<br/>다음 실행: ${esc(sc.nextRun || "-")}<br/>현재 상태: <strong>${esc(ap.lastSummary || "-")}</strong> (선예약 ${up.length}/${ap.maxScheduledAhead || 3}일)<br/>흐름: 부족 시 1편 생성 → ${ap.graceHours || 6}시간 검수 유예 → 미검수 시 ${esc(ap.dailySlotKst || "18:00")} KST 자동 예약`,
     },
     {
-      step: "5단계 · 글로벌 무료 확산",
-      title: "🌍 14개 무료 글로벌 홍보 허브",
+      step: "5단계 · 글로벌 & 아시아 확산",
+      title: "🌍 17개 글로벌·중화권·동남아 홍보 허브",
       ok: (p.promo?.done || 0) > 0,
-      detail: `진행률: <strong>${p.promo?.done || 0} / ${p.promo?.total || 14} 채널 완료</strong><br/>문화·예절·팩트 검토 완료 (HN · Reddit · Dev.to · Medium · PH · 한/일/스페인어)<br/>상단 [🌍 글로벌 무료 홍보] 탭에서 원클릭 복사·진행`,
+      detail: `진행률: <strong>${p.promo?.done || 0} / ${p.promo?.total || 17} 채널 완료</strong><br/>문화·예절 검토 완료 (HN·Reddit·Dev.to·Medium·PH·중국 V2EX·대만 iThome·동남아·한/일/스페인어)<br/>상단 [🌍 글로벌 무료 홍보] 탭에서 원클릭 복사·진행`,
     },
   ];
 
@@ -1572,6 +1585,61 @@ async function loadPipelineStatus() {
   pubEl.innerHTML = pub.length
     ? pub.map(v => `<div style="padding:6px 0;border-bottom:1px solid rgba(148,163,184,0.15);"><strong>${esc(v.kstTime)}</strong> · <a href="${esc(v.watchUrl)}" target="_blank" style="color:#6ee7b7;text-decoration:none;">${esc(v.title)}</a></div>`).join("")
     : `<div style="color:var(--muted);">공개 완료 기록이 아직 없습니다.</div>`;
+
+  await loadScheduleBox();
+}
+
+async function loadScheduleBox() {
+  try {
+    const res = await fetch("/api/schedule");
+    const data = await res.json();
+    if (!data.ok || !data.schedule) return;
+    renderScheduleBox(data.schedule);
+  } catch (e) {}
+}
+
+function renderScheduleBox(s) {
+  const rt = s.reminderTask || {};
+  const lc = s.lastDailyCheck || {};
+  document.getElementById("schedMeta").innerHTML =
+    `오늘(${esc(s.todayKst)}) · 완료 <strong>${s.doneCount}/${s.totalCount}</strong> · 오늘 할 일 <strong>${s.dueCount}건</strong> · Windows 매일 알림(\\AISpecLab-LaunchReminder): <strong>${rt.installed ? esc(rt.status) + " (다음 " + esc(rt.nextRun) + ")" : "미등록"}</strong>` +
+    (lc.ranAt ? ` · 마지막 자동 점검: ${esc(lc.ranAt)}` : "");
+
+  const box = document.getElementById("schedList");
+  box.innerHTML = "";
+  (s.items || []).forEach(it => {
+    const borderCol = it.done
+      ? "rgba(16,185,129,0.45)"
+      : (it.urgency === "today" || it.urgency === "overdue" ? "rgba(245,158,11,0.7)" : "rgba(148,163,184,0.22)");
+    const badgeCol = it.done ? "ok" : (it.urgency === "today" || it.urgency === "overdue" ? "warn" : "blue");
+    const el = document.createElement("div");
+    el.style.cssText = `background:#081022;border:1px solid ${borderCol};border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:6px;`;
+    el.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <span class="pill ${badgeCol}" style="font-size:10px;padding:2px 8px;">${esc(it.dueDate)} · ${esc(it.ddayLabel)}</span>
+        <label style="display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;cursor:pointer;color:${it.done ? '#6ee7b7' : '#cbd5e1'};">
+          <input type="checkbox" ${it.done ? "checked" : ""} style="accent-color:#10b981;width:15px;height:15px;" />
+          <span>${it.done ? "완료됨" : "체크"}</span>
+        </label>
+      </div>
+      <div style="font-size:13px;font-weight:800;color:${it.done ? '#94a3b8' : '#f8fafc'};${it.done ? 'text-decoration:line-through;' : ''}">${esc(it.title)}</div>
+      <div style="font-size:11.5px;color:#cbd5e1;line-height:1.5;">${esc(it.detail)}</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:4px;">
+        <span style="font-size:10.5px;color:#94a3b8;">💡 ${esc(it.policyNote)}</span>
+        <a href="${esc(it.actionUrl)}" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;padding:4px 9px;font-size:11px;white-space:nowrap;">열기 ↗</a>
+      </div>
+    `;
+    el.querySelector('input[type="checkbox"]').addEventListener("change", async (e) => {
+      const r = await fetch("/api/schedule-toggle", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: it.id, done: e.target.checked }),
+      });
+      const out = await r.json();
+      if (out.ok && out.schedule) renderScheduleBox(out.schedule);
+    });
+    box.appendChild(el);
+  });
 }
 
 function showPromoMsg(ok, msg) {
@@ -1734,10 +1802,26 @@ document.getElementById("btnPromoRefresh").addEventListener("click", async () =>
   }
 });
 document.getElementById("btnIndexNowPing").addEventListener("click", async () => {
-  showPromoMsg(true, "Bing · ChatGPT Search · DuckDuckGo · Yandex IndexNow API에 10개 언어 URL 전송 중...");
+  showPromoMsg(true, "Bing(중국 직결 포함) · ChatGPT Search · DuckDuckGo · Yandex IndexNow API에 15개 언어 URL 전송 중...");
   const res = await fetch("/api/indexnow-ping", { method: "POST" });
   const data = await res.json();
   showPromoMsg(!!data.ok, data.message || data.error || "완료");
+});
+document.getElementById("btnRunDailyCheck").addEventListener("click", async () => {
+  const al = document.getElementById("schedAlert");
+  al.className = "alert show ok";
+  al.textContent = "⏳ 피드백 6개 소스 수집 + 15개 언어 IndexNow 전송 + 오늘 일정 점검 중...";
+  const res = await fetch("/api/schedule-run", { method: "POST" });
+  const data = await res.json();
+  if (data.ok) {
+    renderScheduleBox(data.schedule);
+    const l = data.log || {};
+    al.className = "alert show ok";
+    al.textContent = `✅ 데일리 점검 완료 (${l.ranAt || ""}) · 피드백: ${l.feedbackSync || "-"} · IndexNow: ${l.indexNow || "-"}`;
+  } else {
+    al.className = "alert show err";
+    al.textContent = data.error || "점검 실패";
+  }
 });
 </script>
 </body>
@@ -1856,6 +1940,13 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path == "/api/pipeline":
             try:
                 self._send_json({"ok": True, "pipeline": collect_pipeline_status()})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/schedule":
+            try:
+                self._send_json({"ok": True, "schedule": sched_mod.get_schedule_status()})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
@@ -2113,6 +2204,23 @@ class StudioHandler(BaseHTTPRequestHandler):
                 }
                 res = fb_mod.evaluate_item_with_gemini(sample, fb_mod.load_site_grounding_summary(), cfg["geminiModel"])
                 self._send_json({"ok": True, "result": res})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
+        if path == "/api/schedule-toggle":
+            try:
+                body = self._read_json()
+                st = sched_mod.toggle_milestone(str(body.get("id", "")), bool(body.get("done", False)))
+                self._send_json({"ok": True, "schedule": st})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
+        if path == "/api/schedule-run":
+            try:
+                out = sched_mod.run_daily_check(notify=False, ping_indexnow=True)
+                self._send_json({"ok": True, **out})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return

@@ -13,6 +13,11 @@ const LABELS: Record<Locale, { today: string; total: string; numLocale: string }
   en: { today: 'Today', total: 'Total', numLocale: 'en-US' },
   ko: { today: '오늘 방문자', total: '총 방문자', numLocale: 'ko-KR' },
   ja: { today: '本日', total: '累計', numLocale: 'ja-JP' },
+  'zh-cn': { today: '今日访客', total: '累计访客', numLocale: 'zh-CN' },
+  'zh-tw': { today: '今日訪客', total: '累計訪客', numLocale: 'zh-TW' },
+  vi: { today: 'Hôm nay', total: 'Tổng cộng', numLocale: 'vi-VN' },
+  id: { today: 'Hari ini', total: 'Total', numLocale: 'id-ID' },
+  th: { today: 'วันนี้', total: 'ทั้งหมด', numLocale: 'th-TH' },
   es: { today: 'Hoy', total: 'Total', numLocale: 'es-ES' },
   hi: { today: 'आज', total: 'कुल', numLocale: 'hi-IN' },
   ar: { today: 'اليوم', total: 'الإجمالي', numLocale: 'ar-SA' },
@@ -33,9 +38,12 @@ async function fetchCount(
   namespace: string,
   key: string
 ): Promise<number | null> {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 2500);
   try {
     const res = await fetch(`${API_BASE}/${mode}/${namespace}/${key}`, {
       cache: 'no-store',
+      signal: controller.signal,
     });
     if (res.status === 404) return 0;
     if (!res.ok) return null;
@@ -45,6 +53,8 @@ async function fetchCount(
       : null;
   } catch {
     return null;
+  } finally {
+    window.clearTimeout(timer);
   }
 }
 
