@@ -1194,22 +1194,40 @@
       "id": "pulse-ko-vibe-coding-games-1",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "NC AI, AI 게임 개발 공모전 개최…교육생 시장 진출 지원",
-      "source": "테크월드",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CYmVLRjhsdnA4dU5TME9HVkxydFRNZDVWZFo4Ty1aT1EySm5Yc0h2SDlSUkhwY1F4bS1UazdTNF83bnRBUllRODNORUtiX3QxYUlSMFJYVmI2M2hHWXhsSXV1ZXdqRzJx?oc=5",
+      "title": "[대구소식]폴리텍영남, 바이브코딩·에이전틱 과정 22명 배출 등",
+      "source": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45M3dUdTRwTjFtTVpWOHZRUzBESnczbWRoNDJnVjQ1VkQ1YlAwNklwajNDMmJ4MmdlaGZVblhOMllDb2E5R0lfc29jSWhkQ19GUVpFNHVmRXZfS2RDdUw4TdIBeEFVX3lxTE9jZ2U0ZXRrSXRBV2M0alZPRHItdUhLa21YTzNIZ1hnYTBSYVpOU2paTEltRHNxRlBYUHcxcFJBNTZUVXlzMnZqRm1sN0xZUm04MFBYS0ZBSjdjdkxSbTYzaEpIWHFndGZLd0VvOWY3aUZ0LXMtemY2aQ?oc=5",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "바이브코딩스쿨, 한양대 ERICA와 기가레인 재직자 생성형 AI 업무자동화교육 운영",
+      "source": "www.dt.co.kr",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9UTU8tbkxFZjB3VjZMNy13dF90NzFVM04xS0pyb1V1UmQ0enQxdmNWV24tWG1XMWZFZjRPWklFZVVTZmxjcENJZldKVzI1QQ?oc=5",
       "publishedAt": "2026-12-14"
     },
     {
       "id": "pulse-ko-ai-tips-6",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 클로드 코드에 도구 15개 연결하기, 설치 명령어 총정리",
+      "title": "[AI 활용팁] 메타 뮤즈에 ffmpeg 스킬 넣고 말로 영상 편집하기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uQlN0bzZRZnBtWENKSjFjTEdwRlF5R2ptQ2MzXzdlNWhKTHF1MG5DaXZZZXBEV2dEZEhyT3RlWDdWM2M0VkJpMDBEMTkzOGM?oc=5",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 클로드 코드에 직원 채용하기, 분야별 도구 연결 명령어 정리",
       "source": "AI 매터스",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNRnA5eGt0TWpmRWpmdUFDWE5pMUtaX2UzUDJrQnFWaUN0dnpxMDFrTTB1Z3FJbFQ2aUlJS2E5dVNISUNNWGhoQTltQVV1SDA?oc=5",
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "pulse-ko-ai-tips-7",
+      "id": "pulse-ko-ai-tips-8",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 챗GPT 닷으로 매일 아침 채용 공고 추려 받기",
@@ -1218,30 +1236,21 @@
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT 사진 한 장으로 인디 만화 한 페이지 만들기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9JclktUFZNZ0xhQ2MyRGR6UTNJM0ZDVzMxVjRKUDhMZzBUY1Vqa19uamZFN0VYY2xPeXBDWlpUeHF4VEY2NWUtRk1JMzA5Zm8?oc=5",
-      "publishedAt": "2026-12-14"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
+      "id": "pulse-en-vibe-coding-games-10",
       "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "“쉽게 돈 벌던 호시절 끝났다” 바이브 코딩의 변곡점",
-      "source": "포춘코리아",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE00UFVOWmYwanh5MFVudjJYZVVUdldXa25lSDhyd09BcEJ3Z3Q2NVlYdlBpb3d1YmxIakRFMWZFakh1enJhcXZ2Ykt2eVB4bS0xamRFOGFTcUYyQjA1bFc4ZnBZS05zMWh0d21WQmQ3QkRHQdIBdkFVX3lxTE55M1dCVzd0VExFSWozT3ozTjJNMkxpSzEyUGJvZXgyN0VaaThTZVVDVkRUaU9uc2tDZ1h1MjZTMmtIUXVJX0VnVjFZQjFhemc1d1J3ek5leTBlMUMyN042cXVFUFN4V19mZFZjSGhUUkNfZEdNU2c?oc=5",
-      "publishedAt": "2026-12-13"
+      "lang": "en",
+      "title": "xQc Builds Game Solely with AI Swarms on Stream",
+      "source": "X",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE0tTWtod0F3U1duRlVmY2NUNUNJVElWT3NocnZsTDFWaDFNQVg3ckdscm92MkJMdmwwYlkwNUtQRWk2M19vMGxKUEFZS3ItNFJIXzFnZlJXbw?oc=5",
+      "publishedAt": "2026-12-14"
     },
     {
       "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "3년 뒤 기업용 앱 절반은 '바이브 코딩'…비개발자 시대 온다",
-      "source": "지디넷코리아",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5rb2U0d3hnZUJ6VFgtcWpWdnY4QU8wWkpVZEJoZ085Zmo0Y2RTaldoWFJLRVg0OGxKZWNZMUd1R0FjOTg0YmNzMVpGUFlIbUZOaVVEZ0t3?oc=5",
+      "title": "“쉽게 돈 벌던 호시절 끝났다” 바이브 코딩의 변곡점",
+      "source": "포춘코리아",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE00UFVOWmYwanh5MFVudjJYZVVUdldXa25lSDhyd09BcEJ3Z3Q2NVlYdlBpb3d1YmxIakRFMWZFakh1enJhcXZ2Ykt2eVB4bS0xamRFOGFTcUYyQjA1bFc4ZnBZS05zMWh0d21WQmQ3QkRHQdIBdkFVX3lxTE55M1dCVzd0VExFSWozT3ozTjJNMkxpSzEyUGJvZXgyN0VaaThTZVVDVkRUaU9uc2tDZ1h1MjZTMmtIUXVJX0VnVjFZQjFhemc1d1J3ek5leTBlMUMyN042cXVFUFN4V19mZFZjSGhUUkNfZEdNU2c?oc=5",
       "publishedAt": "2026-12-13"
     },
     {
@@ -1299,7 +1308,7 @@
       "publishedAt": "2026-12-05"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
+      "id": "pulse-en-vibe-coding-games-11",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Treasury CIO Vibe Codes Video Game Amid Cyberattack",
@@ -1335,22 +1344,13 @@
       "publishedAt": "2026-11-03"
     },
     {
-      "id": "pulse-en-vibe-coding-games-11",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "The October inflection point for vibe game development · simonwillison.net",
-      "source": "Kottke.org",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1WakRLaGhaS0pfOXhaSEVVb2dad1ZhVzJ1b3Brc0RCaUhJam43UmFSNHhqcVNNWm9FeGhZaWphMEVhZUhvbnNqNy1KanpReWRHZG9xQ3dWelhKZ0lCUEFBUnVnUHJWWGJ0SWc?oc=5",
-      "publishedAt": "2026-11-02"
-    },
-    {
       "id": "pulse-en-free-courses-15",
       "category": "free-courses",
       "lang": "en",
-      "title": "UMSL partners with Scale AI to offer free AI course for K-12 teachers nationwide",
-      "source": "The Business Journals",
-      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPQnA0LWE2WnpLMmUtd0FwcHVqVDBRX3dYMVdIMDVMRlNfSEh3U1pRV0pNRWZ5Y1htTDh3VFV6V0VfT2xORklid1dtM3c3OFJESjR3cXZ5UjVuS3FLcWNNVEJsdTREQkRjRDdyWjhHc2VaLTJmMFQ2TUlXdElwelFDc0hMTVRQa1F3Y3dCaHBkcUlZbjJmazdWNG56d3NIcWR3ZlNNSFNn?oc=5",
-      "publishedAt": "2026-10-30"
+      "title": "Lindbergh partners with UMSL, Scale AI to launch national free AI course for educators",
+      "source": "St. Louis Call Newspapers",
+      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRXdON2tKQjB4MDNiXzUwWjBKa0E3ZFlPX3dDejYtWnNCVDNWM3BXMTJ2dThhN0RxV3FkY0pOMEZlb1JrY2VGaldOa0RzOXpHZ1ZJZ19DcU96ODdyRW85bFcyOTRFR1B2bmNaczZZcUVZNEFFckVUV1ladG13OWVESDZMMjVFb0Q1M25ob2ZORGxQbVpNdW1oc3hEajdpblQydzdVanVNYWdBX1VnZHU5SzZGYw?oc=5",
+      "publishedAt": "2026-11-02"
     }
   ]
 }
