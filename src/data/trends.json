@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-14",
+  "lastSynced": "2026-12-16",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1194,54 +1194,81 @@
       "id": "pulse-ko-vibe-coding-games-1",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "[대구소식]폴리텍영남, 바이브코딩·에이전틱 과정 22명 배출 등",
-      "source": "뉴시스",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE45M3dUdTRwTjFtTVpWOHZRUzBESnczbWRoNDJnVjQ1VkQ1YlAwNklwajNDMmJ4MmdlaGZVblhOMllDb2E5R0lfc29jSWhkQ19GUVpFNHVmRXZfS2RDdUw4TdIBeEFVX3lxTE9jZ2U0ZXRrSXRBV2M0alZPRHItdUhLa21YTzNIZ1hnYTBSYVpOU2paTEltRHNxRlBYUHcxcFJBNTZUVXlzMnZqRm1sN0xZUm04MFBYS0ZBSjdjdkxSbTYzaEpIWHFndGZLd0VvOWY3aUZ0LXMtemY2aQ?oc=5",
-      "publishedAt": "2026-12-14"
+      "title": "무안・목포・신안, 상상이 수업이 되는 교실, 바이브 코딩으로 열다!",
+      "source": "전남교육통",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1rdTFkeUNSTnlTMGdyWG4zREJnaGh4UG9oaENYV2RCc3ZtTjdtNm10Z1hZY0JxNkZJQndwZFIyXzFnZDd0ZnhpRTZNRzZub1A0Mms4bTI3RkZpOG10X2ViWXhhWkNUUW5p?oc=5",
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "pulse-ko-vibe-coding-games-2",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "바이브코딩스쿨, 한양대 ERICA와 기가레인 재직자 생성형 AI 업무자동화교육 운영",
-      "source": "www.dt.co.kr",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9UTU8tbkxFZjB3VjZMNy13dF90NzFVM04xS0pyb1V1UmQ0enQxdmNWV24tWG1XMWZFZjRPWklFZVVTZmxjcENJZldKVzI1QQ?oc=5",
-      "publishedAt": "2026-12-14"
+      "title": "호산대 교원들, ‘바이브 코딩’으로 전공별 수업 도구 직접 제작",
+      "source": "경북일보",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1VanZWX3A3UzllYm15X1NJaTRNb1BIYkN3QTJiZFJrU1BIbkdfMFRZY3ZTMlZVUjlVQm5ydDRWbWZIRU1IN0xsSW1neUlsbjdBQ2Z4aFJZNGFLd1loYW4zRENIQU1HdC03RW5jbVA1RQ?oc=5",
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "pulse-ko-ai-tips-6",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 메타 뮤즈에 ffmpeg 스킬 넣고 말로 영상 편집하기",
+      "title": "[AI 활용팁] AI 답변에 우리 브랜드 나오는지 무료로 점검하는 법",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5uQlN0bzZRZnBtWENKSjFjTEdwRlF5R2ptQ2MzXzdlNWhKTHF1MG5DaXZZZXBEV2dEZEhyT3RlWDdWM2M0VkJpMDBEMTkzOGM?oc=5",
-      "publishedAt": "2026-12-14"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLUWxBNm1UVjJVT0tTTWRvT3pPQXFVN0VQQl92ZFVOdjZfSG43WGhGMnhxdHdyanVWQVVERTVnLXpzNmxRMU1mZC1LSUpmZ3c?oc=5",
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "pulse-ko-ai-tips-7",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 클로드 코드에 직원 채용하기, 분야별 도구 연결 명령어 정리",
+      "title": "[AI 활용팁] 피그마 에이전트에 후속 작업 미리 지시하고 댓글 반영하기",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBNRnA5eGt0TWpmRWpmdUFDWE5pMUtaX2UzUDJrQnFWaUN0dnpxMDFrTTB1Z3FJbFQ2aUlJS2E5dVNISUNNWGhoQTltQVV1SDA?oc=5",
-      "publishedAt": "2026-12-14"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nTERvOVZRNDZWaFhob1gxOVVyeG04RWl3YXRxTnl5ZXM2SFFiVDNqMl81c3pnY2Z5WTg1ZjdOQ0tyaTgyYl9TaDVhellEUWs?oc=5",
+      "publishedAt": "2026-12-16"
     },
     {
       "id": "pulse-ko-ai-tips-8",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT 닷으로 매일 아침 채용 공고 추려 받기",
+      "title": "[AI 활용팁] 톡톡박사로 정부 혜택 찾고 아침 날씨 예약하는 법",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1xUmF1S1l2NlJXZkxWRGFHc0pLc2R2aWx3TEx6aDQzODQ0YWNJVzYwWlJabXd6SjlnTWhzMEUyRlUyTTY2ZkpsQm51QTZSQ0U?oc=5",
-      "publishedAt": "2026-12-14"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9WdEJuSTd1d2k0M3l6NWlYaUVVZFM1akRRYno1NFFsakt2eW9pU00zMDRkalJzOTZHM1F2SXUwV0tzZzdqWnpOWmF4WHJYWEk?oc=5",
+      "publishedAt": "2026-12-16"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
+      "id": "pulse-en-vibe-coding-games-9",
       "category": "vibe-coding-games",
       "lang": "en",
-      "title": "xQc Builds Game Solely with AI Swarms on Stream",
+      "title": "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
+      "source": "Decrypt",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGF3dDRZT2V4OEJ5QnM5QWI4SVU5REljV1I0RFd3RDZxenpKeGNJTURxY1lERzVIYVBBRFJDNnBPc0tCX3d3SXRLYkhudGRpNDZHMld3Q3EyX0d6dFJ0dGp3NXZHbVR3YnFXU1hPZXUtNFpWcmVlcV9UdWt2VFFHWVczLU1tdw?oc=5",
+      "publishedAt": "2026-12-16"
+    },
+    {
+      "id": "pulse-en-free-courses-15",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Amii says its free AI course for Canadians is now live",
+      "source": "Digg",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1LU0RmWUFrYl9UNEhYNHZRbFdLWWdBY1Y5Y0ctOWd1ZkoyT1dkN04yNGVYUERNVnA1T19uMFJvMXpZdw?oc=5",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "pulse-en-free-courses-17",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Canada launches free AI course under $13 million literacy initiative",
+      "source": "Traders Union",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNeGpWVWxjc2tiR0hCVmF2MUNJYVlUWkdTSTluZ1k1Z1FPT0VLb3c3T2Y1UnI5T0c0dXFsM292X3Q5QzZ1azlHOWJ2NldXc21DOEF1N0tXZER0T1RMdXFDa2lPTGI5akZYNHQ3Y3ZyTW4xbURvZC1DbWNNZGVFYmp6WHBBM3lIZw?oc=5",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-11",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "xQc Builds Roblox Game with AI Agent Swarms and Zero Code",
       "source": "X",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE0tTWtod0F3U1duRlVmY2NUNUNJVElWT3NocnZsTDFWaDFNQVg3ckdscm92MkJMdmwwYlkwNUtQRWk2M19vMGxKUEFZS3ItNFJIXzFnZlJXbw?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsT2dJRTAtSG4xWHdlMFdXNklDbE51R2JjSXhmMmpXNXhzSWtDZHV5SjFIaVNTbDluNkEyRTJXS1J3cW54dDFldW9YaU9na3hPNXZLc1VmNA?oc=5",
       "publishedAt": "2026-12-14"
     },
     {
@@ -1272,7 +1299,7 @@
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "pulse-en-ai-tips-16",
+      "id": "pulse-en-ai-tips-18",
       "category": "ai-tips",
       "lang": "en",
       "title": "Qblox Reports 6.1 Microsecond GPU Round-Trip Latency With NVIDIA NVQLink and DGX Spark",
@@ -1281,7 +1308,7 @@
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "pulse-en-vibe-coding-games-9",
+      "id": "pulse-en-vibe-coding-games-10",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Nintendo game cartridges just joined the vibe-coding party thanks to Epilogue",
@@ -1299,31 +1326,13 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-tips-18",
+      "id": "pulse-en-ai-tips-19",
       "category": "ai-tips",
       "lang": "en",
-      "title": "Qwen4-35B-A3B on DGX Spark: FP8 Works, NVFP4 Fails",
-      "source": "OrcaRouter",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0wQW1TVVhGb09LNnFLeGFOcHNRSUlSOFkxYWF5Z2tXb0dyNG5NQU9aMU9HRnNrOHByOGpCN3NfdnJUekpjaFBidVZZdzNQZ1prRHp1Mmt6SVFVcjRDNndtUElVYy1Vd2w3dHc?oc=5",
-      "publishedAt": "2026-12-05"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-11",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "Treasury CIO Vibe Codes Video Game Amid Cyberattack",
-      "source": "Gizmodo",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQWm8zZEItLXdnY3c4S3ptZjNZMkpwNW9DSVZ0WTJpQl9FOGRqb2czRXBQYTU3bzAwVWdDQV9jMHFnUjJwOE1PbHpscUF3NFdLQVlGMVRfWXJwekc4YlRCTzFmYld6MDhnbU51Y3V4V191MW1NcWlWZG93XzM3bEF2R3FtdEI1TzFwZ25pNE5uUU55YmRJNkU0UTdNMk52eUNvN1hNemhBcU5iZ2sydnVR?oc=5",
-      "publishedAt": "2026-11-25"
-    },
-    {
-      "id": "pulse-en-ai-tips-17",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "DGX Spark HPC Developer Kit: 4 Nodes, 512 GB",
+      "title": "Ryzen AI Halo vs DGX Spark: 192 GB vs 128 GB [2026]",
       "source": "shattered.io",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdmo0ODVzektiWTB6VDJDbmNZRklWNllpOVVLUmdRSDNSdXFJMXdpV0tqT0tnejFFbGFFN1JfSm5NOEVSSFQxVGw3SUxwWW51WEx0UWI0ZTI4NENTZmNrdFJndkplZmtzSDc0UDZZVEpxbGt6OWQ1eWMzdkFWNWRxb3l1cmtaODdP?oc=5",
-      "publishedAt": "2026-11-18"
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ncE5LMWtBczZJMEJqWWpKOG91ank3NVBZTVRZZXRCU0UxbHBjZ2VaRHB3d1llOG1VRWRyYUdtczFEYWN2cnB0SmJuYWZZQ1RCTWVSQVROYzhMUWJUeU5BNUNXZzRSU3FQYktha0liUzhEZ2ZTMXVr?oc=5",
+      "publishedAt": "2026-12-11"
     },
     {
       "id": "pulse-ko-ai-side-hustle-4",
@@ -1342,15 +1351,6 @@
       "source": "Iredell Free News",
       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXVBLU5xQjc3cC1CNHVhcjlhT1lPemVnaTlDMnV3ZXhlb1FvR2xkOFlMODYwdEk5VHBNNFl4QnBPQnZpaFJWTUlPbHpwMmVrV3RkSHpDUXNiRjZYcUNzUkNxczFoN21KTHRuQXdGaG9KN3RCMEJ6a1BNTUNEQ3k1VmhKQjV3eHNSZW5uekJJRHNZbmg3dDNYRFNydUE?oc=5",
       "publishedAt": "2026-11-03"
-    },
-    {
-      "id": "pulse-en-free-courses-15",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Lindbergh partners with UMSL, Scale AI to launch national free AI course for educators",
-      "source": "St. Louis Call Newspapers",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNRXdON2tKQjB4MDNiXzUwWjBKa0E3ZFlPX3dDejYtWnNCVDNWM3BXMTJ2dThhN0RxV3FkY0pOMEZlb1JrY2VGaldOa0RzOXpHZ1ZJZ19DcU96ODdyRW85bFcyOTRFR1B2bmNaczZZcUVZNEFFckVUV1ladG13OWVESDZMMjVFb0Q1M25ob2ZORGxQbVpNdW1oc3hEajdpblQydzdVanVNYWdBX1VnZHU5SzZGYw?oc=5",
-      "publishedAt": "2026-11-02"
     }
   ]
 }

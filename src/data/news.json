@@ -1,6 +1,195 @@
 {
-  "lastSynced": "2026-12-14",
+  "lastSynced": "2026-12-16",
   "issues": [
+    {
+      "slug": "2026-12-16-daily-ai-briefing",
+      "issueNumber": 8,
+      "date": "2026-12-16",
+      "badge": {
+        "en": "Issue #8 · 2026-12-16",
+        "ko": "제8호 · 2026-12-16 데일리 브리핑",
+        "ja": "第8号 · 2026-12-16",
+        "es": "Edición #8 · 2026-12-16"
+      },
+      "title": {
+        "en": "Gemini's Free Mac Computer Use, OpenPilot 1.0 Milestone, and AMD CUDA Rust Runtimes",
+        "ko": "제미나이 맥용 컴퓨터 유즈 무료화, 오픈파일럿 1.0 출시, AMD CUDA Rust 런타임",
+        "ja": "GeminiのMac用コンピュータユーズ無料化、OpenPilot 1.0、AMD CUDA Rustランタイム",
+        "es": "Uso de computadora de Gemini gratis en Mac, OpenPilot 1.0 y tiempo de ejecución Rust para CUDA en AMD"
+      },
+      "subtitle": {
+        "en": "Exploring major breakthroughs in cloud-to-local AI tooling, open-source driving, and developer runtimes.",
+        "ko": "클라우드·로컬 AI 도구의 혁신부터 오픈소스 자율주행 및 개발자 런타임 소식까지 심층 분석합니다.",
+        "ja": "クラウドからローカルへのAIツール、オープンソース自動運転、開発者向けランタイムの最新動向。",
+        "es": "Explorando los principales avances en herramientas de IA local y en la nube, conducción autónoma y runtimes."
+      },
+      "tldr": {
+        "en": [
+          "Google makes Gemini's computer use features entirely free on Mac desktop systems.",
+          "Comma.ai officially launches OpenPilot 1.0, marking a major milestone in open-source ADAS.",
+          "A new 10MB pure Rust runtime lets developers execute CUDA binaries on AMD GPUs without ROCm."
+        ],
+        "ko": [
+          "구글이 맥 데스크톱 환경에서 제미나이의 컴퓨터 유즈(Computer Use) 기능을 전면 무료화했습니다.",
+          "콤마닷AI(Comma.ai)가 오픈소스 자율주행의 이념을 담은 오픈파일럿 1.0(OpenPilot 1.0)을 공식 출시했습니다.",
+          "ROCm 없이도 AMD GPU에서 순수 CUDA 바이너리를 실행할 수 있는 10MB 크기의 Rust 런타임이 공개되었습니다."
+        ],
+        "ja": [
+          "GoogleがMacデスクトップ向けにGeminiのコンピュータユーズ機能を完全に無料化しました。",
+          "Comma.aiがオープンソース自動運転の画期的なマイルストーンとなるOpenPilot 1.0を正式リリースしました。",
+          "ROCmなしでAMD GPU上でCUDAバイナリを実行できる10MBの純粋なRustランタイムが登場しました。"
+        ],
+        "es": [
+          "Google hace que las funciones de uso de computadora de Gemini sean completamente gratuitas en Mac.",
+          "Comma.ai lanza oficialmente OpenPilot 1.0, marcando un hito importante en la asistencia de conducción de código abierto.",
+          "Un nuevo runtime de Rust de 10MB permite ejecutar binarios de CUDA en GPUs AMD sin necesidad de ROCm."
+        ]
+      },
+      "stories": [
+        {
+          "id": "gemini-computer-use-mac",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Gemini's Computer Use is Now Free on Mac Desktop Environments",
+            "ko": "맥(Mac) 데스크톱 환경에서 제미나이 컴퓨터 유즈(Computer Use) 기능 무료 제공",
+            "ja": "Geminiのコンピュータユーズ機能がMacデスクトップで無料に",
+            "es": "El uso de computadora de Gemini ahora es gratuito en escritorios Mac"
+          },
+          "summary": {
+            "en": "Google has rolled out its advanced Gemini computer use capabilities to Mac users at zero cost. This allows the AI model to interact directly with macOS interfaces, click buttons, and execute multi-step workflows automatically.",
+            "ko": "구글이 맥 사용자를 대상으로 첨단 제미나이 컴퓨터 유즈 기능을 비용 부담 없이 전면 개방했습니다. AI 모델이 macOS 인터페이스와 직접 상호작용하며 버튼을 누르고 다단계 워크플로우를 자동 수행할 수 있습니다.",
+            "ja": "Googleは、高度なGeminiのコンピュータユーズ機能をMacユーザー向けに完全無料で提供開始しました。AIモデルがmacOSのインターフェースと直接対話し、自動でワークフローを実行できます。",
+            "es": "Google ha desplegado las capacidades avanzadas de uso de computadora de Gemini para usuarios de Mac sin costo alguno, permitiendo interactuar directamente con macOS."
+          },
+          "communityReaction": {
+            "en": "Power users and developers on Hacker News praised the accessibility boost, though some expressed early caution regarding permission safety and background system access.",
+            "ko": "해커뉴스(Hacker News)의 개발자들은 접근성 대폭 향상에 환호하면서도, 백그라운드 시스템 제어 권한과 보안 측면에 대해서는 신중한 입장을 보였습니다.",
+            "ja": "Hacker Newsの開発者らはアクセシビリティの向上を歓迎する一方、システム権限の安全性やバックグラウンド制御に対する慎重な意見も見られました。",
+            "es": "Los desarrolladores elogiaron el aumento de accesibilidad, aunque expresaron cautela inicial sobre la seguridad de los permisos y el acceso al sistema."
+          },
+          "hardwareTakeaway": {
+            "en": "Ideal for Apple Silicon Mac users looking to automate repetitive tasks via cloud AI orchestration without requiring heavy local VRAM.",
+            "ko": "고성능 로컬 VRAM 없이도 클라우드 AI 오케스트레이션을 통해 반복 업무를 자동화하려는 애플 실리콘 맥 사용자에게 최적입니다.",
+            "ja": "大容量のローカルVRAMを必要とせず、クラウドAIオーケストレーションで定型業務を自動化したいApple Silicon Macユーザーに最適です。",
+            "es": "Ideal para usuarios de Mac con Apple Silicon que buscan automatizar tareas repetitivas mediante la orquestación de IA en la nube sin requerir VRAM local pesada."
+          },
+          "sourceName": "The Verge",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWWtRT2JuUzFUYlZvWDh6U2VYUmstbFVYTTBlS0FDb2w1THZ5MWtEdGNma29lMUZNSVNNVjEwcWNTeW1Fb2ROT2NSeWRxVXhQSGZHT1VrYWpmZkRTTE55NDJwMmo2VVJ5NS1uYVpvYkxHcUxHUkVFRHRLYzQ5VUJ2R2kwb3ItSUdiN2RBeEFab1NVRXNrZF8tU3BMUQ?oc=5",
+          "relatedDeviceSlug": "rtx-4060-8gb"
+        },
+        {
+          "id": "openpilot-1-0",
+          "category": "community-pulse",
+          "headline": {
+            "en": "Comma.ai Officially Releases OpenPilot 1.0 Milestone",
+            "ko": "콤마닷AI, 오픈소스 자율주행의 정점 '오픈파일럿 1.0(OpenPilot 1.0)' 공식 발표",
+            "ja": "Comma.ai、オープンソース自動運転の節目となる「OpenPilot 1.0」を正式リリース",
+            "es": "Comma.ai lanza oficialmente el hito OpenPilot 1.0"
+          },
+          "summary": {
+            "en": "Comma.ai has marked a massive milestone by launching OpenPilot 1.0, solidifying its open-source driving assistant stack. The release stabilizes edge inference pipelines and broadens vehicle compatibility.",
+            "ko": "콤마닷AI가 오픈소스 주행 보조 스택의 완성도를 높인 오픈파일럿 1.0을 공식 출시했습니다. 엣지 추론 파이프라인의 안정성을 극대화하고 차량 호환성을 대폭 확장한 것이 특징입니다.",
+            "ja": "Comma.aiがオープンソースの運転支援スタックであるOpenPilot 1.0をリリースしました。エッジ推推理論パイプラインの安定化と、車両互換性の拡大を実現しています。",
+            "es": "Comma.ai ha alcanzado un gran hito al lanzar OpenPilot 1.0, consolidando su pila de asistencia de conducción de código abierto con mayor estabilidad."
+          },
+          "communityReaction": {
+            "en": "Trending heavily across GitHub and Hacker News, enthusiasts praised the transparent hardware-software co-design while debating regulatory hurdles in various regions.",
+            "ko": "깃허브와 해커뉴스에서 뜨거운 반응을 얻었으며, 투명한 하드웨어-소프트웨어 공동 설계에 찬사가 쏟아지는 동시에 지역별 규제 장벽에 대한 토론이 이어졌습니다.",
+            "ja": "GitHubやHacker Newsで大きな話題となり、透明性の高いハードウェアとソフトウェアの協調設計が称賛される一方、規制の壁についても議論されました。",
+            "es": "Tendencia en GitHub y Hacker News, los entusiastas elogiaron el diseño conjunto de hardware y software transparente mientras debatían los obstáculos regulatorios."
+          },
+          "hardwareTakeaway": {
+            "en": "Demonstrates the immense potential of running optimized real-time neural networks on embedded edge hardware without massive data center reliance.",
+            "ko": "대형 데이터센터 의존 없이 임베디드 엣지 하드웨어에서 최적화된 실시간 신경망을 구동하는 강력한 가능성을 보여줍니다.",
+            "ja": "大規模なデータセンターに依存せず、組み込みエッジハードウェアで最適化されたリアルタイムニューラルネットワークを稼働させる可能性を示しています。",
+            "es": "Demuestra el enorme potencial de ejecutar redes neuronales optimizadas en tiempo real en hardware embebido sin depender de centros de datos masivos."
+          },
+          "sourceName": "Comma.ai Blog",
+          "sourceUrl": "https://blog.comma.ai/openpilot1.0/"
+        },
+        {
+          "id": "amda-rust-cuda-runtime",
+          "category": "local-ai",
+          "headline": {
+            "en": "AMDA: A 10MB Pure Rust Runtime to Execute CUDA Binaries on AMD GPUs Without ROCm",
+            "ko": "AMDA: ROCm 없이 AMD GPU에서 CUDA 바이너리를 실행하는 10MB 순수 Rust 런타임",
+            "ja": "AMDA：ROCmなしでAMD GPU上でCUDAバイナリを実行する10MBの純粋なRustランタイム",
+            "es": "AMDA: Un runtime de Rust puro de 10MB para ejecutar binarios CUDA en GPUs AMD sin ROCm"
+          },
+          "summary": {
+            "en": "A new developer project named AMDA allows users to run compiled CUDA binaries directly on AMD graphics hardware using a lightweight 10MB pure Rust runtime, bypassing the need for heavy ROCm installations.",
+            "ko": "무거운 ROCm 설치 과정 없이, 가벼운 10MB 크기의 순수 Rust 런타임을 통해 컴파일된 CUDA 바이너리를 AMD 그래픽스 하드웨어에서 직접 실행할 수 있게 해주는 오픈소스 프로젝트 'AMDA'가 공개되었습니다.",
+            "ja": "重いROCmのインストールをバイパスし、軽量な10MBの純粋なRustランタイムを使用してAMD製グラフィックスハードウェア上でコンパイル済みCUDAバイナリを直接実行できるプロジェクトが登場しました。",
+            "es": "Un nuevo proyecto de desarrollador llamado AMDA permite ejecutar binarios CUDA compilados directamente en hardware gráfico AMD usando un runtime Rust de 10MB."
+          },
+          "communityReaction": {
+            "en": "GeekNews and Hacker News developers hailed it as a clever workaround for the long-standing software lock-in barrier between NVIDIA CUDA and AMD hardware ecosystems.",
+            "ko": "긱뉴스 및 해커뉴스 개발자들은 엔비디아 CUDA와 AMD 하드웨어 생태계 사이에 오랫동안 존재해 온 소프트웨어 종속 장벽을 우회하는 기발한 시도라며 크게 호평했습니다.",
+            "ja": "GeekNewsやHacker Newsの開発者らは、NVIDIA CUDAとAMDハードウェアエコシステムの長年のソフトウェア囲い込みに対する巧妙な回避策だと賞賛しました。",
+            "es": "Los desarrolladores de GeekNews y Hacker News lo aclamaron como una solución ingeniosa para la barrera de dependencia entre los ecosistemas de NVIDIA y AMD."
+          },
+          "hardwareTakeaway": {
+            "en": "A potential game-changer for AMD Radeon users (like RX 7900 XTX or RX 7800 XT) wanting to experiment with compiled AI kernels without configuring complex ROCm environments.",
+            "ko": "복잡한 ROCm 환경 설정 없이 컴파일된 AI 커널을 실험해보고자 하는 AMD 라데온(Radeon) 사용자들에게 가뭄에 단비 같은 대안입니다.",
+            "ja": "複雑なROCm環境を構築することなく、コンパイル済みAIカーネルを試したいAMD Radeonユーザー（RX 7900 XTXなど）にとって画期的なツールです。",
+            "es": "Un cambio potencial para los usuarios de AMD Radeon que desean experimentar con núcleos de IA compilados sin configurar entornos ROCm complejos."
+          },
+          "sourceName": "GeekNews",
+          "sourceUrl": "https://news.hada.io/topic?id=39100&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "relatedDeviceSlug": "rx-7900-xtx-24gb"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Whether cloud-based AI agent tools like Gemini's computer use on Mac will outpace local open-weight automation frameworks.",
+          "ko": "맥에서의 제미나이 컴퓨터 유즈 같은 클라우드 기반 AI 에이전트 도구가 로컬 오픈웨이트 자동화 프레임워크를 압도할 것인가에 대한 열띤 토론.",
+          "ja": "MacでのGeminiのコンピュータユーズのようなクラウド型AIエージェントツールが、ローカルのオープンウェイト自動化フレームワークを凌駕するかどうか。",
+          "es": "Si las herramientas de agentes de IA en la nube superarán a los frameworks de automatización de código abierto locales."
+        },
+        "praised": {
+          "en": "The ingenious lightweight AMDA Rust runtime bridging the gap for AMD GPU owners to execute CUDA workloads.",
+          "ko": "AMD GPU 소유자들도 CUDA 워크로드를 실행할 수 있도록 장벽을 낮춘 기발하고 경량화된 AMDA Rust 런타임.",
+          "ja": "AMD GPUオーナーがCUDAワークロードを実行できるようにハードルを下げた、軽量で巧妙なAMDA Rustランタイム。",
+          "es": "El ingenioso y ligero runtime AMDA Rust que reduce la brecha para que los propietarios de GPUs AMD ejecuten cargas de trabajo CUDA."
+        },
+        "criticized": {
+          "en": "Persistent concerns regarding security hygiene, permission prompts, and unseen technical debt introduced by hasty AI attack tools.",
+          "ko": "보안 위생, 권한 승인 프롬프트, 그리고 성급한 AI 공격 도구가 초래하는 보이지 않는 기술 부채에 대한 지속적인 우려.",
+          "ja": "セキュリティ衛生、権限プロンプト、早計なAI攻撃ツールがもたらす目に見えない技術的負債に関する根強い懸念。",
+          "es": "Preocupaciones persistentes sobre la higiene de seguridad, los permisos y la deuda técnica invisible introducida por herramientas de ataque de IA apresuradas."
+        },
+        "bottomLine": {
+          "en": "As cloud tools turn free and developer runtimes break hardware monopolies, local and cloud AI are converging into a flexible hybrid reality.",
+          "ko": "클라우드 도구가 무료화되고 개발자 런타임이 하드웨어 독점을 허물면서, 로컬과 클라우드 AI는 유연한 하이브리드 현실로 수렴하고 있습니다.",
+          "ja": "クラウドツールが無料化され、開発者向けランタイムがハードウェアの独占を打破するにつれ、ローカルとクラウドのAIは柔軟なハイブリッド現実へと収束しています。",
+          "es": "A medida que las herramientas en la nube se vuelven gratuitas y los runtimes rompen monopolios de hardware, la IA local y en la nube convergen."
+        }
+      },
+      "shortsIdea": {
+        "en": "Show how AMDA lets you run CUDA workloads on an AMD GPU without ROCm in 30 seconds flat!",
+        "ko": "ROCm 없이 AMD GPU에서 30초 만에 CUDA 코드를 구동하는 AMDA 프로젝트의 놀라운 비밀을 숏폼으로 소개하세요!",
+        "ja": "ROCmなしでAMD GPU上でわずか30秒でCUDAコードを動かすAMDAプロジェクトの驚きの秘密をショート動画で解説！",
+        "es": "¡Muestra cómo AMDA te permite ejecutar cargas de trabajo CUDA en una GPU AMD sin ROCm en 30 segundos!"
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Simon Willison (AI Builder)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-14-daily-ai-briefing",
       "issueNumber": 7,
