@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-14",
+  "lastSynced": "2026-12-17",
   "services": [
     {
       "id": "chatgpt",
@@ -18,10 +18,10 @@
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "ChatGPT Plus ($20/mo): Higher GPT-6.2 / reasoning limits, Deep Research, image generation, and Advanced Voice.",
-        "ko": "ChatGPT Plus ($20/월): GPT-6.2 등 상위 추론 모델 넉넉한 한도, 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
-        "ja": "ChatGPT Plus（月額$20）：GPT-6.2など上位モデルの高上限、Deep Research、画像生成、高度な音声モード対応。",
-        "es": "ChatGPT Plus ($20/mes): Límites ampliados en modelos GPT-6.2, Deep Research, imágenes y voz avanzada."
+        "en": "ChatGPT Plus ($20/mo): Access to GPT-6.3 Astra (LMArena #1 Text & WebDev), Deep Research, image generation, and Advanced Voice.",
+        "ko": "ChatGPT Plus ($20/월): 최신 GPT-6.3 Astra (LMArena 텍스트·웹개발 1위), 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
+        "ja": "ChatGPT Plus（月額$20）：最新GPT-6.3 Astra（LMArena首位）、Deep Research、画像生成、高度な音声モード対応。",
+        "es": "ChatGPT Plus ($20/mes): Acceso a GPT-6.3 Astra (#1 en LMArena Texto y WebDev), Deep Research, imágenes y voz avanzada."
       },
       "bestFor": {
         "en": [
@@ -80,7 +80,7 @@
         },
         "privacyUrl": "https://privacy.openai.com/"
       },
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "id": "claude",
@@ -161,7 +161,7 @@
         },
         "privacyUrl": "https://privacy.anthropic.com/"
       },
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "id": "gemini",
@@ -242,7 +242,7 @@
         },
         "privacyUrl": "https://support.google.com/gemini/answer/13594961"
       },
-      "lastVerified": "2026-12-07"
+      "lastVerified": "2026-12-17"
     },
     {
       "id": "perplexity",
@@ -323,7 +323,7 @@
         },
         "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-policy"
       },
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "id": "notebooklm",
@@ -402,7 +402,7 @@
         },
         "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
       },
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "id": "deepseek-web",
@@ -483,7 +483,7 @@
         },
         "privacyUrl": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
       },
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     }
   ],
   "comparisonMatrix": [

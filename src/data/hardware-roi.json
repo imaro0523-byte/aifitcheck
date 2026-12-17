@@ -1,6 +1,6 @@
 {
-  "lastSynced": "2026-12-14",
-  "usdToKrw": 1325,
+  "lastSynced": "2026-12-17",
+  "usdToKrw": 1354,
   "presets": [
     {
       "deviceSlug": "mac-mini-m4-16gb",
@@ -504,34 +504,34 @@
   "newHardwareWatchlist": [
     {
       "id": "hw-apple-silicon-3",
-      "title": "Apple Mac Mini M6 review: another speed bump for the littlest member of the family",
-      "source": "Creative Bloq",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdzRDdjJ1My1sVk1MRHFyZzBjTVJXRlZadktQU2dFaEdnRHBIMW1kV2ptQzBJVFdiTVpsZ2xPU1luLWJpZGJDdGNNSm1oenlnY2RtZGZvRXh2c2NrcFFCMDYxZVNPVHIzeW9qOU5iRWFQOHF1UjMyUnp4Q01RQ3RFV3g4Y0lUejNYRDNPamZPeEFOVGxONndtblRtajlxMlhxTGlCM0dDb1FaMkdVeHlNMU1wbkdqaWlXTVE?oc=5",
-      "publishedAt": "2026-12-10",
+      "title": "SoloRack Launches Dedicated Mac mini M6 Rentals From 24 Hours, With Mac Studio M5 Ultra Coming Soon",
+      "source": "The Columbus Dispatch",
+      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQNUQ1bkJiZ2wzVENZTS15RW9VT0JyQklVcVpJMUtzMDZNcGdtTEp6UlJnRkZEZmFYeFQ4Y3gzbmg3TFVmZDFELXVTZjZ2YVJMZnpfSnNBWUZfVmJLNjNCT0pmVzFOZE8xSDFWU2pqcUdYQXlwcWYtYUgzb0JCV0hvXzJYZjlCUWJ5WkZMd1cxZDlhQXQ2ZlllOTNpZkdOZGVTODJ5UU1Bd3ZBN0tTYmp6YTZjaTBTZ2JrNkpjUG53NE9zYkFNcUVBbk5sSkdHSGt3SkU2YVRxSU9ZQ2UyTzRSUkxDTzhKQQ?oc=5",
+      "publishedAt": "2026-12-17",
       "tag": "apple-silicon"
     },
     {
       "id": "hw-apple-silicon-4",
-      "title": "Apple M6 Mac mini Black Friday deal: Get it for $120 cheaper at Amazon",
+      "title": "Best Apple deal: Save $149 on the Apple 2026 Mac Mini Desktop",
       "source": "Mashable",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE82SmVZVjBUV19NcGhaQ0t5REFRRFdUdnhDYWlQbmxhZl9RUFp3WkpLVk44aFhXZDU3VmtaR1p5Xy0ySmxzQTJrQjVHcjlvTHJDc2ZwWV8xWVR3M2lBRlNndngtMnhrVFNLVXBYQWJ3cW5HTXc?oc=5",
-      "publishedAt": "2026-12-10",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44ODdmcTlLNk95ZnlXLXJmU21BN0JVOE5oV2VOZHBoeWV4YmR4cVV4TjVRV0VLUnFlV0xURGpBa1pVY2NsM3VBNXVlMElycXJ6VFBxVlZidDd2WUZYWG9WMmlJc0k1dkVzVUJSUloycnZ2U2s3MWUwaA?oc=5",
+      "publishedAt": "2026-12-16",
       "tag": "apple-silicon"
     },
     {
-      "id": "hw-gpu-price-6",
-      "title": "RTX 5080 탑재, MSI 40주년 기념 프리미엄 PC 출시",
-      "source": "게임메카",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15UlpsZ21QUnR0cnVXc2JGMDl6cXRleDNHcVlHLWdKbFkwUlVYY25QZXJsNXBtXzJHUFJLNzViNi10WEhadVlFTWhJX0VxdFg3MGR2eHA0Y09ISlnSAVtBVV95cUxNeVJabGdtUFJ0dHJ1V3NiRjA5enF0ZXgzR3FZRy1nSmxZMFJVWGNuUGVybDVwbV8yR1BSSzc1YjYtdFhIWnVZRU1oSV9FcXRYNzBkdnhwNGNPSEpZ?oc=5",
-      "publishedAt": "2026-12-09",
+      "id": "hw-gpu-price-5",
+      "title": "RTX 5090 슈프림 품은 완성형 게이밍 PC… MSI, ‘MPG 인피니트 X2 AI’ 출시",
+      "source": "뉴스탭",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XaExDelA3dmY3dmswcU1YMHRQNXBDLWxrSGk1RUNCSFJ4TGY1bGpCOWFCVm1xSE5oSUhoa1J2Ql9aUzhwYTNfUnVHc0hRUGYxMEMxMWxPYS1FZnQwN0pRREUwcnotX1U0NUJKWQ?oc=5",
+      "publishedAt": "2026-12-14",
       "tag": "gpu-price"
     },
     {
-      "id": "hw-gpu-price-5",
-      "title": "클릭나라, GALAX 국가대표 에디션 출시 기념 행사 성료… RTX 5080 11대 추첨 판매",
-      "source": "뉴스탭",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBZd2MwdXo2cExzRmI5R2Iya0pPOWtfWURzMGdsaTRENk45aXdFTUdkbjJJbkxpYXMwLTNobV9LMUhDcml0RG05QUZWbjVZOVZFMm1ZNXE3MDJERVlVcGRmUHl5SjIyb3lIRDhyTg?oc=5",
-      "publishedAt": "2026-12-08",
+      "id": "hw-gpu-price-6",
+      "title": "MSI, RTX 5090 탑재한 플래그십 게이밍 데스크탑 출시",
+      "source": "게임메카",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kVm95YlU1V2ZvSXRkREhPdUpEd0RFWk03Vk4tNWQzWnFaNXpGNzlNdkxZWmExY18wd0ZyNzUyQUNUQXlLRWd3R0hTUkYzSm9wMUluUXppbXPSAVtBVV95cUxNM05NUFF3VFlhNDdOSXRzUkdnNGZKZmkyUzhYbXdITjRiVW03WFhBbXZ2X20tUnBGVVh3Mk5qUjE1VTZUX2NjR0RuUkhmbFVXakc5eTc1WnlBM01r?oc=5",
+      "publishedAt": "2026-12-14",
       "tag": "gpu-price"
     },
     {

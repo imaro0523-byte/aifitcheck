@@ -233,6 +233,36 @@ def collect_pipeline_status() -> dict:
     promo_total = len(promo_pack.get("channels") or [])
     promo_done = sum(1 for c in (promo_pack.get("channels") or []) if promo_tracker.get(c["id"]))
 
+    # Detect newly released frontier models in rankings.latestFrontierReleases not yet in ranked entries
+    untracked_frontier: list[dict] = []
+    try:
+        rk_obj = json.loads((ROOT / "src" / "data" / "rankings.json").read_text(encoding="utf-8"))
+        tracked_or = {
+            str(e.get("openRouterId", "")).lower().split(":")[0]
+            for e in (rk_obj.get("entries") or [])
+            if e.get("openRouterId")
+        }
+        lm_obj = json.loads((ROOT / "src" / "data" / "local-models.json").read_text(encoding="utf-8"))
+        for m in lm_obj:
+            if m.get("openRouterId"):
+                tracked_or.add(str(m["openRouterId"]).lower().split(":")[0])
+        seen_base: set[str] = set()
+        major_prefixes = ("openai/", "anthropic/", "google/", "deepseek/", "qwen/", "moonshotai/", "meta/")
+        for rel in (rk_obj.get("latestFrontierReleases") or []):
+            rid = str(rel.get("id", "")).lower()
+            base_id = rid.split(":")[0]
+            if not base_id.startswith(major_prefixes) or base_id in seen_base:
+                continue
+            seen_base.add(base_id)
+            if base_id not in tracked_or:
+                untracked_frontier.append({
+                    "id": base_id,
+                    "name": rel.get("name", base_id),
+                    "releasedAt": rel.get("releasedAt", ""),
+                })
+    except Exception:
+        pass
+
     return {
         "checkedAt": now_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
         "github": {
@@ -248,6 +278,7 @@ def collect_pipeline_status() -> dict:
             "rankings": read_last_synced("src/data/rankings.json"),
             "hardwareRoi": read_last_synced("src/data/hardware-roi.json"),
         },
+        "untrackedFrontier": untracked_frontier[:6],
         "scheduler": scheduler_info,
         "autopilot": ap_cfg,
         "youtube": {
@@ -1542,9 +1573,12 @@ async function loadPipelineStatus() {
     },
     {
       step: "2단계 · 매주 월 13:23 KST",
-      title: "📊 AI 랭킹·환율·장비·공식 링크 검증",
+      title: "📊 AI 랭킹·로컬 모델·공식 링크 검증",
       ok: p.github?.weeklySync?.conclusion === "success",
-      detail: `GitHub Actions: ${fmtRun(p.github?.weeklySync)}<br/>로컬 반영일: 랭킹 ${esc(p.dataFreshness?.rankings)} · 장비/환율 ${esc(p.dataFreshness?.hardwareRoi)}<br/>방식: HF/OpenRouter/환율/링크 HTTP 전수 검증 → PR`,
+      detail: `GitHub Actions: ${fmtRun(p.github?.weeklySync)}<br/>로컬 반영일: 랭킹 ${esc(p.dataFreshness?.rankings)} · 장비/환율 ${esc(p.dataFreshness?.hardwareRoi)}<br/>` +
+        ((p.untrackedFrontier && p.untrackedFrontier.length)
+          ? `<span style="color:#fde68a;">🆕 랭킹 미반영 신형 출시 감지: ${p.untrackedFrontier.map(x => esc(x.name)).join(", ")}</span>`
+          : `✅ 주요 프론티어 신형 모델이 랭킹·카탈로그에 최신 반영됨`),
     },
     {
       step: "3단계 · main 반영 즉시 자동",

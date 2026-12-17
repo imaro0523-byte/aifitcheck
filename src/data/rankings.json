@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-14",
+  "lastSynced": "2026-12-17",
   "methodologyNote": {
     "en": "December 2026 global rankings across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR. Live Hugging Face downloads, OpenRouter frontier model contexts/releases, and official URLs are auto-synced every Monday via GitHub Actions.",
     "ko": "2026년 12월 기준 개인 PC 사양 제한 없이 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 순위입니다. Artificial Analysis(Intelligence · Image · Video · Speech Arena), LMArena, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR을 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 공식 API와 출처 링크를 자동 동기화합니다.",
@@ -122,31 +122,63 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
       "rank": 2,
       "combinedRank": 2,
+      "id": "cloud-chat-gpt63",
+      "name": "OpenAI GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "track": "cloud",
+      "category": "chat",
+      "primaryBenchmark": "LMArena Text & WebDev #1 · AA Index #2 (64)",
+      "scoreDisplay": "AA Index 64 (#2) · LMArena #1 · 1.05M",
+      "highlight": {
+        "en": "Released Dec 11, 2026: GPT-6.3 Astra jumped to #1 on LMArena Text (Max) & WebDev and #2 on the Artificial Analysis Intelligence Index (64, just 1 pt behind Claude Fable 5.2 at ~4x lower cost/task), adding 24h Persistent Reasoning Mode and native audio/video.",
+        "ko": "2026년 12월 11일 전격 공개! LMArena 텍스트(Max)·웹개발 1위 및 Artificial Analysis 지능 지수 2위(64점, 1위와 단 1점 차이에 비용 효율 약 4배)로 도약한 최신 플래그십입니다. 24시간 지속 추론 모드와 네이티브 음성·영상을 지원합니다.",
+        "ja": "2026年12月11日公開。LMArena Text/WebDev首位・AA知能指数64（2位・約4倍のコスト効率）。最大24時間の持続推論モードとネイティブ音声・動画に対応。",
+        "es": "Lanzado el 11 de dic. 2026: #1 en LMArena Text/WebDev y #2 en Artificial Analysis (64 pts, ~4x más económico por tarea) con modo de razonamiento persistente de 24h."
+      },
+      "bestFor": {
+        "en": "All-round flagship chat, coding, science & best cost-to-intelligence",
+        "ko": "최상위 가성비 플래그십, 정밀 추론·코딩·과학·멀티모달 전천후 업무",
+        "ja": "最高コスパのフラッグシップ業務・精密推論・コーディング",
+        "es": "Mejor relación calidad-precio de frontera en chat, código y ciencia"
+      },
+      "minVramOrPrice": "Free Tier / ChatGPT Plus · Pro",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://chatgpt.com",
+      "openRouterId": "openai/gpt-6.3-astra",
+      "lastVerified": "2026-12-17",
+      "liveMetrics": {
+        "contextLength": 1050000,
+        "lastApiCheck": "2026-12-17"
+      }
+    },
+    {
+      "rank": 3,
+      "combinedRank": 3,
       "id": "cloud-chat-gemini-4",
       "name": "Google Gemini 4 (Carbon / Neon)",
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "LMArena Text #1 (1,515–1,525+ Elo)",
-      "scoreDisplay": "LMArena #1 Elo · 1M Native Multimodal",
+      "primaryBenchmark": "Artificial Analysis Top 3 (62) · 1M Native Multimodal",
+      "scoreDisplay": "AA Index 62 · 1M Native Multimodal",
       "highlight": {
-        "en": "Commands the top of LMArena blind human preference (1,510–1,525+ Elo) with native 1M-token audio, video, and codebase processing plus fast time-to-first-token.",
-        "ko": "LMArena 블라인드 선호도 최상위권(1,510~1,525+ Elo)! Gemini 4 Carbon과 Neon 라인업이 100만 토큰 네이티브 멀티모달과 빠른 응답 속도로 종합 최상위를 다툽니다.",
-        "ja": "LMArenaブラインド評価で1510〜1525+ Eloの最上位。100万トークンのネイティブマルチモーダル処理と高速応答が強み。",
-        "es": "Líder en LMArena (1,510–1,525+ Elo) con procesamiento nativo multimodal de 1M de tokens y respuesta veloz."
+        "en": "Stays in the global Top 3 (AA Index ~62) with native 1M-token audio, video, PDF, and codebase processing plus industry-leading speed and generous free/Pro value.",
+        "ko": "Artificial Analysis 상위 3강(~62점)! 100만 토큰 네이티브 영상·음성·PDF 멀티모달 처리와 압도적인 응답 속도, 무료·Google AI Pro 가성비가 강점입니다.",
+        "ja": "AA上位トップ3（約62）。100万トークンのネイティブ動画・音声・PDF解析と高速応答が強み。",
+        "es": "Top 3 global (~62) con procesamiento nativo multimodal de 1M de tokens y respuesta veloz."
       },
       "bestFor": {
-        "en": "1M-token multimedia, fast chat & top human preference",
-        "ko": "100만 토큰 PDF·영상 분석, 빠른 대화, 종합 멀티모달",
+        "en": "1M-token multimedia, fast chat & Google ecosystem",
+        "ko": "100만 토큰 PDF·영상 분석, 빠른 대화, 구글 생태계 연동",
         "ja": "100万トークン資料・動画解析と高速チャット",
         "es": "Contexto de 1M multimodal y conversación rápida"
       },
@@ -154,42 +186,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-neon",
-      "lastVerified": "2026-12-08",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-14"
-      }
-    },
-    {
-      "rank": 3,
-      "combinedRank": 3,
-      "id": "cloud-chat-gpt62",
-      "name": "OpenAI GPT-6.2 Astra / Sol",
-      "provider": "OpenAI",
-      "track": "cloud",
-      "category": "chat",
-      "primaryBenchmark": "Artificial Analysis & LMArena Top 3",
-      "scoreDisplay": "AA Index ~62 · 1.05M Context",
-      "highlight": {
-        "en": "OpenAI's flagship GPT-6.2 Astra (precision/reasoning) and Sol (high-efficiency) pair a 1.05M context window with top-tier structured logic and tool execution.",
-        "ko": "OpenAI의 최신 플래그십 GPT-6.2 Astra(정밀 추론)와 Sol(고효율) 라인업! 105만 토큰 컨텍스트와 정교한 구조화·도구 실행 능력으로 최상위 3강을 형성합니다.",
-        "ja": "105万トークン対応の最新フラッグシップGPT-6.2 Astra／高効率Sol。緻密な論理とツール実行でトップ3。",
-        "es": "Buque insignia de OpenAI con 1.05M de contexto, destacando en precisión lógica (Astra) y eficiencia (Sol)."
-      },
-      "bestFor": {
-        "en": "All-round enterprise tasks, precise logic & tool calling",
-        "ko": "정밀 업무, 구조화 분석, 전천후 ChatGPT 도구 활용",
-        "ja": "精密業務・構造化分析・万能ツール活用",
-        "es": "Precisión lógica, empresa y uso avanzado de herramientas"
-      },
-      "minVramOrPrice": "Free Tier / ChatGPT Plus · Pro",
-      "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/gpt-6.2-astra",
-      "lastVerified": "2026-12-14",
-      "liveMetrics": {
-        "contextLength": 1050000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -219,11 +219,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 165732,
-        "hfLikes": 2211,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 171146,
+        "hfLikes": 2331,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -251,15 +251,15 @@
       },
       "minVramOrPrice": "Multi-GPU Server (MoE)",
       "licenseOrAccess": "MIT (100% Open)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "localModelSlug": "deepseek-r1-distill-qwen-14b",
-      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
-      "openRouterId": "deepseek/deepseek-v4.1-flash-1017",
-      "lastVerified": "2026-12-14",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 489595,
-        "hfLikes": 5933,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 44508,
+        "hfLikes": 3421,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -287,14 +287,14 @@
       "minVramOrPrice": "20–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
       "officialUrl": "https://huggingface.co/Qwen/Qwen4-35B-A3B",
-      "localModelSlug": "qwen-2-5-32b",
+      "localModelSlug": "qwen-4-35b-a3b",
       "hfRepoId": "Qwen/Qwen4-35B-A3B",
       "openRouterId": "qwen/qwen4-35b-a3b",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 313071,
-        "hfLikes": 9556,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 355962,
+        "hfLikes": 10282,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -324,42 +324,42 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-reasoning-gpt62-astra",
-      "name": "OpenAI GPT-6.2 Astra Pro (Max)",
+      "id": "cloud-reasoning-gpt63-astra",
+      "name": "OpenAI GPT-6.3 Astra (Max / Persistent)",
       "provider": "OpenAI",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "AA Intelligence & Competition Math",
-      "scoreDisplay": "Top Formal Math & Science · 1.05M",
+      "primaryBenchmark": "AA Intelligence #2 (64) · Terminal-Bench-Science 79–83%",
+      "scoreDisplay": "AA 64 · 24h Persistent Reasoning · 1.05M",
       "highlight": {
-        "en": "Excels at rigorous competition mathematics, scientific derivations, and formal step-by-step verification across high-effort test-time compute.",
-        "ko": "고난도 경시 수학, 과학적 증명, 정밀한 단계별 검증이 필요한 이공계·논리 추론에서 최상위 정답률을 기록합니다.",
-        "ja": "難関数学・科学証明・厳密な段階検証で最上位の正答率を誇る推論モデル。",
-        "es": "Sobresale en matemáticas de competición, ciencia rigurosa y verificación paso a paso."
+        "en": "Dec 11, 2026 flagship introducing configurable effort (low→max) plus 24-hour Persistent Reasoning Mode—leading Terminal-Bench-Science (79–83%) and legal/financial reasoning at ~4x lower cost per task.",
+        "ko": "2026년 12월 11일 공개된 신형 추론 플래그십! 단계별 추론 강도(low~max)와 최대 24시간 지속 추론 모드를 도입해 과학 벤치마크(Terminal-Bench-Science 79~83%)와 법률·금융 분석을 약 4배 높은 가성비로 처리합니다.",
+        "ja": "2026年12月11日公開。最大24時間の持続推論モードを搭載し、科学・法務・金融推論を約4倍のコスト効率で実行。",
+        "es": "Lanzado el 11 dic. 2026 con modo de razonamiento persistente de 24h, liderando ciencia (79–83%) a ~4x menor costo."
       },
       "bestFor": {
-        "en": "Hard STEM proofs, math & formal verification",
-        "ko": "고난도 수학·과학 증명, 알고리즘·정밀 논리 검증",
-        "ja": "高度STEM証明・数学・厳密ロジック検証",
-        "es": "Demostraciones STEM, matemáticas y verificación formal"
+        "en": "Hard STEM research, legal/finance & 24h deep reasoning",
+        "ko": "고난도 과학·수학 연구, 법률·금융 분석, 장시간 심층 추론",
+        "ja": "高度STEM研究・法務金融分析・長時間深層推論",
+        "es": "Ciencia STEM, análisis legal/financiero y razonamiento profundo"
       },
       "minVramOrPrice": "ChatGPT Plus / Pro · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/gpt-6.2-astra-pro",
-      "lastVerified": "2026-12-14",
+      "openRouterId": "openai/gpt-6.3-astra",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1050000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -388,10 +388,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-carbon",
-      "lastVerified": "2026-12-08",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -421,11 +421,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 165732,
-        "hfLikes": 2211,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 171146,
+        "hfLikes": 2331,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -453,15 +453,15 @@
       },
       "minVramOrPrice": "Server (Full V4) · 9.8GB (R1 Distill 14B)",
       "licenseOrAccess": "MIT (100% Free)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "localModelSlug": "deepseek-r1-distill-qwen-14b",
-      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 489595,
-        "hfLikes": 5933,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 44508,
+        "hfLikes": 3421,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -489,13 +489,13 @@
       "minVramOrPrice": "18–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
       "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
-      "localModelSlug": "qwen-2-5-32b",
+      "localModelSlug": "qwen-3-8-27b",
       "hfRepoId": "Qwen/Qwen3.8-27B",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 3986003,
-        "hfLikes": 21488,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 3226837,
+        "hfLikes": 21602,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -524,42 +524,42 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
       "rank": 2,
       "combinedRank": 2,
-      "id": "cloud-coding-gpt62",
-      "name": "OpenAI GPT-6.2 Astra / Sol",
+      "id": "cloud-coding-gpt63",
+      "name": "OpenAI GPT-6.3 Astra",
       "provider": "OpenAI",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "SWE-bench Verified (~95%+) & LiveCodeBench",
-      "scoreDisplay": "Top SWE-bench & Contest Pass@1",
+      "primaryBenchmark": "LMArena WebDev #1 · Terminal-Bench 4.1 (67.3%)",
+      "scoreDisplay": "WebDev #1 · Code Migration 89.6%",
       "highlight": {
-        "en": "Trades #1 on SWE-bench Verified and LiveCodeBench algorithmic execution, with GPT-6.2 Sol delivering fast, cost-efficient daily coding.",
-        "ko": "SWE-bench Verified 최상위권과 LiveCodeBench 고난도 알고리즘 코딩에서 최강급 성능을 보이며, Sol 모델은 빠른 실무 가성비까지 잡았습니다.",
-        "ja": "SWE-bench Verified最上位・LiveCodeBench難問コードでトップ級。Solは高速コスパも優秀。",
-        "es": "Compite por el #1 en SWE-bench Verified y LiveCodeBench, con Sol optimizado para costo-eficiencia."
+        "en": "Dec 11, 2026 release claiming #1 on LMArena WebDev (Max), 67.3% on Terminal-Bench 4.1, 48.4% on FrontierCode-AA 2.0, and 89.6% on Vals Code Migration v1.1 with upgraded frontend design.",
+        "ko": "2026년 12월 11일 공개와 동시에 LMArena WebDev 1위 등극! Terminal-Bench 4.1(67.3%), FrontierCode-AA 2.0(48.4%), 코드 마이그레이션 89.6%와 강화된 프론트엔드 UI 구현력으로 개발자 실무 화제작이 되었습니다.",
+        "ja": "2026年12月11日公開でLMArena WebDev首位。Terminal-Bench 4.1(67.3%)・コード移行89.6%でフロントエンド設計も大幅強化。",
+        "es": "Lanzado el 11 dic. 2026: #1 en LMArena WebDev, 67.3% en Terminal-Bench 4.1 y 89.6% en migración de código."
       },
       "bestFor": {
-        "en": "Hard algorithms, deep bug fixes & scalable coding APIs",
-        "ko": "고난도 알고리즘, 정밀 버그 추적, 고효율 코딩 API",
-        "ja": "難関アルゴリズム・精密デバッグ・高効率開発API",
-        "es": "Algoritmos difíciles, depuración profunda y APIs rápidas"
+        "en": "WebDev UI, code migrations, terminal agents & cost-efficient coding",
+        "ko": "프론트엔드·웹개발 UI, 대규모 코드 마이그레이션, 고효율 터미널 코딩 에이전트",
+        "ja": "WebDev UI・大規模コード移行・高効率ターミナル開発",
+        "es": "Desarrollo web UI, migración de código y agentes de terminal"
       },
       "minVramOrPrice": "ChatGPT Plus / Pro · API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "openRouterId": "openai/gpt-6.2-astra",
-      "lastVerified": "2026-12-14",
+      "openRouterId": "openai/gpt-6.3-astra",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1050000,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -588,10 +588,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-neon",
-      "lastVerified": "2026-12-08",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -618,15 +618,15 @@
       },
       "minVramOrPrice": "Multi-GPU Server (MoE)",
       "licenseOrAccess": "MIT (100% Free)",
-      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "officialUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "localModelSlug": "deepseek-coder-v2-lite",
-      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 489595,
-        "hfLikes": 5933,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 44508,
+        "hfLikes": 3421,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -657,11 +657,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 165732,
-        "hfLikes": 2211,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 171146,
+        "hfLikes": 2331,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -689,14 +689,14 @@
       "minVramOrPrice": "16–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Open-Weight (Apache / MIT)",
       "officialUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash",
-      "localModelSlug": "qwen-2-5-coder-32b",
+      "localModelSlug": "glm-5-3-flash",
       "hfRepoId": "zai-org/GLM-5.3-Flash",
       "openRouterId": "z-ai/glm-5.3-flash",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 4478682,
-        "hfLikes": 3315,
-        "lastApiCheck": "2026-12-14",
+        "hfDownloads": 4090457,
+        "hfLikes": 3331,
+        "lastApiCheck": "2026-12-17",
         "contextLength": 1048576
       }
     },
@@ -725,7 +725,7 @@
       "minVramOrPrice": "ChatGPT Plus / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 2,
@@ -752,7 +752,7 @@
       "minVramOrPrice": "Copilot / Azure API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://copilot.microsoft.com",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 1,
@@ -781,11 +781,11 @@
       "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "localModelSlug": "flux-1-dev",
       "hfRepoId": "black-forest-labs/flux-3-image-klein-comfy",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 917044,
-        "hfLikes": 4947,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 956767,
+        "hfLikes": 5163,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -813,7 +813,7 @@
       "minVramOrPrice": "Free Credits / $10–$30 mo",
       "licenseOrAccess": "Cloud Web",
       "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 2,
@@ -842,11 +842,11 @@
       "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
       "localModelSlug": "flux-1-schnell",
       "hfRepoId": "Comfy-Org/Qwen-Image-2.1",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 9602002,
-        "hfLikes": 1380,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 9796041,
+        "hfLikes": 1391,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -875,11 +875,11 @@
       "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "localModelSlug": "flux-1-dev",
       "hfRepoId": "black-forest-labs/FLUX.1-dev",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 285131,
-        "hfLikes": 16250,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 292405,
+        "hfLikes": 16292,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -907,7 +907,7 @@
       "minVramOrPrice": "Free Tier / $5+ mo",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://elevenlabs.io",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 1,
@@ -935,11 +935,11 @@
       "licenseOrAccess": "CC-BY-4.0 / NVIDIA Open",
       "officialUrl": "https://huggingface.co/nvidia/canary-1b-v2",
       "hfRepoId": "nvidia/canary-1b-v2",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 242933,
-        "hfLikes": 445,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 245209,
+        "hfLikes": 446,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -967,7 +967,7 @@
       "minVramOrPrice": "Free Tier / Usage API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://cartesia.ai",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 2,
@@ -996,11 +996,11 @@
       "officialUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
       "localModelSlug": "whisper-large-v3-turbo",
       "hfRepoId": "openai/whisper-large-v3-turbo",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 4435386,
-        "hfLikes": 3537,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 4395258,
+        "hfLikes": 3546,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -1029,10 +1029,10 @@
       "licenseOrAccess": "Cloud Web · App",
       "officialUrl": "https://clovanote.naver.com",
       "openRouterId": "google/gemini-omni-1.2-flash",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
         "contextLength": 131072,
-        "lastApiCheck": "2026-12-14"
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -1061,11 +1061,11 @@
       "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "localModelSlug": "kokoro-82m-tts",
       "hfRepoId": "hexgrad/Kokoro-82M",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 14090918,
-        "hfLikes": 7513,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 13890847,
+        "hfLikes": 7537,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -1093,7 +1093,7 @@
       "minVramOrPrice": "Cloud Credits / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://wan.video",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 2,
@@ -1120,7 +1120,7 @@
       "minVramOrPrice": "Free Tier / Paid Credits",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://hailuoai.video",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 3,
@@ -1147,7 +1147,7 @@
       "minVramOrPrice": "Free Daily Credits / Paid",
       "licenseOrAccess": "Cloud Web",
       "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-14"
+      "lastVerified": "2026-12-17"
     },
     {
       "rank": 1,
@@ -1174,13 +1174,13 @@
       "minVramOrPrice": "12–24 GB VRAM (GGUF / FP8)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
       "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
-      "localModelSlug": "wan-2-1-t2v-1-3b",
+      "localModelSlug": "wan-2-2-ti2v-5b",
       "hfRepoId": "Comfy-Org/Wan-2.2",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 14465991,
-        "hfLikes": 1094,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 16156297,
+        "hfLikes": 1104,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -1208,13 +1208,13 @@
       "minVramOrPrice": "12–24 GB VRAM (FP8 / GGUF)",
       "licenseOrAccess": "Open-Weight",
       "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
-      "localModelSlug": "ltx-video-2b",
+      "localModelSlug": "ltx-2-5-video",
       "hfRepoId": "Lightricks/LTX-2.5",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 3258686,
-        "hfLikes": 15570,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 3327061,
+        "hfLikes": 16031,
+        "lastApiCheck": "2026-12-17"
       }
     },
     {
@@ -1242,11 +1242,11 @@
       "licenseOrAccess": "Tencent Open License",
       "officialUrl": "https://huggingface.co/tencent/HunyuanVideo",
       "hfRepoId": "tencent/HunyuanVideo",
-      "lastVerified": "2026-12-14",
+      "lastVerified": "2026-12-17",
       "liveMetrics": {
-        "hfDownloads": 19010,
-        "hfLikes": 2375,
-        "lastApiCheck": "2026-12-14"
+        "hfDownloads": 7221,
+        "hfLikes": 2376,
+        "lastApiCheck": "2026-12-17"
       }
     }
   ],
@@ -1254,45 +1254,57 @@
     "hfTrendingLocal": [
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 1771,
-        "downloads": 0,
+        "likes": 3421,
+        "downloads": 44508,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "Nanbeige/Nanbeige4.3-3B",
-        "likes": 1491,
-        "downloads": 12974,
+        "likes": 1667,
+        "downloads": 16770,
         "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
       },
       {
         "id": "BILGEM-AI/Bilge-9B-base",
-        "likes": 454,
-        "downloads": 4685,
+        "likes": 620,
+        "downloads": 6670,
         "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
       },
       {
-        "id": "Amazon-FMR/Ergo",
-        "likes": 3146,
-        "downloads": 54345,
-        "url": "https://huggingface.co/Amazon-FMR/Ergo"
+        "id": "LoyalAI/loyal-6gb",
+        "likes": 333,
+        "downloads": 1856,
+        "url": "https://huggingface.co/LoyalAI/loyal-6gb"
       },
       {
-        "id": "strata-engine/Qwen4-35B-A3B-Strata",
-        "likes": 1029,
-        "downloads": 1922010,
-        "url": "https://huggingface.co/strata-engine/Qwen4-35B-A3B-Strata"
+        "id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
+        "likes": 519,
+        "downloads": 4032,
+        "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored"
       },
       {
-        "id": "orcarouter/Qwen4-35B-A3B-abliterated-GGUF",
-        "likes": 1633,
-        "downloads": 447540,
-        "url": "https://huggingface.co/orcarouter/Qwen4-35B-A3B-abliterated-GGUF"
+        "id": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
+        "likes": 392,
+        "downloads": 211777,
+        "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF"
       }
     ],
     "openRouterNewest": [
       {
+        "id": "google/lyria-4",
+        "name": "Google: Lyria 4",
+        "created": "2026-12-15",
+        "contextLength": 1048576
+      },
+      {
         "id": "deepseek/deepseek-v4.1-flash-1214",
         "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+        "created": "2026-12-14",
+        "contextLength": 1048576
+      },
+      {
+        "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+        "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
         "created": "2026-12-14",
         "contextLength": 1048576
       },
@@ -1313,18 +1325,6 @@
         "name": "Google: Nano Banana 3",
         "created": "2026-12-08",
         "contextLength": 131072
-      },
-      {
-        "id": "meta/muse-ember-1.1:free",
-        "name": "Meta: Muse Ember 1.1 (free)",
-        "created": "2026-12-08",
-        "contextLength": 1048576
-      },
-      {
-        "id": "qwen/qwen4-35b-a3b",
-        "name": "Qwen: Qwen4 35B A3B",
-        "created": "2026-12-04",
-        "contextLength": 1048576
       }
     ]
   }
