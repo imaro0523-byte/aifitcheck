@@ -1,0 +1,89 @@
+# AISpecLab — Cloudflare Pages Permanent 301 Redirects
+# Updated: 2026-12-17 (Google Search Console 404 cleanup)
+# Note: Junk crawler word fragments (/mo, /mois, /Monat, etc.) are intentionally NOT redirected (return 404).
+
+# 1. Language-less section URLs -> English default (/en/...)
+/rankings /en/rankings/ 301
+/rankings/ /en/rankings/ 301
+/guides /en/guides/ 301
+/guides/ /en/guides/ 301
+/cloud-ai /en/cloud-ai/ 301
+/cloud-ai/ /en/cloud-ai/ 301
+/roi /en/roi/ 301
+/roi/ /en/roi/ 301
+/trends /en/trends/ 301
+/trends/ /en/trends/ 301
+/news /en/news/ 301
+/news/ /en/news/ 301
+/about /en/about/ 301
+/about/ /en/about/ 301
+/privacy /en/privacy/ 301
+/privacy/ /en/privacy/ 301
+/disclaimer /en/disclaimer/ 301
+/disclaimer/ /en/disclaimer/ 301
+/contact /en/contact/ 301
+/contact/ /en/contact/ 301
+
+# 2. Legacy model slug: deepseek-r1-14b -> deepseek-r1-distill-qwen-14b (All 15 locales)
+/en/model/deepseek-r1-14b /en/model/deepseek-r1-distill-qwen-14b/ 301
+/en/model/deepseek-r1-14b/ /en/model/deepseek-r1-distill-qwen-14b/ 301
+/ko/model/deepseek-r1-14b /ko/model/deepseek-r1-distill-qwen-14b/ 301
+/ko/model/deepseek-r1-14b/ /ko/model/deepseek-r1-distill-qwen-14b/ 301
+/ja/model/deepseek-r1-14b /ja/model/deepseek-r1-distill-qwen-14b/ 301
+/ja/model/deepseek-r1-14b/ /ja/model/deepseek-r1-distill-qwen-14b/ 301
+/zh-cn/model/deepseek-r1-14b /zh-cn/model/deepseek-r1-distill-qwen-14b/ 301
+/zh-cn/model/deepseek-r1-14b/ /zh-cn/model/deepseek-r1-distill-qwen-14b/ 301
+/zh-tw/model/deepseek-r1-14b /zh-tw/model/deepseek-r1-distill-qwen-14b/ 301
+/zh-tw/model/deepseek-r1-14b/ /zh-tw/model/deepseek-r1-distill-qwen-14b/ 301
+/vi/model/deepseek-r1-14b /vi/model/deepseek-r1-distill-qwen-14b/ 301
+/vi/model/deepseek-r1-14b/ /vi/model/deepseek-r1-distill-qwen-14b/ 301
+/id/model/deepseek-r1-14b /id/model/deepseek-r1-distill-qwen-14b/ 301
+/id/model/deepseek-r1-14b/ /id/model/deepseek-r1-distill-qwen-14b/ 301
+/th/model/deepseek-r1-14b /th/model/deepseek-r1-distill-qwen-14b/ 301
+/th/model/deepseek-r1-14b/ /th/model/deepseek-r1-distill-qwen-14b/ 301
+/es/model/deepseek-r1-14b /es/model/deepseek-r1-distill-qwen-14b/ 301
+/es/model/deepseek-r1-14b/ /es/model/deepseek-r1-distill-qwen-14b/ 301
+/hi/model/deepseek-r1-14b /hi/model/deepseek-r1-distill-qwen-14b/ 301
+/hi/model/deepseek-r1-14b/ /hi/model/deepseek-r1-distill-qwen-14b/ 301
+/ar/model/deepseek-r1-14b /ar/model/deepseek-r1-distill-qwen-14b/ 301
+/ar/model/deepseek-r1-14b/ /ar/model/deepseek-r1-distill-qwen-14b/ 301
+/fr/model/deepseek-r1-14b /fr/model/deepseek-r1-distill-qwen-14b/ 301
+/fr/model/deepseek-r1-14b/ /fr/model/deepseek-r1-distill-qwen-14b/ 301
+/de/model/deepseek-r1-14b /de/model/deepseek-r1-distill-qwen-14b/ 301
+/de/model/deepseek-r1-14b/ /de/model/deepseek-r1-distill-qwen-14b/ 301
+/pt/model/deepseek-r1-14b /pt/model/deepseek-r1-distill-qwen-14b/ 301
+/pt/model/deepseek-r1-14b/ /pt/model/deepseek-r1-distill-qwen-14b/ 301
+/it/model/deepseek-r1-14b /it/model/deepseek-r1-distill-qwen-14b/ 301
+/it/model/deepseek-r1-14b/ /it/model/deepseek-r1-distill-qwen-14b/ 301
+
+# 3. Legacy model slug: ltx-2 -> ltx-2-5-video (Current 2026 Lightricks flagship across all 15 locales)
+/en/model/ltx-2 /en/model/ltx-2-5-video/ 301
+/en/model/ltx-2/ /en/model/ltx-2-5-video/ 301
+/ko/model/ltx-2 /ko/model/ltx-2-5-video/ 301
+/ko/model/ltx-2/ /ko/model/ltx-2-5-video/ 301
+/ja/model/ltx-2 /ja/model/ltx-2-5-video/ 301
+/ja/model/ltx-2/ /ja/model/ltx-2-5-video/ 301
+/zh-cn/model/ltx-2 /zh-cn/model/ltx-2-5-video/ 301
+/zh-cn/model/ltx-2/ /zh-cn/model/ltx-2-5-video/ 301
+/zh-tw/model/ltx-2 /zh-tw/model/ltx-2-5-video/ 301
+/zh-tw/model/ltx-2/ /zh-tw/model/ltx-2-5-video/ 301
+/vi/model/ltx-2 /vi/model/ltx-2-5-video/ 301
+/vi/model/ltx-2/ /vi/model/ltx-2-5-video/ 301
+/id/model/ltx-2 /id/model/ltx-2-5-video/ 301
+/id/model/ltx-2/ /id/model/ltx-2-5-video/ 301
+/th/model/ltx-2 /th/model/ltx-2-5-video/ 301
+/th/model/ltx-2/ /th/model/ltx-2-5-video/ 301
+/es/model/ltx-2 /es/model/ltx-2-5-video/ 301
+/es/model/ltx-2/ /es/model/ltx-2-5-video/ 301
+/hi/model/ltx-2 /hi/model/ltx-2-5-video/ 301
+/hi/model/ltx-2/ /hi/model/ltx-2-5-video/ 301
+/ar/model/ltx-2 /ar/model/ltx-2-5-video/ 301
+/ar/model/ltx-2/ /ar/model/ltx-2-5-video/ 301
+/fr/model/ltx-2 /fr/model/ltx-2-5-video/ 301
+/fr/model/ltx-2/ /fr/model/ltx-2-5-video/ 301
+/de/model/ltx-2 /de/model/ltx-2-5-video/ 301
+/de/model/ltx-2/ /de/model/ltx-2-5-video/ 301
+/pt/model/ltx-2 /pt/model/ltx-2-5-video/ 301
+/pt/model/ltx-2/ /pt/model/ltx-2-5-video/ 301
+/it/model/ltx-2 /it/model/ltx-2-5-video/ 301
+/it/model/ltx-2/ /it/model/ltx-2-5-video/ 301

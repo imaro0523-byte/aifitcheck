@@ -1269,7 +1269,7 @@
           },
           "sourceName": "Hugging Face Hub / Qwen Team",
           "sourceUrl": "https://huggingface.co/Qwen",
-          "relatedModelSlug": "deepseek-r1-14b",
+          "relatedModelSlug": "deepseek-r1-distill-qwen-14b",
           "relatedDeviceSlug": "rtx-4090-24gb"
         },
         {
@@ -1419,7 +1419,7 @@
           "sourceName": "r/LocalLLaMA Community Threads",
           "sourceUrl": "https://www.reddit.com/r/LocalLLaMA/",
           "relatedDeviceSlug": "rtx-3060-12gb",
-          "relatedModelSlug": "deepseek-r1-14b"
+          "relatedModelSlug": "deepseek-r1-distill-qwen-14b"
         },
         {
           "id": "macbook-air-m4-16gb-vs-24gb-reviews",
