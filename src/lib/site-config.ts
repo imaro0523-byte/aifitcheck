@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { Locale } from '@/types/schema';
 
 export const SITE_NAME = 'AISpecLab';
@@ -114,4 +115,68 @@ export function buildLocaleAlternates(subpath: string): Record<string, string> {
   }
   map['x-default'] = buildCanonicalUrl(`/en${withTrailing}`);
   return map;
+}
+
+export interface PageMetadataOptions {
+  locale: Locale;
+  subpath: string;
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+}
+
+/**
+ * Builds complete SEO metadata (canonical, 15-locale hreflang, page-specific OpenGraph & Twitter cards)
+ * while preventing redundant "AISpecLab ... | AISpecLab" double-brand titles.
+ */
+export function buildPageMetadata({
+  locale,
+  subpath,
+  title,
+  description,
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+}: PageMetadataOptions): Metadata {
+  const normalized = subpath.startsWith('/') ? subpath : `/${subpath}`;
+  const withTrailing = normalized.endsWith('/') ? normalized : `${normalized}/`;
+  const canonicalUrl = buildCanonicalUrl(`/${locale}${withTrailing}`);
+  const ogImageUrl = locale === 'ko' ? '/og-image-ko.png' : '/og-image.png';
+  const hasBrand = title.toLowerCase().includes(SITE_NAME.toLowerCase());
+  const fullSocialTitle = hasBrand ? title : `${title} | ${SITE_NAME}`;
+
+  return {
+    title: hasBrand ? { absolute: title } : title,
+    description,
+    alternates: {
+      canonical: canonicalUrl,
+      languages: buildLocaleAlternates(withTrailing),
+    },
+    openGraph: {
+      title: fullSocialTitle,
+      description,
+      url: canonicalUrl,
+      siteName: SITE_NAME,
+      locale: LOCALE_META[locale].ogLocale,
+      type,
+      ...(type === 'article' && publishedTime ? { publishedTime } : {}),
+      ...(type === 'article' && modifiedTime ? { modifiedTime } : {}),
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: fullSocialTitle,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: fullSocialTitle,
+      description,
+      images: [ogImageUrl],
+    },
+  };
 }

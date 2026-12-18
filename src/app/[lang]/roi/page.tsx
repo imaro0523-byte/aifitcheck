@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -38,14 +38,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const copy = getRoiUiCopy(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/roi/',
     title: copy.metaTitle,
     description: copy.metaDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/roi/`),
-      languages: buildLocaleAlternates('/roi/'),
-    },
-  };
+  });
 }
 
 export default async function HardwareRoiPage({

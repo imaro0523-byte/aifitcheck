@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Calendar, Flame } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -28,14 +28,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const copy = getTrendsUiCopy(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/trends/',
     title: copy.metaTitle,
     description: copy.metaDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/trends/`),
-      languages: buildLocaleAlternates('/trends/'),
-    },
-  };
+  });
 }
 
 export default async function AiTrendsPage({

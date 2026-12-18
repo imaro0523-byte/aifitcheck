@@ -4,8 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
+  SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
@@ -24,14 +25,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/guides/',
     title: dict.meta.guidesTitle,
     description: dict.meta.guidesDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/guides/`),
-      languages: buildLocaleAlternates('/guides/'),
-    },
-  };
+  });
 }
 
 export default async function GuidesIndexPage({
@@ -45,8 +44,51 @@ export default async function GuidesIndexPage({
   const dict = getDictionary(lang);
   const copy = dict.guidesPage;
 
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: copy.heroTitle,
+    description: dict.meta.guidesDescription,
+    url: buildCanonicalUrl(`/${lang}/guides/`),
+    publisher: { '@type': 'Organization', name: SITE_NAME },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: GUIDES.map((guide, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: pickText(guide.title, lang),
+        url: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
+      })),
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: dict.nav.guides,
+        item: buildCanonicalUrl(`/${lang}/guides/`),
+      },
+    ],
+  };
+
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([collectionJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       <section className="rounded-2xl bg-gradient-to-br from-slate-900 via-blue-900 to-blue-700 p-7 text-white shadow-sm sm:p-10">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100">
           <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />

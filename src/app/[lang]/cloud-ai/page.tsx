@@ -14,8 +14,9 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
+  SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
@@ -36,14 +37,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/cloud-ai/',
     title: dict.meta.cloudAiTitle,
     description: dict.meta.cloudAiDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/cloud-ai/`),
-      languages: buildLocaleAlternates('/cloud-ai/'),
-    },
-  };
+  });
 }
 
 export default async function CloudAiPage({
@@ -66,8 +65,51 @@ export default async function CloudAiPage({
     (s) => s.tiers.includes('pro-20') && s.proPriceMonthlyUsd !== null
   );
 
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: copy.heroTitle,
+    description: dict.meta.cloudAiDescription,
+    url: buildCanonicalUrl(`/${lang}/cloud-ai/`),
+    publisher: { '@type': 'Organization', name: SITE_NAME },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: CLOUD_AI_CATALOG.services.map((svc, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        name: `${svc.name} (${svc.provider})`,
+        url: svc.officialWebUrl,
+      })),
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: dict.nav.cloudAi,
+        item: buildCanonicalUrl(`/${lang}/cloud-ai/`),
+      },
+    ],
+  };
+
   return (
     <div className="space-y-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([collectionJsonLd, breadcrumbJsonLd]),
+        }}
+      />
       {/* Hero */}
       <section className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-700 to-slate-900 p-7 text-white shadow-sm sm:p-10">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-blue-100">

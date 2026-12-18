@@ -44,10 +44,21 @@ const PRIORITY_DEVICES = [
   'mac-mini-m4-24gb',
   'mac-mini-m4-pro-64gb',
   'mac-studio-m5-max-128gb',
+  'mac-studio-m2-ultra-192gb',
   'rtx-5090-32gb',
+  'rtx-5080-16gb',
   'rtx-4060-8gb',
   'rtx-3060-12gb',
   'macbook-air-m4-16gb',
+];
+const PRIORITY_MODELS = [
+  'qwen-4-35b-a3b',
+  'qwen-3-8-27b',
+  'gemma-4-26b-a4b',
+  'gemma-4-12b',
+  'deepseek-r1-distill-qwen-14b',
+  'ltx-2-5-video',
+  'exaone-4-5-33b',
 ];
 
 function collectUrls() {
@@ -79,12 +90,21 @@ function collectUrls() {
     }
   }
 
-  // All editorial guides x EN + KO
+  // Flagship local AI models x EN + KO + JA + ZH-CN
+  for (const slug of PRIORITY_MODELS) {
+    for (const lang of ['en', 'ko', 'ja', 'zh-cn']) {
+      urls.add(`${SITE_URL}/${lang}/model/${slug}/`);
+    }
+  }
+
+  // All editorial guides x priority locales (top 3 guides) + EN/KO for rest
   try {
     const guides = JSON.parse(fs.readFileSync(path.resolve('src/data/guides.json'), 'utf8'));
-    for (const g of guides.slice(0, 15)) {
-      urls.add(`${SITE_URL}/en/guides/${g.slug}/`);
-      urls.add(`${SITE_URL}/ko/guides/${g.slug}/`);
+    for (const [idx, g] of guides.slice(0, 15).entries()) {
+      const targetLangs = idx < 3 ? PRIORITY_LOCALES : ['en', 'ko'];
+      for (const lang of targetLangs) {
+        urls.add(`${SITE_URL}/${lang}/guides/${g.slug}/`);
+      }
     }
   } catch {
     // non-fatal

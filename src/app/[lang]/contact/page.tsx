@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ExternalLink, Flag } from 'lucide-react';
 import {
-  buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   REPORT_ISSUE_BASE_URL,
   SUPPORTED_LOCALES,
@@ -23,14 +22,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/contact/',
     title: dict.meta.contactTitle,
     description: dict.meta.contactDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/contact/`),
-      languages: buildLocaleAlternates('/contact/'),
-    },
-  };
+  });
 }
 
 export default async function ContactPage({

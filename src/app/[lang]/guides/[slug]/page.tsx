@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -49,14 +49,15 @@ export async function generateMetadata({
   const guide = getGuideBySlug(slug);
   if (!guide) return {};
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: `/guides/${guide.slug}/`,
     title: pickText(guide.title, lang),
     description: pickText(guide.summary, lang),
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
-      languages: buildLocaleAlternates(`/guides/${guide.slug}/`),
-    },
-  };
+    type: 'article',
+    publishedTime: guide.publishedAt,
+    modifiedTime: guide.updatedAt,
+  });
 }
 
 export default async function GuideDetailPage({
@@ -167,15 +168,21 @@ export default async function GuideDetailPage({
 
   const moreGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
 
+  const ogImageUrl = buildCanonicalUrl(lang === 'ko' ? '/og-image-ko.png' : '/og-image.png');
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: title,
     description: summary,
+    image: ogImageUrl,
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt,
     author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: buildCanonicalUrl('/icon.svg') },
+    },
     mainEntityOfPage: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
   };
 

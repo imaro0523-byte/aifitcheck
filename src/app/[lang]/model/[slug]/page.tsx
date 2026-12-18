@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -81,14 +81,12 @@ export async function generateMetadata({
     it: `Requisiti ${model.name}, VRAM e Download Ufficiale Sicuro`,
   } as const;
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: `/model/${model.slug}/`,
     title: titleByLocale[lang],
     description: pickText(model.description, lang),
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/model/${model.slug}/`),
-      languages: buildLocaleAlternates(`/model/${model.slug}/`),
-    },
-  };
+  });
 }
 
 export default async function ModelDetailPage({

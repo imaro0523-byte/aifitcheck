@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -48,32 +48,32 @@ export async function generateMetadata({
   const device = getDeviceBySlug(slug);
   if (!device) return {};
 
+  const dName = device.name.length > 32 ? device.shortName : device.name;
+
   const titleByLocale = {
-    en: `${device.name} Local AI Compatibility & Benchmark`,
-    ko: `${device.name} 로컬 AI 호환성 · VRAM 실행 가능 모델 진단`,
-    ja: `${device.name} ローカルAI対応モデル・ベンチマーク診断`,
-    'zh-cn': `${device.name} 本地 AI 兼容性测试与可运行模型评测`,
-    'zh-tw': `${device.name} 本地 AI 相容性測試與可執行模型評測`,
-    vi: `Độ tương thích Local AI & Benchmark cho ${device.name}`,
-    id: `Kompatibilitas Local AI & Benchmark untuk ${device.name}`,
-    th: `ความเข้ากันได้ Local AI และผลทดสอบสำหรับ ${device.name}`,
-    es: `Compatibilidad de IA Local para ${device.name} y Benchmark`,
-    hi: `${device.name} Local AI संगतता और बेंचमार्क जांच`,
-    ar: `توافق الذكاء الاصطناعي المحلي لجهاز ${device.name}`,
-    fr: `Compatibilité IA Locale et Benchmark pour ${device.name}`,
-    de: `${device.name} Lokale KI-Kompatibilität & Benchmark`,
-    pt: `Compatibilidade de IA Local e Benchmark para ${device.name}`,
-    it: `Compatibilità IA Locale e Benchmark per ${device.name}`,
+    en: `${dName} Local AI Compatibility & Benchmark`,
+    ko: `${dName} 로컬 AI 호환성 · VRAM 실행 모델 진단`,
+    ja: `${dName} ローカルAI対応モデル・ベンチマーク診断`,
+    'zh-cn': `${dName} 本地 AI 兼容性与可运行模型评测`,
+    'zh-tw': `${dName} 本地 AI 相容性與可執行模型評測`,
+    vi: `Độ tương thích Local AI & Benchmark cho ${dName}`,
+    id: `Kompatibilitas Local AI & Benchmark ${dName}`,
+    th: `ความเข้ากันได้ Local AI และผลทดสอบ ${dName}`,
+    es: `Compatibilidad de IA Local para ${dName}`,
+    hi: `${dName} Local AI संगतता और बेंचमार्क`,
+    ar: `توافق الذكاء الاصطناعي المحلي لجهاز ${dName}`,
+    fr: `Compatibilité IA Locale pour ${dName}`,
+    de: `${dName} Lokale KI-Kompatibilität & Benchmark`,
+    pt: `Compatibilidade de IA Local para ${dName}`,
+    it: `Compatibilità IA Locale per ${dName}`,
   } as const;
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: `/device/${device.slug}/`,
     title: titleByLocale[lang],
     description: pickText(device.architectureTip, lang),
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/device/${device.slug}/`),
-      languages: buildLocaleAlternates(`/device/${device.slug}/`),
-    },
-  };
+  });
 }
 
 export default async function DeviceDetailPage({

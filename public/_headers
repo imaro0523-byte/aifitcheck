@@ -1,7 +1,5 @@
-/*
-  Cloudflare Pages Static Security & Caching Headers
-  https://developers.cloudflare.com/pages/configuration/headers/
-*/
+# AISpecLab — Cloudflare Pages Security & Caching Headers
+# https://developers.cloudflare.com/pages/configuration/headers/
 
 /*
   X-Content-Type-Options: nosniff
@@ -14,3 +12,21 @@
 
 /icon.svg
   Cache-Control: public, max-age=604800
+
+/og-image.png
+  Cache-Control: public, max-age=604800
+
+/og-image-ko.png
+  Cache-Control: public, max-age=604800
+
+/sitemap.xml
+  Cache-Control: public, max-age=3600
+
+/robots.txt
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Cache-Control: public, max-age=3600
+
+/rss*.xml
+  Cache-Control: public, max-age=3600

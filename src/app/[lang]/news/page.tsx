@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -27,14 +27,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const copy = getNewsUiCopy(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/news/',
     title: copy.metaTitle,
     description: copy.metaDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/news/`),
-      languages: buildLocaleAlternates('/news/'),
-    },
-  };
+  });
 }
 
 export default async function NewsArchivePage({

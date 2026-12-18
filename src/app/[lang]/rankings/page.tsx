@@ -15,7 +15,7 @@ import {
 import type { Locale } from '@/types/schema';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -93,14 +93,12 @@ export async function generateMetadata({
         ? `${monthLabel} AI 모델 순위: ${top1}, ${top2}, ${top3} 및 오픈웨이트 로컬 AI 최강자를 벤치마크·가격·필요 VRAM 기준으로 한눈에 비교합니다.`
         : copy.metaDescription;
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/rankings/',
     title: dynamicTitle,
     description: dynamicDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/rankings/`),
-      languages: buildLocaleAlternates('/rankings/'),
-    },
-  };
+  });
 }
 
 export default async function RankingsPage({

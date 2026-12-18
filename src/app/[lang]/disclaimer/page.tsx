@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AlertTriangle } from 'lucide-react';
 import {
-  buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
@@ -21,14 +20,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/disclaimer/',
     title: dict.meta.disclaimerTitle,
     description: dict.meta.disclaimerDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/disclaimer/`),
-      languages: buildLocaleAlternates('/disclaimer/'),
-    },
-  };
+  });
 }
 
 export default async function DisclaimerPage({

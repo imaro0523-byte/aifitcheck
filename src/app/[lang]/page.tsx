@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, BookOpen, Calculator, ChevronDown, Flame, HelpCircle, Newspaper } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -36,14 +36,12 @@ export async function generateMetadata({
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
   const dict = getDictionary(lang);
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: '/',
     title: dict.meta.siteTitle,
     description: dict.meta.siteDescription,
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/`),
-      languages: buildLocaleAlternates('/'),
-    },
-  };
+  });
 }
 
 export default async function LocaleHomePage({

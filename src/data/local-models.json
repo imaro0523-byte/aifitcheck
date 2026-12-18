@@ -3707,7 +3707,7 @@
     "description": {
       "en": "Tongyi-MAI Z-Image-Turbo uses a single-stream Flow Matching architecture to produce top-tier photorealism, lighting, and bilingual text rendering in just ~9 steps on 8GB VRAM GPUs.",
       "ko": "알리바바 Tongyi-MAI의 Z-Image-Turbo는 단일 스트림 Flow Matching 구조로 단 9스텝 만에 상용급 조명·실사 화질과 텍스트 렌더링을 뽑아내는 2026년 8GB GPU 최고 가성비 이미지 모델입니다.",
-      "ja": "わずか9ステップで商用級の質感と文字描画を両立するApache 2.0の超高速画像生成モデル。",
+      "ja": "わずか9ステップで商用級の質感と英語・日本語文字描画を両立するApache 2.0の超高速ローカル画像生成モデル（8GB〜12GB VRAM対応）。",
       "es": "Arquitectura Flow Matching de un solo flujo que logra fotorrealismo y texto nítido en solo 9 pasos con licencia Apache 2.0."
     },
     "bestFor": {
@@ -4179,7 +4179,7 @@
     "description": {
       "en": "Built specifically to run on consumer GPUs without extreme VRAM demands, SD 3.5 Medium produces sharp artistic and photorealistic renders with improved typography over SDXL.",
       "ko": "소비자용 그래픽카드에 맞춰 경량화된 SD 3.5 Medium은 SDXL보다 개선된 텍스트 묘사와 다채로운 화풍을 제공합니다.",
-      "ja": "コンシューマーGPU向けに最適化され、SDXLより優れたプロンプト理解と文字描写を実現します。",
+      "ja": "コンシューマーRTX GPU（8GB〜12GB VRAM）向けに最適化され、SDXLより優れたプロンプト理解と文字描写を実現するローカル画像生成モデルです。",
       "es": "Optimizado para GPUs domésticas, mejora la comprensión del prompt y tipografía frente a SDXL."
     },
     "bestFor": {
@@ -4295,7 +4295,7 @@
     "description": {
       "en": "Ideal for testing local image generation on modest laptops or older GTX/RTX cards without needing 12GB VRAM.",
       "ko": "고성능 GPU가 없어도 내 노트북에서 로컬 이미지 생성을 가볍게 체험하고 빠른 콘셉트 스케치를 뽑기에 좋습니다.",
-      "ja": "高価なGPUがなくてもローカル画像生成の仕組みを手軽に体験・プロトタイプできる軽量モデルです。",
+      "ja": "高価なハイエンドGPUがなくても4GB〜6GB VRAM環境でローカル画像生成の仕組みを手軽に体験・プロトタイプできる超軽量モデルです。",
       "es": "Perfecto para probar generación local en equipos modestos y obtener bocetos rápidos sin 12GB de VRAM."
     },
     "bestFor": {
@@ -4913,7 +4913,7 @@
     "description": {
       "en": "Wan 2.1 1.3B brings genuine text-to-video motion quality to desktop NVIDIA GPUs via ComfyUI without requiring $10,000 server cards.",
       "ko": "초고가 서버 GPU 없이도 ComfyUI를 통해 개인용 RTX 그래픽카드에서 자연스러운 움직임의 480p 짧은 영상을 오프라인 생성할 수 있습니다.",
-      "ja": "ComfyUI経由で個人向けRTX GPUから滑らかな480pショート動画をローカル生成できます。",
+      "ja": "ComfyUI経由で個人向けRTX GPU（8GB〜12GB VRAM）から滑らかな480pショート動画を100%オフラインでローカル生成できます。",
       "es": "Permite crear clips de video 480p con movimiento fluido en ComfyUI desde tarjetas RTX domésticas."
     },
     "bestFor": {
@@ -5029,7 +5029,7 @@
     "description": {
       "en": "Engineered for high throughput, LTX-Video turns still SDXL/FLUX images into animated clips in tens of seconds on RTX 4070/4080/4090 GPUs.",
       "ko": "FLUX·SDXL로 만든 정지 이미지를 RTX 4070~4090에서 수십 초 만에 움직이는 영상으로 바꿔주는 고속 로컬 비디오 모델입니다.",
-      "ja": "FLUXやSDXLで作った静止画を数十秒でアニメーション化できる高速ローカル動画モデルです。",
+      "ja": "FLUXやSDXLで作った静止画を8GB〜12GB VRAM環境で数十秒のうちに滑らかにアニメーション化できる高速ローカル動画モデルです。",
       "es": "Convierte imágenes de FLUX o SDXL en clips animados en decenas de segundos sobre RTX 4070–4090."
     },
     "bestFor": {

@@ -5,6 +5,7 @@ import {
   isValidLocale,
   LOCALE_META,
   SITE_NAME,
+  SITE_URL,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary } from '@/lib/i18n';
@@ -108,8 +109,36 @@ export default async function LocaleLayout({
   const newsNavLabel = getNewsUiCopy(lang).navLabel;
   const dir = LOCALE_META[lang].dir;
 
+  const siteGraphJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: SITE_NAME,
+        alternateName: 'AI Spec Lab',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/icon.svg`,
+        sameAs: ['https://github.com/imaro0523-byte/aifitcheck'],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        name: SITE_NAME,
+        alternateName: 'AI Spec Lab',
+        url: buildCanonicalUrl(`/${lang}/`),
+        inLanguage: LOCALE_META[lang].htmlLang,
+        publisher: { '@id': `${SITE_URL}/#organization` },
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col" data-locale={lang} dir={dir}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraphJsonLd) }}
+      />
       <LocaleHtmlLang locale={lang} />
       <LanguageBanner currentLocale={lang} />
       <Header

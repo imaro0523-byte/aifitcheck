@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
-  buildLocaleAlternates,
+  buildPageMetadata,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -47,14 +47,15 @@ export async function generateMetadata({
   const issue = getNewsIssueBySlug(slug);
   if (!issue) return {};
 
-  return {
+  return buildPageMetadata({
+    locale: lang,
+    subpath: `/news/${issue.slug}/`,
     title: pickText(issue.title, lang),
     description: pickText(issue.subtitle, lang),
-    alternates: {
-      canonical: buildCanonicalUrl(`/${lang}/news/${issue.slug}/`),
-      languages: buildLocaleAlternates(`/news/${issue.slug}/`),
-    },
-  };
+    type: 'article',
+    publishedTime: issue.date,
+    modifiedTime: issue.date,
+  });
 }
 
 export default async function NewsIssueDetailPage({
@@ -82,23 +83,56 @@ export default async function NewsIssueDetailPage({
   const subtitle = pickText(issue.subtitle, lang);
   const tldr = pickList(issue.tldr, lang);
 
+  const ogImageUrl = buildCanonicalUrl(lang === 'ko' ? '/og-image-ko.png' : '/og-image.png');
   const newsArticleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'NewsArticle',
     headline: title,
     description: subtitle,
+    image: ogImageUrl,
     datePublished: issue.date,
     dateModified: issue.date,
     mainEntityOfPage: buildCanonicalUrl(`/${lang}/news/${issue.slug}/`),
     author: { '@type': 'Organization', name: SITE_NAME },
-    publisher: { '@type': 'Organization', name: SITE_NAME },
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      logo: { '@type': 'ImageObject', url: buildCanonicalUrl('/icon.svg') },
+    },
+  };
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: copy.navLabel,
+        item: buildCanonicalUrl(`/${lang}/news/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: title,
+        item: buildCanonicalUrl(`/${lang}/news/${issue.slug}/`),
+      },
+    ],
   };
 
   return (
     <article className="space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(newsArticleJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([newsArticleJsonLd, breadcrumbJsonLd]),
+        }}
       />
 
       {/* Breadcrumb Back Link */}
