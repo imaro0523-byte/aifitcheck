@@ -223,13 +223,13 @@ export interface RoiUiCopy {
 
 const EN_ROI: RoiUiCopy = {
   navLabel: 'PC vs Cloud',
-  metaTitle: 'Mac mini, MacBook & DGX Spark vs Cloud AI — Real Level & Cost Calculator',
+  metaTitle: 'Mac Studio vs NVIDIA DGX Spark for Local AI (2026): Cost, Watts & Speed',
   metaDescription:
-    'See how well Local AI on Mac mini M4, MacBook Pro, Mac Studio M5 Max, and NVIDIA DGX Spark compares to ChatGPT/Claude (Reddit consensus), plus hardware + electricity cost vs monthly subscriptions.',
-  badge: 'Mac mini · MacBook · DGX Spark vs Cloud AI',
-  heroTitle: 'Buy Local AI Hardware vs Pay for Cloud AI?',
+    'Mac Studio vs DGX Spark for local AI: memory bandwidth, usable RAM, watts, electricity cost and break-even vs cloud AI. Run the payback calculator with your own usage.',
+  badge: 'Mac Studio · Mac mini · DGX Spark vs Cloud AI',
+  heroTitle: 'Mac Studio vs DGX Spark: Local AI Cost & Performance',
   heroSubtitle:
-    'Wondering what Local AI actually runs on a Mac mini, MacBook, or NVIDIA DGX Spark — and how smart it feels vs ChatGPT/Claude? Check real Reddit user consensus first, then compare hardware + electricity costs against monthly Cloud AI plans.',
+    'Compare Mac Studio (M5 Max & M3 Ultra), NVIDIA DGX Spark, and Mac mini M4 for Local AI: memory bandwidth, safe usable RAM, power draw, Reddit user consensus, and break-even cost vs Cloud AI subscriptions.',
   priceSyncedBadge: 'Prices & FX Auto-Tracked Weekly',
   redditGuideTitle: 'Real-World Local AI Level by Machine (Reddit r/LocalLLaMA Consensus)',
   redditGuideSubtitle:
@@ -305,8 +305,12 @@ const EN_ROI: RoiUiCopy = {
       a: 'For individual Local AI starters, Mac mini M4 (24GB) or M4 Pro (48–64GB) wins overwhelmingly on cost, silence, and electricity (~28–45W). NVIDIA DGX Spark ($4,699+ street price) is built for AI engineers and labs needing native CUDA, 128GB unified memory for 70B LoRA fine-tuning, TensorRT-LLM FP4 (up to 200B), or 2-unit 256GB ConnectX-7 clustering.',
     },
     {
-      q: 'Why is Mac Studio M5 Max (128GB) faster than DGX Spark for 70B single-user chat?',
-      a: 'Single-user LLM token generation is memory-bandwidth bound. Mac Studio M5 Max delivers ~614 GB/s unified memory bandwidth vs DGX Spark’s 273 GB/s LPDDR5X — more than 2.2x faster token output for interactive chat and coding. DGX Spark pulls ahead on CUDA compute, prefill/batching, and local fine-tuning.',
+      q: 'Why is Mac Studio M5 Max (128GB) or M3 Ultra faster than DGX Spark for 70B single-user chat?',
+      a: 'Single-user LLM token generation is memory-bandwidth bound. Mac Studio M5 Max delivers ~614 GB/s and Mac Studio M3 Ultra delivers 819 GB/s (up to 512GB unified memory) vs NVIDIA DGX Spark’s 273 GB/s LPDDR5X — 2.2x to 3.0x faster interactive token output. DGX Spark pulls ahead on native CUDA compute, TensorRT-LLM NVFP4, prompt prefill, and local LoRA fine-tuning.',
+    },
+    {
+      q: 'Mac Studio M3 Ultra vs NVIDIA DGX Spark: Which should I choose?',
+      a: 'Choose Mac Studio M3 Ultra (96GB–512GB, 819 GB/s) if you want maximum interactive tok/s on 70B–400B+ MoE models via Apple MLX/llama.cpp with quiet desktop acoustics. Choose NVIDIA DGX Spark (128GB, 273 GB/s) if you strictly need native NVIDIA CUDA, NeMo/Unsloth fine-tuning, TensorRT-LLM prototyping, or 2-unit 256GB ConnectX-7 clustering.',
     },
     {
       q: 'If I only spend $20/mo on ChatGPT or Claude, should I buy a Local AI box to save money?',
@@ -317,13 +321,13 @@ const EN_ROI: RoiUiCopy = {
 
 const KO_ROI: RoiUiCopy = {
   navLabel: '장비 vs 구독',
-  metaTitle: '맥미니·맥북·DGX 스파크 vs 클라우드 AI 비교 — 실사용 체감 수준 & 유지비 계산기',
+  metaTitle: 'Mac Studio vs DGX Spark 로컬 AI 비교 (2026): 비용·전력·속도',
   metaDescription:
-    '맥미니 M4, 맥북, 맥 스튜디오 M5 Max, NVIDIA DGX 스파크로 돌리는 로컬 AI가 클라우드 AI 대비 어느 수준인지 레딧 실사용 평으로 쉽게 확인하고, 기기값+전기료와 클라우드 구독료를 비교해 보세요.',
-  badge: '맥미니 · 맥북 · DGX 스파크 vs 클라우드 AI 비교',
-  heroTitle: '로컬 AI 장비 구매 vs 클라우드 구독, 뭐가 이득일까?',
+    'Mac Studio(M5 Max·M3 Ultra) vs NVIDIA DGX Spark·맥미니 로컬 AI 비교: 메모리 대역폭, 안전 가용 RAM, 소비전력·전기료, 클라우드 구독 대비 본전 회수 기간을 직접 계산해 보세요.',
+  badge: 'Mac Studio · 맥미니 · DGX Spark vs 클라우드 AI 비교',
+  heroTitle: 'Mac Studio vs DGX Spark & 맥미니: 로컬 AI 비용·성능 비교',
   heroSubtitle:
-    '맥미니·맥북·DGX 스파크로 어떤 로컬 AI를 돌릴 수 있고 ChatGPT·Claude 대비 체감 성능은 어느 정도인지 레딧 실사용자 평으로 쉽게 정리했습니다. 기기 가격·월 전기료와 클라우드 구독료 본전 계산까지 한 번에 비교해 보세요.',
+    '맥 스튜디오(M5 Max·M3 Ultra), NVIDIA DGX Spark, 맥미니 M4로 어떤 로컬 AI를 돌릴 수 있고 ChatGPT·Claude 대비 체감 수준은 어느 정도인지 레딧 실사용 평과 기기값·월 전기료·본전 계산기로 한 번에 비교해 보세요.',
   priceSyncedBadge: '가격·환율·신제품 주간 자동 추적',
   redditGuideTitle: '맥미니·맥북·DGX 스파크 로컬 AI 실사용 체감 수준 (레딧·사용자 평 종합)',
   redditGuideSubtitle:
@@ -399,8 +403,12 @@ const KO_ROI: RoiUiCopy = {
       a: '개인 로컬 AI 입문과 일상 활용은 맥미니 M4(24GB)나 M4 Pro(48~64GB)가 가격·소음·전기료(25~45W) 모두 압도적으로 합리적입니다. NVIDIA DGX 스파크(국내 실거래가 약 950만 원대)는 128GB 통합 메모리에서 네이티브 CUDA·70B 파인튜닝·TensorRT-LLM FP4(최대 200B)·2대 직결(256GB)이 꼭 필요한 AI 개발자·연구실용 머신입니다.',
     },
     {
-      q: '왜 같은 128GB인데 70B 챗봇 속도는 맥 스튜디오 M5 Max가 DGX 스파크보다 빠른가요?',
-      a: '단일 사용자의 LLM 텍스트 생성 속도(tok/s)는 연산력보다 메모리 대역폭에 비례합니다. 맥 스튜디오 M5 Max는 614 GB/s 대역폭을 제공해 DGX 스파크(273 GB/s)보다 70B 추론 토큰 속도가 2배 이상 빠릅니다. 반면 DGX 스파크는 CUDA 호환성, 대량 배치 처리, 로컬 파인튜닝, 이미지/영상 연산에서 강합니다.',
+      q: '왜 같은 128GB인데 70B 챗봇 속도는 맥 스튜디오(M5 Max·M3 Ultra)가 DGX 스파크보다 빠른가요?',
+      a: '단일 사용자의 LLM 텍스트 생성 속도(tok/s)는 연산력보다 메모리 대역폭에 비례합니다. 맥 스튜디오 M5 Max(614 GB/s)와 M3 Ultra(819 GB/s · 최대 512GB)는 DGX 스파크(273 GB/s)보다 대역폭이 2.2~3배 넓어 70B 대화·코딩 속도가 훨씬 빠릅니다. 반면 DGX 스파크는 네이티브 CUDA, TensorRT-LLM NVFP4, 대량 배치 처리, 로컬 파인튜닝에서 압도적입니다.',
+    },
+    {
+      q: 'Mac Studio M3 Ultra vs NVIDIA DGX Spark 중 어떤 선택이 맞나요?',
+      a: '70B~400B급 대형 MoE 모델(DeepSeek V4·Kimi K3 등)을 조용하고 빠른 대화 속도(819 GB/s)로 추론하는 것이 목적이라면 Mac Studio M3 Ultra(96GB~512GB)가 유리합니다. 반면 NVIDIA CUDA 기반 파인튜닝(Unsloth/NeMo), FP4 배포 테스트, 2대 직결(256GB) 클러스터가 필수라면 NVIDIA DGX Spark가 정답입니다.',
     },
     {
       q: '월 2만 9천 원짜리 ChatGPT나 Claude 구독을 아끼려고 맥미니를 사는 게 이득인가요?',

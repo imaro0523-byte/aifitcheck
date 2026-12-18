@@ -173,10 +173,10 @@
       ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
-        "en": "Native Google Search grounding, fast multimodal chat (YouTube/PDF/images), and huge context window — strongest free live-search all-rounder in 2026.",
-        "ko": "구글 실시간 검색 기본 연동 + 대용량 PDF·유튜브·이미지 멀티모달 분석 — 2026년 무료 실시간 검색·긴 문서 최강 메인 도구.",
-        "ja": "Google検索ネイティブ連携・大容量PDF/YouTube/画像解析に対応。2026年の無料リアルタイム検索・長文処理の主力ツール。",
-        "es": "Búsqueda de Google nativa, análisis multimodal (YouTube/PDF/imágenes) y enorme contexto: el líder gratuito para búsqueda en 2026."
+        "en": "Free access to fast Gemini 3 Flash / Gemini 4 multimodal chat with native Google Search grounding, huge context (PDF/YouTube/images) — strongest free live-search all-rounder in 2026 (closest offline local alternative: Google Gemma 4 12B / 26B-A4B).",
+        "ko": "빠른 Gemini 3 Flash·Gemini 4 무료 제공! 구글 실시간 검색 기본 연동 + 대용량 PDF·유튜브·이미지 멀티모달 분석 최강 메인 도구 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
+        "ja": "高速なGemini 3 Flash・Gemini 4を無料提供。Google検索ネイティブ連携・大容量PDF/YouTube/画像解析に対応（ローカル代替：Gemma 4 12B / 26B-A4B）。",
+        "es": "Acceso gratuito a Gemini 3 Flash / Gemini 4 con búsqueda de Google nativa y enorme contexto multimodal (alternativa local offline: Google Gemma 4 12B / 26B-A4B)."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {

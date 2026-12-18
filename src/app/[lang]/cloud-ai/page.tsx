@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
@@ -40,6 +41,7 @@ export async function generateMetadata({
     description: dict.meta.cloudAiDescription,
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/cloud-ai/`),
+      languages: buildLocaleAlternates('/cloud-ai/'),
     },
   };
 }

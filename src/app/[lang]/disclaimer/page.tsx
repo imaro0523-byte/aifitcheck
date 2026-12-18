@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { AlertTriangle } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
@@ -23,7 +24,10 @@ export async function generateMetadata({
   return {
     title: dict.meta.disclaimerTitle,
     description: dict.meta.disclaimerDescription,
-    alternates: { canonical: buildCanonicalUrl(`/${lang}/disclaimer/`) },
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/disclaimer/`),
+      languages: buildLocaleAlternates('/disclaimer/'),
+    },
   };
 }
 

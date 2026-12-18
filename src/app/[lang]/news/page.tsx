@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -31,6 +32,7 @@ export async function generateMetadata({
     description: copy.metaDescription,
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/news/`),
+      languages: buildLocaleAlternates('/news/'),
     },
   };
 }

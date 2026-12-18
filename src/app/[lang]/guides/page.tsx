@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, BookOpen, Clock, ShieldCheck } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
@@ -26,7 +27,10 @@ export async function generateMetadata({
   return {
     title: dict.meta.guidesTitle,
     description: dict.meta.guidesDescription,
-    alternates: { canonical: buildCanonicalUrl(`/${lang}/guides/`) },
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/guides/`),
+      languages: buildLocaleAlternates('/guides/'),
+    },
   };
 }
 

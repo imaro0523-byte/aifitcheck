@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -53,6 +54,7 @@ export async function generateMetadata({
     description: pickText(guide.summary, lang),
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
+      languages: buildLocaleAlternates(`/guides/${guide.slug}/`),
     },
   };
 }
@@ -177,11 +179,36 @@ export default async function GuideDetailPage({
     mainEntityOfPage: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: copy.heroTitle,
+        item: buildCanonicalUrl(`/${lang}/guides/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: title,
+        item: buildCanonicalUrl(`/${lang}/guides/${guide.slug}/`),
+      },
+    ],
+  };
+
   return (
     <article className="mx-auto max-w-4xl space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([articleJsonLd, breadcrumbJsonLd]) }}
       />
 
       <Link
@@ -368,6 +395,18 @@ export default async function GuideDetailPage({
                 {m.name} →
               </Link>
             ))}
+            <Link
+              href={`/${lang}/rankings/`}
+              className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-200"
+            >
+              {lang === 'ko' ? '최신 로컬+클라우드 AI 순위 →' : 'Best local LLM ranking →'}
+            </Link>
+            <Link
+              href={`/${lang}/roi/`}
+              className="rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-900 dark:bg-teal-950/50 dark:text-teal-200"
+            >
+              {lang === 'ko' ? 'Mac Studio vs DGX Spark 계산기 →' : 'Mac Studio vs DGX Spark calculator →'}
+            </Link>
           </div>
         </section>
       )}

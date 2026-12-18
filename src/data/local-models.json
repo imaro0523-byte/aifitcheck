@@ -1691,10 +1691,10 @@
       "es": "Razonamiento paso a paso 100% offline y privado con licencia MIT para equipos con 12GB+ de VRAM o Mac 24GB."
     },
     "description": {
-      "en": "Distilled from DeepSeek-R1 onto Qwen 2.5 14B, this MIT-licensed model excels at math, logic, and structured problem solving completely offline.",
-      "ko": "DeepSeek-R1의 추론 능력을 Qwen 2.5 14B에 증류한 MIT 오픈소스 모델입니다. RTX 3060 12GB·RTX 4070·Mac 24GB에서 보안 걱정 없이 고난도 문제를 풀 수 있습니다.",
-      "ja": "DeepSeek-R1の推論能力を14Bに蒸留したMITライセンスモデル。数学・論理・設計検討に抜群の威力を発揮します。",
-      "es": "Destilado desde DeepSeek-R1 sobre Qwen 14B, sobresale en matemáticas, lógica y análisis complejo sin conexión."
+      "en": "DeepSeek R1 14B (DeepSeek-R1-Distill-Qwen-14B) is an MIT-licensed reasoning model distilled onto Qwen 2.5 14B that excels at math, logic, and structured problem solving locally in Q4_K_M on 12GB+ GPUs or 24GB Macs completely offline.",
+      "ko": "DeepSeek R1 14B(DeepSeek-R1-Distill-Qwen-14B)는 DeepSeek-R1의 추론 능력을 Qwen 2.5 14B에 증류한 MIT 오픈소스 모델입니다. Q4_K_M 기준 RTX 3060 12GB·RTX 4070·RTX 5080·Mac 24GB에서 보안 걱정 없이 100% 오프라인 실행할 수 있습니다.",
+      "ja": "DeepSeek R1 14B（DeepSeek-R1-Distill-Qwen-14B）はDeepSeek-R1の推論能力を14Bに蒸留したMITライセンスモデル。数学・論理・設計検討に抜群の威力を発揮します。",
+      "es": "DeepSeek R1 14B (DeepSeek-R1-Distill-Qwen-14B), destilado sobre Qwen 14B, sobresale en matemáticas, lógica y análisis complejo sin conexión."
     },
     "bestFor": {
       "en": [
@@ -4527,10 +4527,10 @@
       "es": "Más de 3.3M de descargas: genera video y audio ambiental sincronizado juntos en un solo paso local."
     },
     "description": {
-      "en": "Lightricks LTX-2.5 introduces a dual-stream DiT architecture that generates temporally synchronized video and rich foley/background audio locally on 16GB–24GB GPUs via ComfyUI and diffusers.",
-      "ko": "Lightricks LTX-2.5는 기존 LTX-Video 2B에서 대폭 진화해 영상과 입체적인 현장 오디오를 동시에 생성하는 2026년 대표 오픈 비디오 모델입니다. 16~24GB GPU에서 ComfyUI로 실행됩니다.",
-      "ja": "映像と高品質な環境音・効果音を同時生成する2026年の代表オープン動画モデル。16〜24GB GPUのComfyUIで動作。",
-      "es": "Arquitectura DiT de doble flujo que genera video y audio sincronizados localmente en GPUs de 16–24GB."
+      "en": "Lightricks LTX-2.5 (the 2026 successor to LTX-2 / LTX-Video) introduces a dual-stream DiT architecture that generates temporally synchronized video and rich foley/background audio locally on 16GB–24GB+ GPUs (RTX 5080, RTX 4090, RTX 5090) via ComfyUI and diffusers.",
+      "ko": "Lightricks LTX-2.5(기존 LTX-2·LTX-Video 후속작)는 영상과 입체적인 현장 오디오를 동시에 생성하는 2026년 대표 오픈 로컬 비디오 모델입니다. 16~24GB 이상 GPU(RTX 5080·4090·5090)에서 ComfyUI와 diffusers로 바로 실행됩니다.",
+      "ja": "LTX-2の後継となるLightricks LTX-2.5は、映像と高品質な環境音・効果音を同時生成する2026年の代表オープン動画モデル。16〜24GB GPUのComfyUIで動作。",
+      "es": "Sucesor de LTX-2 en 2026: arquitectura DiT de doble flujo que genera video y audio sincronizados localmente en GPUs de 16–24GB."
     },
     "bestFor": {
       "en": [

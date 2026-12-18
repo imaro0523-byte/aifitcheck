@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -51,6 +52,7 @@ export async function generateMetadata({
     description: pickText(issue.subtitle, lang),
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/news/${issue.slug}/`),
+      languages: buildLocaleAlternates(`/news/${issue.slug}/`),
     },
   };
 }

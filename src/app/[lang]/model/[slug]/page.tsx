@@ -5,15 +5,19 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  ChevronDown,
   Cloud,
   ExternalLink,
   HardDrive,
+  HelpCircle,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
+  SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
@@ -45,9 +49,23 @@ export async function generateMetadata({
   const model = getModelBySlug(slug);
   if (!model) return {};
 
+  const enTitle =
+    model.slug === 'ltx-2-5-video'
+      ? 'LTX-2 / LTX-2.5 Video Model: VRAM, Speed & Local Setup (2026)'
+      : model.slug === 'deepseek-r1-distill-qwen-14b'
+        ? 'DeepSeek R1 14B (Distill Qwen): VRAM, Speed & Local Setup (2026)'
+        : `${model.name}: VRAM, Speed & Local Setup (2026)`;
+
+  const koTitle =
+    model.slug === 'ltx-2-5-video'
+      ? 'LTX-2 / LTX-2.5 로컬 영상 AI: 필요 VRAM·속도·설치 가이드 (2026)'
+      : model.slug === 'deepseek-r1-distill-qwen-14b'
+        ? 'DeepSeek R1 14B 최소 사양 · VRAM · 로컬 실행 속도 (2026)'
+        : `${model.name} 최소 사양 · VRAM · 로컬 실행 속도 (2026)`;
+
   const titleByLocale = {
-    en: `${model.name} Requirements, VRAM & Safe Official Download`,
-    ko: `${model.name} 최소 사양 · VRAM 요구량 및 공식 안전 설치 가이드`,
+    en: enTitle,
+    ko: koTitle,
     ja: `${model.name} 推奨スペック・必要VRAMと安全な公式インストール手順`,
     'zh-cn': `${model.name} 最低配置要求、显存需求与官方安全安装指南`,
     'zh-tw': `${model.name} 最低規格需求、VRAM 建議與防詐官方安裝指南`,
@@ -68,6 +86,7 @@ export async function generateMetadata({
     description: pickText(model.description, lang),
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/model/${model.slug}/`),
+      languages: buildLocaleAlternates(`/model/${model.slug}/`),
     },
   };
 }
@@ -98,8 +117,113 @@ export default async function ModelDetailPage({
     .sort((a, b) => a.device.popularityRank - b.device.popularityRank)
     .slice(0, 12);
 
+  const isKo = lang === 'ko';
+  const topDeviceNames = compatibleDevices
+    .slice(0, 3)
+    .map((d) => `${d.device.shortName} (~${d.rec.estimatedSpeed} ${model.speedUnit})`)
+    .join(', ');
+
+  const extraModelFaq =
+    model.slug === 'deepseek-r1-distill-qwen-14b'
+      ? isKo
+        ? [
+            {
+              q: 'DeepSeek R1 14B는 RTX 3060 12GB나 Mac 24GB에서도 끊김 없이 돌아가나요?',
+              a: '네. DeepSeek R1 14B(DeepSeek-R1-Distill-Qwen-14B)는 Q4_K_M 기준 약 9.8GB~11.5GB 메모리를 사용합니다. RTX 3060 12GB(가용 11GB), RTX 4070 12GB, RTX 5080 16GB, Mac mini M4 24GB(가용 16.8GB)에서 오프라인 추론용으로 쾌적하게 동작합니다.',
+            },
+          ]
+        : [
+            {
+              q: 'Can DeepSeek R1 14B run smoothly on a 12GB GPU or 24GB Mac?',
+              a: 'Yes. DeepSeek R1 14B (DeepSeek-R1-Distill-Qwen-14B) needs roughly 9.8–11.5 GB in Q4_K_M, fitting comfortably inside an RTX 3060 12GB, RTX 4070 12GB, RTX 5080 16GB, or 24GB Apple Silicon Mac completely offline.',
+            },
+          ]
+      : model.slug === 'ltx-2-5-video'
+        ? isKo
+          ? [
+              {
+                q: '기존 LTX-2와 LTX-2.5의 차이는 무엇인가요?',
+                a: 'LTX-2.5는 Lightricks의 LTX-2 / LTX-Video 계열을 발전시킨 2026년 주력 오픈 비디오 모델로, 영상 프레임과 현장 효과음·배경 오디오를 단일 패스로 동기화 생성하며 ComfyUI와 diffusers에서 FP8/Q4_K_M 양자화로 16GB~24GB+ GPU에서 구동됩니다.',
+              },
+            ]
+          : [
+              {
+                q: 'How does LTX-2.5 differ from LTX-2 for local video generation?',
+                a: 'Lightricks LTX-2.5 succeeds the earlier LTX-2 / LTX-Video releases with a dual-stream DiT architecture that generates temporally synchronized video and realistic foley audio in one local pass on 16GB–24GB+ GPUs via ComfyUI.',
+              },
+            ]
+        : [];
+
+  const modelFaqs = [
+    ...extraModelFaq,
+    isKo
+      ? {
+          q: `${model.name} 실행에 필요한 최소 VRAM·RAM 용량은 얼마인가요?`,
+          a: `${model.recommendedQuant} 양자화 기준 최소 ${model.minMemoryGB}GB, 긴 컨텍스트 포함 권장 ${model.recommendedMemoryGB}GB의 가용 메모리가 필요합니다. 디스크 저장 공간은 약 ${model.diskSizeGB}GB(100Mbps 기준 약 ${dlMinutes}분 다운로드)를 확보하세요.`,
+        }
+      : {
+          q: `How much VRAM or RAM do I need to run ${model.name} locally?`,
+          a: `In ${model.recommendedQuant} quantization, ${model.name} requires at least ${model.minMemoryGB} GB usable memory (${model.recommendedMemoryGB} GB recommended for longer context) and ${model.diskSizeGB} GB of free disk space.`,
+        },
+    isKo
+      ? {
+          q: `${model.name}을 가장 쾌적하게 돌릴 수 있는 대표 기기는 무엇인가요?`,
+          a: topDeviceNames
+            ? `대표 추천 기기는 ${topDeviceNames} 등입니다. 상단의 내 PC 3초 진단을 실행하면 보유 중인 GPU·맥북의 예상 속도를 즉시 계산해 드립니다.`
+            : `최소 ${model.minMemoryGB}GB 이상의 가용 VRAM 또는 통합 메모리를 갖춘 GPU·Apple Silicon 기기에서 쾌적하게 실행됩니다.`,
+        }
+      : {
+          q: `Which GPUs and Macs run ${model.name} best?`,
+          a: topDeviceNames
+            ? `Top compatible hardware includes ${topDeviceNames}. Run our instant browser hardware scan to see exact tok/s estimates on your own GPU or Mac.`
+            : `Any discrete GPU or Apple Silicon Mac with at least ${model.minMemoryGB} GB safe usable memory can run ${model.name} locally.`,
+        },
+    isKo
+      ? {
+          q: `${model.name}의 체감 성능은 클라우드 AI 중 어느 수준인가요?`,
+          a: `커뮤니티 실사용 기준 ${model.cloudEquivalent} 수준에 근접하며, ${model.license} 라이선스로 ${model.installGuide.guiToolName} 공식 앱을 통해 100% 오프라인으로 안전하게 실행할 수 있습니다.`,
+        }
+      : {
+          q: `How smart is ${model.name} compared to Cloud AI, and how do I install it safely?`,
+          a: `${model.name} performs roughly at the ${model.cloudEquivalent} level under the ${model.license} license. Always download via verified official links (${model.installGuide.guiToolName} or official Hugging Face repos) to avoid scam installers.`,
+        },
+  ];
+
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: model.name,
+        item: buildCanonicalUrl(`/${lang}/model/${model.slug}/`),
+      },
+    ],
+  };
+
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: modelFaqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+
   return (
     <div className="space-y-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbJsonLd, faqJsonLd]) }}
+      />
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-xs text-slate-500 dark:text-slate-400">
         <Link href={`/${lang}/`} className="hover:text-blue-600 dark:hover:text-blue-400">
@@ -297,6 +421,57 @@ export default async function ModelDetailPage({
               </span>
             </Link>
           ))}
+        </div>
+      </section>
+
+      {/* Model FAQ & Internal Navigation */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
+          <HelpCircle className="h-5 w-5" aria-hidden="true" />
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+            {isKo ? `${model.name} 자주 묻는 질문 (FAQ)` : `${model.name} Local Setup FAQ`}
+          </h2>
+        </div>
+
+        <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-800">
+          {modelFaqs.map((faq, idx) => (
+            <details key={idx} className="group py-4 first:pt-0 last:pb-0">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm font-bold text-slate-900 hover:text-blue-600 dark:text-white dark:hover:text-blue-400">
+                <span>{faq.q}</span>
+                <ChevronDown
+                  className="h-4 w-4 shrink-0 text-slate-400 transition group-open:rotate-180"
+                  aria-hidden="true"
+                />
+              </summary>
+              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                {faq.a}
+              </p>
+            </details>
+          ))}
+        </div>
+
+        <div className="mt-6 flex flex-wrap gap-2 border-t border-slate-100 pt-5 dark:border-slate-800">
+          <Link
+            href={`/${lang}/rankings/`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-3.5 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
+          >
+            <span>{isKo ? '최신 로컬 LLM 순위 비교' : 'Best local LLM ranking'}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+          <Link
+            href={`/${lang}/guides/rtx-5090-vs-rtx-5080-local-ai/`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <span>{isKo ? 'RTX 5090 vs 5080 로컬 AI 비교' : 'RTX 5090 vs 5080 for local AI'}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
+          <Link
+            href={`/${lang}/roi/`}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <span>{isKo ? 'Mac Studio vs DGX Spark 계산기' : 'Mac Studio vs DGX Spark calculator'}</span>
+            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </Link>
         </div>
       </section>
     </div>

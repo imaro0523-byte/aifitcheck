@@ -87,3 +87,35 @@
 /pt/model/ltx-2/ /pt/model/ltx-2-5-video/ 301
 /it/model/ltx-2 /it/model/ltx-2-5-video/ 301
 /it/model/ltx-2/ /it/model/ltx-2-5-video/ 301
+
+# 4. Cloud-only model URL cleanup: gemini-3-flash -> /cloud-ai/ (All 15 locales)
+/en/model/gemini-3-flash /en/cloud-ai/ 301
+/en/model/gemini-3-flash/ /en/cloud-ai/ 301
+/ko/model/gemini-3-flash /ko/cloud-ai/ 301
+/ko/model/gemini-3-flash/ /ko/cloud-ai/ 301
+/ja/model/gemini-3-flash /ja/cloud-ai/ 301
+/ja/model/gemini-3-flash/ /ja/cloud-ai/ 301
+/zh-cn/model/gemini-3-flash /zh-cn/cloud-ai/ 301
+/zh-cn/model/gemini-3-flash/ /zh-cn/cloud-ai/ 301
+/zh-tw/model/gemini-3-flash /zh-tw/cloud-ai/ 301
+/zh-tw/model/gemini-3-flash/ /zh-tw/cloud-ai/ 301
+/vi/model/gemini-3-flash /vi/cloud-ai/ 301
+/vi/model/gemini-3-flash/ /vi/cloud-ai/ 301
+/id/model/gemini-3-flash /id/cloud-ai/ 301
+/id/model/gemini-3-flash/ /id/cloud-ai/ 301
+/th/model/gemini-3-flash /th/cloud-ai/ 301
+/th/model/gemini-3-flash/ /th/cloud-ai/ 301
+/es/model/gemini-3-flash /es/cloud-ai/ 301
+/es/model/gemini-3-flash/ /es/cloud-ai/ 301
+/hi/model/gemini-3-flash /hi/cloud-ai/ 301
+/hi/model/gemini-3-flash/ /hi/cloud-ai/ 301
+/ar/model/gemini-3-flash /ar/cloud-ai/ 301
+/ar/model/gemini-3-flash/ /ar/cloud-ai/ 301
+/fr/model/gemini-3-flash /fr/cloud-ai/ 301
+/fr/model/gemini-3-flash/ /fr/cloud-ai/ 301
+/de/model/gemini-3-flash /de/cloud-ai/ 301
+/de/model/gemini-3-flash/ /de/cloud-ai/ 301
+/pt/model/gemini-3-flash /pt/cloud-ai/ 301
+/pt/model/gemini-3-flash/ /pt/cloud-ai/ 301
+/it/model/gemini-3-flash /it/cloud-ai/ 301
+/it/model/gemini-3-flash/ /it/cloud-ai/ 301

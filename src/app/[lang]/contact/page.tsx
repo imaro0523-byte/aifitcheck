@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { ExternalLink, Flag } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   REPORT_ISSUE_BASE_URL,
   SUPPORTED_LOCALES,
@@ -25,7 +26,10 @@ export async function generateMetadata({
   return {
     title: dict.meta.contactTitle,
     description: dict.meta.contactDescription,
-    alternates: { canonical: buildCanonicalUrl(`/${lang}/contact/`) },
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/contact/`),
+      languages: buildLocaleAlternates('/contact/'),
+    },
   };
 }
 

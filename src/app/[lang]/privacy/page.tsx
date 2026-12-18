@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { Lock } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
@@ -23,7 +24,10 @@ export async function generateMetadata({
   return {
     title: dict.meta.privacyTitle,
     description: dict.meta.privacyDescription,
-    alternates: { canonical: buildCanonicalUrl(`/${lang}/privacy/`) },
+    alternates: {
+      canonical: buildCanonicalUrl(`/${lang}/privacy/`),
+      languages: buildLocaleAlternates('/privacy/'),
+    },
   };
 }
 

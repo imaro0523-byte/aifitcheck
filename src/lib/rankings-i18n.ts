@@ -48,11 +48,11 @@ export interface RankingsUiCopy {
 
 const EN_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI Rankings',
-  metaTitle: 'Local AI, Cloud AI & Combined Category Rankings — Global Benchmarks',
+  metaTitle: 'AI Model Ranking & Leaderboard (December 2026) — Local + Cloud',
   metaDescription:
-    'Objective rankings of the strongest existing Local (Open-Weight) AI models, Cloud AI models, and Combined Top 5 leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video.',
-  badge: 'Global Benchmarks · Auto-Synced Weekly',
-  heroTitle: 'Local AI, Cloud AI & Combined Rankings by Category',
+    'December 2026 AI model ranking: Claude Fable 5.2, GPT-6.3 Astra and Gemini 4 lead the combined leaderboard. Compare local vs cloud AI by benchmark, price and hardware.',
+  badge: 'Global AI Leaderboard · Updated Weekly',
+  heroTitle: 'AI Ranking: Best AI Models Ranked (December 2026)',
   heroSubtitle:
     'Objective global rankings across all existing AI models—not limited to your current PC. Compare the strongest Open-Weight Local AIs, Frontier Cloud AIs, and the Unified Combined Top 5 side-by-side based on LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face Open ASR.',
   scopeNote:
@@ -112,11 +112,11 @@ const EN_RANKINGS: RankingsUiCopy = {
 
 const KO_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI 랭킹',
-  metaTitle: '로컬 AI · 클라우드 AI 기능별 종합 랭킹 — 글로벌 벤치마크 순위',
+  metaTitle: 'AI 모델 순위·리더보드 (2026년 12월) — 로컬+클라우드 통합',
   metaDescription:
-    '내 PC 사양 기준이 아닌 현존하는 최강 로컬 AI(오픈웨이트), 클라우드 AI, 그리고 두 진영을 합친 통합 TOP 5 순위를 LMArena·Artificial Analysis·SWE-bench·Hugging Face Open ASR 기준으로 매주 자동 업데이트합니다.',
-  badge: '공신력 글로벌 리더보드 · 주간 자동 업데이트',
-  heroTitle: '로컬 AI · 클라우드 AI 기능별 종합 랭킹',
+    '2026년 12월 AI 모델 순위: Claude Fable 5.2, OpenAI GPT-6.3 Astra, Gemini 4 및 오픈웨이트 로컬 AI(Kimi K3.1·DeepSeek V4.1·Qwen 4)를 벤치마크·가격·필요 VRAM 기준으로 한눈에 비교합니다.',
+  badge: '글로벌 AI 리더보드 · 매주 동기화',
+  heroTitle: 'AI 모델 순위·리더보드 (2026년 12월) — 로컬 + 클라우드 통합',
   heroSubtitle:
     '내 PC 사양 제한 없이 현존하는 전 세계 AI 모델 중 각 분야 최상위 순위를 정리했습니다. LMArena, Artificial Analysis, SWE-bench Verified, Hugging Face Open ASR 등 공신력 있는 리더보드를 바탕으로 로컬 AI 단독, 클라우드 AI 단독, 그리고 두 진영을 합친 통합 TOP 5 순위를 한눈에 비교해 보세요.',
   scopeNote:

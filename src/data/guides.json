@@ -1,5 +1,291 @@
 [
   {
+    "slug": "rtx-5090-vs-rtx-5080-local-ai",
+    "publishedAt": "2026-12-18",
+    "updatedAt": "2026-12-18",
+    "readMinutes": 7,
+    "badge": {
+      "en": "2026 Flagship GPU Battle",
+      "ko": "2026 플래그십 GPU 비교",
+      "ja": "2026年フラッグシップGPU比較",
+      "zh-cn": "2026 旗舰显卡本地 AI 对比",
+      "zh-tw": "2026 旗艦顯卡本地 AI 比較",
+      "es": "Comparativa GPU IA Local 2026",
+      "hi": "2026 फ्लैगशिप GPU तुलना",
+      "ar": "مقارنة بطاقات الرسوميات 2026",
+      "fr": "Duel GPU IA Locale 2026",
+      "de": "Flaggschiff-GPU-Duell 2026",
+      "pt": "Comparativo GPU IA Local 2026",
+      "it": "Confronto GPU IA Locale 2026"
+    },
+    "title": {
+      "en": "RTX 5090 vs RTX 5080 for Local AI (2026): VRAM, Speed & Price",
+      "ko": "RTX 5090 vs 5080 로컬 AI 비교 (2026): VRAM·속도·가격",
+      "ja": "RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格",
+      "zh-cn": "RTX 5090 vs RTX 5080 本地 AI 对比（2026）：显存、速度与性价比",
+      "zh-tw": "RTX 5090 vs RTX 5080 本地 AI 比較（2026）：VRAM、速度與性價比",
+      "vi": "RTX 5090 vs RTX 5080 cho Local AI (2026): VRAM, Tốc độ & Giá",
+      "id": "RTX 5090 vs RTX 5080 untuk Local AI (2026): VRAM, Kecepatan & Harga",
+      "th": "RTX 5090 vs RTX 5080 สำหรับ Local AI (2026): VRAM ความเร็ว และราคา",
+      "es": "RTX 5090 vs RTX 5080 para IA Local (2026): VRAM, Velocidad y Precio",
+      "hi": "RTX 5090 बनाम RTX 5080 (2026): Local AI के लिए VRAM, स्पीड और कीमत",
+      "ar": "مقارنة RTX 5090 مقابل RTX 5080 للذكاء المحلي (2026): الذاكرة والسرعة والسعر",
+      "fr": "RTX 5090 vs RTX 5080 pour l’IA Locale (2026) : VRAM, Vitesse et Prix",
+      "de": "RTX 5090 vs. RTX 5080 für lokale KI (2026): VRAM, Tempo & Preis",
+      "pt": "RTX 5090 vs RTX 5080 para IA Local (2026): VRAM, Velocidade e Preço",
+      "it": "RTX 5090 vs RTX 5080 per IA Locale (2026): VRAM, Velocità e Prezzo"
+    },
+    "summary": {
+      "en": "RTX 5090 (32GB) vs RTX 5080 (16GB) for local LLMs: usable VRAM, model sizes each card can run, tok/s, power draw and price. See which models fit your GPU.",
+      "ko": "RTX 5090(32GB)과 RTX 5080(16GB)의 로컬 AI 실전 비교: OS 여유분 제외 가용 VRAM, Q4_K_M 실행 가능 모델 크기, tok/s 속도, 소비전력(575W vs 360W)과 가격 대비 가치를 한눈에 정리했습니다.",
+      "ja": "RTX 5090（32GB）とRTX 5080（16GB）をローカルLLM用途で徹底比較。安全VRAM枠、Q4_K_M実行可能モデル規模、tok/s速度、消費電力とコスパを整理。",
+      "zh-cn": "实测对比 RTX 5090（32GB）与 RTX 5080（16GB）本地大模型表现：可用显存、Q4_K_M 可跑模型规模、生成速度、功耗与价格。",
+      "zh-tw": "實測比較 RTX 5090（32GB）與 RTX 5080（16GB）本地 AI 表現：可用 VRAM、Q4_K_M 模型上限、生成速度、功耗與價格。",
+      "es": "RTX 5090 (32GB) vs RTX 5080 (16GB) para LLMs locales: VRAM útil, tamaño de modelos Q4_K_M, tok/s, consumo y precio."
+    },
+    "keyTakeaways": {
+      "en": [
+        "Quick Verdict: Buy the RTX 5090 (32GB · 1,792 GB/s) if you want 27B–35B Q4_K_M models (Qwen4-35B-A3B, Qwen3.8-27B) or LTX-2.5 video completely inside VRAM at nearly 2x speed. Pick the RTX 5080 (16GB · 960 GB/s) at half the price ($999 vs $1,999) if 12B–14B models + MoE 26B-A4B and 360W efficiency fit your daily workflow.",
+        "VRAM gap is the real separator: after Windows' ~1.0 GB OS reserve, RTX 5090 gives ~31 GB usable VRAM vs ~15 GB on RTX 5080 — more than 2x real headroom for weights + long KV cache.",
+        "Memory bandwidth jumps +86.7% (1,792 GB/s vs 960 GB/s), making RTX 5090 nearly twice as fast per token on bandwidth-bound local LLM generation and heavy FP4/FP8 video renders.",
+        "Power & thermals favor RTX 5080: 360W TDP runs cleanly on an 850W PSU, whereas RTX 5090's 575W TDP demands a 1000W+ ATX 3.1 PSU and strong case airflow."
+      ],
+      "ko": [
+        "핵심 결론 먼저: Qwen4-35B-A3B·Qwen3.8-27B·EXAONE 4.5 33B 같은 27B~35B급(Q4_K_M) 모델과 LTX-2.5 로컬 영상 생성을 RAM 오프로딩 없이 2배 속도로 돌리려면 RTX 5090(32GB)이 압도적입니다. 반면 절반 가격($999 vs $1,999)·360W 전성비로 12B~14B 및 Gemma 4 26B-A4B MoE를 쾌적하게 쓰려면 RTX 5080(16GB)이 합리적입니다.",
+        "진짜 승부처는 VRAM 2배 격차: Windows OS 여유분(~1GB)을 제외한 안전 가용 메모리가 RTX 5090은 약 31GB, RTX 5080은 약 15GB로, 긴 컨텍스트(32K~128K) 적재 여유가 완전히 다릅니다.",
+        "메모리 대역폭도 1,792 GB/s vs 960 GB/s(+86.7%)로, 단일 유저 LLM 토큰 생성 속도(tok/s)와 FP4/FP8 영상·이미지 생성에서 5090이 체감 1.8~2배 빠릅니다.",
+        "전력·시스템 비용은 RTX 5080 우세: 5080(360W)은 850W 파워로 충분하지만, 5090(575W)은 1000W 이상 ATX 3.1 파워와 넉넉한 쿨링 케이스가 필수입니다."
+      ],
+      "ja": [
+        "結論：27B〜35Bクラス（Qwen4-35B-A3B / Qwen3.8-27B）やLTX-2.5動画生成をフルVRAM・約2倍速で回すならRTX 5090（32GB）。半額（$999）で12B〜14BやGemma 4 26B-A4Bを360Wで快適に動かすならRTX 5080（16GB）。",
+        "OS安全枠（約1GB）控除後の実効VRAMは31GB vs 15GBと2倍以上の差があり、長文KVキャッシュの余裕が大きく異なります。",
+        "メモリ帯域幅は1,792 GB/s vs 960 GB/s（+86.7%）。トークン生成速度でも5090が大きくリードします。"
+      ],
+      "es": [
+        "Veredicto rápido: elige RTX 5090 (32GB · 1,792 GB/s) para modelos 27B–35B Q4_K_M (Qwen4-35B-A3B) y vídeo LTX-2.5 sin volcar a RAM. Elige RTX 5080 (16GB · 960 GB/s) a mitad de precio ($999) para 12B–14B y Gemma 4 26B-A4B con 360W.",
+        "Tras reservar ~1GB para el sistema operativo, dispones de ~31GB útiles en la 5090 frente a ~15GB en la 5080.",
+        "El ancho de banda (+86.7%) casi duplica los tok/s en generación local."
+      ]
+    },
+    "comparisonTable": {
+      "caption": {
+        "en": "RTX 5090 (32GB) vs RTX 5080 (16GB) — Local AI Spec & Speed Comparison (2026)",
+        "ko": "RTX 5090 (32GB) vs RTX 5080 (16GB) — 로컬 AI 핵심 스펙·속도 비교표 (2026)",
+        "ja": "RTX 5090 (32GB) vs RTX 5080 (16GB) ローカルAI性能比較表（2026）",
+        "es": "RTX 5090 (32GB) vs RTX 5080 (16GB) — Comparativa Técnica para IA Local (2026)"
+      },
+      "headers": {
+        "en": [
+          "Metric",
+          "NVIDIA RTX 5090 (32GB)",
+          "NVIDIA RTX 5080 (16GB)"
+        ],
+        "ko": [
+          "비교 항목",
+          "NVIDIA RTX 5090 (32GB)",
+          "NVIDIA RTX 5080 (16GB)"
+        ],
+        "ja": [
+          "比較項目",
+          "NVIDIA RTX 5090 (32GB)",
+          "NVIDIA RTX 5080 (16GB)"
+        ],
+        "es": [
+          "Criterio",
+          "NVIDIA RTX 5090 (32GB)",
+          "NVIDIA RTX 5080 (16GB)"
+        ]
+      },
+      "rows": [
+        {
+          "en": [
+            "Dedicated VRAM (Safe Usable)",
+            "32 GB GDDR7 (~31.0 GB safe) — Winner",
+            "16 GB GDDR7 (~15.0 GB safe)"
+          ],
+          "ko": [
+            "전용 VRAM (OS 안전 가용)",
+            "32 GB GDDR7 (가용 약 31.0 GB) — 압승",
+            "16 GB GDDR7 (가용 약 15.0 GB)"
+          ]
+        },
+        {
+          "en": [
+            "Memory Bandwidth & FP16",
+            "1,792 GB/s · 209 TFLOPS — Winner",
+            "960 GB/s · 112 TFLOPS"
+          ],
+          "ko": [
+            "메모리 대역폭 & FP16 연산",
+            "1,792 GB/s · 209 TFLOPS — 압승",
+            "960 GB/s · 112 TFLOPS"
+          ]
+        },
+        {
+          "en": [
+            "Max Local LLM (Q4_K_M Full VRAM)",
+            "27B–35B (Qwen4-35B-A3B, Qwen3.8-27B, EXAONE 4.5 33B)",
+            "12B–14B Dense + 26B-A4B MoE (DeepSeek R1 14B, Gemma 4 12B/26B-A4B)"
+          ],
+          "ko": [
+            "최대 로컬 LLM (Q4_K_M 완전 적재)",
+            "27B~35B급 (Qwen4-35B-A3B, Qwen3.8-27B, EXAONE 4.5 33B)",
+            "12B~14B Dense + 26B-A4B MoE (DeepSeek R1 14B, Gemma 4 12B)"
+          ]
+        },
+        {
+          "en": [
+            "Est. Speed on 14B Q4_K_M",
+            "~135–160 tok/s (Instant)",
+            "~75–90 tok/s (Lightning)"
+          ],
+          "ko": [
+            "14B (Q4_K_M) 예상 속도",
+            "약 135~160 tok/s (초고속)",
+            "약 75~90 tok/s (매우 빠름)"
+          ]
+        },
+        {
+          "en": [
+            "Local Video & Image (LTX-2.5 / FLUX)",
+            "Full FP8/BF16 fit with headroom — Winner",
+            "FP8/Q4_K_M fits tightly (~14–15 GB); heavy 4K/long clips offload"
+          ],
+          "ko": [
+            "로컬 영상·이미지 (LTX-2.5 / FLUX)",
+            "FP8·고해상도 여유롭게 완전 적재 — 압승",
+            "FP8/Q4_K_M 빠듯하게 적재(장문·고해상도 시 RAM 오프로딩)"
+          ]
+        },
+        {
+          "en": [
+            "Power Draw (TDP) & PSU",
+            "575W TDP (1000W+ ATX 3.1 PSU required)",
+            "360W TDP (850W PSU sufficient) — Winner"
+          ],
+          "ko": [
+            "소비전력(TDP) & 권장 파워",
+            "575W TDP (1000W 이상 ATX 3.1 파워 필수)",
+            "360W TDP (850W 파워 충분) — 승"
+          ]
+        },
+        {
+          "en": [
+            "Launch MSRP & Cost per GB VRAM",
+            "~$1,999 (~$62.5 / GB)",
+            "~$999 (~$62.4 / GB) — Lower Entry Cost"
+          ],
+          "ko": [
+            "공식 MSRP & GB당 단가",
+            "약 $1,999 (GB당 약 $62.5)",
+            "약 $999 (GB당 약 $62.4) — 진입 비용 절반"
+          ]
+        }
+      ]
+    },
+    "sections": [
+      {
+        "heading": {
+          "en": "1. Why 32GB vs 16GB VRAM Changes Which Local AI Models You Can Actually Run",
+          "ko": "1. 32GB vs 16GB VRAM 차이가 실제 로컬 AI 모델 체급을 가르는 이유",
+          "ja": "1. 32GBと16GBのVRAM差が実用モデル規模を決定づける理由",
+          "es": "1. Por Qué 32GB vs 16GB Cambia por Completo los Modelos que Puedes Ejecutar"
+        },
+        "paragraphs": {
+          "en": [
+            "Both the RTX 5090 and RTX 5080 use NVIDIA's Blackwell architecture with native FP4 Tensor Cores and ultra-fast GDDR7 memory. On raw efficiency per dollar, the $999 RTX 5080 costs roughly the same per gigabyte of VRAM ($62.4/GB) as the $1,999 RTX 5090 ($62.5/GB). Yet in local AI practice, crossing from 15 GB usable VRAM to 31 GB usable VRAM unlocks an entire higher intelligence tier.",
+            "On an RTX 5080 (16GB), after Windows reserves ~1.0 GB, you have ~15 GB for weights plus KV cache. That runs DeepSeek-R1-Distill-Qwen 14B (~9.8 GB), Gemma 4 12B (~8.2 GB), and Qwen 3.5 9B (~6.2 GB) at blistering 75–120+ tok/s, and barely squeezes Gemma 4 26B-A4B MoE (~15 GB) at moderate context. Step up to Qwen 4 35B-A3B (~20.5 GB), Qwen 3.8 27B (~16.5 GB), or EXAONE 4.5 33B (~20 GB), and the 5080 must spill layers over PCIe into system RAM — slashing speed from 80+ tok/s down to 12–18 tok/s.",
+            "The RTX 5090 (32GB) holds all of those 27B–35B Q4_K_M models completely inside 31 GB of safe VRAM with room left over for 64K–128K context windows, local multi-file coding agents, and simultaneous Whisper/TTS pipelines."
+          ],
+          "ko": [
+            "RTX 5090과 RTX 5080 모두 NVIDIA 블랙웰(Blackwell) 아키텍처와 네이티브 FP4 텐서 코어, 초고속 GDDR7 메모리를 탑재했습니다. 심지어 공식 출시가 기준 VRAM 1GB당 단가도 5080($62.4/GB)과 5090($62.5/GB)이 거의 같습니다. 그럼에도 로컬 AI 실전 체감에서 가용 15GB와 가용 31GB는 완전히 다른 모델 체급을 열어줍니다.",
+            "RTX 5080(16GB)은 Windows 기본 점유분(~1GB)을 빼면 약 15GB가 남습니다. DeepSeek-R1 14B(약 9.8GB), Gemma 4 12B(약 8.2GB), Qwen 3.5 9B(약 6.2GB)는 초당 75~120토큰 이상으로 날아다니지만, 2026년 주력 플래그십 단일 GPU 모델인 Qwen 4 35B-A3B(약 20.5GB)·Qwen 3.8 27B(약 16.5GB)·EXAONE 4.5 33B(약 20GB)를 올리는 순간 시스템 RAM 오프로딩이 걸리며 속도가 급락합니다.",
+            "반면 RTX 5090(32GB)은 27B~35B Q4_K_M 모델을 통째로 VRAM 안에 얹고도 64K~128K 긴 컨텍스트(KV 캐시)와 로컬 코딩 에이전트, 음성 인식(Whisper)을 동시에 띄울 여유가 남습니다."
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "2. Token Speed (tok/s), Video Generation (LTX-2.5) & Bandwidth Math",
+          "ko": "2. 토큰 속도(tok/s)와 로컬 영상 생성(LTX-2.5): 대역폭 1,792 vs 960 GB/s의 위력",
+          "ja": "2. トークン速度と動画生成（LTX-2.5）：1,792 vs 960 GB/sの差",
+          "es": "2. Velocidad (tok/s) y Generación de Vídeo (LTX-2.5): 1,792 vs 960 GB/s"
+        },
+        "paragraphs": {
+          "en": [
+            "Because single-user LLM inference reads every active weight from memory once per output token, memory bandwidth directly governs tok/s. With 1,792 GB/s on a 512-bit bus vs 960 GB/s on a 256-bit bus, the RTX 5090 has +86.7% higher memory bandwidth and +86.6% more FP16 compute (209 vs 112 TFLOPS).",
+            "For 14B models, honestly both cards feel instantaneous — 75–90 tok/s on the RTX 5080 is already far faster than human reading speed (~15 tok/s). Where the RTX 5090's extra compute and 32GB VRAM truly shine is multimodal video and image generation: Lightricks LTX-2.5 (14–22 GB VRAM) and FLUX high-resolution ControlNet/LoRA pipelines run natively in FP8 on the 5090 without aggressive CPU offloading or out-of-memory crashes."
+          ],
+          "ko": [
+            "단일 사용자의 LLM 텍스트 생성 속도는 메모리 대역폭(GB/s)에 정비례합니다. RTX 5090(512-bit · 1,792 GB/s)은 RTX 5080(256-bit · 960 GB/s)보다 대역폭이 86.7% 넓고 FP16 연산력(209 vs 112 TFLOPS)도 86.6% 높습니다.",
+            "다만 14B 이하 모델만 놓고 보면 RTX 5080의 75~90 tok/s 역시 사람이 눈으로 읽는 속도(초당 약 15토큰)보다 훨씬 빨라 이미 즉각적으로 느껴집니다. RTX 5090의 진가는 LTX-2.5 로컬 영상 생성(권장 15~22GB VRAM), FLUX 고해상도 LoRA 합성, 그리고 30B급 추론 모델의 긴 사고 과정(Chain-of-Thought) 대기 시간을 절반으로 줄일 때 확실히 드러납니다."
+          ]
+        }
+      },
+      {
+        "heading": {
+          "en": "3. Real Total Build Cost, Power (575W vs 360W) & Mac Alternative Check",
+          "ko": "3. 실제 총 시스템 비용·전력(575W vs 360W)과 맥 스튜디오 대안 비교",
+          "ja": "3. 電源・総コスト比較とMac Studioという選択肢",
+          "es": "3. Coste Total, Consumo (575W vs 360W) y Alternativa Mac Studio"
+        },
+        "paragraphs": {
+          "en": [
+            "Don't compare MSRP in isolation. Upgrading to an RTX 5090 often adds $150–$250 for a 1000W–1200W ATX 3.1 PSU and higher room heat under sustained 575W loads. If your budget is capped around $1,200–$1,500 total for a GPU upgrade, the RTX 5080 (16GB) drops straight into most existing 850W PCs and leaves $1,000 in your pocket — enough to pay for 4+ years of frontier Cloud AI subscriptions (ChatGPT Plus / Claude Pro) for the rare tasks that need 100B+ intelligence.",
+            "Conversely, if your main goal is running 70B–120B+ text LLMs silently at home rather than CUDA image/video rendering, compare both GPUs against a 64GB–128GB Mac Studio or NVIDIA DGX Spark in our PC vs Cloud cost calculator before buying."
+          ],
+          "ko": [
+            "그래픽카드 정가만 비교하면 안 됩니다. RTX 5090은 575W 소비전력 때문에 1000W~1200W ATX 3.1 파워와 대형 케이스 업그레이드 비용이 추가로 들기 쉽습니다. 반면 RTX 5080(360W)은 기존 850W 시스템에 바로 장착할 수 있고, 아낀 150만 원 안팎의 차액으로 무거운 작업에만 프론티어 클라우드 AI(ChatGPT Plus·Claude Pro)를 4년 이상 구독하는 하이브리드 전략도 가능합니다.",
+            "반대로 이미지·영상 생성(CUDA)보다 70B~120B 초대형 텍스트 모델과 저소음·저전력이 더 중요하다면, 구매 전에 AISpecLab의 Mac Studio vs DGX Spark 비용·성능 계산기에서 통합 메모리 머신과도 비교해 보시길 권합니다."
+          ]
+        }
+      }
+    ],
+    "communityVerdict": {
+      "title": {
+        "en": "RTX 5090 vs RTX 5080 — Honest Buying Verdict (2026)",
+        "ko": "RTX 5090 vs RTX 5080 — 2026 로컬 AI 최종 선택 가이드"
+      },
+      "pros": {
+        "en": [
+          "RTX 5090 (32GB): Fits 27B–35B Q4_K_M LLMs & LTX-2.5 FP8 video natively in VRAM at 1,792 GB/s — undisputed single-GPU local AI king.",
+          "RTX 5080 (16GB): Half the MSRP ($999), 360W efficiency on 850W PSUs, 75–90 tok/s on 14B models + strong 4K gaming."
+        ],
+        "ko": [
+          "RTX 5090 (32GB): 27B~35B급 로컬 LLM·EXAONE 4.5 33B·LTX-2.5 영상 모델을 1,792 GB/s로 완전 적재하는 단일 GPU 끝판왕.",
+          "RTX 5080 (16GB): 절반 가격($999), 360W 전성비(기존 850W 파워 호환), 14B 모델 초고속 실행 + 하이브리드 클라우드 조합에 최적."
+        ]
+      },
+      "cons": {
+        "en": [
+          "RTX 5090 (32GB): ~$1,999+ street price, 575W heat/noise, requires 1000W+ ATX 3.1 PSU; still capped below 70B models.",
+          "RTX 5080 (16GB): 15 GB safe VRAM ceiling forces RAM offload on 27B–35B models and tightens context windows on LTX-2.5."
+        ],
+        "ko": [
+          "RTX 5090 (32GB): 300만 원대 높은 실구매가, 575W 발열·1000W+ 파워 필수, 70B 이상 초거대 모델은 여전히 단일 카드 한계.",
+          "RTX 5080 (16GB): 안전 가용 15GB 한계로 27B~35B급 Q4_K_M 모델과 고해상도 영상 생성에서 RAM 오프로딩 발생."
+        ]
+      },
+      "bottomLine": {
+        "en": "Bottom Line: Heavy local 32B coding, LTX-2.5/FLUX video, or zero-cloud workstation → RTX 5090 (32GB). Smart $999 value + 14B local privacy + Cloud hybrid → RTX 5080 (16GB).",
+        "ko": "최종 결론: 32B급 로컬 코딩·EXAONE 4.5·LTX-2.5 영상 생성 중심이라면 RTX 5090(32GB) / 합리적 예산으로 14B 로컬 + 클라우드 하이브리드를 노린다면 RTX 5080(16GB)이 정답입니다."
+      }
+    },
+    "relatedDeviceSlugs": [
+      "rtx-5090-32gb",
+      "rtx-5080-16gb",
+      "rtx-4090-24gb",
+      "mac-studio-m5-max-128gb"
+    ],
+    "relatedModelSlugs": [
+      "qwen-4-35b-a3b",
+      "qwen-3-8-27b",
+      "gemma-4-26b-a4b",
+      "deepseek-r1-distill-qwen-14b",
+      "ltx-2-5-video"
+    ]
+  },
+  {
     "slug": "rtx-4060-8gb-vs-rtx-3060-12gb-local-ai",
     "publishedAt": "2026-12-08",
     "updatedAt": "2026-12-08",

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import {
   buildCanonicalUrl,
+  buildLocaleAlternates,
   isValidLocale,
   SITE_NAME,
   SUPPORTED_LOCALES,
@@ -42,6 +43,7 @@ export async function generateMetadata({
     description: copy.metaDescription,
     alternates: {
       canonical: buildCanonicalUrl(`/${lang}/roi/`),
+      languages: buildLocaleAlternates('/roi/'),
     },
   };
 }
@@ -79,12 +81,110 @@ export default async function HardwareRoiPage({
     })),
   };
 
+  const breadcrumbJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE_NAME,
+        item: buildCanonicalUrl(`/${lang}/`),
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: copy.navLabel,
+        item: buildCanonicalUrl(`/${lang}/roi/`),
+      },
+    ],
+  };
+
+  const isKo = lang === 'ko';
+  const headToHeadRows = isKo
+    ? [
+        {
+          machine: 'Mac Studio M5 Max (128GB)',
+          href: `/${lang}/device/mac-studio-m5-max-128gb/`,
+          bandwidth: '614 GB/s',
+          safeMem: '~89.6 GB (70%)',
+          watts: '95W / 12W',
+          price: '$3,799 (~₩529만)',
+          fit: '70B~120B 단일 유저 챗봇·코딩 최고 속도',
+        },
+        {
+          machine: 'Mac Studio M3 Ultra (96GB–512GB)',
+          href: `/${lang}/device/mac-studio-m2-ultra-192gb/`,
+          bandwidth: '819 GB/s',
+          safeMem: '67~358 GB (70%)',
+          watts: '140W / 15W',
+          price: '$3,999–$9,499',
+          fit: '초대형 MoE(DeepSeek V4·Kimi K3) & 초고속 단일 추론',
+        },
+        {
+          machine: 'NVIDIA DGX Spark (128GB GB10)',
+          href: `/${lang}/device/nvidia-dgx-spark-128gb/`,
+          bandwidth: '273 GB/s',
+          safeMem: '~89.6 GB (70%)',
+          watts: '170W / 25W',
+          price: '$4,699+ (~₩950만+)',
+          fit: '네이티브 CUDA · 70B 파인튜닝 · FP4 200B · 2대 클러스터',
+        },
+        {
+          machine: 'Mac mini M4 Pro (64GB)',
+          href: `/${lang}/device/mac-mini-m4-pro-64gb/`,
+          bandwidth: '273 GB/s',
+          safeMem: '~44.8 GB (70%)',
+          watts: '45W / 7W',
+          price: '$1,999 (~₩319만)',
+          fit: '저소음 24시간 개인 AI 서버 (32B 코딩·RAG 가성비)',
+        },
+      ]
+    : [
+        {
+          machine: 'Mac Studio M5 Max (128GB)',
+          href: `/${lang}/device/mac-studio-m5-max-128gb/`,
+          bandwidth: '614 GB/s',
+          safeMem: '~89.6 GB (70%)',
+          watts: '95W / 12W',
+          price: '~$3,799',
+          fit: 'Fastest quiet desktop for 70B–120B single-user chat & coding',
+        },
+        {
+          machine: 'Mac Studio M3 Ultra (96GB–512GB)',
+          href: `/${lang}/device/mac-studio-m2-ultra-192gb/`,
+          bandwidth: '819 GB/s',
+          safeMem: '67–358 GB (70%)',
+          watts: '140W / 15W',
+          price: '$3,999–$9,499',
+          fit: 'Max interactive tok/s & giant 200B–400B+ MoE models via MLX',
+        },
+        {
+          machine: 'NVIDIA DGX Spark (128GB GB10)',
+          href: `/${lang}/device/nvidia-dgx-spark-128gb/`,
+          bandwidth: '273 GB/s',
+          safeMem: '~89.6 GB (70%)',
+          watts: '170W / 25W',
+          price: '$4,699+ street',
+          fit: 'Native CUDA, 70B LoRA fine-tuning, TensorRT FP4 (200B), 2-node cluster',
+        },
+        {
+          machine: 'Mac mini M4 Pro (64GB)',
+          href: `/${lang}/device/mac-mini-m4-pro-64gb/`,
+          bandwidth: '273 GB/s',
+          safeMem: '~44.8 GB (70%)',
+          watts: '45W / 7W',
+          price: '~$1,999',
+          fit: 'Silent 24/7 home AI server for 14B–32B coding & private RAG',
+        },
+      ];
+
   return (
     <div className="space-y-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([webAppJsonLd, faqJsonLd]),
+          __html: JSON.stringify([webAppJsonLd, faqJsonLd, breadcrumbJsonLd]),
         }}
       />
 
@@ -107,6 +207,63 @@ export default async function HardwareRoiPage({
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
           {copy.heroSubtitle}
         </p>
+      </section>
+
+      {/* Mac Studio (M5 Max · M3 Ultra) vs NVIDIA DGX Spark Head-to-Head Summary Table */}
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl dark:text-white">
+              {isKo
+                ? 'Mac Studio (M5 Max · M3 Ultra) vs NVIDIA DGX Spark 핵심 스펙 비교 (2026)'
+                : 'Mac Studio (M5 Max & M3 Ultra) vs NVIDIA DGX Spark — Quick Comparison (2026)'}
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm dark:text-slate-300">
+              {isKo
+                ? '단일 유저 대화·코딩 속도(tok/s)는 메모리 대역폭이 2.2~3배 넓은 Mac Studio가 압도적이고, CUDA 파인튜닝·FP4 배포 테스트는 DGX Spark가 유리합니다. 아래 계산기에서 내 월 클라우드 비용 기준 본전 회수 기간을 바로 시뮬레이션하세요.'
+                : 'For single-user chat and coding tok/s, Mac Studio M5 Max (614 GB/s) and M3 Ultra (819 GB/s) beat DGX Spark (273 GB/s) by 2.2–3.0x. DGX Spark wins for native CUDA, 70B LoRA fine-tuning, and TensorRT-LLM NVFP4.'}
+            </p>
+          </div>
+          <Link
+            href={`/${lang}/guides/rtx-5090-vs-rtx-5080-local-ai/`}
+            className="text-xs font-bold text-blue-600 hover:underline dark:text-blue-400"
+          >
+            {isKo ? 'RTX 5090 vs 5080 로컬 AI 비교 →' : 'RTX 5090 vs 5080 for Local AI →'}
+          </Link>
+        </div>
+
+        <div className="mt-4 overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <table className="w-full min-w-[640px] border-collapse text-left text-xs sm:text-sm">
+            <thead>
+              <tr className="border-b border-slate-200 bg-slate-50 text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300">
+                <th className="px-3.5 py-2.5">{isKo ? '장비' : 'Machine'}</th>
+                <th className="px-3.5 py-2.5">{isKo ? '메모리 대역폭' : 'Bandwidth'}</th>
+                <th className="px-3.5 py-2.5">{isKo ? '안전 가용 RAM' : 'Safe Usable RAM'}</th>
+                <th className="px-3.5 py-2.5">{isKo ? '소비전력 (부하/대기)' : 'Watts (Load/Idle)'}</th>
+                <th className="px-3.5 py-2.5">{isKo ? '참고 가격' : 'Typical Price'}</th>
+                <th className="px-3.5 py-2.5">{isKo ? '최적 용도' : 'Best For'}</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              {headToHeadRows.map((row) => (
+                <tr key={row.machine} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
+                  <td className="px-3.5 py-3 font-bold text-slate-900 dark:text-white">
+                    <Link href={row.href} className="hover:text-blue-600 dark:hover:text-blue-400">
+                      {row.machine}
+                    </Link>
+                  </td>
+                  <td className="px-3.5 py-3 font-mono font-bold text-blue-700 dark:text-blue-300">
+                    {row.bandwidth}
+                  </td>
+                  <td className="px-3.5 py-3 text-slate-700 dark:text-slate-300">{row.safeMem}</td>
+                  <td className="px-3.5 py-3 font-mono text-slate-700 dark:text-slate-300">{row.watts}</td>
+                  <td className="px-3.5 py-3 font-semibold text-slate-900 dark:text-white">{row.price}</td>
+                  <td className="px-3.5 py-3 text-slate-600 dark:text-slate-300">{row.fit}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       {/* Reddit Tier Guide + Interactive Hardware vs Cloud Calculator + Auto Watchlist */}
@@ -162,6 +319,12 @@ export default async function HardwareRoiPage({
           <p className="mt-1 text-sm text-blue-100">{copy.homeCardSubtitle}</p>
         </div>
         <div className="flex flex-wrap gap-2.5">
+          <Link
+            href={`/${lang}/rankings/`}
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/20"
+          >
+            <span>{isKo ? '로컬+클라우드 AI 순위 보기' : 'Best Local LLM Ranking'}</span>
+          </Link>
           <Link
             href={`/${lang}/cloud-ai/`}
             className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/30 bg-white/10 px-4 py-3 text-xs font-bold text-white transition hover:bg-white/20"

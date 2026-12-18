@@ -104,3 +104,14 @@ export function buildCanonicalUrl(path: string): string {
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${SITE_URL}${normalized}`;
 }
+
+export function buildLocaleAlternates(subpath: string): Record<string, string> {
+  const normalized = subpath.startsWith('/') ? subpath : `/${subpath}`;
+  const withTrailing = normalized.endsWith('/') ? normalized : `${normalized}/`;
+  const map: Record<string, string> = {};
+  for (const loc of SUPPORTED_LOCALES) {
+    map[LOCALE_META[loc].htmlLang] = buildCanonicalUrl(`/${loc}${withTrailing}`);
+  }
+  map['x-default'] = buildCanonicalUrl(`/en${withTrailing}`);
+  return map;
+}
