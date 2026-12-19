@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-16",
+  "lastSynced": "2026-12-19",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1191,7 +1191,70 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-en-vibe-coding-games-12",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Brody Robertson: AI Bans Will Hollow Out Open Source, and xQc's $15,000 Vibe-Coding Streams Show Why",
+      "source": "BigGo Finance",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE96QUpwZ0EyMGxuakR2MHItNFpId0N1M1ctVHhLckJwbzJGbFhXSmMxV3dQTXVRek1oVXBhRVJTT2VqeUlydzhGSTV1T1dzQUwtcEJ4RV9kR0lraHc?oc=5",
+      "publishedAt": "2026-12-19"
+    },
+    {
       "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "서부발전, ‘바이브 코딩 페스타’서 행안부 장관상 수상",
+      "source": "한국전력신문",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zX1RXSXRDUlVnVGZYQlJDek5QTl84dzJhM1FnaVpKWTNsVUJJenZ3Nk5LbHlTOTRzbXVUZmNxRFAwSmFjQ1RzSEplOGdkTHc2VldFWVl0U3JFMC1qLWRybEJYMlRiM3NVcHc?oc=5",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "채팅창에서 iOS·안드로이드 앱 출시까지…바이브 코딩 러버블, 모바일 전선 참전",
+      "source": "AI포스트",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9YbzZteEhvN2hsM1VIamVsYWdYZzFVMmctYzB6THB3b05mUDZieC1jaTJtQlQ1dWhTczdnRTJmc1JRaHd6SnhadnNJRTdwaHQyWjRNS2tBNVlZVFlGdEFWdWxpSVA4R0tJdUlTeUdn0gFyQVVfeXFMUENCaHo4T2ZtVWM2Q0RRc21SclQ4T0NhWkt3VUJ4b2VBaWl5SWlpR3gyNUVCRUFOVzNHNUJUeXctVjlNc1I1QVV3SHFydzBuZlhCQnNyVF9mR0ZtLXV5UEFFY0FlWHdvVmR1TGNuU200YU5R?oc=5",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 구글 비즈로 업무 문서를 안내 영상으로 바꾸는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9TN2Q2cGtCbHlIWXR5OGxQWjdtOGE2R2hvZzUtOTE0YVZnNmVuMTNpenhhblp0MExMbjdLRkVRU3UweHNockl3TlBPYXdCYUU?oc=5",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 제미나이 리리아 4로 만든 노래의 악기, 장르, 가사 언어 바꾸기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GLXlhN0FwYnlxV2I3VFVBNW5NVVVjam9hT0FDRm9DNlc1U1BiS1Y1NVdPVFRHYTd5VWlHSGJUNWg0T3hyVWhGbWV3RlZhSnM?oc=5",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "pulse-en-ai-tips-19",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "NemoChonk on a DGX Spark: What Mistral 5 Nano Needs to Run",
+      "source": "OrcaRouter",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ET2JtT3RhYlBTcUI2M0Y5YVZ3LW5BWHBOVEtqZ2laeVR3NDFBNVlYQTFFM1lUNTNYbEJ4SENtalBKbGlEaXRXRlZ5dWRjQnB1YTdQeEdvZ0phRlQ5ZWx0NFFFVXlqcE1FWnNkRFNTVjdKQjQ?oc=5",
+      "publishedAt": "2026-12-18"
+    },
+    {
+      "id": "pulse-ko-ai-tips-9",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 클로드 코드와 음성으로 대화하며 버그 고치기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE41ZEphSGRYWi1WUXduWnZ6VTg3Mm5sUnVWVEE5dlh6UmZuS3BGdEt6bjUyeG0td3l0YkpkZlpyUE44VVF2c3JFaXpzclBvSWs?oc=5",
+      "publishedAt": "2026-12-17"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "무안・목포・신안, 상상이 수업이 되는 교실, 바이브 코딩으로 열다!",
@@ -1200,52 +1263,16 @@
       "publishedAt": "2026-12-16"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
+      "id": "pulse-ko-ai-side-hustle-4",
+      "category": "ai-side-hustle",
       "lang": "ko",
-      "title": "호산대 교원들, ‘바이브 코딩’으로 전공별 수업 도구 직접 제작",
-      "source": "경북일보",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1VanZWX3A3UzllYm15X1NJaTRNb1BIYkN3QTJiZFJrU1BIbkdfMFRZY3ZTMlZVUjlVQm5ydDRWbWZIRU1IN0xsSW1neUlsbjdBQ2Z4aFJZNGFLd1loYW4zRENIQU1HdC03RW5jbVA1RQ?oc=5",
-      "publishedAt": "2026-12-16"
+      "title": "AI 부업 아이디어, 코딩 모르던 22살 대학생이 2만 8천 원 앱으로 한 달 1,120만 원 번다",
+      "source": "YouTube",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBOa29Qa1BJcG8tOWJQOXY3bXBKZmhGSFhhRVV0aWFqaUhENHI0MTZEODVFVV94aXlLOE5ZMW1FMDM1QQ?oc=5",
+      "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-ko-ai-tips-6",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] AI 답변에 우리 브랜드 나오는지 무료로 점검하는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLUWxBNm1UVjJVT0tTTWRvT3pPQXFVN0VQQl92ZFVOdjZfSG43WGhGMnhxdHdyanVWQVVERTVnLXpzNmxRMU1mZC1LSUpmZ3c?oc=5",
-      "publishedAt": "2026-12-16"
-    },
-    {
-      "id": "pulse-ko-ai-tips-7",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 피그마 에이전트에 후속 작업 미리 지시하고 댓글 반영하기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nTERvOVZRNDZWaFhob1gxOVVyeG04RWl3YXRxTnl5ZXM2SFFiVDNqMl81c3pnY2Z5WTg1ZjdOQ0tyaTgyYl9TaDVhellEUWs?oc=5",
-      "publishedAt": "2026-12-16"
-    },
-    {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 톡톡박사로 정부 혜택 찾고 아침 날씨 예약하는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9WdEJuSTd1d2k0M3l6NWlYaUVVZFM1akRRYno1NFFsakt2eW9pU00zMDRkalJzOTZHM1F2SXUwV0tzZzdqWnpOWmF4WHJYWEk?oc=5",
-      "publishedAt": "2026-12-16"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-9",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "xQc’s Rage Coding Session Shows Why AI Prompt Engineering Is Officially Dead",
-      "source": "Decrypt",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNMGF3dDRZT2V4OEJ5QnM5QWI4SVU5REljV1I0RFd3RDZxenpKeGNJTURxY1lERzVIYVBBRFJDNnBPc0tCX3d3SXRLYkhudGRpNDZHMld3Q3EyX0d6dFJ0dGp3NXZHbVR3YnFXU1hPZXUtNFpWcmVlcV9UdWt2VFFHWVczLU1tdw?oc=5",
-      "publishedAt": "2026-12-16"
-    },
-    {
-      "id": "pulse-en-free-courses-15",
+      "id": "pulse-en-free-courses-16",
       "category": "free-courses",
       "lang": "en",
       "title": "Amii says its free AI course for Canadians is now live",
@@ -1263,34 +1290,16 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-en-vibe-coding-games-11",
+      "id": "pulse-en-vibe-coding-games-10",
       "category": "vibe-coding-games",
       "lang": "en",
-      "title": "xQc Builds Roblox Game with AI Agent Swarms and Zero Code",
+      "title": "xQc Builds Game with AI Swarms and Zero Code",
       "source": "X",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsT2dJRTAtSG4xWHdlMFdXNklDbE51R2JjSXhmMmpXNXhzSWtDZHV5SjFIaVNTbDluNkEyRTJXS1J3cW54dDFldW9YaU9na3hPNXZLc1VmNA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE0tTWtod0F3U1duRlVmY2NUNUNJVElWT3NocnZsTDFWaDFNQVg3ckdscm92MkJMdmwwYlkwNUtQRWk2M19vMGxKUEFZS3ItNFJIXzFnZlJXbw?oc=5",
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "“쉽게 돈 벌던 호시절 끝났다” 바이브 코딩의 변곡점",
-      "source": "포춘코리아",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE00UFVOWmYwanh5MFVudjJYZVVUdldXa25lSDhyd09BcEJ3Z3Q2NVlYdlBpb3d1YmxIakRFMWZFakh1enJhcXZ2Ykt2eVB4bS0xamRFOGFTcUYyQjA1bFc4ZnBZS05zMWh0d21WQmQ3QkRHQdIBdkFVX3lxTE55M1dCVzd0VExFSWozT3ozTjJNMkxpSzEyUGJvZXgyN0VaaThTZVVDVkRUaU9uc2tDZ1h1MjZTMmtIUXVJX0VnVjFZQjFhemc1d1J3ek5leTBlMUMyN042cXVFUFN4V19mZFZjSGhUUkNfZEdNU2c?oc=5",
-      "publishedAt": "2026-12-13"
-    },
-    {
-      "id": "pulse-ko-ai-side-hustle-5",
-      "category": "ai-side-hustle",
-      "lang": "ko",
-      "title": "AI 부업으로 가장 쉽게 돈 번 사람의 정체",
-      "source": "판다랭크",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE44RVc2NGNtSldoVjRtYWJlckVEOHFyR1ZnZGFvXzdqY1doakEwUTl1STNoX3NXSFhveFFnU3RNNU5tM2VjQ1pB?oc=5",
-      "publishedAt": "2026-12-13"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-13",
+      "id": "pulse-en-ai-side-hustle-14",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Teen Founder's Viral AI Side Hustle Fades",
@@ -1308,7 +1317,7 @@
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
+      "id": "pulse-en-vibe-coding-games-11",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Nintendo game cartridges just joined the vibe-coding party thanks to Epilogue",
@@ -1317,7 +1326,7 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-side-hustle-12",
+      "id": "pulse-en-ai-side-hustle-13",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
@@ -1326,31 +1335,22 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-tips-19",
+      "id": "pulse-en-ai-side-hustle-15",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Could your AI side hustle put your freelance status at risk?",
+      "source": "Training Journal",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
+      "publishedAt": "2026-11-18"
+    },
+    {
+      "id": "pulse-en-ai-tips-20",
       "category": "ai-tips",
       "lang": "en",
-      "title": "Ryzen AI Halo vs DGX Spark: 192 GB vs 128 GB [2026]",
+      "title": "DGX Spark HPC Kit Links 4 Nodes, 512 GB Memory",
       "source": "shattered.io",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5ncE5LMWtBczZJMEJqWWpKOG91ank3NVBZTVRZZXRCU0UxbHBjZ2VaRHB3d1llOG1VRWRyYUdtczFEYWN2cnB0SmJuYWZZQ1RCTWVSQVROYzhMUWJUeU5BNUNXZzRSU3FQYktha0liUzhEZ2ZTMXVr?oc=5",
-      "publishedAt": "2026-12-11"
-    },
-    {
-      "id": "pulse-ko-ai-side-hustle-4",
-      "category": "ai-side-hustle",
-      "lang": "ko",
-      "title": "중국인들은 AI로 어떻게 돈을 벌까…도우바오 활용법에서 찾는 한국형 AI 부업의 가능성",
-      "source": "미디어피아",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9DME1vby1Cbl93NXNFOF81d1RzVTBabHN5S2E1TnFKLU9Lck84MV9jLWpHeWRrSDltUFdZaUs0TWtnS3IwcU53YUFsQnZxTDZIdFA2RDVIMkwzUVVzX2lhYUh0MldJb1pQTmdQTjh3?oc=5",
-      "publishedAt": "2026-11-06"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-14",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Could Your Face Become Your Next AI Side Hustle?",
-      "source": "Iredell Free News",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUXVBLU5xQjc3cC1CNHVhcjlhT1lPemVnaTlDMnV3ZXhlb1FvR2xkOFlMODYwdEk5VHBNNFl4QnBPQnZpaFJWTUlPbHpwMmVrV3RkSHpDUXNiRjZYcUNzUkNxczFoN21KTHRuQXdGaG9KN3RCMEJ6a1BNTUNEQ3k1VmhKQjV3eHNSZW5uekJJRHNZbmg3dDNYRFNydUE?oc=5",
-      "publishedAt": "2026-11-03"
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdmo0ODVzektiWTB6VDJDbmNZRklWNllpOVVLUmdRSDNSdXFJMXdpV0tqT0tnejFFbGFFN1JfSm5NOEVSSFQxVGw3SUxwWW51WEx0UWI0ZTI4NENTZmNrdFJndkplZmtzSDc0UDZZVEpxbGt6OWQ1eWMzdkFWNWRxb3l1cmtaODdP?oc=5",
+      "publishedAt": "2026-11-18"
     }
   ]
 }
