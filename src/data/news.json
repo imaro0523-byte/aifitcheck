@@ -1,6 +1,192 @@
 {
-  "lastSynced": "2026-12-16",
+  "lastSynced": "2026-12-20",
   "issues": [
+    {
+      "slug": "2026-12-20-daily-ai-briefing",
+      "issueNumber": 9,
+      "date": "2026-12-20",
+      "badge": {
+        "en": "Issue #9 · 2026-12-20",
+        "ko": "제9호 · 2026-12-20 데일리 브리핑",
+        "ja": "第9号 · 2026-12-20",
+        "es": "Edición #9 · 2026-12-20"
+      },
+      "title": {
+        "en": "Daily AI Digest (2026-12-20): Top Local AI, Cloud AI & Developer Community Highlights",
+        "ko": "AI 데일리 브리핑 (2026-12-20): 오늘의 로컬·클라우드 AI 핵심 뉴스 & 커뮤니티 화제",
+        "ja": "AIデイリーブリーフィング（2026-12-20）：注目AIニュース＆開発者コミュニティまとめ",
+        "es": "Boletín Diario de IA (2026-12-20): noticias clave y pulso de la comunidad"
+      },
+      "subtitle": {
+        "en": "Automated daily synthesis from Google News Korea AI, Google News Global AI, GeekNews (news.hada.io), Hacker News AI, Hugging Face Daily Papers, YouTube JoCoding AI News, Latent Space [AINews] (X AI Experts), Ethan Mollick (Bluesky / X Expert), Nathan Lambert (Interconnects Open AI), Hugging Face Official Blog, Google DeepMind Blog, OpenAI Official News, X & Threads AI Buzz (Global), AI타임스 (Korea AI).",
+        "ko": "Google News Korea AI · Google News Global AI · GeekNews (news.hada.io) · Hacker News AI · Hugging Face Daily Papers · YouTube JoCoding AI News · Latent Space [AINews] (X AI Experts) · Ethan Mollick (Bluesky / X Expert) · Nathan Lambert (Interconnects Open AI) · Hugging Face Official Blog · Google DeepMind Blog · OpenAI Official News · X & Threads AI Buzz (Global) · AI타임스 (Korea AI)에서 수집한 오늘의 핵심 AI 소식과 하드웨어 관점 정리입니다.",
+        "ja": "Google News Korea AI・Google News Global AI・GeekNews (news.hada.io)・Hacker News AI・Hugging Face Daily Papers・YouTube JoCoding AI News・Latent Space [AINews] (X AI Experts)・Ethan Mollick (Bluesky / X Expert)・Nathan Lambert (Interconnects Open AI)・Hugging Face Official Blog・Google DeepMind Blog・OpenAI Official News・X & Threads AI Buzz (Global)・AI타임스 (Korea AI)から収集した本日のAI注目トピックまとめ。",
+        "es": "Resumen diario automatizado de Google News Korea AI, Google News Global AI, GeekNews (news.hada.io), Hacker News AI, Hugging Face Daily Papers, YouTube JoCoding AI News, Latent Space [AINews] (X AI Experts), Ethan Mollick (Bluesky / X Expert), Nathan Lambert (Interconnects Open AI), Hugging Face Official Blog, Google DeepMind Blog, OpenAI Official News, X & Threads AI Buzz (Global), AI타임스 (Korea AI)."
+      },
+      "tldr": {
+        "en": [
+          "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+          "You can now use Claude to make custom iPhone widgets - Mashable",
+          "Claude 구독을 해지하고 AI 연구의 개방성을 지키자"
+        ],
+        "ko": [
+          "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+          "You can now use Claude to make custom iPhone widgets - Mashable",
+          "Claude 구독을 해지하고 AI 연구의 개방성을 지키자"
+        ],
+        "ja": [
+          "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+          "You can now use Claude to make custom iPhone widgets - Mashable",
+          "Claude 구독을 해지하고 AI 연구의 개방성을 지키자"
+        ],
+        "es": [
+          "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+          "You can now use Claude to make custom iPhone widgets - Mashable",
+          "Claude 구독을 해지하고 AI 연구의 개방성을 지키자"
+        ]
+      },
+      "stories": [
+        {
+          "id": "story-2026-12-20-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+            "ko": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+            "ja": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+            "es": "앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스"
+          },
+          "summary": {
+            "en": "Tracked today via Google News Korea AI. This topic drew strong attention across developer and AI hardware communities.",
+            "ko": "오늘 Google News Korea AI에서 주목받은 핵심 AI 이슈입니다. 원문 링크에서 상세 발표 내용과 토론을 확인할 수 있습니다.",
+            "ja": "本日 Google News Korea AI で話題となったAIトピックです。詳細は元ソースをご確認ください。",
+            "es": "Destacado hoy en Google News Korea AI dentro de la comunidad de IA y hardware."
+          },
+          "communityReaction": {
+            "en": "Developers are actively debating real-world speed, pricing, and practical benefits over marketing benchmarks.",
+            "ko": "개발자와 실사용자들은 단순 벤치마크 수치보다 실제 체감 속도·비용 절감·로컬 실행 가능 여부에 초점을 맞춰 토론하고 있습니다.",
+            "ja": "実ユーザーはベンチマークよりも実速度やコスト面の実用性を重視して議論しています。",
+            "es": "La comunidad debate la velocidad real y el ahorro frente a los benchmarks teóricos."
+          },
+          "hardwareTakeaway": {
+            "en": "Check your own GPU/Mac/Phone usable memory in AISpecLab before downloading large weights or paying for new subscriptions.",
+            "ko": "새 모델 설치나 유료 구독 전에 AISpecLab에서 내 PC·맥북·스마트폰의 안전 가용 메모리를 먼저 3초 진단해 보세요.",
+            "ja": "導入や課金の前に、AISpecLabで自分のPC・Macの実効メモリを3秒チェックしましょう。",
+            "es": "Verifica tu memoria útil en AISpecLab antes de descargar modelos pesados o pagar suscripciones."
+          },
+          "sourceName": "Google News Korea AI",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qSTZsal9HWTJtOXRreDZDR3hObDhzMV9abnFYSnFxUDBLUG5JUGl1bnctRFJqWDNpNW1qcEQxTVlsQ2RzVjJHSWlnRmExSUZob0Vrc1dZU245bVpKVkRoVnNyR3FYaXRxUHc?oc=5"
+        },
+        {
+          "id": "story-2026-12-20-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "You can now use Claude to make custom iPhone widgets - Mashable",
+            "ko": "You can now use Claude to make custom iPhone widgets - Mashable",
+            "ja": "You can now use Claude to make custom iPhone widgets - Mashable",
+            "es": "You can now use Claude to make custom iPhone widgets - Mashable"
+          },
+          "summary": {
+            "en": "Tracked today via Google News Global AI. This topic drew strong attention across developer and AI hardware communities.",
+            "ko": "오늘 Google News Global AI에서 주목받은 핵심 AI 이슈입니다. 원문 링크에서 상세 발표 내용과 토론을 확인할 수 있습니다.",
+            "ja": "本日 Google News Global AI で話題となったAIトピックです。詳細は元ソースをご確認ください。",
+            "es": "Destacado hoy en Google News Global AI dentro de la comunidad de IA y hardware."
+          },
+          "communityReaction": {
+            "en": "Developers are actively debating real-world speed, pricing, and practical benefits over marketing benchmarks.",
+            "ko": "개발자와 실사용자들은 단순 벤치마크 수치보다 실제 체감 속도·비용 절감·로컬 실행 가능 여부에 초점을 맞춰 토론하고 있습니다.",
+            "ja": "実ユーザーはベンチマークよりも実速度やコスト面の実用性を重視して議論しています。",
+            "es": "La comunidad debate la velocidad real y el ahorro frente a los benchmarks teóricos."
+          },
+          "hardwareTakeaway": {
+            "en": "Check your own GPU/Mac/Phone usable memory in AISpecLab before downloading large weights or paying for new subscriptions.",
+            "ko": "새 모델 설치나 유료 구독 전에 AISpecLab에서 내 PC·맥북·스마트폰의 안전 가용 메모리를 먼저 3초 진단해 보세요.",
+            "ja": "導入や課金の前に、AISpecLabで自分のPC・Macの実効メモリを3秒チェックしましょう。",
+            "es": "Verifica tu memoria útil en AISpecLab antes de descargar modelos pesados o pagar suscripciones."
+          },
+          "sourceName": "Google News Global AI",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9GQkZCT0RHb240OE95SFpOQ1FHSlVxWjZNVG5VTDBEMk1PeS1IaTlVNy1BR0lIX0FQQy1RaVBoN244amkwR1VJcXBpam8xN1VVYTg3cnkzTDRYejIyRS0wcThQZ24?oc=5"
+        },
+        {
+          "id": "story-2026-12-20-3",
+          "category": "hardware",
+          "headline": {
+            "en": "Claude 구독을 해지하고 AI 연구의 개방성을 지키자",
+            "ko": "Claude 구독을 해지하고 AI 연구의 개방성을 지키자",
+            "ja": "Claude 구독을 해지하고 AI 연구의 개방성을 지키자",
+            "es": "Claude 구독을 해지하고 AI 연구의 개방성을 지키자"
+          },
+          "summary": {
+            "en": "Tracked today via GeekNews. This topic drew strong attention across developer and AI hardware communities.",
+            "ko": "오늘 GeekNews에서 주목받은 핵심 AI 이슈입니다. 원문 링크에서 상세 발표 내용과 토론을 확인할 수 있습니다.",
+            "ja": "本日 GeekNews で話題となったAIトピックです。詳細は元ソースをご確認ください。",
+            "es": "Destacado hoy en GeekNews dentro de la comunidad de IA y hardware."
+          },
+          "communityReaction": {
+            "en": "Developers are actively debating real-world speed, pricing, and practical benefits over marketing benchmarks.",
+            "ko": "개발자와 실사용자들은 단순 벤치마크 수치보다 실제 체감 속도·비용 절감·로컬 실행 가능 여부에 초점을 맞춰 토론하고 있습니다.",
+            "ja": "実ユーザーはベンチマークよりも実速度やコスト面の実用性を重視して議論しています。",
+            "es": "La comunidad debate la velocidad real y el ahorro frente a los benchmarks teóricos."
+          },
+          "hardwareTakeaway": {
+            "en": "Check your own GPU/Mac/Phone usable memory in AISpecLab before downloading large weights or paying for new subscriptions.",
+            "ko": "새 모델 설치나 유료 구독 전에 AISpecLab에서 내 PC·맥북·스마트폰의 안전 가용 메모리를 먼저 3초 진단해 보세요.",
+            "ja": "導入や課金の前に、AISpecLabで自分のPC・Macの実効メモリを3秒チェックしましょう。",
+            "es": "Verifica tu memoria útil en AISpecLab antes de descargar modelos pesados o pagar suscripciones."
+          },
+          "sourceName": "GeekNews",
+          "sourceUrl": "https://news.hada.io/topic?id=39328&utm_source=geeknews&utm_medium=rss&utm_campaign=news"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Balancing local open-weight privacy with fast cloud frontier convenience.",
+          "ko": "로컬 오픈웨이트 AI의 프라이버시·무료 장점과 클라우드 프론티어 모델의 편의성을 어떻게 조합할 것인가.",
+          "ja": "ローカルAIのプライバシーとクラウドAIの利便性の最適なバランス。",
+          "es": "Cómo equilibrar la privacidad de la IA local con la potencia en la nube."
+        },
+        "praised": {
+          "en": "Rapid progress in efficient open-weight and single-GPU friendly models.",
+          "ko": "개인 PC·단일 GPU에서도 돌릴 수 있는 경량·고효율 모델의 빠른 발전.",
+          "ja": "個人PC・単一GPUで動く高効率モデルの急速な進化。",
+          "es": "El rápido avance de modelos abiertos eficientes para GPUs domésticas."
+        },
+        "criticized": {
+          "en": "Subscription fatigue and misleading marketing benchmarks.",
+          "ko": "다중 유료 구독 피로감과 실사용과 괴리가 큰 과장된 벤치마크 마케팅.",
+          "ja": "複数サブスクへの疲れと実測とかけ離れた宣伝ベンチマーク。",
+          "es": "Fatiga por múltiples suscripciones y benchmarks poco realistas."
+        },
+        "bottomLine": {
+          "en": "Stay hybrid: run local 7B–14B models for private daily work and pair with $0 free cloud combos.",
+          "ko": "기밀·일상 요약은 내 PC 로컬 AI로, 무거운 최신 작업은 0원 무료 클라우드 조합으로 해결하는 하이브리드가 정석입니다.",
+          "ja": "機密作業はローカルAI、重い処理は無料クラウドのハイブリッド運用が最適です。",
+          "es": "Usa un enfoque híbrido: IA local para privacidad y capas gratuitas en la nube para tareas pesadas."
+        }
+      },
+      "shortsIdea": {
+        "en": "Today in AI (2026-12-20): 앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+        "ko": "오늘의 AI 핵심 이슈 (2026-12-20): 앤트로픽, 외부용 클로드만 AI 개발 능력 제한...머스크 등 업계 반발 - AI타임스",
+        "ja": "今日のAIニュース（2026-12-20）",
+        "es": "Noticias de IA hoy (2026-12-20)"
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 4
+    },
     {
       "slug": "2026-12-16-daily-ai-briefing",
       "issueNumber": 8,

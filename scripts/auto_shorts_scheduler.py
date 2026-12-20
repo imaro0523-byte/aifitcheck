@@ -41,6 +41,7 @@ HISTORY_PATH = VIDEOS_DIR / "upload-history.json"
 CONFIG_PATH = VIDEOS_DIR / "autopilot-config.json"
 LOG_PATH = VIDEOS_DIR / "autopilot-log.json"
 LOCK_PATH = VIDEOS_DIR / ".autopilot.lock"
+AUTH_ALERT_STAMP_PATH = VIDEOS_DIR / ".auth-alert-last.txt"
 USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
@@ -304,6 +305,33 @@ def release_lock() -> None:
         pass
 
 
+def notify_windows_auth_error(message: str) -> None:
+    """Send a throttled native Windows Toast notification (max 1 per 12h) when YouTube OAuth expires."""
+    try:
+        if AUTH_ALERT_STAMP_PATH.exists():
+            if time.time() - AUTH_ALERT_STAMP_PATH.stat().st_mtime < 12 * 3600:
+                return
+        AUTH_ALERT_STAMP_PATH.write_text(dt.datetime.now(KST).isoformat(), encoding="utf-8")
+        safe_msg = message.replace("'", "''").replace('"', "")[:220]
+        ps = (
+            "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null; "
+            "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null; "
+            f"$xml = '<toast><visual><binding template=\"ToastText02\"><text id=\"1\">AISpecLab Auto-Shorts 인증 만료</text><text id=\"2\">{safe_msg}</text></binding></visual></toast>'; "
+            "$doc = New-Object Windows.Data.Xml.Dom.XmlDocument; $doc.LoadXml($xml); "
+            "$toast = [Windows.UI.Notifications.ToastNotification]::new($doc); "
+            "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('AISpecLab').Show($toast)"
+        )
+        subprocess.run(
+            ["powershell", "-NoProfile", "-Command", ps],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=10,
+            check=False,
+        )
+    except Exception:
+        pass
+
+
 def run_autopilot(
     dry_run: bool = False,
     force_now: bool = False,
@@ -320,6 +348,7 @@ def run_autopilot(
         "waiting": [],
         "futureScheduled": [],
         "summary": "",
+        "authError": False,
     }
 
     if not cfg.get("enabled", True) and not ignore_enabled:
@@ -332,8 +361,31 @@ def run_autopilot(
 
     try:
         history = load_history()
-        yt = yt_mod.get_youtube_service()
-        ch_state = fetch_live_channel_schedule(yt)
+        try:
+            yt = yt_mod.get_youtube_service()
+            ch_state = fetch_live_channel_schedule(yt)
+        except Exception as auth_exc:
+            err_txt = str(auth_exc)
+            is_expired = any(k in err_txt.lower() for k in ("invalid_grant", "expired", "revoked", "token"))
+            summary = (
+                "⚠️ YouTube OAuth 토큰 만료(Google Cloud 테스트 모드 7일 제한) — OAuth 앱 게시(프로덕션) 전환 후 --auth-only 재인증 필요"
+                if is_expired
+                else f"⚠️ YouTube API 연결 오류: {err_txt[:160]}"
+            )
+            report["authError"] = True
+            report["summary"] = summary
+            report["waiting"].append(summary)
+            if not dry_run:
+                cfg["lastRunAt"] = now_kst_str
+                cfg["lastSummary"] = summary
+                cfg["authError"] = True
+                save_config(cfg)
+                append_autopilot_log(report)
+                if is_expired:
+                    notify_windows_auth_error(
+                        "YouTube 토큰이 만료되어 쇼츠 자동 예약이 중단되었습니다. Google Cloud에서 앱 게시 후 재인증하세요."
+                    )
+            return report
         booked_dates: set[str] = set(ch_state["bookedDatesKst"])
         report["futureScheduled"] = list(ch_state["futureScheduled"])
 
@@ -478,6 +530,7 @@ def run_autopilot(
         if not dry_run:
             cfg["lastRunAt"] = now_kst_str
             cfg["lastSummary"] = report["summary"]
+            cfg["authError"] = False
             save_config(cfg)
             append_autopilot_log(report)
 

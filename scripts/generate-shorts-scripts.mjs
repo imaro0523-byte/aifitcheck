@@ -122,9 +122,9 @@ function buildDec2026RankingsShort(lang) {
       lang: 'ko',
       archetype: '공식 ①/⑤ · 2026.12 최신 AI 종합 랭킹',
       durationSec: 33,
-      title: '2026년 12월 AI 순위 총정리! 클로드 페이블 vs GPT-6.2 vs 제미나이4',
+      title: '2026년 12월 AI 순위 총정리! 클로드 페이블 vs GPT-6.3 아스트라 vs 제미나이4',
       targetUrl,
-      hashtags: ['#AI순위', '#클로드페이블', '#GPT62', '#제미나이4', '#로컬AI'],
+      hashtags: ['#AI순위', '#클로드페이블', '#GPT63', '#제미나이4', '#로컬AI'],
       pinnedCommentText: `6개 분야 로컬+클라우드 통합 랭킹 매주 자동 갱신 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})에서 바로 확인하세요! 여러분이 꼽는 1위 AI는 무엇인가요?`,
       beats: [
         {
@@ -147,11 +147,11 @@ function buildDec2026RankingsShort(lang) {
             title: '2026.12 최상위 3강 대결',
             rows: [
               { name: '클로드 페이블 5.2', desc: '종합 지능 · 코딩 에이전트 1위' },
-              { name: '제미나이 4 (카본·네온)', desc: 'LMArena 블라인드 선호도 최상위' },
-              { name: 'GPT-6.2 아스트라', desc: '정밀 수학 · 논리 추론 최강' },
+              { name: 'GPT-6.3 아스트라', desc: 'LMArena 텍스트·웹개발 1위 · 비용 4배 절감' },
+              { name: '제미나이 4 (카본·네온)', desc: '멀티모달 · 초장문 컨텍스트 최상위' },
             ],
           },
-          narration: '클라우드 3강입니다! 종합 지능과 코딩 1위는 클로드 페이블 5.2, 블라인드 선호도는 제미나이 4, 정밀 수학은 GPT-6.2 아스트라입니다.',
+          narration: '클라우드 3강입니다! 종합 지능 1위는 클로드 페이블 5.2, 텍스트·웹개발 1위는 신작 GPT-6.3 아스트라, 멀티모달은 제미나이 4입니다.',
         },
         {
           phase: '오픈 AI 반전',
@@ -900,76 +900,127 @@ function buildKoreanLocalAiTop3Short(lang) {
 function buildDeviceCheckShort(device, lang) {
   const stats = estimateDeviceModels(device);
   const targetUrl = `${SITE_URL}/${lang}/device/${device.slug}/`;
-  const bestName = stats.bestModel ? stats.bestModel.model.name : 'Qwen 2.5 7B';
+  const bestName = stats.bestModel ? stats.bestModel.model.name.replace(/\s*\([^)]*\)/g, '').trim() : 'Qwen 3.5 9B';
   const bestTok = stats.bestModel ? Math.round(stats.bestModel.estTokS) : 25;
-  const wallName = stats.bottleneckModel ? stats.bottleneckModel.model.name : 'Qwen 2.5 32B';
+  const wallName = stats.bottleneckModel
+    ? stats.bottleneckModel.model.name.replace(/\s*\([^)]*\)/g, '').trim()
+    : 'Qwen 4 35B-A3B';
+
+  const hwVisualSubject =
+    device.category === 'apple-silicon'
+      ? `sleek anodized aluminum ${device.shortName} Apple desktop/laptop glowing with electric emerald neural rings`
+      : device.category === 'smartphone'
+      ? `flagship titanium ${device.shortName} smartphone hovering with glowing emerald on-device AI crystal waves`
+      : `matte-black flagship ${device.shortName} graphics card radiating electric blue and emerald neural pathways`;
 
   if (lang === 'ko') {
     const osExplain =
       device.memoryType === 'unified-memory'
-        ? `맥 OS와 앱이 메모리를 나눠 써서 실가용은 70%인 ${stats.usable}GB뿐입니다.`
+        ? `맥OS가 메모리를 나눠 써서 실가용은 70%인 ${stats.usable}GB뿐입니다.`
         : device.memoryType === 'mobile-ram'
-        ? `스마트폰은 60%를 넘기면 앱이 튕겨서 실가용은 ${stats.usable}GB뿐입니다.`
-        : `윈도우가 1GB를 먼저 점유해 실제 AI 가용 메모리는 ${stats.usable}GB뿐입니다.`;
+        ? `폰은 60%를 넘기면 앱이 튕겨서 실가용은 ${stats.usable}GB뿐입니다.`
+        : `윈도우가 1GB를 먼저 써서 실가용 VRAM은 ${stats.usable}GB뿐입니다.`;
 
     return {
       id: `device-${device.slug}-ko`,
       lang: 'ko',
-      archetype: '공식 ④ · 내 기기 3초 검증 시리즈',
-      durationSec: 32,
+      archetype: 'V6 우승 공식 · 내 기기 3초 팩트체크 (채널 1위 1,245회 포맷)',
+      durationSec: 34,
       title: `${device.shortName}로 로컬 AI 진짜 돌아갈까? 3초 팩트체크 (${stats.grade}등급)`,
       targetUrl,
-      hashtags: ['#로컬AI', '#AI사양', `#${device.shortName.replace(/[^a-zA-Z0-9가-힣]/g, '')}`, '#무료AI'],
-      pinnedCommentText: `내 PC·맥북·폰 점수도 3초 만에 무료 확인 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 다음으로 검증할 기기 모델명을 댓글로 남겨주세요.`,
+      hashtags: ['#로컬AI', '#AI사양', `#${device.shortName.replace(/[^a-zA-Z0-9가-힣]/g, '')}`, '#무료AI', '#AISpecLab'],
+      pinnedCommentText: `${device.shortName} 실행 가능 모델 ${stats.runnableCount}개 전체 목록 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 다음 검증할 내 기기 모델명을 댓글로 남겨주세요.`,
       beats: [
         {
-          phase: '3초 기기 검증',
+          phase: '3초 기기 팩트체크',
           centerCaption: `${device.shortName} AI 가능할까?`,
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: [device.shortName.split(' ')[0], `${stats.grade}등급`, '3초', '진짜'],
+          nb3Prompt: `Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a ${hwVisualSubject}, floating over dark obsidian glass with dramatic cyan and emerald volumetric rim lighting, clean dark negative space top and bottom for captions, zero text, zero letters, no watermark.`,
           visualCard: {
-            type: 'hook',
+            type: 'nb3-float',
             tag: `AI 등급 ${stats.grade} (${device.benchmarkScore}점)`,
-            headline: `${device.shortName} 로컬 AI 3초 검증!`,
-            sub: '진짜 안 튕기고 돌아갈까?',
+            headline: `${device.shortName} 로컬 AI 가능할까?`,
+            sub: '스펙표 말고 실가용 기준 3초 팩트체크!',
+            accent: stats.grade === 'S' || stats.grade === 'A' ? 'emerald' : 'blue',
           },
-          narration: `${device.shortName}로 무료 로컬 AI, 진짜 안 튕기고 돌아갈까요? 3초 만에 팩트체크했습니다!`,
+          subtitles: [
+            `${device.shortName}로`,
+            '무료 로컬 AI 진짜 돌아갈까?',
+            `결과는 ${stats.grade}등급!`,
+            '딱 3초 만에 팩트체크했습니다.',
+          ],
+          narration: `${device.shortName}로 무료 로컬 AI, 진짜 안 튕기고 돌아갈까요? 결과는 ${stats.grade}등급! 딱 3초 만에 팩트체크했습니다.`,
         },
         {
-          phase: '실가용 메모리',
-          centerCaption: `실가용 ${stats.usable}GB`,
+          phase: '실가용 메모리 진실',
+          centerCaption: `표기 ${device.vramGB}GB ≠ 실가용 ${stats.usable}GB`,
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: [`${device.vramGB}GB`, `${stats.usable}GB`, `${stats.runnableCount}개`, `${bestTok}`],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D hardware cutaway render: a translucent crystal memory core measuring glowing emerald safe headroom blocks vs blue OS overhead blocks inside a sleek dark workstation chamber, crisp neon rim lights, clean negative space top and bottom, zero text, zero numbers, no watermark.',
           visualCard: {
-            type: 'metrics',
-            tag: 'OS 안전 여유분 반영',
-            heroNumber: `${stats.usable}GB`,
-            subtitle: `표기 ${device.vramGB}GB → 실제 AI 안전 용량`,
-            items: [
-              `전체 인기 모델 ${stats.totalModels}개 중 ${stats.runnableCount}개 실행 가능!`,
-              `최적 추천: ${bestName} (약 ${bestTok} tok/s)`,
-              `한계선: ${wallName} 이상은 메모리 부족`,
-            ],
+            type: 'nb3-float',
+            tag: `표기 ${device.vramGB}GB → 실가용 ${stats.usable}GB`,
+            headline: `최신 모델 ${stats.runnableCount}/${stats.totalModels}개 실행!`,
+            sub: `최적: ${bestName} (약 ${bestTok} tok/s)`,
+            accent: 'emerald',
           },
-          narration: `${osExplain} 계산해 보니 인기 모델 중 ${stats.runnableCount}개가 돌아가고, ${bestName}은 초당 약 ${bestTok}토큰으로 아주 쾌적합니다!`,
+          subtitles: [
+            `표기는 ${device.vramGB}GB지만`,
+            `실가용은 ${stats.usable}GB!`,
+            `${stats.totalModels}개 중 ${stats.runnableCount}개 실행,`,
+            `${bestName} 초당 ${bestTok}토큰!`,
+          ],
+          narration: `${osExplain} 최신 모델 ${stats.totalModels}개 중 ${stats.runnableCount}개가 돌아가고, ${bestName}은 초당 약 ${bestTok}토큰으로 쾌적합니다!`,
         },
         {
-          phase: '최적 활용법',
-          centerCaption: '로컬 + 무료 클라우드 조합',
+          phase: '한계선 & 황금 조합',
+          centerCaption: `${wallName}부터는 버겁다!`,
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: [wallName.split(' ')[0], '로컬', '무료', '클라우드'],
+          nb3Prompt:
+            'Vertical 9:16 sleek 3D studio render of a futuristic glowing crystal balance scale: a compact glowing emerald home AI microchip on one side balanced with a luminous sapphire cloud prism on the other, deep obsidian studio backdrop, clean top and bottom negative space, zero text, zero letters, no watermark.',
           visualCard: {
-            type: 'verdict',
-            tag: '가장 똑똑한 사용법',
-            headline: '기밀은 로컬 AI · 무거운 작업은 0원 조합',
-            sub: `EXAONE/Qwen 로컬 + Gemini 무료 & Gemini Notebook`,
+            type: 'nb3-float',
+            tag: '현실 한계선 & 0원 활용 공식',
+            headline: '기밀은 로컬 · 대형 작업은 무료 클라우드!',
+            sub: `한계선: ${wallName} 이상은 메모리 부족`,
+            accent: 'blue',
           },
-          narration: `반면 ${wallName}부터는 버겁습니다. 보안 문서는 내 기기 로컬 AI로, 무거운 작업은 Gemini 무료와 Gemini Notebook으로 쓰는 게 정답입니다.`,
+          subtitles: [
+            `단, ${wallName}부터는 버겁습니다.`,
+            '보안 문서는 내 기기 로컬 AI,',
+            '무거운 작업은 무료 클라우드 조합이',
+            '가장 똑똑한 정답입니다!',
+          ],
+          narration: `반면 ${wallName}부터는 메모리가 벅찹니다. 보안 문서는 내 기기 로컬 AI, 무거운 작업은 무료 클라우드 조합이 정답입니다!`,
         },
         {
-          phase: '내 기기 테스트',
-          centerCaption: '댓글로 기기명 남기기!',
+          phase: '내 기기 3초 무료 진단',
+          centerCaption: '다음 검증할 기기 댓글로!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['3초', '무료', '댓글', '프로필'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: a glowing electric-blue hexagonal AI diagnostic shield hovering above a clean minimalist obsidian glass desk with subtle emerald light beams, clean dark negative space top and bottom, zero text, zero letters, no watermark.',
           visualCard: {
-            type: 'verdict',
-            tag: '설치 없음 · 서버 전송 0%',
-            headline: '내 PC·맥북·폰 3초 무료 확인',
-            sub: '프로필 링크 또는 아래 관련 영상 클릭!',
+            type: 'nb3-float',
+            tag: '서버 전송 0% · 브라우저 3초 진단',
+            headline: '내 PC·맥북·폰 점수도 바로 확인!',
+            sub: '프로필·관련영상 클릭 · 다음 기기 댓글!',
+            accent: 'emerald',
           },
-          narration: '내 기기 점수는 프로필과 아래 관련 영상에서 바로 확인하세요! 다음으로 검증해 보고 싶은 기기 모델명을 댓글로 남겨주세요!',
+          subtitles: [
+            '내 PC·맥북·폰 점수는',
+            '프로필·관련영상 3초 무료 확인!',
+            '다음 검증할 내 기기 모델명을',
+            '댓글로 남겨주세요!',
+          ],
+          narration: '내 PC와 맥북, 폰 점수는 프로필과 아래 관련 영상에서 3초 만에 무료 확인하세요! 다음 검증할 기기 모델명을 댓글로 남겨주세요!',
         },
       ],
     };
@@ -978,61 +1029,459 @@ function buildDeviceCheckShort(device, lang) {
   return {
     id: `device-${device.slug}-en`,
     lang: 'en',
-    archetype: 'Formula 4 · 3-Second Device Spec Check',
-    durationSec: 31,
-    title: `Can ${device.shortName} Actually Run Local AI? (${stats.grade} Tier Proof)`,
+    archetype: 'V6 Winning Formula · 3-Second Device Spec Check',
+    durationSec: 32,
+    title: `Can ${device.shortName} Run Local AI? 3s Fact-Check (${stats.grade} Tier)`,
     targetUrl,
-    hashtags: ['#LocalAI', '#LocalLLM', `#${device.shortName.replace(/[^a-zA-Z0-9]/g, '')}`, '#TechShorts'],
-    pinnedCommentText: `Test your own PC, Mac, or Phone in 3 seconds 👉 Tap our profile link or Related Video (${SITE_DOMAIN})! Drop your device below for our next test.`,
+    hashtags: ['#LocalAI', '#LocalLLM', `#${device.shortName.replace(/[^a-zA-Z0-9]/g, '')}`, '#AISpecLab'],
+    pinnedCommentText: `All ${stats.runnableCount} runnable models on ${device.shortName} + 3s free scan 👉 Profile link or Related Video (${SITE_DOMAIN})! Comment your rig for the next test.`,
     beats: [
       {
-        phase: '3-SECOND TEST',
-        centerCaption: `${device.shortName} Local AI Test`,
+        phase: '3-SECOND FACT CHECK',
+        centerCaption: `Can ${device.shortName} Run AI?`,
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: [device.shortName.split(' ')[0], `${stats.grade}`, '3s'],
+        nb3Prompt: `Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a ${hwVisualSubject}, floating over dark obsidian glass with cyan and emerald rim lights, clean top and bottom negative space, zero text, zero letters, no watermark.`,
         visualCard: {
-          type: 'hook',
+          type: 'nb3-float',
           tag: `GRADE ${stats.grade} · ${device.benchmarkScore}/100`,
           headline: `Can ${device.shortName} Run Local AI?`,
-          sub: 'Real Numbers With OS Safety Margin',
+          sub: '3-Second Fact-Check With OS Margin',
+          accent: 'emerald',
         },
-        narration: `Can a ${device.shortName} actually run local AI smoothly? Let's check the real numbers in 3 seconds!`,
+        narration: `Can ${device.shortName} actually run local AI without crashing? Grade ${stats.grade} — here are the real numbers in 3 seconds!`,
       },
       {
-        phase: 'USABLE MEMORY',
-        centerCaption: `${stats.usable}GB Safe Headroom`,
+        phase: 'SAFE HEADROOM',
+        centerCaption: `${stats.usable}GB Real Usable`,
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: [`${stats.usable}GB`, `${stats.runnableCount}`, `${bestTok}`],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D hardware cutaway render: glowing translucent emerald memory blocks inside a sleek dark chamber with neon rim lighting, clean negative space top and bottom, zero text, zero numbers, no watermark.',
         visualCard: {
-          type: 'metrics',
-          tag: 'REAL USABLE AI MEMORY',
-          heroNumber: `${stats.usable}GB`,
-          subtitle: `${stats.runnableCount} of ${stats.totalModels} Top Models Run`,
-          items: [
-            `Best Fit: ${bestName} (~${bestTok} tok/s)`,
-            `Memory Wall: ${wallName} & heavier`,
-            'Zero cloud uploads — 100% offline capable',
-          ],
+          type: 'nb3-float',
+          tag: `${device.vramGB}GB Spec → ${stats.usable}GB Safe`,
+          headline: `${stats.runnableCount}/${stats.totalModels} Local Models Fit!`,
+          sub: `Top Pick: ${bestName} (~${bestTok} tok/s)`,
+          accent: 'emerald',
         },
-        narration: `After OS overhead, you get ${stats.usable} usable gigabytes—running ${stats.runnableCount} models, with ${bestName} flying at roughly ${bestTok} tokens per second.`,
+        narration: `After OS overhead, you get ${stats.usable} usable gigabytes—running ${stats.runnableCount} models, with ${bestName} hitting ${bestTok} tokens per second.`,
       },
       {
-        phase: 'SMART SETUP',
-        centerCaption: 'Hybrid Local + $0 Cloud',
+        phase: 'HYBRID WORKFLOW',
+        centerCaption: `Memory Wall: ${wallName}`,
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['Local', 'Free', 'Cloud'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render of a glowing crystal balance scale weighing an emerald local chip against a blue cloud prism on a dark desk, clean negative space top and bottom, zero text, zero letters, no watermark.',
         visualCard: {
-          type: 'verdict',
-          tag: 'BEST DAILY WORKFLOW',
-          headline: 'Private Docs Local · Heavy Tasks Free Cloud',
-          sub: 'Pair With Gemini Free & Gemini Notebook',
+          type: 'nb3-float',
+          tag: 'REALISTIC LIMIT & SMART SETUP',
+          headline: 'Private Docs Local · Heavy Jobs Free Cloud',
+          sub: `Limit: ${wallName}+ exceeds VRAM`,
+          accent: 'blue',
         },
-        narration: `Jumping to ${wallName} hits the wall, so keep private docs offline and pair with Gemini Free and Gemini Notebook for heavy jobs.`,
+        narration: `${wallName} hits the wall, so keep private docs offline locally and pair with free Cloud AI for heavy jobs.`,
       },
       {
-        phase: 'SCAN YOUR RIG',
+        phase: 'TEST YOUR RIG',
         centerCaption: 'Comment Your Device!',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['3', 'Seconds', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio render: a glowing electric-blue AI diagnostic shield floating over a dark reflective obsidian desk, clean negative space top and bottom, zero text, zero letters, no watermark.',
         visualCard: {
-          type: 'verdict',
-          tag: '100% BROWSER LOCAL',
-          headline: 'Check Your AI Score in 3 Seconds',
-          sub: 'Tap Profile Link or Related Video Below',
+          type: 'nb3-float',
+          tag: '100% BROWSER LOCAL · FREE',
+          headline: 'Scan Your PC or Mac in 3 Seconds',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
         },
-        narration: 'Check your own score via our profile or related video below, and comment your GPU or Mac for the next test!',
+        narration: 'Scan your own GPU, Mac, or phone in 3 seconds via our profile link below, and comment your device for the next test!',
+      },
+    ],
+  };
+}
+
+function buildRtx5090vs5080Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/guides/rtx-5090-vs-rtx-5080-local-ai/`;
+  if (lang === 'ko') {
+    return {
+      id: 'guide-rtx-5090-vs-rtx-5080-local-ai-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 플래그십 GPU 3초 팩트체크 (검색 1위 키워드)',
+      durationSec: 34,
+      title: 'RTX 5090 vs 5080 로컬 AI 진짜 차이? 3초 팩트체크 (32GB vs 16GB)',
+      targetUrl,
+      hashtags: ['#RTX5090', '#RTX5080', '#로컬AI', '#그래픽카드', '#VRAM'],
+      pinnedCommentText: `RTX 5090 vs 5080 전체 스펙·속도 비교표 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분이라면 5080 16GB vs 5090 32GB 중 뭘 고르시겠어요?`,
+      beats: [
+        {
+          phase: '2026 GPU 팩트체크',
+          centerCaption: 'RTX 5090 vs 5080 AI 차이!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['RTX', '5090', '5080', '2배', '32GB'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: two futuristic matte-black flagship graphics cards floating face-to-face — the larger one radiating intense emerald and gold GDDR7 light beams against a sleek sapphire-lit GPU, deep midnight obsidian background, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026 플래그십 GPU 정면 대결',
+            headline: 'RTX 5090 vs 5080, AI 성능 2배 차이?',
+            sub: '32GB vs 16GB VRAM 3초 팩트체크!',
+            accent: 'red',
+          },
+          subtitles: [
+            'RTX 5090이랑 5080,',
+            '가격은 정확히 2배 차이인데',
+            '로컬 AI 성능도 진짜 2배일까요?',
+            '딱 3초 만에 팩트체크했습니다!',
+          ],
+          narration: 'RTX 5090과 RTX 5080, 가격은 정확히 2배 차이인데 로컬 AI도 진짜 2배일까요? 딱 3초 만에 팩트체크했습니다!',
+        },
+        {
+          phase: '실가용 VRAM 격차',
+          centerCaption: '실가용 31GB vs 15GB!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['31GB', '15GB', 'Qwen4', '35B', '14B'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D cutaway render: two glowing translucent glass memory cylinders side by side — one towering tall filled with bright emerald neural cubes, the other half height glowing blue with overflow sparks, dramatic dark studio lighting, clean negative space top and bottom, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'OS 여유분 1GB 제외 실전 용량',
+            headline: '5090 실가용 31GB vs 5080 15GB!',
+            sub: '5090: 35B·EXAONE 4.5 완전 적재 / 5080: 14B 쾌적',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '윈도우 1GB를 빼면',
+            '5080은 실가용 15GB로 14B까지 쾌적,',
+            '5090은 실가용 31GB라',
+            '35B와 LTX-2.5 영상까지 통째 적재!',
+          ],
+          narration: '윈도우 1GB를 빼면 5080은 실가용 15GB로 14B까지 쾌적하지만, 5090은 31GB라 Qwen4 35B와 LTX-2.5 영상까지 통째로 올라갑니다.',
+        },
+        {
+          phase: '대역폭 & 전력 반전',
+          centerCaption: '속도 +87% vs 전력 360W!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['1792', '960', '575W', '360W'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: blazing neon emerald light trails racing twice as fast across an ultra-wide 512-bit silicon highway beside a cool compact 360W blue energy core, dark slate background, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '메모리 대역폭 & 파워 현실',
+            headline: '대역폭 1,792 vs 960 GB/s (+87%)!',
+            sub: '단, 5090은 575W (1000W+ 파워 필수) vs 5080 360W',
+            accent: 'blue',
+          },
+          subtitles: [
+            '대역폭도 1,792 vs 960으로',
+            '5090이 토큰 속도가 거의 2배!',
+            '대신 5090은 575W에 1000W 파워 필수,',
+            '5080은 360W로 기존 PC에 바로 장착!',
+          ],
+          narration: '메모리 대역폭도 1,792 대 960으로 5090이 거의 2배 빠릅니다. 대신 5090은 575와트라 파워 교체 필수, 5080은 360와트 전성비가 강점이죠.',
+        },
+        {
+          phase: '1줄 결론 & 진단',
+          centerCaption: '35B·영상 5090 / 가성비 5080',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['5090', '5080', '결론', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing emerald crown floating over a dark obsidian workstation with crisp cyan diagnostic light rings, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '딱 1줄 결론 · 전체 비교표',
+            headline: '35B·로컬 영상 5090 / 14B 가성비 5080!',
+            sub: '상세 비교표 & 내 PC 3초 진단 · 프로필 클릭',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '결론! 35B·로컬 영상은 5090,',
+            '14B + 클라우드 조합은 5080!',
+            '상세 비교표는 프로필·관련영상 확인!',
+            '여러분이라면 5090 vs 5080 뭘 고르실래요?',
+          ],
+          narration: '결론! 35B 코딩과 로컬 영상은 RTX 5090, 가성비 하이브리드는 RTX 5080이 정답입니다! 여러분이라면 둘 중 뭘 고르시겠어요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'guide-rtx-5090-vs-rtx-5080-local-ai-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Flagship GPU Head-to-Head',
+    durationSec: 33,
+    title: 'RTX 5090 vs RTX 5080 for Local AI? 3s Fact-Check (32GB vs 16GB)',
+    targetUrl,
+    hashtags: ['#RTX5090', '#RTX5080', '#LocalAI', '#LocalLLM', '#PCBuild'],
+    pinnedCommentText: `Full RTX 5090 vs 5080 spec table & 3s GPU test 👉 Profile link or Related Video (${SITE_DOMAIN})! Team 5090 or Team 5080?`,
+    beats: [
+      {
+        phase: 'GPU SHOWDOWN',
+        centerCaption: 'RTX 5090 vs 5080 in AI!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['5090', '5080', '2x'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio render: two flagship matte-black GPUs facing off with glowing emerald and sapphire energy beams on dark obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '2026 GPU LOCAL AI BATTLE',
+          headline: 'RTX 5090 vs 5080: Worth 2x Price?',
+          sub: '32GB vs 16GB Real-World Fact-Check',
+          accent: 'red',
+        },
+        narration: 'RTX 5090 costs twice as much as the RTX 5080—is it really twice as good for local AI? Let us fact-check in 3 seconds!',
+      },
+      {
+        phase: 'USABLE VRAM GAP',
+        centerCaption: '31GB vs 15GB Usable VRAM',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['31GB', '15GB', '35B'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: two glowing glass VRAM cylinders comparing 31GB emerald headroom against 15GB blue capacity, clean dark studio backdrop, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'AFTER 1GB WINDOWS MARGIN',
+          headline: '31GB Fits 35B & LTX-2.5 · 15GB Caps at 14B',
+          sub: 'Qwen4-35B-A3B & LTX-2.5 vs DeepSeek R1 14B',
+          accent: 'emerald',
+        },
+        narration: 'After Windows takes 1 gig, the 5080 gets 15GB for 14B models, while the 5090 gets 31GB—fitting 35B LLMs and LTX-2.5 video cleanly.',
+      },
+      {
+        phase: 'SPEED VS WATTS',
+        centerCaption: '1,792 vs 960 GB/s (+87%)',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['87%', '575W', '360W'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: bright emerald high-bandwidth light streams contrasted with a cool blue 360W power core on dark obsidian, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'BANDWIDTH & POWER DRAW',
+          headline: '+87% Faster tok/s — But 575W vs 360W!',
+          sub: '5090 needs 1000W+ PSU · 5080 drops into 850W',
+          accent: 'blue',
+        },
+        narration: 'Bandwidth jumps 87 percent for nearly double token speed, but 5090 draws 575 watts needing a 1000-watt PSU, while 5080 sips 360 watts.',
+      },
+      {
+        phase: 'FINAL VERDICT',
+        centerCaption: '35B/Video 5090 · Value 5080',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['5090', '5080', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render: a glowing emerald diagnostic shield over dark glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'FULL TABLE & 3S GPU SCAN',
+          headline: 'Heavy 35B/Video: 5090 · Smart Value: 5080!',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Pick the 5090 for 35B coding and local video, or save a thousand bucks with the 5080. Which GPU gets your vote?',
+      },
+    ],
+  };
+}
+
+function buildMacStudioVsDgxSparkShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/roi/`;
+  if (lang === 'ko') {
+    return {
+      id: 'roi-mac-studio-vs-dgx-spark-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · Mac Studio vs DGX Spark 3초 팩트체크',
+      durationSec: 34,
+      title: 'Mac Studio vs NVIDIA DGX Spark 로컬 AI 승자는? 3초 팩트체크',
+      targetUrl,
+      hashtags: ['#MacStudio', '#DGXSpark', '#로컬AI', '#맥미니', '#AI장비'],
+      pinnedCommentText: `Mac Studio(M5 Max·M3 Ultra) vs NVIDIA DGX Spark 기기값·전기료·본전 계산기 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분이라면 맥 스튜디오 vs DGX 스파크 중 뭘 사시겠어요?`,
+      beats: [
+        {
+          phase: '128GB 통합 메모리 대결',
+          centerCaption: 'Mac Studio vs DGX Spark!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['Mac', 'DGX', '128GB', '2배'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a sleek silver-aluminum compact desktop workstation glowing emerald facing a matte-gold-and-black NVIDIA mini AI supercomputer cube glowing neon green on reflective dark obsidian glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '128GB 통합 메모리 정면 승부',
+            headline: 'Mac Studio vs DGX Spark, 누가 더 빠를까?',
+            sub: '같은 128GB인데 충격적인 반전!',
+            accent: 'red',
+          },
+          subtitles: [
+            '같은 128GB 통합 메모리인데',
+            'Mac Studio랑 NVIDIA DGX Spark,',
+            '로컬 AI 챗봇 속도는',
+            '누가 더 빠를까요? 반전이 있습니다!',
+          ],
+          narration: '같은 128기가 통합 메모리인데 Mac Studio랑 NVIDIA DGX Spark, 로컬 AI 챗봇은 누가 더 빠를까요? 충격적인 반전이 있습니다!',
+        },
+        {
+          phase: '대역폭 2.2~3배 반전',
+          centerCaption: '614·819 GB/s vs 273 GB/s!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['614', '819', '273', '2배'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: ultra-wide glowing emerald data highways flowing 3x faster beside a narrower bright-green CUDA compute cube inside a sleek obsidian chamber, clean top and bottom negative space, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '단일 유저 70B 생성 속도 핵심',
+            headline: 'Mac 614~819 GB/s vs DGX 273 GB/s!',
+            sub: 'M5 Max 2.2배 · M3 Ultra 3배 빠른 70B 대화!',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '단일 챗봇 속도는 대역폭 싸움!',
+            'Mac Studio M5 Max는 614,',
+            'M3 Ultra는 무려 819 GB/s!',
+            'DGX Spark 273보다 2~3배 빠릅니다!',
+          ],
+          narration: '단일 유저 대화 속도는 메모리 대역폭 싸움! Mac Studio M5 Max는 614, M3 Ultra는 819 GB/s로 DGX Spark 273보다 2배에서 3배 빠릅니다!',
+        },
+        {
+          phase: 'DGX Spark의 진짜 무기',
+          centerCaption: 'CUDA 파인튜닝 · FP4 200B',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['CUDA', '파인튜닝', 'FP4', '200B'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D render: two connected gold-accented compact NVIDIA AI server boxes linked by a blazing high-speed emerald fiber cable processing holographic neural matrices, dark studio background, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '그럼 DGX Spark는 누가 살까?',
+            headline: '네이티브 CUDA · 70B 파인튜닝 · FP4 200B!',
+            sub: '2대 직결 256GB · 단, 국내 실거래가 950만 원대',
+            accent: 'blue',
+          },
+          subtitles: [
+            '대신 DGX Spark는 네이티브 CUDA,',
+            '70B 로컬 파인튜닝과 FP4 200B,',
+            '2대 직결 256GB까지 가능해',
+            'AI 연구실·개발팀 전용 머신입니다!',
+          ],
+          narration: '대신 DGX Spark는 네이티브 CUDA, 70B 로컬 파인튜닝, FP4 200B 추론과 2대 직결이 가능한 개발자 연구실 전용 머신입니다.',
+        },
+        {
+          phase: '본전 계산기 & 결론',
+          centerCaption: '장비값 + 전기료 vs 클라우드!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['본전', '전기료', '프로필', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 sleek minimalist 3D studio render: a glowing crystal calculator prism balancing monthly cloud coins against a silent aluminum desktop cube on dark glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '장비값 + 월 전기료 vs 클라우드 구독',
+            headline: '내 사용량 본전 회수 기간 3초 계산!',
+            sub: '프로필·관련영상 클릭 · 여러분의 선택은?',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '70B 빠른 대화는 Mac Studio,',
+            'CUDA 학습은 DGX Spark!',
+            '전기료 포함 본전 계산기는 프로필 링크!',
+            '여러분이라면 맥 vs DGX 뭘 고르실래요?',
+          ],
+          narration: '빠른 70B 대화는 Mac Studio, CUDA 학습은 DGX Spark! 전기료 포함 클라우드 본전 계산기는 프로필과 관련 영상에서 바로 확인하세요!',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'roi-mac-studio-vs-dgx-spark-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Mac Studio vs DGX Spark',
+    durationSec: 33,
+    title: 'Mac Studio vs NVIDIA DGX Spark for Local AI? 3s Fact-Check',
+    targetUrl,
+    hashtags: ['#MacStudio', '#DGXSpark', '#LocalAI', '#MacMini', '#AppleSilicon'],
+    pinnedCommentText: `Mac Studio (M5 Max / M3 Ultra) vs NVIDIA DGX Spark payback & electricity calculator 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: '128GB SHOWDOWN',
+        centerCaption: 'Mac Studio vs DGX Spark!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['Mac', 'DGX', '128GB'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a sleek silver aluminum desktop cube facing a matte-gold NVIDIA compact AI supercomputer on dark obsidian glass, dramatic rim lighting, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '128GB UNIFIED MEMORY CLASH',
+          headline: 'Mac Studio vs DGX Spark: Surprising Winner!',
+          sub: 'Same 128GB — Very Different Speeds',
+          accent: 'red',
+        },
+        narration: 'Both pack 128 gigabytes of unified memory—so why does Mac Studio crush NVIDIA DGX Spark in single-user LLM speed?',
+      },
+      {
+        phase: 'BANDWIDTH TWIST',
+        centerCaption: '614–819 vs 273 GB/s!',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['614', '819', '273', '3x'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: ultra-wide emerald memory bandwidth streams outpacing a smaller green compute highway on dark glass, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'SINGLE-USER 70B CHAT SPEED',
+          headline: 'M5 Max 614 · M3 Ultra 819 vs DGX 273 GB/s!',
+          sub: '2.2x to 3.0x faster interactive token output',
+          accent: 'emerald',
+        },
+        narration: 'Single-user chat is bandwidth-bound: Mac Studio M5 Max hits 614 and M3 Ultra hits 819 gigabytes per second versus DGX Spark at 273.',
+      },
+      {
+        phase: 'DGX SPARK EDGE',
+        centerCaption: 'Native CUDA · FP4 200B',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['CUDA', '200B', 'Fine-Tuning'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: twin linked gold-and-black compact AI servers glowing neon green in a dark lab, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'WHERE DGX SPARK WINS',
+          headline: 'Native CUDA · 70B LoRA · TensorRT FP4 200B',
+          sub: 'Plus 2-node 256GB ConnectX-7 clustering',
+          accent: 'blue',
+        },
+        narration: 'Where DGX Spark wins: native NVIDIA CUDA, 70B fine-tuning, TensorRT FP4 up to 200B, and two-node 256GB clustering.',
+      },
+      {
+        phase: 'PAYBACK CALCULATOR',
+        centerCaption: 'Hardware + Watts vs Cloud',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['Payback', 'Watts', 'Calculator'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: glowing emerald cost-payback crystal prism hovering over dark obsidian glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'FREE BREAK-EVEN CALCULATOR',
+          headline: 'Compare Price, Watts & Cloud Break-Even',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Run our free hardware plus electricity break-even calculator via our profile link below. Which box would you buy?',
       },
     ],
   };
@@ -1257,110 +1706,161 @@ function buildDynamicNewsShortFromIssue(issue) {
   const stories = Array.isArray(issue.stories) ? issue.stories : [];
   if (stories.length === 0) return null;
   const s0 = stories[0];
-  const s1 = stories[1] || s0;
-  const s2 = stories[2] || s1;
-  const titleKo = (issue.title?.ko || `${dateStr} AI 핵심 브리핑`).slice(0, 74);
+  const s1 = stories[1] || null;
   const targetUrl = `${SITE_URL}/ko/news/${issue.slug}/`;
-  const hookIdea = (issue.shortsIdea?.ko || s0.headline?.ko || titleKo).trim();
   const shortLine = (txt, max = 38) => {
     const c = String(txt || '').replace(/\s+/g, ' ').trim();
-    return c.length > max ? c.slice(0, max - 1).trim() + '…' : c;
+    if (c.length <= max) return c;
+    const cut = c.slice(0, max - 1);
+    const sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.55 ? cut.slice(0, sp) : cut).trim() + '…';
   };
-  const firstSentence = (txt) => {
+  const crispSentence = (txt, max = 60) => {
     const c = String(txt || '').replace(/\s+/g, ' ').trim();
+    if (!c) return '';
     const m = c.match(/^.+?[.!?다요](?:\s|$)/);
-    return (m ? m[0] : c).trim().slice(0, 115);
+    const first = (m ? m[0] : c).trim();
+    if (first.length <= max) return first;
+    const cut = first.slice(0, max - 1);
+    const sp = cut.lastIndexOf(' ');
+    return (sp > max * 0.5 ? cut.slice(0, sp) : cut).trim() + '.';
   };
+
+  // V6 Winning Rule: Clean <= 44-char single-story punchy title (NEVER truncated multi-story titles!)
+  const rawLead = String(s0.headline?.ko || issue.title?.ko || '').trim();
+  const isGeneric = rawLead.includes('오늘의 로컬·클라우드 AI 핵심 뉴스') || rawLead.length < 8;
+  const cleanLead = shortLine(isGeneric ? (s1?.headline?.ko || `${dateStr} AI 핵심 속보`) : rawLead, 34);
+  const titleKo = `${cleanLead} — 3초 팩트체크`;
+  const hwLine = crispSentence(
+    s0.hardwareTakeaway?.ko || issue.communityPulse?.bottomLine?.ko || '내 PC 사양별 최적 모델은 무료 3초 진단으로 바로 확인하세요.',
+    58
+  );
 
   return {
     id: `news-${dateStr}-briefing-ko`,
     lang: 'ko',
-    archetype: `V5 데일리 AI 브리핑 제${issue.issueNumber}호 · 자동 생성`,
-    durationSec: 33,
+    archetype: `V6 35초 단일 속보 팩트체크 · 제${issue.issueNumber}호`,
+    durationSec: 34,
     title: titleKo,
     targetUrl,
-    hashtags: ['#AI뉴스', '#로컬AI', '#데일리AI', '#AI트렌드', '#무료AI'],
-    pinnedCommentText: `${dateStr} AI 데일리 브리핑 제${issue.issueNumber}호 전문 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 오늘 가장 주목되는 AI 이슈는 무엇인가요?`,
+    hashtags: ['#AI뉴스', '#로컬AI', '#AI팩트체크', '#무료AI', '#AISpecLab'],
+    pinnedCommentText: `${dateStr} AI 브리핑 제${issue.issueNumber}호 전문 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 이번 이슈, 여러분은 어떻게 보시나요?`,
     beats: [
       {
-        phase: `${dateStr} AI 속보`,
-        centerCaption: shortLine(s0.headline?.ko || titleKo, 24),
+        phase: `${dateStr} AI 핵심 속보`,
+        centerCaption: shortLine(cleanLead, 22),
         cameraMotion: 'hook-punch',
         transition: 'smoothleft',
+        highlightWords: ['속보', '3초', '핵심'],
         nb3Prompt:
           `Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style illustrating '${s0.headline?.en || issue.title?.en}': sleek glowing obsidian and electric-cyan futuristic AI hardware monolith with dramatic volumetric rim lighting, deep midnight slate background, clean negative space top and bottom, zero text, zero letters, no watermark.`,
         visualCard: {
           type: 'nb3-float',
-          tag: `${dateStr} AI 데일리 제${issue.issueNumber}호`,
-          headline: shortLine(s0.headline?.ko || titleKo, 24),
-          sub: shortLine(issue.tldr?.ko?.[0] || s0.sourceName || '최신 AI 핵심 속보', 32),
+          tag: `${dateStr} AI 속보 · 3초 팩트체크`,
+          headline: shortLine(cleanLead, 24),
+          sub: shortLine(s0.sourceName || '글로벌 AI 핵심 화제', 28),
           accent: 'red',
         },
-        narration: `오늘 ${dateStr.slice(5).replace('-', '월 ')}일 AI 핵심 속보입니다! ${firstSentence(hookIdea)}`,
+        narration: `오늘 AI 판도를 흔든 핵심 속보! ${shortLine(cleanLead, 32)}, 딱 30초 만에 팩트체크했습니다.`,
       },
       {
-        phase: '핵심 이슈 1',
-        centerCaption: shortLine(s0.headline?.ko, 24),
+        phase: '무슨 일인가?',
+        centerCaption: '핵심 내용 1줄 정리',
         cameraMotion: 'pan-right-dolly',
         transition: 'fadewhite',
+        highlightWords: ['핵심', '공개', '무료'],
         nb3Prompt:
           `Vertical 9:16 ultra-sharp 3D studio render illustrating '${s0.headline?.en}': futuristic translucent crystal data core and glowing emerald neural circuits floating over dark glass, high contrast studio lighting, clean negative space top and bottom, zero text, zero numbers, no watermark.`,
         visualCard: {
           type: 'nb3-float',
-          tag: shortLine(s0.sourceName || '글로벌 AI 속보', 24),
+          tag: shortLine(s0.sourceName || '핵심 내용 요약', 24),
           headline: shortLine(s0.headline?.ko, 22),
-          sub: shortLine(s0.hardwareTakeaway?.ko || '내 PC 로컬 AI 영향 분석', 32),
+          sub: shortLine(crispSentence(s0.summary?.ko, 34), 34),
           accent: 'emerald',
         },
-        narration: `${firstSentence(s0.summary?.ko)} ${firstSentence(s0.communityReaction?.ko)}`,
+        narration: crispSentence(s0.summary?.ko, 58),
       },
       {
-        phase: '핵심 이슈 2',
-        centerCaption: shortLine(s1.headline?.ko, 24),
+        phase: '내 PC·실사용자 영향',
+        centerCaption: '내 PC·맥북 영향은?',
         cameraMotion: 'dramatic-pullout',
         transition: 'smoothup',
+        highlightWords: ['내 PC', '로컬', 'VRAM', '무료'],
         nb3Prompt:
-          `Vertical 9:16 ultra-sharp 3D isometric tech showcase illustrating '${s1.headline?.en}': glowing electric-blue AI processor and sleek modern workstation modules connected by neon light streams, deep dark background, clean negative space top and bottom, zero text, zero letters, no watermark.`,
+          `Vertical 9:16 ultra-sharp 3D isometric tech showcase: glowing electric-blue AI processor and sleek consumer workstation modules connected by emerald neon light streams, deep dark background, clean negative space top and bottom, zero text, zero letters, no watermark.`,
         visualCard: {
           type: 'nb3-float',
-          tag: shortLine(s1.sourceName || '커뮤니티 핵심 화제', 24),
-          headline: shortLine(s1.headline?.ko, 22),
-          sub: shortLine(s2.headline?.ko || s1.hardwareTakeaway?.ko, 32),
+          tag: '실사용자 · 내 PC 영향 분석',
+          headline: '내 PC·맥북에서는 어떻게 써야 할까?',
+          sub: shortLine(hwLine, 34),
           accent: 'blue',
         },
-        narration: `두 번째 소식! ${firstSentence(s1.summary?.ko)} ${s2 !== s1 ? firstSentence(s2.summary?.ko) : ''}`.trim(),
+        narration: hwLine,
       },
       {
-        phase: '내 PC 체크포인트',
-        centerCaption: '브리핑 원문 & 3초 PC 진단',
+        phase: '브리핑 원문 & 3초 진단',
+        centerCaption: '프로필 · 관련영상 링크',
         cameraMotion: 'tilt-up-glide',
         transition: 'fadeblack',
+        highlightWords: ['3초', '무료', '댓글'],
         nb3Prompt:
           'Vertical 9:16 ultra-sharp 3D studio render: a compact glowing emerald edge AI microchip sitting on a minimalist dark glass desk with subtle blue and green aura rays, clean negative space top and bottom, zero text, zero letters, no watermark.',
         visualCard: {
           type: 'nb3-float',
-          tag: `제${issue.issueNumber}호 · 내 PC 체크포인트`,
-          headline: '내 PC 3초 무료 AI 진단!',
-          sub: '브리핑 원문 · 프로필 & 관련영상 링크',
+          tag: `제${issue.issueNumber}호 · 내 PC 3초 진단`,
+          headline: '브리핑 원문 & 내 기기 무료 진단!',
+          sub: '프로필·관련영상 클릭 · 의견 댓글!',
           accent: 'emerald',
         },
-        narration: `${firstSentence(issue.communityPulse?.bottomLine?.ko || s0.hardwareTakeaway?.ko)} 오늘 브리핑 원문과 내 PC 3초 무료 진단은 프로필과 아래 관련 영상에서 바로 확인하세요!`,
+        narration: '오늘 브리핑 원문과 내 PC 3초 무료 진단은 프로필과 아래 관련 영상에서 바로 확인하세요! 여러분의 생각은 댓글로 남겨주세요.',
       },
     ],
   };
 }
 
 function buildStarterViralPack() {
-  const dMacM4 = devices.find((d) => d.slug === 'macbook-air-m4-16gb');
+  // V6 Data-Driven Priority Order (based on live @AISpecLab channel performance):
+  // #1 Proven Winner (1,245 views / 37s): Concrete consumer device 3-second fact-checks & head-to-head GPU/Mac battles!
+  // #2 Proven Winner (410 views): Crisp single-story frontier AI breaking news (capped at ~34s, clean title)!
+  const priorityDeviceSlugs = [
+    'mac-mini-m4-24gb',
+    'rtx-4060-8gb',
+    'rtx-5080-16gb',
+    'mac-mini-m4-pro-64gb',
+    'galaxy-s25-ultra',
+    'rtx-5090-32gb',
+    'iphone-16-pro',
+    'rtx-3060-12gb',
+    'nvidia-dgx-spark-128gb',
+    'macbook-air-m4-16gb',
+  ];
+  const priorityDevices = priorityDeviceSlugs
+    .map((slug) => devices.find((d) => d.slug === slug))
+    .filter(Boolean);
+
   const scripts = [];
-  // Auto-generate V5 Shorts scripts for any fresh daily news issues (2026-12-11+)
+
+  // 1. Flagship Search-Intent Head-to-Head Battles & Top Consumer Device Series (KO first for auto-pilot!)
+  scripts.push(buildRtx5090vs5080Short('ko'));
+  if (priorityDevices[0]) scripts.push(buildDeviceCheckShort(priorityDevices[0], 'ko')); // Mac mini M4 24GB
+  scripts.push(buildMacStudioVsDgxSparkShort('ko'));
+  if (priorityDevices[1]) scripts.push(buildDeviceCheckShort(priorityDevices[1], 'ko')); // RTX 4060 8GB
+
+  // 2. Fresh V6 Crisp Daily News Issues (34s single-story format, skip generic empty fallback titles)
   const dynamicIssues = (newsCatalog.issues || [])
     .filter((iss) => iss.date && iss.date >= '2026-12-11')
-    .slice(0, 5);
+    .slice(0, 6);
   for (const iss of dynamicIssues) {
     const dyn = buildDynamicNewsShortFromIssue(iss);
     if (dyn) scripts.push(dyn);
   }
+
+  // 3. Remaining High-Demand Consumer Device 3-Second Fact-Check Series (KO)
+  for (const dev of priorityDevices.slice(2)) {
+    scripts.push(buildDeviceCheckShort(dev, 'ko'));
+  }
+
+  // 4. Core Evergreen Guides & Rankings (KO + EN) + English Flagship Battles/Devices
   const news10Ko = buildDailyNewsDec10Short('ko');
   if (news10Ko) scripts.push(news10Ko);
   const newsKo = buildDailyNewsDec09Short('ko');
@@ -1370,9 +1870,14 @@ function buildStarterViralPack() {
     scripts.push(buildRtx4060vs3060Short(lang));
     scripts.push(buildFreeGoldenComboShort(lang));
     scripts.push(buildAntiScamShort(lang));
-    if (dMacM4) scripts.push(buildDeviceCheckShort(dMacM4, lang));
     scripts.push(buildKoreanLocalAiTop3Short(lang));
   }
+  scripts.push(buildRtx5090vs5080Short('en'));
+  scripts.push(buildMacStudioVsDgxSparkShort('en'));
+  for (const dev of priorityDevices.slice(0, 4)) {
+    scripts.push(buildDeviceCheckShort(dev, 'en'));
+  }
+
   return scripts;
 }
 
