@@ -60,13 +60,13 @@ DEFAULT_CONFIG: dict = {
     "enabled": True,
     "graceHours": 6.0,
     "dailySlotKst": "18:00",
-    "maxScheduledAhead": 3,
+    "maxScheduledAhead": 4,
     "autoRenderWhenLow": True,
     "motionTier": "hybrid",
     "monthlyBudgetCapUsd": 8.5,
     "hardStopUsd": 9.6,
     "maxAutoUploadsPerDay": 3,
-    "lang": "ko",
+    "lang": "both",
     "lastRunAt": "",
     "lastSummary": "",
 }
@@ -245,6 +245,7 @@ def find_pending_rendered_shorts(
             continue
         if lang == "en" and not mp4.stem.endswith("-en"):
             continue
+        # lang == "both": allow BOTH Korean (-ko) and Global English (-en) Shorts!
         if mp4.name in uploaded_files:
             continue
 
@@ -278,6 +279,21 @@ def find_next_unrendered_script(lang: str, history: list[dict]) -> dict | None:
     existing_stems = {p.stem for p in VIDEOS_DIR.glob("*.mp4")}
     uploaded_stems = {Path(h.get("file", "")).stem for h in history if h.get("file")}
     done = existing_stems | uploaded_stems
+
+    if lang == "both":
+        # Bilingual rotation: alternate KO and Global EN based on the most recently created Short!
+        recent_mp4s = [
+            p for p in sorted(VIDEOS_DIR.glob("*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True)
+            if not p.stem.startswith("bridge-")
+        ]
+        last_was_en = bool(recent_mp4s and recent_mp4s[0].stem.endswith("-en"))
+        pref_order = ("ko", "en") if last_was_en else ("en", "ko")
+        for pref_lang in pref_order:
+            for s in scripts:
+                sid = str(s.get("id", "")).strip()
+                if sid and s.get("lang") == pref_lang and sid not in done:
+                    return s
+        return None
 
     for s in scripts:
         sid = str(s.get("id", "")).strip()
@@ -435,13 +451,14 @@ def run_autopilot(
                 scheduled_ahead += 1
                 scheduled_this_run += 1
             else:
+                video_lang = "en" if item["stem"].endswith("-en") else "ko"
                 res = yt_mod.upload_video(
                     youtube=yt,
                     mp4_path=item["path"],
                     title=meta["title"],
                     description=meta["description"],
                     tags=tags,
-                    lang=lang,
+                    lang=video_lang,
                     privacy="private",
                     publish_at_utc=slot_utc,
                     comment_text=meta["comment"],

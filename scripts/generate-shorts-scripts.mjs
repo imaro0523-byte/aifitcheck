@@ -2008,6 +2008,1146 @@ function buildGeminiCarbonHeliumShort(lang) {
   };
 }
 
+function buildMacMiniCapacityTiersShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/roi/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-mac-mini-m4-16gb-vs-24gb-vs-64gb-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 맥미니 M4 용량별 로컬 AI 3초 총정리',
+      durationSec: 34,
+      title: '맥미니 M4 16GB vs 24GB vs 64GB, 로컬 AI 용량별 한계 3초 총정리',
+      targetUrl,
+      hashtags: ['#맥미니M4', '#로컬AI', '#맥미니용량', '#애플실리콘', '#AISpecLab'],
+      pinnedCommentText: `맥미니 M4 16GB·24GB·M4 Pro 64GB 로컬 AI 모델 비교 & 전기료 본전 계산기 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분이라면 맥미니 몇 GB로 가시겠어요?`,
+      beats: [
+        {
+          phase: '맥미니 M4 용량 고민',
+          centerCaption: '맥미니 M4, 몇 GB 사야 할까?',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['맥미니', '16GB', '24GB', '64GB'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: three sleek compact silver-aluminum Mac mini desktop cubes arranged in ascending glowing tiers (blue, emerald, gold) hovering over dark obsidian glass with crisp neon memory wave rings, clean dark negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥미니 M4 RAM 선택 3초 정리',
+            headline: '16GB vs 24GB vs 64GB, AI 어디까지 될까?',
+            sub: '맥은 사면 평생 업그레이드 불가!',
+            accent: 'red',
+          },
+          subtitles: [
+            '맥미니 M4 사려는데',
+            '16GB, 24GB, 64GB 중',
+            '로컬 AI 때문에 고민되시죠?',
+            '용량별 진짜 한계, 3초 만에 정리합니다!',
+          ],
+          narration: '맥미니 M4 사려는데 16기가, 24기가, 64기가 중 고민되시죠? 용량별 로컬 AI 진짜 한계를 3초 만에 정리합니다!',
+        },
+        {
+          phase: '16GB vs 24GB 입문 구간',
+          centerCaption: '16GB=9B 한계 · 24GB=14B 쾌적!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['16GB', '11GB', '24GB', '16.8GB', '14B'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D cutaway render: two translucent crystal memory chambers side by side — 16GB tight at the limit with 70% bar vs 24GB glowing emerald holding a sleek 14B neural core effortlessly, dark obsidian studio background, clean negative space top and bottom, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥OS 안전 여유분 70% 기준',
+            headline: '16GB(실가용 11GB) vs 24GB(실가용 16.8GB)',
+            sub: '16GB: Qwen 9B 한계 / 24GB: DeepSeek R1 14B 쾌적!',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '맥OS가 30%를 쓰기 때문에',
+            '16GB는 실가용 11GB로 9B가 한계,',
+            '24GB는 실가용 16.8GB라',
+            '14B 추론·코딩이 월 전기료 3천원에 돕니다!',
+          ],
+          narration: '맥OS가 30%를 쓰므로 16기가는 실가용 11기가로 9B가 한계고, 24기가는 16.8기가로 DeepSeek R1 14B가 월 전기료 3천원에 돌아갑니다!',
+        },
+        {
+          phase: 'M4 Pro 64GB 실무 구간',
+          centerCaption: '64GB(273 GB/s) = 32B·MoE 무소음 서버!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['64GB', '44.8GB', '32B', '273'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D hero render: a compact silver desktop workstation glowing intensely with emerald and cyan 273 GB/s light streams running massive 32B neural rings silently on a dark desk, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'M4 Pro 64GB (실가용 44.8GB · 273 GB/s)',
+            headline: 'Qwen4 35B · EXAONE 4.5 33B 완전 적재!',
+            sub: '24시간 무소음 개인 AI 서버 가성비 스위트스팟',
+            accent: 'blue',
+          },
+          subtitles: [
+            'M4 Pro 64GB는 대역폭이 2배 넓고',
+            '실가용 44.8GB라',
+            'Qwen4 35B와 EXAONE 4.5 33B까지',
+            '무소음 24시간 홈 서버로 쌩쌩 돕니다!',
+          ],
+          narration: 'M4 Pro 64기가는 대역폭도 2배 넘게 넓고 실가용 44.8기가라 Qwen4 35B와 EXAONE 4.5 33B까지 무소음 홈 서버로 돌아갑니다!',
+        },
+        {
+          phase: '1줄 추천 & 본전 계산기',
+          centerCaption: '입문 24GB · 실무 64GB!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['24GB', '64GB', '본전', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing emerald decision shield floating over dark reflective obsidian glass with cyan light accents, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥미니 용량별 최종 추천 · 본전 계산기',
+            headline: '입문 가성비 24GB · 32B 실무 64GB!',
+            sub: '전기료 포함 본전 계산 · 프로필 & 관련영상',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '결론! AI 입문은 최소 24GB,',
+            '32B 코딩·RAG는 M4 Pro 64GB 추천!',
+            '클라우드 구독 본전 계산은 프로필 링크!',
+            '여러분은 몇 GB 모델이 끌리시나요?',
+          ],
+          narration: '결론! 로컬 AI 입문은 최소 24기가, 32B 실무는 M4 Pro 64기가가 정답입니다! 전기료 포함 본전 계산기는 프로필 링크에서 확인하세요. 여러분은 몇 기가로 가시겠어요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-mac-mini-m4-16gb-vs-24gb-vs-64gb-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Mac mini M4 RAM Tiers (Global EN)',
+    durationSec: 33,
+    title: 'Mac mini M4 16GB vs 24GB vs 64GB: What Local AI Actually Runs? (3s Check)',
+    targetUrl,
+    hashtags: ['#MacMiniM4', '#LocalAI', '#AppleSilicon', '#LocalLLM', '#AISpecLab'],
+    pinnedCommentText: `Compare Mac mini M4 16GB vs 24GB vs M4 Pro 64GB + Cloud AI payback calculator 👉 Profile link or Related Video (${SITE_DOMAIN})! Which RAM tier are you picking?`,
+    beats: [
+      {
+        phase: 'MAC MINI RAM TRAP',
+        centerCaption: 'Mac mini M4: 16 vs 24 vs 64GB?',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['16GB', '24GB', '64GB', 'Local'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio render, Apple keynote style: three sleek silver compact Mac mini cubes rising in glowing blue, emerald, and gold tiers over dark obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'APPLE RAM IS PERMANENT',
+          headline: 'Mac mini M4: 16GB vs 24GB vs 64GB for AI!',
+          sub: 'Real 70% macOS Safe Memory Breakdown',
+          accent: 'red',
+        },
+        narration: 'Buying a Mac mini M4 for local AI? You can never upgrade Apple RAM—so here is what 16, 24, and 64 gigabytes actually run in 3 seconds!',
+      },
+      {
+        phase: '16GB VS 24GB ENTRY',
+        centerCaption: '16GB = 9B Cap · 24GB = 14B Sweet Spot',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['11GB', '16.8GB', '14B'],
+        nb3Prompt:
+          'Vertical 9:16 3D cutaway render: two glowing translucent crystal memory chambers comparing 11GB tight headroom vs 16.8GB emerald headroom running a 14B AI core smoothly, dark studio background, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '70% SAFE MACOS MEMORY RULE',
+          headline: '16GB (11GB Safe) Caps at 9B · 24GB Fits 14B!',
+          sub: '24GB runs DeepSeek R1 14B 24/7 for ~$2/mo power',
+          accent: 'emerald',
+        },
+        narration: 'After macOS reserves 30 percent, 16GB leaves 11 gigs capping at 9B models—while 24GB unlocks DeepSeek R1 14B for just two bucks a month in power!',
+      },
+      {
+        phase: 'M4 PRO 64GB TIER',
+        centerCaption: '64GB (273 GB/s) = Silent 35B Box!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['64GB', '44.8GB', '35B'],
+        nb3Prompt:
+          'Vertical 9:16 3D hero render: a compact aluminum workstation glowing intensely with emerald and cyan high-speed 273 GB/s light trails on dark obsidian glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'M4 PRO 64GB · 44.8GB SAFE · 273 GB/s',
+          headline: 'Runs Qwen4-35B-A3B & 32B Coding Agents!',
+          sub: '2.2x faster bandwidth than base M4 (120 GB/s)',
+          accent: 'blue',
+        },
+        narration: 'Step up to M4 Pro 64GB and you double memory bandwidth to 273 gigabytes per second—running Qwen4 35B and 32B coding agents dead silent.',
+      },
+      {
+        phase: 'VERDICT & CALCULATOR',
+        centerCaption: 'Starter: 24GB · Builder: 64GB',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['24GB', '64GB', 'Calculator'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render: a glowing emerald diagnostic shield over dark glass with cyan rings, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'FREE HARDWARE VS CLOUD CALCULATOR',
+          headline: 'Best Value: 24GB · 32B Home Server: 64GB!',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Skip 16GB for AI: pick 24GB to start or M4 Pro 64GB for 32B coding! Run our free electricity payback calculator via our profile link below.',
+      },
+    ],
+  };
+}
+
+function buildMacBookAir16vs24Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-macbook-air-m4-16gb-vs-24gb-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 맥북 에어 M4 16GB vs 24GB 3초 팩트체크',
+      durationSec: 34,
+      title: '맥북 에어 M4 16GB vs 24GB, 로컬 AI 때문에 30만원 더 쓸까? 3초 팩트체크',
+      targetUrl,
+      hashtags: ['#맥북에어M4', '#맥북RAM', '#로컬AI', '#노트북추천', '#AISpecLab'],
+      pinnedCommentText: `맥북 에어 M4 16GB vs 24GB 실사용 비교표 & 내 맥북 3초 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분이라면 16GB vs 24GB 중 뭘 고르시겠어요?`,
+      beats: [
+        {
+          phase: '30만원 RAM 업그레이드 고민',
+          centerCaption: '맥북 에어 16GB vs 24GB!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['맥북', '16GB', '24GB', '30만원'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, Apple keynote style: two ultra-thin sleek midnight-blue and starlight MacBook Air laptops angled open side by side — the right one glowing with bright emerald neural waves while the left glows amber near memory capacity, deep obsidian background, clean top and bottom space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥북 에어 M4 구매 최대 고민',
+            headline: '16GB vs 24GB, 30만 원 추가 가치 있을까?',
+            sub: '로컬 AI + 크롬 탭 동시 실행 3초 팩트체크!',
+            accent: 'red',
+          },
+          subtitles: [
+            '맥북 에어 M4 살 때',
+            '16GB에서 24GB로 올리는데 30만 원!',
+            '로컬 AI 때문에 꼭 올려야 할까요?',
+            '3초 만에 현실 팩트체크했습니다!',
+          ],
+          narration: '맥북 에어 M4 살 때 16기가에서 24기가 올리는 데 30만 원! 로컬 AI 때문에 꼭 올려야 할까요? 3초 만에 팩트체크했습니다!',
+        },
+        {
+          phase: '16GB 실전 한계',
+          centerCaption: '크롬 + 9B 모델 = 16GB 바로 스왑!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['11.2GB', '크롬', '9B', '14B'],
+          nb3Prompt:
+            'Vertical 9:16 3D cutaway render: a slim laptop translucent memory bar packed tight with blue browser blocks squeezing an emerald AI orb against an orange thermal limit wall, dark studio backdrop, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '16GB 실가용 약 11.2GB (70%)',
+            headline: '16GB는 7B~9B 쾌적 · 14B는 바로 버벅!',
+            sub: '크롬 탭 20개 + 노션 + 로컬 AI 동시 실행 시 압박',
+            accent: 'blue',
+          },
+          subtitles: [
+            '16GB는 실가용이 11.2GB뿐!',
+            '크롬 탭과 문서를 같이 띄우면',
+            'Qwen 9B가 실전 마지노선이고',
+            '14B 추론 모델은 바로 느려집니다.',
+          ],
+          narration: '16기가는 실가용이 11.2기가뿐이라 크롬과 문서를 함께 띄우면 9B가 마지노선이고, 14B 추론 모델은 바로 느려집니다.',
+        },
+        {
+          phase: '24GB의 진짜 차이',
+          centerCaption: '24GB(실가용 16.8GB) = 14B + 멀티태스킹!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['24GB', '16.8GB', '14B', 'Gemma4'],
+          nb3Prompt:
+            'Vertical 9:16 3D studio render: a pristine sleek MacBook Air radiating effortless emerald holographic streams powering simultaneous document tabs and a luminous 14B AI prism, dark navy studio lighting, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '24GB 실가용 16.8GB (+50% AI 여유)',
+            headline: 'DeepSeek R1 14B · Gemma 4 12B 여유 실행!',
+            sub: '팬 없는 에어 특성상 장시간 작업은 14B가 최적 상한',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '반면 24GB는 실가용 16.8GB로',
+            'DeepSeek R1 14B와 Gemma 4 12B를',
+            '크롬·카톡 켜둔 채로 쾌적하게 돌립니다!',
+            '3~5년 수명까지 확 늘어나죠.',
+          ],
+          narration: '반면 24기가는 실가용 16.8기가로 DeepSeek R1 14B와 Gemma 4 12B를 크롬 켜둔 채로 쾌적하게 돌리며 노트북 수명도 확 늘어납니다.',
+        },
+        {
+          phase: '1줄 결론',
+          centerCaption: '클라우드만 16GB / 로컬 AI는 24GB!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['16GB', '24GB', '댓글', '프로필'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing emerald balance prism floating over dark obsidian glass with cyan accents, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥북 에어 M4 딱 1줄 결론',
+            headline: '챗GPT 위주 16GB / 로컬 AI·3년+ 사용 24GB!',
+            sub: '전체 비교표 & 내 맥북 3초 진단 · 프로필 클릭',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '결론! 챗GPT·제미나이만 쓰면 16GB,',
+            '로컬 AI·코딩·3년 이상 쓸 거면 24GB!',
+            '상세 비교표는 프로필·관련영상 확인!',
+            '여러분이라면 30만 원 더 쓰시겠어요?',
+          ],
+          narration: '결론! 클라우드 AI만 쓰면 16기가로 충분, 로컬 AI나 코딩까지 3년 이상 쓰실 거면 24기가가 무조건 이득입니다! 여러분이라면 30만 원 더 쓰시겠어요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-macbook-air-m4-16gb-vs-24gb-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · MacBook Air M4 16GB vs 24GB (Global EN)',
+    durationSec: 33,
+    title: 'MacBook Air M4 16GB vs 24GB for Local AI: Worth $200? 3s Fact-Check',
+    targetUrl,
+    hashtags: ['#MacBookAirM4', '#LocalAI', '#AppleSilicon', '#TechShorts', '#AISpecLab'],
+    pinnedCommentText: `Full MacBook Air M4 16GB vs 24GB Local AI review + 3s Mac check 👉 Profile link or Related Video (${SITE_DOMAIN})! Worth the $200 RAM upgrade?`,
+    beats: [
+      {
+        phase: '$200 RAM DILEMMA',
+        centerCaption: 'MacBook Air M4: 16GB vs 24GB!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['16GB', '24GB', '$200'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: two ultra-thin sleek MacBook Air laptops open side by side over dark obsidian glass, one glowing amber and one glowing vivid emerald, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'APPLE $200 RAM TAX CHECK',
+          headline: 'MacBook Air M4: 16GB vs 24GB for Local AI?',
+          sub: '3-Second Fact-Check Before You Buy',
+          accent: 'red',
+        },
+        narration: 'Is upgrading a MacBook Air M4 from 16GB to 24GB actually worth 200 dollars for local AI? Here is the 3-second fact-check!',
+      },
+      {
+        phase: '16GB REAL LIMIT',
+        centerCaption: '11.2GB Safe = Caps at 9B!',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['11.2GB', '9B', '14B'],
+        nb3Prompt:
+          'Vertical 9:16 3D cutaway render: a slim laptop memory bar tight at 11.2GB safe capacity squeezing against browser tabs, dark studio background, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '16GB = ~11.2GB SAFE HEADROOM',
+          headline: 'Runs 7B–9B Smoothly · 14B Swaps to SSD!',
+          sub: 'Browser tabs + macOS leave tight room on 16GB',
+          accent: 'blue',
+        },
+        narration: 'With macOS and browser tabs open, 16GB leaves 11.2 usable gigabytes—great for 8B or 9B models, but 14B models immediately hit slow SSD swap.',
+      },
+      {
+        phase: '24GB UNLOCK',
+        centerCaption: '16.8GB Safe = 14B + Multitasking!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['24GB', '16.8GB', '14B'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a sleek MacBook Air radiating bright emerald neural energy effortlessly running a glowing 14B prism alongside clean holographic tabs, dark studio backdrop, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '24GB = ~16.8GB SAFE (+50% ROOM)',
+          headline: 'Fits DeepSeek R1 14B & Gemma 4 12B Cleanly!',
+          sub: 'Zero swap while keeping Chrome & Slack open',
+          accent: 'emerald',
+        },
+        narration: '24GB bumps safe memory to 16.8 gigabytes—running DeepSeek R1 14B and Gemma 4 12B smoothly while keeping Chrome and Slack open.',
+      },
+      {
+        phase: 'BOTTOM LINE',
+        centerCaption: 'Cloud Only: 16GB · Local AI: 24GB!',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['16GB', '24GB', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D render: glowing emerald decision shield floating above dark glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'SIMPLE BUYING VERDICT',
+          headline: 'Cloud Chat Only: 16GB · Local AI: Buy 24GB!',
+          sub: 'Test Your Mac in 3s · Profile Link Below',
+          accent: 'emerald',
+        },
+        narration: 'Stick with 16GB if you only use Cloud AI—pay the 200 bucks for 24GB if you want local 14B models and 5-year longevity! Which one would you buy?',
+      },
+    ],
+  };
+}
+
+function buildMacBookProTiersShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/device/macbook-pro-m4-max-64gb/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-macbook-pro-m4-24gb-vs-48gb-vs-64gb-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 맥북 프로 용량별 32B·70B 3초 팩트체크',
+      durationSec: 34,
+      title: '맥북 프로 24GB vs 48GB vs M4 Max 64GB, 로컬 AI 70B 돌리려면? 3초 팩트체크',
+      targetUrl,
+      hashtags: ['#맥북프로', '#M4Max', '#로컬AI', '#개발자노트북', '#AISpecLab'],
+      pinnedCommentText: `맥북 프로 M4·M4 Pro·M4 Max 용량별 실행 가능 모델 & 속도 비교 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 개발자용 맥북 프로, 몇 GB가 딱일까요?`,
+      beats: [
+        {
+          phase: '맥북 프로 용량 선택',
+          centerCaption: '맥북 프로, 24 vs 48 vs 64GB!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['맥북프로', '24GB', '48GB', '64GB'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a sleek space-black MacBook Pro hovering over dark obsidian glass with three ascending luminous cyan, blue, and emerald memory spectrum rings behind it, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥북 프로 로컬 AI RAM 가이드',
+            headline: '24GB vs 48GB vs 64GB, 진짜 차이는?',
+            sub: '용량보다 중요한 숨겨진 스펙: 메모리 대역폭!',
+            accent: 'red',
+          },
+          subtitles: [
+            '맥북 프로 살 때 24GB, 48GB, 64GB 중',
+            '로컬 AI 32B·70B 돌리려면',
+            '몇 기가를 골라야 할까요?',
+            '숨겨진 대역폭 차이까지 3초 팩트체크!',
+          ],
+          narration: '맥북 프로 24기가, 48기가, 64기가 중 로컬 AI 32B와 70B를 돌리려면 뭘 사야 할까요? 숨겨진 대역폭 차이까지 3초 팩트체크했습니다!',
+        },
+        {
+          phase: '24GB vs 48GB (M4 Pro)',
+          centerCaption: '48GB(273 GB/s) = 32B 코딩 완성!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['24GB', '48GB', '33.6GB', '32B'],
+          nb3Prompt:
+            'Vertical 9:16 3D studio render: sleek space-black laptop silicon microchip glowing bright blue with twin 273 GB/s data conduits feeding a crisp 32B holographic code matrix, dark backdrop, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '24GB(14B급) vs M4 Pro 48GB(실가용 33.6GB)',
+            headline: '48GB부터 Qwen4 35B · 32B 코딩 완전 적재!',
+            sub: '273 GB/s 대역폭으로 카페·비행기 오프라인 코딩',
+            accent: 'blue',
+          },
+          subtitles: [
+            '24GB는 14B까지지만',
+            'M4 Pro 48GB는 실가용 33.6GB에',
+            '대역폭 273 GB/s라',
+            'Qwen4 35B와 32B 코딩이 쾌적합니다!',
+          ],
+          narration: '24기가는 14B까지지만, M4 Pro 48기가는 실가용 33.6기가에 대역폭 273 GB/s라 Qwen4 35B와 32B 코딩 모델이 쾌적하게 돕니다.',
+        },
+        {
+          phase: 'M4 Max 64GB의 압도적 대역폭',
+          centerCaption: 'M4 Max 546 GB/s = 2배 빠른 속도!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['M4Max', '546', '2배', '70B'],
+          nb3Prompt:
+            'Vertical 9:16 3D hero render: a blazing emerald and gold M4 Max silicon processor shooting 546 GB/s double-wide neon neural highways across a dark obsidian workstation, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'M4 Max 64GB (실가용 44.8GB · 546 GB/s)',
+            headline: '대역폭 546 GB/s — Pro보다 토큰 2배 빠름!',
+            sub: '32B 초고속 + 70B MLX 오프라인 워크스테이션',
+            accent: 'emerald',
+          },
+          subtitles: [
+            'M4 Max 64GB는 대역폭이 무려 546 GB/s!',
+            'M4 Pro보다 생성 속도가 2배 빠르고',
+            '실가용 44.8GB라 70B MLX 모델까지',
+            '비행기 안에서도 오프라인 실행!',
+          ],
+          narration: 'M4 Max 64기가는 대역폭이 무려 546 GB/s로 Pro보다 토큰이 2배 빠르고, 70B MLX 모델까지 비행기 안에서 오프라인 실행됩니다!',
+        },
+        {
+          phase: '현실 가격 조언',
+          centerCaption: '휴대용 M4 Max / 거치형은 맥 스튜디오!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['48GB', '64GB', '맥스튜디오', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D render: a sleek space-black laptop balanced against a glowing silver desktop workstation prism on dark glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '맥북 프로 구매 딱 1줄 결론',
+            headline: '가성비 코딩 48GB · 휴대 끝판왕 Max 64GB!',
+            sub: '집에서만 쓸 거면 같은 돈으로 맥 스튜디오 128GB 유리',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '실속 개발자는 M4 Pro 48GB,',
+            '휴대 최강은 M4 Max 64GB!',
+            '단, 집에서만 쓰면 맥 스튜디오 128GB가 2배 유리!',
+            '여러분 맥북은 몇 GB 모델인가요?',
+          ],
+          narration: '실속 개발자는 M4 Pro 48기가, 외근 최강은 M4 Max 64기가! 단 집에서만 쓰실 거면 같은 예산의 맥 스튜디오 128기가가 2배 유리합니다.',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-macbook-pro-m4-24gb-vs-48gb-vs-64gb-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · MacBook Pro RAM Tiers (Global EN)',
+    durationSec: 33,
+    title: 'MacBook Pro M4 24GB vs 48GB vs 64GB: Best RAM for Local AI (3s Check)',
+    targetUrl,
+    hashtags: ['#MacBookPro', '#M4Max', '#LocalAI', '#LocalLLM', '#AISpecLab'],
+    pinnedCommentText: `Compare MacBook Pro 24GB vs 48GB vs M4 Max 64GB speeds & Cloud payback 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'MACBOOK PRO RAM TIERS',
+        centerCaption: '24GB vs 48GB vs M4 Max 64GB!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['24GB', '48GB', '64GB', '546'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a sleek space-black MacBook Pro hovering over dark glass with ascending cyan, blue, and emerald memory rings, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'MACBOOK PRO LOCAL AI CHECK',
+          headline: '24GB vs 48GB vs M4 Max 64GB: What Changes?',
+          sub: 'RAM Size + Hidden Bandwidth Jump!',
+          accent: 'red',
+        },
+        narration: 'Picking a MacBook Pro for local coding AI? Memory bandwidth matters just as much as gigabytes—here is the 3-second breakdown!',
+      },
+      {
+        phase: '48GB M4 PRO SWEET SPOT',
+        centerCaption: '48GB (273 GB/s) = 32B–35B Coding',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['48GB', '33.6GB', '35B'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: space-black silicon chip with twin blue 273 GB/s data streams feeding a 32B holographic code core, dark backdrop, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'M4 PRO 48GB · 33.6GB SAFE',
+          headline: '24GB Caps at 14B · 48GB Fits Qwen4-35B!',
+          sub: '273 GB/s bandwidth for smooth offline coding',
+          accent: 'blue',
+        },
+        narration: '24GB caps at 14B models, while M4 Pro 48GB gives 33.6 usable gigs at 273 gigabytes per second—running Qwen4 35B and 32B coding models offline.',
+      },
+      {
+        phase: 'M4 MAX 64GB SPEED',
+        centerCaption: '546 GB/s = 2x Faster + 70B MLX!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['546', '2x', '70B'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: blazing emerald-gold M4 Max silicon processor firing ultra-wide 546 GB/s light trails across obsidian glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'M4 MAX 64GB · 546 GB/s BANDWIDTH',
+          headline: 'Double the Token Speed + Portable 70B MLX!',
+          sub: '44.8GB safe headroom on battery anywhere',
+          accent: 'emerald',
+        },
+        narration: 'M4 Max 64GB doubles bandwidth to 546 gigabytes per second—twice the token speed of M4 Pro, unlocking portable 70B MLX on battery!',
+      },
+      {
+        phase: 'BUYING VERDICT',
+        centerCaption: 'Portable: M4 Max · Desk: Mac Studio!',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['48GB', '64GB', 'Studio'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D render: sleek laptop balanced against a glowing silver desktop workstation cube on dark obsidian, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'SMART BUYING TIP',
+          headline: 'Value Dev: 48GB · Mobile 70B: M4 Max 64GB',
+          sub: 'Staying at a desk? Mac Studio 128GB costs similar!',
+          accent: 'emerald',
+        },
+        narration: 'Pick 48GB for value coding or M4 Max 64GB for mobile 70B—but if it stays on your desk, Mac Studio 128GB doubles RAM for similar money!',
+      },
+    ],
+  };
+}
+
+function buildMacStudioM5vsM3UltraShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/roi/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-mac-studio-m5-max-128gb-vs-m3-ultra-512gb-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 맥 스튜디오 128GB vs 512GB 초대형 AI 대결',
+      durationSec: 34,
+      title: '맥 스튜디오 128GB vs 512GB(M3 Ultra), 400B 초대형 로컬 AI 끝판왕 대결',
+      targetUrl,
+      hashtags: ['#맥스튜디오', '#M3Ultra', '#M5Max', '#로컬AI', '#AISpecLab'],
+      pinnedCommentText: `Mac Studio M5 Max(128GB) · M3 Ultra(512GB) · NVIDIA DGX Spark 정밀 비교 & 본전 계산기 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})!`,
+      beats: [
+        {
+          phase: '초대형 로컬 AI 끝판왕',
+          centerCaption: '맥 스튜디오 128GB vs 512GB!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['128GB', '512GB', 'M3Ultra', '400B'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, Apple keynote style: two pristine brushed-aluminum Mac Studio towers facing off over dark obsidian glass — one glowing vivid emerald (128GB) and a titanic radiant gold-cyan aura tower (512GB), clean top and bottom space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '집에서 70B~400B+ 모델 돌리기',
+            headline: 'Mac Studio 128GB vs M3 Ultra 512GB!',
+            sub: '가격은 2.5배 차이, 로컬 AI 체급은?',
+            accent: 'red',
+          },
+          subtitles: [
+            '집 책상 위에서 400B 초대형 AI를',
+            '100% 오프라인으로 돌린다면?',
+            'Mac Studio 128GB vs M3 Ultra 512GB,',
+            '3초 만에 체급 비교했습니다!',
+          ],
+          narration: '집 책상 위에서 400B 초대형 AI를 100% 오프라인으로 돌린다면? Mac Studio M5 Max 128기가와 M3 Ultra 512기가를 3초 비교했습니다!',
+        },
+        {
+          phase: 'M5 Max 128GB 현실 최강',
+          centerCaption: '128GB(614 GB/s) = 70B~120B 고속!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['M5Max', '128GB', '614', '70B'],
+          nb3Prompt:
+            'Vertical 9:16 3D render: compact silver aluminum workstation glowing emerald with 614 GB/s blazing neon neural paths inside a quiet minimalist studio, clean top and bottom negative space, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'M5 Max 128GB (실가용 89.6GB · 614 GB/s)',
+            headline: '70B~120B 모델 고속 실행 · 약 529만 원!',
+            sub: '소비전력 95W · DGX Spark보다 챗봇 2.2배 빠름',
+            accent: 'emerald',
+          },
+          subtitles: [
+            'M5 Max 128GB는 529만 원대에',
+            '대역폭 614 GB/s, 실가용 89.6GB!',
+            '70B~120B 모델을 95W 저전력으로',
+            'DGX 스파크보다 2.2배 빠르게 돌립니다.',
+          ],
+          narration: 'M5 Max 128기가는 529만 원대에 614 GB/s 대역폭으로 70B에서 120B 모델을 95와트 저전력으로 DGX 스파크보다 2배 넘게 빠르게 돌립니다.',
+        },
+        {
+          phase: 'M3 Ultra 512GB 괴물 스펙',
+          centerCaption: '512GB(819 GB/s) = DeepSeek V4 통째 적재!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['M3Ultra', '512GB', '819', 'DeepSeek'],
+          nb3Prompt:
+            'Vertical 9:16 3D hero render: a monumental glowing silver-and-gold AI super-workstation holding a massive 512GB luminous crystal universe of 400B neural constellations at 819 GB/s, dramatic dark backdrop, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'M3 Ultra 512GB (실가용 358GB · 819 GB/s)',
+            headline: 'DeepSeek V4 · Kimi K3 풀모델 단일 기기 적재!',
+            sub: 'GPU 8장 서버(수천만 원)를 책상 위 140W 1대로 대체',
+            accent: 'blue',
+          },
+          subtitles: [
+            'M3 Ultra 512GB는 819 GB/s 괴물 대역폭!',
+            '실가용 358GB로 DeepSeek V4나',
+            'Kimi K3 초대형 MoE 모델을',
+            '책상 위 140W 한 대로 통째 적재합니다!',
+          ],
+          narration: 'M3 Ultra 512기가는 819 GB/s 대역폭과 실가용 358기가로 DeepSeek V4와 Kimi K3 같은 초대형 MoE 모델을 책상 위 한 대로 통째 실행합니다!',
+        },
+        {
+          phase: '1줄 결론',
+          centerCaption: '개인 최강 128GB / 팀·연구실 512GB!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['128GB', '512GB', '계산기', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D render: glowing emerald-blue cost payback prism over dark reflective glass, clean top and bottom space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '장비값 + 전기료 vs 클라우드 구독 계산기',
+            headline: '개인 70B 최강 128GB · 팀 서버 512GB!',
+            sub: '프로필·관련영상에서 본전 회수 기간 확인!',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '개인 70B 최강 가성비는 M5 Max 128GB,',
+            '사내 보안 400B 서버는 M3 Ultra 512GB!',
+            '클라우드 대비 본전 계산은 프로필 링크!',
+            '여러분 드림 로컬 AI 머신은 무엇인가요?',
+          ],
+          narration: '개인 70B 최강은 M5 Max 128기가, 팀 보안 400B 서버는 M3 Ultra 512기가! 클라우드 대비 본전 계산기는 프로필 링크에서 확인하세요.',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-mac-studio-m5-max-128gb-vs-m3-ultra-512gb-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Mac Studio 128GB vs 512GB (Global EN)',
+    durationSec: 33,
+    title: 'Mac Studio M5 Max 128GB vs M3 Ultra 512GB: Giant Local LLM Battle!',
+    targetUrl,
+    hashtags: ['#MacStudio', '#M3Ultra', '#M5Max', '#LocalAI', '#AISpecLab'],
+    pinnedCommentText: `Compare Mac Studio M5 Max 128GB, M3 Ultra 512GB & NVIDIA DGX Spark payback 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'DESKTOP AI TITANS',
+        centerCaption: 'Mac Studio 128GB vs 512GB!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['128GB', '512GB', '400B'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: two brushed aluminum Mac Studio cubes facing off with emerald and radiant gold-cyan energy auras on dark obsidian glass, clean top and bottom space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'GIANT LOCAL LLM WORKSTATIONS',
+          headline: 'Mac Studio 128GB vs M3 Ultra 512GB!',
+          sub: 'Running 70B–400B+ Models on Your Desk',
+          accent: 'red',
+        },
+        narration: 'Want to run massive 70B to 400B local AI models silently on your desk? Let us compare Mac Studio M5 Max 128GB versus M3 Ultra 512GB!',
+      },
+      {
+        phase: 'M5 MAX 128GB VALUE',
+        centerCaption: '614 GB/s · 70B–120B at 95W!',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['614', '128GB', '95W'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: sleek silver desktop workstation radiating blazing emerald 614 GB/s data highways in a quiet dark studio, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'M5 MAX 128GB · ~$3,799 · 89.6GB SAFE',
+          headline: '614 GB/s — 2.2x Faster Than DGX Spark!',
+          sub: 'Runs 70B–120B chat silently at just 95W',
+          accent: 'emerald',
+        },
+        narration: 'At around 3,800 dollars, M5 Max 128GB delivers 614 gigabytes per second—running 70B to 120B models over twice as fast as DGX Spark at just 95 watts.',
+      },
+      {
+        phase: 'M3 ULTRA 512GB MONSTER',
+        centerCaption: '819 GB/s · Fits DeepSeek V4 & Kimi K3!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['512GB', '819', 'DeepSeek'],
+        nb3Prompt:
+          'Vertical 9:16 3D hero render: monumental silver-and-gold workstation cradling a glowing 512GB neural constellation at 819 GB/s on dark obsidian, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'M3 ULTRA 512GB · 358GB SAFE · 819 GB/s',
+          headline: 'Loads Full DeepSeek V4 & Kimi K3 MoE!',
+          sub: 'Replaces a loud 8-GPU rack in one 140W desktop box',
+          accent: 'blue',
+        },
+        narration: 'M3 Ultra 512GB pushes 819 gigabytes per second and 358 usable gigs—fitting full DeepSeek V4 and Kimi K3 MoE in one 140-watt desk box!',
+      },
+      {
+        phase: 'PAYBACK CHECK',
+        centerCaption: 'Solo: 128GB · Team Lab: 512GB',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['128GB', '512GB', 'Calculator'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D render: glowing emerald cost calculator prism hovering over dark glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'COMPARE HARDWARE VS CLOUD',
+          headline: 'Solo Power User: 128GB · Team Server: 512GB',
+          sub: 'Run the Payback Calculator · Profile Link Below',
+          accent: 'emerald',
+        },
+        narration: 'Solo 70B builders should pick M5 Max 128GB; private team labs can replace racks with M3 Ultra 512GB. Check exact payback via our profile link!',
+      },
+    ],
+  };
+}
+
+function buildMacMiniVsRtx4060Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/roi/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-mac-mini-m4-24gb-vs-rtx-4060-pc-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 129만원 맥미니 24GB vs 120만원 RTX 4060 PC 대결',
+      durationSec: 34,
+      title: '129만원 맥미니 M4 24GB vs 120만원 RTX 4060 PC, 로컬 AI 진짜 승자는?',
+      targetUrl,
+      hashtags: ['#맥미니M4', '#RTX4060', '#로컬AI', '#조립PC', '#AISpecLab'],
+      pinnedCommentText: `맥미니 M4 24GB vs RTX 4060 PC 기기값·전기료·모델별 속도 비교 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 같은 120만원대라면 맥미니 vs 조립PC 뭘 고르시겠어요?`,
+      beats: [
+        {
+          phase: '120만원대 입문 최강전',
+          centerCaption: '맥미니 24GB vs RTX 4060 PC!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['맥미니', 'RTX', '4060', '120만원'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, Apple keynote style: a palm-sized silver Mac mini M4 glowing cool emerald facing a glowing RGB matte-black RTX 4060 gaming PC graphics card over dark obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '같은 120만 원대 로컬 AI 입문 대결',
+            headline: '맥미니 M4 24GB vs RTX 4060 8GB PC!',
+            sub: '용량·속도·전기료 3초 팩트체크!',
+            accent: 'red',
+          },
+          subtitles: [
+            '같은 120만 원대 예산이라면',
+            '맥미니 M4 24GB vs RTX 4060 8GB PC,',
+            '로컬 AI 입문으로 누가 더 좋을까요?',
+            '완전히 갈리는 승부, 3초 정리합니다!',
+          ],
+          narration: '같은 120만 원대 예산이라면 맥미니 M4 24기가와 RTX 4060 8기가 PC 중 로컬 AI 승자는 누구일까요? 3초 만에 정리합니다!',
+        },
+        {
+          phase: 'LLM 용량 승부 (14B vs 8B)',
+          centerCaption: '맥 16.8GB(14B) vs 4060 7GB(8B)!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['16.8GB', '7GB', '14B', '28W'],
+          nb3Prompt:
+            'Vertical 9:16 3D cutaway render: a 16.8GB glowing emerald unified memory block easily holding a 14B reasoning orb while a smaller 7GB blue VRAM bar overflows into red RAM warning sparks, dark studio background, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '텍스트·추론 LLM 가용 메모리',
+            headline: '맥미니 실가용 16.8GB vs 4060 실가용 7GB!',
+            sub: '맥: 14B 쾌적 · 28W 무소음 / 4060: 8B까지 빠름',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '챗봇·문서·추론 모델은 맥미니 압승!',
+            '맥은 실가용 16.8GB로 14B까지 돌고',
+            '전력도 28W라 24시간 켜도 월 3천 원!',
+            '4060은 실가용 7GB로 8B가 한계죠.',
+          ],
+          narration: '추론과 문서 요약은 맥미니 압승! 실가용 16.8기가로 14B까지 28와트 무소음으로 돌지만, 4060은 7기가 한계로 8B까지만 쾌적합니다.',
+        },
+        {
+          phase: '속도·이미지 생성 반전',
+          centerCaption: '이미지 생성·7B 속도는 4060 3배 빠름!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['CUDA', '3배', 'SDXL', '게임'],
+          nb3Prompt:
+            'Vertical 9:16 3D studio render: a matte-black CUDA graphics card blazing with vibrant neon cyan and magenta image-generation holograms spinning 3x faster than a calm silver cube, dark obsidian backdrop, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'RTX 4060 CUDA의 반격',
+            headline: '7B 속도·이미지 생성(SDXL)·게임은 4060 압승!',
+            sub: '272 GB/s CUDA 연산으로 이미지 생성 3~5배 고속',
+            accent: 'blue',
+          },
+          subtitles: [
+            '반면 이미지 생성과 게임은 4060 압승!',
+            'CUDA 연산과 272 GB/s 대역폭 덕분에',
+            'SDXL 이미지 생성과 8B 응답 속도는',
+            '맥미니보다 3배 이상 훨씬 빠릅니다!',
+          ],
+          narration: '반면 이미지 생성과 게임은 RTX 4060 압승! CUDA 덕분에 SDXL 그림 생성과 8B 응답 속도가 맥미니보다 3배 이상 빠릅니다!',
+        },
+        {
+          phase: '1줄 결론',
+          centerCaption: '14B 채팅·저전력 맥 / 그림·게임 4060!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['맥미니', '4060', '결론', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing crystal scale balancing a sleek silver Mac mini against a compact CUDA GPU over dark obsidian glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '120만 원대 입문 딱 1줄 결론',
+            headline: '14B 챗봇·무소음 맥미니 / 이미지·게임 4060!',
+            sub: '전기료·속도 비교 계산기 · 프로필 & 관련영상',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '결론! 14B 챗봇·저전력 서버는 맥미니 24GB,',
+            '이미지 생성·게임 겸용은 RTX PC!',
+            '실제 전기료·속도 비교는 프로필 링크!',
+            '여러분이라면 120만 원으로 뭘 사시겠어요?',
+          ],
+          narration: '결론! 14B 챗봇과 24시간 무소음 서버는 맥미니 24기가, 이미지 생성과 게임 겸용은 RTX PC! 여러분이라면 120만 원으로 뭘 사시겠어요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-mac-mini-m4-24gb-vs-rtx-4060-pc-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · $799 Mac mini 24GB vs RTX 4060 PC (Global EN)',
+    durationSec: 33,
+    title: '$799 Mac mini M4 24GB vs RTX 4060 PC for Local AI: Surprising Winner!',
+    targetUrl,
+    hashtags: ['#MacMiniM4', '#RTX4060', '#LocalAI', '#PCBuild', '#AISpecLab'],
+    pinnedCommentText: `Compare Mac mini M4 24GB vs RTX 4060 PC wattage, speed & Cloud break-even 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: '$800 ENTRY SHOWDOWN',
+        centerCaption: 'Mac mini 24GB vs RTX 4060 PC!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['$799', '24GB', '4060'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a palm-sized silver Mac mini glowing emerald facing a sleek matte-black RTX 4060 GPU over dark obsidian glass, clean top and bottom space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'SAME ~$800 LOCAL AI BUDGET',
+          headline: 'Mac mini M4 24GB vs RTX 4060 8GB PC!',
+          sub: 'Memory vs Speed vs Electricity — 3s Check',
+          accent: 'red',
+        },
+        narration: 'Got 800 bucks for your first local AI box? Mac mini M4 24GB versus an RTX 4060 8GB PC—the winner depends on one thing!',
+      },
+      {
+        phase: 'LLM CAPACITY WIN',
+        centerCaption: 'Mac 16.8GB (14B) vs 4060 7GB (8B)',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['16.8GB', '7GB', '28W'],
+        nb3Prompt:
+          'Vertical 9:16 3D cutaway render: a 16.8GB glowing emerald memory core holding a 14B orb smoothly vs a tight 7GB blue VRAM bar overflowing, dark backdrop, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'LOCAL CHAT & REASONING',
+          headline: 'Mac Fits 14B Quietly (28W) · 4060 Caps at 8B!',
+          sub: '16.8GB safe unified RAM vs 7GB usable VRAM',
+          accent: 'emerald',
+        },
+        narration: 'For LLMs, Mac mini wins on size: 16.8 usable gigs runs 14B models silently at 28 watts, while an 8GB 4060 hits a hard wall past 8B.',
+      },
+      {
+        phase: 'CUDA SPEED & IMAGES',
+        centerCaption: 'Image Gen & 8B Speed: 4060 3x Faster!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['CUDA', '3x', 'SDXL'],
+        nb3Prompt:
+          'Vertical 9:16 3D render: matte-black CUDA GPU blasting neon cyan and magenta image holograms 3x faster over dark obsidian glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'WHERE RTX 4060 STRIKES BACK',
+          headline: '3x+ Faster SDXL Images, 8B Chat & Gaming!',
+          sub: '272 GB/s CUDA compute beats M4 120 GB/s',
+          accent: 'blue',
+        },
+        narration: 'For image generation and gaming, the RTX 4060 crushes it—CUDA renders SDXL and 8B tokens over three times faster than base M4!',
+      },
+      {
+        phase: 'FINAL VERDICT',
+        centerCaption: '14B Silent: Mac · Images/Games: RTX',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['Mac', 'RTX', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render: glowing emerald balance scale over dark glass with cyan accents, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '1-LINE VERDICT + CALCULATOR',
+          headline: '14B Silent Chat: Mac mini · Images & Games: RTX!',
+          sub: 'Compare Watts & Speeds · Profile Link Below',
+          accent: 'emerald',
+        },
+        narration: 'Pick Mac mini 24GB for quiet 14B chat and 24/7 uptime, or RTX PC for images and gaming! Which one gets your 800 dollars?',
+      },
+    ],
+  };
+}
+
+function buildVramTierListShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/rankings/`;
+  if (lang === 'ko') {
+    return {
+      id: 'capacity-vram-8gb-12gb-16gb-24gb-tier-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 8GB·12GB·16GB·24GB 용량별 최고 로컬 AI 총정리',
+      durationSec: 35,
+      title: '내 PC 8GB · 12GB · 16GB · 24GB 용량별 최고 로컬 AI 모델 3초 총정리',
+      targetUrl,
+      hashtags: ['#로컬AI', '#VRAM', '#Qwen4', '#Gemma4', '#AISpecLab'],
+      pinnedCommentText: `VRAM 8GB·12GB·16GB·24GB+ 용량별 로컬 LLM 순위 & 내 PC 3초 무료 진단 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 지금 PC VRAM은 몇 GB이신가요?`,
+      beats: [
+        {
+          phase: 'VRAM 용량별 추천',
+          centerCaption: '내 PC VRAM별 최고 로컬 AI!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['8GB', '12GB', '16GB', '24GB'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render, Apple keynote style: four glowing translucent glass VRAM tier monoliths rising like steps from electric blue to emerald to gold on dark obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12 최신 용량별 티어표',
+            headline: '8GB · 12GB · 16GB · 24GB 최고 로컬 AI!',
+            sub: 'OS 여유분 반영 — 튕김 없는 모델만 3초 정리',
+            accent: 'red',
+          },
+          subtitles: [
+            '내 PC 그래픽카드 용량에',
+            '딱 맞는 최신 무료 로컬 AI,',
+            '8GB부터 24GB 이상까지',
+            '2026년 12월 기준 딱 1개씩 뽑았습니다!',
+          ],
+          narration: '내 PC 그래픽카드 용량에 딱 맞는 최신 무료 로컬 AI, 8기가부터 24기가 이상까지 2026년 12월 기준 1개씩만 딱 뽑아드립니다!',
+        },
+        {
+          phase: '8GB · 12GB 구간',
+          centerCaption: '8GB: Qwen 3.5 9B / 12GB: Gemma 4 12B!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['8GB', 'Qwen', '12GB', 'Gemma4'],
+          nb3Prompt:
+            'Vertical 9:16 3D studio render: two sleek glowing cyan and emerald neural cubes orbiting compact twin-fan graphics cards over dark glass, high contrast studio lighting, clean top and bottom space, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '8GB(실가용 7GB) & 12GB(실가용 11GB)',
+            headline: '8GB: Qwen 3.5 9B · 12GB: Gemma 4 12B!',
+            sub: '한국어 문서 특화는 LG EXAONE 3.5 7.8B 추천',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '8GB GPU는 Qwen 3.5 9B가 압도적 1위!',
+            '12GB GPU는 이미지·음성까지 되는',
+            'Gemma 4 12B나 DeepSeek R1 14B가',
+            '가장 스마트하고 빠릅니다!',
+          ],
+          narration: '8기가는 Qwen 3.5 9B가 압도적 1위, 12기가는 멀티모달 Gemma 4 12B와 DeepSeek R1 14B가 가장 스마트합니다.',
+        },
+        {
+          phase: '16GB · 24GB~32GB 구간',
+          centerCaption: '16GB: Gemma 4 26B / 24GB+: Qwen4 35B!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['16GB', '26B', '24GB', 'Qwen4', '35B'],
+          nb3Prompt:
+            'Vertical 9:16 3D hero render: a massive radiant emerald-and-gold sparse MoE crystal core powering ultra-fast neural pathways over a flagship RTX 5090/4090 dark workstation, clean top and bottom negative space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '16GB(RTX 5080) & 24~32GB(RTX 4090·5090)',
+            headline: '16GB: Gemma 4 26B · 24GB+: Qwen4 35B!',
+            sub: '32GB는 EXAONE 4.5 33B · LTX-2.5 로컬 영상까지!',
+            accent: 'blue',
+          },
+          subtitles: [
+            '16GB는 가벼운 MoE Gemma 4 26B!',
+            '24~32GB는 100만 컨텍스트 Qwen4 35B와',
+            '국산 EXAONE 4.5 33B, LTX-2.5 영상까지',
+            '클라우드급 성능을 무료로 돌립니다!',
+          ],
+          narration: '16기가는 Gemma 4 26B, 24에서 32기가는 100만 컨텍스트 Qwen4 35B와 국산 EXAONE 4.5 33B로 클라우드급 성능을 무료로 씁니다!',
+        },
+        {
+          phase: '내 PC 3초 자동 매칭',
+          centerCaption: '내 VRAM 몇 GB? 댓글 & 3초 진단!',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['3초', '무료', '댓글', '프로필'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing electric-blue diagnostic shield hovering above dark obsidian glass with emerald light beams, clean top and bottom space, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '서버 전송 0% · 내 GPU 자동 매칭',
+            headline: '내 PC VRAM별 전체 순위 3초 확인!',
+            sub: '프로필·관련영상 클릭 · 내 PC 용량 댓글!',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '내 PC VRAM에 딱 맞는 모델과',
+            '사기 없는 공식 설치 링크는',
+            '프로필·관련영상에서 3초 무료 확인!',
+            '지금 쓰고 계신 PC VRAM은 몇 GB인가요?',
+          ],
+          narration: '내 PC 용량에 딱 맞는 모델과 공식 설치 링크는 프로필과 관련 영상에서 3초 만에 확인하세요! 지금 쓰시는 PC는 몇 기가인가요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'capacity-vram-8gb-12gb-16gb-24gb-tier-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Best Local LLM by VRAM Tier (Global EN)',
+    durationSec: 34,
+    title: 'Best Local LLM for 8GB, 12GB, 16GB & 24GB VRAM (2026 Tier List)',
+    targetUrl,
+    hashtags: ['#LocalLLM', '#LocalAI', '#VRAM', '#Qwen4', '#Gemma4'],
+    pinnedCommentText: `Full VRAM-tier Local LLM rankings + 3s browser GPU scan 👉 Profile link or Related Video (${SITE_DOMAIN})! How much VRAM does your rig have?`,
+    beats: [
+      {
+        phase: '2026 VRAM TIER LIST',
+        centerCaption: 'Best Local LLM for Your VRAM!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['8GB', '12GB', '16GB', '24GB'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: four glowing translucent glass VRAM tier monoliths rising from electric blue to emerald to gold on dark obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'DEC 2026 LOCAL LLM TIER LIST',
+          headline: 'Best Local AI for 8GB, 12GB, 16GB & 24GB!',
+          sub: 'OS Safe Margin Verified — Zero OOM Crashes',
+          accent: 'red',
+        },
+        narration: 'Stop downloading local AI models that crash your GPU! Here is the #1 open-weight model for 8, 12, 16, and 24GB VRAM right now!',
+      },
+      {
+        phase: '8GB & 12GB PICKS',
+        centerCaption: '8GB: Qwen 3.5 9B · 12GB: Gemma 4 12B',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['8GB', 'Qwen', '12GB', 'Gemma4'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: glowing cyan and emerald neural cubes orbiting compact twin-fan graphics cards over dark obsidian glass, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '8GB (7GB SAFE) & 12GB (11GB SAFE)',
+          headline: '8GB: Qwen 3.5 9B · 12GB: Gemma 4 12B!',
+          sub: 'Plus DeepSeek R1 14B on 12GB GPUs & 24GB Macs',
+          accent: 'emerald',
+        },
+        narration: 'On 8GB, Qwen 3.5 9B dominates with linear attention. On 12GB, grab multimodal Gemma 4 12B or DeepSeek R1 14B for offline reasoning.',
+      },
+      {
+        phase: '16GB & 24GB–32GB PICKS',
+        centerCaption: '16GB: Gemma 4 26B · 24GB+: Qwen4-35B!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['16GB', '26B', '24GB', 'Qwen4'],
+        nb3Prompt:
+          'Vertical 9:16 3D hero render: radiant emerald-gold sparse MoE crystal core powering ultra-fast neural pathways over a dark flagship GPU rig, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '16GB (RTX 5080) & 24–32GB (4090 / 5090)',
+          headline: '16GB: Gemma 4 26B · 24GB+: Qwen4-35B-A3B!',
+          sub: '1M-token context · only 3B active params = blazing speed',
+          accent: 'blue',
+        },
+        narration: 'On 16GB, Gemma 4 26B MoE flies cleanly. On 24 to 32GB, Qwen4 35B gives you a one-million context window at blazing speed!',
+      },
+      {
+        phase: '3-SECOND GPU SCAN',
+        centerCaption: 'Scan Your VRAM Free!',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['Scan', 'VRAM', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D render: glowing electric-blue diagnostic shield floating over dark obsidian glass with emerald light beams, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: '100% BROWSER LOCAL · ZERO UPLOADS',
+          headline: 'Auto-Match Models to Your Exact GPU in 3s!',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Auto-match all 44 models to your exact GPU or Mac in 3 seconds via our profile link below! How much VRAM are you running?',
+      },
+    ],
+  };
+}
+
 function buildStarterViralPack() {
   // V6 Data-Driven Priority Order (based on live @AISpecLab channel performance):
   // #1 Proven Winner (1,245 views / 37s): Concrete consumer device 3-second fact-checks & head-to-head GPU/Mac battles!
@@ -2030,11 +3170,26 @@ function buildStarterViralPack() {
 
   const scripts = [];
 
-  // 1. Flagship Breaking Update + Search-Intent Head-to-Head Battles & Top Consumer Device Series (KO first for auto-pilot!)
+  // 1. Flagship Breaking Update + Mac/VRAM Capacity Battles (KO + Global EN interleaved for bilingual rotation!)
   scripts.push(buildGeminiCarbonHeliumShort('ko'));
+  scripts.push(buildGeminiCarbonHeliumShort('en'));
+  scripts.push(buildMacMiniCapacityTiersShort('ko'));
+  scripts.push(buildMacMiniCapacityTiersShort('en'));
+  scripts.push(buildMacBookAir16vs24Short('ko'));
+  scripts.push(buildMacBookAir16vs24Short('en'));
   scripts.push(buildRtx5090vs5080Short('ko'));
-  if (priorityDevices[0]) scripts.push(buildDeviceCheckShort(priorityDevices[0], 'ko')); // Mac mini M4 24GB
+  scripts.push(buildRtx5090vs5080Short('en'));
+  scripts.push(buildMacBookProTiersShort('ko'));
+  scripts.push(buildMacBookProTiersShort('en'));
+  scripts.push(buildMacMiniVsRtx4060Short('ko'));
+  scripts.push(buildMacMiniVsRtx4060Short('en'));
+  scripts.push(buildVramTierListShort('ko'));
+  scripts.push(buildVramTierListShort('en'));
   scripts.push(buildMacStudioVsDgxSparkShort('ko'));
+  scripts.push(buildMacStudioVsDgxSparkShort('en'));
+  scripts.push(buildMacStudioM5vsM3UltraShort('ko'));
+  scripts.push(buildMacStudioM5vsM3UltraShort('en'));
+  if (priorityDevices[0]) scripts.push(buildDeviceCheckShort(priorityDevices[0], 'ko')); // Mac mini M4 24GB
   if (priorityDevices[1]) scripts.push(buildDeviceCheckShort(priorityDevices[1], 'ko')); // RTX 4060 8GB
 
   // 2. Fresh V6 Crisp Daily News Issues (34s single-story format, skip generic empty fallback titles)
@@ -2046,12 +3201,12 @@ function buildStarterViralPack() {
     if (dyn) scripts.push(dyn);
   }
 
-  // 3. Remaining High-Demand Consumer Device 3-Second Fact-Check Series (KO)
+  // 3. Remaining High-Demand Consumer Device 3-Second Fact-Check Series (KO + EN)
   for (const dev of priorityDevices.slice(2)) {
     scripts.push(buildDeviceCheckShort(dev, 'ko'));
   }
 
-  // 4. Core Evergreen Guides & Rankings (KO + EN) + English Flagship Battles/Devices
+  // 4. Core Evergreen Guides & Rankings (KO + EN) + English Device Series
   const news10Ko = buildDailyNewsDec10Short('ko');
   if (news10Ko) scripts.push(news10Ko);
   const newsKo = buildDailyNewsDec09Short('ko');
@@ -2063,10 +3218,7 @@ function buildStarterViralPack() {
     scripts.push(buildAntiScamShort(lang));
     scripts.push(buildKoreanLocalAiTop3Short(lang));
   }
-  scripts.push(buildGeminiCarbonHeliumShort('en'));
-  scripts.push(buildRtx5090vs5080Short('en'));
-  scripts.push(buildMacStudioVsDgxSparkShort('en'));
-  for (const dev of priorityDevices.slice(0, 4)) {
+  for (const dev of priorityDevices.slice(0, 5)) {
     scripts.push(buildDeviceCheckShort(dev, 'en'));
   }
 
