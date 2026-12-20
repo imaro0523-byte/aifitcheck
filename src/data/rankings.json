@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-17",
+  "lastSynced": "2026-12-20",
   "methodologyNote": {
     "en": "December 2026 global rankings across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR. Live Hugging Face downloads, OpenRouter frontier model contexts/releases, and official URLs are auto-synced every Monday via GitHub Actions.",
     "ko": "2026년 12월 기준 개인 PC 사양 제한 없이 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 순위입니다. Artificial Analysis(Intelligence · Image · Video · Speech Arena), LMArena, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR을 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 공식 API와 출처 링크를 자동 동기화합니다.",
@@ -164,32 +164,63 @@
       "rank": 3,
       "combinedRank": 3,
       "id": "cloud-chat-gemini-4",
-      "name": "Google Gemini 4 (Carbon / Neon)",
+      "name": "Google Gemini 4 Carbon / Neon",
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "Artificial Analysis Top 3 (62) · 1M Native Multimodal",
-      "scoreDisplay": "AA Index 62 · 1M Native Multimodal",
+      "primaryBenchmark": "Artificial Analysis Top 3 (59–62) · 1M Unified Context",
+      "scoreDisplay": "AA 59–62 · Carbon (Pro Antigravity / Ultra)",
       "highlight": {
-        "en": "Stays in the global Top 3 (AA Index ~62) with native 1M-token audio, video, PDF, and codebase processing plus industry-leading speed and generous free/Pro value.",
-        "ko": "Artificial Analysis 상위 3강(~62점)! 100만 토큰 네이티브 영상·음성·PDF 멀티모달 처리와 압도적인 응답 속도, 무료·Google AI Pro 가성비가 강점입니다.",
-        "ja": "AA上位トップ3（約62）。100万トークンのネイティブ動画・音声・PDF解析と高速応答が強み。",
-        "es": "Top 3 global (~62) con procesamiento nativo multimodal de 1M de tokens y respuesta veloz."
+        "en": "Gemini 4 Carbon (AA Index 59, long-decode & defensive cybersecurity) and Neon keep Google in the global Top 3 with a 1M unified context window. Carbon is now accessible to Google AI Pro subscribers in agentic dev tools (Google Antigravity) as well as Ultra & API.",
+        "ko": "Gemini 4 Carbon(AA 지수 59 · 장기 디코드·사이버보안 특화)과 Neon 라인업이 100만 통합 컨텍스트로 글로벌 3강을 지킵니다. Carbon은 Google AI Ultra·API뿐 아니라 Google AI Pro 구독자의 에이전트 개발 환경(Google Antigravity 등)까지 확대 제공됩니다.",
+        "ja": "Gemini 4 Carbon（AA 59・長文デコード・サイバー防御特化）とNeonが100万トークンで世界トップ3を維持。Google AI Proの開発環境（Antigravity等）やUltra／APIで利用可能。",
+        "es": "Gemini 4 Carbon (AA 59, decodificación larga y ciberseguridad) y Neon mantienen a Google en el Top 3 global con 1M de contexto; Carbon ya llega a Google AI Pro en entornos agénticos (Antigravity) y Ultra/API."
       },
       "bestFor": {
-        "en": "1M-token multimedia, fast chat & Google ecosystem",
-        "ko": "100만 토큰 PDF·영상 분석, 빠른 대화, 구글 생태계 연동",
-        "ja": "100万トークン資料・動画解析と高速チャット",
-        "es": "Contexto de 1M multimodal y conversación rápida"
+        "en": "1M-token deep reasoning, multi-file engineering & defensive security",
+        "ko": "100만 토큰 심층 추론, 대규모 코드·보안 분석, 구글 생태계 연동",
+        "ja": "100万トークン深層推論・大規模開発・セキュリティ監査",
+        "es": "Razonamiento profundo 1M, ingeniería multi-archivo y seguridad"
       },
-      "minVramOrPrice": "Free Tier / Google AI Pro · API",
-      "licenseOrAccess": "Cloud Web · API",
+      "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
+      "licenseOrAccess": "Cloud Web · IDE · API",
       "officialUrl": "https://gemini.google.com",
-      "openRouterId": "google/gemini-4-neon",
-      "lastVerified": "2026-12-17",
+      "openRouterId": "google/gemini-4-carbon",
+      "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-20"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "cloud-chat-gemini-helium",
+      "name": "Google Gemini Helium (Dec 18 · 5-Level Thinking)",
+      "provider": "Google DeepMind",
+      "track": "cloud",
+      "category": "chat",
+      "primaryBenchmark": "AA Index v5.1 up to 55.0 (xhigh) · 40% Fewer Output Tokens",
+      "scoreDisplay": "AA 50–55 · 2x Faster · $1.50/$7.50",
+      "highlight": {
+        "en": "Launched Dec 18, 2026 as the successor to Gemini Hydrogen: packs a 1M context window and 5 thinking levels (minimal → xhigh), cutting output tokens by 40%+ and running up to 2x faster while reaching AA v5.1 ~55.0 at $1.50/$7.50 per 1M tokens (Free tier & Pro included).",
+        "ko": "2026년 12월 18일 전격 출시된 Gemini Hydrogen 후속 신작! 100만 컨텍스트와 5단계 추론(minimal~xhigh)을 지원하며, 출력 토큰을 40% 이상 절감하고 최대 2배 빠른 속도로 AA v5.1 최대 55.0점을 기록했습니다(무료 티어·Google AI Pro·API $1.50/$7.50).",
+        "ja": "2026年12月18日公開のHydrogen後継モデル。100万コンテキスト＋5段階推論（minimal〜xhigh）で出力トークンを40%以上削減・最大2倍高速化（無料枠・AI Pro・API $1.50/$7.50）。",
+        "es": "Lanzado el 18 dic. 2026 como sucesor de Hydrogen: 1M de contexto, 5 niveles de razonamiento (minimal a xhigh), 40% menos tokens y 2x más rápido ($1.50/$7.50 + capa gratuita y Pro)."
+      },
+      "bestFor": {
+        "en": "High-volume daily workflows, parallel subagents & best speed-to-cost",
+        "ko": "고속 일상 업무, 병렬 서브에이전트, 최고 속도 대비 가성비 API·무료 티어",
+        "ja": "高速な日常業務・並列サブエージェント・高コスパAPI",
+        "es": "Flujos diarios rápidos, subagentes paralelos y mejor relación velocidad/precio"
+      },
+      "minVramOrPrice": "Free Tier / Google AI Pro · $1.50/$7.50 API",
+      "licenseOrAccess": "Cloud Web · AI Studio · API",
+      "officialUrl": "https://aistudio.google.com",
+      "openRouterId": "google/gemini-helium",
+      "lastVerified": "2026-12-20",
+      "liveMetrics": {
+        "contextLength": 1048576,
+        "lastApiCheck": "2026-12-20"
       }
     },
     {
@@ -370,28 +401,28 @@
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "LMArena Hard Prompts & 1M Context",
-      "scoreDisplay": "AA ~60–62 · 1M Cross-Doc Logic",
+      "primaryBenchmark": "AA Index 59 (HLE-Diamond · Terminal-Bench-Science) & 1M Context",
+      "scoreDisplay": "AA 59 (Carbon High) · 1M Long Decode",
       "highlight": {
-        "en": "Combines high-effort thinking with 1M-token native multimodal inputs to reason across entire repositories, video lectures, or dozens of research papers at once.",
-        "ko": "고강도 추론(High)과 100만 토큰 멀티모달을 결합해 논문 수십 편, 영상 강의, 거대 코드 전체를 한 번에 교차 추론합니다.",
-        "ja": "高強度推論と100万トークンマルチモーダルを組み合わせ、複数論文や動画全体を横断推論。",
-        "es": "Une razonamiento profundo con 1M de tokens multimodales para cruzar libros, videos y repositorios."
+        "en": "Gemini 4 Carbon (AA Index 59) leads HLE-Diamond, AA-Omniscience, and defensive security verification with adjustable LOW/MEDIUM/HIGH thinking and 1M unified context—expanded to Google AI Pro in Antigravity alongside Ultra/API.",
+        "ko": "Gemini 4 Carbon(AA 59점)은 HLE-Diamond·AA-Omniscience·보안 취약점 검증 최상위권 모델로, 100만 통합 컨텍스트와 장기 디코드(Long Decode) 추론을 지원하며 Google AI Pro(Antigravity) 및 Ultra·API에서 활용할 수 있습니다.",
+        "ja": "Gemini 4 Carbon（AA 59）はHLE-Diamondやセキュリティ検証で最上位。100万統合コンテキストと調整可能思考レベルを備え、AI Pro（Antigravity）やUltra・APIで提供。",
+        "es": "Gemini 4 Carbon (AA 59) lidera HLE-Diamond y verificación de seguridad con pensamiento ajustable y 1M de contexto unificado, ya disponible en Google AI Pro (Antigravity), Ultra y API."
       },
       "bestFor": {
-        "en": "Cross-document synthesis & multimodal reasoning",
-        "ko": "대규모 자료 교차 추론, 논문·영상 통합 분석",
-        "ja": "大量資料の横断推論・論文／動画の統合分析",
-        "es": "Síntesis entre muchos documentos y razonamiento multimodal"
+        "en": "Scientific discovery, security audits & 1M cross-document reasoning",
+        "ko": "과학·논문 심층 연구, 보안 취약점 검증, 100만 토큰 교차 추론",
+        "ja": "科学研究・セキュリティ監査・100万トークン横断推論",
+        "es": "Investigación científica, auditoría de seguridad y razonamiento 1M"
       },
-      "minVramOrPrice": "Free Tier / Google AI Pro · API",
-      "licenseOrAccess": "Cloud Web · API",
+      "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
+      "licenseOrAccess": "Cloud Web · IDE · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-carbon",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-20"
       }
     },
     {
@@ -566,32 +597,63 @@
       "rank": 3,
       "combinedRank": 3,
       "id": "cloud-coding-gemini-4",
-      "name": "Google Gemini 4 Neon / Carbon",
+      "name": "Google Gemini 4 Carbon / Neon",
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "Long-Repo SWE & WebDev Arena",
-      "scoreDisplay": "1M Full-Repo Comprehension",
+      "primaryBenchmark": "AA Coding Agent Top Tier · Long Decode & Defensive Security",
+      "scoreDisplay": "1M Full-Repo · Carbon (Pro Antigravity)",
       "highlight": {
-        "en": "Excels in full-repository comprehension (1M native context) and rapid frontend/full-stack generation with low latency.",
-        "ko": "100만 토큰 컨텍스트로 거대한 코드 저장소 전체를 한 번에 이해하며 프론트엔드·풀스택 구현 속도와 품질이 뛰어납니다.",
-        "ja": "100万トークンでリポジトリ丸ごとの理解と高速なフロントエンド・フルスタック実装に強み。",
-        "es": "Sobresale en comprensión de repositorios completos (1M ctx) y generación rápida de UI."
+        "en": "Gemini 4 Carbon brings long-decode multi-file refactoring, defensive vulnerability patching, and 1M full-repository context—now unlocked inside Google Antigravity for Google AI Pro subscribers alongside Ultra & Vertex AI.",
+        "ko": "Gemini 4 Carbon은 100만 토큰 저장소 전체 이해, 장기 디코드 다중 파일 리팩토링, 보안 패치 검증에 특화되었으며 Google AI Pro 구독자도 Antigravity 등 에이전트 개발 환경에서 활용할 수 있습니다.",
+        "ja": "Gemini 4 Carbonは100万トークン全体理解と長文リファクタリング・脆弱性修正に強く、Google AI ProのAntigravity環境やUltra／APIで利用可能。",
+        "es": "Gemini 4 Carbon destaca en refactorización multi-archivo, parches de seguridad y contexto 1M, ya desbloqueado para Google AI Pro en Antigravity además de Ultra/API."
       },
       "bestFor": {
-        "en": "Whole-repo audits, UI builds & fast coding iteration",
-        "ko": "대규모 저장소 전체 분석, UI 구현, 빠른 개발 반복",
-        "ja": "大規模リポジトリ監査・UI実装・高速反復開発",
-        "es": "Auditoría de repositorios completos y creación de interfaces"
+        "en": "Whole-repo audits, multi-file refactoring & security patching",
+        "ko": "대규모 저장소 리팩토링, 보안 취약점 패치, 에이전트 코딩",
+        "ja": "大規模リポジトリ改修・セキュリティパッチ・自律開発",
+        "es": "Refactorización de repositorios completos y parches de seguridad"
       },
-      "minVramOrPrice": "Free Tier / Google AI Pro · API",
-      "licenseOrAccess": "Cloud Web · API",
+      "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
+      "licenseOrAccess": "Cloud Web · IDE · API",
       "officialUrl": "https://gemini.google.com",
-      "openRouterId": "google/gemini-4-neon",
-      "lastVerified": "2026-12-17",
+      "openRouterId": "google/gemini-4-carbon",
+      "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-20"
+      }
+    },
+    {
+      "rank": 4,
+      "id": "cloud-coding-gemini-helium",
+      "name": "Google Gemini Helium (Dec 18 · Fast Agent)",
+      "provider": "Google DeepMind",
+      "track": "cloud",
+      "category": "coding",
+      "primaryBenchmark": "SWE-sweep 18.9% (xhigh) · 2x Faster Coding Turns",
+      "scoreDisplay": "SWE-sweep 18.9% · 40% Fewer Tokens · $1.50/$7.50",
+      "highlight": {
+        "en": "Launched Dec 18, 2026: engineered specifically for rapid coding agents and parallel subagents—boosting SWE-sweep bug discovery/fixing from 13.5% (Hydrogen) to 18.9% at xhigh while running up to 2x faster with 20–30% lower live cost.",
+        "ko": "2026년 12월 18일 출시된 고속 코딩 에이전트 특화 모델! SWE-sweep 버그 탐지·수정률을 기존 Hydrogen(13.5%) 대비 18.9%(xhigh)로 끌어올리면서 코딩 턴 속도는 최대 2배, 실운영 비용은 20~30% 절감했습니다.",
+        "ja": "2026年12月18日登場の高速コーディングエージェント特化モデル。SWE-sweep 18.9%（xhigh）・最大2倍速・運用コスト20〜30%削減を実現。",
+        "es": "Lanzado el 18 dic. 2026 para agentes de código rápidos: sube SWE-sweep a 18.9% (xhigh) con turnos 2x más rápidos y 20–30% menos coste."
+      },
+      "bestFor": {
+        "en": "Parallel coding subagents, rapid iteration & low-cost CI workflows",
+        "ko": "병렬 코딩 서브에이전트, 고속 반복 개발, 저비용 자동화 파이프라인",
+        "ja": "並列サブエージェント開発・高速反復・低コストCI",
+        "es": "Subagentes de código paralelos e iteración rápida de bajo coste"
+      },
+      "minVramOrPrice": "Free Tier / Google AI Pro · $1.50/$7.50 API",
+      "licenseOrAccess": "Cloud Web · Antigravity · API",
+      "officialUrl": "https://aistudio.google.com",
+      "openRouterId": "google/gemini-helium",
+      "lastVerified": "2026-12-20",
+      "liveMetrics": {
+        "contextLength": 1048576,
+        "lastApiCheck": "2026-12-20"
       }
     },
     {

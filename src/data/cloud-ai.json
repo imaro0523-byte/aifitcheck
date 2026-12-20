@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-17",
+  "lastSynced": "2026-12-20",
   "services": [
     {
       "id": "chatgpt",
@@ -173,17 +173,17 @@
       ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
-        "en": "Free access to fast Gemini 3 Flash / Gemini 4 multimodal chat with native Google Search grounding, huge context (PDF/YouTube/images) — strongest free live-search all-rounder in 2026 (closest offline local alternative: Google Gemma 4 12B / 26B-A4B).",
-        "ko": "빠른 Gemini 3 Flash·Gemini 4 무료 제공! 구글 실시간 검색 기본 연동 + 대용량 PDF·유튜브·이미지 멀티모달 분석 최강 메인 도구 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
-        "ja": "高速なGemini 3 Flash・Gemini 4を無料提供。Google検索ネイティブ連携・大容量PDF/YouTube/画像解析に対応（ローカル代替：Gemma 4 12B / 26B-A4B）。",
-        "es": "Acceso gratuito a Gemini 3 Flash / Gemini 4 con búsqueda de Google nativa y enorme contexto multimodal (alternativa local offline: Google Gemma 4 12B / 26B-A4B)."
+        "en": "Free access to brand-new Gemini Helium (Dec 18, 2026 · 1M context, 5 thinking levels, 2x faster) & Gemini 3 Flash with native Google Search grounding — strongest free live-search all-rounder (closest offline local alternative: Google Gemma 4 12B / 26B-A4B).",
+        "ko": "12/18 신작 Gemini Helium(100만 컨텍스트·5단계 추론·최대 2배 고속)과 Gemini 3 Flash 무료 제공! 구글 실시간 검색 기본 연동 최강 메인 도구 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
+        "ja": "12/18登場のGemini Helium（100万コンテキスト・5段階推論・2倍高速）とGemini 3 Flashを無料提供。Google検索連携の主力ツール（ローカル代替：Gemma 4 12B / 26B-A4B）。",
+        "es": "Acceso gratuito al nuevo Gemini Helium (18 dic. 2026 · 1M ctx, 5 niveles de razonamiento) y Gemini 3 Flash con búsqueda nativa de Google (alternativa local offline: Gemma 4 12B / 26B-A4B)."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "Google AI Pro ($19.99/mo): Frontier Gemini 4, 2TB cloud storage, Gemini Notebook cloud compute, Google Flow (1,000 credits) & Vids.",
-        "ko": "Google AI Pro (월 $19.99 / ₩29,000): 최상위 제미나이 4 + 구글 드라이브 2TB + Gemini Notebook 고급 기능 + Google Flow(월 1,000 크레딧)·Vids.",
-        "ja": "Google AI Pro（月額$19.99相当）：最上位Gemini 4＋2TBクラウド容量＋Gemini Notebook拡張＋Google Flow/Vids。",
-        "es": "Google AI Pro ($19.99/mes): Gemini 4 avanzado + 2TB en la nube + funciones avanzadas de Gemini Notebook + Google Flow y Vids."
+        "en": "Google AI Pro ($19.99/mo): Gemini Helium (xhigh) + Gemini 4 Neon in app, Gemini 4 Carbon unlocked in agentic dev tools (Google Antigravity), 2TB cloud storage, Gemini Notebook & Google Flow (1,000 credits).",
+        "ko": "Google AI Pro (월 $19.99 / ₩29,000): 앱 내 Gemini Helium(xhigh)·Gemini 4 Neon + 에이전트 개발 환경(Google Antigravity) 내 최상위 Gemini 4 Carbon 지원 확대 + 드라이브 2TB + Gemini Notebook + Google Flow(1,000 크레딧).",
+        "ja": "Google AI Pro（月額$19.99相当）：Gemini Helium（xhigh）・Gemini 4 Neonに加え、Antigravity等の開発環境で最上位Gemini 4 Carbonも利用可能＋2TB容量＋Gemini Notebook＋Google Flow。",
+        "es": "Google AI Pro ($19.99/mes): Gemini Helium (xhigh) y Gemini 4 Neon + acceso a Gemini 4 Carbon en entornos agénticos (Antigravity) + 2TB + Gemini Notebook + Google Flow."
       },
       "bestFor": {
         "en": [
@@ -242,7 +242,7 @@
         },
         "privacyUrl": "https://support.google.com/gemini/answer/13594961"
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-20"
     },
     {
       "id": "perplexity",

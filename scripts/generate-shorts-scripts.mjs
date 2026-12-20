@@ -1818,6 +1818,196 @@ function buildDynamicNewsShortFromIssue(issue) {
   };
 }
 
+function buildGeminiCarbonHeliumShort(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/rankings/`;
+  if (lang === 'ko') {
+    return {
+      id: 'news-2026-12-20-gemini-carbon-helium-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 신작 모델 3초 팩트체크 (제미나이 카본 & 헬륨)',
+      durationSec: 34,
+      title: '구글 제미나이 헬륨 기습 출시! Pro도 카본 쓴다? 3초 팩트체크',
+      targetUrl,
+      hashtags: ['#제미나이헬륨', '#제미나이카본', '#GoogleAIPro', '#AI뉴스', '#로컬AI'],
+      pinnedCommentText: `Gemini 4 Carbon · Gemini Helium 최신 랭킹 & Google AI Pro 비교 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분은 제미나이 헬륨 vs 카본 써보셨나요?`,
+      beats: [
+        {
+          phase: '2026.12 구글 AI 속보',
+          centerCaption: '제미나이 헬륨 출시 · 카본 확대!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['헬륨', '카본', 'Pro', '3초'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: two luminous futuristic crystalline spheres — a sleek dark-diamond Carbon core and a blazing weightless cyan-blue Helium orb — orbiting above dark obsidian glass with neon light trails, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12.18 구글 기습 업데이트',
+            headline: '제미나이 헬륨 출시 + Pro 카본 개방?',
+            sub: '구글 AI 라인업 3초 만에 팩트체크!',
+            accent: 'red',
+          },
+          subtitles: [
+            '구글이 제미나이 헬륨을 기습 출시하고',
+            'Pro 유저도 카본을 쓸 수 있게 됐다?',
+            '진짜 어떻게 바뀌었는지',
+            '딱 3초 만에 팩트체크했습니다!',
+          ],
+          narration: '구글이 제미나이 헬륨을 기습 출시하고 Google AI Pro도 카본을 쓸 수 있게 됐다고요? 딱 3초 만에 팩트체크했습니다!',
+        },
+        {
+          phase: '신작 제미나이 헬륨',
+          centerCaption: '토큰 40% 절감 · 최대 2배 고속!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['헬륨', '40%', '2배', '55점', '무료'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: a blazing fast radiant cyan crystal prism firing 5 ascending translucent energy rings through a dark obsidian chamber at lightning speed, clean negative space top and bottom, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '12/18 신작 Gemini Helium (Hydrogen 후속)',
+            headline: '출력 토큰 40% 절감 · 최대 2배 고속!',
+            sub: '100만 컨텍스트 · 5단계 추론 · AA 55점 · 무료 티어',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '12월 18일 공개된 제미나이 헬륨은',
+            '100만 컨텍스트에 5단계 추론 지원!',
+            '출력 토큰은 40% 줄이고 속도는 2배,',
+            '무료와 AI Pro 모두 바로 쓸 수 있습니다.',
+          ],
+          narration: '12월 18일 출시된 Gemini Helium은 100만 컨텍스트와 5단계 추론을 지원하며, 토큰은 40% 아끼고 속도는 2배 빨라졌습니다. 무료와 Pro 모두 지원합니다!',
+        },
+        {
+          phase: '제미나이 4 카본 Pro 개방',
+          centerCaption: '카본(AA 59점) 에이전트 개방!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['카본', '59점', 'Pro', 'Ultra'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D isometric tech render: a dense glowing obsidian-emerald carbon diamond core unlocking holographic golden multi-file code shields inside a sleek developer studio, dark background, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '최상위 Gemini 4 Carbon (AA 지수 59)',
+            headline: 'Pro 유저도 Antigravity에서 카본 사용!',
+            sub: '초대형 코딩·보안 패치 특화 · 앱 기본은 헬륨·네온',
+            accent: 'blue',
+          },
+          subtitles: [
+            '최상위 제미나이 4 카본은 원래 Ultra 전용이었지만,',
+            'Google AI Pro도 안티그래비티 등',
+            '에이전트 개발 도구에서 개방됐습니다!',
+            '일반 앱 기본 모델은 헬륨·네온입니다.',
+          ],
+          narration: '원래 Ultra 전용이던 최상위 Gemini 4 Carbon도 Google AI Pro의 Antigravity 같은 에이전트 개발 환경으로 확대 개방됐습니다!',
+        },
+        {
+          phase: '최신 랭킹 & 무료 확인',
+          centerCaption: '최신 AI 순위 · 3초 PC 진단',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['순위', '무료', '프로필', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing emerald-blue podium prism hovering over dark obsidian glass with crisp light beams, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12.20 최신 반영 완료',
+            headline: '카본·헬륨·GPT-6.3 전체 순위 비교!',
+            sub: '프로필·관련영상 클릭 · 써보신 소감 댓글!',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '클로드 페이블·GPT-6.3·카본·헬륨',
+            '최신 통합 순위와 내 PC 로컬 AI 진단은',
+            '프로필·관련영상에서 무료 확인하세요!',
+            '헬륨과 카본, 여러분 체감은 어떠셨나요?',
+          ],
+          narration: '클로드 페이블, GPT-6.3, 카본, 헬륨 최신 순위와 내 PC 무료 진단은 프로필과 아래 관련 영상에서 바로 확인하세요! 여러분 체감은 어떠셨나요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'news-2026-12-20-gemini-carbon-helium-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Breaking Model 3s Fact-Check',
+    durationSec: 33,
+    title: 'Google Gemini Helium Just Dropped + Carbon on AI Pro? 3s Fact-Check',
+    targetUrl,
+    hashtags: ['#GeminiHelium', '#GeminiCarbon', '#GoogleAIPro', '#AINews', '#LocalAI'],
+    pinnedCommentText: `Updated Dec 2026 rankings (Gemini 4 Carbon, Gemini Helium, GPT-6.3, Claude Fable) 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'GOOGLE AI BREAKING',
+        centerCaption: 'Gemini Helium + Carbon on Pro!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['Helium', 'Carbon', 'Pro'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a dark glowing diamond Carbon core orbiting a bright cyan Helium energy orb over obsidian glass, clean top and bottom negative space, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'DEC 18 GOOGLE AI UPDATE',
+          headline: 'Gemini Helium Launched + Carbon on AI Pro?',
+          sub: '3-Second Fact-Check on Specs & Pricing',
+          accent: 'red',
+        },
+        narration: 'Google just dropped Gemini Helium—and Google AI Pro users are seeing Gemini Carbon too? Let us fact-check in 3 seconds!',
+      },
+      {
+        phase: 'GEMINI HELIUM SPECS',
+        centerCaption: '40% Fewer Tokens · 2x Faster',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['40%', '2x', '55.0', 'Free'],
+        nb3Prompt:
+          'Vertical 9:16 3D studio render: a radiant cyan crystal prism firing 5 ascending energy rings at lightning speed on dark glass, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'DEC 18 RELEASE · 1M CONTEXT',
+          headline: '40% Fewer Output Tokens · Up to 2x Faster!',
+          sub: '5 Thinking Levels · AA 55.0 · Free Tier & $1.50/$7.50 API',
+          accent: 'emerald',
+        },
+        narration: 'Gemini Helium brings a one-million context window and five thinking levels—cutting output tokens 40 percent, running twice as fast, with a free tier included.',
+      },
+      {
+        phase: 'GEMINI 4 CARBON ACCESS',
+        centerCaption: 'Carbon (AA 59) on AI Pro Dev',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['Carbon', '59', 'Pro'],
+        nb3Prompt:
+          'Vertical 9:16 3D isometric render: an obsidian-emerald carbon diamond unlocking holographic code shields on a dark desk, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'GEMINI 4 CARBON · AA INDEX 59',
+          headline: 'Unlocked for AI Pro in Antigravity + Ultra/API!',
+          sub: 'Long-decode coding & security · App defaults to Helium/Neon',
+          accent: 'blue',
+        },
+        narration: 'Meanwhile flagship Gemini 4 Carbon—scoring 59 on Artificial Analysis—expanded into Google AI Pro agentic developer tools like Antigravity alongside Ultra.',
+      },
+      {
+        phase: 'FULL RANKING',
+        centerCaption: 'Compare All Models Free',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['Rankings', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render: a glowing emerald-blue podium prism over dark glass, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'UPDATED DEC 20, 2026',
+          headline: 'Full Local + Cloud Rankings & 3s PC Scan',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Compare Carbon, Helium, GPT-6.3, and local AI models via our profile link below! Have you tried Gemini Helium yet?',
+      },
+    ],
+  };
+}
+
 function buildStarterViralPack() {
   // V6 Data-Driven Priority Order (based on live @AISpecLab channel performance):
   // #1 Proven Winner (1,245 views / 37s): Concrete consumer device 3-second fact-checks & head-to-head GPU/Mac battles!
@@ -1840,7 +2030,8 @@ function buildStarterViralPack() {
 
   const scripts = [];
 
-  // 1. Flagship Search-Intent Head-to-Head Battles & Top Consumer Device Series (KO first for auto-pilot!)
+  // 1. Flagship Breaking Update + Search-Intent Head-to-Head Battles & Top Consumer Device Series (KO first for auto-pilot!)
+  scripts.push(buildGeminiCarbonHeliumShort('ko'));
   scripts.push(buildRtx5090vs5080Short('ko'));
   if (priorityDevices[0]) scripts.push(buildDeviceCheckShort(priorityDevices[0], 'ko')); // Mac mini M4 24GB
   scripts.push(buildMacStudioVsDgxSparkShort('ko'));
@@ -1872,6 +2063,7 @@ function buildStarterViralPack() {
     scripts.push(buildAntiScamShort(lang));
     scripts.push(buildKoreanLocalAiTop3Short(lang));
   }
+  scripts.push(buildGeminiCarbonHeliumShort('en'));
   scripts.push(buildRtx5090vs5080Short('en'));
   scripts.push(buildMacStudioVsDgxSparkShort('en'));
   for (const dev of priorityDevices.slice(0, 4)) {
