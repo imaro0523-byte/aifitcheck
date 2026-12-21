@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-20",
+  "lastSynced": "2026-12-21",
   "methodologyNote": {
     "en": "December 2026 global rankings across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR. Live Hugging Face downloads, OpenRouter frontier model contexts/releases, and official URLs are auto-synced every Monday via GitHub Actions.",
     "ko": "2026년 12월 기준 개인 PC 사양 제한 없이 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 순위입니다. Artificial Analysis(Intelligence · Image · Video · Speech Arena), LMArena, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR을 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 공식 API와 출처 링크를 자동 동기화합니다.",
@@ -122,10 +122,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -154,10 +154,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "openRouterId": "openai/gpt-6.3-astra",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1050000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -189,7 +189,7 @@
       "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-20"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -217,10 +217,10 @@
       "licenseOrAccess": "Cloud Web · AI Studio · API",
       "officialUrl": "https://aistudio.google.com",
       "openRouterId": "google/gemini-helium",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-20"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -250,11 +250,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 171146,
-        "hfLikes": 2331,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 187819,
+        "hfLikes": 2484,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -286,11 +286,11 @@
       "localModelSlug": "deepseek-r1-distill-qwen-14b",
       "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 44508,
-        "hfLikes": 3421,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 134345,
+        "hfLikes": 4417,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -321,11 +321,11 @@
       "localModelSlug": "qwen-4-35b-a3b",
       "hfRepoId": "Qwen/Qwen4-35B-A3B",
       "openRouterId": "qwen/qwen4-35b-a3b",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 355962,
-        "hfLikes": 10282,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 455790,
+        "hfLikes": 10999,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -355,10 +355,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -387,10 +387,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "openRouterId": "openai/gpt-6.3-astra",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1050000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -422,7 +422,7 @@
       "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-20"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -452,11 +452,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 171146,
-        "hfLikes": 2331,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 187819,
+        "hfLikes": 2484,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -488,11 +488,11 @@
       "localModelSlug": "deepseek-r1-distill-qwen-14b",
       "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 44508,
-        "hfLikes": 3421,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 134345,
+        "hfLikes": 4417,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -522,11 +522,11 @@
       "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "localModelSlug": "qwen-3-8-27b",
       "hfRepoId": "Qwen/Qwen3.8-27B",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 3226837,
-        "hfLikes": 21602,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 3380983,
+        "hfLikes": 21614,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -555,10 +555,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -587,10 +587,10 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "openRouterId": "openai/gpt-6.3-astra",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1050000,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -622,7 +622,7 @@
       "lastVerified": "2026-12-20",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-20"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -650,10 +650,10 @@
       "licenseOrAccess": "Cloud Web · Antigravity · API",
       "officialUrl": "https://aistudio.google.com",
       "openRouterId": "google/gemini-helium",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 1048576,
-        "lastApiCheck": "2026-12-20"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -684,11 +684,11 @@
       "localModelSlug": "deepseek-coder-v2-lite",
       "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 44508,
-        "hfLikes": 3421,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 134345,
+        "hfLikes": 4417,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -719,11 +719,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 171146,
-        "hfLikes": 2331,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 187819,
+        "hfLikes": 2484,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -754,11 +754,11 @@
       "localModelSlug": "glm-5-3-flash",
       "hfRepoId": "zai-org/GLM-5.3-Flash",
       "openRouterId": "z-ai/glm-5.3-flash",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 4090457,
-        "hfLikes": 3331,
-        "lastApiCheck": "2026-12-17",
+        "hfDownloads": 3049492,
+        "hfLikes": 3340,
+        "lastApiCheck": "2026-12-21",
         "contextLength": 1048576
       }
     },
@@ -787,7 +787,7 @@
       "minVramOrPrice": "ChatGPT Plus / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 2,
@@ -814,7 +814,7 @@
       "minVramOrPrice": "Copilot / Azure API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://copilot.microsoft.com",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 1,
@@ -843,11 +843,11 @@
       "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
       "localModelSlug": "flux-1-dev",
       "hfRepoId": "black-forest-labs/flux-3-image-klein-comfy",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 956767,
-        "hfLikes": 5163,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 1026350,
+        "hfLikes": 5433,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -875,7 +875,7 @@
       "minVramOrPrice": "Free Credits / $10–$30 mo",
       "licenseOrAccess": "Cloud Web",
       "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 2,
@@ -904,11 +904,11 @@
       "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
       "localModelSlug": "flux-1-schnell",
       "hfRepoId": "Comfy-Org/Qwen-Image-2.1",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 9796041,
-        "hfLikes": 1391,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 10381314,
+        "hfLikes": 1407,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -937,11 +937,11 @@
       "officialUrl": "https://huggingface.co/black-forest-labs/FLUX.1-dev",
       "localModelSlug": "flux-1-dev",
       "hfRepoId": "black-forest-labs/FLUX.1-dev",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 292405,
-        "hfLikes": 16292,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 282053,
+        "hfLikes": 16328,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -969,7 +969,7 @@
       "minVramOrPrice": "Free Tier / $5+ mo",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://elevenlabs.io",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 1,
@@ -997,11 +997,11 @@
       "licenseOrAccess": "CC-BY-4.0 / NVIDIA Open",
       "officialUrl": "https://huggingface.co/nvidia/canary-1b-v2",
       "hfRepoId": "nvidia/canary-1b-v2",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 245209,
+        "hfDownloads": 237205,
         "hfLikes": 446,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1029,7 +1029,7 @@
       "minVramOrPrice": "Free Tier / Usage API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://cartesia.ai",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 2,
@@ -1058,11 +1058,11 @@
       "officialUrl": "https://huggingface.co/openai/whisper-large-v3-turbo",
       "localModelSlug": "whisper-large-v3-turbo",
       "hfRepoId": "openai/whisper-large-v3-turbo",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 4395258,
-        "hfLikes": 3546,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 4427883,
+        "hfLikes": 3562,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1091,10 +1091,10 @@
       "licenseOrAccess": "Cloud Web · App",
       "officialUrl": "https://clovanote.naver.com",
       "openRouterId": "google/gemini-omni-1.2-flash",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
         "contextLength": 131072,
-        "lastApiCheck": "2026-12-17"
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1123,11 +1123,11 @@
       "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "localModelSlug": "kokoro-82m-tts",
       "hfRepoId": "hexgrad/Kokoro-82M",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 13890847,
-        "hfLikes": 7537,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 13839253,
+        "hfLikes": 7565,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1155,7 +1155,7 @@
       "minVramOrPrice": "Cloud Credits / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://wan.video",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 2,
@@ -1182,7 +1182,7 @@
       "minVramOrPrice": "Free Tier / Paid Credits",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://hailuoai.video",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 3,
@@ -1209,7 +1209,7 @@
       "minVramOrPrice": "Free Daily Credits / Paid",
       "licenseOrAccess": "Cloud Web",
       "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
     {
       "rank": 1,
@@ -1238,11 +1238,11 @@
       "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "localModelSlug": "wan-2-2-ti2v-5b",
       "hfRepoId": "Comfy-Org/Wan-2.2",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 16156297,
-        "hfLikes": 1104,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 18400602,
+        "hfLikes": 1114,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1272,11 +1272,11 @@
       "officialUrl": "https://huggingface.co/Lightricks/LTX-2.5",
       "localModelSlug": "ltx-2-5-video",
       "hfRepoId": "Lightricks/LTX-2.5",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 3327061,
-        "hfLikes": 16031,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 3497587,
+        "hfLikes": 16584,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {
@@ -1304,11 +1304,11 @@
       "licenseOrAccess": "Tencent Open License",
       "officialUrl": "https://huggingface.co/tencent/HunyuanVideo",
       "hfRepoId": "tencent/HunyuanVideo",
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 7221,
-        "hfLikes": 2376,
-        "lastApiCheck": "2026-12-17"
+        "hfDownloads": 8353,
+        "hfLikes": 2381,
+        "lastApiCheck": "2026-12-21"
       }
     }
   ],
@@ -1316,77 +1316,77 @@
     "hfTrendingLocal": [
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 3421,
-        "downloads": 44508,
+        "likes": 4417,
+        "downloads": 134345,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
-        "id": "Nanbeige/Nanbeige4.3-3B",
-        "likes": 1667,
-        "downloads": 16770,
-        "url": "https://huggingface.co/Nanbeige/Nanbeige4.3-3B"
-      },
-      {
-        "id": "BILGEM-AI/Bilge-9B-base",
-        "likes": 620,
-        "downloads": 6670,
-        "url": "https://huggingface.co/BILGEM-AI/Bilge-9B-base"
-      },
-      {
         "id": "LoyalAI/loyal-6gb",
-        "likes": 333,
-        "downloads": 1856,
+        "likes": 670,
+        "downloads": 302373,
         "url": "https://huggingface.co/LoyalAI/loyal-6gb"
       },
       {
+        "id": "nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+        "likes": 570,
+        "downloads": 7907,
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      },
+      {
         "id": "OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored",
-        "likes": 519,
-        "downloads": 4032,
+        "likes": 749,
+        "downloads": 8501,
         "url": "https://huggingface.co/OpenUncensored/DeepSeek-V4.1-Flash-1214-Uncensored"
       },
       {
-        "id": "banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF",
-        "likes": 392,
-        "downloads": 211777,
-        "url": "https://huggingface.co/banyohavlusu23/Qwen4-35B-A3B-Fable-5-Coding-Distilled-GGUF"
+        "id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+        "likes": 695,
+        "downloads": 614641,
+        "url": "https://huggingface.co/AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF"
+      },
+      {
+        "id": "GeneralReasoning/Relic-Y2K-20B-Chat",
+        "likes": 343,
+        "downloads": 2119,
+        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
       }
     ],
     "openRouterNewest": [
+      {
+        "id": "meta/muse-glimmer-1.5",
+        "name": "Meta: Muse Glimmer 1.5",
+        "created": "2026-12-18",
+        "contextLength": 1048576
+      },
+      {
+        "id": "google/gemini-helium",
+        "name": "Google: Gemini Helium",
+        "created": "2026-12-18",
+        "contextLength": 1048576
+      },
+      {
+        "id": "google/gemini-helium:batch",
+        "name": "Google: Gemini Helium (batch)",
+        "created": "2026-12-18",
+        "contextLength": 1048576
+      },
+      {
+        "id": "mistralai/mistral-5-flash",
+        "name": "Mistral: Mistral 5 Flash",
+        "created": "2026-12-17",
+        "contextLength": 1048576
+      },
+      {
+        "id": "mistralai/mistral-5-nano",
+        "name": "Mistral: Mistral 5 Nano",
+        "created": "2026-12-17",
+        "contextLength": 1048576
+      },
       {
         "id": "google/lyria-4",
         "name": "Google: Lyria 4",
         "created": "2026-12-15",
         "contextLength": 1048576
-      },
-      {
-        "id": "deepseek/deepseek-v4.1-flash-1214",
-        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-        "created": "2026-12-14",
-        "contextLength": 1048576
-      },
-      {
-        "id": "deepseek/deepseek-v4.1-flash-1214:batch",
-        "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-        "created": "2026-12-14",
-        "contextLength": 1048576
-      },
-      {
-        "id": "openai/gpt-6.3-astra",
-        "name": "OpenAI: GPT-6.3 Astra",
-        "created": "2026-12-11",
-        "contextLength": 1050000
-      },
-      {
-        "id": "openai/gpt-6.3-astra:batch",
-        "name": "OpenAI: GPT-6.3 Astra (batch)",
-        "created": "2026-12-11",
-        "contextLength": 1050000
-      },
-      {
-        "id": "google/gemini-nano-banana-3",
-        "name": "Google: Nano Banana 3",
-        "created": "2026-12-08",
-        "contextLength": 131072
       }
     ]
   }

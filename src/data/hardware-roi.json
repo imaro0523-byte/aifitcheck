@@ -1,6 +1,6 @@
 {
-  "lastSynced": "2026-12-17",
-  "usdToKrw": 1354,
+  "lastSynced": "2026-12-21",
+  "usdToKrw": 1342,
   "presets": [
     {
       "deviceSlug": "mac-mini-m4-16gb",
@@ -503,34 +503,34 @@
   ],
   "newHardwareWatchlist": [
     {
-      "id": "hw-apple-silicon-3",
-      "title": "SoloRack Launches Dedicated Mac mini M6 Rentals From 24 Hours, With Mac Studio M5 Ultra Coming Soon",
-      "source": "The Columbus Dispatch",
-      "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQNUQ1bkJiZ2wzVENZTS15RW9VT0JyQklVcVpJMUtzMDZNcGdtTEp6UlJnRkZEZmFYeFQ4Y3gzbmg3TFVmZDFELXVTZjZ2YVJMZnpfSnNBWUZfVmJLNjNCT0pmVzFOZE8xSDFWU2pqcUdYQXlwcWYtYUgzb0JCV0hvXzJYZjlCUWJ5WkZMd1cxZDlhQXQ2ZlllOTNpZkdOZGVTODJ5UU1Bd3ZBN0tTYmp6YTZjaTBTZ2JrNkpjUG53NE9zYkFNcUVBbk5sSkdHSGt3SkU2YVRxSU9ZQ2UyTzRSUkxDTzhKQQ?oc=5",
-      "publishedAt": "2026-12-17",
-      "tag": "apple-silicon"
-    },
-    {
       "id": "hw-apple-silicon-4",
-      "title": "Best Apple deal: Save $149 on the Apple 2026 Mac Mini Desktop",
-      "source": "Mashable",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE44ODdmcTlLNk95ZnlXLXJmU21BN0JVOE5oV2VOZHBoeWV4YmR4cVV4TjVRV0VLUnFlV0xURGpBa1pVY2NsM3VBNXVlMElycXJ6VFBxVlZidDd2WUZYWG9WMmlJc0k1dkVzVUJSUloycnZ2U2s3MWUwaA?oc=5",
-      "publishedAt": "2026-12-16",
+      "title": "The M6 Mac Mini made this lifelong Windows user rethink everything in 2026",
+      "source": "MakeUseOf",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFB0Nzh1V2tNb3dzLW52M2hrdGZWbHhHeEoyT0FVaTZPZWhHQW5EYWY3UERqUmg2Q0F5NzQ4ZTBUSWdQOEJNWWN6SF9tak9kVnZfMlpqc3JQd0x0bHRTbU5vc0N5a1lFUHVhcGc?oc=5",
+      "publishedAt": "2026-12-20",
       "tag": "apple-silicon"
     },
     {
       "id": "hw-gpu-price-5",
-      "title": "RTX 5090 슈프림 품은 완성형 게이밍 PC… MSI, ‘MPG 인피니트 X2 AI’ 출시",
-      "source": "뉴스탭",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XaExDelA3dmY3dmswcU1YMHRQNXBDLWxrSGk1RUNCSFJ4TGY1bGpCOWFCVm1xSE5oSUhoa1J2Ql9aUzhwYTNfUnVHc0hRUGYxMEMxMWxPYS1FZnQwN0pRREUwcnotX1U0NUJKWQ?oc=5",
-      "publishedAt": "2026-12-14",
+      "title": "메타 AI 'Muse Glimmer 1.5', RTX 5090 단일 구동",
+      "source": "디지털포커스",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1telRmRW9JZzRZdGNYRHZ0NnJ3QmZLUlg4Y3E5YzZGZC15aWlaUFNDRWI3ekF3dWw4QnhNUzZvdF9VdjdEOHl5eXJraHBfeGVfc013anIyc3duX2VyUE5EVkZENEVoV2ZZbWRnZEFydjA?oc=5",
+      "publishedAt": "2026-12-19",
       "tag": "gpu-price"
     },
     {
+      "id": "hw-apple-silicon-3",
+      "title": "Mac mini M6 Christmas Deal: $779 and $949",
+      "source": "shattered.io",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA0UERhVWRKSGdrVEFlZW93MGppZGtDZVhUT2hNUjdNeGVlY2I4ZGN0N25PcTFfZS04cG5IZk9zdlRKc1dIa0RKRlJ6TU9EM3I0SFFlTFNscVBpSms3Q3d4Y29LLXZsR1U2VG9GYTB4WUFLXzFzYzBmRGVBaGFHbWM?oc=5",
+      "publishedAt": "2026-12-18",
+      "tag": "apple-silicon"
+    },
+    {
       "id": "hw-gpu-price-6",
-      "title": "MSI, RTX 5090 탑재한 플래그십 게이밍 데스크탑 출시",
-      "source": "게임메카",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5kVm95YlU1V2ZvSXRkREhPdUpEd0RFWk03Vk4tNWQzWnFaNXpGNzlNdkxZWmExY18wd0ZyNzUyQUNUQXlLRWd3R0hTUkYzSm9wMUluUXppbXPSAVtBVV95cUxNM05NUFF3VFlhNDdOSXRzUkdnNGZKZmkyUzhYbXdITjRiVW03WFhBbXZ2X20tUnBGVVh3Mk5qUjE1VTZUX2NjR0RuUkhmbFVXakc5eTc1WnlBM01r?oc=5",
+      "title": "RTX 5090 슈프림 품은 완성형 게이밍 PC… MSI, ‘MPG 인피니트 X2 AI’ 출시",
+      "source": "뉴스탭",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1XaExDelA3dmY3dmswcU1YMHRQNXBDLWxrSGk1RUNCSFJ4TGY1bGpCOWFCVm1xSE5oSUhoa1J2Ql9aUzhwYTNfUnVHc0hRUGYxMEMxMWxPYS1FZnQwN0pRREUwcnotX1U0NUJKWQ?oc=5",
       "publishedAt": "2026-12-14",
       "tag": "gpu-price"
     },
