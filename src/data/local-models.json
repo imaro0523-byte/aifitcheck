@@ -123,7 +123,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/Qwen/Qwen4-35B-A3B",
@@ -150,7 +150,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-3-8-27b",
@@ -276,7 +276,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/Qwen/Qwen3.8-27B",
@@ -303,7 +303,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "gemma-4-26b-a4b",
@@ -429,7 +429,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:26b",
@@ -456,7 +456,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "gemma-4-12b",
@@ -580,7 +580,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:12b",
@@ -607,7 +607,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-3-5-9b",
@@ -732,7 +732,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3.5:9b",
@@ -759,7 +759,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "exaone-4-5-33b",
@@ -883,7 +883,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B",
@@ -910,7 +910,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "meta-muse-glimmer-30b",
@@ -1034,7 +1034,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/meta-models/Muse-Glimmer-30B",
@@ -1061,7 +1061,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "llama-3-2-3b",
@@ -1201,9 +1201,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "llama-3-1-8b",
@@ -1353,9 +1353,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-2-5-7b",
@@ -1506,9 +1506,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "exaone-3-5-7-8b",
@@ -1656,9 +1656,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "deepseek-r1-distill-qwen-14b",
@@ -1809,9 +1809,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "gemma-2-9b",
@@ -1954,9 +1954,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "phi-4-14b",
@@ -2098,9 +2098,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "mistral-nemo-12b",
@@ -2244,9 +2244,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-2-5-32b",
@@ -2392,9 +2392,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "llama-3-3-70b",
@@ -2539,9 +2539,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-3-coder-30b-a3b",
@@ -2667,7 +2667,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3-coder:30b",
@@ -2694,7 +2694,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "glm-5-3-flash",
@@ -2816,7 +2816,7 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/zai-org/GLM-5.3-Flash",
@@ -2843,7 +2843,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-2-5-coder-7b",
@@ -2984,9 +2984,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-2-5-coder-14b",
@@ -3127,9 +3127,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-2-5-coder-32b",
@@ -3271,9 +3271,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "deepseek-coder-v2-lite",
@@ -3413,9 +3413,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "codestral-22b",
@@ -3555,9 +3555,9 @@
         "ja": "検索上位の偽広告サイト（「LM Studio 日本語版」など）はマルウェア配布の危険があります。必ず公式ドメイン lmstudio.ai / ollama.com を確認してください。",
         "es": "Anuncios falsos en buscadores que imitan a LM Studio u Ollama suelen contener malware. Verifica siempre el dominio exacto lmstudio.ai u ollama.com."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "flux-2-klein-9b",
@@ -3673,9 +3673,9 @@
         "ja": "ComfyUIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a ComfyUI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "z-image-turbo",
@@ -3791,9 +3791,9 @@
         "ja": "ComfyUIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a ComfyUI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "flux-1-schnell",
@@ -3909,9 +3909,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "flux-1-dev",
@@ -4029,9 +4029,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "sdxl-1-0",
@@ -4145,9 +4145,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "sd-3-5-medium",
@@ -4261,9 +4261,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "sd-1-5-turbo",
@@ -4377,9 +4377,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "wan-2-2-ti2v-5b",
@@ -4495,9 +4495,9 @@
         "ja": "ComfyUIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a ComfyUI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "ltx-2-5-video",
@@ -4613,9 +4613,9 @@
         "ja": "ComfyUIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a ComfyUI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "whisper-large-v3-turbo",
@@ -4761,9 +4761,9 @@
         "ja": "偽の有料「Whisper日本語版ダウンローダー」広告に注意。本家はGitHubで完全無料公開されています。",
         "es": "No pagues en webs falsas de \"Whisper Pro\": Whisper y Vibe son 100% gratuitos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "kokoro-82m-tts",
@@ -4879,9 +4879,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "wan-2-1-t2v-1-3b",
@@ -4995,9 +4995,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "ltx-video-2b",
@@ -5111,9 +5111,9 @@
         "ja": "非公式の「一括インストーラーEXE」はウイルス混入の危険があります。ComfyUIやForgeはGitHubで完全無料公開されています。",
         "es": "Evita instaladores \".exe\" de blogs o videos dudosos; ComfyUI y Forge son 100% gratuitos y abiertos en GitHub."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "gemma-4-e2b-mobile",
@@ -5237,7 +5237,7 @@
         "ja": "PocketPal AIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a PocketPal AI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:e2b",
@@ -5266,7 +5266,7 @@
       "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
       "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "qwen-3-5-4b-mobile",
@@ -5388,7 +5388,7 @@
         "ja": "PocketPal AIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a PocketPal AI u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-17",
+      "lastVerified": "2026-12-21",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3.5:4b",
@@ -5417,7 +5417,7 @@
       "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
       "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "pocketpal-qwen-2-5-1-5b",
@@ -5540,9 +5540,9 @@
         "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
         "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "pocketpal-llama-3-2-3b",
@@ -5664,9 +5664,9 @@
         "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
         "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "private-llm-gemma-2-2b",
@@ -5783,9 +5783,9 @@
         "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
         "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "mlc-chat-phi-3-5-mini",
@@ -5902,9 +5902,9 @@
         "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
         "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   },
   {
     "slug": "draw-things-sdxl-turbo",
@@ -6019,8 +6019,8 @@
         "ja": "アプリストアには高額な週間課金を迫る偽「オフラインAI」アプリが多数あります。必ず下の公式ストアリンクと開発元を確認してください。",
         "es": "Las tiendas móviles están llenas de apps falsas con suscripciones semanales abusivas. Verifica siempre el enlace oficial de abajo."
       },
-      "lastVerified": "2026-12-17"
+      "lastVerified": "2026-12-21"
     },
-    "lastVerified": "2026-12-17"
+    "lastVerified": "2026-12-21"
   }
 ]
