@@ -5,252 +5,259 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Sun, 20 Dec 2026 11:51:52 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 21 Dec 2026 01:16:29 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
       <link>https://aispeclab.com/ja/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Rankings (JA)</title>
       <link>https://aispeclab.com/ja/rankings/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/rankings/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — Mac mini, MacBook &amp; DGX Spark vs Cloud AI (JA)</title>
       <link>https://aispeclab.com/ja/roi/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/roi/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — AI Search Trends, Free Courses &amp; Vibe Coding (JA)</title>
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
+    </item>
+    <item>
+      <title>Anthropicの安全ガードレール衝突、Gemini Live Duplex、DeepSeek 3FSファイルシステム</title>
+      <link>https://aispeclab.com/ja/news/2026-12-21-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-21-daily-ai-briefing/</guid>
+      <description>AISpecLab 第10号では、Anthropicの事前学習ブロックに対する業界の反発、Googleのリアルタイム音声フロンティア、高性能分散ストレージを取り上げます。</description>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>AIデイリーブリーフィング（2026-12-20）：注目AIニュース＆開発者コミュニティまとめ</title>
       <link>https://aispeclab.com/ja/news/2026-12-20-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-20-daily-ai-briefing/</guid>
       <description>Google News Korea AI・Google News Global AI・GeekNews (news.hada.io)・Hacker News AI・Hugging Face Daily Papers・YouTube JoCoding AI News・Latent Space [AINews] (X AI Experts)・Ethan Mollick (Bluesky / X Expert)・Nathan Lambert (Interconnects Open AI)・Hugging Face Official Blog・Google DeepMind Blog・OpenAI Official News・X &amp; Threads AI Buzz (Global)・AI타임스 (Korea AI)から収集した本日のAI注目トピックまとめ。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>GeminiのMac用コンピュータユーズ無料化、OpenPilot 1.0、AMD CUDA Rustランタイム</title>
       <link>https://aispeclab.com/ja/news/2026-12-16-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-16-daily-ai-briefing/</guid>
       <description>クラウドからローカルへのAIツール、オープンソース自動運転、開発者向けランタイムの最新動向。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>OpenAIがGPT-6.3 Astraを発表、AIコードアシスタントを狙うバックドアの脅威、暗号化を突破したAIエージェント</title>
       <link>https://aispeclab.com/ja/news/2026-12-14-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-14-daily-ai-briefing/</guid>
       <description>クラウドモデルの飛躍的進化、ローカル開発におけるサプライチェーンセキュリティリスク、ハード웨어制約下でのエージェント運用を解説。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>OpenAIが財務プレッシャーの中でGPT-6.3 Astraを発表、コーディングエージェント向け「No Slop UI」が登場</title>
       <link>https://aispeclab.com/ja/news/2026-12-13-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-13-daily-ai-briefing/</guid>
       <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性ブリーフィング</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>アンソロピックの「Claude Duet」グローバル展開、Gemini Transcribe 1の登場、オープンウェイト規制の議論</title>
       <link>https://aispeclab.com/ja/news/2026-12-11-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-11-daily-ai-briefing/</guid>
       <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性の毎日のブリーフィング</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>Googleのエンタープライズエージェント参入、サイバー攻防で躍進するKimi K3.1 Pro、OpenAIの現実的エネルギーデータ公開</title>
       <link>https://aispeclab.com/ja/news/2026-12-10-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-10-daily-ai-briefing/</guid>
       <description>AISpecLabデイリー第4号：企業向けエージェント展開、コードセキュリティのベンチマーク変動、ハードウェア最適化の最新動向。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>単一GPUで動くSolar Mini 4.5・Amazonの1.1TオープンモデルErgo・2026年AI利用実態レポート</title>
       <link>https://aispeclab.com/ja/news/2026-12-09-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-09-daily-ai-briefing/</guid>
       <description>単一GPU軽量モデルやオープンウェイトコーディングAIが有料サブスク市場をどう変えているか、実ユーザーの声とともに整理します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>2026年12月AI3強対決（Claude Fable 5.2・Gemini 4・GPT-6.2）＆オープン勢100万コンテキスト時代</title>
       <link>https://aispeclab.com/ja/news/2026-12-08-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-08-daily-ai-briefing/</guid>
       <description>12月のランキングを塗り替えたクラウド3強とオープンウェイト3大モデルの実ユーザー比較をまとめました。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>年末ローカルAI向けGPU選びの真実・MacBook M4長期レビュー・偽AI広告詐欺への警戒</title>
       <link>https://aispeclab.com/ja/news/2026-12-07-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-07-daily-ai-briefing/</guid>
       <description>創刊号では、Redditや国内外コミュニティで繰り返し議論されるローカルAI向けハード選びとセキュリティ対策を凝縮してお届けします。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>
       <link>https://aispeclab.com/ja/guides/rtx-5090-vs-rtx-5080-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/rtx-5090-vs-rtx-5080-local-ai/</guid>
       <description>RTX 5090（32GB）とRTX 5080（16GB）をローカルLLM用途で徹底比較。安全VRAM枠、Q4_K_M実行可能モデル規模、tok/s速度、消費電力とコスパを整理。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>RTX 4060 (8GB) vs RTX 3060 (12GB) ローカルAI実使用比較：古い12GB版が選ばれ続ける理由</title>
       <link>https://aispeclab.com/ja/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</guid>
       <description>r/LocalLLaMAの実ユーザー評価を徹底整理。8GB VRAMが長文コンテキストで急減速する仕組みと、3060 12GBが14BモデルやFLUXで有利な理由を解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>MacBook Air M4（16GB vs 24GB）ローカルAI実使用レビュー：MLX速度・ファンレス発熱とMac mini比較</title>
       <link>https://aispeclab.com/ja/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</guid>
       <description>なぜ16GBはマルチタスクで窮屈で24GBが実用ラインなのか、MLXの高速性、そしてファンレスAirの熱ダレとMac mini M4との違いを実ユーザー報告から解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>Qwen 2.5 vs Gemma 2 vs EXAONE 3.5：日本語・韓国語ローカルLLMの実使用比較レビュー</title>
       <link>https://aispeclab.com/ja/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</guid>
       <description>英語ベンチマークだけでは見えない日本語・韓国語の自然さ、指示追従性、JSON/コーディング実用性を実ユーザー視点で比較します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>DeepSeek-R1 Distill（14B/32B）ローカル実使用レビュー：設計・デバッグに最強だが「20 tok/sの壁」に注意</title>
       <link>https://aispeclab.com/ja/guides/deepseek-r1-distill-14b-32b-real-user-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/deepseek-r1-distill-14b-32b-real-user-review/</guid>
       <description>Web版の機密リスクを避けMITライセンスでオフライン実行できるDeepSeek-R1 Distill。思考トークン（&lt;think&gt;）ゆえの速度要件と実戦での使い分けを解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>VS Code + Continue + Ollama（Qwen 2.5 Coder）vs GitHub Copilot：無料ローカルAIは有料版を代替できるか？</title>
       <link>https://aispeclab.com/ja/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</guid>
       <description>CopilotからContinue＋Ollama（Qwen 2.5 Coder）へ移行したエンジニアの本音レビュー。補完速度・設定コスト・機密保護のリアルな得失を解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>FLUX.1 Dev vs Schnell vs SDXL（8GB/12GB/16GB比較）：12GB環境ならSchnellよりDev量子化が選ばれる理由</title>
       <link>https://aispeclab.com/ja/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</guid>
       <description>FLUX DevとSchnellは同じ12B設計で必要VRAMが同一です。8GB・12GB・16GB環境ごとの最適解と生成秒数を整理します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>Whisper Large v3 Turbo実使用レビュー：時間制限ゼロの完全オフライン議事録パイプライン構築術</title>
       <link>https://aispeclab.com/ja/guides/whisper-large-v3-turbo-offline-transcription-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/whisper-large-v3-turbo-offline-transcription-review/</guid>
       <description>わずか1.6GBで1時間会議を数分で文字起こしできるWhisper Large v3 Turboと、LLM要約を組み合わせる最強ローカル議事録術を紹介します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>スマホ・オフラインAI（PocketPal AI・Draw Things）本音レビュー：発熱・バッテリー・強制終了の現実</title>
       <link>https://aispeclab.com/ja/guides/smartphone-offline-ai-pocketpal-draw-things-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/smartphone-offline-ai-pocketpal-draw-things-review/</guid>
       <description>iPhone 16 ProやGalaxy S25で機内モードAIはどこまで実用的か？1.5B〜3Bの最適解と発熱・バッテリー・強制終了対策を解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>月額$20課金は本当に必要？ChatGPT Plus・Claude Pro・Gemini・無料NotebookLMの実ユーザー本音比較</title>
       <link>https://aispeclab.com/ja/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</guid>
       <description>Claude Proの利用上限の不満、ChatGPTの万能性、Geminiの2TBコスパ、そして無料NotebookLMを軸にした賢い節約構成を実ユーザー評価からまとめます。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>2026年ローカルAI PC選び方完全ガイド：VRAM 8GB/12GB/16GB/24GBとMac比較</title>
       <link>https://aispeclab.com/ja/guides/vram-ram-local-ai-buying-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/vram-ram-local-ai-buying-guide/</guid>
       <description>ローカルAIではCPUよりメモリ容量と帯域幅が命です。7B・14B・32B・70BモデルとFLUX画像生成に必要な現実的なVRAM/Macメモリ基準を解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>LM Studio vs Ollama vs PocketPal AI：初心者・開発者・スマホ別の最適な選び方</title>
       <link>https://aispeclab.com/ja/guides/lm-studio-vs-ollama-beginner-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/lm-studio-vs-ollama-beginner-guide/</guid>
       <description>GUIで直感的なLM Studio、開発・CLI連携のOllama、スマホ無料のPocketPal AIを初心者向けに比較します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>偽ローカルAI検索広告マルウェア・ClickFix罠・高額詐欺アプリを見抜く方法</title>
       <link>https://aispeclab.com/ja/guides/anti-scam-local-ai-security-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/anti-scam-local-ai-security-guide/</guid>
       <description>ローカルAI初心者を狙う偽広告・ClickFixコマンド罠・週額課金詐欺アプリの3大リスクと安全な確認手順を解説します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>月額0円のハイブリッドAI仕事術：機密はローカルAI、最新調査は無料クラウドで安全に使い分け</title>
       <link>https://aispeclab.com/ja/guides/hybrid-local-cloud-ai-privacy-workflow/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/guides/hybrid-local-cloud-ai-privacy-workflow/</guid>
       <description>機密データ・匿名化下書き・公開リサーチを3層に分け、月額0円で最高の安全性と知能を両立する実践ワークフローです。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4060 (8GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/rtx-4060-8gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/rtx-4060-8gb/</guid>
       <description>NVIDIA GeForce RTX 4060 (8GB)は8GBの専用VRAM（安全マージン込み約7GB）と272 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 3060 (12GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/rtx-3060-12gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/rtx-3060-12gb/</guid>
       <description>NVIDIA GeForce RTX 3060 (12GB)は12GBの専用VRAM（安全マージン込み約11GB）と360 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>iPhone 16 Pro (8GB · A18 Pro) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/iphone-16-pro/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/iphone-16-pro/</guid>
       <description>iPhone 16 Pro (8GB · A18 Pro)（8GB RAM・安全枠 約4.8GB）ではPocketPal AI・Private LLM・Draw Thingsで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4090 (24GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/rtx-4090-24gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/rtx-4090-24gb/</guid>
       <description>NVIDIA GeForce RTX 4090 (24GB)は24GBの専用VRAM（安全マージン込み約23GB）と1008 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>MacBook Air M4 (16GB Unified) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/macbook-air-m4-16gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/macbook-air-m4-16gb/</guid>
       <description>MacBook Air M4 (16GB Unified)は16GBのユニファイドメモリ（安全利用枠 約11.2GB・120 GB/s）をMetal GPUが直接参照できます。LM StudioのApple MLXやOllamaを使うと静音・省電力で快適にローカルAIが動作します。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/galaxy-s25-ultra/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/galaxy-s25-ultra/</guid>
       <description>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite)（12GB RAM・安全枠 約7.2GB）ではPocketPal AI・MLC Chatで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 5090 (32GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/rtx-5090-32gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/rtx-5090-32gb/</guid>
       <description>NVIDIA GeForce RTX 5090 (32GB)は32GBの専用VRAM（安全マージン込み約31GB）と1792 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
     <item>
       <title>iPhone 16 Pro Max (8GB · A18 Pro) — Local AI Compatibility</title>
       <link>https://aispeclab.com/ja/device/iphone-16-pro-max/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/device/iphone-16-pro-max/</guid>
       <description>iPhone 16 Pro Max (8GB · A18 Pro)（8GB RAM・安全枠 約4.8GB）ではPocketPal AI・Private LLM・Draw Thingsで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。</description>
-      <pubDate>Sun, 20 Dec 2026 11:51:52 GMT</pubDate>
+      <pubDate>Mon, 21 Dec 2026 01:16:29 GMT</pubDate>
     </item>
   </channel>
 </rss>
