@@ -1,6 +1,228 @@
 {
-  "lastSynced": "2026-12-20",
+  "lastSynced": "2026-12-21",
   "issues": [
+    {
+      "slug": "2026-12-21-daily-ai-briefing",
+      "issueNumber": 10,
+      "date": "2026-12-21",
+      "badge": {
+        "en": "Issue #10 · 2026-12-21",
+        "ko": "제10호 · 2026-12-21 데일리 브리핑",
+        "ja": "第10号 · 2026-12-21",
+        "es": "Edición #10 · 2026-12-21"
+      },
+      "title": {
+        "en": "Anthropic's Safety Guardrail Clash, Gemini Live Duplex Wave, and DeepSeek 3FS File System",
+        "ko": "앤트로픽의 안전 가드레일 충돌, 제미나이 라이브 듀플렉스 웨이브, 딥시크 3FS 파일 시스템",
+        "ja": "Anthropicの安全ガードレール衝突、Gemini Live Duplex、DeepSeek 3FSファイルシステム",
+        "es": "Choque de medidas de seguridad de Anthropic, Gemini Live Duplex y el sistema de archivos DeepSeek 3FS"
+      },
+      "subtitle": {
+        "en": "AISpecLab Issue #10 covers industry backlash against Anthropic's pretraining blocks, new real-time voice frontiers from Google, and high-performance open distributed storage.",
+        "ko": "AISpecLab 제10호는 앤트로픽의 모델 사전학습 차단에 대한 업계 반발, 구글의 실시간 음성 프론티어, 고성능 분산 스토리지를 집중 분석합니다.",
+        "ja": "AISpecLab 第10号では、Anthropicの事前学習ブロックに対する業界の反発、Googleのリアルタイム音声フロンティア、高性能分散ストレージを取り上げます。",
+        "es": "El número 10 de AISpecLab analiza la reacción de la industria contra los bloqueos de preentrenamiento de Anthropic, la voz en tiempo real de Google y el almacenamiento distribuido."
+      },
+      "tldr": {
+        "en": [
+          "Anthropic faces industry pushback after blocking Claude from being used to pretrain rival AI models under safety claims.",
+          "Google DeepMind introduces Gemini Live Duplex 1, pushing natural conversation frontiers and real-time responsiveness.",
+          "DeepSeek releases 3FS (High Performance Distributed Filesystem) on GitHub, targeting high-throughput AI workloads."
+        ],
+        "ko": [
+          "앤트로픽이 안전성을 명분으로 클로드의 타사 모델 사전학습 활용을 차단하자 빅테크 업계가 강하게 반발하고 있습니다.",
+          "구글 딥마인드가 자연스러운 대화와 실시간 반응성을 극대화한 '제미나이 라이브 듀플렉스 1'을 전격 공개했습니다.",
+          "딥시크가 고성능 AI 워크로드를 겨냥한 분산 파일 시스템 '3FS'를 깃허브에 오픈소스 공개하며 주목받고 있습니다."
+        ],
+        "ja": [
+          "Anthropicが安全性を理由にClaudeによる競合AIモデルの事前学習ブロックを発表し、業界で反発が起きています。",
+          "Google DeepMindが、自然な会話とリアルタイム性を極限まで高めた「Gemini Live Duplex 1」を発表しました。",
+          "DeepSeekが、高スループットなAIワークロード向けの分散ファイルシステム「3FS」をGitHubに公開しました。"
+        ],
+        "es": [
+          "Anthropic se enfrenta a críticas en la industria tras bloquear el uso de Claude para preentrenar modelos rivales bajo motivos de seguridad.",
+          "Google DeepMind presenta Gemini Live Duplex 1, impulsando las fronteras de la conversación natural y la capacidad de respuesta.",
+          "DeepSeek lanza 3FS (High Performance Distributed Filesystem) en GitHub para cargas de trabajo de IA de alto rendimiento."
+        ]
+      },
+      "stories": [
+        {
+          "id": "anthropic-claude-pretrain-block",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Anthropic Blocks Claude for Pretraining Rival Models, Triggering Industry Backlash",
+            "ko": "앤트로픽, 클로드의 타사 AI 모델 사전학습 차단… 빅테크 업계 거센 반발",
+            "ja": "Anthropic、Claudeによる他社AIの事前学習ブロックで業界から反発",
+            "es": "Anthropic bloquea el uso de Claude para preentrenar modelos rivales y desata rechazo en la industria"
+          },
+          "summary": {
+            "en": "Anthropic has implemented strict rules to block Claude from being utilized to pretrain competing artificial intelligence models, citing safety guardrails. AI researchers and major tech players have criticized the move as an overreach that harms open AI research and collaborative progress.",
+            "ko": "앤트로픽이 안전 가드레일을 명분으로 클로드가 타사의 새로운 AI 모델 사전학습에 활용되는 것을 차단하는 정책을 시행했습니다. 이에 대해 AI 연구자들과 빅테크 업계는 오픈 소스 및 개방형 AI 연구 생태계를 위협하는 지나친 통제라고 거세게 반발하고 있습니다.",
+            "ja": "Anthropicは安全性のガードレールを理由に、Claudeが競合AIモデルの事前学習に利用されるのをブロックする厳格なルールを導入しました。AI研究者や大手テック企業からは、オープンな研究活動を萎縮させる過度な制限だと批判の声が上がっています。",
+            "es": "Anthropic ha implementado normas estrictas para evitar que Claude se utilice para preentrenar modelos de IA rivales, citando medidas de seguridad. Investigadores y gigantes tecnológicos han criticado la medida por obstaculizar la investigación abierta."
+          },
+          "communityReaction": {
+            "en": "Open-source advocates and researchers on Hacker News and X argue that restrictions under safety pretexts will centralize power and hinder reproducible research. Conversely, compliance teams note labs must control derivative IP usage.",
+            "ko": "해커뉴스 및 X(트위터)의 오픈소스 진영 연구자들은 안전을 빙자한 과도한 규제가 권력 집중을 낳고 재현성 있는 연구를 가로막는다고 비판합니다. 반면 일부 준법 감시 팀은 자사 지식재산 보호를 위한 정당한 조치라는 시각도 보입니다.",
+            "ja": "Hacker NewsやXのオープンソース擁護派は、安全性を口実にした制限が権力の集中を招き、再現性のある研究を阻害すると指摘しています。一方で、IP保護の観点から理解を示す意見もあります。",
+            "es": "Defensores del código abierto en Hacker News y X argumentan que estas restricciones centralizan el poder y frenan la investigación reproducible. Por otro lado, algunos equipos de cumplimiento respaldan el control de propiedad intelectual."
+          },
+          "hardwareTakeaway": {
+            "en": "Cloud AI developers relying on third-party API distillation pipelines should diversify upstream providers to prevent abrupt access policy changes.",
+            "ko": "타사 API 증류 파이프라인에 의존하는 클라우드 AI 개발자들은 급작스러운 정책 변경에 대비해 업스트림 제공업체를 다변화해야 합니다.",
+            "ja": "サードパーティAPIの蒸留パイプラインに依存するクラウドAI開発者は、突然のポリシー変更に備えて上流プロバイダーを多角化すべきです。",
+            "es": "Los desarrolladores de IA en la nube que dependen de tuberías de destilación de API de terceros deben diversificar proveedores para evitar interrupciones repentinas."
+          },
+          "sourceName": "CNBC / 연합인포맥스",
+          "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE96VDVDa3Q1bTRHM0lzVGRfb3B2MGRmR0tLRnlMeHpmSFp2dWxyaEZMRmczdVBPeXhqbXZEdlphSkctR2ExRC1IUkdrQ2xwLVQ3eHoyWFpyTzBxVHJzajhJbjZxMUdneC1fRFpPWDBZVzU?oc=5",
+          "relatedDeviceSlug": "rtx-4090-24gb"
+        },
+        {
+          "id": "gemini-live-duplex-google",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Google DeepMind Launches Gemini Live Duplex 1 for Next-Gen Natural Conversations",
+            "ko": "구글 딥마인드, 차세대 자연스러운 대화를 위한 '제미나이 라이브 듀플렉스 1' 공개",
+            "ja": "Google DeepMind、次世代の自然な対話を実現する「Gemini Live Duplex 1」を発表",
+            "es": "Google DeepMind lanza Gemini Live Duplex 1 para conversaciones naturales de próxima generación"
+          },
+          "summary": {
+            "en": "Google DeepMind has officially rolled out Gemini Live Duplex 1, designed to redefine natural, interruption-friendly voice interactions and real-time responsiveness. The model architecture minimizes latency for fluid spoken dialogues across multi-modal interfaces.",
+            "ko": "구글 딥마인드가 자연스러운 대화와 실시간 양방향 응답성을 혁신적으로 끌어올린 '제미나이 라이브 듀플렉스 1'을 발표했습니다. 대화 중 끼어들기와 지연 시간 최소화에 초점을 맞춰 음성 멀티모달 경험을 대폭 개선했습니다.",
+            "ja": "Google DeepMindは、自然な割り込みやリアルタイム応答性を徹底的に追求した「Gemini Live Duplex 1」を正式発表しました。マルチモーダルな音声対話における遅延を最小限に抑えています。",
+            "es": "Google DeepMind ha lanzado oficialmente Gemini Live Duplex 1, diseñado para redefinir interacciones de voz naturales y con baja latencia en interfaces multimodales."
+          },
+          "communityReaction": {
+            "en": "Developers testing the new duplex features note a remarkable drop in conversational friction, though concerns remain regarding cloud API costs and rate limits for continuous voice apps.",
+            "ko": "신규 듀플렉스 기능을 테스트한 개발자들은 대화의 이질감과 응답 지연이 대폭 줄었다고 호평하면서도, 실시간 음성 앱 개발 시 발생하는 클라우드 API 비용과 레이트 리밋에 대한 우려를 표명했습니다.",
+            "ja": "新しいデュ플렉스機能をテストした開発者からは、会話の不自然さや遅延が大幅に減少したと高評価の一方、常時接続型音声アプリにおけるAPIコストを懸念する声もあります。",
+            "es": "Los desarrolladores que prueban las funciones dúplex destacan una reducción notable en la fricción conversacional, aunque persisten dudas sobre los costos de API en la nube."
+          },
+          "hardwareTakeaway": {
+            "en": "Smartphone and Mac users can leverage native client apps to offload heavy audio streaming to Google's cloud infrastructure without burning local GPU VRAM.",
+            "ko": "스마트폰 및 맥 사용자들은 무거운 로컬 GPU VRAM 점유 없이 클라우드 스트리밍 방식을 활용해 실시간 음성 에이전트를 가볍게 이용할 수 있습니다.",
+            "ja": "スマートフォンやMacのユーザーは、ローカルのGPU VRAMを消費することなく、クラウドストリーミングを活用して音声エージェントを快適に利用できます。",
+            "es": "Los usuarios de smartphones y Mac pueden aprovechar aplicaciones nativas para delegar el procesamiento de audio pesado a la nube sin agotar la VRAM de la GPU."
+          },
+          "sourceName": "Google DeepMind Blog",
+          "sourceUrl": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "relatedDeviceSlug": "rtx-4080-super-16gb"
+        },
+        {
+          "id": "deepseek-3fs-distributed-filesystem",
+          "category": "local-ai",
+          "headline": {
+            "en": "DeepSeek Releases 3FS: High-Performance Distributed Filesystem for AI Infrastructure",
+            "ko": "딥시크, AI 인프라용 고성능 분산 파일 시스템 '3FS' 깃허브 오픈소스 공개",
+            "ja": "DeepSeek、AIインフラ向け高性能分散ファイルシステム「3FS」をオープンソース公開",
+            "es": "DeepSeek lanza 3FS: sistema de archivos distribuido de alto rendimiento para infraestructura de IA"
+          },
+          "summary": {
+            "en": "DeepSeek has open-sourced 3FS (High Performance Distributed Filesystem) on GitHub to tackle massive I/O bottlenecks in large-scale AI model training and data processing. Built for high-throughput GPU clusters, 3FS optimizes storage throughput and parallel read operations.",
+            "ko": "딥시크가 대규모 AI 모델 학습 및 데이터 처리 시 발생하는 거대한 I/O 병목 현상을 해결하기 위해 고성능 분산 파일 시스템 '3FS'를 깃허브에 오픈소스 공개했습니다. 대규모 GPU 클러스터 환경에서 스토리지 처리량과 병렬 읽기 성능을 극대화합니다.",
+            "ja": "DeepSeekは、大規模AIモデルの学習やデータ処理におけるI/Oのボトルネックを解消するため、高性能分散ファイルシステム「3FS」をGitHubにオープンソース公開しました。GPUクラスター向けにスループットを最適化しています。",
+            "es": "DeepSeek ha liberado 3FS (High Performance Distributed Filesystem) en GitHub para abordar los cuellos de botella de E/S en entrenamiento de IA a gran escala y procesamiento de datos."
+          },
+          "communityReaction": {
+            "en": "Systems engineers and cluster operators on Hacker News praised 3FS for its raw performance metrics and clean architecture tailored for multi-node AI workloads, calling it a solid alternative to traditional Lustre or Ceph setups.",
+            "ko": "해커뉴스의 시스템 엔지니어들과 클러스터 운영자들은 멀티노드 AI 워크로드에 특화된 3FS의 압도적인 성능 지표와 깔끔한 아키텍처를 극찬하며, 기존 Lustre나 Ceph의 훌륭한 대안이 될 것이라 평가했습니다.",
+            "ja": "Hacker Newsのシステムエンジニアやクラスター運用者は、マルチノードAIワークロードに特化した3FSの優れた性能とアーキテクチャを絶賛し、従来のストレージの強力な代替になると評価しています。",
+            "es": "Ingenieros de sistemas en Hacker News elogiaron 3FS por sus métricas de rendimiento y su arquitectura adaptada para cargas de trabajo de IA multi-nodo."
+          },
+          "hardwareTakeaway": {
+            "en": "Local AI lab operators managing multi-GPU nodes with NVMe RAID arrays can test 3FS to accelerate dataset feeding and reduce epoch training times.",
+            "ko": "NVMe RAID 구성과 멀티 GPU 노드를 운용하는 로컬 AI 랩 및 연구원들은 3FS를 도입해 데이터셋 로딩 속도를 높이고 학습 시간을 단축할 수 있습니다.",
+            "ja": "NVMe RAIDアレイとマルチGPUノードを運用するローカルAIラボは、3FSを導入してデータセットの読み込み速度を向上させ、学習時間を短縮できます。",
+            "es": "Los operadores de laboratorios de IA locales con nodos multi-GPU y matrices NVMe RAID pueden probar 3FS para acelerar la carga de conjuntos de datos."
+          },
+          "sourceName": "Hacker News / DeepSeek GitHub",
+          "sourceUrl": "https://github.com/deepseek-ai/3fs",
+          "relatedModelSlug": "deepseek-r1-distill-qwen-14b",
+          "relatedDeviceSlug": "rtx-3090-24gb"
+        },
+        {
+          "id": "meta-muse-video-2",
+          "category": "local-ai",
+          "headline": {
+            "en": "Meta Unveils Muse Video 2: Joint Generation and Editing of Video and Audio",
+            "ko": "메타, 영상과 소리를 동시에 생성 및 편집하는 AI 모델 'Muse Video 2' 공개",
+            "ja": "Meta、映像と音声を同時に生成・編集するAIモデル「Muse Video 2」を発表",
+            "es": "Meta presenta Muse Video 2: generación y edición conjunta de video y audio"
+          },
+          "summary": {
+            "en": "Meta has introduced Muse Video 2, an advanced multimodal AI model capable of generating and editing synchronized video and audio assets natively. The architecture streamlines media creation by ensuring sound effects and visual movements align precisely from the start.",
+            "ko": "메타가 영상과 음향을 동시에 생성하고 편집할 수 있는 첨단 멀티모달 AI 모델 'Muse Video 2'를 공개했습니다. 시각적 움직임과 사운드 효과가 처음부터 정밀하게 일치하도록 설계되어 미디어 콘텐츠 제작 워크플로우를 혁신합니다.",
+            "ja": "Metaは、映像と音声を同時に生成・編集できる高度なマルチモーダルAIモデル「Muse Video 2」を発表しました。視覚的な動きとサウンドエフェクトを最初から正確に同期させます。",
+            "es": "Meta ha presentado Muse Video 2, un modelo de IA multimodal capaz de generar y editar de forma nativa activos de video y audio sincronizados."
+          },
+          "communityReaction": {
+            "en": "GeekNews and creative developers expressed excitement over native audio-video co-generation, though local inference hardware requirements are expected to be extremely demanding.",
+            "ko": "긱뉴스 및 크리에이터 개발자들은 오디오와 비디오의 동시 네이티브 생성 기능에 환호하면서도, 로컬에서 구동할 경우 하드웨어 요구 사양이 매우 높을 것으로 예상하고 있습니다.",
+            "ja": "GeekNewsやクリエイティブ開発者は音声と映像の同時ネイティブ生成に期待を示していますが、ローカルでの推論には非常に高いハードウェアスペックが求められると予想しています。",
+            "es": "Los desarrolladores creativos en GeekNews expresaron entusiasmo por la generación conjunta, aunque se espera que los requisitos de hardware local sean muy exigentes."
+          },
+          "hardwareTakeaway": {
+            "en": "Running heavy video-audio generative models locally demands a minimum of 24GB VRAM (such as RTX 3090/4090) or Apple Silicon Macs with unified memory exceeding 64GB.",
+            "ko": "이러한 고성능 멀티모달 비디오·오디오 생성 모델을 로컬에서 테스트하려면 최소 24GB VRAM(예: RTX 3090/4090) 또는 64GB 이상의 통합 메모리를 갖춘 맥이 필요합니다.",
+            "ja": "このような動画・音声生成モデルをローカルで実行するには、最低24GBのVRAM（RTX 3090/4090など）または64GB以上のユニファイドメモリを搭載したMacが必要です。",
+            "es": "Ejecutar modelos generativos pesados de video y audio localmente requiere un mínimo de 24 GB de VRAM o Macs con memoria unificada superior a 64 GB."
+          },
+          "sourceName": "GeekNews (news.hada.io)",
+          "sourceUrl": "https://news.hada.io/topic?id=39380&utm_source=geeknews&utm_medium=rss&utm_campaign=news",
+          "relatedModelSlug": "meta-muse-glimmer-30b",
+          "relatedDeviceSlug": "rtx-4090-24gb"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Balancing proprietary safety guardrails against open science collaboration, and whether AI labs should restrict pretraining downstream access.",
+          "ko": "기업의 독점적 안전 가드레일과 오픈소스 과학 협업 간의 균형 문제, 그리고 AI 랩들이 다운스트림 사전학습 접근을 제한하는 것이 타당한지에 대한 공방.",
+          "ja": "企業の独占的な安全ガードレールとオープンサイエンスの協力のバランス、そしてAIラボがダウンストリームの事前学習アクセスを制限すべきかどうか。",
+          "es": "El equilibrio entre las medidas de seguridad propietarias y la colaboración en ciencia abierta, y si los laboratorios de IA deben restringir el acceso al preentrenamiento."
+        },
+        "praised": {
+          "en": "DeepSeek's open-source 3FS file system for resolving massive cluster I/O bottlenecks and Google's real-time Gemini Live Duplex capabilities.",
+          "ko": "대규모 클러스터 I/O 병목을 해결한 딥시크의 3FS 오픈소스 파일 시스템과 구글의 실시간 제미나이 라이브 듀플렉스 기술.",
+          "ja": "大規模クラスターのI/Oボトルネックを解消したDeepSeekの3FSファイルシステムと、GoogleのリアルタイムなGemini Live Duplex機能。",
+          "es": "El sistema de archivos 3FS de DeepSeek por resolver cuellos de botella de E/S en clústeres y las capacidades de Gemini Live Duplex de Google."
+        },
+        "criticized": {
+          "en": "Anthropic's restrictive pretraining blocks on Claude, which developers view as harmful to open academic research and ecosystem diversity.",
+          "ko": "오픈 학술 연구와 생태계 다양성을 해친다는 비판을 받는 앤트로픽의 클로드 사전학습 차단 조치.",
+          "ja": "オープンな学術研究やエコシステムの多様性を損なうと批判されているAnthropicのClaude事前学習ブロック。",
+          "es": "Las restricciones de preentrenamiento de Anthropic en Claude, vistas por los desarrolladores como perjudiciales para la investigación académica abierta."
+        },
+        "bottomLine": {
+          "en": "As labs tighten safety restrictions and push real-time multimodal agents, local AI engineers must leverage robust open-weight models and high-performance storage to maintain independence.",
+          "ko": "AI 랩들이 안전 통제를 강화하고 실시간 멀티모달 에이전트를 확장함에 따라, 로컬 AI 엔지니어들은 강력한 오픈웨이트 모델과 고성능 스토리지를 활용해 기술 독립성을 유지해야 합니다.",
+          "ja": "AIラボが安全性の統制を強め、リアルタイムマルチモーダルエージェントを推進する中、ローカルAIエンジニアは強力なオープンウェイトモデルと高性能ストレージを活用し独立性を保つ必要があります。",
+          "es": "A medida que los laboratorios endurecen el control de seguridad y promueven agentes multimodales, los ingenieros locales deben aprovechar modelos open-weight y almacenamiento robusto."
+        }
+      },
+      "shortsIdea": {
+        "en": "Quick 30-second breakdown: Why AI experts are up in arms over Anthropic's new pretraining block, paired with DeepSeek's 3FS open-source storage breakthrough.",
+        "ko": "30초 쇼츠 브리핑: 앤트로픽의 사전학습 차단 조치에 대한 업계 반발과 딥시크의 3FS 스토리지 오픈소스 혁신을 30초 만에 완벽 정리!",
+        "ja": "30秒ショート動画：Anthropicの事前学習ブロックに対する業界の反発と、DeepSeekの3FSストレージのオープンソース革命を30秒で解説！",
+        "es": "Resumen rápido en 30 segundos: Por qué los expertos están en contra del bloqueo de preentrenamiento de Anthropic junto con el avance de almacenamiento 3FS de DeepSeek."
+      },
+      "sourcesTracked": [
+        "Google News Korea AI",
+        "Google News Global AI",
+        "GeekNews (news.hada.io)",
+        "Hacker News AI",
+        "Hugging Face Daily Papers",
+        "YouTube JoCoding AI News",
+        "Latent Space [AINews] (X AI Experts)",
+        "Ethan Mollick (Bluesky / X Expert)",
+        "Nathan Lambert (Interconnects Open AI)",
+        "Hugging Face Official Blog",
+        "Google DeepMind Blog",
+        "OpenAI Official News",
+        "X & Threads AI Buzz (Global)",
+        "AI타임스 (Korea AI)"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-20-daily-ai-briefing",
       "issueNumber": 9,

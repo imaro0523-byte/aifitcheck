@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-20",
+  "lastSynced": "2026-12-21",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1191,6 +1191,51 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "\"코딩 몰라도 AI로 서비스 만든다\"…한국외대, 바이브코딩 경진대회 성료",
+      "source": "뉴시스",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBjNmwzbTNPUHpJN0lpZU84WW8zcXpWZ3hGRi10VGxTcWxDbS12bElYVHhJakFETzhyNnBNUk5TSWRCRXRSZkhxUFlybk1WM0lvQjNBem56eFpBbWtDOHFFS9IBeEFVX3lxTE5WQVBsUGZLZWtXMF9ieXlvVng3YTZWSTR5QURJWGtvZ0UtY1U5aWxNZVV0N2tSc3gtaGdPZk1ZS0Uxb0pPNVRZY2pyMEE1bU1TNi0ycWNmakctNVQ3dUxDZEgxLXVPdVNsYkNqNld6TlUtMlJPM1dxcA?oc=5",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "pulse-en-free-courses-16",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Amii says its free AI course for Canadians is now live",
+      "source": "Digg",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1LU0RmWUFrYl9UNEhYNHZRbFdLWWdBY1Y5Y0ctOWd1ZkoyT1dkN04yNGVYUERNVnA1T19uMFJvMXpZdw?oc=5",
+      "publishedAt": "2026-12-21"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 챗GPT 마케팅과 매그니픽으로 브랜드 시안 받기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9MQ01QZEdMeGZQbWNmdFFMWXpTd3ZWTzZ2anF2MWo1blJ6WXlMb2FYVFoycGJmOWZHdU14U0xSNTB3a2MtRFpKQzVhZlVwZkU?oc=5",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 힉스필드 애니메 스튜디오로 같은 캐릭터 장면 잇기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1IMng4dFJhRnktSUpQTG9mZ3dBNnlSRV9oQWhSdTVPbHZLdVlINUc3M3dOU1R4SDJiUlJicTdEUVQzWUZCVFg1SU1JNUFUb0k?oc=5",
+      "publishedAt": "2026-12-20"
+    },
+    {
+      "id": "pulse-ko-ai-tips-9",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 클로드에서 연결 앱으로 파일 보내고 가져오는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5pOFZPdHNDcXFBQXdQVWJLSlkxeTJvUXdqdVJaekFGc3RENzZLZ0JSUE5tTXlLdnJXdkFOM3p3bFVTcUlrb0NMTnR0OHdwdVk?oc=5",
+      "publishedAt": "2026-12-20"
+    },
+    {
       "id": "pulse-en-vibe-coding-games-10",
       "category": "vibe-coding-games",
       "lang": "en",
@@ -1200,51 +1245,6 @@
       "publishedAt": "2026-12-20"
     },
     {
-      "id": "pulse-en-free-courses-16",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Free AI course for Canadians: AI for All",
-      "source": "Turkville",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNVVhaelpNdVIzTHYyalVKN2xMVnYyaERrdTJtN3pfS1dpNS1XNUtKUld0MlYwUndpdlFiWDJqYnFHMXNXR1ZUcDhDd1hLdjBZa1hRWDBLN1d0TmVLbUlHVTM5bEhwLTMteG41QVVvVkcyT0ZnOVdaOWYxX3BsNkdFQ09UTWpuQU9RSUM2ZXFzNEMzNFJsZ1pJZVVSUFRwbnFlMklUVXdqY19zX3RpMFhuM0dWSVZWVXJhZWNKV3dZMjZKQl9QZnRBdnhqRGtwOUJCQXdlS2RBalZnTjhDdzVLdjhn?oc=5",
-      "publishedAt": "2026-12-20"
-    },
-    {
-      "id": "pulse-ko-ai-tips-7",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 힉스필드 시댄스 2.6 플래시로 초안 뒤 4K 영상 생성하기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1GTWxXOWZLQmtZRmVZVGFfaXdsLWRod0xGNUQtZ1VNQ2JFQ05ESUlIeEVJemtfWF9hSVlPVEwwMVFUZ1YwX0RTN1lIZFItdEk?oc=5",
-      "publishedAt": "2026-12-19"
-    },
-    {
-      "id": "pulse-ko-ai-tips-9",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 애플워치에서 챗GPT 닷과 대화하고 통화하는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9aREtaWENDb2xFZTFyU0l4MW54SVdEdkRzaVROUTdNQnEwRjdVcU5pWnZQcmQwS1dWaUNWNkRiT015QnAyS2J4Zjc3SjRqSFU?oc=5",
-      "publishedAt": "2026-12-19"
-    },
-    {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 구글 비즈로 업무 문서를 안내 영상으로 바꾸는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9TN2Q2cGtCbHlIWXR5OGxQWjdtOGE2R2hvZzUtOTE0YVZnNmVuMTNpenhhblp0MExMbjdLRkVRU3UweHNockl3TlBPYXdCYUU?oc=5",
-      "publishedAt": "2026-12-18"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-11",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "What's the real difference vibe coding a game in Godot vs. Three.js?",
-      "source": "Howl.link",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBZa2FSU0xsY2l5bGRkN1g5dWo4Qm5LY0l0aEZyS1VtM3MzWk9jYnJ2TmVrNmYyTl96QXBZ?oc=5",
-      "publishedAt": "2026-12-18"
-    },
-    {
       "id": "pulse-en-ai-tips-18",
       "category": "ai-tips",
       "lang": "en",
@@ -1252,15 +1252,6 @@
       "source": "OrcaRouter",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ET2JtT3RhYlBTcUI2M0Y5YVZ3LW5BWHBOVEtqZ2laeVR3NDFBNVlYQTFFM1lUNTNYbEJ4SENtalBKbGlEaXRXRlZ5dWRjQnB1YTdQeEdvZ0phRlQ5ZWx0NFFFVXlqcE1FWnNkRFNTVjdKQjQ?oc=5",
       "publishedAt": "2026-12-18"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "서부발전, ‘2026년 바이브 코딩 페스타’ 행정안전부 장관상 수상",
-      "source": "스트레이트뉴스",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE81REdYdXFPSXpPVkY3NmxFbFVZZlgxOFBXZlRmR2lxcnVKV2t5ZHlJV2pkTTZobE5jd0xWT0hRZzlFZnctd21penhHd1ZrY1h4ZTJBcUxKTU5XTW1xYW0wUElERUhPa2RnMk1FbWNNd3Iwa0XSAXdBVV95cUxPRG92b2xDSFQ3T1l0cUxxdkw0WmFhb19QckhZZkllcUcyLTRtUnFhXzJrNnc2WTFjSnFqcVNYWUpDbl9iUlpvQmJCVldPVXcxcjlaZVg1TzJVQ2lUdWptQWJfSHdDT1ZEVG5nR1d3cms2VnRNQWwwWQ?oc=5",
-      "publishedAt": "2026-12-17"
     },
     {
       "id": "pulse-en-vibe-coding-games-12",
@@ -1281,7 +1272,7 @@
       "publishedAt": "2026-12-17"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-1",
+      "id": "pulse-ko-vibe-coding-games-2",
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "Ask HN: 동료들이 바이브 코딩으로 만든 도구를 쓰고 계신가요?",
@@ -1294,7 +1285,7 @@
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "무안・목포・신안, 상상이 수업이 되는 교실, 바이브 코딩으로 열다!",
-      "source": "jngjedu.kr",
+      "source": "전남교육통",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1rdTFkeUNSTnlTMGdyWG4zREJnaGh4UG9oaENYV2RCc3ZtTjdtNm10Z1hZY0JxNkZJQndwZFIyXzFnZDd0ZnhpRTZNRzZub1A0Mms4bTI3RkZpOG10X2ViWXhhWkNUUW5p?oc=5",
       "publishedAt": "2026-12-16"
     },
@@ -1308,7 +1299,7 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-en-ai-side-hustle-14",
+      "id": "pulse-en-ai-side-hustle-15",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Teen Founder's Viral AI Side Hustle Fades",
@@ -1335,7 +1326,16 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-side-hustle-15",
+      "id": "pulse-en-vibe-coding-games-11",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Nintendo game cartridges just joined the vibe-coding party thanks to Epilogue",
+      "source": "The Verge",
+      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPS0g5WUM2NkZIM2hCc2RZSkV6dWptZi1FVHNzaFFseVJHWHJHcGtFajhKZkd1dms4QlhPWlpsVkZmaGE1M05VV0tqeWdtMVhCVS1jYTI2MkhnM3ZWOGZRNmFnN3prbFNteV9qVm9ibXlKQm0tTFVGZTVRa1RqeF9YYVk3S2RqYVB0TVpzS2wwNnZ5bmJtX3R2RVgydlRkQUhuUDJtUm9tNUZaNERi?oc=5",
+      "publishedAt": "2026-12-11"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-14",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Could your AI side hustle put your freelance status at risk?",
