@@ -35,9 +35,11 @@ const RANKINGS_PATH = path.join(ROOT, 'src', 'data', 'rankings.json');
 const HARDWARE_ROI_PATH = path.join(ROOT, 'src', 'data', 'hardware-roi.json');
 const TRENDS_PATH = path.join(ROOT, 'src', 'data', 'trends.json');
 const REPORT_PATH = path.join(ROOT, 'sync-report.md');
+const RADAR_REPORT_PATH = path.join(ROOT, 'frontier-radar-report.md');
 
 const DRY_RUN = process.argv.includes('--dry-run');
 const HARDWARE_ONLY = process.argv.includes('--hardware-only');
+const RADAR_ONLY = process.argv.includes('--radar-only');
 const TODAY = new Date().toISOString().slice(0, 10);
 
 const LINK_TIMEOUT_MS = 8_000;
@@ -48,11 +50,21 @@ const NEW_MODEL_WINDOW_DAYS = 14;
 const USER_AGENT = 'AISpecLab-DataSync/1.0 (+weekly link verification bot)';
 
 const LOCALES = ['en', 'ko', 'ja', 'es'];
+const BIG6_HF_ORGS = [
+  'meta-models',
+  'meta-llama',
+  'deepseek-ai',
+  'Qwen',
+  'google',
+  'moonshotai',
+  'mistralai',
+];
 const FRONTIER_PROVIDERS = [
   'openai',
   'anthropic',
   'google',
   'meta',
+  'meta-models',
   'meta-llama',
   'mistralai',
   'qwen',
@@ -408,6 +420,96 @@ async function queryHuggingFace(models) {
   return results;
 }
 
+function normalizeModelFamilyKey(repoId) {
+  const lower = String(repoId || '').toLowerCase().split(':')[0];
+  const [org, name = ''] = lower.includes('/') ? lower.split('/', 2) : ['', lower];
+  const cleaned = name
+    .replace(/-(executorch|nvfp4|fp8|fp4|int4|int8|awq|gptq|gguf|mlx|bf16|exl2|assistant|instruct|chat|base|preview).*$/i, '')
+    .replace(/[^a-z0-9.]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `${org}/${cleaned}`;
+}
+
+const AI_PIPELINE_TAGS = new Set([
+  'text-generation',
+  'image-text-to-text',
+  'any-to-any',
+  'text-to-image',
+  'text-to-video',
+  'image-to-video',
+  'text-to-audio',
+  'text-to-speech',
+  'audio-text-to-text',
+  'automatic-speech-recognition',
+]);
+
+async function queryBig6HuggingFaceOrgs(knownRepoIds) {
+  const knownExact = new Set([...knownRepoIds].map((id) => id.toLowerCase()));
+  const knownFamilies = new Set([...knownRepoIds].map((id) => normalizeModelFamilyKey(id)));
+  const cutoffMs = Date.now() - NEW_MODEL_WINDOW_DAYS * 86400 * 1000;
+  const seenFamilies = new Set();
+  const discovered = [];
+  const errors = [];
+
+  await Promise.all(
+    BIG6_HF_ORGS.map(async (org) => {
+      try {
+        const url = `https://huggingface.co/api/models?author=${encodeURIComponent(org)}&sort=lastModified&direction=-1&limit=6`;
+        const list = await fetchJson(url);
+        if (!Array.isArray(list)) return;
+        for (const m of list) {
+          const id = m.id || m.modelId;
+          if (!isNonEmptyString(id)) continue;
+          const ts = Date.parse(m.lastModified || '');
+          if (Number.isNaN(ts) || ts < cutoffMs) continue;
+          const downloads = typeof m.downloads === 'number' ? m.downloads : 0;
+          const likes = typeof m.likes === 'number' ? m.likes : 0;
+          const tag = String(m.pipeline_tag || '');
+          // Keep consumer AI models (or viral >= 150 likes) and skip niche bioinformatics/non-AI checkpoints
+          if (org === 'google' && tag && !AI_PIPELINE_TAGS.has(tag) && likes < 150) continue;
+          if (org === 'google' && !tag && likes < 150) continue;
+          if (downloads < 300 && likes < 15) continue;
+          const lower = id.toLowerCase();
+          const family = normalizeModelFamilyKey(id);
+          if (seenFamilies.has(family)) continue;
+          seenFamilies.add(family);
+          discovered.push({
+            id,
+            org,
+            likes,
+            downloads,
+            lastModified: String(m.lastModified || '').slice(0, 10),
+            alreadyTracked: knownExact.has(lower) || knownFamilies.has(family),
+          });
+        }
+      } catch (err) {
+        errors.push(`${org}: ${String(err?.message || err)}`);
+      }
+    }),
+  );
+
+  discovered.sort((a, b) => (b.likes * 10 + b.downloads / 100) - (a.likes * 10 + a.downloads / 100));
+  return {
+    ok: discovered.length > 0 || errors.length < BIG6_HF_ORGS.length,
+    items: discovered,
+    untracked: discovered.filter((d) => !d.alreadyTracked),
+    errors,
+  };
+}
+
+async function queryBig6XHeadlines() {
+  const url =
+    'https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Claude+OR+%22Google+DeepMind%22+OR+Gemini+OR+DeepSeek+OR+%22Alibaba+Qwen%22+OR+%22Meta+AI%22+OR+%22Muse+Glimmer%22)+(release+OR+launch+OR+announces+OR+%22on+X%22)+when:2d&hl=en-US&gl=US&ceid=US:en';
+  try {
+    const res = await fetchWithTimeout(url, {}, 10_000);
+    if (!res.ok) return [];
+    const xml = await res.text();
+    return parseSimpleRss(xml, 8);
+  } catch {
+    return [];
+  }
+}
+
 async function queryHuggingFaceTrending(knownRepoIds) {
   try {
     const url = 'https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=30&filter=text-generation';
@@ -430,14 +532,21 @@ async function queryOpenRouter(models) {
     const list = Array.isArray(data?.data) ? data.data : [];
     const ids = new Set(list.map((m) => m.id));
     const cutoff = Date.now() / 1000 - NEW_MODEL_WINDOW_DAYS * 86400;
+    const seenBaseIds = new Set();
     const newFrontier = list
       .filter((m) => typeof m.created === 'number' && m.created >= cutoff)
       .filter((m) => FRONTIER_PROVIDERS.includes(String(m.id).split('/')[0]))
       .sort((a, b) => b.created - a.created)
+      .filter((m) => {
+        const base = String(m.id || '').toLowerCase().split(':')[0];
+        if (seenBaseIds.has(base)) return false;
+        seenBaseIds.add(base);
+        return true;
+      })
       .slice(0, 15)
       .map((m) => ({
-        id: m.id,
-        name: m.name || m.id,
+        id: String(m.id).split(':')[0],
+        name: String(m.name || m.id).replace(/\s*\((batch|free|extended|beta)\)\s*$/i, ''),
         created: new Date(m.created * 1000).toISOString().slice(0, 10),
         contextLength: m.context_length ?? null,
       }));
@@ -744,8 +853,138 @@ async function syncHardwareRoiCatalog() {
    Main
    ========================================================================== */
 
+async function runRadarOnly() {
+  log(`Starting Big-6 Frontier Lab Radar${DRY_RUN ? ' (dry run)' : ''} — ${TODAY}`);
+  const models = (await fileExists(LOCAL_MODELS_PATH)) ? await readJson(LOCAL_MODELS_PATH) : [];
+  const rankings = (await fileExists(RANKINGS_PATH)) ? await readJson(RANKINGS_PATH) : null;
+  if (!rankings) {
+    log('rankings.json missing; aborting radar.');
+    process.exitCode = 1;
+    return;
+  }
+
+  const knownHfRepos = new Set([
+    ...models.map((m) => m.hfRepoId).filter(Boolean),
+    ...(rankings.entries || []).map((e) => e.hfRepoId).filter(Boolean),
+  ]);
+  const knownOrIds = new Set(
+    [
+      ...models.map((m) => m.openRouterId).filter(Boolean),
+      ...(rankings.entries || []).map((e) => e.openRouterId).filter(Boolean),
+    ].map((id) => String(id).toLowerCase().split(':')[0]),
+  );
+
+  const [big6Hf, trending, openRouter, xHeadlines] = await Promise.all([
+    queryBig6HuggingFaceOrgs(knownHfRepos),
+    queryHuggingFaceTrending(knownHfRepos),
+    queryOpenRouter(models),
+    queryBig6XHeadlines(),
+  ]);
+
+  const untrackedOpenRouter = (openRouter.newFrontier || []).filter(
+    (m) => !knownOrIds.has(String(m.id).toLowerCase().split(':')[0]),
+  );
+
+  // Merge Big-6 HF org drops first (highest signal), then general HF trending (deduped)
+  const mergedHf = [];
+  const seenHf = new Set();
+  for (const item of [...big6Hf.untracked, ...big6Hf.items, ...(trending.items || [])]) {
+    const key = String(item.id || '').toLowerCase();
+    if (!key || seenHf.has(key)) continue;
+    seenHf.add(key);
+    mergedHf.push({
+      id: item.id,
+      likes: item.likes ?? null,
+      downloads: item.downloads ?? null,
+      url: `https://huggingface.co/${item.id}`,
+    });
+    if (mergedHf.length >= 8) break;
+  }
+
+  const nextTrendingFeed = {
+    hfTrendingLocal: mergedHf.length > 0 ? mergedHf : rankings.trendingFromApis?.hfTrendingLocal || [],
+    openRouterNewest: openRouter.ok
+      ? openRouter.newFrontier.slice(0, 8)
+      : rankings.trendingFromApis?.openRouterNewest || [],
+  };
+
+  const rankingsChanged = JSON.stringify(rankings.trendingFromApis || {}) !== JSON.stringify(nextTrendingFeed);
+  if (rankingsChanged) {
+    rankings.trendingFromApis = nextTrendingFeed;
+    if (!rankings.lastSynced || TODAY > rankings.lastSynced) {
+      rankings.lastSynced = TODAY;
+    }
+  }
+
+  const validationErrors = rankingsChanged ? validateRankingsCatalog(rankings) : [];
+  if (validationErrors.length > 0) {
+    console.error('[radar] Validation errors:', validationErrors);
+    process.exitCode = 1;
+    return;
+  }
+
+  const hasActionableNews = rankingsChanged || big6Hf.untracked.length > 0 || untrackedOpenRouter.length > 0;
+  log(
+    `Radar result: big6HfUntracked=${big6Hf.untracked.length}, untrackedOpenRouter=${untrackedOpenRouter.length}, xHeadlines=${xHeadlines.length}, rankingsChanged=${rankingsChanged}`,
+  );
+
+  const L = [];
+  L.push(`# 🚨 Big-6 AI Lab Real-Time Release Radar — ${TODAY}`);
+  L.push('');
+  L.push('> Automated every 6 hours by `scripts/sync-ai-data.mjs --radar-only` (Anthropic · OpenAI · Google · DeepSeek · Alibaba Qwen · Meta · Moonshot · Mistral).');
+  L.push('> Review and merge to update `/rankings/` live launch radar — nothing is ever auto-pushed to `main`.');
+  L.push('');
+  L.push(`## 🤗 Untracked Big-6 Hugging Face Org Releases (${big6Hf.untracked.length})`);
+  L.push('');
+  if (big6Hf.untracked.length === 0) L.push('All recent Big-6 HF org flagship models are already tracked in catalog 🎉');
+  else {
+    for (const m of big6Hf.untracked) {
+      L.push(`- **[${mdEscape(m.id)}](https://huggingface.co/${m.id})** (\`${m.org}\`, updated ${m.lastModified}) — ⬇️ ${m.downloads.toLocaleString('en-US')} · ❤️ ${m.likes}`);
+    }
+  }
+  L.push('');
+  L.push(`## ☁️ Untracked OpenRouter Big-6 Frontier Releases (${untrackedOpenRouter.length})`);
+  L.push('');
+  if (untrackedOpenRouter.length === 0) L.push('All recent OpenRouter Big-6 frontier models are already tracked 🎉');
+  else {
+    for (const m of untrackedOpenRouter) {
+      L.push(`- \`${mdEscape(m.id)}\` — **${mdEscape(m.name)}** (${m.created}${m.contextLength ? `, ${m.contextLength.toLocaleString('en-US')} ctx` : ''})`);
+    }
+  }
+  L.push('');
+  L.push(`## 𝕏 Latest Big-6 X (Twitter) & Lab Launch Headlines (Last 48h)`);
+  L.push('');
+  if (xHeadlines.length === 0) L.push('No breaking RSS headlines fetched.');
+  else {
+    for (const h of xHeadlines) {
+      L.push(`- [${mdEscape(h.title)}](${h.url}) — _${mdEscape(h.source)}_ (${h.publishedAt})`);
+    }
+  }
+  L.push('');
+
+  if (DRY_RUN) {
+    console.log('\n' + L.join('\n'));
+    return;
+  }
+
+  if (rankingsChanged) {
+    await writeFile(RANKINGS_PATH, `${JSON.stringify(rankings, null, 2)}\n`, 'utf8');
+    await writeFile(RADAR_REPORT_PATH, `${L.join('\n')}\n`, 'utf8');
+    log(`Updated src/data/rankings.json & wrote ${path.relative(ROOT, RADAR_REPORT_PATH)}`);
+  } else if (hasActionableNews) {
+    log('Untracked releases noted, but rankings.json trendingFromApis is already up to date — skipping duplicate PR.');
+  } else {
+    log('No new Big-6 changes — skipping write.');
+  }
+}
+
 async function main() {
   log(`Starting${DRY_RUN ? ' (dry run)' : ''} — ${TODAY}`);
+
+  if (RADAR_ONLY) {
+    await runRadarOnly();
+    return;
+  }
 
   if (HARDWARE_ONLY) {
     await syncHardwareRoiCatalog();
@@ -822,7 +1061,12 @@ async function main() {
     }
   }
 
-  const trending = await queryHuggingFaceTrending(new Set(modelList.map((m) => m.hfRepoId).filter(Boolean)));
+  const knownHfRepos = new Set([
+    ...modelList.map((m) => m.hfRepoId).filter(Boolean),
+    ...rankingList.map((e) => e.hfRepoId).filter(Boolean),
+  ]);
+  const big6Hf = await queryBig6HuggingFaceOrgs(knownHfRepos);
+  const trending = await queryHuggingFaceTrending(knownHfRepos);
   log('Querying OpenRouter public model list…');
   const openRouter = await queryOpenRouter(modelList);
 
@@ -931,17 +1175,27 @@ async function main() {
       }
     }
 
+    const mergedHfTrending = [];
+    const seenHfTrending = new Set();
+    for (const t of [...(big6Hf.untracked || []), ...(trending.items || []), ...(big6Hf.items || [])]) {
+      const k = String(t.id || '').toLowerCase();
+      if (!k || seenHfTrending.has(k)) continue;
+      seenHfTrending.add(k);
+      mergedHfTrending.push({
+        id: t.id,
+        likes: t.likes ?? null,
+        downloads: t.downloads ?? null,
+        url: `https://huggingface.co/${t.id}`,
+      });
+      if (mergedHfTrending.length >= 8) break;
+    }
+
     const nextTrendingFeed = {
-      hfTrendingLocal: trending.ok
-        ? trending.items.slice(0, 6).map((t) => ({
-            id: t.id,
-            likes: t.likes ?? null,
-            downloads: t.downloads ?? null,
-            url: `https://huggingface.co/${t.id}`,
-          }))
+      hfTrendingLocal: mergedHfTrending.length > 0
+        ? mergedHfTrending
         : rankings.trendingFromApis?.hfTrendingLocal || [],
       openRouterNewest: openRouter.ok
-        ? openRouter.newFrontier.slice(0, 6)
+        ? openRouter.newFrontier.slice(0, 8)
         : rankings.trendingFromApis?.openRouterNewest || [],
     };
     if (JSON.stringify(rankings.trendingFromApis || {}) !== JSON.stringify(nextTrendingFeed)) {

@@ -1,0 +1,67 @@
+name: Frontier AI Lab Radar (Big-6 · 6h)
+
+on:
+  schedule:
+    # Runs every 6 hours (04:17, 10:17, 16:17, 22:17 KST) to catch Anthropic/OpenAI/Google/DeepSeek/Qwen/Meta drops fast
+    - cron: '17 1,7,13,19 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: frontier-lab-radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    name: Detect Big-6 AI Lab releases & open safe PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Scan Big-6 HF Orgs, OpenRouter & X breaking launches
+        id: radar
+        run: |
+          node scripts/sync-ai-data.mjs --radar-only
+          if [ -f frontier-radar-report.md ]; then
+            echo "has_update=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_update=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate JSON & TypeScript
+        if: steps.radar.outputs.has_update == 'true'
+        run: |
+          node -e '
+            const fs = require("fs");
+            const r = JSON.parse(fs.readFileSync("src/data/rankings.json", "utf8"));
+            if (!Array.isArray(r.entries) || r.entries.length === 0) throw new Error("Empty rankings");
+            console.log("Valid rankings.json entries:", r.entries.length, "hfTrending:", (r.trendingFromApis?.hfTrendingLocal || []).length, "openRouterNewest:", (r.trendingFromApis?.openRouterNewest || []).length);
+          '
+          npx tsc --noEmit
+
+      - name: Open Safe Pull Request (never pushes to main)
+        if: steps.radar.outputs.has_update == 'true'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          branch: chore/frontier-lab-radar
+          base: main
+          delete-branch: true
+          add-paths: |
+            src/data/rankings.json
+          commit-message: 'chore(radar): Big-6 AI lab new release radar update'
+          title: '🚨 chore(radar): Big-6 AI Lab New Release Radar'
+          body-path: frontier-radar-report.md

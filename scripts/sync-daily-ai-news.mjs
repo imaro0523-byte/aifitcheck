@@ -5,10 +5,10 @@
  * Collects live public AI headlines, researcher posts & developer discussions daily from:
  *   1. Latent Space [AINews] RSS (매일 AI X/Twitter 전문가·연구자·디스코드 핵심 종합)
  *   2. AI Expert Direct Feeds (Simon Willison Atom, Ethan Mollick Bluesky 공식 RSS, Nathan Lambert Interconnects)
- *   3. Official Primary AI Labs (Hugging Face Blog, Google DeepMind Blog, OpenAI News)
- *   4. X & Threads Viral AI Buzz RSS (Google News Global & Korea X/Threads/AI 뉴스) + AI타임스 Korea RSS
- *   5. GeekNews Atom RSS (국내 개발자 실사용 반응) & Hacker News Algolia AI API
- *   6. Hugging Face Daily Papers API, YouTube JoCoding & Reddit r/LocalLLaMA (graceful optional)
+ *   3. Official Primary AI Labs (OpenAI, Anthropic, Google DeepMind, Alibaba Qwen, Meta AI, Hugging Face)
+ *   4. Big-6 AI Labs Direct Real-Time APIs (Hugging Face Official Orgs + OpenRouter Frontier Launches)
+ *   5. Big-6 X (Twitter) & Threads Breaking Launch Buzz (Global EN & Korea KO) + AI타임스 Korea RSS
+ *   6. GeekNews Atom RSS, Hacker News Algolia AI API, Hugging Face Daily Papers, YouTube JoCoding & Reddit r/LocalLLaMA
  *
  * Synthesizes a 100% ORIGINAL, copyright-safe structured daily newsletter issue
  * (never copying transcripts or articles verbatim) via Gemini API (if GEMINI_API_KEY is set)
@@ -45,7 +45,31 @@ const MAX_STORED_ISSUES = 180;
 const ARGS = new Set(process.argv.slice(2));
 const DRY_RUN = ARGS.has('--dry-run');
 const FORCE = ARGS.has('--force');
+const EVENING_REFRESH = ARGS.has('--evening-refresh');
 const TRENDS_ONLY = ARGS.has('--trends-only');
+
+const BIG6_HF_ORGS = [
+  'meta-models',
+  'meta-llama',
+  'deepseek-ai',
+  'Qwen',
+  'google',
+  'moonshotai',
+  'mistralai',
+];
+
+const BIG6_OPENROUTER_PREFIXES = new Set([
+  'openai',
+  'anthropic',
+  'google',
+  'deepseek',
+  'qwen',
+  'meta',
+  'meta-llama',
+  'moonshotai',
+  'x-ai',
+  'mistralai',
+]);
 
 /* --------------------------------------------------------------------------
    Load local gitignored .env files (when running locally outside GitHub Actions)
@@ -169,7 +193,7 @@ function balanceCollected(items, maxTotal = 32) {
 }
 
 const AI_KEYWORD_RE =
-  /\b(ai|llm|gpt|claude|gemini|deepseek|qwen|llama|mistral|kimi|flux|veo|wan|solar|ergo|ollama|vram|gpu|rtx|nvidia|agent|coding|copilot|openrouter|huggingface|hugging face|whisper|local ai|open-weight|로컬|인공지능|클로드|제미나이|오픈ai|솔라|에르고|에이전트|모델|코딩)\b/i;
+  /\b(ai|llm|gpt|claude|fable|astra|gemini|helium|carbon|neon|deepseek|qwen|meta|muse|glimmer|llama|mistral|kimi|flux|veo|wan|kling|seedance|solar|ergo|ollama|vram|gpu|rtx|nvidia|agent|coding|copilot|openrouter|huggingface|hugging face|whisper|local ai|open-weight|로컬|인공지능|클로드|제미나이|오픈ai|앤트로픽|딥시크|큐웬|메타|뮤즈|글리머|솔라|에르고|에이전트|모델|코딩)\b/i;
 
 /* --------------------------------------------------------------------------
    Live Public Feed Collectors
@@ -379,12 +403,15 @@ async function collectAllFeeds() {
     }
   }
 
-  // 9. Official Primary AI Labs (Hugging Face Blog, Google DeepMind Blog, OpenAI News)
+  // 9. Official Primary AI Labs (Hugging Face, Google DeepMind, OpenAI, Anthropic, Alibaba Qwen, Meta AI)
   {
     const labFeeds = [
       { name: 'Hugging Face Official Blog', bucket: 'lab-hf', url: 'https://huggingface.co/blog/feed.xml', maxAgeDays: 5 },
       { name: 'Google DeepMind Blog', bucket: 'lab-deepmind', url: 'https://deepmind.google/blog/rss.xml', maxAgeDays: 7 },
       { name: 'OpenAI Official News', bucket: 'lab-openai', url: 'https://openai.com/news/rss.xml', maxAgeDays: 5 },
+      { name: 'Anthropic Official News', bucket: 'lab-anthropic', url: 'https://www.anthropic.com/news/rss.xml', maxAgeDays: 7 },
+      { name: 'Alibaba Qwen Official Blog', bucket: 'lab-qwen', url: 'https://qwenlm.github.io/blog/index.xml', maxAgeDays: 10 },
+      { name: 'Meta AI Engineering Blog', bucket: 'lab-meta', url: 'https://engineering.fb.com/category/ai-research/feed/', maxAgeDays: 7 },
     ];
     for (const lf of labFeeds) {
       const r = await fetchWithTimeout(lf.url);
@@ -399,18 +426,124 @@ async function collectAllFeeds() {
     }
   }
 
-  // 10. X & Threads Viral AI Buzz (Google News Global) + AI Times Korea RSS
+  // 10. Big-6 AI Labs X (Twitter) & Breaking Release Radar (Global EN + Korea KO) + AI Times Korea RSS
   {
-    const xThreadsUrl =
-      'https://news.google.com/rss/search?q=(%22on+X%22+OR+%22posted+on+X%22+OR+%22Threads%22)+(Claude+OR+Gemini+OR+OpenAI+OR+DeepSeek+OR+%22local+AI%22+OR+Anthropic)+when:3d&hl=en-US&gl=US&ceid=US:en';
-    const r = await fetchWithTimeout(xThreadsUrl);
+    const big6XEnUrl =
+      'https://news.google.com/rss/search?q=(OpenAI+OR+Anthropic+OR+Claude+OR+%22Google+DeepMind%22+OR+Gemini+OR+DeepSeek+OR+%22Alibaba+Qwen%22+OR+%22Meta+AI%22+OR+%22Muse+Glimmer%22)+(release+OR+launch+OR+announces+OR+%22open-weight%22+OR+%22on+X%22+OR+%22posted+on+X%22)+when:2d&hl=en-US&gl=US&ceid=US:en';
+    const r = await fetchWithTimeout(big6XEnUrl);
     if (r.ok) {
-      const items = parseRssOrAtom(r.text, 4, { maxAgeDays: 4 });
+      const items = parseRssOrAtom(r.text, 6, { maxAgeDays: 3 });
       if (items.length > 0) {
-        sourcesTracked.push('X & Threads AI Buzz (Global)');
+        sourcesTracked.push('Big-6 AI Labs X & Launch Radar (Global)');
         for (const it of items) {
-          collected.push({ source: 'X & Threads AI Buzz', bucket: 'x-threads-buzz', lang: 'en', ...it });
+          collected.push({ source: 'Big-6 X & Launch Radar', bucket: 'big6-x-en', lang: 'en', ...it });
         }
+      }
+    }
+  }
+
+  {
+    const big6XKoUrl =
+      'https://news.google.com/rss/search?q=(%EC%98%A4%ED%94%88AI+OR+%EC%95%A4%ED%8A%B8%EB%A1%9C%ED%94%BD+OR+%ED%81%B4%EB%A1%9C%EB%93%9C+OR+%EC%A0%9C%EB%AF%B8%EB%82%98%EC%9D%B4+OR+%EB%94%A5%EC%8B%9C%ED%81%AC+OR+%ED%81%90%EC%9B%AC+OR+%EB%A9%94%ED%83%80+OR+%22%EB%AE%A4%EC%A6%88+%EA%B8%80%EB%A6%AC%EB%A8%B8%22)+(%EC%B6%9C%EC%8B%9C+OR+%EA%B3%B5%EA%B0%9C+OR+%EB%B0%9C%ED%91%9C+OR+%EC%98%A4%ED%94%88%EC%86%8C%EC%8A%A4+OR+X+OR+%ED%8A%B8%EC%9C%84%ED%84%B0)+when:2d&hl=ko&gl=KR&ceid=KR:ko';
+    const r = await fetchWithTimeout(big6XKoUrl);
+    if (r.ok) {
+      const items = parseRssOrAtom(r.text, 5, { maxAgeDays: 3 });
+      if (items.length > 0) {
+        sourcesTracked.push('Big-6 AI Labs X & 신모델 속보 (Korea)');
+        for (const it of items) {
+          collected.push({ source: 'Big-6 신모델 속보 (KR)', bucket: 'big6-x-ko', lang: 'ko', ...it });
+        }
+      }
+    }
+  }
+
+  // 11. Direct Big-6 Hugging Face Official Org Live Release Monitor (Zero-Key, Instant)
+  const big6BreakingReleases = [];
+  {
+    const cutoffMs = Date.now() - 7 * 24 * 3600 * 1000;
+    const orgResults = await Promise.all(
+      BIG6_HF_ORGS.map(async (org) => {
+        const r = await fetchWithTimeout(
+          `https://huggingface.co/api/models?author=${encodeURIComponent(org)}&sort=lastModified&direction=-1&limit=4`,
+          {},
+          10000,
+        );
+        if (!r.ok) return [];
+        try {
+          const arr = JSON.parse(r.text);
+          if (!Array.isArray(arr)) return [];
+          return arr
+            .filter((m) => {
+              const ts = Date.parse(m.lastModified || '');
+              return !Number.isNaN(ts) && ts >= cutoffMs && ((m.downloads || 0) >= 100 || (m.likes || 0) >= 10);
+            })
+            .slice(0, 2)
+            .map((m) => ({
+              org,
+              id: m.id || m.modelId,
+              downloads: m.downloads || 0,
+              likes: m.likes || 0,
+              lastModified: String(m.lastModified || '').slice(0, 10),
+            }));
+        } catch {
+          return [];
+        }
+      }),
+    );
+    const hfFresh = orgResults.flat().sort((a, b) => (b.likes + b.downloads / 100) - (a.likes + a.downloads / 100));
+    if (hfFresh.length > 0) {
+      sourcesTracked.push('Big-6 Hugging Face Orgs (Live API)');
+      for (const m of hfFresh.slice(0, 6)) {
+        big6BreakingReleases.push(m.id);
+        collected.push({
+          source: `HF Official Org (${m.org})`,
+          bucket: 'big6-hf-api',
+          lang: 'en',
+          title: `[New Open Model Release] ${m.id} (${m.downloads.toLocaleString('en-US')} downloads, ${m.likes} likes, updated ${m.lastModified})`,
+          url: `https://huggingface.co/${m.id}`,
+          published: m.lastModified,
+        });
+      }
+    }
+  }
+
+  // 12. Direct OpenRouter Big-6 Frontier Model Launch Monitor (Zero-Key, Instant)
+  {
+    const r = await fetchWithTimeout('https://openrouter.ai/api/v1/models', {}, 12000);
+    if (r.ok) {
+      try {
+        const j = JSON.parse(r.text);
+        const list = Array.isArray(j?.data) ? j.data : [];
+        const cutoffSec = Date.now() / 1000 - 7 * 86400;
+        const seenBase = new Set();
+        const freshOr = list
+          .filter((m) => typeof m.created === 'number' && m.created >= cutoffSec)
+          .filter((m) => BIG6_OPENROUTER_PREFIXES.has(String(m.id || '').split('/')[0]))
+          .sort((a, b) => b.created - a.created)
+          .filter((m) => {
+            const base = String(m.id || '').split(':')[0];
+            if (seenBase.has(base)) return false;
+            seenBase.add(base);
+            return true;
+          })
+          .slice(0, 6);
+        if (freshOr.length > 0) {
+          sourcesTracked.push('OpenRouter Big-6 Frontier Launches (Live API)');
+          for (const m of freshOr) {
+            const createdStr = new Date(m.created * 1000).toISOString().slice(0, 10);
+            big6BreakingReleases.push(m.id);
+            collected.push({
+              source: 'OpenRouter Frontier Launch',
+              bucket: 'big6-openrouter-api',
+              lang: 'en',
+              title: `[New Frontier Launch] ${m.name || m.id} (${m.id}, ${m.context_length ? `${Math.round(m.context_length / 1000)}K ctx, ` : ''}released ${createdStr})`,
+              url: `https://openrouter.ai/${String(m.id).split(':')[0]}`,
+              published: createdStr,
+            });
+          }
+        }
+      } catch {
+        // Ignore parse failure
       }
     }
   }
@@ -428,7 +561,11 @@ async function collectAllFeeds() {
     }
   }
 
-  return { collected: balanceCollected(collected, 32), sourcesTracked: Array.from(new Set(sourcesTracked)) };
+  return {
+    collected: balanceCollected(collected, 38),
+    sourcesTracked: Array.from(new Set(sourcesTracked)),
+    big6BreakingReleases: Array.from(new Set(big6BreakingReleases)),
+  };
 }
 
 /* --------------------------------------------------------------------------
@@ -440,11 +577,19 @@ async function synthesizeWithGemini({ dateStr, issueNumber, collected, sourcesTr
     return null;
   }
 
-  const model = (process.env.NEWS_GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const candidateModels = Array.from(
+    new Set(
+      [
+        (process.env.NEWS_GEMINI_MODEL || '').trim(),
+        'gemini-helium',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash',
+      ].filter(Boolean),
+    ),
+  );
 
   const feedSummary = collected
-    .slice(0, 32)
+    .slice(0, 38)
     .map((it, idx) => `${idx + 1}. [${it.source}] ${it.title} | URL: ${it.url}`)
     .join('\n');
 
@@ -502,31 +647,36 @@ Return ONLY valid raw JSON (no markdown code fences) matching this exact TypeScr
   "readingTimeMin": 5
 }`;
 
-  try {
-    const res = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.35,
-        },
-      }),
-    });
-    if (!res.ok) {
-      const errBody = await res.text();
-      console.warn(`[daily-news] Gemini HTTP ${res.status}: ${errBody.slice(0, 200)}`);
-      return null;
+  for (const model of candidateModels) {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: 'application/json',
+            temperature: 0.35,
+          },
+        }),
+      });
+      if (!res.ok) {
+        const errBody = await res.text();
+        console.warn(`[daily-news] Gemini (${model}) HTTP ${res.status}: ${errBody.slice(0, 180)}`);
+        continue;
+      }
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      const cleaned = rawText.replace(/^```json\s*|\s*```$/g, '').trim();
+      const parsed = JSON.parse(cleaned);
+      return { issue: parsed, modelUsed: model };
+    } catch (err) {
+      console.warn(`[daily-news] Gemini (${model}) synthesis failed (${err.message}); trying next fallback model...`);
     }
-    const data = await res.json();
-    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    const cleaned = rawText.replace(/^```json\s*|\s*```$/g, '').trim();
-    return JSON.parse(cleaned);
-  } catch (err) {
-    console.warn(`[daily-news] Gemini synthesis failed (${err.message}); using deterministic fallback.`);
-    return null;
   }
+  console.warn('[daily-news] All Gemini models failed; using deterministic fallback.');
+  return null;
 }
 
 /* --------------------------------------------------------------------------
@@ -844,14 +994,28 @@ async function main() {
   const validModelSlugs = new Set(models.map((m) => m.slug));
 
   const existingIdx = (catalog.issues || []).findIndex((i) => i.date === dateStr);
-  if (existingIdx !== -1 && !FORCE && !DRY_RUN) {
+  if (existingIdx !== -1 && !FORCE && !DRY_RUN && !EVENING_REFRESH) {
     console.log(`[daily-news] Issue for ${dateStr} already exists (${catalog.issues[existingIdx].slug}). Skipping.`);
     return;
   }
 
-  console.log(`[daily-news] Collecting live AI news & community feeds for ${dateStr}...`);
-  const { collected, sourcesTracked } = await collectAllFeeds();
+  console.log(`[daily-news] Collecting live AI news, Big-6 Labs & X feeds for ${dateStr}...`);
+  const { collected, sourcesTracked, big6BreakingReleases } = await collectAllFeeds();
   console.log(`[daily-news] Collected ${collected.length} raw items across ${sourcesTracked.length} live sources: ${sourcesTracked.join(', ')}`);
+
+  if (existingIdx !== -1 && EVENING_REFRESH && !FORCE && !DRY_RUN) {
+    const existingBlob = JSON.stringify(catalog.issues[existingIdx]).toLowerCase();
+    const newUnmentioned = big6BreakingReleases.filter((rid) => {
+      const shortName = String(rid).split('/').pop()?.split(':')[0]?.toLowerCase() || '';
+      const baseStem = shortName.replace(/-(int4|nvfp4|fp8|gguf|executorch|assistant|instruct|preview).*$/i, '');
+      return baseStem.length >= 5 && !existingBlob.includes(baseStem);
+    });
+    if (newUnmentioned.length === 0) {
+      console.log(`[daily-news] --evening-refresh: Issue for ${dateStr} already covers all fresh Big-6 releases. Skipping.`);
+      return;
+    }
+    console.log(`[daily-news] --evening-refresh: Detected unmentioned Big-6 release(s) (${newUnmentioned.slice(0, 4).join(', ')}) — refreshing today's issue!`);
+  }
 
   if (collected.length < 3) {
     console.error('[daily-news] Too few feed items fetched (<3). Aborting cleanly without modifying news.json.');
@@ -861,7 +1025,7 @@ async function main() {
   const maxNum = (catalog.issues || []).reduce((acc, it) => Math.max(acc, Number(it.issueNumber) || 0), 0);
   const nextIssueNumber = existingIdx !== -1 ? catalog.issues[existingIdx].issueNumber : maxNum + 1;
 
-  let issue = await synthesizeWithGemini({
+  const synthResult = await synthesizeWithGemini({
     dateStr,
     issueNumber: nextIssueNumber,
     collected,
@@ -869,7 +1033,8 @@ async function main() {
     deviceSlugs: [...validDeviceSlugs],
     modelSlugs: [...validModelSlugs],
   });
-  let mode = (process.env.NEWS_GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
+  let issue = synthResult?.issue || null;
+  let mode = synthResult?.modelUsed || 'deterministic-fallback';
 
   if (!issue) {
     issue = buildFallbackIssue({ dateStr, issueNumber: nextIssueNumber, collected, sourcesTracked });

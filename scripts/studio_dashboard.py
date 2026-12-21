@@ -63,6 +63,7 @@ SAFE_SCRIPT_ID_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 JOBS_LOCK = threading.Lock()
 JOBS: dict[str, dict] = {}
 CHANNEL_CACHE: dict[str, object] = {"checked": False, "info": None, "error": ""}
+RADAR_CACHE: dict[str, object] = {"ts": 0.0, "data": None}
 
 
 def load_upload_history() -> list[dict]:
@@ -233,41 +234,23 @@ def collect_pipeline_status() -> dict:
     promo_total = len(promo_pack.get("channels") or [])
     promo_done = sum(1 for c in (promo_pack.get("channels") or []) if promo_tracker.get(c["id"]))
 
-    # Detect newly released frontier models in rankings.latestFrontierReleases not yet in ranked entries
-    untracked_frontier: list[dict] = []
-    try:
-        rk_obj = json.loads((ROOT / "src" / "data" / "rankings.json").read_text(encoding="utf-8"))
-        tracked_or = {
-            str(e.get("openRouterId", "")).lower().split(":")[0]
-            for e in (rk_obj.get("entries") or [])
-            if e.get("openRouterId")
-        }
-        lm_obj = json.loads((ROOT / "src" / "data" / "local-models.json").read_text(encoding="utf-8"))
-        for m in lm_obj:
-            if m.get("openRouterId"):
-                tracked_or.add(str(m["openRouterId"]).lower().split(":")[0])
-        seen_base: set[str] = set()
-        major_prefixes = ("openai/", "anthropic/", "google/", "deepseek/", "qwen/", "moonshotai/", "meta/")
-        for rel in (rk_obj.get("latestFrontierReleases") or []):
-            rid = str(rel.get("id", "")).lower()
-            base_id = rid.split(":")[0]
-            if not base_id.startswith(major_prefixes) or base_id in seen_base:
-                continue
-            seen_base.add(base_id)
-            if base_id not in tracked_or:
-                untracked_frontier.append({
-                    "id": base_id,
-                    "name": rel.get("name", base_id),
-                    "releasedAt": rel.get("releasedAt", ""),
-                })
-    except Exception:
-        pass
+    # Detect newly released Big-6 frontier models (cached live HF Orgs + OpenRouter scan, 10m TTL)
+    radar_data = RADAR_CACHE.get("data")
+    if not radar_data or (time.time() - float(RADAR_CACHE.get("ts") or 0.0)) > 600:
+        try:
+            radar_data = sched_mod.scan_big6_frontier_radar()
+            RADAR_CACHE["ts"] = time.time()
+            RADAR_CACHE["data"] = radar_data
+        except Exception:
+            radar_data = {"checkedAt": "-", "combined": [], "totalUntracked": 0, "radarTask": {"installed": False, "status": "미등록", "nextRun": "-"}}
+    untracked_frontier: list[dict] = list((radar_data or {}).get("combined") or [])
 
     return {
         "checkedAt": now_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
         "github": {
             "error": gh_error,
             "dailyNews": latest_workflow("Daily AI News"),
+            "frontierRadar": latest_workflow("Frontier AI Lab Radar"),
             "weeklySync": latest_workflow("Weekly AI Data"),
             "indexNow": latest_workflow("IndexNow"),
             "openPrs": open_prs,
@@ -278,7 +261,8 @@ def collect_pipeline_status() -> dict:
             "rankings": read_last_synced("src/data/rankings.json"),
             "hardwareRoi": read_last_synced("src/data/hardware-roi.json"),
         },
-        "untrackedFrontier": untracked_frontier[:6],
+        "untrackedFrontier": untracked_frontier[:8],
+        "radar": radar_data,
         "scheduler": scheduler_info,
         "autopilot": ap_cfg,
         "youtube": {
@@ -747,6 +731,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         <div id="pipeCheckedAt" style="font-size:12px;color:var(--muted);margin-top:4px;">실시간 상태 조회 중...</div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnScanRadar" class="btn-primary" style="padding:8px 13px;font-size:12px;background:#7c3aed;">🛰️ 빅6 신모델 레이더 지금 스캔</button>
         <button id="btnRefreshPipeline" class="btn-primary" style="padding:8px 13px;font-size:12px;">🔄 전체 현황 새로고침</button>
         <a href="https://github.com/imaro0523-byte/aifitcheck/pulls" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;padding:8px 13px;font-size:12px;">🔀 GitHub 자동 PR 확인 ↗</a>
         <a href="https://github.com/imaro0523-byte/aifitcheck/actions" target="_blank" rel="noopener noreferrer" class="btn-ghost" style="text-decoration:none;padding:8px 13px;font-size:12px;">⚡ GitHub Actions 로그 ↗</a>
@@ -1564,21 +1549,29 @@ async function loadPipelineStatus() {
   const ap = p.autopilot || {};
   const sc = p.scheduler || {};
   const up = (p.youtube && p.youtube.upcomingScheduled) || [];
+  const rd = p.radar || {};
+  const rTask = rd.radarTask || {};
   const stages = [
     {
-      step: "1단계 · 매일 07:17 KST",
-      title: "📰 AI 데일리 뉴스 & 트렌드 수집",
+      step: "0단계 · 6시간마다 실시간 감지",
+      title: "🛰️ 빅6 AI 연구소 + X 신모델 레이더",
+      ok: (p.untrackedFrontier || []).length === 0,
+      detail: `감시 대상: Anthropic·OpenAI·Google·DeepSeek·Qwen·Meta (HF Org + OpenRouter + X)<br/>GitHub 6h Radar: ${fmtRun(p.github?.frontierRadar)} · PC 알림(\\AISpecLab-FrontierRadar): ${rTask.installed ? esc(rTask.status) + " (다음 " + esc(rTask.nextRun) + ")" : "미등록"}<br/>` +
+        ((p.untrackedFrontier && p.untrackedFrontier.length)
+          ? `<span style="color:#fde68a;">🚨 미반영 신규 출시 ${p.untrackedFrontier.length}건 감지: ${p.untrackedFrontier.slice(0, 4).map(x => `<a href="${esc(x.url || '#')}" target="_blank" style="color:#fde68a;">${esc(x.name)}</a>`).join(", ")}</span>`
+          : `✅ 빅6 연구소 최신 신모델이 랭킹·카탈로그에 모두 반영됨 (${esc(rd.checkedAt || "-")})`),
+    },
+    {
+      step: "1단계 · 매일 07:17 & 19:17 KST (2회)",
+      title: "📰 AI 데일리 뉴스 · X 빅6 속보 & 트렌드",
       ok: p.github?.dailyNews?.conclusion === "success",
-      detail: `GitHub Actions: ${fmtRun(p.github?.dailyNews)}<br/>로컬 반영일: 뉴스 ${esc(p.dataFreshness?.news)} · 트렌드 ${esc(p.dataFreshness?.trends)}<br/>방식: 15개 글로벌/국내 소스 수집 → 안전 PR 생성`,
+      detail: `GitHub Actions: ${fmtRun(p.github?.dailyNews)}<br/>로컬 반영일: 뉴스 ${esc(p.dataFreshness?.news)} · 트렌드 ${esc(p.dataFreshness?.trends)}<br/>방식: 빅6 X/공식 블로그/HF/OpenRouter + 조코딩·커뮤니티 20+ 소스 → 안전 PR 생성`,
     },
     {
       step: "2단계 · 매주 월 13:23 KST",
       title: "📊 AI 랭킹·로컬 모델·공식 링크 검증",
       ok: p.github?.weeklySync?.conclusion === "success",
-      detail: `GitHub Actions: ${fmtRun(p.github?.weeklySync)}<br/>로컬 반영일: 랭킹 ${esc(p.dataFreshness?.rankings)} · 장비/환율 ${esc(p.dataFreshness?.hardwareRoi)}<br/>` +
-        ((p.untrackedFrontier && p.untrackedFrontier.length)
-          ? `<span style="color:#fde68a;">🆕 랭킹 미반영 신형 출시 감지: ${p.untrackedFrontier.map(x => esc(x.name)).join(", ")}</span>`
-          : `✅ 주요 프론티어 신형 모델이 랭킹·카탈로그에 최신 반영됨`),
+      detail: `GitHub Actions: ${fmtRun(p.github?.weeklySync)}<br/>로컬 반영일: 랭킹 ${esc(p.dataFreshness?.rankings)} · 장비/환율 ${esc(p.dataFreshness?.hardwareRoi)}<br/>방식: 160+ 공식 다운로드 링크 생존 체크 + HF 다운로드·환율 자동 갱신`,
     },
     {
       step: "3단계 · main 반영 즉시 자동",
@@ -1765,6 +1758,18 @@ document.getElementById("btnViewPipeline").addEventListener("click", () => switc
 document.getElementById("btnViewFeedback").addEventListener("click", () => switchMainView("feedback"));
 document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
 document.getElementById("btnRefreshPipeline").addEventListener("click", loadPipelineStatus);
+document.getElementById("btnScanRadar").addEventListener("click", async () => {
+  const btn = document.getElementById("btnScanRadar");
+  btn.disabled = true;
+  btn.textContent = "🛰️ 빅6 HF·OpenRouter 실시간 스캔 중...";
+  try {
+    await fetch("/api/radar-scan", { method: "POST" });
+    await loadPipelineStatus();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🛰️ 빅6 신모델 레이더 지금 스캔";
+  }
+});
 document.getElementById("btnSyncFeedback").addEventListener("click", () => loadFeedbackInbox(true));
 document.getElementById("btnFbImport").addEventListener("click", async () => {
   const txt = document.getElementById("inpFbTest").value.trim();
@@ -2249,6 +2254,16 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "schedule": st})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 400)
+            return
+
+        if path == "/api/radar-scan":
+            try:
+                radar = sched_mod.scan_big6_frontier_radar()
+                RADAR_CACHE["ts"] = time.time()
+                RADAR_CACHE["data"] = radar
+                self._send_json({"ok": True, "radar": radar})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
         if path == "/api/schedule-run":

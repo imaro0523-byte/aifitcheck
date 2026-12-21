@@ -17,8 +17,10 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import re
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -29,12 +31,27 @@ PROMO_DIR = ROOT / "promo-kits"
 STATE_PATH = PROMO_DIR / "schedule-state.json"
 TRACKER_PATH = PROMO_DIR / "submission-tracker.json"
 LAST_CHECK_PATH = PROMO_DIR / "last-daily-check.json"
+LAST_RADAR_PATH = PROMO_DIR / "last-radar-check.json"
+RADAR_SEEN_PATH = PROMO_DIR / "radar-seen.json"
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
 if not PYTHON_EXE.exists():
     PYTHON_EXE = Path(sys.executable)
 
 KST = dt.timezone(dt.timedelta(hours=9))
 GITHUB_REPO = "imaro0523-byte/aifitcheck"
+BIG6_HF_ORGS = ("meta-models", "meta-llama", "deepseek-ai", "Qwen", "google", "moonshotai", "mistralai")
+BIG6_OR_PREFIXES = (
+    "openai/",
+    "anthropic/",
+    "google/",
+    "deepseek/",
+    "qwen/",
+    "meta/",
+    "meta-llama/",
+    "moonshotai/",
+    "x-ai/",
+    "mistralai/",
+)
 
 DEFAULT_MILESTONES: list[dict[str, Any]] = [
     {
@@ -334,14 +351,222 @@ def run_daily_check(notify: bool = False, ping_indexnow: bool = True) -> dict[st
     return {"log": log, "schedule": get_schedule_status()}
 
 
+def normalize_model_family(repo_id: str) -> str:
+    lower = str(repo_id or "").lower().split(":")[0]
+    org, name = lower.split("/", 1) if "/" in lower else ("", lower)
+    cleaned = re.sub(
+        r"-(executorch|nvfp4|fp8|fp4|int4|int8|awq|gptq|gguf|mlx|bf16|exl2|assistant|instruct|chat|base|preview).*$",
+        "",
+        name,
+    )
+    cleaned = re.sub(r"[^a-z0-9.]+", "-", cleaned).strip("-")
+    return f"{org}/{cleaned}"
+
+
+def query_windows_task(task_name: str) -> dict[str, Any]:
+    info = {"installed": False, "status": "미등록", "nextRun": "-"}
+    try:
+        proc = subprocess.run(
+            ["schtasks", "/Query", "/TN", task_name, "/FO", "LIST", "/V"],
+            capture_output=True,
+            text=True,
+            timeout=6,
+        )
+        if proc.returncode == 0:
+            info["installed"] = True
+            for line in proc.stdout.splitlines():
+                if ":" not in line:
+                    continue
+                k, v = [p.strip() for p in line.split(":", 1)]
+                if k in ("Status", "상태"):
+                    info["status"] = v
+                elif k in ("Next Run Time", "다음 실행 시간"):
+                    info["nextRun"] = v
+    except Exception:
+        pass
+    return info
+
+
+def scan_big6_frontier_radar(window_days: int = 14) -> dict[str, Any]:
+    """Live zero-key scan of Big-6 Hugging Face Orgs + OpenRouter frontier drops vs local catalog."""
+    now_kst = dt.datetime.now(KST)
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    cutoff_dt = now_utc - dt.timedelta(days=window_days)
+    cutoff_ts = cutoff_dt.timestamp()
+
+    known_hf_exact: set[str] = set()
+    known_hf_families: set[str] = set()
+    known_or: set[str] = set()
+
+    for rel in ("src/data/local-models.json", "src/data/rankings.json"):
+        fp = ROOT / rel
+        if not fp.exists():
+            continue
+        try:
+            obj = json.loads(fp.read_text(encoding="utf-8"))
+            items = obj if isinstance(obj, list) else (obj.get("entries") or [])
+            for item in items:
+                hf_id = str(item.get("hfRepoId") or "").strip()
+                if hf_id:
+                    known_hf_exact.add(hf_id.lower())
+                    known_hf_families.add(normalize_model_family(hf_id))
+                or_id = str(item.get("openRouterId") or "").strip()
+                if or_id:
+                    known_or.add(or_id.lower().split(":")[0])
+        except Exception:
+            pass
+
+    untracked_hf: list[dict[str, Any]] = []
+    seen_hf_fam: set[str] = set()
+    for org in BIG6_HF_ORGS:
+        try:
+            url = f"https://huggingface.co/api/models?author={urllib.parse.quote(org)}&sort=lastModified&direction=-1&limit=5"
+            req = urllib.request.Request(url, headers={"User-Agent": "AISpecLab-Radar/1.0"})
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                rows = json.loads(resp.read().decode("utf-8"))
+            for m in rows if isinstance(rows, list) else []:
+                mid = str(m.get("id") or m.get("modelId") or "")
+                if not mid:
+                    continue
+                lm_raw = str(m.get("lastModified") or "")
+                try:
+                    lm_dt = dt.datetime.fromisoformat(lm_raw.replace("Z", "+00:00"))
+                    if lm_dt < cutoff_dt:
+                        continue
+                except Exception:
+                    continue
+                downloads = int(m.get("downloads") or 0)
+                likes = int(m.get("likes") or 0)
+                tag = str(m.get("pipeline_tag") or "")
+                ai_tags = {
+                    "text-generation",
+                    "image-text-to-text",
+                    "any-to-any",
+                    "text-to-image",
+                    "text-to-video",
+                    "image-to-video",
+                    "text-to-audio",
+                    "text-to-speech",
+                    "audio-text-to-text",
+                    "automatic-speech-recognition",
+                }
+                if org == "google" and (not tag or tag not in ai_tags) and likes < 150:
+                    continue
+                if downloads < 300 and likes < 15:
+                    continue
+                fam = normalize_model_family(mid)
+                if mid.lower() in known_hf_exact or fam in known_hf_families or fam in seen_hf_fam:
+                    continue
+                seen_hf_fam.add(fam)
+                untracked_hf.append(
+                    {
+                        "id": mid,
+                        "name": mid,
+                        "org": org,
+                        "source": "Hugging Face",
+                        "releasedAt": lm_raw[:10],
+                        "downloads": downloads,
+                        "likes": likes,
+                        "url": f"https://huggingface.co/{mid}",
+                    }
+                )
+        except Exception:
+            continue
+
+    untracked_or: list[dict[str, Any]] = []
+    seen_or: set[str] = set()
+    try:
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/models",
+            headers={"User-Agent": "AISpecLab-Radar/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            or_data = json.loads(resp.read().decode("utf-8")).get("data") or []
+        for m in sorted(or_data, key=lambda x: x.get("created") or 0, reverse=True):
+            created = m.get("created")
+            if not isinstance(created, (int, float)) or created < cutoff_ts:
+                continue
+            base_id = str(m.get("id") or "").lower().split(":")[0]
+            if not base_id.startswith(BIG6_OR_PREFIXES):
+                continue
+            if base_id in known_or or base_id in seen_or:
+                continue
+            seen_or.add(base_id)
+            untracked_or.append(
+                {
+                    "id": base_id,
+                    "name": re.sub(r"\s*\((batch|free|extended|beta)\)\s*$", "", str(m.get("name") or base_id), flags=re.I),
+                    "org": base_id.split("/")[0],
+                    "source": "OpenRouter",
+                    "releasedAt": dt.datetime.fromtimestamp(created, tz=dt.timezone.utc).strftime("%Y-%m-%d"),
+                    "contextLength": m.get("context_length"),
+                    "url": f"https://openrouter.ai/{base_id}",
+                }
+            )
+            if len(untracked_or) >= 8:
+                break
+    except Exception:
+        pass
+
+    untracked_hf.sort(key=lambda x: x.get("likes", 0) * 10 + x.get("downloads", 0) / 100, reverse=True)
+    combined = (untracked_or + untracked_hf)[:10]
+    return {
+        "checkedAt": now_kst.strftime("%Y-%m-%d %H:%M:%S KST"),
+        "untrackedOpenRouter": untracked_or,
+        "untrackedHf": untracked_hf[:8],
+        "combined": combined,
+        "totalUntracked": len(untracked_or) + len(untracked_hf),
+        "radarTask": query_windows_task("\\AISpecLab-FrontierRadar"),
+    }
+
+
+def run_radar_check(notify: bool = False) -> dict[str, Any]:
+    radar = scan_big6_frontier_radar()
+    open_prs = fetch_open_github_prs()
+    radar_prs = [p for p in open_prs if "radar" in str(p.get("title", "")).lower() or "news" in str(p.get("title", "")).lower()]
+
+    seen_data = load_json(RADAR_SEEN_PATH, {"seenIds": []})
+    seen_ids = set(seen_data.get("seenIds") or [])
+    fresh_models = [item for item in radar["combined"] if item["id"] not in seen_ids]
+
+    notified = False
+    if notify and (fresh_models or radar_prs):
+        parts: list[str] = []
+        if fresh_models:
+            names = ", ".join(m["name"] for m in fresh_models[:3])
+            parts.append(f"신규 미반영 빅6 모델 {len(fresh_models)}건: {names}")
+        if radar_prs:
+            parts.append(f"대기 PR {len(radar_prs)}건")
+        parts.append("Creator Studio(127.0.0.1:43123)에서 확인하세요.")
+        notified = send_windows_toast("🚨 AISpecLab 빅6 AI 신모델 감지", " | ".join(parts))
+        if notified and fresh_models:
+            seen_ids.update(m["id"] for m in fresh_models)
+            save_json(RADAR_SEEN_PATH, {"seenIds": sorted(seen_ids), "updatedAt": radar["checkedAt"]})
+
+    summary = {
+        "checkedAt": radar["checkedAt"],
+        "totalUntracked": radar["totalUntracked"],
+        "freshCount": len(fresh_models),
+        "freshIds": [m["id"] for m in fresh_models],
+        "openRadarPrs": len(radar_prs),
+        "notified": notified,
+    }
+    save_json(LAST_RADAR_PATH, summary)
+    return {"summary": summary, "radar": radar}
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AISpecLab Dated Launch Scheduler")
+    parser = argparse.ArgumentParser(description="AISpecLab Dated Launch Scheduler & Big-6 Frontier Radar")
     parser.add_argument("--daily-check", action="store_true", help="Run daily sync, IndexNow ping & due-item check")
-    parser.add_argument("--notify", action="store_true", help="Show Windows notification if tasks/PRs are due")
+    parser.add_argument("--radar-check", action="store_true", help="Scan Big-6 AI Labs (HF Orgs + OpenRouter) for new drops")
+    parser.add_argument("--notify", action="store_true", help="Show Windows notification if tasks/PRs/new models are detected")
     parser.add_argument("--skip-indexnow", action="store_true", help="Skip IndexNow ping during check")
     args = parser.parse_args()
 
-    if args.daily_check:
+    if args.radar_check:
+        res = run_radar_check(notify=args.notify)
+        print(json.dumps(res["summary"], ensure_ascii=False, indent=2))
+    elif args.daily_check:
         res = run_daily_check(notify=args.notify, ping_indexnow=not args.skip_indexnow)
         print(json.dumps(res["log"], ensure_ascii=False, indent=2))
     else:

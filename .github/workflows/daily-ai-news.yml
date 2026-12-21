@@ -2,8 +2,9 @@ name: Daily AI News & Community Briefing Sync
 
 on:
   schedule:
-    # Runs every morning at 07:17 KST (22:17 UTC — off top-of-hour queue congestion)
+    # Runs twice daily: 07:17 KST (22:17 UTC) + 19:17 KST (10:17 UTC) for same-day Big-6 X/Lab drops
     - cron: '17 22 * * *'
+    - cron: '17 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,7 @@ jobs:
       - name: Collect & synthesize daily AI briefing
         id: sync
         run: |
-          node scripts/sync-daily-ai-news.mjs
+          node scripts/sync-daily-ai-news.mjs --evening-refresh
           if [ -f daily-news-report.md ]; then
             echo "has_new_issue=true" >> "$GITHUB_OUTPUT"
           else

@@ -52,6 +52,8 @@ const PRIORITY_DEVICES = [
   'macbook-air-m4-16gb',
 ];
 const PRIORITY_MODELS = [
+  'meta-muse-glimmer-1-5-30b',
+  'deepseek-v4-1-flash-1214',
   'qwen-4-35b-a3b',
   'qwen-3-8-27b',
   'gemma-4-26b-a4b',
