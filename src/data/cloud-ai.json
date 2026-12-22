@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-21",
+  "lastSynced": "2026-12-22",
   "services": [
     {
       "id": "chatgpt",
@@ -92,17 +92,17 @@
       ],
       "bestForCategory": "writing-coding",
       "freeTierHighlight": {
-        "en": "Best-in-class natural writing, Artifacts live previews, and strong coding help even on the free tier.",
-        "ko": "자연스러운 한국어 문장력, Artifacts 실시간 코드 미리보기, 무료 플랜에서도 뛰어난 코딩·문서 작성.",
-        "ja": "極めて自然な日本語表現、Artifactsによるリアルタイムプレビュー、無料枠でも高精度なコーディング支援。",
-        "es": "Escritura muy natural, vistas previas interactivas Artifacts y gran ayuda en programación gratis."
+        "en": "Upgraded Dec 21, 2026 to Claude Sonnet 5.6 by default (AA ~59, surpassing old flagship Opus 5.5!) with 1M context, Artifacts live previews, and top-tier writing/coding for $0.",
+        "ko": "12/21 신작 Claude Sonnet 5.6 무료 기본 탑재(AA 약 59점 · 전작 플래그십 Opus 5.5 추월)! 100만 컨텍스트·Artifacts·자연스러운 한국어 문장력과 코딩을 0원에 제공.",
+        "ja": "12/21より無料枠標準がClaude Sonnet 5.6（AA約59点・旧Opus 5.5超え）へ進化。100万コンテキスト・Artifacts・高精度コーディングが無料。",
+        "es": "Actualizado el 21 dic. 2026 a Claude Sonnet 5.6 gratis por defecto (AA ~59, supera a Opus 5.5), con 1M de contexto y Artifacts."
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "Claude Pro ($20/mo): 5x higher usage limits, Projects knowledge base, and extended reasoning for complex codebases.",
-        "ko": "Claude Pro ($20/월): 5배 넉넉한 사용량, Projects 문서 지식베이스, 대규모 코드·보고서 심층 추론.",
-        "ja": "Claude Pro（月額$20）：利用上限が大幅増、Projects機能、大規模コードや長文の深い推論に最適。",
-        "es": "Claude Pro ($20/mes): 5x más capacidad, Projects para documentos propios y razonamiento avanzado en código."
+        "en": "Claude Pro ($20/mo): Unlocks brand-new Claude Opus 5.6 (#1 AA Intelligence 65, Terminal-Bench 73.2%, FrontierCode 57.6%, Claude 3D Builds) + Projects + holiday 2x usage promo through Jan 3, 2027.",
+        "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.2% · FrontierCode 57.6% · 3D Builds), Projects, 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
+        "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.2%・3D Builds）＋Projects＋2027年1月3日まで利用上限2倍キャンペーン。",
+        "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.2%, Claude 3D Builds) + promoción navideña 2x hasta el 3 ene. 2027."
       },
       "bestFor": {
         "en": [
@@ -161,7 +161,7 @@
         },
         "privacyUrl": "https://privacy.anthropic.com/"
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-22"
     },
     {
       "id": "gemini",

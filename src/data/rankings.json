@@ -100,32 +100,32 @@
       "rank": 1,
       "combinedRank": 1,
       "id": "cloud-chat-claude-fable",
-      "name": "Anthropic Claude Fable 5.2 (Max)",
+      "name": "Anthropic Claude Opus 5.6 (Dec 21 · Adaptive Max)",
       "provider": "Anthropic",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "Artificial Analysis Intelligence #1",
-      "scoreDisplay": "AA Index ~65 · 1M Context",
+      "primaryBenchmark": "Artificial Analysis Intelligence v5.1 #1 (65) · $4/$20 API",
+      "scoreDisplay": "AA #1 (65) · 1M Ctx · Half Price vs Fable",
       "highlight": {
-        "en": "Ranks #1 on the December 2026 Artificial Analysis Intelligence Index (~65), leading long-horizon knowledge work, nuanced instruction following, and agentic execution.",
-        "ko": "2026년 12월 기준 Artificial Analysis 지능 지수 1위(~65점)! 장기 복합 지식 업무, 자연스러운 문장력, 에이전트 실행 능력 전반에서 최정상에 오른 프론티어 모델입니다.",
-        "ja": "2026年12月時点でArtificial Analysis知能指数トップ（約65）。長時間の複合業務・自然な文章力・エージェント実行で首位。",
-        "es": "Número 1 en el Índice de Inteligencia de Artificial Analysis (~65) en diciembre de 2026 para tareas complejas y agentes."
+        "en": "Launched Dec 21, 2026: Claude Opus 5.6 claims #1 overall on Artificial Analysis Intelligence v5.1 (65) with always-on Adaptive Thinking, 1M context, 3D/spatial breakthroughs (BenchCAD 89.5% + Claude 3D Builds), and $4/$20 API pricing—half the cost of Claude Fable 5.2—plus holiday 2x usage limits on Pro/Team through Jan 3, 2027.",
+        "ko": "2026년 12월 21일 전격 출시! Artificial Analysis 지능 지수 v5.1 종합 1위(65점)에 등극한 앤트로픽 최신 플래그십입니다. 기본 적응형 추론(Adaptive Thinking)·100만 컨텍스트·공간/3D 인식(BenchCAD 89.5% · Claude 3D Builds)을 탑재하면서도 API 가격은 입력 $4/출력 $20(Fable 5.2의 반값)로 동결했고, 연말 Pro/Team 2배 사용량 프로모션을 제공합니다.",
+        "ja": "2026年12月21日公開。Artificial Analysis知能指数v5.1で総合1位（65点）を獲得。適応型思考・100万コンテキスト・3D/空間推論（BenchCAD 89.5%）を備えつつAPI価格はFable 5.2の半額（$4/$20）です。",
+        "es": "Lanzado el 21 dic. 2026: #1 global en Artificial Analysis v5.1 (65 pts) con pensamiento adaptativo, 1M de contexto, BenchCAD 89.5% y API a $4/$20 (mitad de precio que Fable 5.2)."
       },
       "bestFor": {
-        "en": "Complex long-horizon knowledge work, writing & agents",
-        "ko": "고난도 지식 업무, 전문 보고서, 장기 에이전트 작업",
-        "ja": "高度な知識業務・専門文書・自律エージェント",
-        "es": "Trabajo intelectual complejo, redacción y agentes"
+        "en": "#1 overall flagship intelligence, long-horizon agents, spatial/3D & complex writing",
+        "ko": "종합 지능 1위 플래그십, 장기 자율 에이전트, 3D·공간 설계 및 고난도 보고서",
+        "ja": "総合知能1位フラッグシップ・長期エージェント・3D/空間設計",
+        "es": "Inteligencia #1 global, agentes complejos, diseño 3D y redacción experta"
       },
-      "minVramOrPrice": "Claude Pro / Max · API",
+      "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-21",
+      "openRouterId": "anthropic/claude-opus-5.6",
+      "lastVerified": "2026-12-22",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-21"
+        "lastApiCheck": "2026-12-22"
       }
     },
     {
@@ -221,6 +221,37 @@
       "liveMetrics": {
         "contextLength": 1048576,
         "lastApiCheck": "2026-12-21"
+      }
+    },
+    {
+      "rank": 5,
+      "id": "cloud-chat-claude-sonnet-56",
+      "name": "Anthropic Claude Sonnet 5.6 (Dec 21 · Free Tier Default)",
+      "provider": "Anthropic",
+      "track": "cloud",
+      "category": "chat",
+      "primaryBenchmark": "AA Index v5.1 ~59 (Beats Opus 5.5) · AutomationBench 83.4%",
+      "scoreDisplay": "AA 59 · $0 Free Default · $2/$10 API",
+      "highlight": {
+        "en": "Shipped Dec 21, 2026 alongside Opus 5.6 as the brand-new $0 Free-tier default on claude.ai: scores ~59 on AA Intelligence v5.1 (surpassing last-gen flagship Opus 5.5), hits 83.4% on AutomationBench-AA and 70.5% on Terminal-Bench-Science with a 1M context window at $2/$10 API.",
+        "ko": "12월 21일 오푸스 5.6과 동시 출시되어 claude.ai 무료 티어 기본 모델로 올라간 가성비 괴물! AA 지수 약 59점으로 이전 플래그십 Opus 5.5를 추월했고 AutomationBench 83.4%·100만 컨텍스트를 무료 및 $2/$10 API로 제공합니다.",
+        "ja": "12月21日公開でclaude.ai無料枠の標準モデルに昇格。AA約59点で旧フラッグシップOpus 5.5を上回り、AutomationBench 83.4%・100万コンテキストを無料・$2/$10 APIで提供。",
+        "es": "Lanzado el 21 dic. 2026 como modelo gratuito por defecto en claude.ai: ~59 en AA (supera a Opus 5.5), 83.4% en AutomationBench y 1M de contexto ($2/$10 API)."
+      },
+      "bestFor": {
+        "en": "$0 free daily coding/automation, Artifacts & cost-efficient 1M API workflows",
+        "ko": "0원 무료 일상 코딩·SaaS 자동화, Artifacts, 초가성비 100만 컨텍스트 API",
+        "ja": "無料の日常コーディング・自動化・Artifacts・高コスパAPI",
+        "es": "Código y automatización gratis en claude.ai, Artifacts y API económica de 1M"
+      },
+      "minVramOrPrice": "$0 Free Tier Default · $2/$10 API",
+      "licenseOrAccess": "Cloud Free · Pro · API",
+      "officialUrl": "https://claude.ai",
+      "openRouterId": "anthropic/claude-sonnet-5.6",
+      "lastVerified": "2026-12-22",
+      "liveMetrics": {
+        "contextLength": 1000000,
+        "lastApiCheck": "2026-12-22"
       }
     },
     {
@@ -368,32 +399,32 @@
       "rank": 1,
       "combinedRank": 1,
       "id": "cloud-reasoning-claude-fable",
-      "name": "Anthropic Claude Fable 5.2 (Max)",
+      "name": "Anthropic Claude Opus 5.6 (Adaptive Max)",
       "provider": "Anthropic",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "Artificial Analysis Reasoning #1",
-      "scoreDisplay": "Top Multi-Step & Deep Reasoning",
+      "primaryBenchmark": "AA Intelligence v5.1 #1 (65) · BenchCAD 89.5% · TB-Science 77.6%",
+      "scoreDisplay": "AA #1 (65) · Spatial/3D & Adaptive Max",
       "highlight": {
-        "en": "At Max effort, Claude Fable 5.2 sets the December 2026 ceiling on composite reasoning, complex multi-step problem breakdown, and deep analytical accuracy.",
-        "ko": "Max 추론 모드 기준 2026년 12월 복합 추론·다단계 논리 분해·장기 문제 해결 벤치마크 최정상 모델입니다.",
-        "ja": "Max推論設定で2026年12月の複合推論・多段階問題解決ベンチマーク首位。",
-        "es": "En modo Max, marca el techo de diciembre de 2026 en razonamiento compuesto y problemas de largo horizonte."
+        "en": "Dec 21, 2026 flagship with always-on Adaptive Thinking (low→max): takes #1 on AA Intelligence v5.1 (65), 77.6% on Terminal-Bench-Science, and 89.5% on BenchCAD tool-free spatial/3D reasoning at half the API cost of Fable 5.2.",
+        "ko": "2026년 12월 21일 출시! 적응형 추론(Adaptive Thinking)을 기본 탑재해 AA 지수 v5.1 1위(65점), Terminal-Bench-Science 77.6%, 도면·공간 추론 BenchCAD 89.5%를 기록하면서도 API 비용은 Fable 5.2의 반값($4/$20)으로 낮췄습니다.",
+        "ja": "2026年12月21日公開。適応型思考（low〜max）標準搭載でAA v5.1首位（65点）・TB-Science 77.6%・BenchCAD 89.5%をFable 5.2の半額APIで達成。",
+        "es": "Lanzado el 21 dic. 2026 con pensamiento adaptativo: #1 en AA v5.1 (65), 77.6% en TB-Science y 89.5% en razonamiento espacial BenchCAD a mitad de coste."
       },
       "bestFor": {
-        "en": "Deep analytical reasoning, architecture & research",
-        "ko": "심층 논리 분석, 복잡한 설계 판단, 전문 리서치",
-        "ja": "深層論理分析・アーキテクチャ設計・高度リサーチ",
-        "es": "Razonamiento profundo, arquitectura e investigación"
+        "en": "Deep analytical reasoning, CAD/3D spatial engineering & high-stakes research",
+        "ko": "심층 논리 분석, 3D·도면 공간 추론, 고난도 시스템 설계 및 전문 리서치",
+        "ja": "深層論理分析・3D/CAD空間推論・高度システム設計",
+        "es": "Razonamiento analítico profundo, diseño espacial/3D e investigación"
       },
-      "minVramOrPrice": "Claude Pro / Max · API",
+      "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-21",
+      "openRouterId": "anthropic/claude-opus-5.6",
+      "lastVerified": "2026-12-22",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-21"
+        "lastApiCheck": "2026-12-22"
       }
     },
     {
@@ -568,32 +599,32 @@
       "rank": 1,
       "combinedRank": 1,
       "id": "cloud-coding-claude-fable",
-      "name": "Anthropic Claude Fable 5.2 / Mythos 5.2",
+      "name": "Anthropic Claude Opus 5.6 (Dec 21 · #1 Agentic Coding)",
       "provider": "Anthropic",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "Agent Arena & SWE-bench Verified (92–95%+)",
-      "scoreDisplay": "#1 Coding Agent & Multi-File Edits",
+      "primaryBenchmark": "Terminal-Bench 4.1 73.2% #1 · FrontierCode 2.0 57.6%",
+      "scoreDisplay": "TB 4.1 73.2% (#1) · FrontierCode 57.6% · $4/$20",
       "highlight": {
-        "en": "Dominates developer agentic coding indexes and SWE-bench Verified multi-file patching—top choice inside Claude Code and enterprise IDEs.",
-        "ko": "Agent Arena·Coding Index 최상위 및 SWE-bench Verified 92~95%+ 기록! 멀티파일 리팩토링과 자율 코딩 에이전트 실무 1위 모델입니다.",
-        "ja": "Agent Arena・Coding Index首位、SWE-bench Verified 92〜95%+。実務エージェント開発の圧倒的王者。",
-        "es": "Domina Agent Arena y SWE-bench Verified (92–95%+) en ingeniería de software multi-archivo."
+        "en": "Launched Dec 21, 2026: rockets to #1 on Terminal-Bench 4.1 (73.2%) and nearly doubles Opus 5.5 on FrontierCode 2.0 (56%–57.6% vs 31%), adding 3D/spatial front-end precision (Claude 3D Builds) and 1M context at flat $4/$20 API pricing.",
+        "ko": "2026년 12월 21일 출시와 동시에 Terminal-Bench 4.1 73.2%(전체 1위)와 FrontierCode 2.0 57.6%(전작 31% 대비 약 2배 점프)를 달성했습니다! 프론트엔드·3D 공간 UI 구현(Claude 3D Builds)까지 압도적이며 API는 $4/$20로 동결됐습니다.",
+        "ja": "2026年12月21日公開でTerminal-Bench 4.1 73.2%（首位）・FrontierCode 2.0 57.6%（前作比ほぼ2倍）を達成。3D/フロントエンド設計と100万トークンを$4/$20 APIで提供。",
+        "es": "Lanzado el 21 dic. 2026: #1 en Terminal-Bench 4.1 (73.2%) y casi duplica a Opus 5.5 en FrontierCode 2.0 (57.6%), con Claude 3D Builds y API a $4/$20."
       },
       "bestFor": {
-        "en": "Autonomous coding agents, refactoring & full-stack dev",
-        "ko": "자율 코딩 에이전트, 대규모 리팩토링, 풀스택 개발",
-        "ja": "自律コーディングエージェント・大規模リファクタリング",
-        "es": "Agentes de código autónomos y desarrollo full-stack"
+        "en": "Autonomous coding agents, terminal engineering, 3D/front-end UI & refactoring",
+        "ko": "자율 코딩 에이전트(Claude Code), 터미널 엔지니어링, 3D·웹 프론트엔드 리팩토링",
+        "ja": "自律コーディングエージェント・ターミナル開発・3D/UI設計",
+        "es": "Agentes de código autónomos, ingeniería de terminal y UI 3D/web"
       },
-      "minVramOrPrice": "Claude Pro / Max · API",
+      "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
-      "openRouterId": "anthropic/claude-fable-5.2",
-      "lastVerified": "2026-12-21",
+      "openRouterId": "anthropic/claude-opus-5.6",
+      "lastVerified": "2026-12-22",
       "liveMetrics": {
         "contextLength": 1000000,
-        "lastApiCheck": "2026-12-21"
+        "lastApiCheck": "2026-12-22"
       }
     },
     {
@@ -1386,43 +1417,43 @@
     "hfTrendingLocal": [
       {
         "id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
-        "likes": 1051,
+        "likes": 1053,
         "downloads": 1447188,
         "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2149,
+        "likes": 2224,
         "downloads": 24547,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
       {
         "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "likes": 784,
+        "likes": 815,
         "downloads": 6537,
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       },
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 240,
+        "likes": 264,
         "downloads": 1588,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 4480,
+        "likes": 4539,
         "downloads": 134345,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2490,
+        "likes": 2511,
         "downloads": 187819,
         "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       {
         "id": "Qwen/Qwen4-35B-A3B-FP8",
-        "likes": 1140,
+        "likes": 1143,
         "downloads": 456751,
         "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8"
       },
@@ -1434,6 +1465,24 @@
       }
     ],
     "openRouterNewest": [
+      {
+        "id": "openai/gpt-6.2-cyber",
+        "name": "OpenAI: GPT-6.2 Cyber",
+        "created": "2026-12-21",
+        "contextLength": 1050000
+      },
+      {
+        "id": "anthropic/claude-opus-5.6",
+        "name": "Anthropic: Claude Opus 5.6",
+        "created": "2026-12-21",
+        "contextLength": 1000000
+      },
+      {
+        "id": "anthropic/claude-sonnet-5.6",
+        "name": "Anthropic: Claude Sonnet 5.6",
+        "created": "2026-12-21",
+        "contextLength": 1000000
+      },
       {
         "id": "meta/muse-glimmer-1.5",
         "name": "Meta: Muse Glimmer 1.5",
@@ -1463,24 +1512,6 @@
         "name": "Google: Lyria 4",
         "created": "2026-12-15",
         "contextLength": 1048576
-      },
-      {
-        "id": "deepseek/deepseek-v4.1-flash-1214",
-        "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-        "created": "2026-12-14",
-        "contextLength": 1048576
-      },
-      {
-        "id": "openai/gpt-6.3-astra",
-        "name": "OpenAI: GPT-6.3 Astra",
-        "created": "2026-12-11",
-        "contextLength": 1050000
-      },
-      {
-        "id": "google/gemini-nano-banana-3",
-        "name": "Google: Nano Banana 3",
-        "created": "2026-12-08",
-        "contextLength": 131072
       }
     ]
   }

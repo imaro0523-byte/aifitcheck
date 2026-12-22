@@ -4,12 +4,12 @@
 
 ## Core Capabilities
 - **Local Hardware Detection (Zero Server Upload):** Dual-adapter WebGPU probing (`high-performance` + `low-power`), lightweight compute benchmark, silent WebGL2 fallback, consumer device picker (82+ PCs, Macs, GPUs, NVIDIA DGX Spark, and smartphones), and Anti-ClickFix read-only deep scan parsing.
-- **Weekly Auto-Synced Global AI Model Rankings:** Independent Local AI, Cloud AI, and Combined Top leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video (tracking frontier releases including Anthropic Claude Fable 5.2, OpenAI GPT-6.3 Astra, Google Gemini 4 Carbon / Neon, Dec 18 Gemini Helium, Meta Muse Glimmer 1.5 30B, DeepSeek-V4.1-Flash-1214, Moonshot Kimi K3.1 Pro, Alibaba Qwen 4, and Google Gemma 4), plus VRAM-tier local LLM picks (8GB / 12GB / 16GB / 24–32GB).
+- **Weekly & 6-Hourly Auto-Synced Global AI Model Rankings:** Independent Local AI, Cloud AI, and Combined Top leaderboards across Chat, Reasoning, Coding, Image, Audio, and Video (tracking frontier releases including Dec 21 Anthropic Claude Opus 5.6 [#1 AA 65, Terminal-Bench 73.2%, $4/$20 API] & Free-tier default Claude Sonnet 5.6 [AA 59], OpenAI GPT-6.3 Astra, Google Gemini 4 Carbon / Neon & Dec 18 Gemini Helium, Meta Muse Glimmer 1.5 30B, DeepSeek-V4.1-Flash-1214, Moonshot Kimi K3.1 Pro, Alibaba Qwen 4, and Google Gemma 4), plus VRAM-tier local LLM picks (8GB / 12GB / 16GB / 24–32GB).
 - **Mac Studio (M5 Max · M3 Ultra) vs NVIDIA DGX Spark & PC Cost Calculator:** Side-by-side comparison of memory bandwidth, safe usable RAM, power draw (watts), electricity cost, break-even period vs Cloud AI subscriptions, and Reddit real-world intelligence consensus.
 - **46+ Verified Local AI Model Compatibility Profiles:** Applies OS safe memory margins (Discrete VRAM - 1GB, Apple Silicon 70%, Smartphones 60%), `Q4_K_M`+ quantization floor, Hybrid GPU+RAM Offloading detection (up to +40%), tok/s speed tiers, disk size, and verified official anti-scam download guides (LM Studio, Ollama, ComfyUI, Hugging Face).
 - **Flagship Hardware Comparison Guides:** Real-world deep-dive comparisons including RTX 5090 (32GB) vs RTX 5080 (16GB) for Local AI, RTX 4060 vs RTX 3060 12GB, and MacBook Air M4 16GB vs 24GB.
 - **AI Practical Tips, Free Courses, Vibe Coding & Daily AI Briefing:** Actionable zero-hype playbooks for AI game development, free official AI courses, daily trend feeds, and daily community briefings (Reddit, Hacker News, GeekNews, Hugging Face).
-- **Cloud AI Guide & Privacy Opt-Out:** 100% Free Tier Golden Combo (Google Gemini 3 Flash / Gemini 4 + ChatGPT Search, Gemini Notebook, Claude Free, Local AI), $20/mo Pro comparisons, and 10-second AI training opt-out privacy guides.
+- **Cloud AI Guide & Privacy Opt-Out:** 100% Free Tier Golden Combo (Google Gemini Helium / Gemini 3 Flash + ChatGPT Search, Gemini Notebook, Claude Sonnet 5.6 Free [AA 59], Local AI), $20/mo Pro comparisons (including Claude Opus 5.6), and 10-second AI training opt-out privacy guides.
 
 ## Supported Languages (15 Global Locales)
 - English (Default): `/en/`
@@ -38,7 +38,7 @@
 - Cloud AI Free Combo & Privacy Opt-Out Guide: `https://aispeclab.com/{lang}/cloud-ai/`
 - Technical Guides Directory: `https://aispeclab.com/{lang}/guides/`
 - Hardware Device Compatibility Pages (82+ devices): `https://aispeclab.com/{lang}/device/{slug}/`
-- Local AI Model Requirements & Setup Pages (44+ models): `https://aispeclab.com/{lang}/model/{slug}/`
+- Local AI Model Requirements & Setup Pages (46+ models): `https://aispeclab.com/{lang}/model/{slug}/`
 - Methodology & Authoritative Sources: `https://aispeclab.com/{lang}/about/`
 - Privacy Guarantee: `https://aispeclab.com/{lang}/privacy/`
 - XML Sitemap (2,385+ URLs with hreflang): `https://aispeclab.com/sitemap.xml`

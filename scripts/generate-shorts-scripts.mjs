@@ -146,12 +146,12 @@ function buildDec2026RankingsShort(lang) {
             tag: '클라우드 AI TOP 3',
             title: '2026.12 최상위 3강 대결',
             rows: [
-              { name: '클로드 페이블 5.2', desc: '종합 지능 · 코딩 에이전트 1위' },
+              { name: '클로드 오푸스 5.6', desc: 'AA 65점 종합·코딩 에이전트 1위 · API 반값' },
               { name: 'GPT-6.3 아스트라', desc: 'LMArena 텍스트·웹개발 1위 · 비용 4배 절감' },
               { name: '제미나이 4 (카본·네온)', desc: '멀티모달 · 초장문 컨텍스트 최상위' },
             ],
           },
-          narration: '클라우드 3강입니다! 종합 지능 1위는 클로드 페이블 5.2, 텍스트·웹개발 1위는 신작 GPT-6.3 아스트라, 멀티모달은 제미나이 4입니다.',
+          narration: '클라우드 3강입니다! 종합 지능과 코딩 1위는 신작 클로드 오푸스 5.6, 텍스트·웹개발은 GPT-6.3 아스트라, 멀티모달은 제미나이 4입니다.',
         },
         {
           phase: '오픈 AI 반전',
@@ -1818,6 +1818,196 @@ function buildDynamicNewsShortFromIssue(issue) {
   };
 }
 
+function buildClaudeOpus56Short(lang) {
+  const targetUrl = `${SITE_URL}/${lang}/rankings/`;
+  if (lang === 'ko') {
+    return {
+      id: 'news-2026-12-22-claude-opus-5-6-ko',
+      lang: 'ko',
+      archetype: 'V6 우승 공식 · 신작 모델 3초 팩트체크 (클로드 오푸스 5.6 & 소넷 5.6)',
+      durationSec: 34,
+      title: '클로드 오푸스 5.6 드디어 출시! 종합 1위인데 API 반값 + 소넷 5.6 무료? 3초 팩트체크',
+      targetUrl,
+      hashtags: ['#클로드오푸스56', '#ClaudeOpus56', '#클로드소넷56', '#AI뉴스', '#AI순위'],
+      pinnedCommentText: `클로드 오푸스 5.6(AA 65 1위) · 소넷 5.6(무료 AA 59) · GPT-6.3 · 제미나이4 최신 통합 랭킹 👉 프로필 링크 또는 아래 관련 동영상(${SITE_DOMAIN})! 여러분은 오푸스 5.6 써보셨나요?`,
+      beats: [
+        {
+          phase: '2026.12.21 앤트로픽 속보',
+          centerCaption: '클로드 오푸스 5.6 드디어 출시!',
+          cameraMotion: 'hook-punch',
+          transition: 'smoothleft',
+          highlightWords: ['오푸스 5.6', '1위', '반값', '무료'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a radiant warm amber-copper geometric monolith crystal pulsing with luminous golden neural light beams above dark obsidian glass, dramatic volumetric rim lighting, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12.21 앤트로픽 대형 출시',
+            headline: '클로드 오푸스 5.6, 드디어 나왔습니다!',
+            sub: '세계 1위 탈환 + API 반값 + 무료 티어 대격변',
+            accent: 'red',
+          },
+          subtitles: [
+            '드디어 클로드 오푸스 5.6이 나왔습니다!',
+            '세계 1위를 찍었는데 API는 반값,',
+            '무료 티어까지 대격변이 일어났는데요.',
+            '핵심만 딱 3초 만에 팩트체크했습니다!',
+          ],
+          narration: '드디어 Claude Opus 5.6이 출시됐습니다! 세계 1위를 찍었는데 API는 반값이고 무료 티어까지 뒤집혔다는데요. 핵심만 딱 3초 만에 팩트체크했습니다!',
+        },
+        {
+          phase: '벤치마크 1위 & 3D 공간',
+          centerCaption: 'AA 65점 1위 · 코딩 약 2배!',
+          cameraMotion: 'pan-right-dolly',
+          transition: 'fadewhite',
+          highlightWords: ['65점', '73.2%', '2배', '3D'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D isometric tech render: glowing golden architectural CAD wireframe holograms and floating code blocks assembling into a precision 3D geometric structure over dark slate obsidian, crisp studio rim light, clean negative space top and bottom, zero text, zero numbers, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: 'Artificial Analysis v5.1 종합 1위',
+            headline: 'AA 65점 · Terminal-Bench 73.2% 1위!',
+            sub: 'FrontierCode 57.6%(전작 2배) · BenchCAD 89.5% · 3D Builds',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '오푸스 5.6은 지능 지수 65점 세계 1위!',
+            '터미널 코딩 73.2%, FrontierCode 57.6%로',
+            '전작 대비 코딩 효율이 거의 2배 뛰었고,',
+            '3D 도면 인식 89.5%에 3D 빌드까지 추가됐습니다.',
+          ],
+          narration: 'Opus 5.6은 AA 지수 65점으로 세계 1위를 탈환했습니다! Terminal-Bench 4.1 73.2%, FrontierCode 2.0 57.6%로 전작의 거의 2배, 3D 공간 도면 인식 89.5%까지 찍었습니다.',
+        },
+        {
+          phase: 'API 반값 & 무료 소넷 5.6',
+          centerCaption: 'API 반값 · 소넷 5.6 무료!',
+          cameraMotion: 'dramatic-pullout',
+          transition: 'smoothup',
+          highlightWords: ['반값', '2배', '소넷 5.6', '0원'],
+          nb3Prompt:
+            'Vertical 9:16 ultra-sharp 3D studio render: two glowing amber and emerald glass energy prisms splitting a single beam into double golden light waves above dark reflective glass, minimalist Apple aesthetic, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '역대급 가격 & 무료 티어 반전',
+            headline: 'Fable 5.2 대비 API 반값 + 연말 2배 한도!',
+            sub: '입력 $4/출력 $20 · 0원 무료 기본이 Sonnet 5.6(AA 59)',
+            accent: 'blue',
+          },
+          subtitles: [
+            '더 충격적인 건 가격입니다!',
+            'API가 Fable 5.2의 딱 반값인 $4/$20이고,',
+            'Pro 구독자는 1월 3일까지 사용량 2배!',
+            '무료 유저도 구형 오푸스를 넘는 소넷 5.6을 0원에 씁니다.',
+          ],
+          narration: '더 놀라운 건 가격입니다! API가 Fable 5.2의 반값인 4달러 20달러에, Pro는 1월 3일까지 사용량 2배! 무료 유저도 구형 오푸스를 넘는 Sonnet 5.6을 공짜로 씁니다.',
+        },
+        {
+          phase: '최신 AI 순위 & 3초 진단',
+          centerCaption: '전체 순위 · 0원 황금 조합',
+          cameraMotion: 'tilt-up-glide',
+          transition: 'fadeblack',
+          highlightWords: ['오푸스 5.6', '순위', '프로필', '댓글'],
+          nb3Prompt:
+            'Vertical 9:16 minimalist 3D studio render: a glowing amber-gold and emerald podium prism hovering cleanly above dark obsidian glass with refined upward light beams, clean negative space top and bottom, zero text, zero letters, no watermark.',
+          visualCard: {
+            type: 'nb3-float',
+            tag: '2026.12.22 AISpecLab 즉시 반영',
+            headline: '오푸스 5.6 vs GPT-6.3 vs 제미나이4 순위!',
+            sub: '프로필·관련영상 클릭 · 여러분의 메인 AI는?',
+            accent: 'emerald',
+          },
+          subtitles: [
+            '오푸스 5.6 · GPT-6.3 · 제미나이4 · 메타 신작까지',
+            '최신 통합 랭킹과 0원 무료 AI 황금 조합은',
+            '프로필·아래 관련영상에서 무료 확인하세요!',
+            '이제 클로드로 갈아타실 건가요? 댓글 남겨주세요!',
+          ],
+          narration: 'Opus 5.6, GPT-6.3, 제미나이 4, 메타 신작까지 최신 통합 순위와 0원 무료 조합은 프로필과 아래 관련 영상에서 바로 확인하세요! 이제 클로드로 갈아타실 건가요?',
+        },
+      ],
+    };
+  }
+  return {
+    id: 'news-2026-12-22-claude-opus-5-6-en',
+    lang: 'en',
+    archetype: 'V6 Winning Formula · Breaking Model 3s Fact-Check',
+    durationSec: 33,
+    title: 'Claude Opus 5.6 Just Dropped: #1 Overall at HALF the API Price + Free Sonnet 5.6!',
+    targetUrl,
+    hashtags: ['#ClaudeOpus56', '#ClaudeSonnet56', '#Anthropic', '#AINews', '#AIRankings'],
+    pinnedCommentText: `Updated Dec 22 rankings (Claude Opus 5.6 #1, Free Sonnet 5.6, GPT-6.3 Astra, Gemini 4 & Meta Muse Glimmer 1.5) 👉 Profile link or Related Video (${SITE_DOMAIN})!`,
+    beats: [
+      {
+        phase: 'ANTHROPIC BREAKING',
+        centerCaption: 'Claude Opus 5.6 Just Dropped!',
+        cameraMotion: 'hook-punch',
+        transition: 'smoothleft',
+        highlightWords: ['Opus 5.6', '#1', 'HALF', 'FREE'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio product render, Apple keynote style: a radiant warm amber-copper geometric monolith crystal pulsing with luminous golden neural light beams above dark obsidian glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'DEC 21 ANTHROPIC LAUNCH',
+          headline: 'Claude Opus 5.6 Just Took #1 Overall!',
+          sub: 'Half the API Cost of Fable 5.2 + Free Tier Upgrade',
+          accent: 'red',
+        },
+        narration: 'Anthropic just dropped Claude Opus 5.6—it claimed number one overall at HALF the API price of Fable 5.2, and upgraded the free tier too! Three-second fact-check!',
+      },
+      {
+        phase: 'NEW #1 BENCHMARKS',
+        centerCaption: 'AA #1 (65) · 73.2% Terminal-Bench',
+        cameraMotion: 'pan-right-dolly',
+        transition: 'fadewhite',
+        highlightWords: ['65', '73.2%', '57.6%', '3D'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D isometric tech render: glowing golden architectural CAD wireframe holograms and floating code blocks assembling into a precision 3D geometric structure over dark slate obsidian, clean negative space top and bottom, zero text, zero numbers, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'ARTIFICIAL ANALYSIS v5.1 #1',
+          headline: 'AA Index 65 · Terminal-Bench 4.1 73.2%!',
+          sub: 'FrontierCode 57.6% (~2x Opus 5.5) · BenchCAD 89.5%',
+          accent: 'emerald',
+        },
+        narration: 'Opus 5.6 hits 65 on Artificial Analysis for number one overall, 73.2 percent on Terminal-Bench, nearly doubles Opus 5.5 on FrontierCode, and launches Claude 3D Builds.',
+      },
+      {
+        phase: 'PRICING & FREE SONNET 5.6',
+        centerCaption: '$4/$20 API + Free Sonnet 5.6!',
+        cameraMotion: 'dramatic-pullout',
+        transition: 'smoothup',
+        highlightWords: ['$4/$20', '2x', 'Sonnet 5.6', 'FREE'],
+        nb3Prompt:
+          'Vertical 9:16 ultra-sharp 3D studio render: two glowing amber and emerald glass energy prisms splitting a single beam into double golden light waves above dark reflective glass, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'MASSIVE VALUE SHIFT',
+          headline: '$4/$20 API + Holiday 2x Pro Limits!',
+          sub: 'Free Tier Default is Now Sonnet 5.6 (AA 59 · Beats Opus 5.5)',
+          accent: 'blue',
+        },
+        narration: 'API pricing stays flat at four and twenty dollars per million—half of Fable 5.2—with 2x holiday Pro limits through January 3rd. Plus Sonnet 5.6 at 59 AA is now the zero-dollar free default!',
+      },
+      {
+        phase: 'FULL RANKING',
+        centerCaption: 'Compare All Models Free',
+        cameraMotion: 'tilt-up-glide',
+        transition: 'fadeblack',
+        highlightWords: ['Rankings', 'Comment'],
+        nb3Prompt:
+          'Vertical 9:16 minimalist 3D studio render: a glowing amber-gold and emerald podium prism hovering cleanly above dark obsidian glass with upward light beams, clean negative space top and bottom, zero text, zero letters, no watermark.',
+        visualCard: {
+          type: 'nb3-float',
+          tag: 'UPDATED DEC 22, 2026',
+          headline: 'Opus 5.6 vs GPT-6.3 vs Gemini 4 & Local AI',
+          sub: 'Profile Link & Related Video Below',
+          accent: 'emerald',
+        },
+        narration: 'Compare Opus 5.6, GPT-6.3, Gemini 4, and the top local models via our profile link below! Are you switching back to Claude?',
+      },
+    ],
+  };
+}
+
 function buildGeminiCarbonHeliumShort(lang) {
   const targetUrl = `${SITE_URL}/${lang}/rankings/`;
   if (lang === 'ko') {
@@ -3170,7 +3360,9 @@ function buildStarterViralPack() {
 
   const scripts = [];
 
-  // 1. Flagship Breaking Update + Mac/VRAM Capacity Battles (KO + Global EN interleaved for bilingual rotation!)
+  // 1. Flagship Breaking Updates + Mac/VRAM Capacity Battles (KO + Global EN interleaved for bilingual rotation!)
+  scripts.push(buildClaudeOpus56Short('ko'));
+  scripts.push(buildClaudeOpus56Short('en'));
   scripts.push(buildGeminiCarbonHeliumShort('ko'));
   scripts.push(buildGeminiCarbonHeliumShort('en'));
   scripts.push(buildMacMiniCapacityTiersShort('ko'));
