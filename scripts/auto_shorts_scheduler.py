@@ -51,6 +51,7 @@ if not PYTHON_EXE.exists():
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import shorts_self_qa as qa_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -58,14 +59,17 @@ SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
 
 DEFAULT_CONFIG: dict = {
     "enabled": True,
-    "graceHours": 6.0,
+    "publishMode": "self_qa_immediate_public",
+    "autoQaEnabled": True,
+    "graceHours": 0.0,
     "dailySlotKst": "18:00",
     "maxScheduledAhead": 4,
     "autoRenderWhenLow": True,
     "motionTier": "hybrid",
     "monthlyBudgetCapUsd": 8.5,
     "hardStopUsd": 9.6,
-    "maxAutoUploadsPerDay": 3,
+    "maxAutoUploadsPerDay": 2,
+    "minHoursBetweenPublishes": 5.0,
     "lang": "both",
     "lastRunAt": "",
     "lastSummary": "",
@@ -146,8 +150,44 @@ def count_uploads_today_kst(history: list[dict]) -> int:
     return cnt
 
 
+def hours_since_last_upload(history: list[dict]) -> float:
+    now_utc = dt.datetime.now(dt.timezone.utc)
+    min_h = 9999.0
+    for h in history:
+        ts = h.get("uploadedAt", "")
+        if not ts:
+            continue
+        try:
+            t_utc = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+            diff_h = max(0.0, (now_utc - t_utc).total_seconds() / 3600.0)
+            if diff_h < min_h:
+                min_h = diff_h
+        except Exception:
+            pass
+    return min_h
+
+
+def sync_history_with_live_channel(live_by_id: dict[str, dict]) -> list[dict]:
+    """Keep local upload-history.json accurate when videos are manually published in YouTube Studio."""
+    history = load_history()
+    changed = False
+    for h in history:
+        vid = h.get("videoId")
+        if vid and vid in live_by_id:
+            st = live_by_id[vid]
+            new_priv = st.get("privacyStatus", h.get("privacyStatus", ""))
+            new_pub = st.get("publishAt", "")
+            if h.get("privacyStatus") != new_priv or h.get("publishAt", "") != new_pub:
+                h["privacyStatus"] = new_priv
+                h["publishAt"] = new_pub
+                changed = True
+    if changed:
+        HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+    return history
+
+
 def fetch_live_channel_schedule(youtube) -> dict:
-    """Query @AISpecLab channel for active titles and already-booked future KST publish dates."""
+    """Query @AISpecLab channel for active titles, live statuses, and booked future KST dates."""
     ch_resp = youtube.channels().list(part="snippet,contentDetails", mine=True).execute()
     items = ch_resp.get("items") or []
     if not items:
@@ -159,6 +199,7 @@ def fetch_live_channel_schedule(youtube) -> dict:
     active_titles: set[str] = set()
     booked_dates_kst: set[str] = set()
     future_scheduled: list[dict] = []
+    live_by_id: dict[str, dict] = {}
 
     page_token = None
     while True:
@@ -174,6 +215,7 @@ def fetch_live_channel_schedule(youtube) -> dict:
             for v in vr.get("items", []):
                 st = v.get("status", {})
                 sn = v.get("snippet", {})
+                live_by_id[v["id"]] = st
                 priv = st.get("privacyStatus", "")
                 pub_at = st.get("publishAt", "")
                 norm_title = re.sub(r"\s+", " ", sn.get("title", "")).strip().lower()
@@ -206,6 +248,7 @@ def fetch_live_channel_schedule(youtube) -> dict:
         "activeTitles": active_titles,
         "bookedDatesKst": booked_dates_kst,
         "futureScheduled": sorted(future_scheduled, key=lambda x: x["publishAtKst"]),
+        "liveById": live_by_id,
     }
 
 
@@ -321,18 +364,14 @@ def release_lock() -> None:
         pass
 
 
-def notify_windows_auth_error(message: str) -> None:
-    """Send a throttled native Windows Toast notification (max 1 per 12h) when YouTube OAuth expires."""
+def notify_windows_toast(title: str, message: str) -> None:
     try:
-        if AUTH_ALERT_STAMP_PATH.exists():
-            if time.time() - AUTH_ALERT_STAMP_PATH.stat().st_mtime < 12 * 3600:
-                return
-        AUTH_ALERT_STAMP_PATH.write_text(dt.datetime.now(KST).isoformat(), encoding="utf-8")
+        safe_title = title.replace("'", "''").replace('"', "")[:80]
         safe_msg = message.replace("'", "''").replace('"', "")[:220]
         ps = (
             "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null; "
             "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null; "
-            f"$xml = '<toast><visual><binding template=\"ToastText02\"><text id=\"1\">AISpecLab Auto-Shorts 인증 만료</text><text id=\"2\">{safe_msg}</text></binding></visual></toast>'; "
+            f"$xml = '<toast><visual><binding template=\"ToastText02\"><text id=\"1\">{safe_title}</text><text id=\"2\">{safe_msg}</text></binding></visual></toast>'; "
             "$doc = New-Object Windows.Data.Xml.Dom.XmlDocument; $doc.LoadXml($xml); "
             "$toast = [Windows.UI.Notifications.ToastNotification]::new($doc); "
             "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('AISpecLab').Show($toast)"
@@ -344,6 +383,18 @@ def notify_windows_auth_error(message: str) -> None:
             timeout=10,
             check=False,
         )
+    except Exception:
+        pass
+
+
+def notify_windows_auth_error(message: str) -> None:
+    """Send a throttled native Windows Toast notification (max 1 per 12h) when YouTube OAuth expires."""
+    try:
+        if AUTH_ALERT_STAMP_PATH.exists():
+            if time.time() - AUTH_ALERT_STAMP_PATH.stat().st_mtime < 12 * 3600:
+                return
+        AUTH_ALERT_STAMP_PATH.write_text(dt.datetime.now(KST).isoformat(), encoding="utf-8")
+        notify_windows_toast("AISpecLab Auto-Shorts 인증 만료", message)
     except Exception:
         pass
 
@@ -404,34 +455,125 @@ def run_autopilot(
             return report
         booked_dates: set[str] = set(ch_state["bookedDatesKst"])
         report["futureScheduled"] = list(ch_state["futureScheduled"])
+        history = sync_history_with_live_channel(ch_state.get("liveById") or {})
 
-        max_ahead = int(cfg.get("maxScheduledAhead", 3))
-        grace_hours = float(cfg.get("graceHours", 6.0))
+        publish_mode = str(cfg.get("publishMode", "self_qa_immediate_public"))
+        immediate_mode = publish_mode == "self_qa_immediate_public"
+        auto_qa = bool(cfg.get("autoQaEnabled", True))
+        max_ahead = int(cfg.get("maxScheduledAhead", 4))
+        grace_hours = float(cfg.get("graceHours", 0.0 if immediate_mode else 6.0))
         daily_slot = str(cfg.get("dailySlotKst", "18:00"))
-        lang = str(cfg.get("lang", "ko"))
-        max_per_day = int(cfg.get("maxAutoUploadsPerDay", 3))
+        lang = str(cfg.get("lang", "both"))
+        max_per_day = int(cfg.get("maxAutoUploadsPerDay", 2))
+        min_spacing_h = float(cfg.get("minHoursBetweenPublishes", 5.0))
 
         uploads_today = count_uploads_today_kst(history)
+        hours_since_last = hours_since_last_upload(history)
         scheduled_ahead = len(booked_dates)
         pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
 
-        # 1. Auto-schedule any unreviewed rendered Shorts whose grace window has elapsed (in FIFO order!)
+        def _publish_candidate(mp4_path: Path, filename: str, stem: str, meta: dict) -> tuple[bool, str]:
+            nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history
+            qa_note = ""
+            if auto_qa:
+                qa_res = qa_mod.run_self_qa(mp4_path, force=False)
+                if not qa_res.get("passed"):
+                    reasons = "; ".join(qa_res.get("blockingReasons") or ["품질/발음 기준 미달"])
+                    if not dry_run:
+                        notify_windows_toast(
+                            "⚠️ AISpecLab 쇼츠 자체검수 보류",
+                            f"{filename}: {reasons[:170]}",
+                        )
+                    return False, f"자체검수 보류({filename}): {reasons}"
+                qa_note = f" [자체검수 통과: 발음 {qa_res.get('pronunciationScore', 0)}점 · 유창성 {qa_res.get('fluencyScore', 0)}점]"
+
+            tags = yt_mod.extract_tags(meta["title"], meta["description"])
+            video_lang = "en" if stem.endswith("-en") else "ko"
+
+            if immediate_mode:
+                if dry_run:
+                    scheduled_this_run += 1
+                    return True, f"[DRY-RUN] 즉시 공개 예정: {filename}{qa_note}"
+                res = yt_mod.upload_video(
+                    youtube=yt,
+                    mp4_path=mp4_path,
+                    title=meta["title"],
+                    description=meta["description"],
+                    tags=tags,
+                    lang=video_lang,
+                    privacy="public",
+                    publish_at_utc=None,
+                    comment_text=meta["comment"],
+                    post_comment=True,
+                )
+                scheduled_this_run += 1
+                uploads_today += 1
+                hours_since_last = 0.0
+                history = load_history()
+                notify_windows_toast(
+                    "✅ AISpecLab 쇼츠 자체검수 → 즉시 공개 완료",
+                    f"{meta['title'][:90]}{qa_note}",
+                )
+                return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}"
+
+            dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
+            slot_utc = yt_mod.parse_schedule_to_utc_iso(slot_kst_iso)
+            if dry_run:
+                booked_dates.add(dkey)
+                scheduled_ahead += 1
+                scheduled_this_run += 1
+                return True, f"[DRY-RUN] 자동 예약 예정: {filename} -> {dkey} {dailySlot(daily_slot)} KST{qa_note}"
+            res = yt_mod.upload_video(
+                youtube=yt,
+                mp4_path=mp4_path,
+                title=meta["title"],
+                description=meta["description"],
+                tags=tags,
+                lang=video_lang,
+                privacy="private",
+                publish_at_utc=slot_utc,
+                comment_text=meta["comment"],
+                post_comment=False,
+            )
+            booked_dates.add(dkey)
+            scheduled_ahead += 1
+            scheduled_this_run += 1
+            uploads_today += 1
+            hours_since_last = 0.0
+            history = load_history()
+            report["futureScheduled"].append(
+                {
+                    "videoId": res["videoId"],
+                    "title": res["title"],
+                    "publishAtKst": f"{dkey} {daily_slot} KST",
+                }
+            )
+            return True, f"자동 예약 완료: {filename} -> {dkey} {daily_slot} KST (ID={res['videoId']}){qa_note}"
+
+        # 1. Process any pending rendered Shorts (with 5-Gate Self-QA -> Immediate Public or Scheduled)
         scheduled_this_run = 0
         still_waiting_count = 0
         for item in pending:
-            if scheduled_ahead >= max_ahead:
+            if not immediate_mode and scheduled_ahead >= max_ahead:
                 report["waiting"].append(
                     f"{item['filename']}: 이미 {scheduled_ahead}일치 선예약 확보됨(상한 {max_ahead}일)"
                 )
                 still_waiting_count += 1
                 continue
-            if uploads_today + scheduled_this_run >= max_per_day:
+            if not force_now and uploads_today >= max_per_day:
                 report["waiting"].append(
-                    f"{item['filename']}: 오늘 자동 업로드 한도({max_per_day}편) 도달"
+                    f"{item['filename']}: 오늘 자동 공개 한도({max_per_day}편) 도달 — 내일 자동 진행"
                 )
                 still_waiting_count += 1
                 continue
-            if not force_now and item["ageHours"] < grace_hours:
+            if immediate_mode and not force_now and hours_since_last < min_spacing_h:
+                rem = round(min_spacing_h - hours_since_last, 1)
+                report["waiting"].append(
+                    f"{item['filename']}: 쇼츠 간격 보호 대기 ({rem}시간 후 자체검수·즉시공개)"
+                )
+                still_waiting_count += 1
+                continue
+            if not immediate_mode and not force_now and item["ageHours"] < grace_hours:
                 rem = round(grace_hours - item["ageHours"], 1)
                 report["waiting"].append(
                     f"{item['filename']}: 검수 유예 대기 중 ({rem}시간 후 자동 예약 예정)"
@@ -439,53 +581,27 @@ def run_autopilot(
                 still_waiting_count += 1
                 continue
 
-            dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
-            slot_utc = yt_mod.parse_schedule_to_utc_iso(slot_kst_iso)
-            meta = item["meta"]
-            tags = yt_mod.extract_tags(meta["title"], meta["description"])
-
-            if dry_run:
-                msg = f"[DRY-RUN] 자동 예약 예정: {item['filename']} -> {dkey} {dailySlot(daily_slot)} KST"
+            ok, msg = _publish_candidate(item["path"], item["filename"], item["stem"], item["meta"])
+            if ok:
                 report["actions"].append(msg)
-                booked_dates.add(dkey)
-                scheduled_ahead += 1
-                scheduled_this_run += 1
+                if immediate_mode:
+                    # Publish at most 1 per hourly tick so each Short gets its own impression wave
+                    break
             else:
-                video_lang = "en" if item["stem"].endswith("-en") else "ko"
-                res = yt_mod.upload_video(
-                    youtube=yt,
-                    mp4_path=item["path"],
-                    title=meta["title"],
-                    description=meta["description"],
-                    tags=tags,
-                    lang=video_lang,
-                    privacy="private",
-                    publish_at_utc=slot_utc,
-                    comment_text=meta["comment"],
-                    post_comment=False,
-                )
-                booked_dates.add(dkey)
-                scheduled_ahead += 1
-                scheduled_this_run += 1
-                history = load_history()
-                report["actions"].append(
-                    f"자동 예약 완료: {item['filename']} -> {dkey} {daily_slot} KST (ID={res['videoId']})"
-                )
-                report["futureScheduled"].append(
-                    {
-                        "videoId": res["videoId"],
-                        "title": res["title"],
-                        "publishAtKst": f"{dkey} {daily_slot} KST",
-                    }
-                )
+                report["waiting"].append(msg)
 
-        # 2. If queue needs refill and NO unreviewed rendered video is currently waiting, auto-render 1 next script!
-        if (
-            not schedule_only
-            and cfg.get("autoRenderWhenLow", True)
+        # 2. If ready to publish another Short today (or queue needs refill), render next script & Self-QA + publish immediately!
+        can_render_immediate = (
+            immediate_mode
+            and scheduled_this_run == 0
+            and (force_now or (uploads_today < max_per_day and hours_since_last >= min_spacing_h))
+        )
+        can_render_scheduled = (
+            not immediate_mode
             and still_waiting_count == 0
             and scheduled_ahead < max_ahead
-        ):
+        )
+        if not schedule_only and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
             est_usd = get_monthly_estimated_usd()
             hard_stop = float(cfg.get("hardStopUsd", 9.6))
             soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
@@ -509,8 +625,9 @@ def run_autopilot(
                         tier = "hybrid"
                     sid = next_script["id"]
                     if dry_run:
+                        mode_lbl = "자체검수 통과 시 즉시 공개" if immediate_mode else f"{grace_hours:.0f}시간 유예 후 예약"
                         report["actions"].append(
-                            f"[DRY-RUN] 다음 대본 1편 자동 생성 예정: {sid} (tier={tier}, 월 API=${est_usd:.2f})"
+                            f"[DRY-RUN] 다음 대본 1편 자동 생성 예정: {sid} (tier={tier}, 월 API=${est_usd:.2f}) -> {mode_lbl}"
                         )
                     else:
                         rproc = subprocess.run(
@@ -530,9 +647,18 @@ def run_autopilot(
                             errors="replace",
                         )
                         if rproc.returncode == 0:
-                            report["actions"].append(
-                                f"다음 쇼츠 1편 자동 생성 완료 ({tier}): {sid} -> {grace_hours:.0f}시간 검수 대기 시작"
-                            )
+                            rendered_mp4 = VIDEOS_DIR / f"{sid}.mp4"
+                            if immediate_mode and rendered_mp4.exists():
+                                meta = yt_mod.parse_upload_sidecar(rendered_mp4)
+                                ok, msg = _publish_candidate(rendered_mp4, rendered_mp4.name, sid, meta)
+                                if ok:
+                                    report["actions"].append(f"자동 생성({tier}) → {msg}")
+                                else:
+                                    report["waiting"].append(f"자동 생성 완료({tier}), {msg}")
+                            else:
+                                report["actions"].append(
+                                    f"다음 쇼츠 1편 자동 생성 완료 ({tier}): {sid} -> {grace_hours:.0f}시간 검수 대기 시작"
+                                )
                         else:
                             tail = (rproc.stdout or "")[-240:].replace("\n", " ")
                             report["waiting"].append(f"자동 생성 실패({sid}): {tail}")
@@ -541,6 +667,14 @@ def run_autopilot(
             report["summary"] = " | ".join(report["actions"])
         elif report["waiting"]:
             report["summary"] = " | ".join(report["waiting"][:2])
+        elif immediate_mode:
+            if uploads_today >= max_per_day:
+                report["summary"] = f"자체검수 즉시공개 모드 · 오늘 한도 완료 ({uploads_today}/{max_per_day}편, 내일 자동 진행)"
+            elif hours_since_last < min_spacing_h:
+                rem = round(min_spacing_h - hours_since_last, 1)
+                report["summary"] = f"자체검수 즉시공개 모드 · 다음 자동 생성·공개까지 {rem}시간 간격 대기"
+            else:
+                report["summary"] = "자체검수 즉시공개 모드 정상 대기 중"
         else:
             report["summary"] = f"정상 대기 중 (선예약 {scheduled_ahead}/{max_ahead}일 확보)"
 

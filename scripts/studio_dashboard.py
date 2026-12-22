@@ -54,6 +54,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import auto_shorts_scheduler as auto_mod  # noqa: E402
 import feedback_triage as fb_mod  # noqa: E402
 import launch_scheduler as sched_mod  # noqa: E402
+import shorts_self_qa as qa_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
@@ -310,6 +311,7 @@ def list_rendered_videos(history: list[dict]) -> list[dict]:
         if fname:
             by_name.setdefault(fname, []).append(entry)
 
+    qa_reports = qa_mod.load_qa_reports()
     videos: list[dict] = []
     for mp4 in sorted(VIDEOS_DIR.glob("*.mp4"), key=lambda p: p.stat().st_mtime, reverse=True):
         if not SAFE_FILENAME_RE.match(mp4.name):
@@ -327,6 +329,9 @@ def list_rendered_videos(history: list[dict]) -> list[dict]:
                 status = latest.get("privacyStatus", "uploaded")
 
         is_bridge = mp4.stem.startswith("bridge-")
+        qa_rep = qa_reports.get(mp4.name)
+        if qa_rep and qa_rep.get("mtime") != round(st.st_mtime, 2):
+            qa_rep = None
         videos.append(
             {
                 "filename": mp4.name,
@@ -346,6 +351,7 @@ def list_rendered_videos(history: list[dict]) -> list[dict]:
                 "status": status,
                 "latestUpload": latest,
                 "uploadCount": len(hist),
+                "qa": qa_rep,
             }
         )
     return videos
@@ -901,7 +907,13 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
         </div>
 
         <div class="checklist">
-          <div style="font-weight:800;color:#6ee7b7;">🛡️ 팩트 &amp; 퀄리티 최종 방어선 체크</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-weight:800;color:#6ee7b7;">🛡️ 5단계 AI 발음·품질 자체 검수</div>
+            <button id="btnRunQa" class="btn-ghost" style="padding:5px 10px;font-size:11px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">🎧 오디오 직접 듣고 검수</button>
+          </div>
+          <div id="qaResultBox" style="margin-top:8px;font-size:11.5px;line-height:1.5;color:#cbd5e1;">
+            아직 AI 자체 검수 전입니다. [오디오 직접 듣고 검수]를 누르거나 Auto-Pilot 실행 시 자동 판별됩니다.
+          </div>
           <label><input type="checkbox" class="chk" /> 전문 용어 발음(브이램·모델명) 및 목소리 자연스러움 확인</label>
           <label><input type="checkbox" class="chk" /> Pretendard 자막 잘림·오탈자·도메인(aispeclab.com) 확인</label>
           <label><input type="checkbox" class="chk" /> 수치·벤치마크·무료 티어 팩트 정확성 확인</label>
@@ -1069,12 +1081,17 @@ function renderLists() {
   vList.innerHTML = "";
   for (const v of STATE.videos) {
     const [cls, label] = statusBadge(v.status);
+    const qaTag = v.qa
+      ? (v.qa.passed
+          ? `<span class="badge b-public">🛡️ 발음 ${v.qa.pronunciationScore}점</span>`
+          : `<span class="badge b-pending">⚠️ 발음 보류</span>`)
+      : '';
     const btn = document.createElement("button");
     btn.className = "item" + (SELECTED && SELECTED.filename === v.filename ? " selected" : "");
     btn.innerHTML = `
       <div class="item-top">
         <span class="badge ${cls}">${label}</span>
-        <span class="badge b-aspect">${v.aspect} · ${v.lang.toUpperCase()}</span>
+        <div style="display:flex;gap:4px;align-items:center;">${qaTag}<span class="badge b-aspect">${v.aspect} · ${v.lang.toUpperCase()}</span></div>
       </div>
       <div class="item-title">${escapeHtml(v.title)}</div>
       <div class="item-sub">
@@ -1133,6 +1150,8 @@ function selectVideo(v, reloadVideo) {
   const btnRe = document.getElementById("btnRerenderSelected");
   if (btnRe) btnRe.style.display = hasScript ? "inline-flex" : "none";
 
+  renderQaBox(v.qa);
+
   const hBox = document.getElementById("historyBox");
   if (v.latestUpload) {
     const u = v.latestUpload;
@@ -1147,6 +1166,55 @@ function selectVideo(v, reloadVideo) {
     `;
   } else {
     hBox.style.display = "none";
+  }
+}
+
+function renderQaBox(qa) {
+  const box = document.getElementById("qaResultBox");
+  if (!box) return;
+  if (!qa) {
+    box.innerHTML = `<span style="color:#94a3b8;">아직 AI 자체 검수 기록 없음 · [🎧 오디오 직접 듣고 검수] 클릭 또는 Auto-Pilot 자동 실행 시 발음·음질·메타를 판별합니다.</span>`;
+    return;
+  }
+  const color = qa.passed ? "#6ee7b7" : "#fcd34d";
+  const badge = qa.passed ? "✅ 자체검수 통과 (즉시 공개 가능)" : "⚠️ 자체검수 보류 (발음·품질 재확인 필요)";
+  const mis = (qa.mispronouncedTerms || []).length
+    ? `<div style="color:#fca5a5;margin-top:4px;">❌ 발음 오류 의심: ${escapeHtml(qa.mispronouncedTerms.join(", "))}</div>`
+    : "";
+  const blk = (qa.blockingReasons || []).length
+    ? `<div style="color:#fde68a;margin-top:4px;">보류 사유: ${escapeHtml(qa.blockingReasons.join(" | "))}</div>`
+    : "";
+  box.innerHTML = `
+    <div style="font-weight:800;color:${color};">${badge}</div>
+    <div style="margin-top:4px;color:#e2e8f0;">발음 <b>${qa.pronunciationScore ?? 0}점</b> · 유창성 <b>${qa.fluencyScore ?? 0}점</b> · 팩트정합 <b>${qa.factAlignmentScore ?? 0}점</b> <span style="color:#94a3b8;">(${escapeHtml(qa.checkedAt || "")})</span></div>
+    <div style="margin-top:4px;color:#cbd5e1;">${escapeHtml(qa.summaryKo || "")}</div>
+    ${mis}${blk}
+  `;
+}
+
+async function runSelfQaSelected() {
+  if (!SELECTED) return;
+  const btn = document.getElementById("btnRunQa");
+  const box = document.getElementById("qaResultBox");
+  btn.disabled = true;
+  btn.textContent = "🎧 AI 오디오 청취 검수 중...";
+  box.innerHTML = `<span style="color:#93c5fd;">⏳ 실제 MP4 음성을 추출해 Gemini AI가 전문 용어 발음·속도·음질을 직접 듣고 검수하는 중...</span>`;
+  try {
+    const res = await fetch("/api/qa-check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ filename: SELECTED.filename, force: true }),
+    });
+    const data = await res.json();
+    if (data.ok) {
+      renderQaBox(data.qa);
+      await fetchState(false);
+    } else {
+      box.innerHTML = `<span style="color:#fca5a5;">검수 오류: ${escapeHtml(data.error || "실패")}</span>`;
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "🎧 오디오 직접 듣고 검수";
   }
 }
 
@@ -1581,9 +1649,9 @@ async function loadPipelineStatus() {
     },
     {
       step: "4단계 · 매시간 :30 자동 실행",
-      title: "🎬 YouTube 쇼츠 Auto-Pilot (PC 로컬)",
+      title: "🎬 YouTube 쇼츠 AI 자체검수 → 즉시 공개",
       ok: !!ap.enabled && sc.installed && sc.lastResult === "0",
-      detail: `스케줄러(\\AISpecLab-AutoShorts): ${sc.installed ? esc(sc.status) + " (코드 " + esc(sc.lastResult) + ")" : "미등록"}<br/>다음 실행: ${esc(sc.nextRun || "-")}<br/>현재 상태: <strong>${esc(ap.lastSummary || "-")}</strong> (선예약 ${up.length}/${ap.maxScheduledAhead || 3}일)<br/>흐름: 부족 시 1편 생성 → ${ap.graceHours || 6}시간 검수 유예 → 미검수 시 ${esc(ap.dailySlotKst || "18:00")} KST 자동 예약`,
+      detail: `스케줄러(\\AISpecLab-AutoShorts): ${sc.installed ? esc(sc.status) + " (코드 " + esc(sc.lastResult) + ")" : "미등록"} · 다음: ${esc(sc.nextRun || "-")}<br/>모드: <strong>${ap.publishMode === "self_qa_immediate_public" ? "🛡️ 5단계 AI 발음 자체검수 → 통과 시 즉시 공개(public)" : "예약 발행"}</strong> (하루 최대 ${ap.maxAutoUploadsPerDay || 2}편 · ${ap.minHoursBetweenPublishes || 5}시간 간격)<br/>최근 상태: <strong>${esc(ap.lastSummary || "-")}</strong>`,
     },
     {
       step: "5단계 · 글로벌 & 아시아 확산",
@@ -1753,6 +1821,7 @@ function renderPromoGrid() {
   });
 }
 
+document.getElementById("btnRunQa").addEventListener("click", runSelfQaSelected);
 document.getElementById("btnViewStudio").addEventListener("click", () => switchMainView("studio"));
 document.getElementById("btnViewPipeline").addEventListener("click", () => switchMainView("pipeline"));
 document.getElementById("btnViewFeedback").addEventListener("click", () => switchMainView("feedback"));
@@ -2122,6 +2191,23 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": True, "job": job})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 409)
+            return
+
+        if path == "/api/qa-check":
+            try:
+                body = self._read_json()
+                fname = str(body.get("filename", ""))
+                if not SAFE_FILENAME_RE.match(fname):
+                    self._send_json({"ok": False, "error": "유효하지 않은 파일명입니다."}, 400)
+                    return
+                mp4_path = (VIDEOS_DIR / fname).resolve()
+                if mp4_path.parent != VIDEOS_DIR.resolve() or not mp4_path.exists():
+                    self._send_json({"ok": False, "error": "영상 파일을 찾을 수 없습니다."}, 404)
+                    return
+                qa_res = qa_mod.run_self_qa(mp4_path, force=bool(body.get("force", True)))
+                self._send_json({"ok": True, "qa": qa_res})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
         if path == "/api/autopilot-config":
