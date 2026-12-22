@@ -1951,7 +1951,7 @@ function buildClaudeOpus56Short(lang) {
           sub: 'Half the API Cost of Fable 5.2 + Free Tier Upgrade',
           accent: 'red',
         },
-        narration: 'Anthropic just dropped Claude Opus 5.6—it claimed number one overall at HALF the API price of Fable 5.2, and upgraded the free tier too! Three-second fact-check!',
+        narration: 'Claude Opus 5.6 just dropped! Number one overall at half the API price, plus a free tier upgrade. Three-second fact-check!',
       },
       {
         phase: 'NEW #1 BENCHMARKS',
@@ -1968,7 +1968,7 @@ function buildClaudeOpus56Short(lang) {
           sub: 'FrontierCode 57.6% (~2x Opus 5.5) · BenchCAD 89.5%',
           accent: 'emerald',
         },
-        narration: 'Opus 5.6 hits 65 on Artificial Analysis for number one overall, 73.2 percent on Terminal-Bench, nearly doubles Opus 5.5 on FrontierCode, and launches Claude 3D Builds.',
+        narration: 'Opus 5.6 hits 65 on Artificial Analysis for #1 overall, 73.2% on Terminal-Bench, nearly doubles FrontierCode, and launches 3D Builds.',
       },
       {
         phase: 'PRICING & FREE SONNET 5.6',
@@ -1985,7 +1985,7 @@ function buildClaudeOpus56Short(lang) {
           sub: 'Free Tier Default is Now Sonnet 5.6 (AA 59 · Beats Opus 5.5)',
           accent: 'blue',
         },
-        narration: 'API pricing stays flat at four and twenty dollars per million—half of Fable 5.2—with 2x holiday Pro limits through January 3rd. Plus Sonnet 5.6 at 59 AA is now the zero-dollar free default!',
+        narration: 'API pricing stays $4 and $20—half of Fable 5.2—with 2x holiday Pro limits! Plus Sonnet 5.6 at 59 AA is now the free default!',
       },
       {
         phase: 'FULL RANKING',
@@ -2002,7 +2002,7 @@ function buildClaudeOpus56Short(lang) {
           sub: 'Profile Link & Related Video Below',
           accent: 'emerald',
         },
-        narration: 'Compare Opus 5.6, GPT-6.3, Gemini 4, and the top local models via our profile link below! Are you switching back to Claude?',
+        narration: 'Compare Opus 5.6, GPT-6.3, Gemini 4, and local AI via our profile link! Switching back to Claude?',
       },
     ],
   };
