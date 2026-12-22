@@ -16,28 +16,31 @@ declare global {
 }
 
 /**
- * CLS = 0.00 Google AdSense container.
- * - Pre-approval (when NEXT_PUBLIC_ADSENSE_CLIENT_ID is unset): renders null so
- *   AdSense reviewers never see empty placeholder boxes.
- * - Post-approval (when NEXT_PUBLIC_ADSENSE_CLIENT_ID is configured): reserves
- *   strict minimum heights (100px horizontal / 250px rectangle) and loads AdSense.
+ * CLS = 0.00 Google AdSense manual unit container.
+ * - While awaiting site approval or using Auto Ads only (symbolic placeholder slotIds
+ *   such as "home-top-banner" instead of real numeric AdSense unit IDs): renders null
+ *   so AdSense reviewers never see empty placeholder boxes or invalid slot errors.
+ * - Once real numeric AdSense slot IDs are configured: reserves strict minimum heights
+ *   (100px horizontal / 250px rectangle) and loads AdSense cleanly.
  */
 export function AdSlot({
   slotId,
   variant = 'horizontal',
   className = '',
 }: AdSlotProps) {
+  const isNumericAdSlot = /^\d{6,}$/.test(slotId);
+
   useEffect(() => {
-    if (!ADSENSE_CLIENT_ID) return;
+    if (!ADSENSE_CLIENT_ID || !isNumericAdSlot) return;
     try {
       window.adsbygoogle = window.adsbygoogle || [];
       window.adsbygoogle.push({});
     } catch {
       // Ignore AdSense push errors when blocked by extensions
     }
-  }, [slotId]);
+  }, [slotId, isNumericAdSlot]);
 
-  if (!ADSENSE_CLIENT_ID) {
+  if (!ADSENSE_CLIENT_ID || !isNumericAdSlot) {
     return null;
   }
 

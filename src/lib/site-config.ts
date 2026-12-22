@@ -35,7 +35,7 @@ export const BING_SITE_VERIFICATION =
 
 /** Google AdSense Publisher ID, e.g., "ca-pub-1234567890123456" */
 export const ADSENSE_CLIENT_ID =
-  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || '';
+  process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-7166458544493779';
 
 /** Namespace for anonymous zero-quota static visitor counter */
 export const VISITOR_COUNTER_NAMESPACE =
