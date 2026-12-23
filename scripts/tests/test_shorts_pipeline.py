@@ -52,8 +52,8 @@ def tts_response(audio: bytes) -> io.BytesIO:
     return io.BytesIO(json.dumps({"candidates": [{"content": {"parts": [part]}}]}).encode())
 
 
-def http_error(code: int) -> urllib.error.HTTPError:
-    return urllib.error.HTTPError("https://example.invalid", code, "error", {}, io.BytesIO(b"{}"))
+def http_error(code: int, body: bytes = b"{}") -> urllib.error.HTTPError:
+    return urllib.error.HTTPError("https://example.invalid", code, "error", {}, io.BytesIO(body))
 
 
 class GeminiVoiceTests(unittest.TestCase):
@@ -100,6 +100,12 @@ class GeminiVoiceTests(unittest.TestCase):
 
     def test_billing_error_is_not_retried(self) -> None:
         ok, opened = self._run([http_error(402)] * 3)
+        self.assertFalse(ok)
+        self.assertEqual(opened.call_count, 1)
+
+    def test_monthly_spending_cap_is_not_mistaken_for_a_short_rate_limit(self) -> None:
+        body = b'{"error": {"message": "Your project has exceeded its monthly spending cap."}}'
+        ok, opened = self._run([http_error(429, body) for _ in range(3)])
         self.assertFalse(ok)
         self.assertEqual(opened.call_count, 1)
 
