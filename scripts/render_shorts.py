@@ -9,7 +9,7 @@ Major V2 Upgrades (based on real high-retention AI/Tech Shorts format):
      - Priority 3: Edge-TTS neural voice fallback
   2. Korean Tech Pronunciation Dictionary:
      - Separates clean on-screen captions (`RTX 4060`, `VRAM`, `Qwen4`) from natural Korean
-       phonetic reading (`알티엑스 사공육공`, `브이램`, `큐웬 포`)!
+       phonetic reading (`알티엑스 사공육공`, `브이램`, `큐원 포`)!
   3. Zero Static Webpage Walls & Zero `...` Truncated Text Boxes:
      - ALL scenes run over live moving 9:16 B-roll (Method A Gemini Omni / Method B Google Flow pool)
        combined with crisp broadcast infographic overlays (`vs`, `podium`, `metrics`, `checklist`, `verdict`)!
@@ -259,12 +259,12 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (rf"{_L}Terminal[-\s]?Bench{_R}", "터미널 벤치"),
     (rf"{_L}BenchCAD{_R}", "벤치 캐드"),
     (rf"{_L}Perplexity{_R}", "퍼플렉시티"),
-    (rf"{_L}Qwen\s*4{_R}", "큐웬 포"),
-    (rf"{_L}Qwen4{_R}", "큐웬 포"),
-    (rf"{_L}Qwen\s*3\.8{_R}", "큐웬 삼점팔"),
-    (rf"{_L}Qwen\s*3\.5{_R}", "큐웬 삼점오"),
-    (rf"{_L}Qwen\s*2\.5{_R}", "큐웬 이점오"),
-    (rf"{_L}Qwen{_R}", "큐웬"),
+    (rf"{_L}Qwen\s*4{_R}", "큐원 포"),
+    (rf"{_L}Qwen4{_R}", "큐원 포"),
+    (rf"{_L}Qwen\s*3\.8{_R}", "큐원 삼점팔"),
+    (rf"{_L}Qwen\s*3\.5{_R}", "큐원 삼점오"),
+    (rf"{_L}Qwen\s*2\.5{_R}", "큐원 이점오"),
+    (rf"{_L}Qwen{_R}", "큐원"),
     (rf"{_L}EXAONE\s*4\.5{_R}", "엑사원 사점오"),
     (rf"{_L}EXAONE\s*3\.5{_R}", "엑사원 삼점오"),
     (rf"{_L}EXAONE{_R}", "엑사원"),
@@ -415,10 +415,27 @@ def sino_korean(n: int) -> str:
     return out or "영"
 
 
+def english_number(n: int) -> str:
+    """26 -> twenty-six, for 1-999."""
+    ones = ("one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
+            "seventeen eighteen nineteen").split()
+    tens = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+    if n >= 100:
+        return f"{ones[n // 100 - 1]} hundred" + (f" {english_number(n % 100)}" if n % 100 else "")
+    if n >= 20:
+        return tens[n // 10 - 2] + (f"-{ones[n % 10 - 1]}" if n % 10 else "")
+    return ones[n - 1]
+
+
 def prepare_tts_text(text: str, lang: str) -> str:
     clean = clean_caption_text(text)
     if lang != "ko":
-        return clean
+        # "Gemma 4 26B" was read as "Gemma 4 2.6B": a version followed by a size runs together as a decimal.
+        return re.sub(
+            r"(?<=[A-Za-z]) ?([1-9]) ([1-9]\d{0,2})B(?![A-Za-z0-9])",
+            lambda m: f" {english_number(int(m[1]))}, {english_number(int(m[2]))} B",
+            clean,
+        )
     out = clean
     out = re.sub(r"(\d[\d,.]*)\s*GB/s(?![A-Za-z0-9])", lambda m: f"초당 {m[1].replace(',', '')}기가바이트", out, flags=re.IGNORECASE)
     out = re.sub(r"(?<![A-Za-z0-9.])(\d{1,4})\s*B(?![A-Za-z0-9])", lambda m: f"{sino_korean(int(m[1]))}비", out)

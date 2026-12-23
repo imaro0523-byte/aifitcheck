@@ -136,6 +136,18 @@ class KoreanNumberTests(unittest.TestCase):
         self.assertIn("초당 614기가바이트 대역폭", rs.prepare_tts_text("614 GB/s 대역폭", "ko"))
         self.assertIn("초당 1792기가바이트", rs.prepare_tts_text("1,792 GB/s", "ko"))
 
+    def test_qwen_is_spelled_so_the_version_stays_audible(self):
+        # "큐웬 포" slurs into "큐엠포"; "큐원 포" was heard correctly in every trial.
+        self.assertIn("큐원 포 삼십오비", rs.prepare_tts_text("Qwen4 35B", "ko"))
+        self.assertNotIn("큐웬", rs.prepare_tts_text("Qwen 3.8, Qwen 2.5, Qwen 4, Qwen", "ko"))
+
+    def test_english_version_and_size_do_not_merge_into_a_decimal(self):
+        say = lambda t: rs.prepare_tts_text(t, "en")
+        self.assertEqual(say("On 16GB, Gemma 4 26B MoE flies."), "On 16GB, Gemma four, twenty-six B MoE flies.")
+        self.assertEqual(say("Qwen4 35B wins"), "Qwen four, thirty-five B wins")
+        self.assertEqual(say("Llama 4 400B"), "Llama four, four hundred B")
+        self.assertEqual(say("Qwen 3.5 9B or 14B"), "Qwen 3.5 9B or 14B")
+
     def test_english_text_is_untouched(self):
         self.assertIn("14B", rs.prepare_tts_text("Runs 14B at 28W", "en"))
 

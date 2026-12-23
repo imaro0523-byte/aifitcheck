@@ -410,8 +410,9 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
     for i, b in enumerate((script or {}).get("beats") or []):
         narration = str(b.get("narration") or "").strip()
         expected_lines.append(f"[Beat {i + 1}] {narration}")
-        if lang == "ko" and narration:
-            expected_lines.append(f"  (read as: {rs.prepare_tts_text(narration, lang)})")
+        spoken = rs.prepare_tts_text(narration, lang)
+        if spoken != narration:
+            expected_lines.append(f"  (read as: {spoken})")
     expected_script = "\n".join(expected_lines)
     if not expected_script:
         meta = yt_mod.parse_upload_sidecar(mp4_path)
