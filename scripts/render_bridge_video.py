@@ -25,6 +25,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import tempfile
 import textwrap
 import time
@@ -36,6 +37,10 @@ import imageio_ffmpeg
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+import render_shorts  # noqa: E402
 
 
 def load_local_env_files() -> None:
@@ -246,8 +251,9 @@ def trim_and_normalize(ffmpeg_exe: str, raw_in: Path, out_wav: Path) -> None:
         "-i",
         str(raw_in),
         "-af",
-        "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,"
-        "areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,areverse,"
+        # start_duration must stay 0: any larger value also deletes that much real speech at both ends.
+        "silenceremove=start_periods=1:start_duration=0:start_silence=0.05:start_threshold=-45dB,"
+        "areverse,silenceremove=start_periods=1:start_duration=0:start_silence=0.05:start_threshold=-45dB,areverse,"
         "loudnorm=I=-15:TP=-1.5:LRA=9",
         "-ar",
         "44100",
@@ -294,41 +300,16 @@ def synth_bridge_voice(text: str, lang: str, tts_mode: str, ffmpeg_exe: str, out
     g_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if tts_mode in ("auto", "gemini") and g_key and g_key.isascii() and len(g_key) >= 20:
         voice_name = os.environ.get("GEMINI_TTS_VOICE", "Puck" if lang == "ko" else "Fenrir").strip()
-        director = (
-            f"Speak ONLY the exact Korean text below in a warm, trustworthy, crisp Korean YouTube tech channel host voice "
-            f"(natural intonation, clear broadcast articulation, zero extra words):\n{spoken}"
+        style = (
+            "warm, trustworthy, crisp Korean YouTube tech channel host with natural intonation"
             if lang == "ko"
-            else f"Speak ONLY the exact English text below in a warm, crisp YouTube tech channel host voice (natural pacing, zero extra words):\n{spoken}"
+            else "warm, crisp YouTube tech channel host with natural pacing"
         )
-        for attempt in range(3):
-            try:
-                req = urllib.request.Request(
-                    "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-tts:generateContent",
-                    data=json.dumps(
-                        {
-                            "contents": [{"role": "user", "parts": [{"text": director}]}],
-                            "generationConfig": {
-                                "responseModalities": ["AUDIO"],
-                                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
-                            },
-                        }
-                    ).encode("utf-8"),
-                    headers={"Content-Type": "application/json", "x-goog-api-key": g_key},
-                    method="POST",
-                )
-                with urllib.request.urlopen(req, timeout=45) as resp:
-                    d = json.loads(resp.read().decode("utf-8"))
-                for part in d.get("candidates", [{}])[0].get("content", {}).get("parts", []):
-                    inline = part.get("inlineData") or part.get("inline_data")
-                    if inline and inline.get("data"):
-                        b = base64.b64decode(inline["data"])
-                        if len(b) > 2000:
-                            raw_wav.write_bytes(b)
-                            trim_and_normalize(ffmpeg_exe, raw_wav, out_wav)
-                            return "gemini-3.8-flash-tts"
-            except Exception as exc:
-                print(f"[bridge:tts] Retry {attempt + 1}/3: {exc}")
-                time.sleep(1.5 * (attempt + 1))
+        raw_audio = render_shorts.request_gemini_speech(spoken, lang, style, voice_name, g_key)
+        if raw_audio is not None:
+            raw_wav.write_bytes(raw_audio)
+            trim_and_normalize(ffmpeg_exe, raw_wav, out_wav)
+            return "gemini-3.8-flash-tts"
 
     # Fallback: Edge-TTS
     async def _edge() -> None:

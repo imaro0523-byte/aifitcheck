@@ -26,6 +26,7 @@ Usage:
 import argparse
 import asyncio
 import base64
+import io
 import json
 import os
 import re
@@ -36,6 +37,7 @@ import textwrap
 import time
 import urllib.error
 import urllib.request
+import wave
 from pathlib import Path
 
 import edge_tts
@@ -460,8 +462,9 @@ def trim_silence_and_convert(ffmpeg_exe: str, raw_in: Path, out_wav: Path) -> No
         "-i",
         str(raw_in),
         "-af",
-        "silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,"
-        "areverse,silenceremove=start_periods=1:start_duration=0.04:start_threshold=-45dB,areverse,"
+        # start_duration must stay 0: any larger value also deletes that much real speech at both ends.
+        "silenceremove=start_periods=1:start_duration=0:start_silence=0.05:start_threshold=-45dB,"
+        "areverse,silenceremove=start_periods=1:start_duration=0:start_silence=0.05:start_threshold=-45dB,areverse,"
         "loudnorm=I=-15:TP=-1.5:LRA=9",
         "-ar",
         "44100",
@@ -522,37 +525,50 @@ def synth_tts_elevenlabs(text: str, lang: str, out_raw: Path) -> bool:
     return False
 
 
-def synth_tts_gemini(text: str, lang: str, out_raw: Path) -> bool:
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key or not api_key.isascii() or len(api_key) < 20:
-        return False
+TTS_STYLES = {
+    "ko": "lively, crisp, natural Korean YouTube tech creator with clear, energetic broadcast delivery",
+    "en": "lively, crisp, natural YouTube tech creator with clear, energetic delivery",
+}
 
+
+def max_plausible_speech_sec(text: str, lang: str) -> float:
+    """Longest believable reading time; beyond it the voice repeated itself or read extra words."""
+    digits = sum(ch.isdigit() for ch in text)
+    letters = sum(ch.isalpha() for ch in text)
+    if lang == "ko":
+        expected = letters * 0.165 + digits * 0.33
+    else:
+        expected = letters * 0.085 + digits * 0.34
+    return expected * 1.45 + 1.0
+
+
+def wav_duration_sec(raw: bytes) -> float:
+    with wave.open(io.BytesIO(raw), "rb") as w:
+        return w.getnframes() / float(w.getframerate())
+
+
+def request_gemini_speech(text: str, lang: str, style: str, voice_name: str, api_key: str) -> bytes | None:
+    """Return WAV bytes that read `text` once, or None.
+
+    Gemini 3.8 TTS reads everything in `text` aloud, so delivery directions must only ever go in
+    `speech_metadata.style`. Overlong results (repeats, extra words) are discarded and retried.
+    """
     model = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts").strip()
-    voice_name = os.environ.get("GEMINI_TTS_VOICE", "Puck" if lang == "ko" else "Fenrir").strip()
-    director_prompt = (
-        f"Speak ONLY the exact Korean text below in a lively, crisp, natural Korean YouTube tech creator voice "
-        f"(broadcast clarity, energetic pacing, natural intonation, zero extra words):\n{text}"
-        if lang == "ko"
-        else f"Speak ONLY the exact English text below in a lively, crisp, natural YouTube tech creator voice "
-        f"(energetic pacing, clear pronunciation, zero extra words):\n{text}"
-    )
-
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     payload = json.dumps(
         {
-            "contents": [{"role": "user", "parts": [{"text": director_prompt}]}],
+            "contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": style}}]}],
             "generationConfig": {
                 "responseModalities": ["AUDIO"],
-                "speechConfig": {
-                    "voiceConfig": {
-                        "prebuiltVoiceConfig": {"voiceName": voice_name},
-                    }
-                },
+                "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice_name}}},
             },
         }
     ).encode("utf-8")
+    limit = max_plausible_speech_sec(text, lang)
+    attempts = 3
 
-    for attempt in range(3):
+    for attempt in range(attempts):
+        wait = 1.5 * (attempt + 1)
         req = urllib.request.Request(
             url,
             data=payload,
@@ -562,18 +578,40 @@ def synth_tts_gemini(text: str, lang: str, out_raw: Path) -> bool:
         try:
             with urllib.request.urlopen(req, timeout=45) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
-            parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
-            for part in parts:
+            for part in data.get("candidates", [{}])[0].get("content", {}).get("parts", []):
                 inline = part.get("inlineData") or part.get("inline_data")
-                if inline and inline.get("data"):
-                    raw_audio = base64.b64decode(inline["data"])
-                    if len(raw_audio) > 2000:
-                        out_raw.write_bytes(raw_audio)
-                        return True
+                raw_audio = base64.b64decode((inline or {}).get("data") or "")
+                if len(raw_audio) <= 2000:
+                    continue
+                dur = wav_duration_sec(raw_audio)
+                if dur <= limit:
+                    return raw_audio
+                print(f"[tts:gemini] Try {attempt + 1}/{attempts} rejected: {dur:.1f}s of audio, expected under {limit:.1f}s")
+        except urllib.error.HTTPError as exc:
+            print(f"[tts:gemini] Try {attempt + 1}/{attempts} failed: {exc}")
+            if exc.code in (400, 401, 402, 403, 404):
+                return None  # Billing, key or request problems do not fix themselves within seconds.
+            if exc.code == 429:
+                # The quota is per minute: wait it out instead of switching to a different voice mid-video.
+                wait = 25.0 + 15.0 * attempt
         except Exception as exc:
-            print(f"[tts:gemini] Retry {attempt + 1}/3 after error: {exc}")
-            time.sleep(1.5 * (attempt + 1))
-    return False
+            print(f"[tts:gemini] Try {attempt + 1}/{attempts} failed: {exc}")
+        if attempt < attempts - 1:
+            time.sleep(wait)
+    return None
+
+
+def synth_tts_gemini(text: str, lang: str, out_raw: Path) -> bool:
+    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not api_key or not api_key.isascii() or len(api_key) < 20:
+        return False
+
+    voice_name = os.environ.get("GEMINI_TTS_VOICE", "Puck" if lang == "ko" else "Fenrir").strip()
+    raw_audio = request_gemini_speech(text, lang, TTS_STYLES.get(lang, TTS_STYLES["en"]), voice_name, api_key)
+    if raw_audio is None:
+        return False
+    out_raw.write_bytes(raw_audio)
+    return True
 
 
 async def synth_tts_edge(text: str, lang: str, out_raw: Path) -> None:
@@ -1545,7 +1583,8 @@ def render_script_to_mp4(
             used_engines.add(engine)
             voice_dur = max(1.4, get_audio_duration(ffmpeg_exe, wav_path))
             # Pad each non-final segment by 0.24s so voice finishes cleanly before the 0.18s xfade cut!
-            pad_tail = 0.24 if idx < len(beats) - 1 else 0.18
+            # The last beat gets a longer tail so the closing word is not cut off by the end of the video.
+            pad_tail = 0.24 if idx < len(beats) - 1 else 0.40
             seg_dur = voice_dur + pad_tail
 
             beat_start_t = running_offset
@@ -1811,7 +1850,8 @@ def render_script_to_mp4(
             voice_labels.append(lbl)
 
         fc_parts.append(
-            f"{''.join(voice_labels)}amix=inputs={n_segs}:duration=longest:dropout_transition=0:normalize=0,volume=1.08[voicetrack]"
+            f"{''.join(voice_labels)}amix=inputs={n_segs}:duration=longest:dropout_transition=0:normalize=0,volume=1.08,"
+            f"apad=whole_dur={total_video_dur:.3f}[voicetrack]"
         )
         if soundbed_wav is not None:
             bed_idx = 2 * n_segs

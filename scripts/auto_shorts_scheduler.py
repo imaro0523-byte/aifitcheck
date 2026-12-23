@@ -55,6 +55,8 @@ import shorts_self_qa as qa_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
+# Two unpublished failures in a row point to a pipeline fault, so making more only burns API budget.
+MAX_HELD_BEFORE_PAUSE = 2
 SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
 
 DEFAULT_CONFIG: dict = {
@@ -473,13 +475,14 @@ def run_autopilot(
         pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
 
         def _publish_candidate(mp4_path: Path, filename: str, stem: str, meta: dict) -> tuple[bool, str]:
-            nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history
+            nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history, held_by_qa
             qa_note = ""
             if auto_qa:
                 qa_res = qa_mod.run_self_qa(mp4_path, force=False)
                 if not qa_res.get("passed"):
+                    held_by_qa += 1
                     reasons = "; ".join(qa_res.get("blockingReasons") or ["품질/발음 기준 미달"])
-                    if not dry_run:
+                    if not dry_run and not qa_res.get("fromCache"):
                         notify_windows_toast(
                             "⚠️ AISpecLab 쇼츠 자체검수 보류",
                             f"{filename}: {reasons[:170]}",
@@ -553,6 +556,7 @@ def run_autopilot(
         # 1. Process any pending rendered Shorts (with 5-Gate Self-QA -> Immediate Public or Scheduled)
         scheduled_this_run = 0
         still_waiting_count = 0
+        held_by_qa = 0
         for item in pending:
             if not immediate_mode and scheduled_ahead >= max_ahead:
                 report["waiting"].append(
@@ -605,7 +609,11 @@ def run_autopilot(
             est_usd = get_monthly_estimated_usd()
             hard_stop = float(cfg.get("hardStopUsd", 9.6))
             soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
-            if est_usd >= hard_stop:
+            if held_by_qa >= MAX_HELD_BEFORE_PAUSE:
+                report["waiting"].append(
+                    f"자동 생성 중지: 자체검수에서 보류된 쇼츠가 {held_by_qa}편 있습니다. 먼저 다시 만들거나 정리해 주세요."
+                )
+            elif est_usd >= hard_stop:
                 report["waiting"].append(
                     f"자동 생성 일시 중지: 이번 달 API 추정 사용량(${est_usd:.2f})이 무료 크레딧 보호선(${hard_stop:.2f}) 도달"
                 )

@@ -46,7 +46,18 @@ if str(SCRIPTS_DIR) not in sys.path:
 import render_shorts as rs  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
-GEMINI_AUDIO_MODELS = ("gemini-2.5-flash", "gemini-helium", "gemini-3.5-flash-lite")
+# Only a reviewer checked against known good and bad Shorts may decide what goes public.
+GEMINI_AUDIO_MODEL = "gemini-helium"
+MAX_MINOR_DEFECTS = 2
+DEFECT_LABELS_KO = {
+    "extra_speech": "대본에 없는 말",
+    "repeated": "반복 낭독",
+    "missing": "누락",
+    "wrong_word": "다르게 읽음",
+    "mispronounced_term": "용어 발음",
+    "clipped": "말 잘림",
+    "garbled": "음성 깨짐",
+}
 BANNED_PLACEHOLDERS = ("TODO", "undefined", "NaN", "{{", "}}", "[여기에")
 BANNED_SCAM_PATTERNS = ("curl ", "iwr ", "Invoke-Expression", "Invoke-WebRequest", "iex ")
 
@@ -267,87 +278,50 @@ def audit_audio_with_gemini(
         audio_b64 = base64.b64encode(mp3_path.read_bytes()).decode("ascii")
 
     lang_desc = "Korean (한국어)" if lang == "ko" else "English"
-    prompt = f"""You are a strict broadcast audio QA reviewer for AISpecLab YouTube Shorts ({lang_desc}).
-LISTEN CAREFULLY to the attached rendered Shorts audio track and compare it against the intended script below.
+    prompt = f"""You are the audio reviewer for AISpecLab YouTube Shorts ({lang_desc}). Listen to the whole track, then compare it with the intended script.
+Background music and sound effects are intentional. Fast pacing is intentional.
 
-YOUR TOP PRIORITY: Catch ANY mispronounced technical terms, AI model names, hardware specs, numbers, or unnatural TTS glitches!
-Examples of FAIL-worthy mistakes:
-- Misreading tech acronyms or model names (e.g., reading VRAM as "브람/부람" instead of "브이램", misreading RTX numbers, GB/TB, B-parameter counts, Claude/Opus/Sonnet/Gemini/DeepSeek/Qwen/Ollama/Gemma/API/PC).
-- Garbled/robotic syllables, clipped or cut-off ending sentence, sudden silence gaps, or skipping a beat.
-- Spoken numbers/prices contradicting the intended script.
-
-Note: Slight natural fast Shorts pacing and subtle background music/SFX are intentional and GOOD. Only fail real pronunciation errors, garbled words, or broken audio!
+1. "transcript": write every word that is spoken, verbatim and in order, including anything that is not in the script and anything said twice.
+2. "defects": list each real problem a native listener would notice. Use one entry per problem:
+   - "type": "extra_speech" (voice directions or other words not in the script), "repeated" (a phrase or sentence said twice), "missing" (script words not spoken), "wrong_word" (a different word, number, unit or price), "mispronounced_term" (a tech term, model name or hardware name said wrongly), "clipped" (a word cut off, especially the last one), "garbled" (unintelligible or robotic audio).
+   - "severity": "blocking" if a viewer would be misled, confused or would notice broken audio; otherwise "minor".
+   - "expected" and "heard": short quotes.
+   A "(read as: ...)" line gives the exact pronunciation the voice was told to use; speech that matches it or sounds the same is correct. Spelling differences in your own transcription and units spoken in full (14B as "14 billion") are not defects.
+   If there are no problems, return an empty list.
+3. "summaryKo": one or two Korean sentences.
 
 INTENDED SCRIPT:
-{expected_script or "(No text script provided — judge directly from the audio clarity and tech-term pronunciation)"}
+{expected_script or "(No script available: judge clarity and tech-term pronunciation only)"}
 
-Return ONLY valid JSON (no markdown fences):
-{{
-  "overallPass": true,
-  "pronunciationScore": 95,
-  "fluencyScore": 92,
-  "factAlignmentScore": 96,
-  "mispronouncedTerms": [],
-  "issues": [],
-  "summaryKo": "1~2문장 한국어 검수 요약 (전문 용어 발음·속도·음질 평가)"
-}}"""
+Return ONLY JSON: {{"transcript": "...", "defects": [], "summaryKo": "..."}}"""
 
-    last_err = ""
-    for model in GEMINI_AUDIO_MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
-        payload = {
+    payload = json.dumps(
+        {
             "contents": [
                 {
                     "role": "user",
-                    "parts": [
-                        {"inlineData": {"mimeType": "audio/mpeg", "data": audio_b64}},
-                        {"text": prompt},
-                    ],
+                    "parts": [{"inlineData": {"mimeType": "audio/mpeg", "data": audio_b64}}, {"text": prompt}],
                 }
             ],
-            "generationConfig": {
-                "responseMimeType": "application/json",
-                "temperature": 0.1,
-            },
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.1},
         }
+    ).encode("utf-8")
+    last_err = ""
+    for _ in range(2):
         req = urllib.request.Request(
-            url,
-            data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json"},
+            f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_AUDIO_MODEL}:generateContent",
+            data=payload,
+            headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
             method="POST",
         )
         try:
-            with urllib.request.urlopen(req, timeout=60) as resp:
+            with urllib.request.urlopen(req, timeout=75) as resp:
                 raw = json.loads(resp.read().decode("utf-8"))
             txt = raw["candidates"][0]["content"]["parts"][0]["text"]
-            cleaned = re.sub(r"^```json\s*|\s*```$", "", txt.strip())
-            verdict = json.loads(cleaned)
-            p_score = int(verdict.get("pronunciationScore", 0))
-            f_score = int(verdict.get("fluencyScore", 0))
-            a_score = int(verdict.get("factAlignmentScore", 0))
-            mis = [str(x).strip() for x in (verdict.get("mispronouncedTerms") or []) if str(x).strip()]
-            issues = [str(x).strip() for x in (verdict.get("issues") or []) if str(x).strip()]
-            passed = (
-                bool(verdict.get("overallPass", False))
-                and p_score >= 85
-                and f_score >= 82
-                and a_score >= 85
-                and len(mis) == 0
-            )
-            return {
-                "pass": passed,
-                "ran": True,
-                "pronunciationScore": p_score,
-                "fluencyScore": f_score,
-                "factAlignmentScore": a_score,
-                "mispronouncedTerms": mis,
-                "issues": issues,
-                "summaryKo": str(verdict.get("summaryKo") or ""),
-                "modelUsed": model,
-            }
+            verdict = json.loads(re.sub(r"^```json\s*|\s*```$", "", txt.strip()))
+            return {**judge_verdict(verdict, expected_script), "ran": True, "modelUsed": GEMINI_AUDIO_MODEL}
         except Exception as exc:
-            last_err = f"{model}: {exc}"
-            continue
+            last_err = f"{GEMINI_AUDIO_MODEL}: {exc}"
 
     return {
         "pass": False,
@@ -362,6 +336,48 @@ Return ONLY valid JSON (no markdown fences):
     }
 
 
+def judge_verdict(verdict: dict[str, Any], expected_script: str) -> dict[str, Any]:
+    """Turn the reviewer's transcript and defect list into pass/hold plus scores that follow from the defects."""
+
+    def letters(text: str) -> int:
+        return len(re.sub(r"[\W_]+", "", text))
+
+    defects = [
+        {k: str(d.get(k) or "").strip() for k in ("type", "severity", "expected", "heard")}
+        for d in (verdict.get("defects") or [])
+        if isinstance(d, dict)
+    ]
+    script = " ".join(re.findall(r"^\[Beat \d+\] (.*)$", expected_script, flags=re.MULTILINE))
+    if script:
+        # Independent of the reviewer's opinion: far more or less speech than written is never fine.
+        ratio = letters(str(verdict.get("transcript") or "")) / max(1, letters(script))
+        if ratio > 1.4:
+            defects.append({"type": "extra_speech", "severity": "blocking", "expected": "대본 분량", "heard": f"{ratio:.0%}"})
+        elif ratio < 0.7:
+            defects.append({"type": "missing", "severity": "blocking", "expected": "대본 분량", "heard": f"{ratio:.0%}"})
+
+    def score(*types: str) -> int:
+        lost = sum(5 if d["severity"] == "minor" else 20 for d in defects if d["type"] in types)
+        return max(0, 100 - lost)
+
+    terms = [d for d in defects if d["type"] == "mispronounced_term"]
+    blocking = [d for d in defects if d["severity"] != "minor"]
+    return {
+        "pass": not blocking and not terms and len(defects) <= MAX_MINOR_DEFECTS,
+        "pronunciationScore": score("mispronounced_term", "wrong_word"),
+        "fluencyScore": score("extra_speech", "repeated", "clipped", "garbled"),
+        "factAlignmentScore": score("extra_speech", "repeated", "missing", "wrong_word"),
+        "mispronouncedTerms": [f"{d['expected']} -> {d['heard']}" for d in terms],
+        "issues": [
+            f"{DEFECT_LABELS_KO.get(d['type'], d['type'])}{'(경미)' if d['severity'] == 'minor' else ''}: "
+            f"{d['expected'][:60]} -> {d['heard'][:60]}"
+            for d in defects
+        ],
+        "summaryKo": str(verdict.get("summaryKo") or ""),
+        "transcript": str(verdict.get("transcript") or ""),
+    }
+
+
 def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
     """Run all 5 Self-QA gates and cache verdict by filename + file mtime."""
     mp4_path = mp4_path.resolve()
@@ -369,7 +385,7 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
     mtime = round(mp4_path.stat().st_mtime, 2) if mp4_path.exists() else 0.0
     cached = reports.get(mp4_path.name)
     if not force and cached and cached.get("mtime") == mtime:
-        return cached
+        return {**cached, "fromCache": True}
 
     stem = mp4_path.stem
     lang = "en" if stem.endswith("-en") else "ko"
@@ -379,10 +395,13 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
     gate3 = audit_media_stream(mp4_path)
     gate4 = audit_metadata(mp4_path)
 
-    expected_script = "\n".join(
-        f"[Beat {i + 1}] {str(b.get('narration') or '').strip()}"
-        for i, b in enumerate((script or {}).get("beats") or [])
-    )
+    expected_lines: list[str] = []
+    for i, b in enumerate((script or {}).get("beats") or []):
+        narration = str(b.get("narration") or "").strip()
+        expected_lines.append(f"[Beat {i + 1}] {narration}")
+        if lang == "ko" and narration:
+            expected_lines.append(f"  (read as: {rs.prepare_tts_text(narration, lang)})")
+    expected_script = "\n".join(expected_lines)
     if not expected_script:
         meta = yt_mod.parse_upload_sidecar(mp4_path)
         expected_script = f"Title: {meta.get('title', '')}\n{meta.get('description', '')}"
@@ -397,12 +416,7 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
     if not gate1["pass"]:
         blocking_reasons.append(f"[발음 사전] {gate1['note']}")
     if not gate2["pass"]:
-        if gate2.get("mispronouncedTerms"):
-            blocking_reasons.append(f"[오디오 발음 오류] {', '.join(gate2['mispronouncedTerms'])}")
-        else:
-            blocking_reasons.append(
-                f"[오디오 검수 미달] 발음 {gate2.get('pronunciationScore', 0)}점 · 유창성 {gate2.get('fluencyScore', 0)}점"
-            )
+        blocking_reasons.append(f"[오디오 검수] {'; '.join(gate2.get('issues') or []) or gate2.get('summaryKo', '')}")
     if not gate3["pass"]:
         blocking_reasons.append(f"[영상/음향 규격] {gate3['note']}")
     if not gate4["pass"]:
@@ -430,8 +444,10 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
         },
     }
 
-    reports[mp4_path.name] = report
-    save_qa_reports(reports)
+    # A reviewer outage says nothing about the video, so leave it unrecorded and ask again next time.
+    if gate2.get("ran"):
+        reports[mp4_path.name] = report
+        save_qa_reports(reports)
     return report
 
 
