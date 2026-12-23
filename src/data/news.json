@@ -1,6 +1,215 @@
 {
-  "lastSynced": "2026-12-23",
+  "lastSynced": "2026-12-24",
   "issues": [
+    {
+      "slug": "2026-12-24-daily-ai-briefing",
+      "issueNumber": 13,
+      "date": "2026-12-24",
+      "badge": {
+        "en": "Issue #13 · 2026-12-24",
+        "ko": "제13호 · 2026-12-24 데일리 브리핑",
+        "ja": "第13号 · 2026-12-24",
+        "es": "Edición #13 · 2026-12-24"
+      },
+      "title": {
+        "en": "OpenRouter adds a Verified tier for Zero Data Retention providers (+3 more AI stories)",
+        "ko": "오픈라우터가 제로 데이터 보존 제공업체를 위한 검증 등급을 추가했습니다 외 3건",
+        "ja": "OpenRouter、ゼロデータ保持の提供事業者向けに検証済み区分を追加 ほか3件",
+        "es": "OpenRouter añade un nivel verificado para proveedores sin retención de datos y 3 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "OpenRouter has launched Verified ZDR, which, when turned on, sends requests only to providers that meet requirements beyond its standard Zero Data Retention rules.",
+          "An NVIDIA tutorial runs an agent's language and vision models locally on Jetson Orin Nano to control a simulated Microduck robot in Isaac Sim.",
+          "In a Latent Space interview, OpenAI's Vaibhav Srivastav advised defining what good and bad output look like before letting GPT-6.3 Astra run long tasks in persistent mode.",
+          "micro1 CEO Ali Ansari announced that the company acquired OpenHands for over $100M, including retention packages."
+        ],
+        "ko": [
+          "오픈라우터는 Verified ZDR을 출시했으며, 이 기능을 켜면 표준 제로 데이터 보존 규정보다 높은 요건을 충족한 제공업체에만 요청이 전달됩니다.",
+          "NVIDIA의 튜토리얼은 에이전트의 언어 모델과 비전 모델을 Jetson Orin Nano에서 로컬로 실행해 Isaac Sim 속 가상 Microduck 로봇을 제어합니다.",
+          "Latent Space 인터뷰에서 오픈AI의 Vaibhav Srivastav는 GPT-6.3 Astra에 지속 모드로 긴 작업을 맡기기 전에 좋은 결과와 나쁜 결과의 기준을 정하라고 조언했습니다.",
+          "micro1의 CEO Ali Ansari는 잔류 보상을 포함해 $100M 이상에 OpenHands를 인수했다고 발표했습니다."
+        ],
+        "ja": [
+          "OpenRouterはVerified ZDRを開始し、有効にするとリクエストは標準のゼロデータ保持より厳しい要件を満たす提供事業者にのみ送られます。",
+          "NVIDIAのチュートリアルでは、エージェントの言語モデルと視覚モデルをJetson Orin Nano上でローカル実行し、Isaac Sim内のMicroduckロボットを制御します。",
+          "Latent Spaceのインタビューで、OpenAIのVaibhav Srivastav氏は、GPT-6.3 Astraに持続モードで長いタスクを任せる前に、良い出力と悪い出力を定義するよう助言しました。",
+          "micro1のCEOであるAli Ansari氏は、残留報酬を含めて$100M超でOpenHandsを買収したと発表しました。"
+        ],
+        "es": [
+          "OpenRouter ha lanzado Verified ZDR, que al activarse envía las solicitudes solo a proveedores que cumplen requisitos superiores a sus reglas estándar de retención cero de datos.",
+          "Un tutorial de NVIDIA ejecuta localmente en Jetson Orin Nano los modelos de lenguaje y visión de un agente para controlar un robot Microduck simulado en Isaac Sim.",
+          "En una entrevista con Latent Space, Vaibhav Srivastav, de OpenAI, aconsejó definir qué es un resultado bueno y uno malo antes de dejar que GPT-6.3 Astra ejecute tareas largas en modo persistente.",
+          "Ali Ansari, CEO de micro1, anunció la adquisición de OpenHands por más de $100M, incluidos paquetes de retención."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2026-12-24-am-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenRouter adds a Verified tier for Zero Data Retention providers",
+            "ko": "오픈라우터가 제로 데이터 보존 제공업체를 위한 검증 등급을 추가했습니다",
+            "ja": "OpenRouter、ゼロデータ保持の提供事業者向けに検証済み区分を追加",
+            "es": "OpenRouter añade un nivel verificado para proveedores sin retención de datos"
+          },
+          "summary": {
+            "en": "OpenRouter says the tier covers 127 models on day one. Providers can qualify through a quarterly independent audit, with Modal the first, while major clouds and first-party labs can also qualify by passing Stripe's vendor security assessment. Any allowed retention exception is listed and shown on the endpoint.",
+            "ko": "오픈라우터에 따르면 이 등급은 출시 첫날 127개 모델을 지원합니다. 제공업체는 분기별 독립 감사를 통해 자격을 얻을 수 있고 Modal이 첫 사례이며, 주요 클라우드와 모델 개발사는 Stripe의 공급업체 보안 평가를 통과해 자격을 얻을 수도 있습니다. 허용된 보존 예외는 모두 명시되어 해당 엔드포인트에 표시됩니다.",
+            "ja": "OpenRouterによると、この区分は開始時点で127モデルに対応します。提供事業者は四半期ごとの独立監査で認定を受けられ、Modalが第1号です。大手クラウドやモデル開発元は、Stripeのベンダーセキュリティ審査に合格することでも認定されます。認められた保持の例外はすべて明記され、エンドポイントに表示されます。",
+            "es": "OpenRouter afirma que el nivel abarca 127 modelos desde el primer día. Los proveedores pueden calificar mediante una auditoría independiente trimestral, y Modal es el primero; las grandes nubes y los laboratorios propietarios también pueden hacerlo al superar la evaluación de seguridad de proveedores de Stripe. Toda excepción de retención permitida se enumera y se muestra en el endpoint."
+          },
+          "communityReaction": {
+            "en": "One commenter found it very useful for picking trustworthy providers and wanted verified quantizations too. Others said \"verified\" is a stretch because trust is still required, questioned providers paying their auditors, objected to retention exceptions and unclear routing locations, or suggested providers using trusted execution environments.",
+            "ko": "한 이용자는 믿을 만한 제공업체를 고르는 데 매우 유용하다며 양자화 검증도 원했습니다. 다른 이용자들은 여전히 신뢰에 의존하므로 '검증'이라는 표현은 과하다고 했고, 제공업체가 감사 비용을 내는 방식, 보존 예외, 불분명한 라우팅 지역을 문제 삼거나 신뢰 실행 환경을 쓰는 제공업체를 추천했습니다.",
+            "ja": "信頼できる提供事業者を選ぶのに非常に役立つとして、量子化の検証も望む声がありました。一方で、結局は信頼が必要なので「検証済み」は言い過ぎだという指摘や、事業者が監査人に支払う仕組み、保持の例外、不明確な経路の所在地への疑問があり、信頼実行環境を使う事業者を勧める声もありました。",
+            "es": "Un comentarista lo consideró muy útil para elegir proveedores fiables y pidió también cuantizaciones verificadas. Otros dijeron que «verificado» es exagerado porque sigue haciendo falta confiar, cuestionaron que los proveedores paguen a sus auditores, criticaron las excepciones de retención y la falta de claridad sobre la ubicación del enrutamiento, o sugirieron proveedores con entornos de ejecución confiables."
+          },
+          "hardwareTakeaway": {
+            "en": "If you send sensitive data to cloud models through OpenRouter, you can turn on Verified ZDR and check each endpoint for the requirements it meets and any exceptions.",
+            "ko": "오픈라우터를 통해 클라우드 모델에 민감한 데이터를 보낸다면 Verified ZDR을 켜고 각 엔드포인트의 충족 요건과 예외를 확인할 수 있습니다.",
+            "ja": "OpenRouter経由でクラウドモデルに機密データを送る場合は、Verified ZDRを有効にし、各エンドポイントが満たす要件と例外を確認できます。",
+            "es": "Si envía datos sensibles a modelos en la nube mediante OpenRouter, puede activar Verified ZDR y revisar en cada endpoint los requisitos que cumple y sus excepciones."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://openrouter.ai/blog/announcements/verified-zdr/"
+        },
+        {
+          "id": "2026-12-24-am-2",
+          "category": "local-ai",
+          "headline": {
+            "en": "NVIDIA shows how to run a Microduck robot agent on Jetson Orin Nano",
+            "ko": "NVIDIA가 Jetson Orin Nano에서 Microduck 로봇 에이전트를 구동하는 방법을 공개했습니다",
+            "ja": "NVIDIA、Jetson Orin NanoでMicroduckのロボットエージェントを動かす方法を公開",
+            "es": "NVIDIA muestra cómo ejecutar un agente para el robot Microduck en Jetson Orin Nano"
+          },
+          "summary": {
+            "en": "The application uses Nemotron 3.5 Bolt E2B 2GB for language and tool selection and Cosmos 3 Edge to analyze the robot's camera video. A separate GPU workstation runs the simulation, and the same app is planned to connect to a physical Microduck.",
+            "ko": "이 애플리케이션은 언어 이해와 도구 선택에 Nemotron 3.5 Bolt E2B 2GB를, 로봇 카메라 영상 분석에 Cosmos 3 Edge를 사용합니다. 시뮬레이션은 별도의 GPU 워크스테이션에서 실행되며, 같은 앱을 실제 Microduck에도 연결할 계획입니다.",
+            "ja": "このアプリは言語理解とツール選択にNemotron 3.5 Bolt E2B 2GBを、ロボットのカメラ映像の解析にCosmos 3 Edgeを使います。シミュレーションは別のGPUワークステーションで実行し、同じアプリを実機のMicroduckにも接続する計画です。",
+            "es": "La aplicación usa Nemotron 3.5 Bolt E2B 2GB para el lenguaje y la selección de herramientas, y Cosmos 3 Edge para analizar el vídeo de la cámara del robot. Una estación de trabajo con GPU aparte ejecuta la simulación, y está previsto que la misma aplicación se conecte a un Microduck físico."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "To follow this setup you need a Jetson Orin Nano Super Developer Kit and a separate Linux workstation with Docker and NVIDIA GPU support.",
+            "ko": "이 구성을 따라 하려면 Jetson Orin Nano Super Developer Kit와 Docker 및 NVIDIA GPU를 지원하는 별도의 리눅스 워크스테이션이 필요합니다.",
+            "ja": "この構成を試すには、Jetson Orin Nano Super Developer Kitに加え、DockerとNVIDIA GPUに対応した別のLinuxワークステーションが必要です。",
+            "es": "Para seguir esta configuración necesita un Jetson Orin Nano Super Developer Kit y una estación de trabajo Linux aparte con Docker y compatibilidad con GPU NVIDIA."
+          },
+          "sourceName": "Hugging Face Blog",
+          "sourceUrl": "https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck"
+        },
+        {
+          "id": "2026-12-24-am-3",
+          "category": "coding-agent",
+          "headline": {
+            "en": "OpenAI developer lead explains persistent mode and Skydive use",
+            "ko": "오픈AI 개발자 담당자가 지속 모드와 Skydive 활용법을 설명했습니다",
+            "ja": "OpenAIの開発者担当が持続モードとSkydiveの使い方を解説",
+            "es": "Un responsable de OpenAI explica el uso del modo persistente y de Skydive"
+          },
+          "summary": {
+            "en": "Persistent mode, available in Codex and the Responses API, lets a single task work independently for hours. Latent Space describes Skydive as a 10x faster version of Computer Use for some paid plans in the ChatGPT desktop apps for Mac and Windows, with more limited availability in the UK and Europe. It also warns that Skydive requires streaming your desktop live and is very token-intensive.",
+            "ko": "Codex와 Responses API에서 제공되는 지속 모드는 하나의 작업이 몇 시간 동안 독립적으로 진행되도록 합니다. Latent Space는 Skydive를 Computer Use보다 10배 빠른 버전으로 소개했으며, Mac과 Windows용 챗GPT 데스크톱 앱의 일부 유료 요금제에서 제공되고 영국과 유럽에서는 이용이 더 제한적입니다. 또한 Skydive는 데스크톱 화면을 실시간으로 전송해야 하고 토큰 소모가 매우 크다고 지적했습니다.",
+            "ja": "CodexとResponses APIで使える持続モードでは、1つのタスクが何時間も自律的に作業できます。Latent SpaceはSkydiveをComputer Useの10倍速い版と紹介しており、MacとWindows向けChatGPTデスクトップアプリの一部有料プランで利用でき、英国と欧州では提供がより限られます。また、デスクトップ画面のライブ配信が必要で、トークン消費が非常に多いと注意しています。",
+            "es": "El modo persistente, disponible en Codex y en la Responses API, permite que una sola tarea trabaje de forma independiente durante horas. Latent Space describe Skydive como una versión 10 veces más rápida de Computer Use, disponible en algunos planes de pago de las aplicaciones de escritorio de ChatGPT para Mac y Windows, con disponibilidad más limitada en el Reino Unido y Europa. También advierte que Skydive exige transmitir el escritorio en directo y consume muchos tokens."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Mac and Windows users considering Skydive should check whether their plan and region include it, and weigh the privacy and token cost concerns.",
+            "ko": "Skydive를 고려하는 Mac과 Windows 사용자는 자신의 요금제와 지역에서 쓸 수 있는지 확인하고 개인정보와 토큰 비용 문제를 따져봐야 합니다.",
+            "ja": "Skydiveを検討するMacやWindowsの利用者は、自分のプランと地域が対象かを確認し、プライバシーとトークン費用の懸念を考慮する必要があります。",
+            "es": "Quienes usen Mac o Windows y se planteen Skydive deben comprobar si su plan y región lo incluyen, y valorar los riesgos de privacidad y el coste en tokens."
+          },
+          "sourceName": "Latent Space",
+          "sourceUrl": "https://latent.space/p/openai-agentic-modes/"
+        },
+        {
+          "id": "2026-12-24-am-4",
+          "category": "coding-agent",
+          "headline": {
+            "en": "micro1 acquires coding agent company OpenHands",
+            "ko": "micro1이 코딩 에이전트 기업 OpenHands를 인수했습니다",
+            "ja": "micro1がコーディングエージェント企業OpenHandsを買収",
+            "es": "micro1 adquiere OpenHands, empresa de agentes de programación"
+          },
+          "summary": {
+            "en": "micro1 said it was already one of OpenHands' largest customers, using real agent runs to build training environments and evaluations for AI labs. Latent Space also notes that users can opt in to sharing agent runs in exchange for steeply discounted tokens.",
+            "ko": "micro1은 이미 OpenHands의 최대 고객 중 하나였으며, 실제 에이전트 실행 기록으로 AI 연구소용 훈련 환경과 평가를 만들어 왔다고 밝혔습니다. Latent Space는 사용자가 에이전트 실행 기록 공유에 동의하면 크게 할인된 토큰을 받을 수 있다고도 전했습니다.",
+            "ja": "micro1は、以前からOpenHandsの最大級の顧客であり、実際のエージェント実行記録を使ってAI研究所向けの訓練環境と評価を構築してきたと述べています。Latent Spaceによると、利用者は実行記録の共有に同意すれば、大幅に割引されたトークンを受け取れます。",
+            "es": "micro1 dijo que ya era uno de los mayores clientes de OpenHands y que usaba ejecuciones reales de agentes para crear entornos de entrenamiento y evaluaciones para laboratorios de IA. Latent Space señala además que los usuarios pueden optar por compartir sus ejecuciones a cambio de tokens con grandes descuentos."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "If you use OpenHands, check your data sharing choice and decide whether discounted tokens are worth sharing your agent runs.",
+            "ko": "OpenHands를 사용한다면 데이터 공유 설정을 확인하고, 할인 토큰을 위해 에이전트 실행 기록을 공유할 만한지 판단해야 합니다.",
+            "ja": "OpenHandsを使っている場合は、データ共有の設定を確認し、割引トークンと引き換えに実行記録を共有する価値があるかを判断しましょう。",
+            "es": "Si usa OpenHands, revise su opción de compartir datos y decida si los tokens con descuento justifican compartir las ejecuciones de sus agentes."
+          },
+          "sourceName": "Latent Space",
+          "sourceUrl": "https://latent.space/p/ainews-openhands-micro1/"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Commenters debated how much OpenRouter's Verified ZDR label really proves about whether providers keep user data.",
+          "ko": "댓글에서는 오픈라우터의 Verified ZDR 표시가 제공업체의 사용자 데이터 보관 여부를 실제로 얼마나 입증하는지를 두고 논쟁이 있었습니다.",
+          "ja": "OpenRouterのVerified ZDR表示が、提供事業者がユーザーデータを保持していないことをどこまで証明するのかが議論になりました。",
+          "es": "Los comentaristas debatieron cuánto demuestra realmente la etiqueta Verified ZDR de OpenRouter sobre si los proveedores conservan datos de los usuarios."
+        },
+        "praised": {
+          "en": "Some welcomed it as a useful way to find more trustworthy providers and an improvement over taking a provider's word.",
+          "ko": "일부는 더 믿을 만한 제공업체를 찾는 유용한 방법이며 제공업체의 말만 믿는 것보다 낫다고 환영했습니다.",
+          "ja": "より信頼できる提供事業者を見つける有用な手段であり、事業者の言葉をそのまま信じるより前進だと歓迎する声がありました。",
+          "es": "Algunos lo acogieron como una forma útil de encontrar proveedores más fiables y una mejora frente a fiarse solo de la palabra del proveedor."
+        },
+        "criticized": {
+          "en": "Critics pointed to providers paying their own auditors, periodic audits that still require trust, retention exceptions and unclear request routing locations.",
+          "ko": "비판하는 쪽은 제공업체가 감사 비용을 직접 내는 점, 정기 감사에도 여전히 신뢰가 필요한 점, 보존 예외, 불분명한 요청 라우팅 지역을 지적했습니다.",
+          "ja": "提供事業者が監査費用を直接支払うこと、定期監査でも信頼が必要なこと、保持の例外、リクエストの経路の所在地が不明確なことが批判されました。",
+          "es": "Los críticos señalaron que los proveedores pagan a sus propios auditores, que las auditorías periódicas siguen exigiendo confianza, las excepciones de retención y la falta de claridad sobre dónde se enrutan las solicitudes."
+        },
+        "bottomLine": {
+          "en": "If you send sensitive data to cloud models through OpenRouter, you can turn on Verified ZDR and check each endpoint for the requirements it meets and any exceptions.",
+          "ko": "오픈라우터를 통해 클라우드 모델에 민감한 데이터를 보낸다면 Verified ZDR을 켜고 각 엔드포인트의 충족 요건과 예외를 확인할 수 있습니다.",
+          "ja": "OpenRouter経由でクラウドモデルに機密データを送る場合は、Verified ZDRを有効にし、各エンドポイントが満たす要件と例外を確認できます。",
+          "es": "Si envía datos sensibles a modelos en la nube mediante OpenRouter, puede activar Verified ZDR y revisar en cada endpoint los requisitos que cumple y sus excepciones."
+        }
+      },
+      "shortsIdea": {
+        "en": "OpenRouter adds a Verified tier for Zero Data Retention providers",
+        "ko": "오픈라우터가 제로 데이터 보존 제공업체를 위한 검증 등급을 추가했습니다",
+        "ja": "OpenRouter、ゼロデータ保持の提供事業者向けに検証済み区分を追加",
+        "es": "OpenRouter añade un nivel verificado para proveedores sin retención de datos"
+      },
+      "sourcesTracked": [
+        "Hacker News",
+        "Hugging Face Blog",
+        "Latent Space"
+      ],
+      "readingTimeMin": 4
+    },
     {
       "slug": "2026-12-23-daily-ai-briefing",
       "issueNumber": 12,

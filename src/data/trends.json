@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-23",
+  "lastSynced": "2026-12-24",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1200,7 +1200,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-2",
+      "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "50대가 '바이브 코딩'으로 빚은 성인용 성장 앱…'노비아로', 韓 등 16개국 정식 출시",
@@ -1209,34 +1209,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "말로 짜는 AI ‘바이브코딩’…4개월간 2만5천개 도전",
-      "source": "하이테크정보",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQ9IBbEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQw?oc=5",
-      "publishedAt": "2026-12-23"
-    },
-    {
       "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT에 카메라로 보여주며 여행지 묻고 요가 교정받기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE02WDA1aE54RzNVU1FIVXBremZJWmJPQlhwX3VfY3FXUTJsM3oweEJVTUFDODlFQWdVd013SDd6S3E3TFpXVUtyR3VfYmMwb0U?oc=5",
-      "publishedAt": "2026-12-23"
-    },
-    {
-      "id": "pulse-ko-ai-tips-9",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 맥북 초기 세팅 방법, AI용 맥북 세팅하기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBWWVdtZDY3bzRjQjVYc3Z3VzdqczkwenAtRzdYVlMtV3R6MC1BdXpRa3F0UDl3bGxSWFl2VzM2ZjdkQ29jMzg3NzhITS1xVzA?oc=5",
-      "publishedAt": "2026-12-23"
-    },
-    {
-      "id": "pulse-ko-ai-tips-10",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 안티그래비티와 하이퍼프레임스로 무료 릴스 제작하기",
@@ -1245,7 +1218,25 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-en-vibe-coding-games-12",
+      "id": "pulse-ko-ai-tips-9",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 챗GPT에 카메라로 보여주며 여행지 묻고 요가 교정받기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE02WDA1aE54RzNVU1FIVXBremZJWmJPQlhwX3VfY3FXUTJsM3oweEJVTUFDODlFQWdVd013SDd6S3E3TFpXVUtyR3VfYmMwb0U?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "pulse-ko-ai-tips-10",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 맥북 초기 세팅 방법, AI용 맥북 세팅하기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBWWVdtZDY3bzRjQjVYc3Z3VzdqczkwenAtRzdYVlMtV3R6MC1BdXpRa3F0UDl3bGxSWFl2VzM2ZjdkQ29jMzg3NzhITS1xVzA?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-13",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "I vibe coded an immigration game: Moving the Goalposts",
@@ -1290,6 +1281,15 @@
       "publishedAt": "2026-12-22"
     },
     {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "과장급 관리자 공무원에 AI 의무교육…실국장은 바이브코딩 실습",
+      "source": "연합뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JMS1EQTBfaE9qLWNTZWFJRHZXTGdwNnVHNVhlMVhmNHBXdEM0d21sNUQwcENlUTBOTFBMYm9STmlZVEllTTRnR3VkUDZRck9yX0NKQ1p4VVFkS1nSAWBBVV95cUxPREo1S2VTS1BfcjJmUWE2WUVGYnZlTG5meFlDZGh3OW5XanJ5RTg4Sm8xN29Ba3VxUC1OLVRmVnlESXlhZXNYaUdISTA5M2FSUnR6REVIaVpJYVFIM0QyUjY?oc=5",
+      "publishedAt": "2026-12-21"
+    },
+    {
       "id": "pulse-en-ai-tips-21",
       "category": "ai-tips",
       "lang": "en",
@@ -1299,7 +1299,7 @@
       "publishedAt": "2026-12-21"
     },
     {
-      "id": "pulse-en-vibe-coding-games-13",
+      "id": "pulse-en-vibe-coding-games-12",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Gaming Industry Disturbed by Vibe Coders Cloning Its Biggest Titles",
@@ -1326,15 +1326,6 @@
       "publishedAt": "2026-12-19"
     },
     {
-      "id": "pulse-ko-ai-side-hustle-6",
-      "category": "ai-side-hustle",
-      "lang": "ko",
-      "title": "AI 부업 계정 키울 때 99%가 하는 실수",
-      "source": "판다랭크",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE10aEg5RnlaeHpYZDRQWEVxanlZeE9GWTRScWM1U2NkM1ZWNUwxVnR4Y0dDSGJGcXRmVlM3eV9GOEtja2M1c19J?oc=5",
-      "publishedAt": "2026-12-17"
-    },
-    {
       "id": "pulse-ko-ai-side-hustle-4",
       "category": "ai-side-hustle",
       "lang": "ko",
@@ -1342,6 +1333,15 @@
       "source": "YouTube",
       "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBOa29Qa1BJcG8tOWJQOXY3bXBKZmhGSFhhRVV0aWFqaUhENHI0MTZEODVFVV94aXlLOE5ZMW1FMDM1QQ?oc=5",
       "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-6",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "AI 부업으로 가장 쉽게 돈 번 사람의 정체",
+      "source": "판다랭크",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE44RVc2NGNtSldoVjRtYWJlckVEOHFyR1ZnZGFvXzdqY1doakEwUTl1STNoX3NXSFhveFFnU3RNNU5tM2VjQ1pB?oc=5",
+      "publishedAt": "2026-12-13"
     },
     {
       "id": "pulse-en-ai-side-hustle-14",
