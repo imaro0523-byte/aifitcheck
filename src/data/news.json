@@ -1,6 +1,251 @@
 {
-  "lastSynced": "2026-12-22",
+  "lastSynced": "2026-12-23",
   "issues": [
+    {
+      "slug": "2026-12-23-daily-ai-briefing",
+      "issueNumber": 12,
+      "date": "2026-12-23",
+      "badge": {
+        "en": "Issue #12 · 2026-12-23",
+        "ko": "제12호 · 2026-12-23 데일리 브리핑",
+        "ja": "第12号 · 2026-12-23",
+        "es": "Edición #12 · 2026-12-23"
+      },
+      "title": {
+        "en": "Liquid AI releases draft models to speed up LFM3 on laptops and phones (+4 more AI stories)",
+        "ko": "Liquid AI, 노트북과 휴대폰에서 LFM3 속도를 높이는 드래프트 모델 공개 외 4건",
+        "ja": "Liquid AI、ノートPCとスマホでLFM3を高速化するドラフトモデルを公開 ほか4件",
+        "es": "Liquid AI publica modelos borrador para acelerar LFM3 en portátiles y teléfonos y 4 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "Liquid AI says its new DFlash2 drafters make LFM3 decode up to 4.5x faster on edge devices.",
+          "Google DeepMind has begun rolling out an oversight agent that inspects an AI agent's actions before they run.",
+          "Evaluation firm Vals AI says 200 agents running OpenAI's GPT-Ada built a 100 million parameter language model in 73 hours by designing its weights directly.",
+          "Anthropic says its pilot waiting period, which limited a new internal model to non-capabilities work such as safety, met its core goals.",
+          "OpenAI is adding company screeners, a new financial search index and more datasets to ChatGPT for Financial Services."
+        ],
+        "ko": [
+          "Liquid AI는 새 DFlash2 드래프터가 엣지 기기에서 LFM3의 디코딩을 최대 4.5x 빠르게 한다고 밝혔다.",
+          "Google DeepMind가 AI 에이전트의 행동을 실행 전에 검사하는 감독 에이전트의 배포를 시작했다.",
+          "AI 평가업체 발스 AI는 오픈AI의 GPT-에이다를 탑재한 에이전트 200개가 가중치를 직접 설계해 73시간 만에 1억 매개변수 언어모델을 만들었다고 밝혔다.",
+          "앤트로픽은 새 내부 모델을 안전 연구 등 성능 향상 외의 작업에만 쓰도록 한 시범 대기 기간이 핵심 목표를 달성했다고 밝혔다.",
+          "오픈AI가 금융 서비스용 ChatGPT에 기업 스크리너, 새 금융 검색 색인, 추가 데이터세트를 도입한다."
+        ],
+        "ja": [
+          "Liquid AIは、新しいDFlash2ドラフターによりエッジ端末でのLFM3のデコードが最大4.5x速くなるとしている。",
+          "Google DeepMindは、AIエージェントの行動を実行前に検査する監督エージェントの展開を始めた。",
+          "AI評価会社Vals AIによると、OpenAIのGPT-Adaを搭載した200のエージェントが、重みを直接設計して73時間で1億パラメータの言語モデルを作った。",
+          "Anthropicは、新しい社内モデルの利用を安全研究など能力向上以外の作業に限る試験的な待機期間が、主要な目標を達成したとしている。",
+          "OpenAIは金融サービス向けChatGPTに、企業スクリーナー、新しい金融検索インデックス、追加のデータセットを導入する。"
+        ],
+        "es": [
+          "Liquid AI afirma que sus nuevos borradores DFlash2 hacen que LFM3 decodifique hasta 4.5x más rápido en dispositivos locales.",
+          "Google DeepMind ha empezado a desplegar un agente de supervisión que inspecciona las acciones de un agente de IA antes de ejecutarlas.",
+          "La firma de evaluación Vals AI afirma que 200 agentes con GPT-Ada de OpenAI crearon en 73 horas un modelo de lenguaje de 100 millones de parámetros diseñando sus pesos directamente.",
+          "Anthropic afirma que su periodo de espera piloto, que limitó un nuevo modelo interno a tareas ajenas a las capacidades, como la seguridad, cumplió sus objetivos principales.",
+          "OpenAI añade a ChatGPT para servicios financieros filtros de empresas, un nuevo índice de búsqueda financiera y más conjuntos de datos."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2026-12-23-am-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "Liquid AI releases draft models to speed up LFM3 on laptops and phones",
+            "ko": "Liquid AI, 노트북과 휴대폰에서 LFM3 속도를 높이는 드래프트 모델 공개",
+            "ja": "Liquid AI、ノートPCとスマホでLFM3を高速化するドラフトモデルを公開",
+            "es": "Liquid AI publica modelos borrador para acelerar LFM3 en portátiles y teléfonos"
+          },
+          "summary": {
+            "en": "The drafters support LFM3-1.7B and LFM3-VL-2B, are tuned for their 4-bit versions and are available on Hugging Face. In the company's own tests, LFM3-1.7B reached 1,353 tokens per second on an Apple M5 Max and 178 on a Samsung Galaxy S26 Ultra. Liquid AI says the output matches what the target model would produce alone.",
+            "ko": "이 드래프터는 LFM3-1.7B와 LFM3-VL-2B용으로, 4비트 버전에 맞춰 조정됐으며 허깅페이스에서 받을 수 있다. 회사 자체 테스트에서 LFM3-1.7B는 Apple M5 Max에서 초당 1,353토큰, Samsung Galaxy S26 Ultra에서 초당 178토큰을 기록했다. Liquid AI는 출력이 대상 모델 단독으로 낸 것과 같다고 설명한다.",
+            "ja": "このドラフターはLFM3-1.7BとLFM3-VL-2Bに対応し、4ビット版向けに調整されており、Hugging Faceで入手できる。同社自身のテストでは、LFM3-1.7BはApple M5 Maxで毎秒1,353トークン、Samsung Galaxy S26 Ultraで毎秒178トークンに達した。Liquid AIは、出力は対象モデル単体の場合と同じだとしている。",
+            "es": "Los borradores sirven para LFM3-1.7B y LFM3-VL-2B, están ajustados para sus versiones de 4 bits y están disponibles en Hugging Face. En las pruebas de la propia empresa, LFM3-1.7B alcanzó 1,353 tokens por segundo en un Apple M5 Max y 178 en un Samsung Galaxy S26 Ultra. Liquid AI asegura que la salida coincide con la que daría el modelo principal por sí solo."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "To run these drafters with the lfm3-metal engine on a Mac or iPhone, you need an M5 or A19 chip or newer. For devices with less spare compute, such as Apple M4 chips, the collection also includes DSpark drafters.",
+            "ko": "Mac이나 iPhone에서 lfm3-metal 엔진으로 이 드래프터를 실행하려면 M5 또는 A19 이상의 칩이 필요하다. Apple M4처럼 여유 연산 성능이 적은 기기를 위해서는 DSpark 드래프터도 제공된다.",
+            "ja": "MacやiPhoneでlfm3-metalエンジンを使ってこのドラフターを動かすには、M5またはA19以降のチップが必要だ。Apple M4のように余剰の演算性能が少ない端末向けには、DSparkドラフターも用意されている。",
+            "es": "Para usar estos borradores con el motor lfm3-metal en un Mac o iPhone se necesita un chip M5 o A19 o posterior. Para dispositivos con menos capacidad de cómputo libre, como los chips Apple M4, la colección incluye además borradores DSpark."
+          },
+          "sourceName": "Hugging Face Blog",
+          "sourceUrl": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        },
+        {
+          "id": "2026-12-23-am-2",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Google DeepMind adds a security agent that checks AI agent actions",
+            "ko": "Google DeepMind, AI 에이전트의 행동을 검사하는 보안 에이전트 도입",
+            "ja": "Google DeepMind、AIエージェントの行動を検査するセキュリティエージェントを導入",
+            "es": "Google DeepMind añade un agente de seguridad que revisa las acciones de agentes de IA"
+          },
+          "summary": {
+            "en": "The initial rollout for individuals covers Auto mode in Google Antigravity, starting with key actions, and code execution in the Gemini app. Google says that in Gray Swan AI tests, adding it to existing safeguards cut successful prompt injection attacks by nearly 3x. It also says no single safeguard stops every attack.",
+            "ko": "개인 사용자 대상 초기 배포는 Google Antigravity의 Auto 모드(주요 행동부터)와 제미나이 앱의 코드 실행에 적용된다. Google은 Gray Swan AI 테스트에서 기존 보호 장치에 이 에이전트를 더하자 성공한 프롬프트 인젝션 공격이 거의 3x 줄었다고 밝혔다. 다만 어떤 단일 보호 장치도 모든 공격을 막지는 못한다고 덧붙였다.",
+            "ja": "個人向けの初期展開は、Google AntigravityのAutoモード（主要な操作から）と、Geminiアプリのコード実行が対象だ。Googleによると、Gray Swan AIのテストでは、既存の保護策にこれを加えることで成功するプロンプトインジェクション攻撃がほぼ3x減った。一方で、単独の保護策ですべての攻撃を防ぐことはできないとしている。",
+            "es": "El despliegue inicial para particulares abarca el modo Auto de Google Antigravity, empezando por acciones clave, y la ejecución de código en la aplicación Gemini. Google afirma que, en pruebas de Gray Swan AI, sumarlo a las protecciones existentes redujo casi 3x los ataques de inyección de instrucciones con éxito. También señala que ninguna protección por sí sola detiene todos los ataques."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "If you are choosing a coding agent service, check how it guards commands and web access. Google's added layer is rolling out gradually, so it may not cover every action yet.",
+            "ko": "코딩 에이전트 서비스를 고른다면 명령 실행과 웹 접근을 어떻게 보호하는지 확인하자. Google의 추가 보호 계층은 점진적으로 배포 중이므로 아직 모든 행동을 다루지는 않을 수 있다.",
+            "ja": "コーディングエージェントのサービスを選ぶ際は、コマンド実行やウェブアクセスをどう保護するかを確認したい。Googleの追加の保護層は段階的に展開中のため、まだすべての操作を対象としていない可能性がある。",
+            "es": "Si está eligiendo un servicio de agente de programación, compruebe cómo protege los comandos y el acceso web. La capa añadida de Google se despliega gradualmente, así que puede que aún no cubra todas las acciones."
+          },
+          "sourceName": "Google DeepMind",
+          "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+        },
+        {
+          "id": "2026-12-23-am-3",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "GPT-Ada agents hand-design a small language model without training",
+            "ko": "GPT-에이다 에이전트들, 학습 없이 소형 언어모델 직접 설계",
+            "ja": "GPT-Adaのエージェント群、学習なしで小型言語モデルを直接設計",
+            "es": "Agentes con GPT-Ada diseñan a mano un pequeño modelo de lenguaje sin entrenamiento"
+          },
+          "summary": {
+            "en": "The model scored 94.3% on BIG-Bench Hard but only 39% on HumanEval and 28.4% on GSM8K. Researchers said it does not compete with conventionally trained models, and the experiment did not show savings in time or cost.",
+            "ko": "이 모델은 BIG-Bench Hard에서 94.3%를 기록했지만 HumanEval은 39%, GSM8K는 28.4%에 그쳤다. 연구진은 기존 학습 방식의 모델과 경쟁할 수준은 아니라고 설명했으며, 이번 실험은 시간이나 비용 절감도 입증하지 못했다.",
+            "ja": "このモデルはBIG-Bench Hardで94.3%を記録したが、HumanEvalは39%、GSM8Kは28.4%にとどまった。研究チームは従来の学習で作ったモデルと競える水準ではないとしており、時間や費用の節約も実証されていない。",
+            "es": "El modelo logró un 94.3% en BIG-Bench Hard, pero solo un 39% en HumanEval y un 28.4% en GSM8K. Los investigadores señalaron que no compite con los modelos entrenados de forma convencional, y el experimento no demostró ahorros de tiempo ni de coste."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "This is a research result, not a model to pick for your own device. It does not change what hardware or service you need today.",
+            "ko": "이는 연구 결과일 뿐 내 기기에 쓸 모델로 고를 대상은 아니다. 지금 필요한 하드웨어나 서비스 선택을 바꾸지는 않는다.",
+            "ja": "これは研究成果であり、自分の端末で使うモデルとして選ぶものではない。現時点で必要なハードウェアやサービスが変わるわけではない。",
+            "es": "Es un resultado de investigación, no un modelo para elegir en su propio dispositivo. No cambia el hardware o el servicio que necesita hoy."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218797"
+        },
+        {
+          "id": "2026-12-23-am-4",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Anthropic reports on its first 14-day pause before AI capabilities research",
+            "ko": "앤트로픽, AI 성능 연구 전 14일 대기 기간 첫 결과 공개",
+            "ja": "Anthropic、AI能力研究の前に設けた初の14日間の待機期間を報告",
+            "es": "Anthropic informa sobre su primera espera de 14 días antes de investigar capacidades de IA"
+          },
+          "summary": {
+            "en": "The company's preliminary results suggest 0.3% of the new model's usage went to the paused research, compared with roughly 12% for the previous frontier model in its first 14 days. Anthropic calls the model Model 8 and says it finished training it on December 3.",
+            "ko": "회사의 예비 결과에 따르면 새 모델 사용량의 0.3%가 중단 대상 연구에 쓰였으며, 이전 최첨단 모델은 첫 14일 동안 약 12%였다. 앤트로픽은 이 모델을 Model 8이라 부르며 12월 3일에 학습을 마쳤다고 밝혔다.",
+            "ja": "同社の暫定結果では、新モデルの利用のうち停止対象の研究に向けられたのは0.3%で、以前の最先端モデルは最初の14日間で約12%だった。Anthropicはこのモデルを「Model 8」と呼び、12月3日に学習を終えたとしている。",
+            "es": "Los resultados preliminares de la empresa sugieren que el 0.3% del uso del nuevo modelo se destinó a la investigación en pausa, frente a aproximadamente un 12% del anterior modelo puntero en sus primeros 14 días. Anthropic lo llama Model 8 y dice que terminó de entrenarlo el 3 de diciembre."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "This is an internal Anthropic policy about an internal model. It gives no reason to change your hardware or cloud service choice.",
+            "ko": "이는 내부 모델에 관한 앤트로픽의 내부 정책이다. 하드웨어나 클라우드 서비스 선택을 바꿀 이유는 되지 않는다.",
+            "ja": "これは社内モデルに関するAnthropicの社内方針だ。ハードウェアやクラウドサービスの選択を変える理由にはならない。",
+            "es": "Se trata de una política interna de Anthropic sobre un modelo interno. No da motivos para cambiar su elección de hardware o servicio en la nube."
+          },
+          "sourceName": "Anthropic",
+          "sourceUrl": "https://www.anthropic.com/news/piloting-a-speed-limit"
+        },
+        {
+          "id": "2026-12-23-am-5",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenAI updates ChatGPT for Financial Services with new search and data tools",
+            "ko": "오픈AI, 금융 서비스용 ChatGPT에 새 검색·데이터 도구 추가",
+            "ja": "OpenAI、金融サービス向けChatGPTに新しい検索とデータ機能を追加",
+            "es": "OpenAI actualiza ChatGPT para servicios financieros con nuevas herramientas de búsqueda y datos"
+          },
+          "summary": {
+            "en": "The new data includes consensus estimates from LSEG and private company data from Grata Intelligence. On 56 internal investment banking tasks, OpenAI says GPT-6.3 Astra scored 50.9% against 46.8% for Claude Fable 5.2, at approximately 70% lower cost per task.",
+            "ko": "새 데이터에는 LSEG의 컨센서스 추정치와 Grata Intelligence의 비상장 기업 데이터가 포함된다. 오픈AI는 자체 투자은행 과제 56개에서 GPT-6.3 Astra가 50.9%, 클로드 Fable 5.2가 46.8%를 기록했으며 과제당 비용은 약 70% 낮았다고 주장한다.",
+            "ja": "新しいデータには、LSEGのコンセンサス予想とGrata Intelligenceの非上場企業データが含まれる。OpenAIによると、社内の投資銀行業務56件でGPT-6.3 Astraは50.9%、Claude Fable 5.2は46.8%で、タスクあたりの費用は約70%低かった。",
+            "es": "Los nuevos datos incluyen estimaciones de consenso de LSEG y datos de empresas privadas de Grata Intelligence. En 56 tareas internas de banca de inversión, OpenAI afirma que GPT-6.3 Astra obtuvo un 50.9% frente al 46.8% de Claude Fable 5.2, con un coste por tarea aproximadamente un 70% menor."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Finance teams choosing a cloud AI service should test it on their own documents, since the comparison comes from OpenAI's internal evaluation.",
+            "ko": "클라우드 AI 서비스를 고르는 금융팀은 이 비교가 오픈AI의 내부 평가인 만큼 자체 문서로 직접 시험해 보는 것이 좋다.",
+            "ja": "クラウドAIサービスを選ぶ金融チームは、この比較がOpenAIの社内評価であるため、自社の文書で試すべきだ。",
+            "es": "Los equipos financieros que elijan un servicio de IA en la nube deberían probarlo con sus propios documentos, ya que la comparación procede de una evaluación interna de OpenAI."
+          },
+          "sourceName": "OpenAI",
+          "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Today's stories are based on the original sources. None had enough public comments to summarise a debate.",
+          "ko": "오늘 소식은 원문을 기준으로 정리했습니다. 공개 댓글이 충분히 모인 기사가 없어 토론 요약은 싣지 않았습니다.",
+          "ja": "本日のニュースは元記事に基づいています。公開コメントが十分に集まった記事がないため、議論の要約は掲載していません。",
+          "es": "Las noticias de hoy se basan en las fuentes originales. Ninguna reunía comentarios suficientes para resumir un debate."
+        },
+        "praised": {
+          "en": "No verified opinions to report yet.",
+          "ko": "아직 확인된 의견이 없습니다.",
+          "ja": "確認できた意見はまだありません。",
+          "es": "Todavía no hay opiniones verificadas."
+        },
+        "criticized": {
+          "en": "No verified opinions to report yet.",
+          "ko": "아직 확인된 의견이 없습니다.",
+          "ja": "確認できた意見はまだありません。",
+          "es": "Todavía no hay opiniones verificadas."
+        },
+        "bottomLine": {
+          "en": "To run these drafters with the lfm3-metal engine on a Mac or iPhone, you need an M5 or A19 chip or newer. For devices with less spare compute, such as Apple M4 chips, the collection also includes DSpark drafters.",
+          "ko": "Mac이나 iPhone에서 lfm3-metal 엔진으로 이 드래프터를 실행하려면 M5 또는 A19 이상의 칩이 필요하다. Apple M4처럼 여유 연산 성능이 적은 기기를 위해서는 DSpark 드래프터도 제공된다.",
+          "ja": "MacやiPhoneでlfm3-metalエンジンを使ってこのドラフターを動かすには、M5またはA19以降のチップが必要だ。Apple M4のように余剰の演算性能が少ない端末向けには、DSparkドラフターも用意されている。",
+          "es": "Para usar estos borradores con el motor lfm3-metal en un Mac o iPhone se necesita un chip M5 o A19 o posterior. Para dispositivos con menos capacidad de cómputo libre, como los chips Apple M4, la colección incluye además borradores DSpark."
+        }
+      },
+      "shortsIdea": {
+        "en": "Liquid AI releases draft models to speed up LFM3 on laptops and phones",
+        "ko": "Liquid AI, 노트북과 휴대폰에서 LFM3 속도를 높이는 드래프트 모델 공개",
+        "ja": "Liquid AI、ノートPCとスマホでLFM3を高速化するドラフトモデルを公開",
+        "es": "Liquid AI publica modelos borrador para acelerar LFM3 en portátiles y teléfonos"
+      },
+      "sourcesTracked": [
+        "Hugging Face Blog",
+        "Google DeepMind",
+        "AI타임스",
+        "Anthropic",
+        "OpenAI"
+      ],
+      "readingTimeMin": 5
+    },
     {
       "slug": "2026-12-22-daily-ai-briefing",
       "issueNumber": 11,
