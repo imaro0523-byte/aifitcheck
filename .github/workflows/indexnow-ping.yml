@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: indexnow-ping
@@ -19,7 +20,7 @@ jobs:
   ping:
     name: Notify Bing, ChatGPT Search, DuckDuckGo & Yandex via IndexNow
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,9 +30,23 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - name: Wait 90s for Cloudflare Pages static deploy
+      # A deploy takes 2-5 minutes; pinging earlier announces pages that still return 404.
+      - name: Wait for the Cloudflare Pages deploy of this commit
         if: github.event_name == 'push'
-        run: sleep 90
+        run: |
+          for i in $(seq 1 45); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" \
+              -q '.check_runs[] | select(.name == "Cloudflare Pages") | "\(.status) \(.conclusion)"')
+            echo "Cloudflare Pages: ${state:-not started}"
+            case "$state" in
+              "completed success") exit 0 ;;
+              completed*) exit 1 ;;
+            esac
+            sleep 20
+          done
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Ping IndexNow API
         run: node scripts/ping-indexnow.mjs
