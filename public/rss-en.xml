@@ -5,266 +5,273 @@
     <link>https://aispeclab.com/en/</link>
     <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 01:00:35 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 02:18:00 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-en.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Hardware Compatibility (English)</title>
       <link>https://aispeclab.com/en/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/</guid>
       <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Rankings (EN)</title>
       <link>https://aispeclab.com/en/rankings/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/rankings/</guid>
       <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — Mac mini, MacBook &amp; DGX Spark vs Cloud AI (EN)</title>
       <link>https://aispeclab.com/en/roi/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/roi/</guid>
       <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>AISpecLab — AI Search Trends, Free Courses &amp; Vibe Coding (EN)</title>
       <link>https://aispeclab.com/en/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/trends/</guid>
       <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Daily AI Digest (2026-12-23): Top Local AI, Cloud AI &amp; Developer Community Highlights</title>
+      <link>https://aispeclab.com/en/news/2026-12-23-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-23-daily-ai-briefing/</guid>
+      <description>Automated daily synthesis from Google News Korea AI, Google News Global AI, GeekNews (news.hada.io), Hacker News AI, Hugging Face Daily Papers, YouTube JoCoding AI News, Latent Space [AINews] (X AI Experts), Simon Willison (AI Builder), Ethan Mollick (Bluesky / X Expert), Nathan Lambert (Interconnects Open AI), Hugging Face Official Blog, Google DeepMind Blog, OpenAI Official News, Meta AI Engineering Blog, Big-6 AI Labs X &amp; Launch Radar (Global), Big-6 AI Labs X &amp; 신모델 속보 (Korea), Big-6 Hugging Face Orgs (Live API), OpenRouter Big-6 Frontier Launches (Live API), AI타임스 (Korea AI).</description>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic Launches #1 Claude Opus 5.6 ($4/$20) &amp; Free Sonnet 5.6, Meta Muse Glimmer 1.5 (30B), DeepSeek 1214</title>
       <link>https://aispeclab.com/en/news/2026-12-22-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-22-daily-ai-briefing/</guid>
       <description>AISpecLab Issue #11 breaks down Anthropic&apos;s blockbuster Claude Opus 5.6 &amp; free-tier Sonnet 5.6 launch alongside Meta&apos;s Apache 2.0 30B coding model, DeepSeek 1214, and Google Gemini Helium.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic&apos;s Safety Guardrail Clash, Gemini Live Duplex Wave, and DeepSeek 3FS File System</title>
       <link>https://aispeclab.com/en/news/2026-12-21-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-21-daily-ai-briefing/</guid>
       <description>AISpecLab Issue #10 covers industry backlash against Anthropic&apos;s pretraining blocks, new real-time voice frontiers from Google, and high-performance open distributed storage.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Daily AI Digest (2026-12-20): Top Local AI, Cloud AI &amp; Developer Community Highlights</title>
       <link>https://aispeclab.com/en/news/2026-12-20-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-20-daily-ai-briefing/</guid>
       <description>Automated daily synthesis from Google News Korea AI, Google News Global AI, GeekNews (news.hada.io), Hacker News AI, Hugging Face Daily Papers, YouTube JoCoding AI News, Latent Space [AINews] (X AI Experts), Ethan Mollick (Bluesky / X Expert), Nathan Lambert (Interconnects Open AI), Hugging Face Official Blog, Google DeepMind Blog, OpenAI Official News, X &amp; Threads AI Buzz (Global), AI타임스 (Korea AI).</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Gemini&apos;s Free Mac Computer Use, OpenPilot 1.0 Milestone, and AMD CUDA Rust Runtimes</title>
       <link>https://aispeclab.com/en/news/2026-12-16-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-16-daily-ai-briefing/</guid>
       <description>Exploring major breakthroughs in cloud-to-local AI tooling, open-source driving, and developer runtimes.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>OpenAI Unveils GPT-6.3 Astra, Security Vulnerabilities Target AI Code Assistants, and Autonomous Agents Crack Encryption</title>
       <link>https://aispeclab.com/en/news/2026-12-14-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-14-daily-ai-briefing/</guid>
       <description>Navigating massive cloud model leaps, supply chain security risks in local development, and hardware-constrained agent deployment.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>OpenAI Launches GPT-6.3 Astra Amid Financial Pressures; No Slop UI Emerges for Coding Agents</title>
       <link>https://aispeclab.com/en/news/2026-12-13-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-13-daily-ai-briefing/</guid>
       <description>Your Privacy-First Local AI &amp; Cloud Hardware Compatibility Briefing</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic Claude Duet Global Launch, Gemini Transcribe 1 Breakthrough, and Open-Weight Regulation Debates</title>
       <link>https://aispeclab.com/en/news/2026-12-11-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-11-daily-ai-briefing/</guid>
       <description>Your daily privacy-first local AI and cloud hardware compatibility briefing.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Google Enters Enterprise Agents, Kimi K3.1 Pro Shocks Cyber Ranges, and OpenAI Real-World Energy Data Released</title>
       <link>https://aispeclab.com/en/news/2026-12-10-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-10-daily-ai-briefing/</guid>
       <description>AISpecLab Daily Issue #4: Practical breakdowns on new enterprise agent rollouts, benchmark shifts in code security, and hardware-conscious local AI deployment.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Single-GPU Solar Mini 4.5, Amazon’s 1.1T Open Ergo Agent &amp; OpenRouter’s 3.13Q-Token Reality Check</title>
       <link>https://aispeclab.com/en/news/2026-12-09-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-09-daily-ai-briefing/</guid>
       <description>Today’s briefing breaks down how compact single-GPU models and open-weight coding agents are eating into paid subscription share—plus real developer reactions from HN, GeekNews, and Reddit.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Dec 2026 Frontier Clash: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 &amp; The 1M-Context Open-Weight Surge</title>
       <link>https://aispeclab.com/en/news/2026-12-08-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-08-daily-ai-briefing/</guid>
       <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Year-End GPU Buying Truth (8GB vs 12GB+), MacBook M4 Local AI Reviews &amp; Fake AI Ad Scams Alert</title>
       <link>https://aispeclab.com/en/news/2026-12-07-daily-ai-briefing/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-07-daily-ai-briefing/</guid>
       <description>Our founding digest distills the top real-world lessons repeated daily across r/LocalLLaMA, Quasarzone, Clien, and YouTube AI security channels.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 for Local AI (2026): VRAM, Speed &amp; Price</title>
       <link>https://aispeclab.com/en/guides/rtx-5090-vs-rtx-5080-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/rtx-5090-vs-rtx-5080-local-ai/</guid>
       <description>RTX 5090 (32GB) vs RTX 5080 (16GB) for local LLMs: usable VRAM, model sizes each card can run, tok/s, power draw and price. See which models fit your GPU.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 4060 (8GB) vs. RTX 3060 (12GB) for Local AI: Why Real Users Still Pick the Older 12GB Card</title>
       <link>https://aispeclab.com/en/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</guid>
       <description>Synthesizing real-world r/LocalLLaMA feedback: why 8GB VRAM hits a brutal PCIe offload cliff once context grows, and how the 3060 12GB unlocks 14B models &amp; FLUX FP8.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>MacBook Air M4 (16GB vs. 24GB) for Local AI: Real MLX Speeds, Fanless Heat &amp; Mac mini Warnings</title>
       <link>https://aispeclab.com/en/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</guid>
       <description>Real owner reports from r/LocalLLaMA &amp; r/MacBookAir: why 24GB is the true sweet spot, why Apple MLX beats GGUF, and when fanless throttling means you should buy a Mac mini M4 instead.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>EXAONE 3.5 vs. Qwen 2.5 vs. Gemma 2: Honest User Reviews for Korean, Japanese &amp; Multilingual Local AI</title>
       <link>https://aispeclab.com/en/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</guid>
       <description>Why global benchmarks rarely tell the full story for non-English users: real user comparisons of natural tone, &quot;translationese,&quot; JSON instruction adherence, and ecosystem support.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>DeepSeek-R1 Distill (14B &amp; 32B) Local Review: Brilliant Bug Hunter, But Watch the 20 tok/s Rule</title>
       <link>https://aispeclab.com/en/guides/deepseek-r1-distill-14b-32b-real-user-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/deepseek-r1-distill-14b-32b-real-user-review/</guid>
       <description>Why r/LocalLLaMA developers love DeepSeek-R1 Distill for architecture design &amp; complex bugs — and why running reasoning models below 20 tok/s feels painfully slow.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>VS Code + Continue + Ollama (Qwen 2.5 Coder) vs. GitHub Copilot: Can Free Local AI Replace Your Subscription?</title>
       <link>https://aispeclab.com/en/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</guid>
       <description>Honest feedback from engineers who migrated from Copilot to local Qwen 2.5 Coder (7B/14B/32B): autocomplete latency, FIM quality, setup friction, and the winning hybrid BYOK trick.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>FLUX.1 Dev vs. Schnell vs. SDXL on 8GB, 12GB &amp; 16GB VRAM: Why r/StableDiffusion Says 12GB Users Should Skip Schnell</title>
       <link>https://aispeclab.com/en/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</guid>
       <description>Clearing up the #1 VRAM misconception on r/StableDiffusion: FLUX Dev and Schnell use the EXACT same 12B VRAM footprint — here is what actually works best on 8GB, 12GB, and 16GB+ cards.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Whisper Large v3 Turbo vs. ClovaNote &amp; Otter: The $0 Offline Meeting Transcript Pipeline Users Swear By</title>
       <link>https://aispeclab.com/en/guides/whisper-large-v3-turbo-offline-transcription-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/whisper-large-v3-turbo-offline-transcription-review/</guid>
       <description>Why combining Whisper Large v3 Turbo (only 1.6 GB!) with a local LLM (EXAONE 3.5 / Qwen 2.5) is called the #1 everyday local AI cheat code for students, journalists, and office teams.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Smartphone Offline AI Reality Check: PocketPal AI &amp; Draw Things Heat, Battery &amp; OOM Crash Limits</title>
       <link>https://aispeclab.com/en/guides/smartphone-offline-ai-pocketpal-draw-things-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/smartphone-offline-ai-pocketpal-draw-things-review/</guid>
       <description>Can an iPhone 16 Pro or Galaxy S25 really replace ChatGPT in Airplane Mode? Honest mobile owner takeaways on 1.5B vs 3B vs 7B models, warmth, and avoiding App Store scam clones.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Is $20/mo Still Worth It? Real User Reviews of ChatGPT Plus vs. Claude Pro vs. Gemini vs. Free NotebookLM</title>
       <link>https://aispeclab.com/en/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</guid>
       <description>Synthesizing thousands of user reviews from r/ChatGPT, r/ClaudeAI &amp; r/GeminiAI: Claude’s rate-limit frustration, ChatGPT’s Swiss-army polish, Gemini’s 2TB value, and the &quot;Free NotebookLM + 1 Sub&quot; Reddit stack.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>2026 Local AI Hardware Guide: How Much VRAM or Unified Memory Do You Really Need?</title>
       <link>https://aispeclab.com/en/guides/vram-ram-local-ai-buying-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/vram-ram-local-ai-buying-guide/</guid>
       <description>Stop overspending on CPU cores while underbuying GPU memory. Complete memory thresholds, bandwidth math, and budget tiers for 7B, 14B, 32B, 70B LLMs and FLUX.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>LM Studio vs. Ollama vs. PocketPal AI: Which Free Local AI App Should You Choose?</title>
       <link>https://aispeclab.com/en/guides/lm-studio-vs-ollama-beginner-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/lm-studio-vs-ollama-beginner-guide/</guid>
       <description>Compare visual ease of use, Apple MLX &amp; Windows Vulkan support, VS Code integration, and offline smartphone apps with real community pros and cons.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>How to Spot Fake Local AI Malware Ads, ClickFix Traps &amp; Scam Mobile Wrapper Apps (2026 Field Guide)</title>
       <link>https://aispeclab.com/en/guides/anti-scam-local-ai-security-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/anti-scam-local-ai-security-guide/</guid>
       <description>Three real-world cyberattack patterns targeting local AI newcomers in 2026 — malvertising clones, ClickFix PowerShell lures, and predatory mobile apps — plus a 10-second verification checklist.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>The $0/mo Hybrid AI Workflow: Keeping Private Files Local While Using Free Cloud AI Safely</title>
       <link>https://aispeclab.com/en/guides/hybrid-local-cloud-ai-privacy-workflow/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/guides/hybrid-local-cloud-ai-privacy-workflow/</guid>
       <description>The practical Traffic-Light Privacy Rule separating confidential offline tasks from Free Cloud AI research so you get peak intelligence and airtight security for $0/month.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4060 (8GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/rtx-4060-8gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-4060-8gb/</guid>
       <description>NVIDIA GeForce RTX 4060 (8GB) delivers 272 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 3060 (12GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/rtx-3060-12gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-3060-12gb/</guid>
       <description>NVIDIA GeForce RTX 3060 (12GB) delivers 360 GB/s CUDA bandwidth with 12GB dedicated VRAM (11GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>iPhone 16 Pro (8GB · A18 Pro) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/iphone-16-pro/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/iphone-16-pro/</guid>
       <description>iPhone 16 Pro (8GB · A18 Pro) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4090 (24GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/rtx-4090-24gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-4090-24gb/</guid>
       <description>NVIDIA GeForce RTX 4090 (24GB) delivers 1008 GB/s CUDA bandwidth with 24GB dedicated VRAM (23GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>MacBook Air M4 (16GB Unified) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/macbook-air-m4-16gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/macbook-air-m4-16gb/</guid>
       <description>MacBook Air M4 (16GB Unified) shares 16GB Unified Memory (~11.2GB safely usable at 120 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/galaxy-s25-ultra/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/galaxy-s25-ultra/</guid>
       <description>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 5090 (32GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/rtx-5090-32gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-5090-32gb/</guid>
       <description>NVIDIA GeForce RTX 5090 (32GB) delivers 1792 GB/s CUDA bandwidth with 32GB dedicated VRAM (31GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
     <item>
       <title>iPhone 16 Pro Max (8GB · A18 Pro) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/iphone-16-pro-max/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/iphone-16-pro-max/</guid>
       <description>iPhone 16 Pro Max (8GB · A18 Pro) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
-      <pubDate>Tue, 22 Dec 2026 01:00:35 GMT</pubDate>
+      <pubDate>Wed, 23 Dec 2026 02:18:00 GMT</pubDate>
     </item>
   </channel>
 </rss>
