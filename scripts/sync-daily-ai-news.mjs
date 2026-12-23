@@ -376,7 +376,7 @@ Rules:
 - One story per event, one article per story. Skip articles that are ads, opinion without news, unrelated to AI, or whose own date is more than 7 days old.
 - Skip anything already covered: ${JSON.stringify(recentHeadlines)}
 - Write original, plain sentences in English, Korean, Japanese and Spanish with the same facts in each. No hype words, no links, no markup.
-- In Korean keep these spellings: 오픈AI, 앤트로픽, 클로드, 제미나이, 딥시크, 허깅페이스.
+- In Korean use polite 합니다 style, write multiples as 3배 (not 3x), and keep these spellings: 오픈AI, 앤트로픽, 클로드, 제미나이, 딥시크, 허깅페이스.
 - "keyPoint": one sentence. "summary": 2-3 sentences.
 - "hardwareTakeaway": 1-2 sentences on what this means for someone choosing a PC, Mac, phone or cloud service. Use a number only if it is in the article or in the catalogue line you link with relatedModelSlug or relatedDeviceSlug.
 - "communityReaction": only for articles with PUBLIC COMMENTS; summarise what those comments say, both sides. Otherwise null.

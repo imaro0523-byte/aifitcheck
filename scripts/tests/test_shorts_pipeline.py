@@ -118,6 +118,22 @@ class GeminiVoiceTests(unittest.TestCase):
         self.assertEqual(sent, bridge.prepare_tts_text(KO_TEXT, "ko"))
 
 
+class KoreanNumberTests(unittest.TestCase):
+    def test_model_sizes_and_watts_are_spelled_in_sino_korean(self):
+        say = lambda t: rs.prepare_tts_text(t, "ko")
+        self.assertIn("십사비까지", say("14B까지"))
+        self.assertIn("사백비", say("400B 초대형"))
+        self.assertIn("이십팔 와트", say("28와트 무소음"))
+        self.assertIn("구십오 와트", say("95W 저전력"))
+
+    def test_bandwidth_uses_natural_word_order(self):
+        self.assertIn("초당 614기가바이트 대역폭", rs.prepare_tts_text("614 GB/s 대역폭", "ko"))
+        self.assertIn("초당 1792기가바이트", rs.prepare_tts_text("1,792 GB/s", "ko"))
+
+    def test_english_text_is_untouched(self):
+        self.assertIn("14B", rs.prepare_tts_text("Runs 14B at 28W", "en"))
+
+
 class TrimTests(unittest.TestCase):
     def test_trim_keeps_all_speech_and_drops_dead_air(self) -> None:
         ff = imageio_ffmpeg.get_ffmpeg_exe()

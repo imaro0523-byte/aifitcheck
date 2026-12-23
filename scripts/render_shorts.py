@@ -404,11 +404,25 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
 ]
 
 
+def sino_korean(n: int) -> str:
+    """14 -> 십사. Spelled out because the voice reads "14비" with native numerals ("열네 비")."""
+    digits = "일이삼사오육칠팔구"
+    out = ""
+    for unit, name in ((1000, "천"), (100, "백"), (10, "십"), (1, "")):
+        d, n = divmod(n, unit)
+        if d:
+            out += ("" if d == 1 and name else digits[d - 1]) + name
+    return out or "영"
+
+
 def prepare_tts_text(text: str, lang: str) -> str:
     clean = clean_caption_text(text)
     if lang != "ko":
         return clean
     out = clean
+    out = re.sub(r"(\d[\d,.]*)\s*GB/s(?![A-Za-z0-9])", lambda m: f"초당 {m[1].replace(',', '')}기가바이트", out, flags=re.IGNORECASE)
+    out = re.sub(r"(?<![A-Za-z0-9.])(\d{1,4})\s*B(?![A-Za-z0-9])", lambda m: f"{sino_korean(int(m[1]))}비", out)
+    out = re.sub(r"(?<![A-Za-z0-9.])(\d{1,4})\s*(?:와트|W(?![A-Za-z0-9]))", lambda m: f"{sino_korean(int(m[1]))} 와트", out)
     for pattern, repl in KO_PRONUNCIATION_RULES:
         out = re.sub(pattern, repl, out, flags=re.IGNORECASE)
     return out
