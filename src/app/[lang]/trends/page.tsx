@@ -9,6 +9,7 @@ import {
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
+import { localizeForClient } from '@/lib/localize';
 import { TRENDS_CATALOG } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
@@ -94,7 +95,7 @@ export default async function AiTrendsPage({
       </section>
 
       {/* Interactive Playbooks + Live Trend Pulse */}
-      <TrendsExplorer locale={lang} catalog={TRENDS_CATALOG} />
+      <TrendsExplorer locale={lang} catalog={localizeForClient(TRENDS_CATALOG, lang)} />
 
       <AdSlot slotId="trends-mid-leaderboard" variant="horizontal" />
 

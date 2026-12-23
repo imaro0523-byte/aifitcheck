@@ -15,6 +15,7 @@ import {
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
+import { localizeForClient } from '@/lib/localize';
 import {
   CLOUD_AI_CATALOG,
   DEVICES,
@@ -267,10 +268,10 @@ export default async function HardwareRoiPage({
       {/* Reddit Tier Guide + Interactive Hardware vs Cloud Calculator + Auto Watchlist */}
       <HardwareRoiCalculator
         locale={lang}
-        devices={DEVICES}
-        models={LOCAL_MODELS}
-        cloudServices={CLOUD_AI_CATALOG.services}
-        hardwareCatalog={HARDWARE_ROI_CATALOG}
+        devices={localizeForClient(DEVICES, lang)}
+        models={localizeForClient(LOCAL_MODELS, lang)}
+        cloudServices={localizeForClient(CLOUD_AI_CATALOG.services, lang)}
+        hardwareCatalog={localizeForClient(HARDWARE_ROI_CATALOG, lang)}
       />
 
       <AdSlot slotId="roi-mid-leaderboard" variant="horizontal" />

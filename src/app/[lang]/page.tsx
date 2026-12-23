@@ -10,6 +10,7 @@ import {
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
 import { getDictionary, pickText } from '@/lib/i18n';
+import { localizeForClient } from '@/lib/localize';
 import { getNewsUiCopy } from '@/lib/news-i18n';
 import { getRoiUiCopy } from '@/lib/roi-data';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
@@ -20,6 +21,7 @@ import {
   GUIDES,
   LOCAL_MODELS,
   NEWS_ISSUES,
+  TRENDS_CATALOG,
 } from '@/lib/catalog';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
 import { AdSlot } from '@/components/AdSlot';
@@ -101,9 +103,15 @@ export default async function LocaleHomePage({
       <HomeDashboard
         locale={lang}
         dict={dict}
-        devices={DEVICES}
-        models={LOCAL_MODELS}
-        cloudServices={CLOUD_AI_CATALOG.services}
+        devices={localizeForClient(DEVICES, lang)}
+        models={localizeForClient(LOCAL_MODELS, lang)}
+        cloudServices={localizeForClient(CLOUD_AI_CATALOG.services, lang)}
+        goalPlaybooks={localizeForClient(
+          TRENDS_CATALOG.playbooks.flatMap(({ title, hardwareReq }) =>
+            hardwareReq ? [{ title, hardwareReq }] : []
+          ),
+          lang
+        )}
         midEditorialSlot={
           <div className="space-y-6">
             {/* Hardware ROI Calculator + AI Practical Trends Feature Strip */}

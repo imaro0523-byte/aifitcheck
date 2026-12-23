@@ -20,6 +20,7 @@ import {
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
+import { localizeForClient } from '@/lib/localize';
 import { RANKINGS } from '@/lib/catalog';
 import { getRankingsUiCopy } from '@/lib/rankings-i18n';
 import { RankingsExplorer } from '@/components/rankings/RankingsExplorer';
@@ -348,7 +349,7 @@ export default async function RankingsPage({
       </section>
 
       {/* Interactive Local vs Cloud Rankings Explorer */}
-      <RankingsExplorer locale={lang} catalog={RANKINGS} />
+      <RankingsExplorer locale={lang} catalog={localizeForClient(RANKINGS, lang)} />
 
       {/* Best Local LLM by VRAM Table (targets: best local llm, local llm ranking) */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">

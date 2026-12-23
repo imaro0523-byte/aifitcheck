@@ -5,9 +5,9 @@
 ---
 
 ## 1. Project Identity
-- **Brand:** `AIFitCheck` — Privacy-first, 100% local-browser Local AI & Cloud AI hardware compatibility platform.
-- **Supported Locales (10):** `en` (Global Default), `ko` (Korean), `ja` (Japanese), `es` (Spanish), `hi` (Hindi), `ar` (Arabic, RTL), `fr` (French), `de` (German), `pt` (Portuguese), `it` (Italian).
-- **Single Site URL Source:** Always import `SITE_URL` from `src/lib/site-config.ts` (`process.env.NEXT_PUBLIC_SITE_URL || 'https://aifitcheck.pages.dev'`). **NEVER hardcode domains** anywhere else.
+- **Brand:** `AISpecLab` — Privacy-first, 100% local-browser Local AI & Cloud AI hardware compatibility platform.
+- **Supported Locales (15):** `en` (Global Default), `ko`, `ja`, `zh-cn`, `zh-tw`, `vi`, `id`, `th`, `es`, `hi`, `ar` (RTL), `fr`, `de`, `pt`, `it`.
+- **Single Site URL Source:** Always import `SITE_URL` from `src/lib/site-config.ts` (`process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com'`). **NEVER hardcode domains** anywhere else.
 
 ---
 
@@ -32,7 +32,7 @@
 - `src/types/schema.ts` is the **immutable contract** across all agents.
 - **Claude Code** (`src/lib/`, `scripts/`, `.github/workflows/`) MUST import all shared types from `@/types/schema` (`HardwareProfile`, `DeepScanParseResult`, `ModelRecommendation`, `HybridDiagnosisReport`, `SpecCardPayload`, `DeviceSpec`, `LocalModelSpec`, `CloudAiCatalog`, etc.).
 - **Codex** (`src/data/`, `src/i18n/`) MUST match every JSON interface (`DeviceSpec[]`, `LocalModelSpec[]`, `CloudAiCatalog`, `Dictionary`) to the exact key and value union.
-- **Antigravity** (`src/app/`, `src/components/`, `public/`) owns the UI shell, page assembly, and browser QA.
+- UI (`src/app/`, `src/components/`, `public/`) consumes these types; see section 4 for who may edit it.
 
 ---
 
@@ -44,7 +44,9 @@
   - `src/lib/spec-card-canvas.ts` (Pure HTML5 2D vector Canvas PNG card renderer, 1200×630, zero external images / zero CORS taint, CJK-safe system fonts, `SITE_URL` watermark)
   - `scripts/sync-ai-data.mjs` (Node 20 ESM zero-dep script: Hugging Face API + OpenRouter Public API + HTTP 200 URL verification + optional Free Gemini API via `GEMINI_API_KEY` + strict JSON validation)
   - `.github/workflows/weekly-ai-sync.yml` (`permissions: contents: write, pull-requests: write`, weekly cron + `workflow_dispatch`, runs sync + typecheck, opens Safe GitHub PR — never pushes directly to `main`)
-- **Do NOT modify:** `src/types/schema.ts`, `src/lib/site-config.ts`, `src/data/*`, `src/i18n/*`, `src/app/*`, `src/components/*`.
+- **UI (`src/app/`, `src/components/`):** open to Claude Code since 2026-12-23, when the owner moved the project here from Antigravity. Only change what the owner asked for, and check the built page before publishing.
+- **Do NOT modify without asking the owner:** `src/types/schema.ts`, `src/lib/site-config.ts`, `src/data/*`, `src/i18n/*` (the sync and news scripts write their own data files).
+- **Client components (`'use client'`)** MUST NOT import `@/lib/catalog` or `@/data/*`: it bundles every news issue and translation into the page. Pass data as props through `localizeForClient()` (`src/lib/localize.ts`).
 
 ---
 

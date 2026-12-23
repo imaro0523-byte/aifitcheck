@@ -3,12 +3,8 @@ import type {
   Locale,
   LocalizedString,
 } from '@/types/schema';
-import { HARDWARE_ROI_CATALOG } from '@/lib/catalog';
 
 export type HardwareRoiPreset = HardwareRoiPresetItem;
-
-export const HARDWARE_ROI_PRESETS: HardwareRoiPreset[] =
-  HARDWARE_ROI_CATALOG.presets;
 
 export interface CloudSubscriptionPreset {
   id: string;
@@ -544,11 +540,4 @@ const ROI_COPY_MAP: Partial<Record<Locale, RoiUiCopy>> = {
 
 export function getRoiUiCopy(locale: Locale): RoiUiCopy {
   return ROI_COPY_MAP[locale] ?? EN_ROI;
-}
-
-export function getRoiPresetBySlug(slug: string): HardwareRoiPreset {
-  return (
-    HARDWARE_ROI_PRESETS.find((p) => p.deviceSlug === slug) ??
-    HARDWARE_ROI_PRESETS[0]
-  );
 }

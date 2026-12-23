@@ -9,6 +9,7 @@ import {
   SITE_NAME,
   SUPPORTED_LOCALES,
 } from '@/lib/site-config';
+import { localizeForClient } from '@/lib/localize';
 import { DAILY_NEWS, NEWS_ISSUES } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import { getNewsUiCopy } from '@/lib/news-i18n';
@@ -93,7 +94,7 @@ export default async function NewsArchivePage({
         </p>
       </section>
 
-      <NewsExplorer locale={lang} issues={NEWS_ISSUES} />
+      <NewsExplorer locale={lang} issues={localizeForClient(NEWS_ISSUES, lang)} />
 
       <AdSlot slotId="news-archive-leaderboard" variant="horizontal" />
 

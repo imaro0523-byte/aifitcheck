@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import {
@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import type {
   AiGrade,
+  AiTrendPlaybook,
   CloudAiService,
   CompatibilityStatus,
   DeepScanParseResult,
@@ -44,7 +45,6 @@ import type {
 } from '@/types/schema';
 import { SITE_URL } from '@/lib/site-config';
 import { RegionalAccessBanner } from '@/components/RegionalAccessBanner';
-import { TRENDS_CATALOG } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import {
   getUiEnhancementsCopy,
@@ -66,12 +66,16 @@ import { DevicePicker } from './DevicePicker';
 import { ModelCard } from './ModelCard';
 import { SafeInstallModal } from './SafeInstallModal';
 
+export type GoalPlaybook = Pick<AiTrendPlaybook, 'title' | 'hardwareReq'>;
+
 interface HomeDashboardProps {
   locale: Locale;
   dict: Dictionary;
   devices: DeviceSpec[];
   models: LocalModelSpec[];
   cloudServices: CloudAiService[];
+  /** Playbooks a visitor can arrive from with `?goal=`; passed in so the full catalogue stays out of the browser bundle. */
+  goalPlaybooks: GoalPlaybook[];
   /** Static editorial sections rendered between Local AI results and Hybrid Cloud Prescription (so Hybrid sits right above FAQ). */
   midEditorialSlot?: React.ReactNode;
 }
@@ -135,6 +139,30 @@ function UrlQuerySync({
   return null;
 }
 
+/**
+ * Runs `task` once the page has loaded and the browser is idle, and returns a cancel function.
+ * Probing the GPU blocks the page, so it must not compete with the first paint.
+ */
+function afterPageSettles(task: () => void): () => void {
+  let cancelled = false;
+  const run = () => {
+    if (!cancelled) task();
+  };
+  const whenIdle = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(run, { timeout: 3000 });
+    } else {
+      window.setTimeout(run, 300); // Safari
+    }
+  };
+  if (document.readyState === 'complete') whenIdle();
+  else window.addEventListener('load', whenIdle, { once: true });
+  return () => {
+    cancelled = true;
+    window.removeEventListener('load', whenIdle);
+  };
+}
+
 const STATUS_RANK: Record<CompatibilityStatus, number> = {
   optimal: 0,
   runnable: 1,
@@ -189,6 +217,7 @@ export function HomeDashboard({
   devices,
   models,
   cloudServices,
+  goalPlaybooks,
   midEditorialSlot,
 }: HomeDashboardProps) {
   // Deterministic initial profile matching SSR + first hydration render (zero mismatch)
@@ -218,34 +247,46 @@ export function HomeDashboard({
   const activeGoalPlaybook = useMemo(() => {
     if (!activeGoalId) return null;
     return (
-      TRENDS_CATALOG.playbooks.find(
+      goalPlaybooks.find(
         (p) => p.hardwareReq?.goalId === activeGoalId
       ) ?? null
     );
-  }, [activeGoalId]);
+  }, [activeGoalId, goalPlaybooks]);
 
   const handleGoalFromQuery = useCallback((goalId: string | null) => {
     setActiveGoalId(goalId);
     if (!goalId) return;
-    const pb = TRENDS_CATALOG.playbooks.find(
+    const pb = goalPlaybooks.find(
       (p) => p.hardwareReq?.goalId === goalId
     );
     if (pb?.hardwareReq?.preferredTab) {
       setActiveTab(pb.hardwareReq.preferredTab);
     }
-  }, []);
+  }, [goalPlaybooks]);
 
   const uiCopy = useMemo(() => getUiEnhancementsCopy(locale), [locale]);
 
+  const scanId = useRef(0);
+  const cancelPendingScan = useRef<() => void>(() => {});
+
+  /** Drops a waiting or running scan, so a late result cannot overwrite what the visitor chose. */
+  const discardScan = useCallback(() => {
+    scanId.current += 1;
+    cancelPendingScan.current();
+    setScanning(false);
+  }, []);
+
   const runLiveScan = useCallback(async () => {
+    const id = ++scanId.current;
     setScanning(true);
     try {
       const detected = await detectHardwareProfile(devices, { runBenchmark: true });
+      if (id !== scanId.current) return;
       setDetectedProfile(detected);
       setProfile(detected);
       setIsPresetActive(false);
     } finally {
-      setScanning(false);
+      if (id === scanId.current) setScanning(false);
     }
   }, [devices]);
 
@@ -258,14 +299,18 @@ export function HomeDashboard({
     }
   }, []);
 
+  useEffect(() => () => cancelPendingScan.current(), []);
+
   const handleRestoreFromQuery = useCallback((restored: HardwareProfile) => {
+    discardScan();
     setProfile(restored);
     setIsPresetActive(true);
-    setScanning(false);
-  }, []);
+  }, [discardScan]);
 
   const handleNoQueryParams = useCallback(() => {
-    void runLiveScan();
+    cancelPendingScan.current();
+    setScanning(true); // the example result on screen is not the visitor's own yet
+    cancelPendingScan.current = afterPageSettles(() => void runLiveScan());
   }, [runLiveScan]);
 
   const report = useMemo(
@@ -290,6 +335,7 @@ export function HomeDashboard({
   };
 
   const handleSelectDevice = (device: DeviceSpec) => {
+    discardScan();
     setProfile(
       buildProfileFromDevice(device, {
         ramGB: device.defaultRamGB,
@@ -325,6 +371,7 @@ export function HomeDashboard({
   };
 
   const handleApplyDeepScan = (parsed: DeepScanParseResult) => {
+    discardScan();
     setProfile((prev) => {
       const updated = applyDeepScanToProfile(prev, parsed, devices);
       setDetectedProfile(updated);

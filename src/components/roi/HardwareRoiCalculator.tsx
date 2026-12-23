@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowDown,
@@ -35,7 +35,6 @@ import {
 import { pickText } from '@/lib/i18n';
 import {
   CLOUD_SUBSCRIPTION_PRESETS,
-  getRoiPresetBySlug,
   getRoiUiCopy,
   ROI_MATCHUP_PRESETS,
   type HardwareRoiPreset,
@@ -188,6 +187,10 @@ export function HardwareRoiCalculator({
   const calculatorRef = useRef<HTMLDivElement>(null);
 
   const presets = hardwareCatalog.presets;
+  const presetBySlug = useCallback(
+    (slug: string) => presets.find((p) => p.deviceSlug === slug) ?? presets[0],
+    [presets],
+  );
 
   const deviceMap = useMemo(() => {
     const map = new Map<string, DeviceSpec>();
@@ -198,8 +201,8 @@ export function HardwareRoiCalculator({
   const [primarySlug, setPrimarySlug] = useState<string>('mac-mini-m4-24gb');
   const [compareSlug, setCompareSlug] = useState<string>('nvidia-dgx-spark-128gb');
 
-  const initialPrimary = getRoiPresetBySlug('mac-mini-m4-24gb');
-  const initialCompare = getRoiPresetBySlug('nvidia-dgx-spark-128gb');
+  const initialPrimary = presetBySlug('mac-mini-m4-24gb');
+  const initialCompare = presetBySlug('nvidia-dgx-spark-128gb');
 
   const [primaryPrice, setPrimaryPrice] = useState<number>(
     convertPresetPrice(initialPrimary, localCurrency),
@@ -227,8 +230,8 @@ export function HardwareRoiCalculator({
   const switchCurrency = (next: CurrencyCode) => {
     if (next === currency) return;
     setCurrency(next);
-    const p1 = presets.find((x) => x.deviceSlug === primarySlug) ?? getRoiPresetBySlug(primarySlug);
-    const p2 = presets.find((x) => x.deviceSlug === compareSlug) ?? getRoiPresetBySlug(compareSlug);
+    const p1 = presetBySlug(primarySlug);
+    const p2 = presetBySlug(compareSlug);
     setPrimaryPrice(convertPresetPrice(p1, next));
     setComparePrice(convertPresetPrice(p2, next));
     setElectricityRate(CURRENCIES[next].defaultElecPerKwh);
@@ -245,13 +248,13 @@ export function HardwareRoiCalculator({
   };
 
   const selectPrimary = (slug: string) => {
-    const p = presets.find((x) => x.deviceSlug === slug) ?? getRoiPresetBySlug(slug);
+    const p = presetBySlug(slug);
     setPrimarySlug(slug);
     setPrimaryPrice(convertPresetPrice(p, currency));
   };
 
   const selectCompare = (slug: string) => {
-    const p = presets.find((x) => x.deviceSlug === slug) ?? getRoiPresetBySlug(slug);
+    const p = presetBySlug(slug);
     setCompareSlug(slug);
     setComparePrice(convertPresetPrice(p, currency));
   };
@@ -285,8 +288,7 @@ export function HardwareRoiCalculator({
 
   const computeMetrics = useMemo(() => {
     return (slug: string, customPrice: number): ComputedMachineMetrics | null => {
-      const preset =
-        presets.find((x) => x.deviceSlug === slug) ?? getRoiPresetBySlug(slug);
+      const preset = presetBySlug(slug);
       const device = deviceMap.get(slug);
       if (!device) return null;
 
@@ -352,7 +354,7 @@ export function HardwareRoiCalculator({
     horizonMonths,
     models,
     monthlyCloudSpend,
-    presets,
+    presetBySlug,
     server24x7,
     totalCloudCost,
   ]);

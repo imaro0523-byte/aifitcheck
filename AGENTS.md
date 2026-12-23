@@ -41,7 +41,9 @@
 | --- | --- | --- |
 | **Antigravity (Lead Orchestrator)** | `src/types/schema.ts`, `src/lib/site-config.ts`, `src/app/`, `src/components/`, `public/`, `AGENTS.md`, `CLAUDE.md`, `tasks/` | Respect Phase B outputs once verified |
 | **Codex (Data & i18n Specialist)** | `src/data/devices.json`, `src/data/local-models.json`, `src/data/cloud-ai.json`, `src/i18n/en.json`, `src/i18n/ko.json`, `src/i18n/ja.json`, `src/i18n/es.json` | Do NOT edit `src/types/schema.ts`, `src/app/`, `src/lib/` |
-| **Claude Code (Core Engine & CI Specialist)** | `src/lib/hardware-detector.ts`, `src/lib/deep-scan-parser.ts`, `src/lib/calculator.ts`, `src/lib/spec-card-canvas.ts`, `scripts/sync-ai-data.mjs`, `.github/workflows/weekly-ai-sync.yml` | Do NOT edit `src/types/schema.ts`, `src/data/`, `src/i18n/`, `src/app/` |
+| **Claude Code (Core Engine & CI Specialist)** | `src/lib/hardware-detector.ts`, `src/lib/deep-scan-parser.ts`, `src/lib/calculator.ts`, `src/lib/spec-card-canvas.ts`, `scripts/sync-ai-data.mjs`, `.github/workflows/weekly-ai-sync.yml` | Since 2026-12-23 also `src/app/` and `src/components/` for work the owner requests. Do NOT edit `src/types/schema.ts`, `src/data/`, `src/i18n/` without asking |
+
+Client components (`'use client'`) MUST NOT import `@/lib/catalog` or `@/data/*`; pass data as props through `localizeForClient()` (`src/lib/localize.ts`).
 
 ---
 
