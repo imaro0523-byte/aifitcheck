@@ -375,7 +375,18 @@ def judge_verdict(verdict: dict[str, Any], expected_script: str) -> dict[str, An
         ],
         "summaryKo": str(verdict.get("summaryKo") or ""),
         "transcript": str(verdict.get("transcript") or ""),
+        "defects": defects,
     }
+
+
+def listen_with_confirmation(mp4_path: Path, lang: str, expected_script: str) -> dict[str, Any]:
+    """Hold a video over minor defects only when a second, independent listen does not pass it either."""
+    first = audit_audio_with_gemini(mp4_path, lang, expected_script)
+    defects = first.get("defects") or []
+    if first["pass"] or not defects or any(d["severity"] != "minor" for d in defects):
+        return first
+    second = audit_audio_with_gemini(mp4_path, lang, expected_script)
+    return second if second.get("ran") else first
 
 
 def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
@@ -406,7 +417,7 @@ def run_self_qa(mp4_path: Path, force: bool = False) -> dict[str, Any]:
         meta = yt_mod.parse_upload_sidecar(mp4_path)
         expected_script = f"Title: {meta.get('title', '')}\n{meta.get('description', '')}"
 
-    gate2 = audit_audio_with_gemini(mp4_path, lang, expected_script)
+    gate2 = listen_with_confirmation(mp4_path, lang, expected_script)
 
     # Gate 1 checks current rules on script text; if an older MP4 was rendered before rules update,
     # Gate 2 (real audio listening!) is the ground truth of what the audio actually sounds like.

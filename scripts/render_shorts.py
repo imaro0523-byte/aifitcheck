@@ -603,9 +603,10 @@ def request_gemini_speech(text: str, lang: str, style: str, voice_name: str, api
                 print(f"[tts:gemini] Try {attempt + 1}/{attempts} rejected: {dur:.1f}s of audio, expected under {limit:.1f}s")
         except urllib.error.HTTPError as exc:
             print(f"[tts:gemini] Try {attempt + 1}/{attempts} failed: {exc}")
-            capped = exc.code == 429 and b"spending cap" in exc.read()
+            body = exc.read() if exc.code == 429 else b""
+            capped = b"spending cap" in body or b"per_day" in body
             if capped or exc.code in (400, 401, 402, 403, 404):
-                return None  # Billing, key or request problems do not fix themselves within seconds.
+                return None  # Billing, daily quota, key or request problems do not fix themselves within seconds.
             if exc.code == 429:
                 # The quota is per minute: wait it out instead of switching to a different voice mid-video.
                 wait = 25.0 + 15.0 * attempt

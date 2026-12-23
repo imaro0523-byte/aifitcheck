@@ -109,6 +109,12 @@ class GeminiVoiceTests(unittest.TestCase):
         self.assertFalse(ok)
         self.assertEqual(opened.call_count, 1)
 
+    def test_daily_quota_is_not_mistaken_for_a_short_rate_limit(self) -> None:
+        body = b'{"error": {"message": "Quota exceeded for metric: generate_requests_per_model_per_day, limit: 100"}}'
+        ok, opened = self._run([http_error(429, body) for _ in range(3)])
+        self.assertFalse(ok)
+        self.assertEqual(opened.call_count, 1)
+
     def test_bridge_video_sends_only_the_narration_too(self) -> None:
         ff = imageio_ffmpeg.get_ffmpeg_exe()
         with mock.patch("urllib.request.urlopen", side_effect=[tts_response(wav_bytes(8.0))]) as opened:
@@ -173,6 +179,32 @@ class SelfQaTests(unittest.TestCase):
     def test_reviewer_gets_the_text_the_voice_was_told_to_read(self) -> None:
         _, heard = self._qa({"pass": True, "ran": True})
         self.assertIn(rs.prepare_tts_text("RTX 4060 VRAM 8GB", "ko"), heard.call_args.args[2])
+
+
+class SecondListenTests(unittest.TestCase):
+    """The reviewer sometimes mishears one word, so a minor complaint has to survive a second listen."""
+
+    MINOR = {"pass": False, "ran": True, "defects": [{"type": "mispronounced_term", "severity": "minor"}]}
+    SEVERE = {"pass": False, "ran": True, "defects": [{"type": "repeated", "severity": "blocking"}]}
+    CLEAN = {"pass": True, "ran": True, "defects": []}
+
+    def _listen(self, *verdicts):
+        with mock.patch.object(qa, "audit_audio_with_gemini", side_effect=verdicts) as heard:
+            return qa.listen_with_confirmation(Path("x.mp4"), "ko", "script"), heard.call_count
+
+    def test_minor_complaint_not_confirmed_passes(self) -> None:
+        self.assertEqual(self._listen(self.MINOR, self.CLEAN), (self.CLEAN, 2))
+
+    def test_minor_complaint_heard_twice_holds(self) -> None:
+        result, _ = self._listen(self.MINOR, self.MINOR)
+        self.assertFalse(result["pass"])
+
+    def test_severe_defect_and_clean_result_need_no_second_listen(self) -> None:
+        self.assertEqual(self._listen(self.SEVERE), (self.SEVERE, 1))
+        self.assertEqual(self._listen(self.CLEAN), (self.CLEAN, 1))
+
+    def test_outage_on_the_second_listen_keeps_the_first_verdict(self) -> None:
+        self.assertEqual(self._listen(self.MINOR, {"pass": False, "ran": False}), (self.MINOR, 2))
 
 
 class VerdictTests(unittest.TestCase):
