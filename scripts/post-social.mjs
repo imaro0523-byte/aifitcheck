@@ -1,0 +1,116 @@
+#!/usr/bin/env node
+/**
+ * AISpecLab — free automatic promotion on accounts we own.
+ *
+ *   Bluesky: today's news issue, plus one guide every 3 days.
+ *   Dev.to:  one guide a week (published under DEVTO_ORG_ID, otherwise left as a draft).
+ *
+ * What was already posted is read back from each platform, so re-running never duplicates.
+ * A platform without its secrets is skipped. Reddit, Hacker News and GeekNews are
+ * deliberately absent: they forbid or punish automated self-promotion.
+ *
+ * Secrets: BLUESKY_HANDLE, BLUESKY_APP_PASSWORD, DEVTO_API_KEY, DEVTO_ORG_ID (optional).
+ * Usage:   node scripts/post-social.mjs [--dry-run]
+ */
+
+import fs from 'node:fs';
+import { blueskyRecord, daysSince, devtoArticle, guidePost, newsPost, newsUrl, nextGuide } from './lib/social-posts.mjs';
+
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com').replace(/\/+$/, '');
+const DRY_RUN = process.argv.includes('--dry-run');
+const env = (name) => (process.env[name] || '').trim();
+const issue = JSON.parse(fs.readFileSync('src/data/news.json', 'utf8')).issues[0];
+const guides = JSON.parse(fs.readFileSync('src/data/guides.json', 'utf8'));
+
+async function request(url, { method = 'GET', headers = {}, body } = {}) {
+  const res = await fetch(url, {
+    method,
+    headers: { 'User-Agent': 'AISpecLabBot/1.0', Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}), ...headers },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(30000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`HTTP ${res.status} from ${new URL(url).host}: ${text.slice(0, 200)}`);
+  return text ? JSON.parse(text) : {};
+}
+
+const isLive = async (url) => (await fetch(url, { signal: AbortSignal.timeout(20000) })).ok;
+
+async function postToBluesky() {
+  const xrpc = 'https://bsky.social/xrpc';
+  const session = await request(`${xrpc}/com.atproto.server.createSession`, {
+    method: 'POST',
+    body: { identifier: env('BLUESKY_HANDLE').replace(/^@/, ''), password: env('BLUESKY_APP_PASSWORD') },
+  });
+  const headers = { Authorization: `Bearer ${session.accessJwt}` };
+  const { records } = await request(
+    `${xrpc}/com.atproto.repo.listRecords?repo=${encodeURIComponent(session.did)}&collection=app.bsky.feed.post&limit=100`,
+    { headers },
+  );
+  const posted = records
+    .map((r) => ({ url: r.value?.embed?.external?.uri, at: r.value?.createdAt }))
+    .filter((r) => r.url);
+  const urls = posted.map((p) => p.url);
+
+  const queue = [];
+  if (daysSince([issue.date]) <= 1 && !urls.includes(newsUrl(issue, SITE))) queue.push(newsPost(issue, SITE));
+  const guide = nextGuide(guides, urls, SITE);
+  if (guide && daysSince(posted.filter((p) => p.url.includes('/guides/')).map((p) => p.at)) >= 3) queue.push(guidePost(guide, SITE));
+
+  for (const post of queue) {
+    if (!(await isLive(post.url))) throw new Error(`Page is not live: ${post.url}`);
+    if (DRY_RUN) {
+      console.log(`[social] dry run, Bluesky would post ${post.url}`);
+      continue;
+    }
+    await request(`${xrpc}/com.atproto.repo.createRecord`, {
+      method: 'POST',
+      headers,
+      body: { repo: session.did, collection: 'app.bsky.feed.post', record: blueskyRecord(post, new Date().toISOString()) },
+    });
+    console.log(`[social] Bluesky posted ${post.url}`);
+  }
+  if (queue.length === 0) console.log('[social] Bluesky: nothing new to post.');
+}
+
+async function postToDevto() {
+  const headers = { 'api-key': env('DEVTO_API_KEY'), Accept: 'application/vnd.forem.api-v1+json' };
+  const mine = await request('https://dev.to/api/articles/me/all?per_page=1000', { headers });
+  // Drafts carry no date, so an unpublished one means "wait until it is reviewed".
+  if (mine.some((a) => !a.published && a.canonical_url?.startsWith(SITE))) {
+    console.log('[social] Dev.to: a draft is still waiting for review.');
+    return;
+  }
+  const guide = nextGuide(guides, mine.map((a) => a.canonical_url), SITE);
+  if (!guide || daysSince(mine.map((a) => a.published_at).filter(Boolean)) < 7) {
+    console.log('[social] Dev.to: nothing due this week.');
+    return;
+  }
+  const body = devtoArticle(guide, SITE, env('DEVTO_ORG_ID') || null);
+  if (DRY_RUN) {
+    console.log(`[social] dry run, Dev.to would create ${body.article.canonical_url}`);
+    return;
+  }
+  await request('https://dev.to/api/articles', { method: 'POST', headers, body });
+  console.log(`[social] Dev.to ${body.article.published ? 'published' : 'draft saved'}: ${body.article.canonical_url}`);
+}
+
+const platforms = [
+  ['Bluesky', ['BLUESKY_HANDLE', 'BLUESKY_APP_PASSWORD'], postToBluesky],
+  ['Dev.to', ['DEVTO_API_KEY'], postToDevto],
+];
+let failed = false;
+for (const [name, secrets, run] of platforms) {
+  const missing = secrets.filter((s) => !env(s));
+  if (missing.length) {
+    console.log(`[social] ${name} skipped: ${missing.join(', ')} not set.`);
+    continue;
+  }
+  try {
+    await run();
+  } catch (err) {
+    failed = true;
+    console.error(`[social] ${name} FAILED: ${err.message}`);
+  }
+}
+process.exitCode = failed ? 1 : 0;

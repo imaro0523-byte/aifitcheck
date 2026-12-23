@@ -1,0 +1,79 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { blueskyRecord, devtoArticle, nextGuide, newsPost, guidePost, daysSince } from '../lib/social-posts.mjs';
+
+const L = (s) => ({ en: s, ko: s });
+const SITE = 'https://aispeclab.com';
+const issue = {
+  slug: '2026-12-23-daily-ai-briefing',
+  date: '2026-12-23',
+  title: L('Opus 5.6 released (+1 more AI story)'),
+  subtitle: L('Checked.'),
+  stories: [{ headline: L('Opus 5.6 released') }, { headline: L('New GPU') }],
+};
+const guide = (slug, publishedAt = '2026-12-08') => ({
+  slug,
+  publishedAt,
+  title: L(`Guide ${slug}`),
+  summary: L('Compares two cards.'),
+  keyTakeaways: { en: ['First point', 'Second point'] },
+  comparisonTable: { caption: L('Cards'), headers: { en: ['Metric', 'A|B'] }, rows: [{ en: ['VRAM', '32 GB'] }] },
+  sections: [{ heading: L('Why'), paragraphs: { en: ['Para one.'] } }],
+  communityVerdict: { title: L('Users say'), bottomLine: L('Users love it') },
+});
+const graphemes = (s) => [...new Intl.Segmenter().segment(s)].length;
+
+test('news post links to the issue page and lists its headlines', () => {
+  const p = newsPost(issue, SITE);
+  assert.equal(p.url, 'https://aispeclab.com/en/news/2026-12-23-daily-ai-briefing/');
+  assert.match(p.text, /Opus 5\.6 released/);
+  assert.match(p.text, /New GPU/);
+});
+
+test('posts never exceed the 300 character limit', () => {
+  const long = { ...issue, stories: Array(6).fill({ headline: L('가나다 👩‍👩‍👧 '.repeat(30)) }) };
+  assert.ok(graphemes(newsPost(long, SITE).text) <= 300);
+  assert.ok(graphemes(guidePost({ ...guide('x'), summary: L('word '.repeat(200)) }, SITE).text) <= 300);
+});
+
+test('bluesky record carries a link card and a language', () => {
+  const r = blueskyRecord(newsPost(issue, SITE), '2026-12-23T00:00:00Z');
+  assert.equal(r.$type, 'app.bsky.feed.post');
+  assert.equal(r.embed.external.uri, 'https://aispeclab.com/en/news/2026-12-23-daily-ai-briefing/');
+  assert.ok(r.embed.external.title && r.embed.external.description);
+  assert.deepEqual(r.langs, ['en']);
+});
+
+test('the newest guide not yet posted goes next, and none when all are posted', () => {
+  const guides = [guide('old', '2026-12-07'), guide('new', '2026-12-18')];
+  const url = (g) => `https://aispeclab.com/en/guides/${g.slug}/`;
+  assert.equal(nextGuide(guides, [], SITE).slug, 'new');
+  assert.equal(nextGuide(guides, [url(guides[1])], SITE).slug, 'old');
+  assert.equal(nextGuide(guides, guides.map(url), SITE), null);
+});
+
+test('dev.to article discloses AI help, points to the original and stays a draft by default', () => {
+  const { article } = devtoArticle(guide('g'), SITE, null);
+  assert.equal(article.published, false);
+  assert.equal(article.canonical_url, 'https://aispeclab.com/en/guides/g/');
+  assert.match(article.body_markdown, /AI/);
+  assert.match(article.body_markdown, /\| VRAM \| 32 GB \|/);
+  assert.match(article.body_markdown, /A\\\|B/);
+  assert.ok(article.tags.split(',').length <= 4);
+});
+
+test('dev.to article is published only under our own organization', () => {
+  const { article } = devtoArticle(guide('g'), SITE, '77');
+  assert.equal(article.published, true);
+  assert.equal(article.organization_id, 77);
+});
+
+test('unsourced user-opinion sections are not cross-posted', () => {
+  assert.doesNotMatch(devtoArticle(guide('g'), SITE, null).article.body_markdown, /Users love it/);
+});
+
+test('days since the latest date', () => {
+  const now = Date.parse('2026-12-23T00:00:00Z');
+  assert.equal(daysSince([], now), Infinity);
+  assert.equal(daysSince(['2026-12-10T00:00:00Z', '2026-12-20T00:00:00Z'], now), 3);
+});
