@@ -271,17 +271,23 @@ def pick_next_free_slot_kst(booked_dates_kst: set[str], slot_hhmm: str = "18:00"
     raise RuntimeError("Could not find an available future scheduling date within 60 days.")
 
 
+def publish_order(mp4: Path) -> tuple[int, int, float]:
+    """News first because it goes stale, newest day first; everything else oldest render first."""
+    news = re.match(r"news-(\d{4})-(\d{2})-(\d{2})-", mp4.name)
+    return (0 if news else 1, -int("".join(news.groups())) if news else 0, mp4.stat().st_mtime)
+
+
 def find_pending_rendered_shorts(
     lang: str,
     history: list[dict],
     active_titles: set[str],
 ) -> list[dict]:
-    """Return un-uploaded rendered Shorts sorted oldest-first (FIFO order)."""
+    """Return un-uploaded rendered Shorts in the order they should be published."""
     uploaded_files = {Path(h.get("file", "")).name for h in history if h.get("file")}
     now_ts = time.time()
     pending: list[dict] = []
 
-    for mp4 in sorted(VIDEOS_DIR.glob("*.mp4"), key=lambda p: p.stat().st_mtime):
+    for mp4 in sorted(VIDEOS_DIR.glob("*.mp4"), key=publish_order):
         if not SAFE_MP4_RE.match(mp4.name):
             continue
         if mp4.stem.startswith("bridge-"):

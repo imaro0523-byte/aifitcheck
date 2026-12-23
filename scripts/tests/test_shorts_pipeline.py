@@ -9,6 +9,7 @@ import base64
 import io
 import json
 import math
+import os
 import struct
 import sys
 import tempfile
@@ -252,6 +253,23 @@ class VerdictTests(unittest.TestCase):
     def test_unknown_severity_or_missing_transcript_is_not_a_pass(self) -> None:
         self.assertFalse(self._judge(("garbled", ""))["pass"])
         self.assertFalse(self._judge(heard="")["pass"])
+
+
+class QueueOrderTests(unittest.TestCase):
+    def test_news_goes_out_first_newest_day_first_then_oldest_render(self) -> None:
+        # Listed in render order, oldest first.
+        rendered = ["roi-b-ko", "news-2026-12-20-x-ko", "capacity-a-en", "news-2026-12-22-y-ko", "news-2026-12-22-y-en", "device-c-ko"]
+        with tempfile.TemporaryDirectory() as d:
+            for i, stem in enumerate(rendered):
+                f = Path(d) / f"{stem}.mp4"
+                f.write_bytes(b"x")
+                os.utime(f, (1_800_000_000 + i, 1_800_000_000 + i))
+            with mock.patch.object(sched, "VIDEOS_DIR", Path(d)):
+                got = [p["stem"] for p in sched.find_pending_rendered_shorts("both", [], set())]
+        self.assertEqual(got, [
+            "news-2026-12-22-y-ko", "news-2026-12-22-y-en", "news-2026-12-20-x-ko",
+            "roi-b-ko", "capacity-a-en", "device-c-ko",
+        ])
 
 
 class AutopilotGuardTests(unittest.TestCase):
