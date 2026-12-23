@@ -2,9 +2,9 @@ name: Daily AI News & Community Briefing Sync
 
 on:
   schedule:
-    # Runs twice daily: 07:17 KST (22:17 UTC) + 19:17 KST (10:17 UTC) for same-day Big-6 X/Lab drops
-    - cron: '17 22 * * *'
-    - cron: '17 10 * * *'
+    # Backup only: the owner's PC publishes at 07:10 and 19:10 KST with a subscription (no API cost).
+    # This run (09:17 KST) does nothing when today's issue already exists.
+    - cron: '17 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -39,7 +39,7 @@ jobs:
       - name: Collect & synthesize daily AI briefing
         id: sync
         run: |
-          node scripts/sync-daily-ai-news.mjs --evening-refresh
+          node scripts/sync-daily-ai-news.mjs
           if [ -f daily-news-report.md ]; then
             echo "has_new_issue=true" >> "$GITHUB_OUTPUT"
           else
@@ -47,6 +47,7 @@ jobs:
           fi
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ALLOW_PAID_API: '1'
 
       - name: Validate JSON, RSS & TypeScript
         if: steps.sync.outputs.has_new_issue == 'true'
@@ -97,9 +98,8 @@ jobs:
           node scripts/wait-for-news-deploy.mjs
           node scripts/ping-indexnow.mjs
 
-      # Also runs on days without news so that guides keep going out.
       - name: Post to our own social accounts
-        if: ${{ !cancelled() }}
+        if: steps.pr.outputs.pull-request-number != ''
         run: node scripts/post-social.mjs
         env:
           BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}

@@ -2327,7 +2327,7 @@ class StudioHandler(BaseHTTPRequestHandler):
                     "contextTitle": "AISpecLab 테스트",
                     "text": txt,
                 }
-                res = fb_mod.evaluate_item_with_gemini(sample, fb_mod.load_site_grounding_summary(), cfg["geminiModel"])
+                res = fb_mod.evaluate_item(sample, fb_mod.load_site_grounding_summary())
                 self._send_json({"ok": True, "result": res})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)

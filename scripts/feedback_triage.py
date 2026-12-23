@@ -24,6 +24,7 @@ import datetime as dt
 import json
 import os
 import re
+import subprocess
 import sys
 import urllib.error
 import urllib.parse
@@ -457,7 +458,7 @@ def import_manual_feedback(source_name: str, author: str, context_url: str, text
         "canAutoReply": False,
         "alreadyRepliedRemote": False,
     }
-    triage = evaluate_item_with_gemini(raw, load_site_grounding_summary(), cfg["geminiModel"])
+    triage = evaluate_item(raw, load_site_grounding_summary())
     item = {
         **raw,
         **triage,
@@ -550,11 +551,8 @@ def fallback_triage(item: dict) -> dict:
     }
 
 
-def evaluate_item_with_gemini(item: dict, grounding: str, model_name: str) -> dict:
-    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
-    if not api_key or not api_key.isascii():
-        return fallback_triage(item)
-
+def evaluate_item(item: dict, grounding: str) -> dict:
+    """Uses the Claude Code subscription through `ask-ai.mjs`, so it costs no API money."""
     prompt = f"""You are the honest, humble community & product triage assistant for AISpecLab.
 Analyze this incoming user comment / bug report / suggestion and return ONLY valid raw JSON (no markdown fences).
 
@@ -590,29 +588,18 @@ Return raw JSON with this exact schema:
   "draftReply": "상대방 언어에 맞춘 따뜻하고 솔직한 대댓글 초안 (스팸이면 빈 문자열)"
 }}"""
 
-    endpoint = (
-        f"https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{urllib.parse.quote(model_name)}:generateContent?key={urllib.parse.quote(api_key)}"
-    )
-    payload = json.dumps(
-        {
-            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.35},
-        }
-    ).encode("utf-8")
-
     try:
-        req = urllib.request.Request(
-            endpoint,
-            data=payload,
-            headers={"Content-Type": "application/json"},
-            method="POST",
+        p = subprocess.run(
+            ["node", str(Path(__file__).with_name("ask-ai.mjs"))],
+            input=prompt,
+            capture_output=True,
+            encoding="utf-8",
+            timeout=180,
+            check=True,
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
-        with urllib.request.urlopen(req, timeout=20) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-        raw_text = data["candidates"][0]["content"]["parts"][0]["text"]
-        cleaned = re.sub(r"^```json\s*|\s*```$", "", raw_text.strip())
-        parsed = json.loads(cleaned)
+        answer = json.loads(p.stdout)
+        parsed = answer["json"]
         valid_verdicts = {
             "factual_error_confirmed",
             "good_idea",
@@ -628,7 +615,7 @@ Return raw JSON with this exact schema:
             "reportToOwnerKo": str(parsed.get("reportToOwnerKo", "")).strip(),
             "proposedChangeKo": str(parsed.get("proposedChangeKo", "")).strip(),
             "draftReply": str(parsed.get("draftReply", "")).strip(),
-            "evaluatedBy": model_name,
+            "evaluatedBy": answer["model"],
         }
     except Exception:
         return fallback_triage(item)
@@ -660,7 +647,7 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
                 prev["replyStatus"] = "replied"
             continue
 
-        triage = evaluate_item_with_gemini(raw, grounding, cfg["geminiModel"])
+        triage = evaluate_item(raw, grounding)
         merged = {
             **raw,
             **triage,
@@ -813,7 +800,7 @@ def main() -> None:
             "contextTitle": "맥미니 vs DGX 스파크 비교",
             "text": args.test_reply,
         }
-        res = evaluate_item_with_gemini(sample, load_site_grounding_summary(), cfg["geminiModel"])
+        res = evaluate_item(sample, load_site_grounding_summary())
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return
 

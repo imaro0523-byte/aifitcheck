@@ -70,7 +70,7 @@ const NUM = '\\d+(?:[.,]\\d+)*';
 const CJK_RE = new RegExp(`(${NUM})\\s?([십백천만억조十百千万億兆]+)`, 'y');
 const WORD_SCALE_RE =
   /[\s-]?(mil millones|thousand|million|billion|trillion|millones|millón|millon|billones|mil)\b/iy;
-const LETTER_SCALE_RE = /([KkMmBbTt])(?![\p{L}])/uy;
+const LETTER_SCALE_RE = /([KkMmBbTt])(?!\p{Script=Latin})/uy;
 const SCALE = {
   thousand: 1e3, mil: 1e3, k: 1e3,
   million: 1e6, millón: 1e6, millon: 1e6, millones: 1e6, m: 1e6,
@@ -78,7 +78,7 @@ const SCALE = {
   trillion: 1e12, billones: 1e12, t: 1e12,
 };
 const MONTHS = ['jan|ene', 'feb', 'mar', 'apr|abr', 'may', 'jun', 'jul', 'aug|ago', 'sep', 'oct', 'nov', 'dec|dic'];
-const TIMES_RE = /\s?(?:[x×](?![\p{L}\d])|배|倍)|[\s-]?(?:times|fold|veces)\b/iuy;
+const TIMES_RE = /\s?(?:[x×](?![\p{Script=Latin}\d])|배|倍)|[\s-]?(?:times|fold|veces)\b/iuy;
 const TIMES_WORDS = [[2, /\b(double[sd]?|twice|half|doble|mitad)\b|두 배|절반|半分|半額/i], [3, /\b(triple[sd]?|three times)\b|세 배/i]];
 const WORDS = [
   [1, /\bone\b/i], [2, /\b(two|both|double[sd]?|twice|half)\b|두 |절반|둘/i], [3, /\b(three|triple[sd]?)\b|세 /i],

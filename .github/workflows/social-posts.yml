@@ -1,0 +1,43 @@
+name: Social Posts (Bluesky, Dev.to)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/data/news.json'
+  schedule:
+    # Guides keep going out on days without news.
+    - cron: '47 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: social-posts
+  cancel-in-progress: false
+
+jobs:
+  post:
+    name: Post new pages to our own accounts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+
+      - name: Wait until the newest issue is live
+        run: node scripts/wait-for-news-deploy.mjs
+
+      - name: Post
+        run: node scripts/post-social.mjs
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          DEVTO_ORG_ID: ${{ secrets.DEVTO_ORG_ID }}

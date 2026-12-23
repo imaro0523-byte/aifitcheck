@@ -5,9 +5,9 @@
  * 1. Lists fresh items from official labs, AI experts, Hacker News, AI타임스 and
  *    newly created Hugging Face / OpenRouter models.
  * 2. Reads the article bodies (items whose body cannot be read are ignored).
- * 3. Gemini writes stories in en/ko/ja/es from those bodies only.
+ * 3. Claude Code (subscription, no API cost) writes stories in en/ko/ja/es from those bodies only.
  * 4. `lib/news-grounding.mjs` rejects any story with a number its source lacks, then a
- *    second Gemini pass rejects any story with an unsupported claim.
+ *    second AI pass rejects any story with an unsupported claim.
  * 5. With at least 2 surviving stories, prepends the issue to `src/data/news.json` and writes
  *    `daily-news-report.md`. Otherwise nothing is written and the run fails visibly.
  *
@@ -19,6 +19,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { askAi } from './lib/ask-ai.mjs';
 import {
   MAX_STORIES,
   MIN_COMMENTS,
@@ -50,7 +51,6 @@ const MAX_ARTICLES = 10;
 const MIN_BODY_CHARS = 600;
 const MAX_BODY_CHARS = 6000;
 const MIN_STORIES = 2;
-const GEMINI_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
 const MAX_STORED_ISSUES = 180;
 
 const ARGS = new Set(process.argv.slice(2));
@@ -352,40 +352,8 @@ async function readArticles(items) {
 }
 
 /* --------------------------------------------------------------------------
-   Gemini: writing and fact-checking
+   Writing and fact-checking
    -------------------------------------------------------------------------- */
-async function askGemini(prompt, temperature) {
-  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey) throw new Error('GEMINI_API_KEY is not set');
-  const models = [...new Set([(process.env.NEWS_GEMINI_MODEL || '').trim(), 'gemini-helium', 'gemini-3.5-flash-lite'])].filter(Boolean);
-  let lastError = '';
-  for (const model of models) {
-    try {
-      const res = await fetch(`${GEMINI_BASE}/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        signal: AbortSignal.timeout(180000),
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json', temperature },
-        }),
-      });
-      const text = await res.text();
-      if (!res.ok) {
-        lastError = `${model}: HTTP ${res.status} ${text.slice(0, 200)}`;
-        if (/spending cap|credits are depleted/i.test(text)) break; // every model shares the same budget
-        continue;
-      }
-      const parts = JSON.parse(text)?.candidates?.[0]?.content?.parts || [];
-      const answer = parts.filter((p) => !p.thought).map((p) => p.text || '').join('');
-      return { json: JSON.parse(answer.replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, '')), model };
-    } catch (err) {
-      lastError = `${model}: ${err.message}`;
-    }
-  }
-  throw new Error(`Gemini failed (${lastError})`);
-}
-
 const articleBlock = (a) =>
   [
     `<article id="${a.id}" source="${a.source}" published="${a.published}">`,
@@ -424,7 +392,7 @@ ${articles.map(articleBlock).join('\n\n')}
 
 Return JSON only. T means {"en":"","ko":"","ja":"","es":""}:
 {"stories":[{"articleId":"a1","category":"cloud-ai","headline":T,"keyPoint":T,"summary":T,"hardwareTakeaway":T,"communityReaction":T or null,"relatedModelSlug":"optional","relatedDeviceSlug":"optional"}],"pulse":{"hotDebate":T,"praised":T,"criticized":T} or null}`;
-  const { json, model } = await askGemini(prompt, 0.2);
+  const { json, model } = await askAi(prompt);
   return { stories: Array.isArray(json?.stories) ? json.stories.slice(0, 5) : [], pulse: json?.pulse || null, model };
 }
 
@@ -445,7 +413,7 @@ ${stories.map((s, index) => `### STORY ${index}\n${JSON.stringify(s)}${facts(s)}
 ${pulse && discussed.length ? `### PULSE\n${JSON.stringify(pulse)}\nIt must fairly reflect these comments:\n${discussed.map((a) => a.comments.join('\n')).join('\n')}` : ''}
 
 Return JSON only: {"verdicts":[{"index":0,"supported":true,"reactionSupported":true,"problems":["short reason"]}],"pulseSupported":true}`;
-  const { json } = await askGemini(prompt, 0);
+  const { json } = await askAi(prompt);
   return { verdicts: json?.verdicts, pulseSupported: json?.pulseSupported === true };
 }
 

@@ -173,3 +173,9 @@ test('an outside headline is not evidence; the body has to say it', () => {
   const s = story({ headline: L('Claude 5.6 is 10x cheaper') });
   assert.notDeepEqual(checkStory(s, { ...ctx, articles: new Map([['a1', article]]) }), []);
 });
+
+test('units directly followed by a Korean or Japanese particle are still read', () => {
+  assert.deepEqual(unsupportedNumbers('LFM3-1.7B는 빠릅니다', 'LFM3-1.7B generates text'), []);
+  assert.deepEqual(unsupportedNumbers('GSM8K scores', "'GSM8K'에서는, GSM8K에서"), []);
+  assert.deepEqual(unsupportedNumbers('10x로 증가', 'costs $10'), [10]);
+});

@@ -41,8 +41,6 @@ jobs:
           else
             echo "has_report=false" >> "$GITHUB_OUTPUT"
           fi
-        env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
       - name: Validate JSON & types
         if: steps.sync.outputs.has_report == 'true'

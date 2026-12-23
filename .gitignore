@@ -41,3 +41,6 @@ daily-news-report.md
 /.venv-shorts/
 client_secret*.json
 youtube_token*.json
+
+# Python bytecode
+__pycache__/

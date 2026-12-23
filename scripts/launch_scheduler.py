@@ -308,7 +308,7 @@ def run_daily_check(notify: bool = False, ping_indexnow: bool = True) -> dict[st
             cwd=str(ROOT),
             capture_output=True,
             text=True,
-            timeout=45,
+            timeout=600,
         )
         first_line = (p.stdout or p.stderr or "").strip().splitlines()[0] if (p.stdout or p.stderr) else "ok"
         log["feedbackSync"] = first_line[:160]
