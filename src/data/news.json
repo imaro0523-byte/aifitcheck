@@ -29,28 +29,32 @@
           "Google DeepMind has begun rolling out an oversight agent that inspects an AI agent's actions before they run.",
           "Evaluation firm Vals AI says 200 agents running OpenAI's GPT-Ada built a 100 million parameter language model in 73 hours by designing its weights directly.",
           "Anthropic says its pilot waiting period, which limited a new internal model to non-capabilities work such as safety, met its core goals.",
-          "OpenAI is adding company screeners, a new financial search index and more datasets to ChatGPT for Financial Services."
+          "OpenAI is adding company screeners, a new financial search index and more datasets to ChatGPT for Financial Services.",
+          "Mistral announced Mistral Discovery, a research team and partnership for scientific discovery built around open models and tools."
         ],
         "ko": [
           "Liquid AI는 새 DFlash2 드래프터가 엣지 기기에서 LFM3의 디코딩을 최대 4.5x 빠르게 한다고 밝혔다.",
           "Google DeepMind가 AI 에이전트의 행동을 실행 전에 검사하는 감독 에이전트의 배포를 시작했다.",
           "AI 평가업체 발스 AI는 오픈AI의 GPT-에이다를 탑재한 에이전트 200개가 가중치를 직접 설계해 73시간 만에 1억 매개변수 언어모델을 만들었다고 밝혔다.",
           "앤트로픽은 새 내부 모델을 안전 연구 등 성능 향상 외의 작업에만 쓰도록 한 시범 대기 기간이 핵심 목표를 달성했다고 밝혔다.",
-          "오픈AI가 금융 서비스용 ChatGPT에 기업 스크리너, 새 금융 검색 색인, 추가 데이터세트를 도입한다."
+          "오픈AI가 금융 서비스용 ChatGPT에 기업 스크리너, 새 금융 검색 색인, 추가 데이터세트를 도입한다.",
+          "미스트랄은 개방형 모델과 도구를 바탕으로 과학적 발견을 추진하는 연구팀이자 파트너십인 Mistral Discovery를 발표했습니다."
         ],
         "ja": [
           "Liquid AIは、新しいDFlash2ドラフターによりエッジ端末でのLFM3のデコードが最大4.5x速くなるとしている。",
           "Google DeepMindは、AIエージェントの行動を実行前に検査する監督エージェントの展開を始めた。",
           "AI評価会社Vals AIによると、OpenAIのGPT-Adaを搭載した200のエージェントが、重みを直接設計して73時間で1億パラメータの言語モデルを作った。",
           "Anthropicは、新しい社内モデルの利用を安全研究など能力向上以外の作業に限る試験的な待機期間が、主要な目標を達成したとしている。",
-          "OpenAIは金融サービス向けChatGPTに、企業スクリーナー、新しい金融検索インデックス、追加のデータセットを導入する。"
+          "OpenAIは金融サービス向けChatGPTに、企業スクリーナー、新しい金融検索インデックス、追加のデータセットを導入する。",
+          "Mistralは、オープンなモデルとツールを軸に科学的発見を目指す研究チーム兼パートナーシップ「Mistral Discovery」を発表しました。"
         ],
         "es": [
           "Liquid AI afirma que sus nuevos borradores DFlash2 hacen que LFM3 decodifique hasta 4.5x más rápido en dispositivos locales.",
           "Google DeepMind ha empezado a desplegar un agente de supervisión que inspecciona las acciones de un agente de IA antes de ejecutarlas.",
           "La firma de evaluación Vals AI afirma que 200 agentes con GPT-Ada de OpenAI crearon en 73 horas un modelo de lenguaje de 100 millones de parámetros diseñando sus pesos directamente.",
           "Anthropic afirma que su periodo de espera piloto, que limitó un nuevo modelo interno a tareas ajenas a las capacidades, como la seguridad, cumplió sus objetivos principales.",
-          "OpenAI añade a ChatGPT para servicios financieros filtros de empresas, un nuevo índice de búsqueda financiera y más conjuntos de datos."
+          "OpenAI añade a ChatGPT para servicios financieros filtros de empresas, un nuevo índice de búsqueda financiera y más conjuntos de datos.",
+          "Mistral anunció Mistral Discovery, un equipo y una alianza de investigación científica centrados en modelos y herramientas abiertos."
         ]
       },
       "stories": [
@@ -203,6 +207,36 @@
           },
           "sourceName": "OpenAI",
           "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates"
+        },
+        {
+          "id": "2026-12-23-pm-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "Mistral starts a science research team and says its Nano model can run on a laptop",
+            "ko": "미스트랄, 과학 연구팀을 출범하고 Nano 모델이 노트북에서 구동된다고 밝혔습니다",
+            "ja": "Mistralが科学研究チームを発足、NanoモデルはノートPCで動くと説明",
+            "es": "Mistral crea un equipo científico y afirma que su modelo Nano funciona en un portátil"
+          },
+          "summary": {
+            "en": "Mistral claims that Mistral 5 Flash and Nano lead open-weight models on frontier physics and mathematics benchmarks, and are ahead of Claude Fable 5.1 on CritPt and RiemannBench. The company also says Nano can bring research-grade mathematical reasoning to a single laptop. It says it releases methods, datasets and thinking traces that support its results.",
+            "ko": "미스트랄은 Mistral 5 Flash와 Nano가 최첨단 물리·수학 벤치마크에서 오픈 웨이트 모델 중 선두이며 CritPt와 RiemannBench에서 클로드 Fable 5.1을 앞선다고 주장합니다. 또한 Nano가 노트북 한 대에서 연구 수준의 수학 추론을 제공할 수 있다고 설명합니다. 회사는 결과를 뒷받침하는 방법론, 데이터셋, 사고 과정 기록을 공개한다고 밝혔습니다.",
+            "ja": "Mistralは、Mistral 5 FlashとNanoが最先端の物理・数学ベンチマークでオープンウェイトモデルの首位にあり、CritPtとRiemannBenchではClaude Fable 5.1を上回ると主張しています。また、Nanoは1台のノートPCで研究レベルの数学的推論を実現できるとしています。結果を支える手法、データセット、思考の記録も公開するとしています。",
+            "es": "Mistral afirma que Mistral 5 Flash y Nano encabezan los modelos de pesos abiertos en pruebas avanzadas de física y matemáticas, y que superan a Claude Fable 5.1 en CritPt y RiemannBench. La empresa también sostiene que Nano puede llevar razonamiento matemático de nivel investigador a un solo portátil. Dice que publica los métodos, datos y trazas de razonamiento que respaldan sus resultados."
+          },
+          "communityReaction": {
+            "en": "Several commenters congratulated Mistral, and one was impressed by how capable the small Nano model is. A critic said Mistral is riding hype, chose narrow benchmarks and has models few people use. Another asked what the claimed biology advance was.",
+            "ko": "여러 댓글 작성자가 미스트랄에 축하를 보냈고, 한 명은 작은 Nano 모델의 성능에 감탄했습니다. 한 비판자는 미스트랄이 유행에 편승하며 좁은 범위의 벤치마크를 골랐고 모델 사용자가 적다고 지적했습니다. 또 다른 사람은 언급된 생물학 분야의 진전이 무엇인지 물었습니다.",
+            "ja": "複数のコメントがMistralを祝福し、小型のNanoの能力に感心する声もありました。一方で、流行に乗っているだけで、限られたベンチマークを選んでおり、モデルの利用者も少ないという批判がありました。生物学の進歩とは何かを問う声もありました。",
+            "es": "Varios comentaristas felicitaron a Mistral y uno se mostró impresionado por la capacidad del pequeño modelo Nano. Un crítico dijo que la empresa se sube a la moda, elige pruebas muy específicas y tiene modelos poco usados. Otro preguntó cuál era el avance en biología mencionado."
+          },
+          "hardwareTakeaway": {
+            "en": "If you want math reasoning on your own laptop, Nano is one to watch. The article does not state its memory needs, so check them before buying hardware.",
+            "ko": "자신의 노트북에서 수학 추론을 원한다면 Nano를 눈여겨볼 만합니다. 기사에는 필요한 메모리가 나와 있지 않으므로 하드웨어를 구매하기 전에 확인해야 합니다.",
+            "ja": "自分のノートPCで数学的推論を使いたい人は、Nanoに注目する価値があります。記事には必要なメモリ量の記載がないため、機材を買う前に確認してください。",
+            "es": "Si quiere razonamiento matemático en su propio portátil, conviene seguir a Nano. El artículo no indica cuánta memoria necesita, así que compruébelo antes de comprar equipo."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://mistral.ai/news/mistral-discovery/"
         }
       ],
       "communityPulse": {
@@ -242,7 +276,8 @@
         "Google DeepMind",
         "AI타임스",
         "Anthropic",
-        "OpenAI"
+        "OpenAI",
+        "Hacker News"
       ],
       "readingTimeMin": 5
     },

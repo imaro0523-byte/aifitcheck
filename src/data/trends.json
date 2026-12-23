@@ -1191,30 +1191,57 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "정부, '모두의 AI 성장사다리' 접점 늘린다…스마트폰 바이브코딩도 지원",
+      "source": "전자신문",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1ON0wyWEdOS1EwMGlrVnVDSVdGWWEtRjd0Q0tPLUtmekFTNExhalBLNS1wQTVIcWtGam1MVzFlYVZXa0NJdjZfbjJZRVVUUQ?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "50대가 '바이브 코딩'으로 빚은 성인용 성장 앱…'노비아로', 韓 등 16개국 정식 출시",
+      "source": "AI포스트",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB5WmpOajRGS0xrT21xdTluV1labTNoSzgzdXpPSF95NTJiM2dsdFVBT2ZzX1huZkFOd0lWZnZ6T2ZMbXB3WHRZdnl3eEJDZ3ZQY1RQLXZhakdSUFUwQk5FeXpudVdNYzhJTUFBTzRn0gFyQVVfeXFMUGh1dTF3Z1ZSZWRvOGdOWVk5ZTJGV3B6eUpQM3IyaHVVNEZ4VmdaeGZaVzd5Z1h5bmZhNzlhRUxvQ1ZSdXlycWRWVl9pMjhJRk1ydTBLbTFOMDNUdUVoOU1zSlQxNGJYb3h1R3RRcE9XR05n?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "말로 짜는 AI ‘바이브코딩’…4개월간 2만5천개 도전",
+      "source": "하이테크정보",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQ9IBbEFVX3lxTE5uVV9ZZldpUTBmVDJJOUVvWDFRTXE5ZDQ0SkliZkNIT2VBeEhNSkZKeEF4bDl5djZla0MxSGpxWTBtOHpJckpVUGJvZEtIUjR6SjE4a2IzM05RSHRBX1kwZkdTOXlKVUxsT3ZNQw?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
       "id": "pulse-ko-ai-tips-8",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 클로드 코드가 개인 폴더 열기 전에 허락받게 하는 법",
+      "title": "[AI 활용팁] 챗GPT에 카메라로 보여주며 여행지 묻고 요가 교정받기",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE91VjRhSm9RUTQzWE1UN043d0twa19vaDhlQm5URlQwd1JEazU1QkphRFA3Unl5NVpnWnYxa0g2WnV4WERHWTlSRDRoMlRqMXc?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE02WDA1aE54RzNVU1FIVXBremZJWmJPQlhwX3VfY3FXUTJsM3oweEJVTUFDODlFQWdVd013SDd6S3E3TFpXVUtyR3VfYmMwb0U?oc=5",
       "publishedAt": "2026-12-23"
     },
     {
       "id": "pulse-ko-ai-tips-9",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT 대화를 엑셀과 파워포인트에서 이어 쓰는 법",
+      "title": "[AI 활용팁] 맥북 초기 세팅 방법, AI용 맥북 세팅하기",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBDOWcta2tobDlyQnRFU3RSaFZpbGZFLU1sZFFZcnFCYTV3SGFXODd6em1uS0Q2VlFCMlVNcXd6ejhQZEhsdDNiOHJ0bnUzNTA?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBWWVdtZDY3bzRjQjVYc3Z3VzdqczkwenAtRzdYVlMtV3R6MC1BdXpRa3F0UDl3bGxSWFl2VzM2ZjdkQ29jMzg3NzhITS1xVzA?oc=5",
       "publishedAt": "2026-12-23"
     },
     {
       "id": "pulse-ko-ai-tips-10",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT 메모리로 올해 돌아보고 2027년 계획 세우기",
+      "title": "[AI 활용팁] 안티그래비티와 하이퍼프레임스로 무료 릴스 제작하기",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFA5enhzbFVmcW8zUko4a3ZXUU9oNzkxSFQyYTVETEViYmNidk1QTnJ5Z1c5VnlQNzl4eFhGbWJmTWtJbHBOejRWX1hWbjljU0U?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9kbmVkMFNxTkNxSXczdllTcmhDMU4xWGZaTzBHVDlTdExOdE5LbEROVmFPRUl1aUFfS2ZYRlZSSXM1YWdRcEhaUFBDMDdORzQ?oc=5",
       "publishedAt": "2026-12-23"
     },
     {
@@ -1227,6 +1254,15 @@
       "publishedAt": "2026-12-23"
     },
     {
+      "id": "pulse-en-free-courses-17",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
+      "source": "AICERTs",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZkRndUhxVGtUMDIxX3FFSmpLV1hYQlJUUE5vaW5KTHdtNDZVSmR0RUR3QU1HOTB5b3ZHVThNSFRVWkNtMGhnbnFrMzh2NUhXRHRfYUt3cVItV09lNDVCdFdfUEdhRFRneVVpTWVOMV9PTVRNRC1McUhFd3VHMDA5ZTJjbXJIU1NiZkhNVWc0c2FNQndjZF9tUE9Pc2FRb25ubEhDUkp4Z1U?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
       "id": "pulse-en-ai-tips-19",
       "category": "ai-tips",
       "lang": "en",
@@ -1234,15 +1270,6 @@
       "source": "BigGo Finance",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UY29CQzlfNTdkU1hPQjdQY0V4LWJBOHdRNTlkcWEtNEt6cVVQUExnc1RHRVFWOWlaWWdPRDdXY0l6ajFOWmZEVndnNHFLTWQ1VElpQnpZaUd6dDZ5R2FpcVI3c1NHMldtZUJrN0M1TWdSQ050OGc?oc=5",
       "publishedAt": "2026-12-23"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "“코딩 몰라도 AI로 앱 뚝딱”…건양대, 대전 고교생 바이브코딩 해커톤 성료",
-      "source": "충청투데이",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFB1aEhfbng3YVhOZTN5Q2QtdDlreEx0YTVZMmlvMUJxTVJRUmgyN2U5VnVWcnRvWWtySFY5SElwVk0zVFQyU2V2Mm5oZEo5d3R4WW5uNkxvMUlkbmpWTVFLZmpkMXZadUFGalpyQ09n?oc=5",
-      "publishedAt": "2026-12-22"
     },
     {
       "id": "pulse-ko-free-courses-7",
@@ -1263,24 +1290,6 @@
       "publishedAt": "2026-12-22"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-1",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "과장급 관리자 공무원에 AI 의무교육…실국장은 바이브코딩 실습",
-      "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JMS1EQTBfaE9qLWNTZWFJRHZXTGdwNnVHNVhlMVhmNHBXdEM0d21sNUQwcENlUTBOTFBMYm9STmlZVEllTTRnR3VkUDZRck9yX0NKQ1p4VVFkS1nSAWBBVV95cUxPREo1S2VTS1BfcjJmUWE2WUVGYnZlTG5meFlDZGh3OW5XanJ5RTg4Sm8xN29Ba3VxUC1OLVRmVnlESXlhZXNYaUdISTA5M2FSUnR6REVIaVpJYVFIM0QyUjY?oc=5",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "위존, 한화토탈에너지스와 산업안전 AI 실증…바이브 코딩 통한 자체 개발 지원",
-      "source": "AI타임스",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54cGVxUkIzdV9nU2pMSHFPNEJsdzlaVmNWbzhJN0JVa05GUk9vZ3pFR0RKWlFUUHpvTTlOaXo4akRWUTY3OFJmSUU2Q185UDJtTkFYWi04RFBMWDJNWjRHQjNUbGtrTUYzc0E?oc=5",
-      "publishedAt": "2026-12-21"
-    },
-    {
       "id": "pulse-en-ai-tips-21",
       "category": "ai-tips",
       "lang": "en",
@@ -1299,7 +1308,7 @@
       "publishedAt": "2026-12-20"
     },
     {
-      "id": "pulse-en-free-courses-17",
+      "id": "pulse-en-free-courses-18",
       "category": "free-courses",
       "lang": "en",
       "title": "Free AI course for Canadians: AI for All",
@@ -1323,15 +1332,6 @@
       "title": "AI 부업 계정 키울 때 99%가 하는 실수",
       "source": "판다랭크",
       "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE10aEg5RnlaeHpYZDRQWEVxanlZeE9GWTRScWM1U2NkM1ZWNUwxVnR4Y0dDSGJGcXRmVlM3eV9GOEtja2M1c19J?oc=5",
-      "publishedAt": "2026-12-17"
-    },
-    {
-      "id": "pulse-en-free-courses-18",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
-      "source": "AICERTs",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZkRndUhxVGtUMDIxX3FFSmpLV1hYQlJUUE5vaW5KTHdtNDZVSmR0RUR3QU1HOTB5b3ZHVThNSFRVWkNtMGhnbnFrMzh2NUhXRHRfYUt3cVItV09lNDVCdFdfUEdhRFRneVVpTWVOMV9PTVRNRC1McUhFd3VHMDA5ZTJjbXJIU1NiZkhNVWc0c2FNQndjZF9tUE9Pc2FRb25ubEhDUkp4Z1U?oc=5",
       "publishedAt": "2026-12-17"
     },
     {
