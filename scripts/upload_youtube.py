@@ -42,6 +42,7 @@ SECRETS_DIR = ROOT / "shorts-secrets"
 TOKEN_PATH = SECRETS_DIR / "youtube_token.json"
 HISTORY_PATH = ROOT / "shorts-videos" / "upload-history.json"
 EXPECTED_CHANNEL_ID = "UCVtFeePYNcELBjmGl9yGNSg"
+AI_IMAGE_NOTE = "일부 장면은 이해를 돕기 위해 AI로 만든 이미지입니다."
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -217,6 +218,8 @@ def upload_video(
         "privacyStatus": "private" if publish_at_utc else privacy,
         "selfDeclaredMadeForKids": False,
     }
+    if AI_IMAGE_NOTE in description:
+        status_body["containsSyntheticMedia"] = True  # YouTube's own disclosure for realistic generated images
     if publish_at_utc:
         status_body["publishAt"] = publish_at_utc
 

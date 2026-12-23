@@ -202,8 +202,8 @@ def audit_metadata(mp4_path: Path) -> dict[str, Any]:
         issues.append("제목이 비어있거나 너무 짧음")
     if len(title) > 100:
         issues.append(f"제목 길이 100자 초과({len(title)}자)")
-    if "#shorts" not in title.lower():
-        issues.append("제목에 #Shorts 태그 누락")
+    if "#shorts" not in f"{title}\n{desc}".lower():
+        issues.append("제목·설명에 #Shorts 태그 누락")
     if "aispeclab.com" not in desc.lower():
         issues.append("설명에 aispeclab.com 공식 도메인 누락")
     if not comment:

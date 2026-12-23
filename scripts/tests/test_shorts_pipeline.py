@@ -27,6 +27,7 @@ import imageio_ffmpeg  # noqa: E402
 import auto_shorts_scheduler as sched  # noqa: E402
 import render_bridge_video as bridge  # noqa: E402
 import render_shorts as rs  # noqa: E402
+import render_story_short as story  # noqa: E402
 import shorts_self_qa as qa  # noqa: E402
 
 KO_TEXT = "반면 딥시크 알원 십사비부터는 메모리가 벅찹니다. 보안 문서는 내 기기 로컬 에이아이가 정답입니다!"
@@ -271,11 +272,149 @@ class QueueOrderTests(unittest.TestCase):
             "roi-b-ko", "capacity-a-en", "device-c-ko",
         ])
 
+    def test_a_story_goes_before_other_news_of_the_same_day(self) -> None:
+        with tempfile.TemporaryDirectory() as d:
+            files = [Path(d) / n for n in ("news-2026-12-24-a-ko.mp4", "story-2026-12-24-b-ko.mp4")]
+            for i, f in enumerate(files):
+                f.write_bytes(b"x")
+                os.utime(f, (1_800_000_000 + i, 1_800_000_000 + i))
+            self.assertEqual(sorted(files, key=sched.publish_order)[0].name, "story-2026-12-24-b-ko.mp4")
+
+
+class StoryAutopilotTests(unittest.TestCase):
+    """The autopilot makes a fresh story for an open slot and falls back to the older queue."""
+
+    def _run(self, hour_open: bool = True, story_waiting: bool = False, made: bool = True, uploads: int = 0):
+        def item(stem: str) -> dict:
+            return {"path": Path(f"{stem}.mp4"), "filename": f"{stem}.mp4", "stem": stem, "ageHours": 1.0,
+                    "meta": {"title": "t", "description": "d", "comment": "c"}}
+
+        old, new = item("device-a-ko"), item("story-2026-12-24-b-ko")
+        found = [[new, old]] if story_waiting else [[old], [new, old]]
+        live = {"activeTitles": set(), "bookedDatesKst": set(), "futureScheduled": [], "liveById": {}}
+        with tempfile.TemporaryDirectory() as d:
+            v = Path(d)
+            with mock.patch.multiple(
+                sched, VIDEOS_DIR=v, HISTORY_PATH=v / "h.json", CONFIG_PATH=v / "c.json", LOG_PATH=v / "l.json",
+                LOCK_PATH=v / ".lock", fetch_live_channel_schedule=mock.Mock(return_value=live),
+                find_pending_rendered_shorts=mock.Mock(side_effect=found),
+                in_publish_window=mock.Mock(return_value=hour_open), count_uploads_today_kst=mock.Mock(return_value=uploads),
+                hours_since_last_upload=mock.Mock(return_value=9.0), notify_windows_toast=mock.DEFAULT,
+            ), mock.patch.object(sched, "make_story", return_value=(made, "note")) as make, mock.patch.object(
+                sched.yt_mod, "get_youtube_service"
+            ), mock.patch.object(sched.yt_mod, "upload_video", return_value={"videoId": "x"}) as upload, mock.patch.object(
+                sched.qa_mod, "run_self_qa", return_value={"passed": True, "score": 100, "blockingReasons": []}
+            ), mock.patch.object(sched.qa_mod, "load_qa_reports", return_value={}):
+                sched.run_autopilot()
+            return make.call_count, [c.kwargs["mp4_path"].stem for c in upload.call_args_list]
+
+    def test_open_slot_gets_a_fresh_story(self) -> None:
+        self.assertEqual(self._run(), (1, ["story-2026-12-24-b-ko"]))
+
+    def test_waiting_story_is_used_before_writing_another(self) -> None:
+        self.assertEqual(self._run(story_waiting=True), (0, ["story-2026-12-24-b-ko"]))
+
+    def test_older_queue_is_the_fallback(self) -> None:
+        self.assertEqual(self._run(made=False), (1, ["device-a-ko"]))
+
+    def test_nothing_is_made_or_published_at_night_or_after_the_daily_limit(self) -> None:
+        self.assertEqual(self._run(hour_open=False), (0, []))
+        self.assertEqual(self._run(uploads=2), (0, []))
+
+    def test_publish_window_is_korean_daytime(self) -> None:
+        at = lambda h: sched.dt.datetime(2026, 12, 24, h, 30, tzinfo=sched.KST)  # noqa: E731
+        self.assertEqual([h for h in range(24) if sched.in_publish_window({}, at(h))], list(range(12, 22)))
+
+
+class MakeStoryTests(unittest.TestCase):
+    SID = "story-2026-12-23-phones-ko"
+
+    def _run(self, output: str, code: int = 1, waiting: bool = True, history: list | None = None):
+        with tempfile.TemporaryDirectory() as d:
+            v = Path(d)
+            if waiting:
+                (v / f"{self.SID}.json").write_text("{}", encoding="utf-8")
+
+            def fake(args, **_):
+                if "render_shorts.py" in args[1] and code == 0:
+                    (v / f"{args[3]}.mp4").write_bytes(b"x")
+                return mock.Mock(returncode=code if "render_shorts.py" in args[1] else 0, stdout=output)
+
+            with mock.patch.multiple(sched, STORIES_DIR=v, VIDEOS_DIR=v), mock.patch.object(sched.subprocess, "run", side_effect=fake) as proc:
+                made, _ = sched.make_story(history or [])
+            steps = [Path(c.args[0][1]).name for c in proc.call_args_list]
+            return made, steps, sorted(p.suffix for p in v.glob("story-*"))
+
+    def test_waiting_script_is_rendered_without_writing_another(self) -> None:
+        self.assertEqual(self._run("ok", code=0), (True, ["generate-shorts-scripts.mjs", "render_shorts.py"], [".json", ".mp4"]))
+
+    def test_script_survives_a_voice_shortage_but_not_a_broken_render(self) -> None:
+        self.assertEqual(self._run("RuntimeError: Gemini voice unavailable (quota)")[2], [".json"])
+        self.assertEqual(self._run("RuntimeError: No photo for 'wafer'")[2], [".failed"])
+
+    def test_published_story_is_not_made_again(self) -> None:
+        made, steps, _ = self._run("", history=[{"file": f"C:/x/{self.SID}.mp4"}])
+        self.assertEqual((made, steps), (False, ["write-story-short.mjs"]))
+
+
+class StoryRenderTests(unittest.TestCase):
+    PHOTOS = {
+        "ram": [{"file": "r1.jpg", "licence": "CC0", "author": "a", "page": "p"}, {"file": "bad.jpg", "skip": True, "licence": "CC0"}],
+        "gpu-memory": [{"file": "g1.jpg", "licence": "CC BY 4.0", "author": "Kim", "page": "https://x/1"}],
+    }
+
+    def test_photos_do_not_repeat_while_related_ones_remain(self) -> None:
+        got = [p["file"] for p in story.choose_photos("id", [{"photo": "ram"}] * 3, self.PHOTOS)]
+        self.assertEqual(got[:2], ["r1.jpg", "g1.jpg"])
+        self.assertNotIn("bad.jpg", got)
+
+    def test_missing_topic_stops_before_any_paid_voice(self) -> None:
+        with mock.patch.object(rs, "synthesize_voice") as voice, self.assertRaises(RuntimeError):
+            story.render_story({"id": "x", "beats": [{"narration": "a", "shots": [{"say": "a", "photo": "wafer"}]}]}, "gemini", {})
+        voice.assert_not_called()
+
+    def test_cuts_land_on_pauses_and_never_run_backwards(self) -> None:
+        self.assertEqual(story.shot_cuts(["가나다라마", "바사아자차"], 4.0, [2.3, 3.9]), [0.0, 2.3])
+        cuts = story.shot_cuts(["가"] * 6, 3.0, [])
+        self.assertTrue(all(b - a >= 0.449 for a, b in zip(cuts, cuts[1:])))
+
+    def test_only_photos_that_need_it_are_credited(self) -> None:
+        self.assertEqual(story.credit_lines([self.PHOTOS["ram"][0], *self.PHOTOS["gpu-memory"] * 2]), ["- Kim (CC BY 4.0) https://x/1"])
+
+    def test_upload_text_passes_the_metadata_review_with_a_clean_title(self) -> None:
+        script = {"id": "story-2026-12-24-x-ko", "title": "단종된 그래픽카드 근황", "description": "설명입니다.", "pinnedCommentText": "댓글",
+                  "hashtags": ["#AI"], "source": {"name": "Wccftech", "url": "https://wccftech.com/x/"}}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(rs, "OUT_DIR", Path(d)):
+            story.write_sidecar(script, self.PHOTOS["gpu-memory"])
+            mp4 = Path(d) / "story-2026-12-24-x-ko.mp4"
+            result, title = qa.audit_metadata(mp4), sched.yt_mod.parse_upload_sidecar(mp4)["title"]
+        self.assertTrue(result["pass"], result)
+        self.assertEqual(title, "단종된 그래픽카드 근황")
+
+    def test_generated_photos_are_disclosed_to_youtube(self) -> None:
+        for note, expected in ((sched.yt_mod.AI_IMAGE_NOTE, True), ("", None)):
+            yt = mock.MagicMock()
+            yt.videos().insert().next_chunk.return_value = (None, {"id": "x"})
+            with tempfile.TemporaryDirectory() as d, mock.patch.object(sched.yt_mod, "record_history"):
+                mp4 = Path(d) / "a-ko.mp4"
+                mp4.write_bytes(b"x")
+                sched.yt_mod.upload_video(
+                    youtube=yt, mp4_path=mp4, title="t", description=f"d {note}", tags=[], lang="ko",
+                    privacy="public", publish_at_utc=None, comment_text="", post_comment=False)
+                status = yt.videos().insert.call_args.kwargs["body"]["status"]
+                yt.videos().insert.call_args.kwargs["media_body"].stream().close()
+            self.assertEqual(status.get("containsSyntheticMedia"), expected)
+
+    def test_the_voice_never_falls_back_to_another_engine(self) -> None:
+        with mock.patch.object(rs, "synthesize_voice", return_value="edge-tts"), self.assertRaises(RuntimeError):
+            story.record_voice({"beats": [{"narration": "가"}]}, "gemini", "ffmpeg", Path("."))
+
 
 class AutopilotGuardTests(unittest.TestCase):
     def _run(self, held: int, cached: bool):
         with tempfile.TemporaryDirectory() as d:
             v = Path(d)
+            (v / "c.json").write_text(json.dumps({"storyShorts": False, "publishHoursKst": [0, 24]}), encoding="utf-8")
             pending = [
                 {"path": v / f"s{i}-ko.mp4", "filename": f"s{i}-ko.mp4", "stem": f"s{i}-ko", "ageHours": 9.0,
                  "meta": {"title": "t", "description": "d", "comment": "c"}}

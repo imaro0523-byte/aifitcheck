@@ -634,13 +634,13 @@ def request_gemini_speech(text: str, lang: str, style: str, voice_name: str, api
     return None
 
 
-def synth_tts_gemini(text: str, lang: str, out_raw: Path) -> bool:
+def synth_tts_gemini(text: str, lang: str, out_raw: Path, style: str | None = None) -> bool:
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key or not api_key.isascii() or len(api_key) < 20:
         return False
 
     voice_name = os.environ.get("GEMINI_TTS_VOICE", "Puck" if lang == "ko" else "Fenrir").strip()
-    raw_audio = request_gemini_speech(text, lang, TTS_STYLES.get(lang, TTS_STYLES["en"]), voice_name, api_key)
+    raw_audio = request_gemini_speech(text, lang, style or TTS_STYLES.get(lang, TTS_STYLES["en"]), voice_name, api_key)
     if raw_audio is None:
         return False
     out_raw.write_bytes(raw_audio)
@@ -669,7 +669,8 @@ async def synth_tts_edge(text: str, lang: str, out_raw: Path) -> None:
 
 
 def synthesize_voice(
-    raw_narration: str, lang: str, tts_mode: str, ffmpeg_exe: str, out_wav: Path, work_dir: Path, tag: str
+    raw_narration: str, lang: str, tts_mode: str, ffmpeg_exe: str, out_wav: Path, work_dir: Path, tag: str,
+    style: str | None = None,
 ) -> str:
     """Synthesize beat audio with pronunciation rules and silence trimming; returns engine used."""
     spoken = prepare_tts_text(raw_narration, lang)
@@ -684,7 +685,7 @@ def synthesize_voice(
             print("[tts] ELEVENLABS_API_KEY not valid -> falling back to Gemini / Edge.")
 
     if tts_mode in ("auto", "gemini"):
-        if synth_tts_gemini(spoken, lang, tmp_wav):
+        if synth_tts_gemini(spoken, lang, tmp_wav, style):
             trim_silence_and_convert(ffmpeg_exe, tmp_wav, out_wav)
             return "gemini-3.8-flash-tts"
         if tts_mode == "gemini":
@@ -1999,8 +2000,12 @@ def main() -> None:
         f"TTS={args.tts} | NB3={args.nb3 or args.motion_tier in ('budget','hybrid','full')} | "
         f"MotionGFX={'OFF' if args.no_motion_gfx else 'ON'} | SFX={'OFF' if args.no_sfx else 'ON'}"
     )
+    import render_story_short  # imported here because it uses this module
+
     rendered = [
-        render_script_to_mp4(
+        render_story_short.render_story(s, args.tts)
+        if s.get("format") == "story"
+        else render_script_to_mp4(
             s,
             ffmpeg_exe,
             use_veo=args.veo,

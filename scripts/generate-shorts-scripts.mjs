@@ -3428,6 +3428,18 @@ function parseArgs(argv) {
   return opts;
 }
 
+/** Story Shorts written by write-story-short.mjs come first, newest first. */
+function loadStories(packDir) {
+  const dir = path.join(packDir, 'stories');
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .reverse()
+    .map((f) => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')));
+}
+
 const opts = parseArgs(process.argv.slice(2));
 const outDirPath = path.resolve(opts.outDir);
 fs.mkdirSync(outDirPath, { recursive: true });
@@ -3445,7 +3457,7 @@ if (opts.device) {
   }
   generated = [buildDeviceCheckShort(dev, opts.lang)];
 } else {
-  generated = buildStarterViralPack();
+  generated = [...loadStories(outDirPath), ...buildStarterViralPack()];
 }
 
 const jsonPath = path.join(outDirPath, 'shorts-pack.json');

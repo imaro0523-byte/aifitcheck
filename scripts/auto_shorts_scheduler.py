@@ -40,6 +40,7 @@ PACK_PATH = ROOT / "shorts-scripts" / "shorts-pack.json"
 HISTORY_PATH = VIDEOS_DIR / "upload-history.json"
 CONFIG_PATH = VIDEOS_DIR / "autopilot-config.json"
 LOG_PATH = VIDEOS_DIR / "autopilot-log.json"
+STORIES_DIR = ROOT / "shorts-scripts" / "stories"
 LOCK_PATH = VIDEOS_DIR / ".autopilot.lock"
 AUTH_ALERT_STAMP_PATH = VIDEOS_DIR / ".auth-alert-last.txt"
 USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
@@ -57,6 +58,8 @@ import upload_youtube as yt_mod  # noqa: E402
 KST = dt.timezone(dt.timedelta(hours=9))
 # Two unpublished failures in a row point to a pipeline fault, so making more only burns API budget.
 MAX_HELD_BEFORE_PAUSE = 2
+# Voice quota is 100 requests a day and a story needs about 5.
+MAX_STORIES_PER_DAY = 3
 SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
 
 DEFAULT_CONFIG: dict = {
@@ -67,6 +70,8 @@ DEFAULT_CONFIG: dict = {
     "dailySlotKst": "18:00",
     "maxScheduledAhead": 4,
     "autoRenderWhenLow": True,
+    "storyShorts": True,
+    "publishHoursKst": [12, 22],
     "motionTier": "hybrid",
     "monthlyBudgetCapUsd": 8.5,
     "hardStopUsd": 9.6,
@@ -271,10 +276,17 @@ def pick_next_free_slot_kst(booked_dates_kst: set[str], slot_hhmm: str = "18:00"
     raise RuntimeError("Could not find an available future scheduling date within 60 days.")
 
 
-def publish_order(mp4: Path) -> tuple[int, int, float]:
-    """News first because it goes stale, newest day first; everything else oldest render first."""
-    news = re.match(r"news-(\d{4})-(\d{2})-(\d{2})-", mp4.name)
-    return (0 if news else 1, -int("".join(news.groups())) if news else 0, mp4.stat().st_mtime)
+def publish_order(mp4: Path) -> tuple[int, int, bool, float]:
+    """Stories and news first because they go stale, newest day first; everything else oldest render first."""
+    news = re.match(r"(?:news|story)-(\d{4})-(\d{2})-(\d{2})-", mp4.name)
+    day = -int("".join(news.groups())) if news else 0
+    return (0 if news else 1, day, not mp4.name.startswith("story-"), mp4.stat().st_mtime)
+
+
+def in_publish_window(cfg: dict, now: dt.datetime | None = None) -> bool:
+    """Korean viewers are awake; without this the daily limit resets at midnight and both videos go out by dawn."""
+    start, end = cfg.get("publishHoursKst", DEFAULT_CONFIG["publishHoursKst"])
+    return start <= (now or dt.datetime.now(KST)).hour < end
 
 
 def find_pending_rendered_shorts(
@@ -316,6 +328,57 @@ def find_pending_rendered_shorts(
             }
         )
     return pending
+
+
+def story_ready(pending: list[dict]) -> bool:
+    """A rendered story is waiting and has not already failed its review."""
+    reports = qa_mod.load_qa_reports()
+    return any(
+        p["stem"].startswith("story-") and reports.get(p["filename"], {}).get("passed") is not False for p in pending
+    )
+
+
+def unrendered_story(history: list[dict]) -> Path | None:
+    """A recent script whose video was never made, for example because the voice quota had run out."""
+    done = {Path(str(h.get("file", ""))).stem for h in history}
+    fresh = [
+        p for p in STORIES_DIR.glob("story-*.json")
+        if time.time() - p.stat().st_mtime < 2 * 86400 and p.stem not in done and not (VIDEOS_DIR / f"{p.stem}.mp4").exists()
+    ]
+    return max(fresh, key=lambda p: p.stat().st_mtime, default=None)
+
+
+def make_story(history: list[dict]) -> tuple[bool, str]:
+    """Render a waiting story script, or write one about today's news first (text comes from the subscription)."""
+
+    def run(*args: str) -> tuple[bool, str]:
+        done = subprocess.run(
+            list(args), cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
+            encoding="utf-8", errors="replace", check=False, timeout=900, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+        )
+        return done.returncode == 0, (done.stdout or "").strip()
+
+    try:
+        script = unrendered_story(history)
+        if script is None:
+            today = dt.datetime.now(KST).strftime("%Y-%m-%d")
+            if len(list(STORIES_DIR.glob(f"story-{today}-*"))) >= MAX_STORIES_PER_DAY:
+                return False, f"사건형 쇼츠: 오늘 제작 한도({MAX_STORIES_PER_DAY}편)를 썼습니다."
+            ok, out = run("node", str(SCRIPTS_DIR / "write-story-short.mjs"))
+            script = unrendered_story(history)
+            if not ok or script is None:
+                return False, f"사건형 쇼츠 대본 실패: {out[-200:]}"
+        ok, out = run("node", str(SCRIPTS_DIR / "generate-shorts-scripts.mjs"))
+        if not ok:
+            return False, f"사건형 쇼츠 대본 목록 실패: {out[-200:]}"
+        ok, out = run(str(PYTHON_EXE), str(SCRIPTS_DIR / "render_shorts.py"), "--id", script.stem, "--tts", "gemini")
+        if ok and (VIDEOS_DIR / f"{script.stem}.mp4").exists():
+            return True, f"사건형 쇼츠 제작: {script.stem}"
+        if "Gemini voice unavailable" not in out:  # only a voice shortage is worth another try with the same script
+            script.rename(script.with_suffix(".failed"))
+        return False, f"사건형 쇼츠 영상 실패({script.stem}): {out[-200:]}"
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return False, f"사건형 쇼츠 제작 오류: {str(exc)[:200]}"
 
 
 def find_next_unrendered_script(lang: str, history: list[dict]) -> dict | None:
@@ -559,6 +622,19 @@ def run_autopilot(
             )
             return True, f"자동 예약 완료: {filename} -> {dkey} {daily_slot} KST (ID={res['videoId']}){qa_note}"
 
+        # 0. Every slot belongs to a fresh story; the older queue is the fallback when none can be made.
+        window_open = force_now or in_publish_window(cfg)
+        slot_open = immediate_mode and (
+            force_now or (window_open and uploads_today < max_per_day and hours_since_last >= min_spacing_h)
+        )
+        if cfg.get("storyShorts", True) and slot_open and not dry_run and not story_ready(pending):
+            made, note = make_story(history)
+            print(f"[autopilot] {note}")
+            if made:
+                pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
+            else:
+                report["waiting"].append(note)
+
         # 1. Process any pending rendered Shorts (with 5-Gate Self-QA -> Immediate Public or Scheduled)
         scheduled_this_run = 0
         still_waiting_count = 0
@@ -574,6 +650,10 @@ def run_autopilot(
                 report["waiting"].append(
                     f"{item['filename']}: 오늘 자동 공개 한도({max_per_day}편) 도달 — 내일 자동 진행"
                 )
+                still_waiting_count += 1
+                continue
+            if immediate_mode and not window_open:
+                report["waiting"].append(f"{item['filename']}: 한국 낮·저녁 시간에 공개하려고 대기")
                 still_waiting_count += 1
                 continue
             if immediate_mode and not force_now and hours_since_last < min_spacing_h:
@@ -601,17 +681,14 @@ def run_autopilot(
                 report["waiting"].append(msg)
 
         # 2. If ready to publish another Short today (or queue needs refill), render next script & Self-QA + publish immediately!
-        can_render_immediate = (
-            immediate_mode
-            and scheduled_this_run == 0
-            and (force_now or (uploads_today < max_per_day and hours_since_last >= min_spacing_h))
-        )
+        can_render_immediate = slot_open and scheduled_this_run == 0
         can_render_scheduled = (
             not immediate_mode
             and still_waiting_count == 0
             and scheduled_ahead < max_ahead
         )
-        if not schedule_only and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
+        # Paid renders in the older format only when stories are off: the median video in that format got 7 views.
+        if not schedule_only and not cfg.get("storyShorts", True) and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
             est_usd = get_monthly_estimated_usd()
             hard_stop = float(cfg.get("hardStopUsd", 9.6))
             soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
