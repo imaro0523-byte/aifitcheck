@@ -12,7 +12,7 @@ export const PHOTO_TOPICS = {
   phone: 'Android phone', 'broken-phone': 'phone with a cracked screen', 'phone-inside': 'opened phone, bare mainboard',
   iphone: 'iPhone', galaxy: 'Samsung Galaxy phone', 'data-center': 'server racks', 'computer-shop': 'computer parts shop',
   'desktop-pc': 'open gaming PC', 'laptop-code': 'code on a screen', terminal: 'command line on a screen',
-  'usb-cable': 'cables and adapters', 'raspberry-pi': 'Raspberry Pi board', 'nvidia-hq': 'NVIDIA headquarters', 'jensen-huang': 'Jensen Huang', 'sam-altman': 'Sam Altman',
+  'usb-cable': 'cables and adapters', 'raspberry-pi': 'Raspberry Pi board', 'nvidia-hq': 'NVIDIA booth or event hall', 'jensen-huang': 'Jensen Huang', 'sam-altman': 'Sam Altman',
   'dario-amodei': 'Dario Amodei', 'apple-store': 'Apple Store', 'google-office': 'Google office',
   dollar: 'US dollar notes', 'power-meter': 'electricity meter', wafer: 'silicon wafer', 'chip-factory': 'chip factory',
 };
@@ -21,6 +21,8 @@ export const LIMITS = { headline: 14, say: 24, minShots: 11, maxShots: 20, minLe
 
 const PROMO = /프로필|링크|구독|좋아요|댓글로 남|댓글에 남|관련 ?영상|aispeclab|팩트 ?체크|총정리/i;
 const LIST_TITLE = /추천|총정리|가이드|\d+가지|비교 정리|등급/;
+
+const PEOPLE = new Set(['jensen-huang', 'sam-altman', 'dario-amodei']);
 
 const letters = (t) => (String(t).match(/[\p{L}\p{N}]/gu) || []).length;
 export const shotsOf = (story) => (story?.beats || []).flatMap((b) => b.shots || []);
@@ -64,6 +66,7 @@ export function storyProblems(story, { source, facts = '', topics = PHOTO_TOPICS
     if (!topics[s.photo]) out.push(`shot ${i + 1} unknown photo topic: ${s.photo}`);
     if (s.big && [...s.big].length > 9) out.push(`shot ${i + 1} big text too long: ${s.big}`);
     if (s.stamp && [...s.stamp].length > 4) out.push(`shot ${i + 1} stamp too long: ${s.stamp}`);
+    if (PEOPLE.has(s.photo) && (s.stamp || s.mark)) out.push(`shot ${i + 1} puts a stamp or mark on a real person`);
     if (s.bars && !(s.bars.length === 2 && s.bars.every((b) => b.label && b.value > 0 && b.unit))) out.push(`shot ${i + 1} bars need two labelled values`);
     if (i >= 3 && [1, 2, 3].every((k) => shots[i - k].photo === s.photo)) out.push(`shot ${i + 1} is the fourth in a row of ${s.photo}`);
   });

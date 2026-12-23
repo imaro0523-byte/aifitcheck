@@ -33,6 +33,7 @@ VOICE_STYLE = "quick, relaxed, deadpan Korean storyteller telling a friend an od
 LETTERS_PER_SEC = 6.4  # pace of the Shorts that worked
 MAX_SPEEDUP = 1.18
 BEAT_GAP = 0.10
+PEOPLE = ("jensen-huang", "sam-altman", "dario-amodei")
 TAIL = 0.45
 
 # Used when a topic has no photo yet; every entry shows something closely related.
@@ -222,7 +223,7 @@ def load_media(path: Path, busy: bool) -> Image.Image:
     ow, oh = int(W * 1.25), int(MEDIA_H * 1.25)
     k = max(ow / im.width, oh / im.height)
     im = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
-    left, top = (im.width - ow) // 2, int((im.height - oh) * 0.42)
+    left, top = (im.width - ow) // 2, int((im.height - oh) * (0.08 if path.name.startswith(PEOPLE) else 0.42))
     im = im.crop((left, top, left + ow, top + oh))
     if busy:
         return ImageEnhance.Brightness(im.filter(ImageFilter.GaussianBlur(14))).enhance(0.42)

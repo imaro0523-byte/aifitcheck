@@ -109,7 +109,7 @@ Reading all "say" lines in order must give fluent sentences.
 Change the photo nearly every shot and match it to the words. Optional per shot, use on 4-6 shots, never two on one shot:
 - "big": the key figure shown huge, at most 9 characters, e.g. "340달러"
 - "stamp": a red stamp of at most 4 characters, e.g. "품절"
-- "mark": "x" or "circle" drawn on the photo
+- "mark": "x" or "circle" drawn on the photo (never a stamp or mark on a photo of a person)
 - "card": one short sentence stating the reported fact, shown as a quote card with the source name (once, in the middle)
 - "bars": [{"label":"폰 2대","value":28,"unit":"GB"},{"label":"RTX 4090","value":24,"unit":"GB"}] for the comparison (once)
 The first shot's photo is the object named in the headline. It may have "big" but no card or bars.

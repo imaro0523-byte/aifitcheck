@@ -44,6 +44,12 @@ test('guides, promotion and a card as the first frame are refused', () => {
   assert.match(problems(card).join(), /first shot/);
 });
 
+test('a real person is never stamped or crossed out', () => {
+  const s = story();
+  Object.assign(s.beats[1].shots[0], { photo: 'sam-altman', mark: 'x' });
+  assert.match(problems(s).join(), /real person/);
+});
+
 test('only topics with enough usable photos are offered', () => {
   const p = { file: 'a.jpg' };
   const topics = topicsWithPhotos({ ram: [p, p, p], phone: [p, p, { ...p, skip: true }], unknown: [p, p, p] });
