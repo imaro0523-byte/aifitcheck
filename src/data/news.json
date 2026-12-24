@@ -28,25 +28,33 @@
           "OpenRouter has launched Verified ZDR, which, when turned on, sends requests only to providers that meet requirements beyond its standard Zero Data Retention rules.",
           "An NVIDIA tutorial runs an agent's language and vision models locally on Jetson Orin Nano to control a simulated Microduck robot in Isaac Sim.",
           "In a Latent Space interview, OpenAI's Vaibhav Srivastav advised defining what good and bad output look like before letting GPT-6.3 Astra run long tasks in persistent mode.",
-          "micro1 CEO Ali Ansari announced that the company acquired OpenHands for over $100M, including retention packages."
+          "micro1 CEO Ali Ansari announced that the company acquired OpenHands for over $100M, including retention packages.",
+          "Kimi K3.2 Flash is a model built for speed and cost efficiency, with a 1M-token context window and support for image and video inputs.",
+          "OpenAI showed that GPT-Ada can write code and use professional 3D tools so that characters, backgrounds and other elements can be edited separately."
         ],
         "ko": [
           "오픈라우터는 Verified ZDR을 출시했으며, 이 기능을 켜면 표준 제로 데이터 보존 규정보다 높은 요건을 충족한 제공업체에만 요청이 전달됩니다.",
           "NVIDIA의 튜토리얼은 에이전트의 언어 모델과 비전 모델을 Jetson Orin Nano에서 로컬로 실행해 Isaac Sim 속 가상 Microduck 로봇을 제어합니다.",
           "Latent Space 인터뷰에서 오픈AI의 Vaibhav Srivastav는 GPT-6.3 Astra에 지속 모드로 긴 작업을 맡기기 전에 좋은 결과와 나쁜 결과의 기준을 정하라고 조언했습니다.",
-          "micro1의 CEO Ali Ansari는 잔류 보상을 포함해 $100M 이상에 OpenHands를 인수했다고 발표했습니다."
+          "micro1의 CEO Ali Ansari는 잔류 보상을 포함해 $100M 이상에 OpenHands를 인수했다고 발표했습니다.",
+          "Kimi K3.2 Flash는 속도와 비용 효율에 중점을 둔 모델로, 1M 토큰 컨텍스트 창과 이미지·영상 입력을 지원합니다.",
+          "오픈AI는 GPT-Ada가 코드를 작성하고 전문 3D 도구를 사용해 캐릭터와 배경 등을 따로 수정할 수 있게 만드는 모습을 공개했습니다."
         ],
         "ja": [
           "OpenRouterはVerified ZDRを開始し、有効にするとリクエストは標準のゼロデータ保持より厳しい要件を満たす提供事業者にのみ送られます。",
           "NVIDIAのチュートリアルでは、エージェントの言語モデルと視覚モデルをJetson Orin Nano上でローカル実行し、Isaac Sim内のMicroduckロボットを制御します。",
           "Latent Spaceのインタビューで、OpenAIのVaibhav Srivastav氏は、GPT-6.3 Astraに持続モードで長いタスクを任せる前に、良い出力と悪い出力を定義するよう助言しました。",
-          "micro1のCEOであるAli Ansari氏は、残留報酬を含めて$100M超でOpenHandsを買収したと発表しました。"
+          "micro1のCEOであるAli Ansari氏は、残留報酬を含めて$100M超でOpenHandsを買収したと発表しました。",
+          "Kimi K3.2 Flashは速度とコスト効率を重視したモデルで、1Mトークンのコンテキストウィンドウと画像・動画入力に対応します。",
+          "OpenAIは、GPT-Adaがコードを書き専門の3Dツールを使うことで、キャラクターや背景などを個別に編集できることを示しました。"
         ],
         "es": [
           "OpenRouter ha lanzado Verified ZDR, que al activarse envía las solicitudes solo a proveedores que cumplen requisitos superiores a sus reglas estándar de retención cero de datos.",
           "Un tutorial de NVIDIA ejecuta localmente en Jetson Orin Nano los modelos de lenguaje y visión de un agente para controlar un robot Microduck simulado en Isaac Sim.",
           "En una entrevista con Latent Space, Vaibhav Srivastav, de OpenAI, aconsejó definir qué es un resultado bueno y uno malo antes de dejar que GPT-6.3 Astra ejecute tareas largas en modo persistente.",
-          "Ali Ansari, CEO de micro1, anunció la adquisición de OpenHands por más de $100M, incluidos paquetes de retención."
+          "Ali Ansari, CEO de micro1, anunció la adquisición de OpenHands por más de $100M, incluidos paquetes de retención.",
+          "Kimi K3.2 Flash es un modelo centrado en la velocidad y el costo, con una ventana de contexto de 1M de tokens y entradas de imagen y video.",
+          "OpenAI mostró que GPT-Ada puede escribir código y usar herramientas 3D profesionales para que personajes, fondos y otros elementos se editen por separado."
         ]
       },
       "stories": [
@@ -169,6 +177,66 @@
           },
           "sourceName": "Latent Space",
           "sourceUrl": "https://latent.space/p/ainews-openhands-micro1/"
+        },
+        {
+          "id": "2026-12-24-pm-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Moonshot presents Kimi K3.2 Flash, with API access through sales for now",
+            "ko": "문샷이 Kimi K3.2 Flash를 공개했으며 현재 API 이용은 영업팀에 문의해야 합니다",
+            "ja": "Moonshot、Kimi K3.2 Flashを発表　API利用は現時点で営業への問い合わせが必要",
+            "es": "Moonshot presenta Kimi K3.2 Flash, por ahora con acceso a la API a través de ventas"
+          },
+          "summary": {
+            "en": "The listed price is $0.30 per million input tokens, $1.20 per million output tokens and $0.006 per million cached input tokens. The model is not yet available on the Kimi API Platform, and users are asked to contact sales. Moonshot says K3.1 Pro remains stronger for complex planning, code review and demanding tasks.",
+            "ko": "표시된 가격은 100만 토큰당 입력 $0.30, 출력 $1.20, 캐시 입력 $0.006입니다. 이 모델은 아직 Kimi API 플랫폼에서 제공되지 않아 영업팀에 문의해야 합니다. 문샷은 복잡한 계획, 코드 검토, 까다로운 작업에는 K3.1 Pro가 여전히 더 강하다고 밝혔습니다.",
+            "ja": "掲載価格は100万トークンあたり入力$0.30、出力$1.20、キャッシュ入力$0.006です。Kimi APIプラットフォームではまだ提供されておらず、営業への問い合わせが案内されています。Moonshotは、複雑な計画、コードレビュー、難度の高い作業ではK3.1 Proの方が引き続き強いとしています。",
+            "es": "El precio indicado es de $0.30 por millón de tokens de entrada, $1.20 por millón de salida y $0.006 por millón de entrada en caché. El modelo aún no está disponible en la plataforma API de Kimi y se pide contactar con ventas. Moonshot afirma que K3.1 Pro sigue siendo más fuerte en planificación compleja, revisión de código y tareas exigentes."
+          },
+          "communityReaction": {
+            "en": "Some commenters welcomed a faster model at a consumer-friendly price, and one found it comparable to or slightly better than DS 1214. Others said they would not use it for larger tasks, objected to announcing it before wide availability, or raised concerns about scope overreach and sending data to China.",
+            "ko": "일부 댓글은 소비자가 부담할 만한 가격의 빠른 모델을 반겼고, 한 이용자는 DS 1214와 비슷하거나 약간 낫다고 평가했습니다. 다른 이용자들은 더 큰 작업에는 쓰지 않겠다고 하거나, 널리 이용할 수 있기 전에 발표한 점을 비판하거나, 작업 범위 이탈과 중국으로의 데이터 전달을 우려했습니다.",
+            "ja": "手頃な価格の高速モデルを歓迎する声があり、DS 1214と同等かやや上だとする評価もありました。一方で、大きな作業には使わないという意見、広く使える前の発表への批判、範囲外の操作や中国へのデータ提供を懸念する声も出ました。",
+            "es": "Algunos comentaristas celebraron un modelo rápido a un precio asequible, y uno lo consideró comparable o algo mejor que DS 1214. Otros dijeron que no lo usarían en tareas grandes, criticaron que se anunciara antes de estar disponible para muchos o expresaron dudas sobre accesos fuera de alcance y el envío de datos a China."
+          },
+          "hardwareTakeaway": {
+            "en": "It is worth considering as a cloud option for high-volume coding and document work once you have access. Moonshot advises setting clear workspace limits because the model may sometimes look at files outside its assigned scope.",
+            "ko": "이용 권한을 확보하면 대량의 코딩·문서 작업용 클라우드 선택지로 검토할 만합니다. 모델이 때때로 지정 범위 밖의 파일을 살펴볼 수 있어, 문샷은 작업 공간의 경계를 명확히 설정하라고 권고합니다.",
+            "ja": "利用できるようになれば、大量のコーディングや文書処理向けのクラウドの選択肢として検討できます。指定範囲外のファイルを参照することがあるため、Moonshotは作業範囲を明確に設定するよう勧めています。",
+            "es": "Cuando tenga acceso, puede valorarlo como opción en la nube para programación y documentos en gran volumen. Moonshot aconseja fijar límites claros al espacio de trabajo porque el modelo a veces puede revisar archivos fuera de su alcance."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart"
+        },
+        {
+          "id": "2026-12-24-pm-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenAI shows editable animation and games made with GPT-Ada",
+            "ko": "오픈AI가 GPT-Ada로 만든 편집 가능한 애니메이션과 게임을 공개했습니다",
+            "ja": "OpenAI、GPT-Adaで制作した編集可能なアニメーションとゲームを公開",
+            "es": "OpenAI muestra animación y juegos editables creados con GPT-Ada"
+          },
+          "summary": {
+            "en": "The company released an animation of about 2 minutes made by human creators and GPT-Ada, along with game previews. Axios, after playing the CRITTERZ game, praised its 3D graphics and physics but criticised rough controls, simple dialogue and limited character interaction. OpenAI has not said when GPT-Ada will be generally available or what it will cost.",
+            "ko": "오픈AI는 인간 제작진과 GPT-Ada가 함께 만든 약 2분 분량의 애니메이션과 게임 프리뷰를 공개했습니다. 악시오스는 CRITTERZ 게임을 해본 뒤 3D 그래픽과 물리 효과는 호평했지만 매끄럽지 않은 조작, 단순한 대사, 부족한 상호작용을 지적했습니다. 오픈AI는 GPT-Ada의 일반 공개 시점과 이용 비용을 아직 밝히지 않았습니다.",
+            "ja": "同社は、人間の制作陣とGPT-Adaが作った約2分のアニメーションと、ゲームのプレビューを公開しました。AxiosはゲームCRITTERZを試し、3Dグラフィックと物理表現を評価する一方、操作の粗さ、単純なセリフ、交流の乏しさを指摘しました。一般公開の時期と利用料金は明らかにされていません。",
+            "es": "La empresa publicó una animación de unos 2 minutos creada por personas y GPT-Ada, junto con adelantos de juegos. Axios, tras probar el juego CRITTERZ, elogió los gráficos 3D y la física, pero criticó los controles toscos, los diálogos simples y la poca interacción. OpenAI no ha dicho cuándo estará disponible GPT-Ada para el público ni cuánto costará."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Do not plan a purchase or subscription around GPT-Ada yet. Early access goes to select companies and research organizations.",
+            "ko": "아직은 GPT-Ada를 기준으로 구매나 구독을 계획하지 않는 것이 좋습니다. 조기 이용 권한은 일부 기업과 연구기관에 제공됩니다.",
+            "ja": "現時点ではGPT-Adaを前提に購入や契約を計画しない方がよいでしょう。早期アクセスは一部の企業と研究機関が対象です。",
+            "es": "Todavía no conviene planear una compra o suscripción pensando en GPT-Ada. El acceso anticipado es para empresas y organizaciones de investigación seleccionadas."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218848"
         }
       ],
       "communityPulse": {
@@ -206,7 +274,8 @@
       "sourcesTracked": [
         "Hacker News",
         "Hugging Face Blog",
-        "Latent Space"
+        "Latent Space",
+        "AI타임스"
       ],
       "readingTimeMin": 4
     },
