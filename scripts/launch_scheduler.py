@@ -33,6 +33,8 @@ TRACKER_PATH = PROMO_DIR / "submission-tracker.json"
 LAST_CHECK_PATH = PROMO_DIR / "last-daily-check.json"
 LAST_RADAR_PATH = PROMO_DIR / "last-radar-check.json"
 RADAR_SEEN_PATH = PROMO_DIR / "radar-seen.json"
+# Labs open a repo weeks after creating it, so this is looser than the 14-day update window.
+HF_NEW_REPO_DAYS = 60
 # Models we looked at and chose not to rank; `sync-ai-data.mjs` reads the same file.
 RADAR_IGNORE_PATH = SCRIPTS_DIR / "radar-ignore.json"
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
@@ -439,6 +441,12 @@ def scan_big6_frontier_radar(window_days: int = 14) -> dict[str, Any]:
                         continue
                 except Exception:
                     continue
+                try:
+                    created_dt = dt.datetime.fromisoformat(str(m.get("createdAt") or "").replace("Z", "+00:00"))
+                    if created_dt < now_utc - dt.timedelta(days=HF_NEW_REPO_DAYS):
+                        continue  # an old model that was only edited
+                except ValueError:
+                    pass
                 downloads = int(m.get("downloads") or 0)
                 likes = int(m.get("likes") or 0)
                 tag = str(m.get("pipeline_tag") or "")
@@ -533,8 +541,12 @@ def run_radar_check(notify: bool = False) -> dict[str, Any]:
     seen_ids = set(seen_data.get("seenIds") or [])
     fresh_models = [item for item in radar["combined"] if item["id"] not in seen_ids]
 
+    # A waiting PR is not a new model: it gets its own title, once a day.
+    today = radar["checkedAt"][:10]
+    pr_due = bool(radar_prs) and seen_data.get("prNotifiedOn") != today
+
     notified = False
-    if notify and (fresh_models or radar_prs):
+    if notify and (fresh_models or pr_due):
         parts: list[str] = []
         if fresh_models:
             names = ", ".join(m["name"] for m in fresh_models[:3])
@@ -542,10 +554,14 @@ def run_radar_check(notify: bool = False) -> dict[str, Any]:
         if radar_prs:
             parts.append(f"대기 PR {len(radar_prs)}건")
         parts.append("Creator Studio(127.0.0.1:43123)에서 확인하세요.")
-        notified = send_windows_toast("🚨 AISpecLab 빅6 AI 신모델 감지", " | ".join(parts))
-        if notified and fresh_models:
+        title = "🚨 AISpecLab 빅6 AI 신모델 감지" if fresh_models else f"AISpecLab 승인 대기 {len(radar_prs)}건"
+        notified = send_windows_toast(title, " | ".join(parts))
+        if notified:
             seen_ids.update(m["id"] for m in fresh_models)
-            save_json(RADAR_SEEN_PATH, {"seenIds": sorted(seen_ids), "updatedAt": radar["checkedAt"]})
+            seen_data.update(seenIds=sorted(seen_ids), updatedAt=radar["checkedAt"])
+            if radar_prs:
+                seen_data["prNotifiedOn"] = today
+            save_json(RADAR_SEEN_PATH, seen_data)
 
     summary = {
         "checkedAt": radar["checkedAt"],
