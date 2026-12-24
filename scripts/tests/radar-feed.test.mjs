@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { reasonsToWait, withRadarFeed } from '../lib/radar-feed.mjs';
+import { readFileSync } from 'node:fs';
+import { reasonsToWait, withRadarFeed, withoutIgnored } from '../lib/radar-feed.mjs';
 
 const hf = (id, downloads = 1000) => ({ id, likes: 5, downloads, url: `https://huggingface.co/${id}` });
 const FEED = { hfTrendingLocal: [hf('google/gemma-x')], openRouterNewest: [{ id: 'openai/gpt-x', name: 'GPT X' }] };
@@ -46,4 +47,20 @@ test('models from accounts we do not follow wait for a person', () => {
 test('an empty or missing box waits for a person', () => {
   assert.equal(reasonsToWait(RANKINGS, { ...RANKINGS, trendingFromApis: { hfTrendingLocal: [], openRouterNewest: [] } }).length, 1);
   assert.equal(reasonsToWait(RANKINGS, { lastSynced: '2026-12-22', entries: RANKINGS.entries }).length, 1);
+});
+
+const IGNORED = JSON.parse(readFileSync(new URL('../radar-ignore.json', import.meta.url), 'utf8'));
+
+test('models we chose not to rank are left out of the list, new ones stay', () => {
+  const found = [{ id: 'openai/gpt-6.2-cyber' }, { id: 'google/Lyria-4:free' }, { id: 'openai/gpt-7' }];
+  assert.deepEqual(withoutIgnored(found, IGNORED).map((m) => m.id), ['openai/gpt-7']);
+});
+
+test('a sibling of an ignored model is still reported', () => {
+  assert.equal(withoutIgnored([{ id: 'google/gmr-v5' }, { id: 'openai/gpt-6.2' }], IGNORED).length, 2);
+});
+
+test('every ignored model says why', () => {
+  assert.ok(IGNORED.length > 0);
+  for (const m of IGNORED) assert.ok(m.id === m.id.toLowerCase() && m.id.includes('/') && m.why, JSON.stringify(m));
 });

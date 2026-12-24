@@ -33,6 +33,8 @@ TRACKER_PATH = PROMO_DIR / "submission-tracker.json"
 LAST_CHECK_PATH = PROMO_DIR / "last-daily-check.json"
 LAST_RADAR_PATH = PROMO_DIR / "last-radar-check.json"
 RADAR_SEEN_PATH = PROMO_DIR / "radar-seen.json"
+# Models we looked at and chose not to rank; `sync-ai-data.mjs` reads the same file.
+RADAR_IGNORE_PATH = SCRIPTS_DIR / "radar-ignore.json"
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
 if not PYTHON_EXE.exists():
     PYTHON_EXE = Path(sys.executable)
@@ -416,6 +418,8 @@ def scan_big6_frontier_radar(window_days: int = 14) -> dict[str, Any]:
         except Exception:
             pass
 
+    ignored = {m["id"] for m in load_json(RADAR_IGNORE_PATH, [])}
+
     untracked_hf: list[dict[str, Any]] = []
     seen_hf_fam: set[str] = set()
     for org in BIG6_HF_ORGS:
@@ -455,7 +459,7 @@ def scan_big6_frontier_radar(window_days: int = 14) -> dict[str, Any]:
                 if downloads < 300 and likes < 15:
                     continue
                 fam = normalize_model_family(mid)
-                if mid.lower() in known_hf_exact or fam in known_hf_families or fam in seen_hf_fam:
+                if mid.lower() in ignored or mid.lower() in known_hf_exact or fam in known_hf_families or fam in seen_hf_fam:
                     continue
                 seen_hf_fam.add(fam)
                 untracked_hf.append(
@@ -489,7 +493,7 @@ def scan_big6_frontier_radar(window_days: int = 14) -> dict[str, Any]:
             base_id = str(m.get("id") or "").lower().split(":")[0]
             if not base_id.startswith(BIG6_OR_PREFIXES):
                 continue
-            if base_id in known_or or base_id in seen_or:
+            if base_id in ignored or base_id in known_or or base_id in seen_or:
                 continue
             seen_or.add(base_id)
             untracked_or.append(

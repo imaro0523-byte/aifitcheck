@@ -1,0 +1,6 @@
+[
+  { "id": "openai/gpt-6.2-cyber", "why": "Only vetted security researchers can use it." },
+  { "id": "google/lyria-4", "why": "Makes music; the ranking has no music category." },
+  { "id": "google/embeddinggemma-biomed", "why": "A search component for medical text; no matching category." },
+  { "id": "google/gmr-v4", "why": "A research model for 3D faces; no matching category." }
+]
