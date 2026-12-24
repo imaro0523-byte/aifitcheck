@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   radar:
-    name: Detect Big-6 AI Lab releases & open safe PR
+    name: Detect Big-6 AI Lab releases & refresh the popularity box
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -31,6 +31,9 @@ jobs:
 
       - name: Install dependencies
         run: npm ci
+
+      - name: Test the merge rules
+        run: node --test scripts/tests/radar-feed.test.mjs
 
       - name: Scan Big-6 HF Orgs, OpenRouter & X breaking launches
         id: radar
@@ -53,7 +56,14 @@ jobs:
           '
           npx tsc --noEmit
 
+      # Must run before the PR step, which restores the old file.
+      - name: Check that only the popularity numbers changed
+        id: check
+        if: steps.radar.outputs.has_update == 'true'
+        run: node scripts/check-radar-change.mjs
+
       - name: Open Safe Pull Request (never pushes to main)
+        id: pr
         if: steps.radar.outputs.has_update == 'true'
         uses: peter-evans/create-pull-request@v6
         with:
@@ -62,6 +72,20 @@ jobs:
           delete-branch: true
           add-paths: |
             src/data/rankings.json
-          commit-message: 'chore(radar): Big-6 AI lab new release radar update'
+          # Cloudflare builds the merge below; building this branch too would double the monthly build count.
+          commit-message: '[CF-Pages-Skip] chore(radar): refresh popularity numbers'
           title: '🚨 chore(radar): Big-6 AI Lab New Release Radar'
           body-path: frontier-radar-report.md
+
+      # Anything beyond the popularity numbers stays open for a person.
+      - name: Merge the numbers
+        if: steps.pr.outputs.pull-request-number != '' && steps.check.outputs.safe == 'true'
+        run: |
+          for attempt in 1 2 3 4; do  # GitHub needs a moment to decide a new PR is mergeable
+            gh pr merge "$PR" --squash --delete-branch --subject "chore(radar): refresh popularity numbers (#$PR)" --body "" && exit 0
+            sleep 10
+          done
+          exit 1
+        env:
+          PR: ${{ steps.pr.outputs.pull-request-number }}
+          GH_TOKEN: ${{ github.token }}
