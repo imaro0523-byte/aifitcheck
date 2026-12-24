@@ -65,7 +65,8 @@ function getDynamicLeaders() {
     'OpenAI GPT-6.3 Astra';
   const bestLocal = localTop[0]?.name ?? 'Moonshot Kimi K3.1 Pro';
   const secondLocal = localTop[1]?.name ?? 'DeepSeek V4.1 Flash';
-  const singleGpuLocal = localTop[2]?.name ?? 'Alibaba Qwen4-35B-A3B / Qwen3.8-27B';
+  // By id, not by position: models ranked above it may need a server.
+  const singleGpuLocal = localTop.find((e) => e.id === 'local-chat-qwen4')?.name ?? 'Alibaba Qwen4-35B-A3B / Qwen3.8-27B';
   return { top1, top2, top3, openAiModel, bestLocal, secondLocal, singleGpuLocal, combinedTop };
 }
 
