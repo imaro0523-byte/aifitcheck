@@ -294,7 +294,8 @@ class StoryAutopilotTests(unittest.TestCase):
         live = {"activeTitles": set(), "bookedDatesKst": set(), "futureScheduled": [], "liveById": {}}
         with tempfile.TemporaryDirectory() as d:
             v = Path(d)
-            with mock.patch.multiple(
+            (v / "c.json").write_text(json.dumps({"telegramReview": False}), encoding="utf-8")
+            with mock.patch.object(sched.tg_mod, "say"), mock.patch.multiple(
                 sched, VIDEOS_DIR=v, HISTORY_PATH=v / "h.json", CONFIG_PATH=v / "c.json", LOG_PATH=v / "l.json",
                 LOCK_PATH=v / ".lock", fetch_live_channel_schedule=mock.Mock(return_value=live),
                 find_pending_rendered_shorts=mock.Mock(side_effect=found),
@@ -414,7 +415,7 @@ class AutopilotGuardTests(unittest.TestCase):
     def _run(self, held: int, cached: bool):
         with tempfile.TemporaryDirectory() as d:
             v = Path(d)
-            (v / "c.json").write_text(json.dumps({"storyShorts": False, "publishHoursKst": [0, 24]}), encoding="utf-8")
+            (v / "c.json").write_text(json.dumps({"storyShorts": False, "telegramReview": False, "publishHoursKst": [0, 24]}), encoding="utf-8")
             pending = [
                 {"path": v / f"s{i}-ko.mp4", "filename": f"s{i}-ko.mp4", "stem": f"s{i}-ko", "ageHours": 9.0,
                  "meta": {"title": "t", "description": "d", "comment": "c"}}
@@ -422,7 +423,7 @@ class AutopilotGuardTests(unittest.TestCase):
             ]
             fail = {"passed": False, "blockingReasons": ["bad"], "fromCache": cached}
             live = {"activeTitles": set(), "bookedDatesKst": set(), "futureScheduled": [], "liveById": {}}
-            with mock.patch.multiple(
+            with mock.patch.object(sched.tg_mod, "say"), mock.patch.multiple(
                 sched, VIDEOS_DIR=v, HISTORY_PATH=v / "h.json", CONFIG_PATH=v / "c.json", LOG_PATH=v / "l.json",
                 LOCK_PATH=v / ".lock", get_monthly_estimated_usd=mock.Mock(return_value=0.0),
                 fetch_live_channel_schedule=mock.Mock(return_value=live),

@@ -54,6 +54,7 @@
 | 사진 창고 (CC0, 공공, CC BY만) | `scripts/collect_story_photos.py`, `shorts-assets/photos/index.json` |
 | 화면과 소리 | `scripts/render_story_short.py` |
 | 자동 제작, 검수, 공개 | `scripts/auto_shorts_scheduler.py` (`storyShorts`, `publishHoursKst`) |
+| 텔레그램 검수(승인 전에는 공개하지 않음) | `scripts/telegram_review.py`, 설정 `telegramReview`, 작업 `AISpecLab-ShortsReview` |
 
 실제 사진이 없는 장면(깨진 폰 등)만 AI 이미지로 채우고 화면에 "연출 이미지"라고 적는다. 실제 인물이나 사건은 AI로 만들지 않는다.
 사진 창고에 새로 받은 사진은 눈으로 보고, 엉뚱한 것은 index.json에 `"skip": true`를 넣는다.

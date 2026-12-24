@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 """
-AISpecLab — Auto-Pilot Fallback Shorts Scheduler (Review-First, Auto-Schedule After Grace Window)
+AISpecLab — Auto-Pilot Shorts Scheduler
+
+With `telegramReview` on (the default) every video that passes the automatic review is sent to the owner on
+Telegram (`telegram_review.py`), and only approved videos are uploaded. The steps below describe the older
+unattended modes, which apply when it is off.
 
 Workflow:
   1. Checks live `@AISpecLab` YouTube channel to see currently scheduled future dates
@@ -43,6 +47,7 @@ LOG_PATH = VIDEOS_DIR / "autopilot-log.json"
 STORIES_DIR = ROOT / "shorts-scripts" / "stories"
 LOCK_PATH = VIDEOS_DIR / ".autopilot.lock"
 AUTH_ALERT_STAMP_PATH = VIDEOS_DIR / ".auth-alert-last.txt"
+CRASH_ALERT_STAMP_PATH = VIDEOS_DIR / ".crash-alert-last.txt"
 USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
@@ -53,6 +58,7 @@ if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
 import shorts_self_qa as qa_mod  # noqa: E402
+import telegram_review as tg_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -60,6 +66,8 @@ KST = dt.timezone(dt.timedelta(hours=9))
 MAX_HELD_BEFORE_PAUSE = 2
 # Voice quota is 100 requests a day and a story needs about 5.
 MAX_STORIES_PER_DAY = 3
+# Turning down a video brings the next one, so keep a picky day from filling the chat.
+MAX_REVIEWS_PER_DAY = 5
 SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
 
 DEFAULT_CONFIG: dict = {
@@ -71,6 +79,7 @@ DEFAULT_CONFIG: dict = {
     "maxScheduledAhead": 4,
     "autoRenderWhenLow": True,
     "storyShorts": True,
+    "telegramReview": True,
     "publishHoursKst": [12, 22],
     "motionTier": "hybrid",
     "monthlyBudgetCapUsd": 8.5,
@@ -419,11 +428,16 @@ def find_next_unrendered_script(lang: str, history: list[dict]) -> dict | None:
     return None
 
 
+def is_locked() -> bool:
+    try:
+        return time.time() - LOCK_PATH.stat().st_mtime < 25 * 60  # an older lock was left by a killed run
+    except OSError:
+        return False
+
+
 def acquire_lock() -> bool:
-    if LOCK_PATH.exists():
-        # Clear stale lock older than 25 minutes
-        if time.time() - LOCK_PATH.stat().st_mtime < 25 * 60:
-            return False
+    if is_locked():
+        return False
     LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
     return True
 
@@ -458,14 +472,19 @@ def notify_windows_toast(title: str, message: str) -> None:
         pass
 
 
-def notify_windows_auth_error(message: str) -> None:
-    """Send a throttled native Windows Toast notification (max 1 per 12h) when YouTube OAuth expires."""
+def notify_owner(title: str, message: str) -> None:
+    """Tell the owner on this PC and on Telegram."""
+    notify_windows_toast(title, message)
+    tg_mod.say(f"{title}\n{message}")
+
+
+def alert_owner(stamp: Path, title: str, message: str) -> None:
+    """Report a fault at most once per 12 hours, because the same one comes back every hour."""
     try:
-        if AUTH_ALERT_STAMP_PATH.exists():
-            if time.time() - AUTH_ALERT_STAMP_PATH.stat().st_mtime < 12 * 3600:
-                return
-        AUTH_ALERT_STAMP_PATH.write_text(dt.datetime.now(KST).isoformat(), encoding="utf-8")
-        notify_windows_toast("AISpecLab Auto-Shorts 인증 만료", message)
+        if stamp.exists() and time.time() - stamp.stat().st_mtime < 12 * 3600:
+            return
+        stamp.write_text(dt.datetime.now(KST).isoformat(), encoding="utf-8")
+        notify_owner(title, message)
     except Exception:
         pass
 
@@ -475,7 +494,9 @@ def run_autopilot(
     force_now: bool = False,
     schedule_only: bool = False,
     ignore_enabled: bool = False,
+    only: str | None = None,
 ) -> dict:
+    """One pass. `only` names a video the owner has just approved: nothing else is made, asked about or published."""
     cfg = load_config()
     now_kst_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
     report: dict = {
@@ -520,7 +541,9 @@ def run_autopilot(
                 save_config(cfg)
                 append_autopilot_log(report)
                 if is_expired:
-                    notify_windows_auth_error(
+                    alert_owner(
+                        AUTH_ALERT_STAMP_PATH,
+                        "⚠️ AISpecLab 유튜브 인증 만료",
                         "YouTube 토큰이 만료되어 쇼츠 자동 예약이 중단되었습니다. Google Cloud에서 앱 게시 후 재인증하세요."
                     )
             return report
@@ -535,28 +558,55 @@ def run_autopilot(
         grace_hours = float(cfg.get("graceHours", 0.0 if immediate_mode else 6.0))
         daily_slot = str(cfg.get("dailySlotKst", "18:00"))
         lang = str(cfg.get("lang", "both"))
+        review = bool(cfg.get("telegramReview", True))
         max_per_day = int(cfg.get("maxAutoUploadsPerDay", 2))
         min_spacing_h = float(cfg.get("minHoursBetweenPublishes", 5.0))
 
         uploads_today = count_uploads_today_kst(history)
         hours_since_last = hours_since_last_upload(history)
         scheduled_ahead = len(booked_dates)
-        pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
+
+        def _load_pending() -> list[dict]:
+            found = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
+            if only:
+                found = [p for p in found if p["filename"] == only]
+            if review:
+                for p in found:
+                    p["review"] = tg_mod.review_of(p["path"])
+                found = [p for p in found if p["review"] is None or p["review"]["status"] in tg_mod.OPEN]
+            return found
+
+        def _is_approved(item: dict) -> bool:
+            return bool(item.get("review")) and item["review"]["status"] == "approved"
+
+        pending = _load_pending()
+        scheduled_this_run = 0
+        still_waiting_count = 0
+        held_by_qa = 0
+
+        def _was_heard(qa_res: dict) -> bool:
+            """False when the listening service was down, which says nothing about the video."""
+            return qa_res.get("gates", {}).get("audioListeningAi", {}).get("ran", True)
+
+        def _self_qa(mp4_path: Path, filename: str) -> tuple[dict, str]:
+            """Run the automatic review. The second value says why the video is held, empty when it passed."""
+            nonlocal held_by_qa
+            qa_res = qa_mod.run_self_qa(mp4_path, force=False)
+            if qa_res.get("passed"):
+                return qa_res, ""
+            held_by_qa += 1
+            reasons = "; ".join(qa_res.get("blockingReasons") or ["품질/발음 기준 미달"])
+            if not dry_run and not qa_res.get("fromCache") and _was_heard(qa_res):
+                notify_owner("⚠️ AISpecLab 쇼츠 자동 검수 보류", f"{filename}: {reasons[:170]}")
+            return qa_res, f"자체검수 보류({filename}): {reasons}"
 
         def _publish_candidate(mp4_path: Path, filename: str, stem: str, meta: dict) -> tuple[bool, str]:
-            nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history, held_by_qa
+            nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history
             qa_note = ""
             if auto_qa:
-                qa_res = qa_mod.run_self_qa(mp4_path, force=False)
-                if not qa_res.get("passed"):
-                    held_by_qa += 1
-                    reasons = "; ".join(qa_res.get("blockingReasons") or ["품질/발음 기준 미달"])
-                    if not dry_run and not qa_res.get("fromCache"):
-                        notify_windows_toast(
-                            "⚠️ AISpecLab 쇼츠 자체검수 보류",
-                            f"{filename}: {reasons[:170]}",
-                        )
-                    return False, f"자체검수 보류({filename}): {reasons}"
+                qa_res, held = _self_qa(mp4_path, filename)
+                if held:
+                    return False, held
                 qa_note = f" [자체검수 통과: 발음 {qa_res.get('pronunciationScore', 0)}점 · 유창성 {qa_res.get('fluencyScore', 0)}점]"
 
             tags = yt_mod.extract_tags(meta["title"], meta["description"])
@@ -582,10 +632,7 @@ def run_autopilot(
                 uploads_today += 1
                 hours_since_last = 0.0
                 history = load_history()
-                notify_windows_toast(
-                    "✅ AISpecLab 쇼츠 자체검수 → 즉시 공개 완료",
-                    f"{meta['title'][:90]}{qa_note}",
-                )
+                notify_owner("🎉 AISpecLab 쇼츠 공개 완료", f"{meta['title'][:90]}\n{res.get('watchUrl', '')}")
                 return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}"
 
             dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
@@ -622,48 +669,80 @@ def run_autopilot(
             )
             return True, f"자동 예약 완료: {filename} -> {dkey} {daily_slot} KST (ID={res['videoId']}){qa_note}"
 
-        # 0. Every slot belongs to a fresh story; the older queue is the fallback when none can be made.
         window_open = force_now or in_publish_window(cfg)
         slot_open = immediate_mode and (
             force_now or (window_open and uploads_today < max_per_day and hours_since_last >= min_spacing_h)
         )
-        if cfg.get("storyShorts", True) and slot_open and not dry_run and not story_ready(pending):
+
+        def _refresh_with_story(candidates: list[dict]) -> bool:
+            """Make a story unless one is ready among the candidates. True when the queue has a new video."""
+            if not cfg.get("storyShorts", True) or story_ready(candidates):
+                return False
             made, note = make_story(history)
             print(f"[autopilot] {note}")
-            if made:
-                pending = find_pending_rendered_shorts(lang, history, ch_state["activeTitles"])
-            else:
+            if not made:
                 report["waiting"].append(note)
+            return made
+
+        # 0. Every slot belongs to a fresh story; the older queue is the fallback when none can be made.
+        if review:
+            # One video per slot left today is out for review. A reply that never comes frees its slot after a day.
+            out = [p for p in pending if p["review"] and (_is_approved(p) or tg_mod.is_fresh(p["review"]))]
+            wanted = window_open and not only and uploads_today + len(out) < max_per_day
+            if wanted and dry_run:
+                report["actions"] += [f"[DRY-RUN] 텔레그램 검수 요청 예정: {p['filename']}" for p in pending if not p["review"]][:1]
+            elif wanted and tg_mod.asked_today() >= MAX_REVIEWS_PER_DAY:
+                report["waiting"].append(f"오늘 텔레그램 검수 요청 {MAX_REVIEWS_PER_DAY}편을 모두 보냈습니다.")
+            elif wanted:
+                if _refresh_with_story([p for p in pending if not p["review"]]):
+                    pending = _load_pending()
+                for item in [p for p in pending if not p["review"]]:
+                    qa_res, held = _self_qa(item["path"], item["filename"])
+                    if held:
+                        report["waiting"].append(held)
+                        if _was_heard(qa_res):
+                            continue
+                        break
+                    try:
+                        item["review"] = tg_mod.request_review(item["path"], item["meta"], qa_res)
+                        report["actions"].append(f"텔레그램 검수 요청: {item['filename']}")
+                    except tg_mod.TelegramError as exc:
+                        report["waiting"].append(f"{item['filename']}: 텔레그램 전송 실패, 다음 실행 때 다시 보냄 ({exc})")
+                    break
+            asked = [p for p in pending if p["review"] and not _is_approved(p)]
+            report["waiting"] += [f"{p['filename']}: 텔레그램 승인 대기" for p in asked]
+            pending = [p for p in pending if _is_approved(p)]
+        elif slot_open and not dry_run and _refresh_with_story(pending):
+            pending = _load_pending()
 
         # 1. Process any pending rendered Shorts (with 5-Gate Self-QA -> Immediate Public or Scheduled)
-        scheduled_this_run = 0
-        still_waiting_count = 0
-        held_by_qa = 0
         for item in pending:
+            # "Publish now" on Telegram skips the daily limit, hours and spacing for that one video.
+            right_now = force_now or (_is_approved(item) and bool(item["review"].get("now")))
             if not immediate_mode and scheduled_ahead >= max_ahead:
                 report["waiting"].append(
                     f"{item['filename']}: 이미 {scheduled_ahead}일치 선예약 확보됨(상한 {max_ahead}일)"
                 )
                 still_waiting_count += 1
                 continue
-            if not force_now and uploads_today >= max_per_day:
+            if not right_now and uploads_today >= max_per_day:
                 report["waiting"].append(
                     f"{item['filename']}: 오늘 자동 공개 한도({max_per_day}편) 도달 — 내일 자동 진행"
                 )
                 still_waiting_count += 1
                 continue
-            if immediate_mode and not window_open:
+            if immediate_mode and not right_now and not window_open:
                 report["waiting"].append(f"{item['filename']}: 한국 낮·저녁 시간에 공개하려고 대기")
                 still_waiting_count += 1
                 continue
-            if immediate_mode and not force_now and hours_since_last < min_spacing_h:
+            if immediate_mode and not right_now and hours_since_last < min_spacing_h:
                 rem = round(min_spacing_h - hours_since_last, 1)
                 report["waiting"].append(
                     f"{item['filename']}: 쇼츠 간격 보호 대기 ({rem}시간 후 자체검수·즉시공개)"
                 )
                 still_waiting_count += 1
                 continue
-            if not immediate_mode and not force_now and item["ageHours"] < grace_hours:
+            if not immediate_mode and not right_now and item["ageHours"] < grace_hours:
                 rem = round(grace_hours - item["ageHours"], 1)
                 report["waiting"].append(
                     f"{item['filename']}: 검수 유예 대기 중 ({rem}시간 후 자동 예약 예정)"
@@ -688,7 +767,7 @@ def run_autopilot(
             and scheduled_ahead < max_ahead
         )
         # Paid renders in the older format only when stories are off: the median video in that format got 7 views.
-        if not schedule_only and not cfg.get("storyShorts", True) and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
+        if not schedule_only and not only and not cfg.get("storyShorts", True) and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
             est_usd = get_monthly_estimated_usd()
             hard_stop = float(cfg.get("hardStopUsd", 9.6))
             soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
@@ -739,7 +818,7 @@ def run_autopilot(
                         )
                         if rproc.returncode == 0:
                             rendered_mp4 = VIDEOS_DIR / f"{sid}.mp4"
-                            if immediate_mode and rendered_mp4.exists():
+                            if immediate_mode and not review and rendered_mp4.exists():
                                 meta = yt_mod.parse_upload_sidecar(rendered_mp4)
                                 ok, msg = _publish_candidate(rendered_mp4, rendered_mp4.name, sid, meta)
                                 if ok:
@@ -769,7 +848,7 @@ def run_autopilot(
         else:
             report["summary"] = f"정상 대기 중 (선예약 {scheduled_ahead}/{max_ahead}일 확보)"
 
-        if not dry_run:
+        if not dry_run and not only:
             cfg["lastRunAt"] = now_kst_str
             cfg["lastSummary"] = report["summary"]
             cfg["authError"] = False
@@ -805,4 +884,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:
         print(f"[ERROR] {exc}", file=sys.stderr)
+        alert_owner(CRASH_ALERT_STAMP_PATH, "⚠️ AISpecLab 쇼츠 자동 작업 중단", f"{type(exc).__name__}: {str(exc)[:200]}")
         sys.exit(1)
