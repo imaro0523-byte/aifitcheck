@@ -38,6 +38,12 @@ export function withRadarFeed(rankings, feed) {
   return { changed: true, rankings: { ...rankings, trendingFromApis: feed } };
 }
 
+/** Drops the models listed in `scripts/radar-ignore.json`, which we looked at and chose not to rank. */
+export function withoutIgnored(models, ignored) {
+  const ids = new Set(ignored.map((m) => m.id));
+  return models.filter((m) => !ids.has(String(m.id).toLowerCase().split(':')[0]));
+}
+
 /** Why a radar change has to wait for a person. An empty list means it may merge by itself. */
 export function reasonsToWait(before, after) {
   const { trendingFromApis: _old, ...restBefore } = before;

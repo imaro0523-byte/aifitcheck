@@ -23,7 +23,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, withRadarFeed } from './lib/radar-feed.mjs';
+import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, withRadarFeed, withoutIgnored } from './lib/radar-feed.mjs';
 
 /* ==========================================================================
    Config
@@ -35,6 +35,7 @@ const CLOUD_AI_PATH = path.join(ROOT, 'src', 'data', 'cloud-ai.json');
 const RANKINGS_PATH = path.join(ROOT, 'src', 'data', 'rankings.json');
 const HARDWARE_ROI_PATH = path.join(ROOT, 'src', 'data', 'hardware-roi.json');
 const TRENDS_PATH = path.join(ROOT, 'src', 'data', 'trends.json');
+const RADAR_IGNORE_PATH = path.join(ROOT, 'scripts', 'radar-ignore.json');
 const REPORT_PATH = path.join(ROOT, 'sync-report.md');
 const RADAR_REPORT_PATH = path.join(ROOT, 'frontier-radar-report.md');
 
@@ -855,7 +856,10 @@ async function runRadarOnly() {
     queryBig6XHeadlines(),
   ]);
 
-  const untrackedOpenRouter = (openRouter.newFrontier || []).filter(
+  // Only the "not in our list" report skips these; the popularity box below still counts them.
+  const ignored = JSON.parse(await readFile(RADAR_IGNORE_PATH, 'utf8'));
+  const untrackedHf = withoutIgnored(big6Hf.untracked, ignored);
+  const untrackedOpenRouter = withoutIgnored(openRouter.newFrontier || [], ignored).filter(
     (m) => !knownOrIds.has(String(m.id).toLowerCase().split(':')[0]),
   );
 
@@ -893,9 +897,9 @@ async function runRadarOnly() {
     return;
   }
 
-  const hasActionableNews = rankingsChanged || big6Hf.untracked.length > 0 || untrackedOpenRouter.length > 0;
+  const hasActionableNews = rankingsChanged || untrackedHf.length > 0 || untrackedOpenRouter.length > 0;
   log(
-    `Radar result: big6HfUntracked=${big6Hf.untracked.length}, untrackedOpenRouter=${untrackedOpenRouter.length}, xHeadlines=${xHeadlines.length}, rankingsChanged=${rankingsChanged}`,
+    `Radar result: big6HfUntracked=${untrackedHf.length}, untrackedOpenRouter=${untrackedOpenRouter.length}, xHeadlines=${xHeadlines.length}, rankingsChanged=${rankingsChanged}`,
   );
 
   const L = [];
@@ -904,11 +908,11 @@ async function runRadarOnly() {
   L.push('> Automated every 6 hours by `scripts/sync-ai-data.mjs --radar-only` (Anthropic · OpenAI · Google · DeepSeek · Alibaba Qwen · Meta · Moonshot · Mistral).');
   L.push('> This updates only the popularity box on `/rankings/` and merges by itself when nothing else changed. Adding the models below to the ranking is still a separate, manual job.');
   L.push('');
-  L.push(`## 🤗 Untracked Big-6 Hugging Face Org Releases (${big6Hf.untracked.length})`);
+  L.push(`## 🤗 Untracked Big-6 Hugging Face Org Releases (${untrackedHf.length})`);
   L.push('');
-  if (big6Hf.untracked.length === 0) L.push('All recent Big-6 HF org flagship models are already tracked in catalog 🎉');
+  if (untrackedHf.length === 0) L.push('All recent Big-6 HF org flagship models are already tracked in catalog 🎉');
   else {
-    for (const m of big6Hf.untracked) {
+    for (const m of untrackedHf) {
       L.push(`- **[${mdEscape(m.id)}](https://huggingface.co/${m.id})** (\`${m.org}\`, updated ${m.lastModified}) — ⬇️ ${m.downloads.toLocaleString('en-US')} · ❤️ ${m.likes}`);
     }
   }
