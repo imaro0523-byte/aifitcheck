@@ -23,6 +23,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, withRadarFeed } from './lib/radar-feed.mjs';
 
 /* ==========================================================================
    Config
@@ -50,33 +51,6 @@ const NEW_MODEL_WINDOW_DAYS = 14;
 const USER_AGENT = 'AISpecLab-DataSync/1.0 (+weekly link verification bot)';
 
 const LOCALES = ['en', 'ko', 'ja', 'es'];
-const BIG6_HF_ORGS = [
-  'meta-models',
-  'meta-llama',
-  'deepseek-ai',
-  'Qwen',
-  'google',
-  'moonshotai',
-  'mistralai',
-];
-const FRONTIER_PROVIDERS = [
-  'openai',
-  'anthropic',
-  'google',
-  'meta',
-  'meta-models',
-  'meta-llama',
-  'mistralai',
-  'qwen',
-  'deepseek',
-  'moonshotai',
-  'z-ai',
-  'minimax',
-  'x-ai',
-  'microsoft',
-  'nvidia',
-  'amazon',
-];
 
 const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
@@ -856,7 +830,7 @@ async function syncHardwareRoiCatalog() {
 async function runRadarOnly() {
   log(`Starting Big-6 Frontier Lab Radar${DRY_RUN ? ' (dry run)' : ''} — ${TODAY}`);
   const models = (await fileExists(LOCAL_MODELS_PATH)) ? await readJson(LOCAL_MODELS_PATH) : [];
-  const rankings = (await fileExists(RANKINGS_PATH)) ? await readJson(RANKINGS_PATH) : null;
+  let rankings = (await fileExists(RANKINGS_PATH)) ? await readJson(RANKINGS_PATH) : null;
   if (!rankings) {
     log('rankings.json missing; aborting radar.');
     process.exitCode = 1;
@@ -908,13 +882,9 @@ async function runRadarOnly() {
       : rankings.trendingFromApis?.openRouterNewest || [],
   };
 
-  const rankingsChanged = JSON.stringify(rankings.trendingFromApis || {}) !== JSON.stringify(nextTrendingFeed);
-  if (rankingsChanged) {
-    rankings.trendingFromApis = nextTrendingFeed;
-    if (!rankings.lastSynced || TODAY > rankings.lastSynced) {
-      rankings.lastSynced = TODAY;
-    }
-  }
+  const next = withRadarFeed(rankings, nextTrendingFeed);
+  const rankingsChanged = next.changed;
+  rankings = next.rankings;
 
   const validationErrors = rankingsChanged ? validateRankingsCatalog(rankings) : [];
   if (validationErrors.length > 0) {
@@ -932,7 +902,7 @@ async function runRadarOnly() {
   L.push(`# 🚨 Big-6 AI Lab Real-Time Release Radar — ${TODAY}`);
   L.push('');
   L.push('> Automated every 6 hours by `scripts/sync-ai-data.mjs --radar-only` (Anthropic · OpenAI · Google · DeepSeek · Alibaba Qwen · Meta · Moonshot · Mistral).');
-  L.push('> Review and merge to update `/rankings/` live launch radar — nothing is ever auto-pushed to `main`.');
+  L.push('> This updates only the popularity box on `/rankings/` and merges by itself when nothing else changed. Adding the models below to the ranking is still a separate, manual job.');
   L.push('');
   L.push(`## 🤗 Untracked Big-6 Hugging Face Org Releases (${big6Hf.untracked.length})`);
   L.push('');
