@@ -15,10 +15,10 @@ export const PHOTO_TOPICS = {
   'usb-cable': 'cables and adapters', 'raspberry-pi': 'Raspberry Pi board', 'nvidia-hq': 'NVIDIA booth or event hall', 'jensen-huang': 'Jensen Huang', 'sam-altman': 'Sam Altman',
   'dario-amodei': 'Dario Amodei', 'apple-store': 'Apple Store', 'google-office': 'Google office',
   dollar: 'US dollar notes', 'power-meter': 'electricity meter', wafer: 'silicon wafer', 'chip-factory': 'chip factory',
-  'old-pc': 'old retro desktop PC', 'gaming-laptop': 'gaming laptop', 'server-gpu': 'datacentre GPU accelerator card',
+  'old-pc': 'old retro desktop PC', 'gaming-laptop': 'gaming laptop', 'server-gpu': 'AI server rack',
   'hard-drive': 'hard disk drive', 'power-socket': 'power plug, wall socket or circuit breaker',
-  robot: 'humanoid robot or robotic arm', 'smart-glasses': 'smart glasses or XR headset', 'game-console': 'game console',
-  'cooling-fan': 'PC cooling fan or heatsink', soldering: 'soldering iron and circuit board repair',
+  'chip-die': 'bare processor chip close-up', robot: 'humanoid robot or robotic arm', 'smart-glasses': 'smart glasses', 'game-console': 'game console or handheld',
+  'cooling-fan': 'cooler or heatsink', soldering: 'soldering iron and circuit board repair',
   warehouse: 'warehouse pallets and electronics boxes', headset: 'headphones or gaming headset',
 };
 

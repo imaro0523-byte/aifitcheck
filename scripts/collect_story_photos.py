@@ -63,6 +63,7 @@ TOPICS = {
     "power-socket": ["cat:Power strips", "cat:Circuit breakers", "AC wall electrical outlet plug"],
     "robot": ["cat:Humanoid robots", "cat:Robot arms", "cat:Industrial robots"],
     "smart-glasses": ["cat:Smartglasses", "cat:Google Glass", "cat:Apple Vision Pro", "cat:Virtual reality headsets"],
+    "chip-die": ["cat:Integrated circuit dies"],
     "game-console": ["cat:PlayStation 5", "cat:Nintendo Switch", "cat:Xbox Series X", "cat:Handheld game consoles"],
     "cooling-fan": ["cat:Computer cooling fans", "cat:Computer cooling", "cat:Watercooling (computer)"],
     "soldering": ["cat:Soldering irons", "cat:Electronics repair", "cat:Soldering"],
