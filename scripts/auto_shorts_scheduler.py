@@ -87,6 +87,13 @@ DEFAULT_CONFIG: dict = {
     "maxAutoUploadsPerDay": 2,
     "minHoursBetweenPublishes": 5.0,
     "lang": "both",
+    "instagramReelsEnabled": False,
+    "threadsEnabled": False,
+    "socialKoreanOnly": True,
+    "threadsIncludeYoutubeLink": True,
+    "instagramShareToFeed": True,
+    "instagramAiDisclosure": "auto",
+    "threadsAiDisclosure": "auto",
     "lastRunAt": "",
     "lastSummary": "",
 }
@@ -489,6 +496,42 @@ def alert_owner(stamp: Path, title: str, message: str) -> None:
         pass
 
 
+def _crosspost_after_youtube(
+    cfg: dict,
+    mp4_path: Path,
+    meta: dict,
+    yt_res: dict,
+    video_lang: str,
+) -> str:
+    """Trigger optional Instagram Reels & Threads posting after YouTube is public. Never raises."""
+    if not cfg.get("instagramReelsEnabled", False) and not cfg.get("threadsEnabled", False):
+        return ""
+    try:
+        import post_social_video as social_mod
+
+        social_res = social_mod.crosspost_after_youtube(
+            mp4_path,
+            meta,
+            youtube_result=yt_res,
+            video_lang=video_lang,
+            cfg=cfg,
+            notify=notify_owner,
+        )
+        parts = [
+            f"{name}={info.get('status', 'unknown')}"
+            for name, info in (social_res.get("platforms") or {}).items()
+            if info.get("status") not in ("disabled", None)
+        ]
+        return f" [SNS: {', '.join(parts)}]" if parts else ""
+    except Exception as exc:  # noqa: BLE001 - never block, repeat, or undo YouTube
+        print(f"[autopilot] SNS crosspost error (YouTube already public): {type(exc).__name__}")
+        notify_owner(
+            "⚠️ AISpecLab SNS 자동 게시 오류",
+            f"유튜브 공개는 완료되었습니다.\n파일: {mp4_path.name}\n오류: {type(exc).__name__}",
+        )
+        return " [SNS: error]"
+
+
 def run_autopilot(
     dry_run: bool = False,
     force_now: bool = False,
@@ -633,7 +676,8 @@ def run_autopilot(
                 hours_since_last = 0.0
                 history = load_history()
                 notify_owner("🎉 AISpecLab 쇼츠 공개 완료", f"{meta['title'][:90]}\n{res.get('watchUrl', '')}")
-                return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}"
+                social_note = _crosspost_after_youtube(cfg, mp4_path, meta, res, video_lang)
+                return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}{social_note}"
 
             dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
             slot_utc = yt_mod.parse_schedule_to_utc_iso(slot_kst_iso)

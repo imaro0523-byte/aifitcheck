@@ -715,6 +715,268 @@ def _build_history_entry(
     }
 
 
+# ------------------------------------------------------------------ Instagram Reels publisher
+def _ig_host(creds: dict[str, Any]) -> str:
+    return INSTAGRAM_GRAPH_HOST if str(creds.get("apiMode") or "unified").lower() == "instagram_login" else FACEBOOK_GRAPH_HOST
+
+
+def fetch_recent_instagram_media(creds: dict[str, Any], limit: int = 25) -> list[dict[str, Any]]:
+    token = creds["accessToken"]
+    user_id = creds["userId"]
+    ver = str(creds.get("apiVersion") or DEFAULT_IG_API_VERSION)
+    host = _ig_host(creds)
+    qs = urllib.parse.urlencode({"fields": "id,caption,permalink,timestamp", "limit": str(limit)})
+    data = http_json(
+        f"{host}/{ver}/{user_id}/media?{qs}",
+        method="GET",
+        headers={"Authorization": f"Bearer {token}"},
+        secrets=(token,),
+    )
+    items = data.get("data")
+    return items if isinstance(items, list) else []
+
+
+def _find_matching_instagram_media(recent: list[dict[str, Any]], caption: str) -> dict[str, Any] | None:
+    for item in recent:
+        if isinstance(item, dict) and _text_matches(caption, str(item.get("caption") or "")):
+            return item
+    return None
+
+
+def _poll_instagram_container(
+    container_id: str,
+    creds: dict[str, Any],
+    *,
+    poll_interval_sec: float = IG_POLL_INTERVAL_SEC,
+    poll_timeout_sec: float = IG_POLL_TIMEOUT_SEC,
+) -> str:
+    token = creds["accessToken"]
+    ver = str(creds.get("apiVersion") or DEFAULT_IG_API_VERSION)
+    host = _ig_host(creds)
+    deadline = time.monotonic() + max(1.0, poll_timeout_sec)
+    while True:
+        qs = urllib.parse.urlencode({"fields": "status_code,status"})
+        res = http_json(
+            f"{host}/{ver}/{container_id}?{qs}",
+            method="GET",
+            headers={"Authorization": f"Bearer {token}"},
+            secrets=(token,),
+        )
+        code = str(res.get("status_code") or "").upper()
+        if code in ("FINISHED", "PUBLISHED"):
+            return code
+        if code in ("ERROR", "EXPIRED"):
+            detail = str(res.get("status") or code)
+            raise ContainerError(f"Instagram container {code}: {detail}")
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise ContainerTimeoutError(f"Instagram container timed out while {code or 'IN_PROGRESS'}")
+        time.sleep(min(poll_interval_sec, remaining))
+
+
+def _fetch_instagram_permalink(media_id: str, creds: dict[str, Any]) -> str:
+    token = creds["accessToken"]
+    ver = str(creds.get("apiVersion") or DEFAULT_IG_API_VERSION)
+    host = _ig_host(creds)
+    try:
+        qs = urllib.parse.urlencode({"fields": "id,permalink,shortcode,timestamp"})
+        res = http_json(
+            f"{host}/{ver}/{media_id}?{qs}",
+            method="GET",
+            headers={"Authorization": f"Bearer {token}"},
+            secrets=(token,),
+        )
+        return str(res.get("permalink") or "").strip()
+    except (SocialError, OSError):
+        return ""
+
+
+def publish_instagram_reel(
+    mp4_path: Path,
+    caption_payload: dict[str, Any],
+    creds: dict[str, Any],
+    *,
+    share_to_feed: bool = True,
+    video_url: str = "",
+    youtube_video_id: str = "",
+    history_path: Path | None = None,
+    secrets_path: Path | None = None,
+    notify: Callable[[str, str], None] | None = None,
+    now: float | None = None,
+    poll_interval_sec: float = IG_POLL_INTERVAL_SEC,
+    poll_timeout_sec: float = IG_POLL_TIMEOUT_SEC,
+) -> dict[str, Any]:
+    """Upload and publish one local MP4 as an Instagram Reel (Unified Login resumable upload)."""
+    filename = mp4_path.name
+    existing = find_in_history(filename, "instagram", history_path=history_path)
+    if existing:
+        return {"platform": "instagram", "status": "already_published", "source": "history", **existing}
+
+    caption = str(caption_payload.get("caption") or "").strip()
+    if len(caption) > cap_mod.INSTAGRAM_MAX_CHARS:
+        raise SocialError(f"Instagram caption exceeds {cap_mod.INSTAGRAM_MAX_CHARS} characters")
+    if len(cap_mod.HASHTAG_RE.findall(caption)) > cap_mod.INSTAGRAM_MAX_HASHTAGS:
+        raise SocialError(f"Instagram caption exceeds {cap_mod.INSTAGRAM_MAX_HASHTAGS} hashtags")
+    if len(re.findall(r"(?<!\w)@[A-Za-z0-9._]+", caption)) > cap_mod.INSTAGRAM_MAX_MENTIONS:
+        raise SocialError(f"Instagram caption exceeds {cap_mod.INSTAGRAM_MAX_MENTIONS} @ mentions")
+
+    api_mode = str(creds.get("apiMode") or "unified").lower()
+    if not video_url:
+        if api_mode == "instagram_login":
+            raise SocialError(
+                "Local MP4 resumable upload (rupload.facebook.com) requires Unified Login / Facebook Login for Business, "
+                "not legacy Instagram Login."
+            )
+        if not mp4_path.exists():
+            raise SocialError(f"MP4 file not found: {mp4_path.name}")
+        file_size = mp4_path.stat().st_size
+        if file_size <= 0:
+            raise SocialError(f"MP4 file is empty: {mp4_path.name}")
+        if file_size > IG_MAX_BYTES:
+            raise SocialError(f"MP4 file exceeds Instagram Reels 300 MB API limit ({file_size} bytes)")
+    else:
+        file_size = 0
+
+    creds, _ = ensure_fresh_token("instagram", creds, now=now, notify=notify, secrets_path=secrets_path)
+    token = creds["accessToken"]
+    user_id = creds["userId"]
+    ver = str(creds.get("apiVersion") or DEFAULT_IG_API_VERSION)
+    host = _ig_host(creds)
+
+    # Check live recent media before creating a container (prevents duplicates after crash).
+    recent = fetch_recent_instagram_media(creds, limit=25)
+    matched = _find_matching_instagram_media(recent, caption)
+    if matched:
+        entry = _build_history_entry(
+            mp4_path, "instagram", str(matched.get("id") or ""), str(matched.get("permalink") or ""),
+            caption, str(caption_payload.get("title") or ""), youtube_video_id, now=now,
+        )
+        record_social_history(entry, history_path=history_path)
+        return {"platform": "instagram", "status": "already_published", "source": "remote", **entry}
+
+    # Step 1: Create Reels container (resumable session for local MP4, or video_url if provided).
+    create_body: dict[str, Any] = {
+        "media_type": "REELS",
+        "caption": caption,
+        "share_to_feed": bool(share_to_feed),
+    }
+    if video_url:
+        create_body["video_url"] = video_url
+    else:
+        create_body["upload_type"] = "resumable"
+    if caption_payload.get("isAiGenerated"):
+        create_body["is_ai_generated"] = True
+
+    created = http_json(
+        f"{host}/{ver}/{user_id}/media",
+        method="POST",
+        headers={"Authorization": f"Bearer {token}"},
+        json_data=create_body,
+        secrets=(token,),
+    )
+    container_id = str(created.get("id") or "").strip()
+    if not container_id:
+        raise SocialError("Instagram container creation returned no id")
+
+    # Step 2: Upload local MP4 bytes to rupload.facebook.com.
+    if not video_url:
+        upload_uri = str(created.get("uri") or f"{RUPLOAD_HOST}/ig-api-upload/{ver}/{container_id}").strip()
+        video_bytes = mp4_path.read_bytes()
+        upload_res = http_json(
+            upload_uri,
+            method="POST",
+            headers={
+                "Authorization": f"OAuth {token}",
+                "offset": "0",
+                "file_size": str(len(video_bytes)),
+                "Content-Type": "application/octet-stream",
+                "Content-Length": str(len(video_bytes)),
+            },
+            raw_body=video_bytes,
+            timeout=300,
+            secrets=(token,),
+        )
+        if upload_res.get("success") is not True:
+            debug = upload_res.get("debug_info") if isinstance(upload_res.get("debug_info"), dict) else {}
+            detail = _scrub(str(debug.get("message") or upload_res.get("message") or "upload failed"), (token,))
+            raise SocialError(f"Instagram rupload failed: {detail[:220]}")
+
+    # Step 3: Poll container processing status with a time limit.
+    status_code = _poll_instagram_container(
+        container_id, creds, poll_interval_sec=poll_interval_sec, poll_timeout_sec=poll_timeout_sec,
+    )
+    if status_code == "PUBLISHED":
+        after = fetch_recent_instagram_media(creds, limit=15)
+        found = _find_matching_instagram_media(after, caption) or {}
+        entry = _build_history_entry(
+            mp4_path, "instagram", str(found.get("id") or container_id), str(found.get("permalink") or ""),
+            caption, str(caption_payload.get("title") or ""), youtube_video_id, now=now,
+        )
+        record_social_history(entry, history_path=history_path)
+        return {"platform": "instagram", "status": "already_published", "source": "container", **entry}
+
+    # Step 4: Publish the container (handle transient 9007/2207027 once, and recover on network drop).
+    config_issue = ""
+    media_id = ""
+    try:
+        try:
+            published = http_json(
+                f"{host}/{ver}/{user_id}/media_publish",
+                method="POST",
+                headers={"Authorization": f"Bearer {token}"},
+                json_data={"creation_id": container_id},
+                secrets=(token,),
+            )
+        except SocialError as pub_exc:
+            if pub_exc.code == 9007 and pub_exc.subcode == 2207027:
+                _poll_instagram_container(
+                    container_id, creds, poll_interval_sec=poll_interval_sec, poll_timeout_sec=min(60.0, poll_timeout_sec),
+                )
+                published = http_json(
+                    f"{host}/{ver}/{user_id}/media_publish",
+                    method="POST",
+                    headers={"Authorization": f"Bearer {token}"},
+                    json_data={"creation_id": container_id},
+                    secrets=(token,),
+                )
+            else:
+                raise
+        media_id = str(published.get("id") or "").strip()
+        config_issue = str(published.get("config_issue") or "").strip()
+        if not media_id:
+            raise SocialError("Instagram media_publish returned no media id")
+    except (OSError, urllib.error.URLError) as net_exc:
+        try:
+            after = fetch_recent_instagram_media(creds, limit=15)
+            found = _find_matching_instagram_media(after, caption)
+            if found:
+                entry = _build_history_entry(
+                    mp4_path, "instagram", str(found.get("id") or ""), str(found.get("permalink") or ""),
+                    caption, str(caption_payload.get("title") or ""), youtube_video_id, now=now,
+                )
+                record_social_history(entry, history_path=history_path)
+                return {"platform": "instagram", "status": "published", "recovered": True, **entry}
+        except (SocialError, OSError):
+            pass
+        raise PublishUncertainError(
+            f"Instagram publish network drop ({type(net_exc).__name__}); next run will check recent media before retrying."
+        ) from None
+
+    if config_issue:
+        print(f"[social:instagram] partial success notice: config_issue={config_issue}")
+
+    # Step 5: Get permalink (best-effort; never fail a completed publish).
+    permalink = _fetch_instagram_permalink(media_id, creds)
+    entry = _build_history_entry(
+        mp4_path, "instagram", media_id, permalink, caption, str(caption_payload.get("title") or ""), youtube_video_id, now=now,
+    )
+    record_social_history(entry, history_path=history_path)
+    out = {"platform": "instagram", "status": "published", "recovered": False, **entry}
+    if config_issue:
+        out["configIssue"] = config_issue
+    return out
+
+
 # ------------------------------------------------------------------ orchestration & dry-run
 def build_dry_run_preview(
     mp4_path: Path,
@@ -794,6 +1056,45 @@ def crosspost_after_youtube(
         return results
 
     script = cap_mod.find_approved_script(mp4_path.stem)
+
+    if "instagram" in platforms:
+        if not scfg.get("instagramReelsEnabled", False):
+            print("[social] instagram skipped: instagramReelsEnabled is false")
+            results["platforms"]["instagram"] = {"status": "disabled"}
+        else:
+            ig_creds = load_credentials("instagram", secrets_path=secrets_path, env_path=env_path)
+            if not has_credentials(ig_creds):
+                print("[social] instagram skipped: credentials not configured")
+                results["platforms"]["instagram"] = {"status": "missing_keys"}
+            else:
+                try:
+                    ig_cap = cap_mod.build_instagram_caption(
+                        meta, script, ai_disclosure_mode=str(scfg.get("instagramAiDisclosure", "auto")),
+                    )
+                    res = publish_instagram_reel(
+                        mp4_path,
+                        ig_cap,
+                        ig_creds,
+                        share_to_feed=bool(scfg.get("instagramShareToFeed", True)),
+                        youtube_video_id=yt_id,
+                        history_path=history_path,
+                        secrets_path=secrets_path,
+                        notify=notify,
+                        now=now,
+                    )
+                    results["platforms"]["instagram"] = res
+                    if res.get("status") == "published" and notify:
+                        link = res.get("permalink") or res.get("mediaId", "")
+                        notify("📸 AISpecLab 인스타그램 릴스 게시 완료", f"{ig_cap['title'][:90]}\n{link}")
+                except Exception as exc:  # noqa: BLE001
+                    safe = _scrub(str(exc), (ig_creds.get("accessToken", ""), ig_creds.get("appSecret", "")))
+                    print(f"[social] instagram failed: {safe}")
+                    results["platforms"]["instagram"] = {"status": "failed", "error": safe}
+                    if notify:
+                        notify(
+                            "⚠️ AISpecLab 인스타그램 릴스 게시 실패",
+                            f"유튜브 공개는 완료되었습니다.\n파일: {mp4_path.name}\n원인: {safe[:220]}",
+                        )
 
     if "threads" in platforms:
         if not scfg.get("threadsEnabled", False):
