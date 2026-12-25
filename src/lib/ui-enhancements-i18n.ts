@@ -70,7 +70,7 @@ const EN_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'My PC',
     toggleOpenLabel: 'Search / Change Device',
     toggleCloseLabel: 'Collapse',
-    collapsedHint: '78 GPUs, Macs & Phones · Custom RAM / Multi-GPU',
+    collapsedHint: '82 GPUs, Macs & Phones · Custom RAM / Multi-GPU',
   },
   modelControls: {
     filterLabel: 'Compatibility Filter',
@@ -169,7 +169,7 @@ const KO_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: '내 PC',
     toggleOpenLabel: '기기 검색 열기',
     toggleCloseLabel: '접기',
-    collapsedHint: '78종 GPU·맥북·스마트폰 검색 · RAM/멀티GPU 수동 설정',
+    collapsedHint: '82종 GPU·맥북·스마트폰 검색 · RAM/멀티GPU 수동 설정',
   },
   modelControls: {
     filterLabel: '실행 상태 필터',
@@ -269,7 +269,7 @@ const JA_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: '自分のPC',
     toggleOpenLabel: '機種検索を開く',
     toggleCloseLabel: '閉じる',
-    collapsedHint: '78機種のGPU・Mac・スマホ検索 / RAM・マルチGPU調整',
+    collapsedHint: '82機種のGPU・Mac・スマホ検索 / RAM・マルチGPU調整',
   },
   modelControls: {
     filterLabel: '実行状態フィルター',
@@ -330,7 +330,7 @@ const ES_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'Mi PC',
     toggleOpenLabel: 'Buscar dispositivo',
     toggleCloseLabel: 'Ocultar',
-    collapsedHint: '78 GPUs, Macs y móviles · RAM y Multi-GPU manual',
+    collapsedHint: '82 GPUs, Macs y móviles · RAM y Multi-GPU manual',
   },
   modelControls: {
     filterLabel: 'Filtro de compatibilidad',
@@ -383,7 +383,7 @@ const HI_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'मेरा PC',
     toggleOpenLabel: 'डिवाइस खोजें',
     toggleCloseLabel: 'बंद करें',
-    collapsedHint: '78 GPU, Mac और फोन · RAM/Multi-GPU सेटिंग',
+    collapsedHint: '82 GPU, Mac और फोन · RAM/Multi-GPU सेटिंग',
   },
   modelControls: {
     filterLabel: 'संगतता फ़िल्टर',
@@ -418,7 +418,7 @@ const AR_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'جهازي',
     toggleOpenLabel: 'بحث عن جهاز',
     toggleCloseLabel: 'إخفاء',
-    collapsedHint: '78 جهازاً وبطاقة رسومات · تعديل RAM و Multi-GPU',
+    collapsedHint: '82 جهازاً وبطاقة رسومات · تعديل RAM و Multi-GPU',
   },
   modelControls: {
     filterLabel: 'تصفية التوافق',
@@ -453,7 +453,7 @@ const FR_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'Mon PC',
     toggleOpenLabel: 'Rechercher un appareil',
     toggleCloseLabel: 'Réduire',
-    collapsedHint: '78 GPU, Mac et mobiles · RAM / Multi-GPU manuel',
+    collapsedHint: '82 GPU, Mac et mobiles · RAM / Multi-GPU manuel',
   },
   modelControls: {
     filterLabel: 'Filtre de compatibilité',
@@ -488,7 +488,7 @@ const DE_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'Mein PC',
     toggleOpenLabel: 'Gerät suchen',
     toggleCloseLabel: 'Einklappen',
-    collapsedHint: '78 GPUs, Macs & Handys · RAM / Multi-GPU anpassen',
+    collapsedHint: '82 GPUs, Macs & Handys · RAM / Multi-GPU anpassen',
   },
   modelControls: {
     filterLabel: 'Kompatibilitätsfilter',
@@ -523,7 +523,7 @@ const PT_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'Meu PC',
     toggleOpenLabel: 'Buscar dispositivo',
     toggleCloseLabel: 'Recolher',
-    collapsedHint: '78 GPUs, Macs e celulares · RAM / Multi-GPU manual',
+    collapsedHint: '82 GPUs, Macs e celulares · RAM / Multi-GPU manual',
   },
   modelControls: {
     filterLabel: 'Filtro de compatibilidade',
@@ -558,7 +558,7 @@ const IT_COPY: UiEnhancementsCopy = {
     myPcDetectedTag: 'Il mio PC',
     toggleOpenLabel: 'Cerca dispositivo',
     toggleCloseLabel: 'Comprimi',
-    collapsedHint: '78 GPU, Mac e smartphone · RAM / Multi-GPU manuale',
+    collapsedHint: '82 GPU, Mac e smartphone · RAM / Multi-GPU manuale',
   },
   modelControls: {
     filterLabel: 'Filtro compatibilità',

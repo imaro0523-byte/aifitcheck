@@ -57,7 +57,7 @@ function getDynamicLeaders() {
     .filter((e) => e.track === 'local')
     .sort((a, b) => a.rank - b.rank);
 
-  const top1 = combinedTop[0]?.name ?? 'Anthropic Claude Fable 5.2';
+  const top1 = combinedTop[0]?.name ?? 'Anthropic Claude Opus 5.6';
   const top2 = combinedTop[1]?.name ?? 'OpenAI GPT-6.3 Astra';
   const top3 = combinedTop[2]?.name ?? 'Google Gemini 4';
   const openAiModel =
@@ -134,7 +134,7 @@ export default async function RankingsPage({
         },
         {
           q: 'ChatGPT(OpenAI)는 현재 AI 순위에서 몇 위인가요?',
-          a: `ChatGPT 최신 플래그십인 ${openAiModel}는 ${monthLabel} 기준 통합 2위(Artificial Analysis 64점, 1위와 1점 차이·비용 효율 약 4배)이며 LMArena 텍스트·웹개발 부문 1위를 기록 중입니다.`,
+          a: `ChatGPT 최신 플래그십인 ${openAiModel}는 ${monthLabel} 기준 통합 2위(Artificial Analysis v5.1 61점, 1위 Claude Opus 5.6은 65점)이며 LMArena 텍스트·웹개발 부문 1위를 기록 중입니다.`,
         },
         {
           q: '집 PC나 맥북에서 돌릴 수 있는 최고의 로컬 LLM은 무엇인가요?',
@@ -152,7 +152,7 @@ export default async function RankingsPage({
         },
         {
           q: 'Where does ChatGPT rank among AI models?',
-          a: `${openAiModel}, powering ChatGPT's flagship tier, ranks #2 overall on Artificial Analysis (64 vs 65 at ~4x lower cost per task) and #1 on LMArena Text and WebDev as of ${monthLabel}.`,
+          a: `${openAiModel}, powering ChatGPT's flagship tier, ranks #2 in our combined ranking (Artificial Analysis v5.1: 61, vs 65 for Claude Opus 5.6) and #1 on LMArena Text and WebDev as of ${monthLabel}.`,
         },
         {
           q: 'What is the best local LLM I can run at home?',
@@ -425,13 +425,13 @@ export default async function RankingsPage({
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {isKo
-              ? `ChatGPT 최상위 티어를 구동하는 ${openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 2위(64점, 1위 Claude Fable 5.2의 65점과 단 1점 차이)에 올랐으며, 작업당 API 비용 효율은 약 4배 높습니다. 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`
-              : `${openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—ranks #2 overall on the Artificial Analysis Intelligence Index (64 vs Claude Fable 5.2's 65) while costing ~4x less per task, and holds #1 on LMArena Text (Max) and WebDev.`}
+              ? `ChatGPT 최상위 티어를 구동하는 ${openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 v5.1에서 61점으로 Claude Opus 5.6(65점)·Claude Fable 5.2(62점)의 뒤를 잇고, 작업당 비용은 $8.71로 Opus 5.6($11.54)보다 약 25% 낮습니다(2026년 12월 26일 확인). 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`
+              : `${openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—scores 61 on the Artificial Analysis Intelligence Index v5.1, behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62), at about 25% lower cost per task than Opus 5.6 ($8.71 vs $11.54, checked Dec 26, 2026), and holds #1 on LMArena Text (Max) and WebDev.`}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {isKo
-              ? '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Fable 5.2가 미세하게 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석과 무료 한도 가성비는 Google Gemini 4가 강점입니다.'
-              : 'Pick Claude Fable 5.2 for long-horizon coding agents and nuanced writing, GPT-6.3 Astra for WebDev, science, and cost-efficient reasoning, or Gemini 4 for native 1M-token video/audio/PDF analysis.'}
+              ? '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Opus 5.6이 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석과 무료 한도 가성비는 Google Gemini 4가 강점입니다.'
+              : 'Pick Claude Opus 5.6 for long-horizon coding agents and nuanced writing, GPT-6.3 Astra for WebDev, science, and cost-efficient reasoning, or Gemini 4 for native 1M-token video/audio/PDF analysis.'}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link

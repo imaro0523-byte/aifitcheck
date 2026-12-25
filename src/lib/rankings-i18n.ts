@@ -50,7 +50,7 @@ const EN_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI Rankings',
   metaTitle: 'AI Model Ranking & Leaderboard (December 2026) — Local + Cloud',
   metaDescription:
-    'December 2026 AI model ranking: Claude Fable 5.2, GPT-6.3 Astra and Gemini 4 lead the combined leaderboard. Compare local vs cloud AI by benchmark, price and hardware.',
+    'December 2026 AI model ranking: Claude Opus 5.6, GPT-6.3 Astra and Gemini 4 lead the combined leaderboard. Compare local vs cloud AI by benchmark, price and hardware.',
   badge: 'Global AI Leaderboard · Updated Weekly',
   heroTitle: 'AI Ranking: Best AI Models Ranked (December 2026)',
   heroSubtitle:
@@ -114,7 +114,7 @@ const KO_RANKINGS: RankingsUiCopy = {
   navLabel: 'AI 랭킹',
   metaTitle: 'AI 모델 순위·리더보드 (2026년 12월) — 로컬+클라우드 통합',
   metaDescription:
-    '2026년 12월 AI 모델 순위: Claude Fable 5.2, OpenAI GPT-6.3 Astra, Gemini 4 및 오픈웨이트 로컬 AI(Kimi K3.1·DeepSeek V4.1·Qwen 4)를 벤치마크·가격·필요 VRAM 기준으로 한눈에 비교합니다.',
+    '2026년 12월 AI 모델 순위: Claude Opus 5.6, OpenAI GPT-6.3 Astra, Gemini 4 및 오픈웨이트 로컬 AI(Kimi K3.1·DeepSeek V4.1·Qwen 4)를 벤치마크·가격·필요 VRAM 기준으로 한눈에 비교합니다.',
   badge: '글로벌 AI 리더보드 · 매주 동기화',
   heroTitle: 'AI 모델 순위·리더보드 (2026년 12월) — 로컬 + 클라우드 통합',
   heroSubtitle:

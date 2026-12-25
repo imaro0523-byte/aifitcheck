@@ -113,7 +113,7 @@ export default async function HardwareRoiPage({
         },
         {
           machine: 'Mac Studio M3 Ultra (96GB–512GB)',
-          href: `/${lang}/device/mac-studio-m2-ultra-192gb/`,
+          href: null, // 이 기기의 상세 페이지는 아직 없다
           bandwidth: '819 GB/s',
           safeMem: '67~358 GB (70%)',
           watts: '140W / 15W',
@@ -151,7 +151,7 @@ export default async function HardwareRoiPage({
         },
         {
           machine: 'Mac Studio M3 Ultra (96GB–512GB)',
-          href: `/${lang}/device/mac-studio-m2-ultra-192gb/`,
+          href: null, // 이 기기의 상세 페이지는 아직 없다
           bandwidth: '819 GB/s',
           safeMem: '67–358 GB (70%)',
           watts: '140W / 15W',
@@ -247,9 +247,13 @@ export default async function HardwareRoiPage({
               {headToHeadRows.map((row) => (
                 <tr key={row.machine} className="hover:bg-slate-50/60 dark:hover:bg-slate-800/40">
                   <td className="px-3.5 py-3 font-bold text-slate-900 dark:text-white">
-                    <Link href={row.href} className="hover:text-blue-600 dark:hover:text-blue-400">
-                      {row.machine}
-                    </Link>
+                    {row.href ? (
+                      <Link href={row.href} className="hover:text-blue-600 dark:hover:text-blue-400">
+                        {row.machine}
+                      </Link>
+                    ) : (
+                      row.machine
+                    )}
                   </td>
                   <td className="px-3.5 py-3 font-mono font-bold text-blue-700 dark:text-blue-300">
                     {row.bandwidth}
