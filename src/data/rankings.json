@@ -1556,14 +1556,14 @@
     "hfTrendingLocal": [
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 423,
-        "downloads": 2171,
+        "likes": 425,
+        "downloads": 2317,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
       {
         "id": "google/gmr-v4",
-        "likes": 210,
-        "downloads": 137571,
+        "likes": 211,
+        "downloads": 156375,
         "url": "https://huggingface.co/google/gmr-v4"
       },
       {
@@ -1574,36 +1574,42 @@
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 5041,
-        "downloads": 195267,
+        "likes": 5090,
+        "downloads": 210061,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2644,
-        "downloads": 195022,
+        "likes": 2654,
+        "downloads": 184917,
         "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2715,
-        "downloads": 38728,
+        "likes": 2759,
+        "downloads": 47052,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
       {
         "id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
         "likes": 1057,
-        "downloads": 1465211,
+        "downloads": 1490069,
         "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
       },
       {
         "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "likes": 979,
-        "downloads": 9847,
+        "likes": 990,
+        "downloads": 10702,
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
     ],
     "openRouterNewest": [
+      {
+        "id": "moonshotai/kimi-k3.2-flash",
+        "name": "MoonshotAI: Kimi K3.2 Flash",
+        "created": "2026-12-25",
+        "contextLength": 1048576
+      },
       {
         "id": "openai/gpt-6.2-cyber",
         "name": "OpenAI: GPT-6.2 Cyber",
@@ -1644,12 +1650,6 @@
         "id": "mistralai/mistral-5-nano",
         "name": "Mistral: Mistral 5 Nano",
         "created": "2026-12-17",
-        "contextLength": 1048576
-      },
-      {
-        "id": "google/lyria-4",
-        "name": "Google: Lyria 4",
-        "created": "2026-12-15",
         "contextLength": 1048576
       }
     ]
