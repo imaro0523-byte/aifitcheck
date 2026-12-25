@@ -313,11 +313,11 @@
     "subCategory": "llm",
     "popularityRank": 1,
     "parameterCountB": 35,
-    "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 20,
+    "recommendedQuant": "IQ4_XS",
+    "minMemoryGB": 21,
     "recommendedMemoryGB": 24,
     "longContextExtraGB": 4,
-    "diskSizeGB": 20.5,
+    "diskSizeGB": 32,
     "workloadFactor": 4.5,
     "speedUnit": "tok/s",
     "cloudEquivalent": "≈ Frontier Mid-Tier (2026 MoE Speed King)",
@@ -365,19 +365,19 @@
     },
     "limitations": {
       "en": [
-        "Full 35B weights still need ~20GB memory even though only 3B are active",
+        "The version for 24GB GPUs (IQ4_XS) is a 32GB download: about 20.5GB goes into memory and an 11.5GB lookup table (Engram) can stay on the SSD",
         "8GB–16GB VRAM PCs should use Qwen 3.5 9B or Gemma 4 12B instead"
       ],
       "ko": [
-        "활성 파라미터는 3B로 빠르지만 전체 가중치 적재에 약 20GB 메모리가 필요",
+        "24GB 그래픽카드용(IQ4_XS)은 내려받는 크기가 32GB입니다. 약 20.5GB가 메모리에 올라가고, 11.5GB짜리 참조 표(Engram)는 SSD에 둘 수 있습니다",
         "8~16GB PC는 Qwen 3.5 9B나 Gemma 4 12B를 권장"
       ],
       "ja": [
-        "高速だが全重み読み込みに約20GBメモリが必要",
+        "24GB GPU向け（IQ4_XS）は32GBのダウンロード。約20.5GBをメモリに読み込み、11.5GBの参照テーブル（Engram）はSSDに置けます",
         "8〜16GB機はQwen 3.5 9BやGemma 4 12Bを推奨"
       ],
       "es": [
-        "Requiere ~20GB de memoria total para cargar todos los expertos",
+        "La versión para GPUs de 24GB (IQ4_XS) descarga 32GB: unos 20,5GB van a memoria y una tabla de 11,5GB (Engram) puede quedarse en el SSD",
         "Para 8–16GB conviene Qwen 3.5 9B o Gemma 4 12B"
       ]
     },
@@ -405,22 +405,22 @@
         "en": [
           "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
           "Open the Discover/Models tab and search \"Qwen4-35B-A3B\".",
-          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+          "24GB GPU: pick the IQ4_XS build. 32GB or more: pick Q4_K_M. Then it runs 100% offline."
         ],
         "ko": [
           "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
           "모델 검색 탭에서 \"Qwen4-35B-A3B\"을(를) 검색합니다.",
-          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+          "24GB 그래픽카드는 IQ4_XS, 메모리 32GB 이상은 Q4_K_M 버전을 내려받으세요. 이후에는 인터넷 없이 실행됩니다."
         ],
         "ja": [
           "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
           "モデル検索タブで「Qwen4-35B-A3B」を検索します。",
-          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+          "24GB GPUはIQ4_XS、32GB以上はQ4_K_Mを選んでダウンロードすれば、以後は完全オフラインで動作します。"
         ],
         "es": [
           "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
           "Busca \"Qwen4-35B-A3B\" en la pestaña de modelos.",
-          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+          "Con 24GB de GPU elige IQ4_XS; con 32GB o más, Q4_K_M. Después funciona 100% sin conexión."
         ]
       },
       "scamWarningExample": {
@@ -429,34 +429,38 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/Qwen/Qwen4-35B-A3B",
+      "cliCommand": "ollama run qwen4:35b-a3b",
       "cliSteps": {
         "en": [
           "Install Ollama from the official site (ollama.com).",
           "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/Qwen/Qwen4-35B-A3B"
+          "Run: ollama run qwen4:35b-a3b",
+          "This Ollama version is a 37GB download, so keep at least 16GB of system RAM free besides a 24GB GPU."
         ],
         "ko": [
           "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
           "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/Qwen/Qwen4-35B-A3B"
+          "아래 명령어를 붙여넣어 실행하세요: ollama run qwen4:35b-a3b",
+          "Ollama 버전은 내려받는 크기가 37GB입니다. 24GB 그래픽카드 외에 시스템 램도 16GB 이상 비워 두세요."
         ],
         "ja": [
           "公式サイト（ollama.com）からOllamaをインストールします。",
           "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/Qwen/Qwen4-35B-A3B"
+          "次を実行してください: ollama run qwen4:35b-a3b",
+          "Ollama版は37GBのダウンロードです。24GB GPUに加え、システムRAMも16GB以上空けておいてください。"
         ],
         "es": [
           "Instala Ollama desde su sitio oficial (ollama.com).",
           "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/Qwen/Qwen4-35B-A3B"
+          "Ejecuta: ollama run qwen4:35b-a3b",
+          "Esta versión de Ollama descarga 37GB: además de una GPU de 24GB, deja libres al menos 16GB de RAM."
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-26"
   },
   {
     "slug": "qwen-3-8-27b",
@@ -582,30 +586,30 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/Qwen/Qwen3.8-27B",
+      "cliCommand": "ollama run qwen3.8:27b",
       "cliSteps": {
         "en": [
           "Install Ollama from the official site (ollama.com).",
           "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/Qwen/Qwen3.8-27B"
+          "Run: ollama run qwen3.8:27b"
         ],
         "ko": [
           "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
           "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/Qwen/Qwen3.8-27B"
+          "아래 명령어를 붙여넣어 실행하세요: ollama run qwen3.8:27b"
         ],
         "ja": [
           "公式サイト（ollama.com）からOllamaをインストールします。",
           "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/Qwen/Qwen3.8-27B"
+          "次を実行してください: ollama run qwen3.8:27b"
         ],
         "es": [
           "Instala Ollama desde su sitio oficial (ollama.com).",
           "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/Qwen/Qwen3.8-27B"
+          "Ejecuta: ollama run qwen3.8:27b"
         ]
       }
     },
@@ -1189,30 +1193,30 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B",
+      "cliCommand": "ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M",
       "cliSteps": {
         "en": [
           "Install Ollama from the official site (ollama.com).",
           "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B"
+          "Run: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M"
         ],
         "ko": [
           "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
           "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B"
+          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M"
         ],
         "ja": [
           "公式サイト（ollama.com）からOllamaをインストールします。",
           "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B"
+          "次を実行してください: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M"
         ],
         "es": [
           "Instala Ollama desde su sitio oficial (ollama.com).",
           "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B"
+          "Ejecuta: ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M"
         ]
       }
     },
@@ -1340,30 +1344,30 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/meta-models/Muse-Glimmer-30B",
+      "cliCommand": "ollama run muse-glimmer:30b",
       "cliSteps": {
         "en": [
           "Install Ollama from the official site (ollama.com).",
           "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/meta-models/Muse-Glimmer-30B"
+          "Run: ollama run muse-glimmer:30b"
         ],
         "ko": [
           "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
           "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/meta-models/Muse-Glimmer-30B"
+          "아래 명령어를 붙여넣어 실행하세요: ollama run muse-glimmer:30b"
         ],
         "ja": [
           "公式サイト（ollama.com）からOllamaをインストールします。",
           "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/meta-models/Muse-Glimmer-30B"
+          "次を実行してください: ollama run muse-glimmer:30b"
         ],
         "es": [
           "Instala Ollama desde su sitio oficial (ollama.com).",
           "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/meta-models/Muse-Glimmer-30B"
+          "Ejecuta: ollama run muse-glimmer:30b"
         ]
       }
     },
@@ -3004,7 +3008,7 @@
     "developer": "Zhipu AI (Z.ai)",
     "category": "coding",
     "subCategory": "coding-llm",
-    "popularityRank": 2,
+    "popularityRank": 6,
     "parameterCountB": 320,
     "recommendedQuant": "UD-Q4_K_XL",
     "minMemoryGB": 205,
@@ -3037,7 +3041,7 @@
       "en": [
         "MIT-licensed coding agents on a 256GB+ Mac or server",
         "Teams self-hosting a private coding model",
-        "Bilingual Chinese & English engineering"
+        "MIT-licensed commercial self-hosting"
       ],
       "ko": [
         "256GB 이상 맥·서버에서 돌리는 MIT 라이선스 코딩 에이전트",
@@ -3047,7 +3051,7 @@
       "ja": [
         "256GB以上のMac・サーバーでのコーディングエージェント",
         "コードを外部に出さないチーム向け自社サーバー",
-        "技術文書とコード生成"
+        "MITライセンスの商用セルフホスト"
       ],
       "es": [
         "Agentes de código en Mac de 256GB o servidores",
@@ -3079,39 +3083,34 @@
         "type": "huggingface"
       },
       {
-        "label": "LM Studio",
-        "url": "https://lmstudio.ai",
-        "type": "website"
-      },
-      {
-        "label": "Ollama",
-        "url": "https://ollama.com",
+        "label": "OpenRouter API",
+        "url": "https://openrouter.ai/z-ai/glm-5.3-flash",
         "type": "website"
       }
     ],
     "installGuide": {
-      "guiToolName": "LM Studio",
-      "guiToolUrl": "https://lmstudio.ai",
+      "guiToolName": "OpenRouter API",
+      "guiToolUrl": "https://openrouter.ai/z-ai/glm-5.3-flash",
       "guiSteps": {
         "en": [
-          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
-          "Open the Discover/Models tab and search \"GLM-5.3-Flash\".",
-          "Pick the 4-bit GGUF (about 200GB, for example from unsloth), download it, and run 100% offline."
+          "Ordinary PCs (8GB–128GB): create a key at openrouter.ai and pick z-ai/glm-5.3-flash.",
+          "Enter that key in your coding tool (Continue, Cline or OpenCode).",
+          "To run it yourself you need about 200 GB of GPU or unified memory; see the command below."
         ],
         "ko": [
-          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
-          "모델 검색 탭에서 \"GLM-5.3-Flash\"을(를) 검색합니다.",
-          "4비트 GGUF(약 200GB, 예: unsloth)를 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+          "일반 PC(8~128GB)는 openrouter.ai에서 키를 만들고 z-ai/glm-5.3-flash를 고르세요.",
+          "쓰고 있는 코딩 도구(Continue·Cline·OpenCode)에 그 키를 넣으면 됩니다.",
+          "직접 돌리려면 GPU 또는 통합 메모리가 약 200GB 필요합니다. 아래 명령어를 참고하세요."
         ],
         "ja": [
-          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
-          "モデル検索タブで「GLM-5.3-Flash」を検索します。",
-          "4ビットGGUF（約200GB、例：unsloth）をダウンロードすれば完全オフラインで動作します。"
+          "一般PC（8〜128GB）はopenrouter.aiでキーを作成し、z-ai/glm-5.3-flashを選びます。",
+          "お使いの開発ツール（Continue・Cline・OpenCode）にキーを設定します。",
+          "自前で動かすには約200GBのGPUまたはユニファイドメモリが必要です（下のコマンド参照）。"
         ],
         "es": [
-          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
-          "Busca \"GLM-5.3-Flash\" en la pestaña de modelos.",
-          "Elige el GGUF de 4 bits (unos 200GB, por ejemplo de unsloth), descárgalo y úsalo 100% sin conexión."
+          "En PCs normales (8–128GB) crea una clave en openrouter.ai y elige z-ai/glm-5.3-flash.",
+          "Introduce la clave en tu herramienta de código (Continue, Cline u OpenCode).",
+          "Para ejecutarlo tú mismo necesitas unos 200 GB de memoria GPU o unificada; mira el comando de abajo."
         ]
       },
       "scamWarningExample": {
@@ -3121,33 +3120,34 @@
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
       "lastVerified": "2026-12-26",
-      "cliToolName": "Ollama",
-      "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL",
+      "cliToolName": "Hugging Face Hub",
+      "cliToolUrl": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
+      "cliCommand": "hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
       "cliSteps": {
         "en": [
-          "Install Ollama from the official site (ollama.com).",
-          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
+          "Check that you have 200GB+ of free disk space and about 200GB+ of GPU or unified memory.",
+          "Run: hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
+          "Load the downloaded file with llama.cpp."
         ],
         "ko": [
-          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
-          "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
+          "저장 공간 200GB 이상, GPU 또는 통합 메모리 약 200GB 이상인지 확인하세요.",
+          "실행: hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
+          "내려받은 파일을 llama.cpp로 불러옵니다."
         ],
         "ja": [
-          "公式サイト（ollama.com）からOllamaをインストールします。",
-          "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
+          "空き容量200GB以上、GPUまたはユニファイドメモリ約200GB以上を確認します。",
+          "実行: hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
+          "ダウンロードしたファイルをllama.cppで読み込みます。"
         ],
         "es": [
-          "Instala Ollama desde su sitio oficial (ollama.com).",
-          "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
+          "Comprueba que tienes 200GB+ de disco y unos 200GB+ de memoria GPU o unificada.",
+          "Ejecuta: hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
+          "Carga el archivo descargado con llama.cpp."
         ]
       }
     },
-    "lastVerified": "2026-12-26"
+    "lastVerified": "2026-12-26",
+    "openRouterId": "z-ai/glm-5.3-flash"
   },
   {
     "slug": "qwen-2-5-coder-7b",

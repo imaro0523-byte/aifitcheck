@@ -108,7 +108,7 @@ export default async function HardwareRoiPage({
           bandwidth: '614 GB/s',
           safeMem: '~89.6 GB (70%)',
           watts: '95W / 12W',
-          price: '$3,799 (~₩529만)',
+          price: '$5,099 (~₩874만, 추정)',
           fit: '70B~120B 단일 유저 챗봇·코딩 최고 속도',
         },
         {
@@ -117,7 +117,7 @@ export default async function HardwareRoiPage({
           bandwidth: '819 GB/s',
           safeMem: '67~358 GB (70%)',
           watts: '140W / 15W',
-          price: '$3,999–$9,499',
+          price: '단종 · 후속 M5 Ultra $5,499부터',
           fit: '초대형 MoE(DeepSeek V4·Kimi K3) & 초고속 단일 추론',
         },
         {
@@ -126,7 +126,7 @@ export default async function HardwareRoiPage({
           bandwidth: '273 GB/s',
           safeMem: '~89.6 GB (70%)',
           watts: '170W / 25W',
-          price: '$4,699+ (~₩950만+)',
+          price: '~$6,950 (~₩950만+)',
           fit: '네이티브 CUDA · 70B 파인튜닝 · FP4 200B · 2대 클러스터',
         },
         {
@@ -135,7 +135,7 @@ export default async function HardwareRoiPage({
           bandwidth: '273 GB/s',
           safeMem: '~44.8 GB (70%)',
           watts: '45W / 7W',
-          price: '$1,999 (~₩319만)',
+          price: '단종 · 출시가 $1,999 (~₩319만)',
           fit: '저소음 24시간 개인 AI 서버 (32B 코딩·RAG 가성비)',
         },
       ]
@@ -146,7 +146,7 @@ export default async function HardwareRoiPage({
           bandwidth: '614 GB/s',
           safeMem: '~89.6 GB (70%)',
           watts: '95W / 12W',
-          price: '~$3,799',
+          price: '$5,099',
           fit: 'Fastest quiet desktop for 70B–120B single-user chat & coding',
         },
         {
@@ -155,7 +155,7 @@ export default async function HardwareRoiPage({
           bandwidth: '819 GB/s',
           safeMem: '67–358 GB (70%)',
           watts: '140W / 15W',
-          price: '$3,999–$9,499',
+          price: 'Discontinued · M5 Ultra from $5,499',
           fit: 'Max interactive tok/s & giant 200B–400B+ MoE models via MLX',
         },
         {
@@ -164,7 +164,7 @@ export default async function HardwareRoiPage({
           bandwidth: '273 GB/s',
           safeMem: '~89.6 GB (70%)',
           watts: '170W / 25W',
-          price: '$4,699+ street',
+          price: '~$6,950',
           fit: 'Native CUDA, 70B LoRA fine-tuning, TensorRT FP4 (200B), 2-node cluster',
         },
         {
@@ -173,7 +173,7 @@ export default async function HardwareRoiPage({
           bandwidth: '273 GB/s',
           safeMem: '~44.8 GB (70%)',
           watts: '45W / 7W',
-          price: '~$1,999',
+          price: '$1,999 at launch (discontinued)',
           fit: 'Silent 24/7 home AI server for 14B–32B coding & private RAG',
         },
       ];

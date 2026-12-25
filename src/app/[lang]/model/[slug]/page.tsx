@@ -116,6 +116,8 @@ export default async function ModelDetailPage({
     .slice(0, 12);
 
   const isKo = lang === 'ko';
+  // Too big for any device in the catalog, so the page must not promise offline use.
+  const needsServer = compatibleDevices.length === 0;
   const topDeviceNames = compatibleDevices
     .slice(0, 3)
     .map((d) => `${d.device.shortName} (~${d.rec.estimatedSpeed} ${model.speedUnit})`)
@@ -168,18 +170,20 @@ export default async function ModelDetailPage({
           q: `${model.name}을 가장 쾌적하게 돌릴 수 있는 대표 기기는 무엇인가요?`,
           a: topDeviceNames
             ? `대표 추천 기기는 ${topDeviceNames} 등입니다. 상단의 내 PC 3초 진단을 실행하면 보유 중인 GPU·맥북의 예상 속도를 즉시 계산해 드립니다.`
-            : `최소 ${model.minMemoryGB}GB 이상의 가용 VRAM 또는 통합 메모리를 갖춘 GPU·Apple Silicon 기기에서 쾌적하게 실행됩니다.`,
+            : `일반 PC에서는 쾌적하게 돌리기 어렵습니다. 가용 VRAM 또는 통합 메모리가 최소 ${model.minMemoryGB}GB 필요하므로 대용량 메모리 워크스테이션이나 멀티 GPU 서버가 필요합니다.`,
         }
       : {
           q: `Which GPUs and Macs run ${model.name} best?`,
           a: topDeviceNames
             ? `Top compatible hardware includes ${topDeviceNames}. Run our instant browser hardware scan to see exact tok/s estimates on your own GPU or Mac.`
-            : `Any discrete GPU or Apple Silicon Mac with at least ${model.minMemoryGB} GB safe usable memory can run ${model.name} locally.`,
+            : `No ordinary PC runs it comfortably. It needs at least ${model.minMemoryGB} GB of usable VRAM or unified memory, which means a high-memory workstation or a multi-GPU server.`,
         },
     isKo
       ? {
           q: `${model.name}의 체감 성능은 클라우드 AI 중 어느 수준인가요?`,
-          a: `커뮤니티 실사용 기준 ${model.cloudEquivalent} 수준에 근접하며, ${model.license} 라이선스로 ${model.installGuide.guiToolName} 공식 앱을 통해 100% 오프라인으로 안전하게 실행할 수 있습니다.`,
+          a: needsServer
+            ? `${model.cloudEquivalent} 수준입니다. ${model.license} 라이선스이지만 서버급 메모리가 필요해, 일반 PC에서는 인터넷 API로 쓰는 편이 현실적입니다.`
+            : `커뮤니티 실사용 기준 ${model.cloudEquivalent} 수준에 근접하며, ${model.license} 라이선스로 ${model.installGuide.guiToolName} 공식 앱을 통해 100% 오프라인으로 안전하게 실행할 수 있습니다.`,
         }
       : {
           q: `How smart is ${model.name} compared to Cloud AI, and how do I install it safely?`,
@@ -393,6 +397,7 @@ export default async function ModelDetailPage({
       <AdSlot slotId="model-mid-leaderboard" variant="horizontal" />
 
       {/* Popular Compatible Devices */}
+      {!needsServer && (
       <section className="space-y-4">
         <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 dark:text-white">
           <HardDrive className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
@@ -421,6 +426,7 @@ export default async function ModelDetailPage({
           ))}
         </div>
       </section>
+      )}
 
       {/* Model FAQ & Internal Navigation */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">

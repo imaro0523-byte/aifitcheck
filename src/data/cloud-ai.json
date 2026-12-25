@@ -99,10 +99,10 @@
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "Claude Pro ($20/mo): Unlocks brand-new Claude Opus 5.6 (#1 AA Intelligence 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + Projects + holiday 2x usage promo through Jan 3, 2027.",
-        "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.0% · FrontierCode 57.6% · 3D Builds), Projects, 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
-        "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.0%・3D Builds）＋Projects＋2027年1月3日まで利用上限2倍キャンペーン。",
-        "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.0%, Claude 3D Builds) + promoción navideña 2x hasta el 3 ene. 2027."
+        "en": "Claude Pro ($20/mo): Unlocks brand-new Claude Opus 5.6 (#1 AA Intelligence 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + unlimited Projects (Free: up to 5) + holiday 2x usage promo through Jan 3, 2027.",
+        "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.0% · FrontierCode 57.6% · 3D Builds), 프로젝트 개수 제한 없음(무료는 5개까지), 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
+        "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.0%・3D Builds）＋Projects無制限（無料は5件まで）＋2027年1月3日まで利用上限2倍キャンペーン。",
+        "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.0%, Claude 3D Builds) + Projects sin límite (Free: hasta 5) + promoción navideña 2x hasta el 3 ene. 2027."
       },
       "bestFor": {
         "en": [
@@ -161,7 +161,7 @@
         },
         "privacyUrl": "https://privacy.anthropic.com/"
       },
-      "lastVerified": "2026-12-22"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "gemini",
@@ -173,10 +173,10 @@
       ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
-        "en": "Free, with native Google Search grounding. Gemini Helium (Dec 18, 2026 · 1M context) is used automatically when it suits the question; choosing it yourself starts with Google AI Plus ($4.99/mo). Offline local alternative: Google Gemma 4 12B / 26B-A4B.",
-        "ko": "구글 실시간 검색이 연결된 무료 만능 도구. 12/18 신작 Gemini Helium(100만 컨텍스트)은 질문에 맞을 때 자동으로 쓰이고, 직접 고르는 것은 Google AI Plus(월 $4.99)부터입니다. (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B)",
-        "ja": "Google検索と連携した無料の主力ツール。12/18公開のGemini Helium（100万コンテキスト）は質問に応じて自動で使われ、自分で選べるのはGoogle AI Plus（月額$4.99）からです（ローカル代替：Gemma 4 12B / 26B-A4B）。",
-        "es": "Gratis y con búsqueda de Google integrada. Gemini Helium (18 dic. 2026 · 1M de contexto) se usa automáticamente cuando conviene; elegirlo a mano empieza en Google AI Plus ($4.99/mes). Alternativa local: Gemma 4 12B / 26B-A4B."
+        "en": "Free Gemini app with native Google Search grounding, image creation, Deep Research and Gemini Live. The app picks the model for you and reads about 32K tokens at once; choosing Gemini Helium starts with Google AI Plus ($4.99/mo), and the 1M context with Google AI Pro. Developers can use Helium for free in Google Antigravity (closest offline local alternative: Google Gemma 4 12B / 26B-A4B).",
+        "ko": "구글 실시간 검색·이미지 만들기·딥 리서치·Gemini Live를 무료로 쓸 수 있습니다. 무료 앱은 모델을 자동으로 골라 주고 한 번에 약 3만 2천 토큰까지 읽습니다. Gemini Helium 선택은 Google AI Plus(월 $4.99)부터, 100만 컨텍스트는 Google AI Pro부터입니다. 개발자는 Google Antigravity에서 Helium을 무료로 쓸 수 있습니다 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
+        "ja": "Google検索連携・画像生成・Deep Research・Gemini Liveを無料で利用可能。無料版はモデルが自動選択され、一度に読めるのは約3.2万トークン。Gemini Heliumの選択はGoogle AI Plus（月$4.99）から、100万コンテキストはGoogle AI Proから。開発者はGoogle AntigravityでHeliumを無料利用できます（ローカル代替：Gemma 4 12B / 26B-A4B）。",
+        "es": "App Gemini gratis con búsqueda de Google, creación de imágenes, Deep Research y Gemini Live. La app elige el modelo y lee unos 32K tokens a la vez; elegir Gemini Helium empieza en Google AI Plus ($4.99/mes) y el contexto de 1M en Google AI Pro. Para programar, Helium es gratis en Google Antigravity (alternativa local offline: Gemma 4 12B / 26B-A4B)."
       },
       "proPriceMonthlyUsd": 19.99,
       "proTierHighlight": {
@@ -242,7 +242,7 @@
         },
         "privacyUrl": "https://support.google.com/gemini/answer/13594961"
       },
-      "lastVerified": "2026-12-20"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "perplexity",
@@ -327,7 +327,7 @@
     },
     {
       "id": "notebooklm",
-      "name": "Gemini Notebook",
+      "name": "Gemini Notebook (NotebookLM)",
       "provider": "Google",
       "tiers": [
         "free-combo",
@@ -402,7 +402,7 @@
         },
         "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
       "id": "deepseek-web",

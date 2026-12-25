@@ -142,7 +142,7 @@ export default async function RankingsPage({
         },
         {
           q: '로컬 오픈웨이트 AI가 ChatGPT나 Claude 수준에 근접했나요?',
-          a: `${bestLocal}·${secondLocal} 등 최상위 오픈웨이트 모델은 일반 추론에서 상용 프론티어를 바짝 추격하고 있으며, 코딩·문서 요약 같은 특화 작업에서는 유료 구독 대체가 가능합니다. 핵심 선택 기준은 기기 비용 vs 월 구독료와 보안입니다.`,
+          a: `${bestLocal}·${secondLocal} 등 최상위 오픈웨이트 모델도 종합 지능 지수에서는 아직 유료 최상위 모델과 차이가 있습니다(Artificial Analysis 43점 대 65점). 다만 문서 요약·번역·간단한 코딩처럼 범위가 정해진 작업은 로컬 모델로도 충분한 경우가 많습니다. 핵심 선택 기준은 기기 비용 vs 월 구독료와 보안입니다.`,
         },
       ]
     : [
@@ -160,7 +160,7 @@ export default async function RankingsPage({
         },
         {
           q: 'Are local AI models as good as ChatGPT or Claude?',
-          a: `Flagship open-weight models (${bestLocal}, ${secondLocal}) now trail frontier cloud models by a narrow margin and match them on focused coding, privacy, and document tasks. Compare total hardware + electricity cost against monthly subscriptions in our PC vs Cloud calculator.`,
+          a: `Flagship open-weight models (${bestLocal}, ${secondLocal}) still trail the best cloud models on overall intelligence (43 vs 65 on Artificial Analysis), but are often good enough for focused jobs such as summaries, translation and simple coding, with full privacy. Compare total hardware + electricity cost against monthly subscriptions in our PC vs Cloud calculator.`,
         },
       ];
 
@@ -430,7 +430,7 @@ export default async function RankingsPage({
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {isKo
-              ? '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Opus 5.6이 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석과 무료 한도 가성비는 Google Gemini 4가 강점입니다.'
+              ? '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Opus 5.6이 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석은 Google Gemini 4(Google AI Pro 이상)가 강점입니다.'
               : 'Pick Claude Opus 5.6 for long-horizon coding agents and nuanced writing, GPT-6.3 Astra for WebDev, science, and cost-efficient reasoning, or Gemini 4 for native 1M-token video/audio/PDF analysis.'}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">

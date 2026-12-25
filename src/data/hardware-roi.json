@@ -34,10 +34,10 @@
         "es": "Resúmenes privados de PDF, transcripción Whisper y primer equipo silencioso de IA local."
       },
       "caveat": {
-        "en": "16GB unified memory hits a wall at 14B+ models; pair with $0 Free Cloud AI for heavy reasoning.",
-        "ko": "14B 이상 대형 모델은 벅차므로 무거운 추론은 무료 클라우드 AI와 하이브리드로 병행해야 합니다.",
-        "ja": "14B以上はメモリ不足になりやすいため、重い推論は無料クラウドとの併用が前提です。",
-        "es": "16GB se quedan cortos para modelos de 14B+; combínalo con capas gratuitas en la nube."
+        "en": "Apple no longer sells this M4 model new; the price shown is its launch price. The current Mac mini starts at $899 (M6, 16GB). 16GB unified memory hits a wall at 14B+ models; pair with $0 Free Cloud AI for heavy reasoning.",
+        "ko": "애플은 이 M4 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 지금 나오는 맥미니는 149만 9천 원(M6)부터입니다. 14B 이상 대형 모델은 벅차므로 무거운 추론은 무료 클라우드 AI와 하이브리드로 병행해야 합니다.",
+        "ja": "AppleはこのM4モデルの新品販売を終了しており、表示価格は発売時のものです。現行のMac miniは$899（M6）から。 14B以上はメモリ不足になりやすいため、重い推論は無料クラウドとの併用が前提です。",
+        "es": "Apple ya no vende este modelo M4 nuevo; el precio mostrado es el de lanzamiento. El Mac mini actual parte de $899 (M6). 16GB se quedan cortos para modelos de 14B+; combínalo con capas gratuitas en la nube."
       }
     },
     {
@@ -72,10 +72,10 @@
         "es": "Punto dulce para modelos de 14B con factura eléctrica mínima incluso encendido 24/7."
       },
       "caveat": {
-        "en": "120 GB/s bandwidth keeps 14B speeds around ~8 tok/s — readable, not instant like RTX GPUs.",
-        "ko": "대역폭이 120 GB/s라 14B 모델 생성 속도는 읽기 편한 수준(~8 tok/s)이며, 이미지 생성은 느립니다.",
-        "ja": "帯域幅120 GB/sのため14Bは約8 tok/sと読書ペース。画像生成はNVIDIA GPUに劣ります。",
-        "es": "Con 120 GB/s los modelos 14B rondan ~8 tok/s: cómodos para leer, pero menos rápidos que una RTX."
+        "en": "Apple no longer sells this M4 model new; the price shown is its launch price. The current Mac mini starts at $899 (M6, 16GB). 120 GB/s bandwidth keeps 14B speeds around ~8 tok/s — readable, not instant like RTX GPUs.",
+        "ko": "애플은 이 M4 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 지금 나오는 맥미니는 149만 9천 원(M6)부터입니다. 대역폭이 120 GB/s라 14B 모델 생성 속도는 읽기 편한 수준(~8 tok/s)이며, 이미지 생성은 느립니다.",
+        "ja": "AppleはこのM4モデルの新品販売を終了しており、表示価格は発売時のものです。現行のMac miniは$899（M6）から。 帯域幅120 GB/sのため14Bは約8 tok/sと読書ペース。画像生成はNVIDIA GPUに劣ります。",
+        "es": "Apple ya no vende este modelo M4 nuevo; el precio mostrado es el de lanzamiento. El Mac mini actual parte de $899 (M6). Con 120 GB/s los modelos 14B rondan ~8 tok/s: cómodos para leer, pero menos rápidos que una RTX."
       }
     },
     {
@@ -110,10 +110,10 @@
         "es": "Desarrolladores que buscan un servidor doméstico silencioso 24/7 para agentes 32B y RAG privado."
       },
       "caveat": {
-        "en": "Reddit r/LocalLLaMA notes 273 GB/s makes 70B feel sluggish; shines brightest on 14B–32B and MoE models.",
-        "ko": "레딧 실사용 평에서도 273 GB/s 한계로 70B는 느리다는 지적이 많으며, 14B~32B·MoE 모델에서 가장 빛납니다.",
-        "ja": "Redditでも273 GB/sでは70Bが遅めとの指摘が多く、14B〜32BやMoEモデル運用で最も輝きます。",
-        "es": "En Reddit advierten que 273 GB/s se queda lento en 70B; brilla sobre todo en modelos 14B–32B y MoE."
+        "en": "Apple no longer sells this M4 Pro model new; the price shown is its launch price. Its successor is the Mac mini M5 Pro (up to 64GB). Reddit r/LocalLLaMA notes 273 GB/s makes 70B feel sluggish; shines brightest on 14B–32B and MoE models.",
+        "ko": "애플은 이 M4 Pro 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 후속 제품은 맥미니 M5 Pro(최대 64GB)입니다. 레딧 실사용 평에서도 273 GB/s 한계로 70B는 느리다는 지적이 많으며, 14B~32B·MoE 모델에서 가장 빛납니다.",
+        "ja": "AppleはこのM4 Proモデルの新品販売を終了しており、表示価格は発売時のものです。後継はMac mini M5 Pro（最大64GB）。 Redditでも273 GB/sでは70Bが遅めとの指摘が多く、14B〜32BやMoEモデル運用で最も輝きます。",
+        "es": "Apple ya no vende este modelo M4 Pro nuevo; el precio mostrado es el de lanzamiento. Su sucesor es el Mac mini M5 Pro (hasta 64GB). En Reddit advierten que 273 GB/s se queda lento en 70B; brilla sobre todo en modelos 14B–32B y MoE."
       }
     },
     {
@@ -148,10 +148,10 @@
         "es": "Profesionales en movimiento que necesitan 546 GB/s y privacidad total en un portátil."
       },
       "caveat": {
-        "en": "High upfront laptop premium; purely for stationary Local AI, Mac Studio offers double the RAM for similar money.",
-        "ko": "노트북 프리미엄이 높아 고정형 로컬 AI 전용이라면 같은 예산으로 맥 스튜디오 128GB가 2배 유리합니다.",
-        "ja": "ノートPC価格が上乗せされるため、据え置きAI専用なら同予算でMac Studio 128GBが有利です。",
-        "es": "Pagas prima de portabilidad; para escritorio fijo, Mac Studio ofrece el doble de RAM por precio similar."
+        "en": "Apple no longer sells the M4 Max MacBook Pro new (the current model is the M5 Max); the price shown is its launch price. You also pay a premium for portability, so compare a Mac Studio if the machine will stay on a desk.",
+        "ko": "애플은 M4 Max 맥북 프로를 더는 새 제품으로 팔지 않으며(현재 모델은 M5 Max), 표시된 값은 출시 당시 가격입니다. 휴대성에 웃돈이 붙으므로 책상에 두고 쓸 거라면 맥 스튜디오와 비교해 보세요.",
+        "ja": "AppleはM4 Max搭載MacBook Proの新品販売を終了しており（現行はM5 Max）、表示価格は発売時のものです。携帯性の分だけ割高なので、据え置きならMac Studioと比較を。",
+        "es": "Apple ya no vende nuevo el MacBook Pro M4 Max (el actual es M5 Max); el precio mostrado es el de lanzamiento. Pagas de más por la portabilidad: si va a quedarse en el escritorio, compáralo con un Mac Studio."
       }
     },
     {
@@ -162,9 +162,9 @@
         "ja": "70B+単一ユーザー最強機",
         "es": "Rey 70B+ para usuario único"
       },
-      "priceKrw": 5290000,
-      "priceUsd": 3799,
-      "autoSyncKrwFromFx": true,
+      "priceKrw": 8740000,
+      "priceUsd": 5099,
+      "autoSyncKrwFromFx": false,
       "loadWatts": 95,
       "idleWatts": 12,
       "maxModelSummary": {
@@ -186,10 +186,10 @@
         "es": "Quienes priorizan máxima velocidad de tokens en 70B+ y silencio frente al sobreprecio de DGX Spark."
       },
       "caveat": {
-        "en": "No native NVIDIA CUDA or TensorRT-LLM; slower than RTX 5090 for heavy diffusion/video generation.",
-        "ko": "네이티브 NVIDIA CUDA·Unsloth 파인튜닝이 불가하며, 이미지·영상 생성 속도는 RTX 5090보다 느립니다.",
-        "ja": "ネイティブCUDA非対応のため、大規模ファインチューニングや動画生成はNVIDIA機に譲ります。",
-        "es": "Sin CUDA nativo ni TensorRT-LLM; más lento que una RTX 5090 en generación intensiva de vídeo."
+        "en": "Price is for 128GB memory with the base 512GB SSD. No native NVIDIA CUDA or TensorRT-LLM; slower than RTX 5090 for heavy diffusion/video generation.",
+        "ko": "가격은 메모리 128GB·저장공간 512GB 기준이며, 원화는 애플의 국내 가격 비율로 계산한 추정치입니다. 네이티브 NVIDIA CUDA·Unsloth 파인튜닝이 불가하며, 이미지·영상 생성 속도는 RTX 5090보다 느립니다.",
+        "ja": "価格はメモリ128GB・SSD 512GB構成の場合です。 ネイティブCUDA非対応のため、大規模ファインチューニングや動画生成はNVIDIA機に譲ります。",
+        "es": "Precio con 128GB de memoria y SSD básico de 512GB. Sin CUDA nativo ni TensorRT-LLM; más lento que una RTX 5090 en generación intensiva de vídeo."
       }
     },
     {
@@ -201,7 +201,7 @@
         "es": "CUDA · FP4 200B · Fine-Tuning"
       },
       "priceKrw": 9500000,
-      "priceUsd": 4699,
+      "priceUsd": 6950,
       "autoSyncKrwFromFx": false,
       "loadWatts": 170,
       "idleWatts": 25,
@@ -224,10 +224,10 @@
         "es": "Ingenieros y laboratorios que requieren CUDA nativo, fine-tuning 70B, NVFP4 y clúster ConnectX-7."
       },
       "caveat": {
-        "en": "2026 street prices rose ($4,699+ / ~₩9.5M+ in Korea) while 273 GB/s bandwidth trails Mac Studio in single-user chat; poor ROI vs $20/mo cloud.",
-        "ko": "2026년 메모리 수급으로 국내 실구매가가 950만 원 이상으로 높고, 273 GB/s 대역폭 한계로 단순 챗봇 가성비는 맥 스튜디오·클라우드에 크게 밀립니다.",
-        "ja": "2026年の価格上昇に加え帯域幅は273 GB/s。単純な個人チャット目的ならクラウド課金やMac Studioが遥かに高コスパです。",
-        "es": "Precio de calle elevado en 2026 y ancho de banda de 273 GB/s: mal retorno si solo reemplazas planes de $20/mes."
+        "en": "The price of the 128GB model rose to about $6,950 in October 2026 (~₩9.5M+ in Korea) while 273 GB/s bandwidth trails Mac Studio in single-user chat; poor ROI vs $20/mo cloud.",
+        "ko": "2026년 10월 메모리 값 상승으로 128GB 모델이 약 $6,950(국내 950만 원 이상)로 올랐고, 273 GB/s 대역폭 한계로 단순 챗봇 가성비는 맥 스튜디오·클라우드에 크게 밀립니다.",
+        "ja": "2026年10月に128GBモデルが約$6,950へ値上がりし、帯域幅は273 GB/s。単純な個人チャット目的ならクラウド課金やMac Studioが遥かに高コスパです。",
+        "es": "El modelo de 128GB subió a unos $6,950 en octubre de 2026 y ancho de banda de 273 GB/s: mal retorno si solo reemplazas planes de $20/mes."
       }
     },
     {

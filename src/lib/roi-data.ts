@@ -298,7 +298,7 @@ const EN_ROI: RoiUiCopy = {
   faqs: [
     {
       q: 'Mac mini M4 vs NVIDIA DGX Spark: Which one makes more sense for Local AI?',
-      a: 'For individual Local AI starters, Mac mini M4 (24GB) or M4 Pro (48–64GB) wins overwhelmingly on cost, silence, and electricity (~28–45W). NVIDIA DGX Spark ($4,699+ street price) is built for AI engineers and labs needing native CUDA, 128GB unified memory for 70B LoRA fine-tuning, TensorRT-LLM FP4 (up to 200B), or 2-unit 256GB ConnectX-7 clustering.',
+      a: 'For individual Local AI starters, Mac mini M4 (24GB) or M4 Pro (48–64GB) wins overwhelmingly on cost, silence, and electricity (~28–45W). NVIDIA DGX Spark (about $6,950) is built for AI engineers and labs needing native CUDA, 128GB unified memory for 70B LoRA fine-tuning, TensorRT-LLM FP4 (up to 200B), or 2-unit 256GB ConnectX-7 clustering.',
     },
     {
       q: 'Why is Mac Studio M5 Max (128GB) or M3 Ultra faster than DGX Spark for 70B single-user chat?',

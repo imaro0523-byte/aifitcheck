@@ -168,8 +168,8 @@
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "AA Index v5.1 Neon 59 · Carbon 55 · 1M Unified Context",
-      "scoreDisplay": "AA 55–59 · Carbon (Pro Antigravity / Ultra)",
+      "primaryBenchmark": "AA Index v5.1: Neon 59 · Carbon 55 · 1M Unified Context",
+      "scoreDisplay": "AA 59 (Neon) · 55 (Carbon) · 1M",
       "highlight": {
         "en": "Gemini 4 Carbon (AA Index 55, long-decode & defensive cybersecurity) and Neon (59) keep Google in the global Top 3 with a 1M unified context window. Carbon is now accessible to Google AI Pro subscribers in agentic dev tools (Google Antigravity) as well as Ultra & API.",
         "ko": "Gemini 4 Carbon(AA 지수 55 · 장기 디코드·사이버보안 특화)과 Neon(59점) 라인업이 100만 통합 컨텍스트로 글로벌 3강을 지킵니다. Carbon은 Google AI Ultra·API뿐 아니라 Google AI Pro 구독자의 에이전트 개발 환경(Google Antigravity 등)까지 확대 제공됩니다.",
@@ -202,22 +202,22 @@
       "primaryBenchmark": "AA Index v5.1 up to 55.0 (xhigh) · 40% Fewer Output Tokens",
       "scoreDisplay": "AA 50–55 · 2x Faster · $1.50/$7.50",
       "highlight": {
-        "en": "Launched Dec 18, 2026 as the successor to Gemini Hydrogen: packs a 1M context window and 5 thinking levels (minimal → xhigh), cutting output tokens by 40%+ and running up to 2x faster while reaching AA v5.1 ~55.0 at $1.50/$7.50 per 1M tokens (Free tier & Pro included).",
-        "ko": "2026년 12월 18일 전격 출시된 Gemini Hydrogen 후속 신작! 100만 컨텍스트와 5단계 추론(minimal~xhigh)을 지원하며, 출력 토큰을 40% 이상 절감하고 최대 2배 빠른 속도로 AA v5.1 최대 55.0점을 기록했습니다(무료 티어·Google AI Pro·API $1.50/$7.50).",
-        "ja": "2026年12月18日公開のHydrogen後継モデル。100万コンテキスト＋5段階推論（minimal〜xhigh）で出力トークンを40%以上削減・最大2倍高速化（無料枠・AI Pro・API $1.50/$7.50）。",
-        "es": "Lanzado el 18 dic. 2026 como sucesor de Hydrogen: 1M de contexto, 5 niveles de razonamiento (minimal a xhigh), 40% menos tokens y 2x más rápido ($1.50/$7.50 + capa gratuita y Pro)."
+        "en": "Launched Dec 18, 2026 as the successor to Gemini Hydrogen: packs a 1M context window and 5 thinking levels (minimal → xhigh), cutting output tokens by 40%+ and running up to 2x faster while reaching AA v5.1 ~55.0 at $1.50/$7.50 per 1M tokens (in the Gemini app from Google AI Plus; free in Google Antigravity).",
+        "ko": "2026년 12월 18일 전격 출시된 Gemini Hydrogen 후속 신작! 100만 컨텍스트와 5단계 추론(minimal~xhigh)을 지원하며, 출력 토큰을 40% 이상 절감하고 최대 2배 빠른 속도로 AA v5.1 최대 55.0점을 기록했습니다(제미나이 앱은 Google AI Plus부터, Google Antigravity는 무료, API $1.50/$7.50).",
+        "ja": "2026年12月18日公開のHydrogen後継モデル。100万コンテキスト＋5段階推論（minimal〜xhigh）で出力トークンを40%以上削減・最大2倍高速化（GeminiアプリはGoogle AI Plus以上、Antigravityは無料、API $1.50/$7.50）。",
+        "es": "Lanzado el 18 dic. 2026 como sucesor de Hydrogen: 1M de contexto, 5 niveles de razonamiento (minimal a xhigh), 40% menos tokens y 2x más rápido ($1.50/$7.50 en API; en la app Gemini desde Google AI Plus y gratis en Antigravity)."
       },
       "bestFor": {
         "en": "High-volume daily workflows, parallel subagents & best speed-to-cost",
-        "ko": "고속 일상 업무, 병렬 서브에이전트, 최고 속도 대비 가성비 API·무료 티어",
+        "ko": "고속 일상 업무, 병렬 서브에이전트, 최고 속도 대비 가성비 API",
         "ja": "高速な日常業務・並列サブエージェント・高コスパAPI",
         "es": "Flujos diarios rápidos, subagentes paralelos y mejor relación velocidad/precio"
       },
-      "minVramOrPrice": "Free Tier / Google AI Pro · $1.50/$7.50 API",
+      "minVramOrPrice": "Google AI Plus ($4.99+) · Free in Antigravity · $1.50/$7.50 API",
       "licenseOrAccess": "Cloud Web · AI Studio · API",
       "officialUrl": "https://aistudio.google.com",
       "openRouterId": "google/gemini-helium",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1048576,
         "lastApiCheck": "2026-12-21"
@@ -265,10 +265,10 @@
       "primaryBenchmark": "Artificial Analysis Open-Weight #1",
       "scoreDisplay": "Open-Weight #1 (AA v5.1 43) · 1M",
       "highlight": {
-        "en": "Holds the #1 open-weight intelligence score on independent December 2026 leaderboards, closely trailing closed frontier models with a 1M-token context.",
-        "ko": "2026년 12월 기준 독립 벤치마크(Artificial Analysis) 오픈웨이트 종합 지능 1위! 100만 토큰 컨텍스트로 상용 프론티어를 가장 바짝 추격하는 현존 최강 오픈 모델입니다.",
-        "ja": "2026年12月時点で独立ベンチマークのオープンウェイト知能指数1位。100万トークン対応で商用最上位に肉薄。",
-        "es": "Número 1 en inteligencia open-weight en diciembre de 2026 con ventana de 1M de tokens."
+        "en": "Holds the #1 open-weight score on the Artificial Analysis Intelligence Index (43) with a 1M-token context. Closed frontier models are still well ahead: Claude Opus 5.6 scores 65.",
+        "ko": "Artificial Analysis 지능 지수 43점으로 오픈웨이트 1위이며 100만 토큰 컨텍스트를 지원합니다. 다만 유료 최상위 모델과는 아직 차이가 큽니다(Claude Opus 5.6은 65점).",
+        "ja": "AA知能指数43でオープンウェイト首位、100万トークン対応。ただし商用最上位（Claude Opus 5.6は65）とはまだ差があります。",
+        "es": "Número 1 open-weight en el índice de Artificial Analysis (43) con 1M de contexto. Los modelos cerrados siguen muy por delante: Claude Opus 5.6 logra 65."
       },
       "bestFor": {
         "en": "Cluster self-hosting seeking #1 open-weight intelligence",
@@ -281,11 +281,11 @@
       "officialUrl": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro",
       "hfRepoId": "moonshotai/Kimi-K3.1-Pro",
       "openRouterId": "moonshotai/kimi-k3.1-pro",
-      "lastVerified": "2026-12-24",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 187819,
-        "hfLikes": 2484,
-        "lastApiCheck": "2026-12-21",
+        "hfDownloads": 184917,
+        "hfLikes": 2654,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -319,9 +319,9 @@
       "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
       "lastVerified": "2026-12-22",
       "liveMetrics": {
-        "hfDownloads": 134345,
-        "hfLikes": 4477,
-        "lastApiCheck": "2026-12-22",
+        "hfDownloads": 210061,
+        "hfLikes": 5095,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -445,9 +445,9 @@
       "openRouterId": "meta/muse-glimmer-1.5",
       "lastVerified": "2026-12-22",
       "liveMetrics": {
-        "hfDownloads": 84868,
-        "hfLikes": 18,
-        "lastApiCheck": "2026-12-22",
+        "hfDownloads": 64525,
+        "hfLikes": 1913,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -523,13 +523,13 @@
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "AA Index v5.1 Neon 59 · Carbon 55 · 1M Context",
-      "scoreDisplay": "AA 59 (Neon) · 55 (Carbon) · 1M Long Decode",
+      "primaryBenchmark": "HLE-Diamond: Neon 71.3% · Carbon 69.1% (AA) · 1M Context",
+      "scoreDisplay": "AA 59 (Neon) · 55 (Carbon) · 1M",
       "highlight": {
-        "en": "Gemini 4 Carbon (AA Index 55; Neon scores 59) is strong on HLE-Diamond (69.1%) and defensive security verification with adjustable LOW/MEDIUM/HIGH thinking and 1M unified context—expanded to Google AI Pro in Antigravity alongside Ultra/API.",
-        "ko": "Gemini 4 Carbon(AA 55점, Neon은 59점)은 HLE-Diamond(69.1%)와 보안 취약점 검증에 강한 모델로, 100만 통합 컨텍스트와 장기 디코드(Long Decode) 추론을 지원하며 Google AI Pro(Antigravity) 및 Ultra·API에서 활용할 수 있습니다.",
-        "ja": "Gemini 4 Carbon（AA 55、Neonは59）はHLE-Diamond（69.1%）やセキュリティ検証に強いモデル。100万統合コンテキストと調整可能思考レベルを備え、AI Pro（Antigravity）やUltra・APIで提供。",
-        "es": "Gemini 4 Carbon (AA 55; Neon 59) destaca en HLE-Diamond (69,1%) y verificación de seguridad con pensamiento ajustable y 1M de contexto unificado, ya disponible en Google AI Pro (Antigravity), Ultra y API."
+        "en": "On HLE-Diamond as run by Artificial Analysis, Gemini 4 Neon scores 71.3% and Gemini 4 Carbon 69.1%, behind Claude Opus 5.6 (75.9%) and GPT-6.3 Astra (73.9%). Both offer adjustable thinking levels and 1M unified context, and Carbon is open to Google AI Pro subscribers in Antigravity alongside Ultra/API.",
+        "ko": "Artificial Analysis가 잰 HLE-Diamond에서 Gemini 4 Neon은 71.3%, Carbon은 69.1%로 Claude Opus 5.6(75.9%)·GPT-6.3 Astra(73.9%) 다음입니다. 추론 강도 조절과 100만 통합 컨텍스트를 지원하며, Carbon은 Ultra·API와 함께 Google AI Pro(Antigravity)에서도 쓸 수 있습니다.",
+        "ja": "Artificial Analysis計測のHLE-DiamondでNeonは71.3%、Carbonは69.1%と、Claude Opus 5.6（75.9%）とGPT-6.3 Astra（73.9%）に次ぐ水準。思考レベル調整と100万統合コンテキストに対応し、CarbonはAI Pro（Antigravity）・Ultra・APIで提供。",
+        "es": "En HLE-Diamond (medido por Artificial Analysis) Gemini 4 Neon logra 71.3% y Carbon 69.1%, tras Claude Opus 5.6 (75.9%) y GPT-6.3 Astra (73.9%). Pensamiento ajustable y 1M de contexto; Carbon llega a Google AI Pro (Antigravity), Ultra y API."
       },
       "bestFor": {
         "en": "Scientific discovery, security audits & 1M cross-document reasoning",
@@ -576,9 +576,9 @@
       "openRouterId": "moonshotai/kimi-k3.1-pro",
       "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 187819,
-        "hfLikes": 2484,
-        "lastApiCheck": "2026-12-21",
+        "hfDownloads": 184917,
+        "hfLikes": 2654,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -612,9 +612,9 @@
       "openRouterId": "deepseek/deepseek-v4-pro-0813",
       "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 134345,
-        "hfLikes": 4417,
-        "lastApiCheck": "2026-12-21",
+        "hfDownloads": 210061,
+        "hfLikes": 5095,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -672,11 +672,11 @@
       "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
       "localModelSlug": "qwen-3-8-27b",
       "hfRepoId": "Qwen/Qwen3.8-27B",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 3380983,
-        "hfLikes": 21614,
-        "lastApiCheck": "2026-12-21"
+        "hfDownloads": 3196974,
+        "hfLikes": 21623,
+        "lastApiCheck": "2026-12-26"
       }
     },
     {
@@ -796,11 +796,11 @@
         "ja": "並列サブエージェント開発・高速反復・低コストCI",
         "es": "Subagentes de código paralelos e iteración rápida de bajo coste"
       },
-      "minVramOrPrice": "Free Tier / Google AI Pro · $1.50/$7.50 API",
+      "minVramOrPrice": "Google AI Plus ($4.99+) · Free in Antigravity · $1.50/$7.50 API",
       "licenseOrAccess": "Cloud Web · Antigravity · API",
       "officialUrl": "https://aistudio.google.com",
       "openRouterId": "google/gemini-helium",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1048576,
         "lastApiCheck": "2026-12-21"
@@ -815,12 +815,12 @@
       "track": "local",
       "category": "coding",
       "primaryBenchmark": "Terminal-Bench 4.1 (61.1) · OSWorld 83.3 · SWE-sweep 13.1",
-      "scoreDisplay": "#1 Open Coding · Terminal-Bench 61.1 · MIT",
+      "scoreDisplay": "FrontierCode-AA 28.4% · Terminal-Bench 61.1 · MIT",
       "highlight": {
-        "en": "Dec 14, 2026 checkpoint (1214) leaps to 61.1 on Terminal-Bench 4.1, 83.3 on OSWorld V2.1, and 13.1 on SWE-sweep with native parallel tool calling under an MIT license—the #1 enterprise self-hosted coding engine.",
-        "ko": "12월 14일 1214 업데이트로 Terminal-Bench 4.1 61.1점, OSWorld V2.1 83.3점, SWE-sweep 13.1점과 네이티브 병렬 툴 호출을 달성한 MIT 오픈웨이트 코딩·에이전트 1위 모델입니다.",
-        "ja": "12月14日1214更新でTerminal-Bench 61.1・OSWorld 83.3・SWE-sweep 13.1・並列ツール実行を達成したMITオープンコーディング首位。",
-        "es": "La versión 1214 salta a 61.1 en Terminal-Bench 4.1, 83.3 en OSWorld V2.1 y 13.1 en SWE-sweep con llamadas paralelas bajo licencia MIT."
+        "en": "Dec 14, 2026 checkpoint (1214) leaps to 61.1 on Terminal-Bench 4.1, 83.3 on OSWorld V2.1, and 13.1 on SWE-sweep with native parallel tool calling under an MIT license. In Artificial Analysis tests it leads Kimi K3.1 Pro on FrontierCode-AA 2.0 (28.4% vs 25.5%) but trails it on Terminal-Bench 4.1 (55.6% vs 69.2%).",
+        "ko": "12월 14일 1214 업데이트로 Terminal-Bench 4.1 61.1점, OSWorld V2.1 83.3점, SWE-sweep 13.1점과 네이티브 병렬 툴 호출을 달성한 MIT 오픈웨이트 모델입니다. Artificial Analysis 시험에서는 FrontierCode-AA 2.0이 28.4%로 Kimi K3.1 Pro(25.5%)를 앞서지만, Terminal-Bench 4.1은 55.6%로 Kimi(69.2%)에 뒤집니다.",
+        "ja": "12月14日1214更新でTerminal-Bench 61.1・OSWorld 83.3・SWE-sweep 13.1・並列ツール実行を達成したMITオープンモデル。AA計測ではFrontierCode-AA 2.0が28.4%とKimi K3.1 Pro（25.5%）を上回る一方、Terminal-Bench 4.1は55.6%でKimi（69.2%）に及びません。",
+        "es": "La versión 1214 salta a 61.1 en Terminal-Bench 4.1, 83.3 en OSWorld V2.1 y 13.1 en SWE-sweep con llamadas paralelas bajo licencia MIT. Según Artificial Analysis supera a Kimi K3.1 Pro en FrontierCode-AA 2.0 (28.4% vs 25.5%), pero queda detrás en Terminal-Bench 4.1 (55.6% vs 69.2%)."
       },
       "bestFor": {
         "en": "Self-hosted enterprise coding agents, computer-use & parallel tool calls",
@@ -834,11 +834,11 @@
       "localModelSlug": "deepseek-v4-1-flash-1214",
       "hfRepoId": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "openRouterId": "deepseek/deepseek-v4.1-flash-1214",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 134345,
-        "hfLikes": 4477,
-        "lastApiCheck": "2026-12-22",
+        "hfDownloads": 210061,
+        "hfLikes": 5095,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -871,9 +871,9 @@
       "openRouterId": "moonshotai/kimi-k3.1-pro",
       "lastVerified": "2026-12-21",
       "liveMetrics": {
-        "hfDownloads": 187819,
-        "hfLikes": 2484,
-        "lastApiCheck": "2026-12-21",
+        "hfDownloads": 184917,
+        "hfLikes": 2654,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -934,9 +934,9 @@
       "openRouterId": "meta/muse-glimmer-1.5",
       "lastVerified": "2026-12-22",
       "liveMetrics": {
-        "hfDownloads": 84868,
-        "hfLikes": 18,
-        "lastApiCheck": "2026-12-22",
+        "hfDownloads": 64525,
+        "hfLikes": 1913,
+        "lastApiCheck": "2026-12-26",
         "contextLength": 1048576
       }
     },
@@ -971,7 +971,7 @@
       "liveMetrics": {
         "hfDownloads": 3380983,
         "hfLikes": 21614,
-        "lastApiCheck": "2026-12-21"
+        "lastApiCheck": "2026-12-26"
       }
     },
     {
@@ -983,7 +983,7 @@
       "track": "cloud",
       "category": "image",
       "primaryBenchmark": "Artificial Analysis Image Arena v2.1 #1",
-      "scoreDisplay": "~1,265 Elo (#1 Overall)",
+      "scoreDisplay": "1,265 Elo (#1 Overall)",
       "highlight": {
         "en": "Sits at #1 on the December 2026 Artificial Analysis Text-to-Image Arena (~1,265 Elo) with unmatched multi-object adherence, typography, and iterative edits.",
         "ko": "2026년 12월 Artificial Analysis Text-to-Image Arena 1위(~1,265 Elo)! 정교한 다중 객체 지시 이행, 완벽한 텍스트 렌더링, 대화형 편집 최강자입니다.",
@@ -999,20 +999,47 @@
       "minVramOrPrice": "ChatGPT Plus / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
       "rank": 2,
       "combinedRank": 2,
+      "id": "cloud-image-nano-banana-3",
+      "name": "Google Nano Banana 3",
+      "provider": "Google DeepMind",
+      "track": "cloud",
+      "category": "image",
+      "primaryBenchmark": "Artificial Analysis Image Arena v2.1 #5 (1,214)",
+      "scoreDisplay": "1,214 Elo · $33.60 / 1K Images",
+      "highlight": {
+        "en": "New in December 2026, Google’s image model scores 1,214 Elo on the Artificial Analysis Text-to-Image Arena, the best result outside OpenAI, and generates and edits images inside the Gemini app.",
+        "ko": "2026년 12월에 나온 구글의 이미지 모델입니다. Artificial Analysis 이미지 아레나에서 1,214점으로 OpenAI 모델을 뺀 최고 점수이며, 제미나이 앱 안에서 바로 이미지를 만들고 고칠 수 있습니다.",
+        "ja": "2026年12月登場のGoogle画像モデル。AA Image Arenaで1,214 EloとOpenAI以外では最高スコア。Geminiアプリ内で生成・編集できます。",
+        "es": "Nuevo en diciembre de 2026: el modelo de imagen de Google logra 1.214 Elo en Artificial Analysis, el mejor resultado fuera de OpenAI, y crea y edita imágenes dentro de la app Gemini."
+      },
+      "bestFor": {
+        "en": "Everyday image creation & edits in the Gemini app",
+        "ko": "제미나이 앱에서 바로 만드는 일상 이미지·편집",
+        "ja": "Geminiアプリでの日常的な画像生成・編集",
+        "es": "Creación y edición diaria de imágenes en la app Gemini"
+      },
+      "minVramOrPrice": "Gemini App · API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://deepmind.google/models/nano-banana/",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 3,
+      "combinedRank": 3,
       "id": "cloud-image-mai27",
       "name": "Microsoft MAI-Image-2.7",
       "provider": "Microsoft AI",
       "track": "cloud",
       "category": "image",
-      "primaryBenchmark": "Artificial Analysis Image Arena Top Tier",
-      "scoreDisplay": "Top Proprietary Photorealism",
+      "primaryBenchmark": "Artificial Analysis Image Arena v2.1 #6 (1,206)",
+      "scoreDisplay": "1,206 Elo · Photorealism",
       "highlight": {
-        "en": "Ranks right behind OpenAI's flagship on AA-Image-T2I v2.1 for clean photorealistic textures, lighting fidelity, and commercial prompt accuracy.",
+        "en": "Scores 1,206 Elo on AA-Image-T2I v2.1, right behind OpenAI and Google’s Nano Banana 3, for clean photorealistic textures, lighting fidelity, and commercial prompt accuracy.",
         "ko": "AA Image Arena v2.1 최상위권에 오른 Microsoft의 최신 이미지 모델! 깔끔한 실사 질감, 조명 정확도, 프롬프트 충실도가 탁월합니다.",
         "ja": "AA Image Arena上位に食い込むMicrosoftの最新モデル。自然な実写質感とプロンプト忠実度が高評価。",
         "es": "En la cima de AA Image Arena por su fotorrealismo limpio y fidelidad comercial al prompt."
@@ -1026,52 +1053,17 @@
       "minVramOrPrice": "Copilot / Azure API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://copilot.microsoft.com",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
-      "rank": 1,
-      "combinedRank": 3,
-      "id": "local-image-flux3",
-      "name": "Black Forest Labs FLUX 3.1 / FLUX 3 Klein",
-      "provider": "Black Forest Labs",
-      "track": "local",
-      "category": "image",
-      "primaryBenchmark": "AA Image Arena Open-Weight #1",
-      "scoreDisplay": "~1,185 Elo · #1 Open Image",
-      "highlight": {
-        "en": "Leads all open-weight image models on Artificial Analysis (~1,183–1,185 Elo), with FLUX 3 Klein optimized directly for local ComfyUI & FP8/GGUF GPUs.",
-        "ko": "Artificial Analysis 오픈웨이트 이미지 1위(~1,185 Elo)! 상용 최상위권을 바짝 추격하며 FLUX 3 Klein은 로컬 ComfyUI·FP8/GGUF 환경에 최적화되어 있습니다.",
-        "ja": "AA Image Arenaオープンウェイト首位（約1,185 Elo）。FLUX 3 KleinはローカルComfyUI・FP8/GGUFに最適化。",
-        "es": "Líder open-weight en Image Arena (~1,185 Elo), con FLUX 3 Klein optimizado para ComfyUI local."
-      },
-      "bestFor": {
-        "en": "Top open-weight fidelity & unlimited ComfyUI workflows",
-        "ko": "최고 화질 무제한 로컬 이미지 생성(ComfyUI · FP8/GGUF)",
-        "ja": "最高画質の無制限ローカル画像生成（ComfyUI）",
-        "es": "Máxima calidad local ilimitada en ComfyUI"
-      },
-      "minVramOrPrice": "12–24 GB VRAM (FP8 / GGUF)",
-      "licenseOrAccess": "Open-Weight (BFL License)",
-      "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
-      "localModelSlug": "flux-1-dev",
-      "hfRepoId": "black-forest-labs/flux-3-image-klein-comfy",
-      "lastVerified": "2026-12-21",
-      "liveMetrics": {
-        "hfDownloads": 1026350,
-        "hfLikes": 5433,
-        "lastApiCheck": "2026-12-21"
-      }
-    },
-    {
-      "rank": 3,
-      "combinedRank": 4,
+      "rank": 4,
       "id": "cloud-image-kling4",
       "name": "Kling Image 4.0 / Midjourney",
       "provider": "Kuaishou / Midjourney",
       "track": "cloud",
       "category": "image",
-      "primaryBenchmark": "AA Image Arena & Visual Aesthetics",
-      "scoreDisplay": "Top Cinematic & Character Aesthetics",
+      "primaryBenchmark": "AA Image Arena v2.1 #11 (Kling 1,178)",
+      "scoreDisplay": "1,178 Elo (Kling) · Cinematic Style",
       "highlight": {
         "en": "Kling Image 4.0 surges into the top Image Arena tier alongside Midjourney for cinematic lighting, portrait aesthetics, and visual style consistency.",
         "ko": "Kling Image 4.0과 Midjourney가 시네마틱 조명, 인물 표현, 일관된 화보 스타일 분야에서 최상위 상용 이미지 서비스로 자리 잡았습니다.",
@@ -1087,23 +1079,88 @@
       "minVramOrPrice": "Free Credits / $10–$30 mo",
       "licenseOrAccess": "Cloud Web",
       "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 1,
+      "combinedRank": 4,
+      "id": "local-image-ming-02",
+      "name": "Ming-Image-0.2-Design",
+      "provider": "inclusionAI (Ant Group)",
+      "track": "local",
+      "category": "image",
+      "primaryBenchmark": "AA Image Arena Open-Weight #1 (1,094)",
+      "scoreDisplay": "1,094 Elo · #1 Open Image · MIT",
+      "highlight": {
+        "en": "The highest-scoring open-weight image model on Artificial Analysis (1,094 Elo) and MIT-licensed. The developers tested it on one GPU with 80 GB of VRAM, so it is a server model rather than one for a home PC.",
+        "ko": "Artificial Analysis 오픈웨이트 이미지 모델 중 점수가 가장 높고(1,094점) MIT 라이선스입니다. 다만 개발사가 확인한 사양이 VRAM 80GB 그래픽카드라, 집 PC보다는 서버용입니다.",
+        "ja": "AA Image Arenaのオープンウェイト首位（1,094 Elo）でMITライセンス。開発元の検証環境はVRAM 80GBのGPU1枚で、家庭用PCよりサーバー向けです。",
+        "es": "El modelo de imagen abierto con mayor puntuación en Artificial Analysis (1.094 Elo) y licencia MIT. Sus autores lo probaron en una GPU con 80 GB de VRAM: es para servidores, no para un PC doméstico."
+      },
+      "bestFor": {
+        "en": "Design & poster images on a server GPU",
+        "ko": "서버 GPU로 만드는 디자인·포스터 이미지",
+        "ja": "サーバーGPUでのデザイン・ポスター制作",
+        "es": "Diseño y pósters con GPU de servidor"
+      },
+      "minVramOrPrice": "80 GB VRAM (developer-tested)",
+      "licenseOrAccess": "MIT (100% Free)",
+      "officialUrl": "https://huggingface.co/inclusionAI/Ming-Image-0.2-Design",
+      "hfRepoId": "inclusionAI/Ming-Image-0.2-Design",
+      "lastVerified": "2026-12-26",
+      "liveMetrics": {
+        "hfDownloads": 7267,
+        "hfLikes": 537,
+        "lastApiCheck": "2026-12-26"
+      }
     },
     {
       "rank": 2,
       "combinedRank": 5,
+      "id": "local-image-minimax-h3",
+      "name": "MiniMax H3-Image",
+      "provider": "MiniMax / Comfy-Org",
+      "track": "local",
+      "category": "image",
+      "primaryBenchmark": "AA Image Arena Open-Weight #2 (1,064)",
+      "scoreDisplay": "1,064 Elo · ComfyUI Ready",
+      "highlight": {
+        "en": "Second among open-weight image models on Artificial Analysis (1,064 Elo). Comfy-Org’s compressed versions shrink the main file to 12.5–21 GB, but a 15.7 GB text encoder comes on top, so plan for a 24 GB GPU with plenty of RAM.",
+        "ko": "Artificial Analysis 오픈웨이트 이미지 모델 2위(1,064점)입니다. Comfy-Org 압축판은 본체가 12.5~21GB로 줄지만 15.7GB짜리 텍스트 인코더가 따로 필요해, 24GB 그래픽카드와 넉넉한 램을 권합니다.",
+        "ja": "AAのオープンウェイト画像モデル2位（1,064 Elo）。Comfy-Orgの圧縮版は本体12.5〜21GBですが、別途15.7GBのテキストエンコーダーが必要なため、24GB GPUと十分なRAMを推奨。",
+        "es": "Segundo entre los modelos de imagen abiertos en Artificial Analysis (1.064 Elo). Las versiones comprimidas de Comfy-Org reducen el archivo principal a 12,5–21 GB, más un codificador de texto de 15,7 GB: conviene una GPU de 24 GB y bastante RAM."
+      },
+      "bestFor": {
+        "en": "High-quality local images & edits in ComfyUI",
+        "ko": "ComfyUI에서 만드는 고화질 로컬 이미지·편집",
+        "ja": "ComfyUIでの高品質ローカル画像生成・編集",
+        "es": "Imágenes y edición locales de alta calidad en ComfyUI"
+      },
+      "minVramOrPrice": "24 GB VRAM + RAM offload (NVFP4 / INT8)",
+      "licenseOrAccess": "MiniMax Community (approval needed above $1M revenue or for hosting)",
+      "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3-Image",
+      "hfRepoId": "Comfy-Org/MiniMax-H3-Image",
+      "lastVerified": "2026-12-26",
+      "liveMetrics": {
+        "hfDownloads": 5238004,
+        "hfLikes": 602,
+        "lastApiCheck": "2026-12-26"
+      }
+    },
+    {
+      "rank": 3,
       "id": "local-image-qwen21",
       "name": "Alibaba Qwen-Image 2.1",
       "provider": "Alibaba Qwen / Comfy-Org",
       "track": "local",
       "category": "image",
-      "primaryBenchmark": "Open Multilingual Text & Image Editing",
-      "scoreDisplay": "9.2M+ HF Downloads · Top Editing",
+      "primaryBenchmark": "AA Image Arena Open-Weight #3 (1,046)",
+      "scoreDisplay": "1,046 Elo · Non-Commercial",
       "highlight": {
-        "en": "Exploded past 9M Hugging Face downloads for crisp multilingual text rendering (including CJK/Korean), native image editing, and fast Turbo GGUF variants.",
-        "ko": "Hugging Face 900만 회 이상 다운로드! 한글·영문 다국어 텍스트 삽입과 정밀 이미지 편집에서 압도적인 최신 오픈웨이트 이미지 모델입니다.",
-        "ja": "Hugging Face 900万DL突破！日本語・英語の文字描写と精密な画像編集で圧倒的評価。",
-        "es": "Más de 9M de descargas en Hugging Face por su renderizado multilingüe de texto y edición nativa."
+        "en": "Exploded past 9M Hugging Face downloads for crisp multilingual text rendering (including CJK/Korean), native image editing, and fast Turbo GGUF variants. The license allows non-commercial use only; commercial work needs a separate license from Alibaba.",
+        "ko": "Hugging Face 900만 회 이상 다운로드! 한글·영문 다국어 텍스트 삽입과 정밀 이미지 편집에서 압도적인 최신 오픈웨이트 이미지 모델입니다. 단, 라이선스가 비상업적 이용만 허용하므로 상업용으로 쓰려면 알리바바의 별도 허락이 필요합니다.",
+        "ja": "Hugging Face 900万DL突破！日本語・英語の文字描写と精密な画像編集で圧倒的評価。 ただしライセンスは非商用限定で、商用利用にはAlibabaの別途許諾が必要です。",
+        "es": "Más de 9M de descargas en Hugging Face por su renderizado multilingüe de texto y edición nativa. La licencia solo permite uso no comercial; para uso comercial hace falta una licencia aparte de Alibaba."
       },
       "bestFor": {
         "en": "Multilingual posters, thumbnails & local image editing",
@@ -1112,19 +1169,50 @@
         "es": "Pósters multilingües, miniaturas y edición local"
       },
       "minVramOrPrice": "12–16 GB VRAM (Turbo GGUF)",
-      "licenseOrAccess": "Apache 2.0 (100% Free)",
+      "licenseOrAccess": "Qwen Research License (Non-Commercial Only)",
       "officialUrl": "https://huggingface.co/Comfy-Org/Qwen-Image-2.1",
-      "localModelSlug": "flux-1-schnell",
       "hfRepoId": "Comfy-Org/Qwen-Image-2.1",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 10381314,
-        "hfLikes": 1407,
-        "lastApiCheck": "2026-12-21"
+        "hfDownloads": 10981176,
+        "hfLikes": 1416,
+        "lastApiCheck": "2026-12-26"
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
+      "id": "local-image-flux3",
+      "name": "Black Forest Labs FLUX 3 Image Klein",
+      "provider": "Black Forest Labs",
+      "track": "local",
+      "category": "image",
+      "primaryBenchmark": "AA Image Arena v2.1 (1,037)",
+      "scoreDisplay": "1,037 Elo · Light ComfyUI Model",
+      "highlight": {
+        "en": "A light open-weight image model: the main file is about 5.3–5.8 GB in ComfyUI’s compressed versions, plus a 4.9 GB text encoder. It scores 1,037 Elo on Artificial Analysis. The stronger FLUX 3.1 Image (1,185) is API-only and has no downloadable weights.",
+        "ko": "가벼운 오픈웨이트 이미지 모델입니다. ComfyUI 압축판 본체가 약 5.3~5.8GB, 텍스트 인코더가 4.9GB입니다. Artificial Analysis 점수는 1,037점입니다. 더 강력한 FLUX 3.1 Image(1,185점)는 내려받을 수 없는 API 전용 모델입니다.",
+        "ja": "軽量なオープンウェイト画像モデル。ComfyUI圧縮版の本体は約5.3〜5.8GB、テキストエンコーダーは4.9GB。AAスコアは1,037 Elo。より高性能なFLUX 3.1 Image（1,185）はAPI専用で重みは非公開です。",
+        "es": "Un modelo de imagen abierto y ligero: unos 5,3–5,8 GB en las versiones comprimidas de ComfyUI más un codificador de texto de 4,9 GB. Logra 1.037 Elo en Artificial Analysis. FLUX 3.1 Image (1.185), más potente, solo existe por API."
+      },
+      "bestFor": {
+        "en": "Fast local ComfyUI images on 8–16 GB GPUs",
+        "ko": "8~16GB 그래픽카드의 빠른 ComfyUI 로컬 이미지",
+        "ja": "8〜16GB GPUでの高速ローカル画像生成（ComfyUI）",
+        "es": "Imágenes locales rápidas en ComfyUI con 8–16 GB"
+      },
+      "minVramOrPrice": "8–16 GB VRAM (NVFP4 / INT8)",
+      "licenseOrAccess": "FLUX Kommunity License (non-commercial, limited exceptions)",
+      "officialUrl": "https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy",
+      "hfRepoId": "black-forest-labs/flux-3-image-klein-comfy",
+      "lastVerified": "2026-12-26",
+      "liveMetrics": {
+        "hfDownloads": 1142575,
+        "hfLikes": 5832,
+        "lastApiCheck": "2026-12-26"
+      }
+    },
+    {
+      "rank": 5,
       "id": "local-image-flux1-sdxl",
       "name": "FLUX.1 Dev / SDXL (LoRA Ecosystem)",
       "provider": "Black Forest Labs / Stability AI",
@@ -1159,18 +1247,45 @@
     {
       "rank": 1,
       "combinedRank": 1,
+      "id": "cloud-audio-qwen-tts",
+      "name": "Alibaba Qwen-Audio 3.1 TTS Plus",
+      "provider": "Alibaba Cloud",
+      "track": "cloud",
+      "category": "audio",
+      "primaryBenchmark": "Artificial Analysis Speech Arena #1 (1,360)",
+      "scoreDisplay": "1,360 Elo · $19 / 1M Characters",
+      "highlight": {
+        "en": "Tops the December 2026 Artificial Analysis Speech Arena at 1,360 Elo. The next four, Mistral Voxtral 3.1 TTS (1,348), Fish Audio S3 Pro (1,344) and ElevenLabs v4 Turbo and v4 (1,344 and 1,342), are within the margin of error.",
+        "ko": "2026년 12월 Artificial Analysis 음성 아레나 1위(1,360점)입니다. 바로 뒤의 Mistral Voxtral 3.1 TTS(1,348), Fish Audio S3 Pro(1,344), ElevenLabs v4 Turbo·v4(1,344·1,342)와는 오차 범위 안의 차이입니다.",
+        "ja": "2026年12月のAA Speech Arena首位（1,360 Elo）。続くMistral Voxtral 3.1 TTS（1,348）、Fish Audio S3 Pro（1,344）、ElevenLabs v4 Turbo・v4（1,344・1,342）とは誤差範囲内の差です。",
+        "es": "Lidera AA Speech Arena en diciembre de 2026 con 1.360 Elo. Los cuatro siguientes, Mistral Voxtral 3.1 TTS (1.348), Fish Audio S3 Pro (1.344) y ElevenLabs v4 Turbo y v4 (1.344 y 1.342), están dentro del margen de error."
+      },
+      "bestFor": {
+        "en": "Natural text-to-speech inside your own app",
+        "ko": "내 앱·서비스에 넣는 자연스러운 음성 합성",
+        "ja": "自社アプリに組み込む自然な音声合成",
+        "es": "Texto a voz natural integrado en tu propia app"
+      },
+      "minVramOrPrice": "Pay-as-you-go API",
+      "licenseOrAccess": "Cloud API",
+      "officialUrl": "https://www.alibabacloud.com/help/en/model-studio/text-to-speech",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 2,
+      "combinedRank": 3,
       "id": "cloud-audio-eleven-v4",
       "name": "ElevenLabs Eleven v4 / v4 Turbo",
       "provider": "ElevenLabs",
       "track": "cloud",
       "category": "audio",
-      "primaryBenchmark": "Artificial Analysis Speech Arena #1",
-      "scoreDisplay": "#1 Expressive TTS & Voice Agents",
+      "primaryBenchmark": "AA Speech Arena Top 5 (v4 Turbo 1,344)",
+      "scoreDisplay": "1,344 Elo · Expressive TTS & Agents",
       "highlight": {
-        "en": "Leads the December 2026 Artificial Analysis Speech Arena for human-like emotional nuance, multilingual dubbing, and real-time voice agents.",
-        "ko": "2026년 12월 Artificial Analysis Speech Arena 1위! 감정 표현이 자연스러운 TTS, 다국어 더빙, 실시간 음성 에이전트 분야 최강자입니다.",
-        "ja": "2026年12月AA Speech Arena首位。豊かな感情表現TTS・多言語吹き替え・音声エージェントの王者。",
-        "es": "Número 1 en AA Speech Arena en diciembre de 2026 en expresividad vocal, doblaje y agentes de voz."
+        "en": "In the top five of the December 2026 Artificial Analysis Speech Arena, within the margin of error of first place, with expressive speech, multilingual dubbing and real-time voice agents in one easy web app.",
+        "ko": "2026년 12월 Artificial Analysis 음성 아레나 상위 5위 안으로, 1위와 오차 범위 안의 차이입니다. 감정 표현이 자연스러운 음성, 다국어 더빙, 실시간 음성 에이전트를 웹에서 바로 쓸 수 있습니다.",
+        "ja": "2026年12月のAA Speech Arenaで上位5位以内、首位とは誤差範囲内。感情豊かなTTS・多言語吹き替え・音声エージェントをWebですぐ使えます。",
+        "es": "Entre los cinco primeros de AA Speech Arena en diciembre de 2026, dentro del margen de error del primero, con voz expresiva, doblaje multilingüe y agentes de voz en una sola web."
       },
       "bestFor": {
         "en": "YouTube narration, multilingual dubbing & voice agents",
@@ -1178,10 +1293,10 @@
         "ja": "YouTubeナレーション・多言語吹き替え・音声エージェント",
         "es": "Locución de YouTube, doblaje y agentes de voz"
       },
-      "minVramOrPrice": "Free Tier / $5+ mo",
+      "minVramOrPrice": "Free Tier / Starter $6/mo ($5 yearly)",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://elevenlabs.io",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
       "rank": 1,
@@ -1217,20 +1332,19 @@
       }
     },
     {
-      "rank": 2,
-      "combinedRank": 3,
+      "rank": 3,
       "id": "cloud-audio-cartesia",
       "name": "Cartesia Sonic 3.6 & Managed Agents",
       "provider": "Cartesia",
       "track": "cloud",
       "category": "audio",
-      "primaryBenchmark": "AA Speech & Live Voice Agent Arena",
-      "scoreDisplay": "#1 Ultra-Low Latency Live Voice",
+      "primaryBenchmark": "AA Speech Arena #10 (Sonic 3.6 · 1,297)",
+      "scoreDisplay": "1,297 Elo · Low-Latency Live Voice",
       "highlight": {
-        "en": "Top-ranked alongside ElevenLabs for ultra-low-latency streaming speech synthesis and natural real-time conversational voice agents.",
-        "ko": "초저지연 실시간 스트리밍 음성과 자연스러운 대화형 보이스 에이전트 부문에서 ElevenLabs와 양대 산맥을 이루는 최상위 서비스입니다.",
-        "ja": "超低遅延ストリーミング音声とリアルタイム会話エージェントでElevenLabsと双璧をなす最上位。",
-        "es": "Junto a ElevenLabs, lidera en latencia ultrabaja y agentes de voz conversacionales en vivo."
+        "en": "Built for low-latency streaming speech and real-time conversational voice agents. Sonic 3.6 ranks tenth on the Artificial Analysis Speech Arena (1,297 Elo).",
+        "ko": "지연이 짧은 실시간 스트리밍 음성과 대화형 음성 에이전트에 맞춘 서비스입니다. Sonic 3.6은 Artificial Analysis 음성 아레나 10위(1,297점)입니다.",
+        "ja": "低遅延ストリーミング音声とリアルタイム会話エージェント向け。Sonic 3.6はAA Speech Arenaで10位（1,297 Elo）。",
+        "es": "Pensado para voz en streaming de baja latencia y agentes conversacionales en vivo. Sonic 3.6 es décimo en AA Speech Arena (1.297 Elo)."
       },
       "bestFor": {
         "en": "Real-time phone/web voice agents & instant TTS",
@@ -1241,7 +1355,7 @@
       "minVramOrPrice": "Free Tier / Usage API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://cartesia.ai",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
       "rank": 2,
@@ -1278,7 +1392,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
       "combinedRank": 5,
       "id": "cloud-audio-gemini-clova",
       "name": "Google Gemini Omni Live & Naver ClovaNote",
@@ -1312,17 +1426,17 @@
     {
       "rank": 3,
       "id": "local-audio-kokoro-qwen",
-      "name": "Kokoro-82M & Qwen-Audio TTS",
+      "name": "Kokoro-82M & Qwen3-TTS",
       "provider": "Hexgrad / Alibaba Qwen",
       "track": "local",
       "category": "audio",
       "primaryBenchmark": "Open-Weight TTS & Controlled Voice",
-      "scoreDisplay": "13.6M+ HF Downloads · Apache 2.0",
+      "scoreDisplay": "Runs on CPU · Apache 2.0",
       "highlight": {
-        "en": "Kokoro-82M (13.6M+ monthly downloads, runs on CPU) and Qwen-Audio 3.1 TTS bring expressive open-weight voice synthesis for $0.",
-        "ko": "월 1,360만+ 다운로드로 CPU에서도 돌아가는 초경량 Kokoro-82M과 제어형 음성에 강한 Qwen-Audio TTS가 무료 오픈 TTS를 주도합니다.",
-        "ja": "月1,360万DL超でCPUでも動くKokoro-82MとQwen-Audio TTSが無料オープンTTSを牽引。",
-        "es": "Kokoro-82M (13.6M+ descargas, corre en CPU) y Qwen-Audio TTS lideran la síntesis vocal abierta."
+        "en": "Kokoro-82M (13.8M downloads a month) runs even without a graphics card, and Qwen3-TTS 1.7B adds voice cloning and design. Both are Apache 2.0, so commercial use is free.",
+        "ko": "Kokoro-82M(월 1,380만 회 다운로드)은 그래픽카드 없이도 돌아가고, Qwen3-TTS 1.7B는 목소리 복제·설계까지 됩니다. 둘 다 Apache 2.0이라 상업용으로도 무료입니다.",
+        "ja": "Kokoro-82M（月1,380万DL）はGPUなしでも動作し、Qwen3-TTS 1.7Bは声の複製・設計にも対応。どちらもApache 2.0で商用無料です。",
+        "es": "Kokoro-82M (13,8M descargas al mes) funciona incluso sin tarjeta gráfica y Qwen3-TTS 1.7B añade clonación y diseño de voz. Ambos son Apache 2.0, gratis también para uso comercial."
       },
       "bestFor": {
         "en": "Free offline Shorts voiceovers & local voice assistants",
@@ -1335,11 +1449,11 @@
       "officialUrl": "https://huggingface.co/hexgrad/Kokoro-82M",
       "localModelSlug": "kokoro-82m-tts",
       "hfRepoId": "hexgrad/Kokoro-82M",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 13839253,
-        "hfLikes": 7565,
-        "lastApiCheck": "2026-12-21"
+        "hfDownloads": 13830024,
+        "hfLikes": 7601,
+        "lastApiCheck": "2026-12-26"
       }
     },
     {
@@ -1372,121 +1486,179 @@
     {
       "rank": 1,
       "combinedRank": 1,
+      "id": "cloud-video-kling45",
+      "name": "Kling 4.5 Preview",
+      "provider": "Kuaishou",
+      "track": "cloud",
+      "category": "video",
+      "primaryBenchmark": "Artificial Analysis Video Arena v2.1 #1 (T2V & I2V)",
+      "scoreDisplay": "1,269 Elo T2V · 1,246 I2V (#1)",
+      "highlight": {
+        "en": "First on both Artificial Analysis video leaderboards in December 2026: 1,269 Elo for text-to-video and 1,246 for image-to-video, with audio.",
+        "ko": "2026년 12월 Artificial Analysis 영상 순위 두 부문 모두 1위입니다. 글로 만드는 영상 1,269점, 사진으로 만드는 영상 1,246점(소리 포함 기준)입니다.",
+        "ja": "2026年12月のAA Video Arenaで2部門とも首位。テキスト→動画1,269、画像→動画1,246 Elo（音声付き）。",
+        "es": "Primero en ambas clasificaciones de vídeo de Artificial Analysis en diciembre de 2026: 1.269 Elo en texto a vídeo y 1.246 en imagen a vídeo, con audio."
+      },
+      "bestFor": {
+        "en": "Best overall text-to-video & image-to-video",
+        "ko": "글·사진으로 만드는 최고 품질 영상",
+        "ja": "テキスト・画像からの最高品質動画",
+        "es": "La mejor calidad en texto e imagen a vídeo"
+      },
+      "minVramOrPrice": "Free Credits / Paid · $14.76/min API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://kling.ai/",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 2,
+      "combinedRank": 2,
+      "id": "cloud-video-muse2",
+      "name": "Meta Muse Video 2",
+      "provider": "Meta",
+      "track": "cloud",
+      "category": "video",
+      "primaryBenchmark": "AA Video Arena v2.1 #2 T2V (1,262)",
+      "scoreDisplay": "1,262 Elo T2V · $4.80 / min",
+      "highlight": {
+        "en": "Statistically level with Kling 4.5 in text-to-video (1,262 vs 1,269 Elo) and first when sound is left out, at about a third of Kling’s API price per minute.",
+        "ko": "글로 만드는 영상에서 Kling 4.5와 오차 범위 안의 2위(1,262점)이고, 소리를 뺀 순위에서는 1위입니다. 분당 API 가격은 Kling의 약 3분의 1입니다.",
+        "ja": "テキスト→動画でKling 4.5と誤差範囲内の2位（1,262 Elo）、音声なし部門では首位。1分あたりのAPI価格はKlingの約3分の1です。",
+        "es": "En texto a vídeo empata estadísticamente con Kling 4.5 (1.262 frente a 1.269 Elo) y es primero sin audio, con cerca de un tercio de su precio de API por minuto."
+      },
+      "bestFor": {
+        "en": "High-quality text-to-video at a low price",
+        "ko": "저렴한 고품질 글→영상",
+        "ja": "低価格の高品質テキスト動画",
+        "es": "Texto a vídeo de alta calidad a bajo precio"
+      },
+      "minVramOrPrice": "$4.80/min API (720p)",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://ai.meta.com/muse/",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 3,
+      "combinedRank": 3,
+      "id": "cloud-video-seedance26",
+      "name": "ByteDance Dreamina Seedance 2.6",
+      "provider": "ByteDance",
+      "track": "cloud",
+      "category": "video",
+      "primaryBenchmark": "AA Video Arena v2.1 #2 I2V (1,217) · #3 T2V (1,238)",
+      "scoreDisplay": "1,238 Elo T2V · 1,217 I2V",
+      "highlight": {
+        "en": "Second in image-to-video (1,217 Elo) and third in text-to-video (1,238) on Artificial Analysis, but the most expensive of the top three at about $37 per minute through the API.",
+        "ko": "Artificial Analysis에서 사진→영상 2위(1,217점), 글→영상 3위(1,238점)입니다. 다만 API 가격은 분당 약 37달러로 상위 3개 중 가장 비쌉니다.",
+        "ja": "AAで画像→動画2位（1,217 Elo）、テキスト→動画3位（1,238 Elo）。ただしAPIは1分約37ドルと上位3モデルで最も高価です。",
+        "es": "Segundo en imagen a vídeo (1.217 Elo) y tercero en texto a vídeo (1.238) en Artificial Analysis, aunque es el más caro de los tres: unos 37 dólares por minuto vía API."
+      },
+      "bestFor": {
+        "en": "Image-to-video clips & ads",
+        "ko": "사진→영상 쇼츠·광고",
+        "ja": "画像からのショート動画・広告",
+        "es": "Clips y anuncios a partir de imágenes"
+      },
+      "minVramOrPrice": "Paid Credits · $37.32/min API",
+      "licenseOrAccess": "Cloud Web · API",
+      "officialUrl": "https://dreamina.capcut.com/",
+      "lastVerified": "2026-12-26"
+    },
+    {
+      "rank": 4,
       "id": "cloud-video-wan3",
       "name": "Alibaba Wan 3.0 & Utopai X",
       "provider": "Alibaba / Utopai",
       "track": "cloud",
       "category": "video",
-      "primaryBenchmark": "Artificial Analysis Video Arena v2.1 #1",
-      "scoreDisplay": "~1,172 Elo (#1 Overall T2V)",
+      "primaryBenchmark": "AA Video Arena v2.1 T2V #7–8 (1,172 · 1,168)",
+      "scoreDisplay": "1,168–1,172 Elo T2V",
       "highlight": {
-        "en": "Lead the December 2026 Artificial Analysis Text-to-Video Arena (~1,172 Elo) for physical realism, camera fidelity, and audio-synced video generation.",
-        "ko": "2026년 12월 Artificial Analysis Text-to-Video Arena 최정상(~1,172 Elo)! 물리적 사실감, 카메라 워크, 오디오 동기화 영상 품질에서 1위를 다툽니다.",
-        "ja": "2026年12月AA Video Arena首位（約1,172 Elo）。物理リアリズム・カメラワーク・音声同期で最高峰。",
-        "es": "Líderes en AA Video Arena v2.1 (~1,172 Elo) en dic. 2026 por realismo físico y audio sincronizado."
+        "en": "Seventh and eighth on the December 2026 Artificial Analysis Text-to-Video Arena (Utopai X 1,172, Wan 3.0 1,168 Elo), with audio-synced video generation.",
+        "ko": "2026년 12월 Artificial Analysis 글→영상 순위 7~8위(Utopai X 1,172점, Wan 3.0 1,168점)이며, 소리가 맞춰진 영상을 만듭니다.",
+        "ja": "2026年12月のAA Text-to-Video Arenaで7〜8位（Utopai X 1,172、Wan 3.0 1,168 Elo）。音声同期の動画生成に対応。",
+        "es": "Séptimo y octavo en AA Text-to-Video en diciembre de 2026 (Utopai X 1.172, Wan 3.0 1.168 Elo), con vídeo sincronizado con audio."
       },
       "bestFor": {
-        "en": "Flagship text-to-video realism & audio-synced clips",
-        "ko": "최고 화질 텍스트→영상(T2V) 및 오디오 동기화 시네마틱 클립",
-        "ja": "最高画質テキスト動画生成・音声同期クリップ",
-        "es": "Máximo realismo texto-a-video y clips con audio"
+        "en": "Audio-synced text-to-video clips",
+        "ko": "소리가 맞춰진 글→영상 클립",
+        "ja": "音声同期のテキスト動画",
+        "es": "Clips de texto a vídeo con audio"
       },
       "minVramOrPrice": "Cloud Credits / API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://wan.video",
-      "lastVerified": "2026-12-21"
-    },
-    {
-      "rank": 2,
-      "combinedRank": 2,
-      "id": "cloud-video-minimax-h3",
-      "name": "MiniMax H3 / H3 Max",
-      "provider": "MiniMax (Hailuo AI)",
-      "track": "cloud",
-      "category": "video",
-      "primaryBenchmark": "Artificial Analysis Video Arena Top 3",
-      "scoreDisplay": "Top Motion & Temporal Coherence",
-      "highlight": {
-        "en": "Praised across December 2026 blind video evaluations for fluid human motion, consistent subject identity, and dramatic lighting.",
-        "ko": "부드러운 인물 움직임, 프레임 간 일관성, 역동적인 카메라 연출로 2026년 12월 Video Arena 최상위권을 기록 중인 모델입니다.",
-        "ja": "滑らかな人物動作・高いフレーム一貫性・ドラマチックな光表現でAA Video Arena上位。",
-        "es": "Destacado en evaluaciones ciegas por su movimiento fluido y gran coherencia temporal."
-      },
-      "bestFor": {
-        "en": "Expressive character motion & dramatic short clips",
-        "ko": "자연스러운 인물 동작·스토리텔링 쇼츠 영상 생성",
-        "ja": "自然な人物表現・ストーリー系ショート動画",
-        "es": "Movimiento expresivo de personajes y clips dramáticos"
-      },
-      "minVramOrPrice": "Free Tier / Paid Credits",
-      "licenseOrAccess": "Cloud Web · API",
-      "officialUrl": "https://hailuoai.video",
-      "lastVerified": "2026-12-21"
-    },
-    {
-      "rank": 3,
-      "combinedRank": 3,
-      "id": "cloud-video-seedance-kling4",
-      "name": "Dreamina Seedance 2.5 & Kling Video 4.0",
-      "provider": "ByteDance / Kuaishou",
-      "track": "cloud",
-      "category": "video",
-      "primaryBenchmark": "AA Video Arena T2V & I2V Leaders",
-      "scoreDisplay": "Top I2V Control & Multi-Shot",
-      "highlight": {
-        "en": "Dominate creator Image-to-Video pipelines with smooth multi-shot continuity, precise physics, and accessible daily credits.",
-        "ko": "이미지→영상(I2V)과 멀티샷 연속 연출에서 크리에이터 활용도 최상위권을 기록하는 최신 상용 영상 모델들입니다.",
-        "ja": "画像→動画（I2V）とマルチショット連続演出でクリエイター支持率トップクラス。",
-        "es": "Dominan Imagen-a-Video con continuidad multi-toma y física precisa para creadores."
-      },
-      "bestFor": {
-        "en": "Image-to-Video Shorts pipelines & multi-shot ads",
-        "ko": "이미지→쇼츠 영상 변환(I2V) 및 상업 멀티샷 연출",
-        "ja": "静止画からのショート動画化（I2V）・広告制作",
-        "es": "Flujos Imagen-a-Video para Shorts y anuncios"
-      },
-      "minVramOrPrice": "Free Daily Credits / Paid",
-      "licenseOrAccess": "Cloud Web",
-      "officialUrl": "https://klingai.com",
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-26"
     },
     {
       "rank": 1,
       "combinedRank": 4,
+      "id": "local-video-minimax-h3",
+      "name": "MiniMax H3",
+      "provider": "MiniMax (Hailuo AI) / Comfy-Org",
+      "track": "local",
+      "category": "video",
+      "primaryBenchmark": "AA Video Arena Open-Weight #1 (1,162 T2V · 1,131 I2V)",
+      "scoreDisplay": "1,162 Elo · #1 Open Video · Audio",
+      "highlight": {
+        "en": "The top open-weight video model on Artificial Analysis for both text- and image-to-video (1,162 and 1,131 Elo). It makes clips of up to 15 seconds with stereo sound at 768p. Compressed ComfyUI files are 16–21 GB plus a 15.7 GB text encoder.",
+        "ko": "Artificial Analysis 오픈웨이트 영상 모델 1위입니다(글→영상 1,162점, 사진→영상 1,131점). 768p로 최대 15초 영상을 스테레오 소리까지 함께 만듭니다. ComfyUI 압축판은 본체 16~21GB에 텍스트 인코더 15.7GB가 더 필요합니다.",
+        "ja": "AAのオープンウェイト動画モデル首位（テキスト→動画1,162、画像→動画1,131 Elo）。768pで最長15秒、ステレオ音声付き。ComfyUI圧縮版は本体16〜21GB＋テキストエンコーダー15.7GB。",
+        "es": "El mejor modelo de vídeo abierto en Artificial Analysis (1.162 Elo en texto y 1.131 en imagen a vídeo). Crea clips de hasta 15 s a 768p con sonido estéreo. En ComfyUI ocupa 16–21 GB comprimido más un codificador de texto de 15,7 GB."
+      },
+      "bestFor": {
+        "en": "Best offline video with sound on 24 GB+ GPUs",
+        "ko": "24GB 이상 그래픽카드의 최고 품질 오프라인 영상(소리 포함)",
+        "ja": "24GB以上のGPUでの音声付き高品質ローカル動画",
+        "es": "El mejor vídeo local con sonido en GPUs de 24 GB o más"
+      },
+      "minVramOrPrice": "24 GB VRAM + RAM offload (W6A8 / INT8)",
+      "licenseOrAccess": "MiniMax Community (approval needed above $20M revenue)",
+      "officialUrl": "https://huggingface.co/MiniMaxAI/MiniMax-H3",
+      "hfRepoId": "Comfy-Org/MiniMax-H3",
+      "lastVerified": "2026-12-26",
+      "liveMetrics": {
+        "hfDownloads": 38283688,
+        "hfLikes": 2889,
+        "lastApiCheck": "2026-12-26"
+      }
+    },
+    {
+      "rank": 2,
+      "combinedRank": 5,
       "id": "local-video-wan22",
       "name": "Alibaba Wan 2.2 (14B MoE / TI2V-5B)",
       "provider": "Alibaba Wan-AI / Comfy-Org",
       "track": "local",
       "category": "video",
-      "primaryBenchmark": "Open-Weight Video #1 (12.4M+ HF DL)",
-      "scoreDisplay": "#1 Open Video · Apache 2.0",
+      "primaryBenchmark": "Apache 2.0 Open Video (21M+ HF DL)",
+      "scoreDisplay": "Apache 2.0 · 5B & 14B Versions",
       "highlight": {
-        "en": "Massive 12.4M+ Hugging Face downloads—Wan 2.2 brings MoE A14B flagship quality and a compact 5B TI2V model directly to local ComfyUI rigs.",
-        "ko": "Hugging Face 1,240만+ 다운로드! Wan 2.2 A14B(MoE)와 경량 5B 버전으로 현존 오픈웨이트 로컬 영상 생성 분야 압도적 1위입니다.",
-        "ja": "HF 1,240万DL超！A14B（MoE）と軽量5B版で現存オープンウェイト動画生成の圧倒的No.1。",
-        "es": "Más de 12.4M de descargas en Hugging Face: Wan 2.2 lidera el video open-weight en ComfyUI."
+        "en": "Still the most practical fully free choice: Apache 2.0 with no revenue limit, 21M+ downloads a month, and two sizes, a 14B MoE and a light 5B version, that run in ComfyUI. MiniMax H3 now scores higher on quality.",
+        "ko": "매출 제한이 없는 Apache 2.0이라 가장 부담 없이 쓰는 무료 영상 모델입니다. 월 2,100만 회 넘게 다운로드되며, 14B(MoE)와 가벼운 5B 버전을 ComfyUI에서 돌릴 수 있습니다. 화질 점수는 이제 MiniMax H3가 더 높습니다.",
+        "ja": "売上制限のないApache 2.0で最も気軽に使える無料動画モデル。月2,100万DL超で、14B（MoE）と軽量5B版をComfyUIで実行可能。品質スコアは現在MiniMax H3が上回ります。",
+        "es": "Sigue siendo la opción gratuita más práctica: Apache 2.0 sin límite de ingresos, más de 21M de descargas al mes y dos tamaños (14B MoE y 5B ligero) para ComfyUI. En calidad, MiniMax H3 ya puntúa más alto."
       },
       "bestFor": {
-        "en": "Highest-quality offline T2V & I2V in ComfyUI",
-        "ko": "ComfyUI 최고 화질 오프라인 영상 생성(T2V·I2V)",
-        "ja": "ComfyUI最高画質のオフラインT2V・I2V制作",
-        "es": "Máxima calidad offline T2V e I2V en ComfyUI"
+        "en": "Free commercial-use local video in ComfyUI",
+        "ko": "상업용으로도 무료인 ComfyUI 로컬 영상",
+        "ja": "商用無料のローカル動画生成（ComfyUI）",
+        "es": "Vídeo local gratuito, también para uso comercial"
       },
       "minVramOrPrice": "12–24 GB VRAM (GGUF / FP8)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
       "officialUrl": "https://huggingface.co/Comfy-Org/Wan-2.2",
       "localModelSlug": "wan-2-2-ti2v-5b",
       "hfRepoId": "Comfy-Org/Wan-2.2",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 18400602,
-        "hfLikes": 1114,
-        "lastApiCheck": "2026-12-21"
+        "hfDownloads": 21103759,
+        "hfLikes": 1128,
+        "lastApiCheck": "2026-12-26"
       }
     },
     {
-      "rank": 2,
-      "combinedRank": 5,
+      "rank": 3,
       "id": "local-video-ltx25",
       "name": "Lightricks LTX-2.5 (22B / Fast DiT)",
       "provider": "Lightricks",
@@ -1495,7 +1667,7 @@
       "primaryBenchmark": "Fastest High-Res Open Video (3.1M+ DL)",
       "scoreDisplay": "3.1M+ HF DL · IC-LoRA Control",
       "highlight": {
-        "en": "Trending #1 open video engine with 3.1M+ downloads and 14.6K likes—combining blistering generation speed with Layout-to-Render IC-LoRA control.",
+        "en": "A popular open video engine with 3.1M+ downloads and 14.6K likes—combining blistering generation speed with Layout-to-Render IC-LoRA control.",
         "ko": "310만+ 다운로드·14,600+ 좋아요를 기록 중인 초고속 최신 오픈 영상 엔진! Layout-to-Render IC-LoRA 정밀 제어와 공간 업스케일러까지 지원합니다.",
         "ja": "310万DL・1.4万いいね突破の超高速最新オープン動画エンジン。IC-LoRA精密制御にも対応。",
         "es": "Motor de video abierto con 3.1M+ descargas: velocidad extrema y control IC-LoRA preciso."
@@ -1519,7 +1691,7 @@
       }
     },
     {
-      "rank": 3,
+      "rank": 4,
       "id": "local-video-hunyuan",
       "name": "Tencent HunyuanVideo",
       "provider": "Tencent",
