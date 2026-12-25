@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-25",
+  "lastSynced": "2026-12-26",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1194,22 +1194,22 @@
       "id": "pulse-ko-vibe-coding-games-1",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "한진, 비개발 직원 ‘바이브 코딩’으로 만든 AI…정산 시간 88% 단축",
-      "source": "위런치",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JZkRUTnNYTmNpNWlHU3BVdGdKTXhpZ0ZHaGI4dlBPdk1HM0sxV3FVNHFmNWNPem9OQ0dFeDhwSVBfRWhBYWtsR2I2T3lCTUNoYWMydXNEbkhzU0tFWHlObmFZYjI?oc=5",
+      "title": "인천대, 가족회사 재직자 대상 ‘바이브코딩’ 이틀 실습 특강",
+      "source": "일간투데이",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qQUJBQjRjOWpzaXExWHlqVU9XOG9RMUl2NzZSdjJVOUMtQ3plQ2VHX1d1WHYwYmFmSFltTkZqM3ZOczFLV3lBbmRGWWpyYkVZNmtUb0oyNmpMeUlhVTlUcWJ3MENVOGJCdW1n?oc=5",
       "publishedAt": "2026-12-25"
     },
     {
       "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "충북교육청, ‘수다채움’ 9종 보급…바이브코딩으로 교실 도구 직접 만든다",
-      "source": "브레이크뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE92aUhTQmlydTIxQmkyT0ktSExDdVJUQUhFUDVUVEdUYl85RzZ3ZTJrcHdZSjEybmRRTFVTOE1XQ25IQQ?oc=5",
+      "title": "한진, 비개발 직원 ‘바이브 코딩’으로 만든 AI…정산 시간 88% 단축",
+      "source": "위런치",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JZkRUTnNYTmNpNWlHU3BVdGdKTXhpZ0ZHaGI4dlBPdk1HM0sxV3FVNHFmNWNPem9OQ0dFeDhwSVBfRWhBYWtsR2I2T3lCTUNoYWMydXNEbkhzU0tFWHlObmFZYjI?oc=5",
       "publishedAt": "2026-12-25"
     },
     {
-      "id": "pulse-ko-ai-tips-5",
+      "id": "pulse-ko-ai-tips-8",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 챗GPT 검색에서 내 취향 빼고 답 받는 방법",
@@ -1218,7 +1218,7 @@
       "publishedAt": "2026-12-25"
     },
     {
-      "id": "pulse-ko-ai-tips-6",
+      "id": "pulse-ko-ai-tips-9",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 구글 쇼핑 이미지를 500픽셀 기준에 맞게 무료로 키우기",
@@ -1227,7 +1227,7 @@
       "publishedAt": "2026-12-25"
     },
     {
-      "id": "pulse-ko-ai-tips-7",
+      "id": "pulse-ko-ai-tips-10",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 런웨이로 만든 노래를 악보와 미디 파일로 바꾸는 법",
@@ -1236,7 +1236,16 @@
       "publishedAt": "2026-12-25"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
+      "id": "pulse-ko-ai-side-hustle-4",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "아직도 쇼핑쇼츠만 하세요? 요즘 주목받는 새로운 AI 부업",
+      "source": "YouTube",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE05aHBxQzNZUlVPa1QybENPVmhQakhydlI1NWVEOXl3M3FCMDhqWVhUTnFQbWRZTUpMd1hQWlhKTHV5b18yaHljekNYM2pwMU9BT2NYd2JSNnU5WG1w?oc=5",
+      "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-13",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "I vibe coded an immigration game: Moving the Goalposts",
@@ -1245,7 +1254,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-en-free-courses-14",
+      "id": "pulse-en-free-courses-17",
       "category": "free-courses",
       "lang": "en",
       "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
@@ -1254,7 +1263,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-en-ai-tips-16",
+      "id": "pulse-en-ai-tips-19",
       "category": "ai-tips",
       "lang": "en",
       "title": "One Year After Japan's Toggle Holdings Gave Every Engineer a DGX Spark: Real Estate Tech Firm Weighs Returns on a Multi-Million-Yen Investment",
@@ -1263,7 +1272,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-ko-free-courses-4",
+      "id": "pulse-ko-free-courses-7",
       "category": "free-courses",
       "lang": "ko",
       "title": "[위클리오늘] 원주 학생·교사 대상 의료 AI 교육 무료",
@@ -1272,7 +1281,7 @@
       "publishedAt": "2026-12-22"
     },
     {
-      "id": "pulse-en-vibe-coding-games-8",
+      "id": "pulse-en-vibe-coding-games-11",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Twitch Streamer xQc Under Fire After Vibe Coding Indie Game Copycat",
@@ -1290,7 +1299,7 @@
       "publishedAt": "2026-12-21"
     },
     {
-      "id": "pulse-en-ai-tips-18",
+      "id": "pulse-en-ai-tips-21",
       "category": "ai-tips",
       "lang": "en",
       "title": "REXL3 v0.1.5: 13 Validated DGX Spark Runtimes Explained",
@@ -1299,7 +1308,7 @@
       "publishedAt": "2026-12-21"
     },
     {
-      "id": "pulse-en-vibe-coding-games-9",
+      "id": "pulse-en-vibe-coding-games-12",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "Gaming Industry Disturbed by Vibe Coders Cloning Its Biggest Titles",
@@ -1308,7 +1317,7 @@
       "publishedAt": "2026-12-20"
     },
     {
-      "id": "pulse-en-free-courses-15",
+      "id": "pulse-en-free-courses-18",
       "category": "free-courses",
       "lang": "en",
       "title": "Free AI course for Canadians: AI for All",
@@ -1317,40 +1326,31 @@
       "publishedAt": "2026-12-20"
     },
     {
-      "id": "pulse-en-ai-side-hustle-11",
+      "id": "pulse-ko-ai-side-hustle-5",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "AI 부업 아이디어, 코딩 모르던 22살 대학생이 2만 8천 원 앱으로 한 달 1,120만 원 번다",
+      "source": "YouTube",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTFBOa29Qa1BJcG8tOWJQOXY3bXBKZmhGSFhhRVV0aWFqaUhENHI0MTZEODVFVV94aXlLOE5ZMW1FMDM1QQ?oc=5",
+      "publishedAt": "2026-12-15"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-6",
+      "category": "ai-side-hustle",
+      "lang": "ko",
+      "title": "AI 부업으로 가장 쉽게 돈 번 사람의 정체",
+      "source": "판다랭크",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE44RVc2NGNtSldoVjRtYWJlckVEOHFyR1ZnZGFvXzdqY1doakEwUTl1STNoX3NXSFhveFFnU3RNNU5tM2VjQ1pB?oc=5",
+      "publishedAt": "2026-12-13"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-14",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
       "source": "CNBC",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTEhHYWVuUEVxYnZTX3VTNmxnTFNxcjFGNkVNNmZrb1RtOEFVanVjTk14ZWRjc040OU5iSjl6Uy1VUldHLVRSeDhMN0Y3Q0FvYTM2RkFyajdfSlYtSU9VMzNhWDlYWExoZnAwRzZBWnkzeUZNdjNkdWg5bHRpVkZ3azN3SzDSAYoBQVVfeXFMT1lYY0tvM2JxVVlZWlFvbGJmdVotVmJPemRUQXRiNnlpd2tacVhLeGN6S3pveF9EUTh5T0kxSUU0dTBZUFFXUFdYZ2tFd2FoNTBPcXB4WmNrU1RYekc1OGhSeTBHam1QS0VkeXdJRl9WOGgybEtrT2hhOGNXQ0VZYTg0ZVlDOC1VaG5n?oc=5",
       "publishedAt": "2026-12-12"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-13",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Teen Founder's Viral AI Side Hustle Fades",
-      "source": "Briefs Finance",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbXdMUENNWGxCNUhEbjB0YXJWWmJRUUs4a21VSlp0X0pZZm9uRTNvRVQ1UzVqSXR6UEJ5aXpwNG5EYVZTZE9vYXc2V0dpVEtUTVRfS2N3c2hxUjJyWW1ReVRFMGwzQUZLVkhMLUVrcnVkQVBLbktTUU84WXllNXJoQV8wcXE?oc=5",
-      "publishedAt": "2026-12-12"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-12",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Could your AI side hustle put your freelance status at risk?",
-      "source": "Training Journal",
-      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
-      "publishedAt": "2026-11-18"
-    },
-    {
-      "id": "pulse-en-ai-tips-17",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "NVIDIA DGX Spark Review",
-      "source": "CGMagazine",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5BSzY3Y21uNG11QWRLdnI5b2NncFY5QzVCa3Z4YUJZeVIwbHJJdHZKTXRsaDFFX2UxcjA5ejVzdzIwbUJTaHhfbTZRZVpyVnR2X1pfT0lWeFo1OHpFejRyWk1WWGhoRlQtVDVDbnVn?oc=5",
-      "publishedAt": "2026-11-12"
     }
   ]
 }
