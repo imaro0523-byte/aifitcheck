@@ -1556,37 +1556,37 @@
     "hfTrendingLocal": [
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 385,
+        "likes": 423,
         "downloads": 2171,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
       {
         "id": "google/gmr-v4",
-        "likes": 208,
+        "likes": 210,
         "downloads": 137571,
         "url": "https://huggingface.co/google/gmr-v4"
       },
       {
         "id": "google/gnm-v4",
-        "likes": 153,
+        "likes": 154,
         "downloads": 0,
         "url": "https://huggingface.co/google/gnm-v4"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 4954,
+        "likes": 5041,
         "downloads": 195267,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2608,
+        "likes": 2644,
         "downloads": 195022,
         "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2640,
+        "likes": 2715,
         "downloads": 38728,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
@@ -1598,7 +1598,7 @@
       },
       {
         "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "likes": 944,
+        "likes": 979,
         "downloads": 9847,
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
