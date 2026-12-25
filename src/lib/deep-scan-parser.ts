@@ -11,10 +11,11 @@ import type { DeepScanParseResult, DeviceSpec, HardwareProfile } from '@/types/s
 import {
   buildProfileFromDevice,
   calculateUsableMemoryGB,
+  estimateScoreFromSimilarDevice,
   estimateScoreFromUsableMemory,
   scoreToGrade,
 } from './calculator';
-import { inferVendorFromRenderer, isLikelyIntegratedRenderer, matchDeviceByRenderer } from './hardware-detector';
+import { findKnownGpu, inferVendorFromRenderer, isLikelyIntegratedRenderer, matchDeviceByRenderer } from './hardware-detector';
 
 /* ==========================================================================
    Read-only commands
@@ -320,7 +321,11 @@ export function parseDeepScanText(rawText: string, devices: DeviceSpec[]): DeepS
       warnings.push('64-bit registry VRAM value was not found.');
     }
 
-    const matched = gpuName ? matchDeviceByRenderer(gpuName, devices) : null;
+    // Some names cover several memory sizes ("RTX 4060 Ti", "Apple M4"): prefer the measured one.
+    const matched = gpuName
+      ? ((vramGB !== null ? matchDeviceByRenderer(`${gpuName} ${vramGB}GB`, devices) : null) ??
+        matchDeviceByRenderer(gpuName, devices))
+      : null;
 
     return {
       success: gpuName !== null || vramGB !== null || ramGB !== null,
@@ -384,6 +389,7 @@ export function applyDeepScanToProfile(
     const ramGB = parsed.ramGB ?? current.ramGB;
     const integrated = parsed.gpuName ? isLikelyIntegratedRenderer(parsed.gpuName) : current.architecture === 'integrated';
     const vendor = parsed.gpuName ? inferVendorFromRenderer(parsed.gpuName) : current.vendor;
+    const known = parsed.gpuName ? findKnownGpu(parsed.gpuName) : null;
     const isAppleChip = parsed.platform === 'macos' && /^apple\s+m\d/i.test(gpuName);
 
     let next: HardwareProfile = {
@@ -408,8 +414,9 @@ export function applyDeepScanToProfile(
         memoryType: 'unified-memory',
         vramGB: ramGB,
         gpuCount: 1,
-        memoryBandwidthGBs: current.category === 'apple-silicon' ? current.memoryBandwidthGBs : 100,
-        fp16Tflops: current.category === 'apple-silicon' ? current.fp16Tflops : 4,
+        memoryBandwidthGBs:
+          known?.bandwidthGBs ?? (current.category === 'apple-silicon' ? current.memoryBandwidthGBs : 100),
+        fp16Tflops: known?.fp16Tflops ?? (current.category === 'apple-silicon' ? current.fp16Tflops : 4),
       };
     } else if (integrated) {
       const shared = calculateUsableMemoryGB({
@@ -426,6 +433,8 @@ export function applyDeepScanToProfile(
         memoryType: 'unified-memory',
         vramGB: shared,
         gpuCount: 1,
+        memoryBandwidthGBs: known?.bandwidthGBs ?? current.memoryBandwidthGBs,
+        fp16Tflops: known?.fp16Tflops ?? current.fp16Tflops,
       };
     } else if (parsed.vramGB !== null && parsed.vramGB > 0) {
       const architecture =
@@ -433,17 +442,20 @@ export function applyDeepScanToProfile(
       const wasDiscrete = current.memoryType === 'dedicated-vram' && current.architecture !== 'integrated';
       next = {
         ...next,
-        category: current.category === 'laptop-gpu' || /laptop|mobile|max-q/i.test(gpuName) ? 'laptop-gpu' : 'desktop-gpu',
+        category:
+          known?.kind === 'laptop' || current.category === 'laptop-gpu' || /laptop|mobile|max-q/i.test(gpuName)
+            ? 'laptop-gpu'
+            : 'desktop-gpu',
         architecture,
         memoryType: 'dedicated-vram',
         vramGB: parsed.vramGB,
-        memoryBandwidthGBs: wasDiscrete ? current.memoryBandwidthGBs : 272,
-        fp16Tflops: wasDiscrete ? current.fp16Tflops : 15,
+        memoryBandwidthGBs: known?.bandwidthGBs ?? (wasDiscrete ? current.memoryBandwidthGBs : 272),
+        fp16Tflops: known?.fp16Tflops ?? (wasDiscrete ? current.fp16Tflops : 15),
       };
     }
 
     const usable = calculateUsableMemoryGB(next).usableMemoryGB;
-    const heuristic = estimateScoreFromUsableMemory(usable);
+    const heuristic = estimateScoreFromSimilarDevice(next, catalog) ?? estimateScoreFromUsableMemory(usable);
     const score = next.benchmarkRan ? Math.round(current.benchmarkScore * 0.4 + heuristic * 0.6) : heuristic;
     return { ...next, benchmarkScore: score, grade: scoreToGrade(score) };
   } catch {

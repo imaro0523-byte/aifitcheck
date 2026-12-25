@@ -22,9 +22,11 @@ import type {
 import {
   buildProfileFromDevice,
   calculateUsableMemoryGB,
+  estimateScoreFromSimilarDevice,
   estimateScoreFromUsableMemory,
   scoreToGrade,
 } from './calculator';
+import { KNOWN_GPUS, type KnownGpu } from './known-gpus';
 
 /* ==========================================================================
    Minimal WebGPU typings (lib.dom does not ship WebGPU types)
@@ -148,9 +150,18 @@ const now = (): number => {
    Renderer string normalization & device matching
    ========================================================================== */
 
+/**
+ * Firefox replaces the real model with one placeholder per brand: every Mac is "Apple M1", every
+ * recent GeForce is "GeForce GTX 980". Only the brand is true.
+ * https://github.com/mozilla-firefox/firefox/blob/main/dom/canvas/SanitizeRenderer.cpp
+ */
+const MASKED_SUFFIX = /,\s*or similar\s*$/i;
+
+const isMaskedRenderer = (raw: string): boolean => MASKED_SUFFIX.test(String(raw ?? ''));
+
 /** Extracts the GPU model part from ANGLE / Direct3D / OpenGL / Metal renderer strings. */
 function extractRendererCore(raw: string): string {
-  let s = String(raw ?? '').trim();
+  let s = String(raw ?? '').trim().replace(MASKED_SUFFIX, '');
   // "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Direct3D11 vs_5_0 ps_5_0, D3D11)"
   const angle = /^ANGLE\s*\((.*)\)\s*$/i.exec(s);
   if (angle) {
@@ -182,6 +193,14 @@ export function normalizeRendererString(raw: string): string {
 
 const LAPTOP_TOKENS = /\b(laptop|mobile|max q|maxq|notebook)\b/;
 
+/** Laptop chip, judged by its name. "RTX PRO 6000 Max-Q Workstation Edition" is a desktop card. */
+const isLaptopName = (normalized: string): boolean => LAPTOP_TOKENS.test(normalized) && !/\bworkstation\b/.test(normalized);
+
+/** Words that turn a model into another product: "RTX 4070" and "RTX 4070 Ti", "M4" and "M4 Pro". */
+const VARIANT_WORD = /^(ti|super|xt|xtx|gre|pro|max|ultra|m|s|d)\b/;
+
+const MEMORY_IN_NAME = /\b(\d+) gb\b/;
+
 /**
  * Brand / filler words removed before specificity scoring so that a verbose alias like
  * "geforce rtx 4060" cannot outrank the more specific "rtx 4060 ti".
@@ -191,24 +210,57 @@ const GENERIC_WORDS =
 
 const stripGeneric = (s: string): string => s.replace(GENERIC_WORDS, ' ').replace(/\s+/g, ' ').trim();
 
+/** True when `model` stands in `haystack` as whole words and no variant word follows it. */
+function namesModel(haystack: string, model: string): boolean {
+  const at = haystack.indexOf(` ${model} `);
+  return at >= 0 && !VARIANT_WORD.test(haystack.slice(at + model.length + 2));
+}
+
+/** Finds a GPU or Mac chip that is not in the catalogue. */
+export function findKnownGpu(rawRenderer: string): KnownGpu | null {
+  if (!rawRenderer || isMaskedRenderer(rawRenderer)) return null;
+  const normalized = normalizeRendererString(rawRenderer);
+  const haystack = ` ${stripGeneric(normalized)} `;
+  const laptop = isLaptopName(normalized);
+  let best: KnownGpu | null = null;
+  for (const gpu of KNOWN_GPUS) {
+    if (best && gpu.name.length <= best.name.length) continue;
+    if (gpu.kind === 'desktop' && laptop) continue;
+    // GeForce laptop chips share the desktop name; other brands mark them in the model itself.
+    if (gpu.kind === 'laptop' && !laptop && /^[rg]tx /.test(gpu.name)) continue;
+    if (namesModel(haystack, gpu.name)) best = gpu;
+  }
+  if (!best) return null;
+  const isCard = best.kind !== 'integrated' && best.kind !== 'apple';
+  const named = isCard ? MEMORY_IN_NAME.exec(haystack) : null; // "GTX 1060 3GB"
+  return named ? { ...best, memoryGB: Number(named[1]) } : best;
+}
+
 /**
  * Matches a raw renderer / GPU name to the most specific catalog device.
  * Longest whole-token alias wins, so "RTX 4060 Ti" beats "RTX 4060" and
  * "RTX 4060 Laptop" beats the desktop "RTX 4060".
+ * Returns null rather than a similar product with a different memory size.
  */
 export function matchDeviceByRenderer(rawRenderer: string, devices: DeviceSpec[]): DeviceSpec | null {
   try {
     if (!rawRenderer || !Array.isArray(devices) || devices.length === 0) return null;
+    if (isMaskedRenderer(rawRenderer)) return null;
     const normalized = normalizeRendererString(rawRenderer);
     const haystack = ` ${stripGeneric(normalized)} `;
     if (haystack.trim().length === 0) return null;
-    const rendererIsLaptop = LAPTOP_TOKENS.test(normalized);
+    const rendererIsLaptop = isLaptopName(normalized);
+    const namedMemory = MEMORY_IN_NAME.exec(haystack);
+    const known = findKnownGpu(rawRenderer);
 
     let best: DeviceSpec | null = null;
     let bestScore = -Infinity;
 
     for (const device of devices) {
       if (!device) continue;
+      if (rendererIsLaptop && device.category === 'desktop-gpu') continue;
+      if (namedMemory && device.memoryType === 'dedicated-vram' && device.vramGB !== Number(namedMemory[1])) continue;
+      const ownName = stripGeneric(normalizeRendererString(device.shortName ?? '')).replace(MEMORY_IN_NAME, '').trim();
       const candidates = [...(Array.isArray(device.aliases) ? device.aliases : []), device.shortName, device.name];
       let deviceBest = -Infinity;
       for (const candidate of candidates) {
@@ -216,7 +268,9 @@ export function matchDeviceByRenderer(rawRenderer: string, devices: DeviceSpec[]
         const needle = stripGeneric(normalizeRendererString(candidate));
         // Require a model-identifying token (digit) or a reasonably long name to avoid vague matches.
         if (needle.length < 2 || (!/\d/.test(needle) && needle.length < 4)) continue;
-        if (!haystack.includes(` ${needle} `)) continue;
+        if (!namesModel(haystack, needle)) continue;
+        // An alias may point to a similar product; the exact entry for this GPU is better.
+        if (known && needle.length <= known.name.length && !namesModel(haystack, ownName)) continue;
         const tokenCount = needle.split(' ').length;
         const score = needle.length + tokenCount * 4;
         if (score > deviceBest) deviceBest = score;
@@ -255,6 +309,9 @@ const INTEGRATED_PATTERN =
 export function isLikelyIntegratedRenderer(rawRenderer: string): boolean {
   const s = normalizeRendererString(rawRenderer ?? '');
   if (!s) return false;
+  if (isMaskedRenderer(rawRenderer)) return /\bintel\b|\bradeon hd 3200\b/.test(s);
+  const known = findKnownGpu(rawRenderer);
+  if (known) return known.kind === 'integrated';
   if (DISCRETE_PATTERN.test(s)) return false;
   return INTEGRATED_PATTERN.test(s);
 }
@@ -278,6 +335,8 @@ export function detectWindowsIntegratedSuspect(rawRenderer: string, userAgent?: 
   try {
     const ua = getUserAgent(userAgent);
     if (!isWindowsUa(ua)) return false;
+    // Radeon 8060S / 8050S computers have no second graphics card to look for.
+    if ((findKnownGpu(rawRenderer)?.bandwidthGBs ?? 0) >= 256) return false;
     return isLikelyIntegratedRenderer(rawRenderer);
   } catch {
     return false;
@@ -567,6 +626,15 @@ interface GenericClass {
   isLaptop: boolean;
 }
 
+/** GT / MX and GTX 400-900 cards: too old or too small for the usual 8 GB guess. */
+const OLD_NVIDIA = /\b(gt|mx) ?\d{3,4}\b|\bgtx [4-9]\d{2}\b|\bgeforce 8800\b/;
+
+function isOldNvidia(renderer: string): boolean {
+  // Firefox sends "GTX 980, or similar" for every GeForce from the 900 series up to today's.
+  if (isMaskedRenderer(renderer) && /gtx 980/i.test(renderer)) return false;
+  return OLD_NVIDIA.test(normalizeRendererString(renderer));
+}
+
 function inferGenericClass(
   renderer: string,
   ua: string,
@@ -580,6 +648,7 @@ function inferGenericClass(
     return inferVendorFromRenderer(webgpuVendorHint ?? '');
   })();
   const isApplePlatform = /iphone|ipad|ipod|macintosh|mac os x/i.test(ua);
+  const known = findKnownGpu(renderer);
 
   if (isMobile) {
     return {
@@ -601,15 +670,19 @@ function inferGenericClass(
       memoryType: 'unified-memory',
       vendor: 'apple',
       vramGB: ramGB,
-      bandwidth: 100,
-      tflops: 4,
-      isLaptop: true,
+      bandwidth: known?.bandwidthGBs ?? 100,
+      tflops: known?.fp16Tflops ?? 4,
+      isLaptop: !/ ultra$/.test(known?.name ?? ''),
     };
   }
 
-  const isLaptop = LAPTOP_TOKENS.test(normalizeRendererString(renderer));
+  const isLaptop = known?.kind === 'laptop' || isLaptopName(normalizeRendererString(renderer));
+  const isKnownCard = known !== null && known.kind !== 'integrated' && known.kind !== 'apple';
 
-  if (isLikelyIntegratedRenderer(renderer) || (vendor === 'intel' && !/\barc a\d|\barc b\d/i.test(renderer))) {
+  if (
+    isLikelyIntegratedRenderer(renderer) ||
+    (vendor === 'intel' && !isKnownCard && !/\barc (a|b)\d/.test(normalizeRendererString(renderer)))
+  ) {
     const shared = calculateUsableMemoryGB({
       memoryType: 'unified-memory',
       architecture: 'integrated',
@@ -623,20 +696,29 @@ function inferGenericClass(
       memoryType: 'unified-memory',
       vendor: vendor === 'other' ? 'intel' : vendor,
       vramGB: shared,
-      bandwidth: 70,
-      tflops: 2,
+      bandwidth: known?.bandwidthGBs ?? 70,
+      tflops: known?.fp16Tflops ?? 2,
       isLaptop,
     };
   }
 
   const discreteBase = { category: (isLaptop ? 'laptop-gpu' : 'desktop-gpu') as DeviceCategory, memoryType: 'dedicated-vram' as MemoryType, isLaptop };
+  const spec = (vramGB: number, bandwidth: number, tflops: number) =>
+    isKnownCard
+      ? { vramGB: known.memoryGB, bandwidth: known.bandwidthGBs, tflops: known.fp16Tflops }
+      : { vramGB, bandwidth, tflops };
   switch (vendor) {
     case 'nvidia':
-      return { ...discreteBase, architecture: 'cuda', vendor, vramGB: 8, bandwidth: 272, tflops: 15 };
+      return {
+        ...discreteBase,
+        architecture: 'cuda',
+        vendor,
+        ...(isOldNvidia(renderer) ? spec(2, 60, 2) : spec(8, 272, 15)),
+      };
     case 'amd':
-      return { ...discreteBase, architecture: 'rocm', vendor, vramGB: 8, bandwidth: 288, tflops: 20 };
+      return { ...discreteBase, architecture: 'rocm', vendor, ...spec(8, 288, 20) };
     case 'intel':
-      return { ...discreteBase, architecture: 'intel-arc', vendor, vramGB: 8, bandwidth: 400, tflops: 17 };
+      return { ...discreteBase, architecture: 'intel-arc', vendor, ...spec(8, 400, 17) };
     default:
       return {
         category: 'integrated-gpu',
@@ -713,6 +795,13 @@ function fallbackProfile(webgpuSupported = false): HardwareProfile {
 }
 
 function prettifyRenderer(raw: string): string {
+  if (isMaskedRenderer(raw)) {
+    const brand = inferVendorFromRenderer(raw);
+    if (brand === 'nvidia') return 'NVIDIA GeForce';
+    if (brand === 'amd') return 'AMD Radeon';
+    if (brand === 'intel') return 'Intel Graphics';
+    if (brand === 'apple') return 'Apple Silicon';
+  }
   const core = extractRendererCore(raw)
     .replace(/\s*Direct3D\s*\d+\w*.*$/i, '')
     .replace(/\s*\(0x[0-9a-f]+\)/gi, '')
@@ -837,7 +926,9 @@ export async function detectHardwareProfile(
         cpuCores,
       });
     } else {
-      const ramGB = estimateSystemRamGB(nav, isMobile);
+      const known = findKnownGpu(rawRenderer);
+      const sharesRam = known?.kind === 'apple' || known?.kind === 'integrated';
+      const ramGB = (sharesRam && known?.memoryGB) || estimateSystemRamGB(nav, isMobile);
       const cls = inferGenericClass(rawRenderer, ua, isMobile, ramGB, chosen?.info.vendor);
       const usable = calculateUsableMemoryGB({
         memoryType: cls.memoryType,
@@ -846,9 +937,12 @@ export async function detectHardwareProfile(
         ramGB,
         gpuCount: 1,
       }).usableMemoryGB;
-      const heuristic = estimateScoreFromUsableMemory(usable);
-      const score =
-        measuredScore !== null ? Math.round(measuredScore * 0.6 + heuristic * 0.4) : heuristic;
+      const estimated =
+        estimateScoreFromSimilarDevice(
+          { ...cls, memoryBandwidthGBs: cls.bandwidth, fp16Tflops: cls.tflops },
+          catalog,
+        ) ?? estimateScoreFromUsableMemory(usable);
+      const score = measuredScore !== null ? Math.round(estimated * 0.7 + measuredScore * 0.3) : estimated;
 
       profile = {
         detectionSource: source,

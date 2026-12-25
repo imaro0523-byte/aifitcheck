@@ -66,6 +66,33 @@ export function estimateScoreFromUsableMemory(usableMemoryGB: number): number {
   return Math.round(clamp(12 + usable * 3.4, 5, 98));
 }
 
+/**
+ * Score of hardware without a catalogue page: the score of the closest device that has one.
+ * Memory counts double because it decides which models run at all.
+ */
+export function estimateScoreFromSimilarDevice(
+  hardware: Pick<HardwareProfile, 'vendor' | 'memoryType' | 'architecture' | 'vramGB' | 'memoryBandwidthGBs' | 'fp16Tflops'>,
+  devices: DeviceSpec[],
+): number | null {
+  const gap = (a: number, b: number): number => Math.abs(Math.log(Math.max(0.1, safeNum(a)) / Math.max(0.1, safeNum(b))));
+  const isIntegrated = hardware.architecture === 'integrated';
+  let best: DeviceSpec | null = null;
+  let bestGap = Infinity;
+  for (const device of Array.isArray(devices) ? devices : []) {
+    if (device.memoryType !== hardware.memoryType || (device.architecture === 'integrated') !== isIntegrated) continue;
+    const total =
+      2 * gap(device.vramGB, hardware.vramGB) +
+      gap(device.memoryBandwidthGBs, hardware.memoryBandwidthGBs) +
+      0.5 * gap(device.fp16Tflops, hardware.fp16Tflops) +
+      (device.vendor === hardware.vendor ? 0 : 0.3);
+    if (total < bestGap) {
+      best = device;
+      bestGap = total;
+    }
+  }
+  return best ? best.benchmarkScore : null;
+}
+
 /* ==========================================================================
    Memory
    ========================================================================== */
