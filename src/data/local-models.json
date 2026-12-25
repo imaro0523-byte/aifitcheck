@@ -1436,7 +1436,7 @@
         "専門知識や深い推論には不向き（無料クラウドAIと併用推奨）"
       ],
       "es": [
-        "Limitado para preguntas complejas: combínalo con ChatGPT Free o NotebookLM"
+        "Limitado para preguntas complejas: combínalo con ChatGPT Free o Gemini Notebook"
       ]
     },
     "officialLinks": [
@@ -1686,7 +1686,6 @@
     "amdIntelWindowsNote": false,
     "license": "Apache 2.0",
     "hfRepoId": "Qwen/Qwen2.5-7B-Instruct",
-    "openRouterId": "qwen/qwen-2.5-7b-instruct",
     "tagline": {
       "en": "Top multilingual 7B powerhouse with standout Korean, Japanese, Spanish & structured JSON skills.",
       "ko": "한국어·일본어·영어 다국어 최강 7B! Apache 2.0 라이선스로 업무·문서 요약에 가장 인기 높은 만능 모델.",
@@ -1989,7 +1988,6 @@
     "amdIntelWindowsNote": false,
     "license": "MIT",
     "hfRepoId": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
-    "openRouterId": "deepseek/deepseek-r1-distill-qwen-14b",
     "tagline": {
       "en": "Step-by-step reasoning powerhouse — private offline DeepSeek-R1 intelligence for 12GB+ GPUs.",
       "ko": "생각의 사슬(CoT) 추론 특화! 웹 유출 걱정 없이 내 PC에서 100% 오프라인으로 돌리는 DeepSeek-R1 14B.",
@@ -2142,7 +2140,6 @@
     "amdIntelWindowsNote": false,
     "license": "Gemma Terms of Use",
     "hfRepoId": "google/gemma-2-9b-it",
-    "openRouterId": "google/gemma-2-9b-it",
     "tagline": {
       "en": "Google’s eloquent 9B writer prized for creative prose, tone control, and clean formatting.",
       "ko": "구글의 9B 명문장 모델 — 자연스러운 글쓰기·창작·한국어 문체 다듬기에 강점.",
@@ -2577,7 +2574,6 @@
     "amdIntelWindowsNote": false,
     "license": "Apache 2.0",
     "hfRepoId": "Qwen/Qwen2.5-32B-Instruct",
-    "openRouterId": "qwen/qwen-2.5-32b-instruct",
     "tagline": {
       "en": "Flagship local intelligence for 24GB RTX 3090/4090 & 36GB+ Apple Silicon — replaces $20/mo cloud chat.",
       "ko": "RTX 3090·4090(24GB) 및 맥 36GB+의 끝판왕! 월 20달러 유료 구독을 대체할 만한 고지능 한국어 로컬 AI.",
@@ -3004,20 +3000,20 @@
   },
   {
     "slug": "glm-5-3-flash",
-    "name": "Z.ai GLM-5.3-Flash (Desktop Coding & Agent)",
+    "name": "Z.ai GLM-5.3-Flash (320B MoE)",
     "developer": "Zhipu AI (Z.ai)",
     "category": "coding",
     "subCategory": "coding-llm",
     "popularityRank": 2,
-    "parameterCountB": 30,
-    "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 17,
-    "recommendedMemoryGB": 21,
-    "longContextExtraGB": 3.5,
-    "diskSizeGB": 16.5,
-    "workloadFactor": 6,
+    "parameterCountB": 320,
+    "recommendedQuant": "UD-Q4_K_XL",
+    "minMemoryGB": 205,
+    "recommendedMemoryGB": 256,
+    "longContextExtraGB": 8,
+    "diskSizeGB": 200,
+    "workloadFactor": 11.5,
     "speedUnit": "tok/s",
-    "cloudEquivalent": "≈ High-Speed Agentic Coder (4M+ HF DL)",
+    "cloudEquivalent": "≈ High-Speed Agentic Coder",
     "koreanFluent": true,
     "japaneseFluent": true,
     "spanishFluent": false,
@@ -3026,52 +3022,54 @@
     "license": "MIT",
     "hfRepoId": "zai-org/GLM-5.3-Flash",
     "tagline": {
-      "en": "4M+ HF downloads—MIT-licensed desktop powerhouse for fast agentic coding, tool use & Chinese/English dev.",
-      "ko": "Hugging Face 409만+ 다운로드! MIT 라이선스로 단일 워크스테이션에서 빠른 코딩·에이전트 도구 호출을 지원하는 인기 신작.",
-      "ja": "HF 409万DL突破！MITライセンスで高速コーディングとツール呼び出しに強いデスクトップ向け実力派。",
-      "es": "Más de 4M de descargas en HF: motor MIT de escritorio rapidísimo para código y agentes con herramientas."
+      "en": "MIT-licensed 320B MoE (18B active) for coding and agents — for 256GB+ Macs or servers, not a single gaming GPU.",
+      "ko": "MIT 라이선스 320B MoE(활성 18B) 코딩·에이전트 모델 — 일반 PC가 아니라 메모리 256GB 이상 맥이나 서버용.",
+      "ja": "MITライセンスの320B MoE（アクティブ18B）。一般的なPCではなく、メモリ256GB以上のMacやサーバー向け。",
+      "es": "MoE de 320B (18B activos) con licencia MIT para código y agentes: para Mac de 256GB o servidores, no para una sola GPU doméstica."
     },
     "description": {
-      "en": "Z.ai GLM-5.3-Flash surged past 4 million Hugging Face downloads as a fast, MIT-licensed local coding and tool-calling model sized cleanly for 24GB GPUs and 32GB Apple Silicon Macs.",
-      "ko": "Z.ai GLM-5.3-Flash는 400만 건 이상의 다운로드로 검증된 MIT 라이선스 로컬 코딩·에이전트 모델로, 24GB GPU와 32GB 맥에서 빠른 응답 속도와 정확한 함수 호출을 제공합니다.",
-      "ja": "400万DL超のMITライセンス・ローカルコーディングモデル。24GB GPUや32GB Macで高速かつ正確なツール実行を実現。",
-      "es": "Con más de 4M de descargas y licencia MIT, brilla en programación local y ejecución de herramientas en equipos de 24–32GB."
+      "en": "GLM-5.3-Flash has 320B total parameters with 18B active per token, so replies can be quick, but every weight still has to fit in memory. The 4-bit GGUF is about 200GB. On a 24GB GPU or 32GB Mac, choose Qwen3.8-27B or Qwen4-35B-A3B instead.",
+      "ko": "GLM-5.3-Flash는 전체 파라미터가 320B이고 한 번에 18B만 계산해 답은 빠른 편이지만, 전체를 메모리에 올려야 합니다. 4비트 GGUF 파일만 약 200GB입니다. 24GB GPU나 32GB 맥이라면 Qwen3.8-27B 또는 Qwen4-35B-A3B를 고르세요.",
+      "ja": "GLM-5.3-Flashは総パラメータ320B・アクティブ18Bのため応答は速めですが、全体をメモリに載せる必要があります。4ビットGGUFだけで約200GBです。24GB GPUや32GB MacならQwen3.8-27BかQwen4-35B-A3Bを選んでください。",
+      "es": "GLM-5.3-Flash tiene 320B de parámetros en total y 18B activos por token: responde rápido, pero todo el modelo debe caber en memoria. El GGUF de 4 bits ocupa unos 200GB. Con una GPU de 24GB o un Mac de 32GB, elige Qwen3.8-27B o Qwen4-35B-A3B."
     },
     "bestFor": {
       "en": [
-        "MIT-licensed local coding & CLI tool calling",
-        "Fast agent loops on 24GB VRAM / 32GB Mac",
+        "MIT-licensed coding agents on a 256GB+ Mac or server",
+        "Teams self-hosting a private coding model",
         "Bilingual Chinese & English engineering"
       ],
       "ko": [
-        "MIT 자유 라이선스 로컬 코딩·CLI 자동화",
-        "24GB GPU·32GB 맥의 고속 에이전트 루프",
-        "영어·중국어·한국어 기술 문서 코드 작업"
+        "256GB 이상 맥·서버에서 돌리는 MIT 라이선스 코딩 에이전트",
+        "코드를 밖으로 보내지 않는 팀용 자체 서버",
+        "영어·중국어 기술 문서와 코드 작업"
       ],
       "ja": [
-        "MITライセンスのローカル開発・CLI自動化",
-        "24GB GPU・32GB Macの高速エージェント",
+        "256GB以上のMac・サーバーでのコーディングエージェント",
+        "コードを外部に出さないチーム向け自社サーバー",
         "技術文書とコード生成"
       ],
       "es": [
-        "Programación local bajo MIT y agentes CLI",
-        "Bucles rápidos en 24GB VRAM / 32GB Mac"
+        "Agentes de código en Mac de 256GB o servidores",
+        "Equipos que alojan su propio modelo de código"
       ]
     },
     "limitations": {
       "en": [
-        "Needs ~17GB+ usable memory for full GPU residency",
-        "For 8GB–12GB GPUs, Qwen 2.5 Coder 7B/14B or Qwen 3.5 9B fit better"
+        "Needs about 205GB+ of usable memory for the 4-bit build; smaller 1–3 bit builds still take 93–148GB",
+        "Does not run on 8–48GB GPUs — use Qwen3.8-27B, Qwen4-35B-A3B or Qwen 3.5 9B"
       ],
       "ko": [
-        "완전 GPU 상주에는 약 17GB 이상 가용 메모리 필요",
-        "8~12GB GPU는 Qwen 3.5 9B 또는 Qwen 2.5 Coder 7B 권장"
+        "4비트 버전은 가용 메모리가 약 205GB 이상 필요하며, 품질을 낮춘 1~3비트도 93~148GB입니다",
+        "8~48GB GPU에서는 돌릴 수 없습니다. Qwen3.8-27B, Qwen4-35B-A3B, Qwen 3.5 9B를 권장합니다"
       ],
       "ja": [
-        "完全GPU実行には約17GB以上の利用可能メモリが必要"
+        "4ビット版は約205GB以上の利用可能メモリが必要（1〜3ビット版でも93〜148GB）",
+        "8〜48GBのGPUでは動きません。Qwen3.8-27BやQwen 3.5 9Bを推奨"
       ],
       "es": [
-        "Requiere ~17GB utilizables; para 8–12GB conviene Qwen 3.5 9B"
+        "La versión de 4 bits necesita unos 205GB utilizables; las de 1–3 bits ocupan 93–148GB",
+        "No funciona en GPUs de 8–48GB: usa Qwen3.8-27B o Qwen 3.5 9B"
       ]
     },
     "officialLinks": [
@@ -3098,22 +3096,22 @@
         "en": [
           "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
           "Open the Discover/Models tab and search \"GLM-5.3-Flash\".",
-          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+          "Pick the 4-bit GGUF (about 200GB, for example from unsloth), download it, and run 100% offline."
         ],
         "ko": [
           "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
           "모델 검색 탭에서 \"GLM-5.3-Flash\"을(를) 검색합니다.",
-          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+          "4비트 GGUF(약 200GB, 예: unsloth)를 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
         ],
         "ja": [
           "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
           "モデル検索タブで「GLM-5.3-Flash」を検索します。",
-          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+          "4ビットGGUF（約200GB、例：unsloth）をダウンロードすれば完全オフラインで動作します。"
         ],
         "es": [
           "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
           "Busca \"GLM-5.3-Flash\" en la pestaña de modelos.",
-          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+          "Elige el GGUF de 4 bits (unos 200GB, por ejemplo de unsloth), descárgalo y úsalo 100% sin conexión."
         ]
       },
       "scamWarningExample": {
@@ -3122,34 +3120,34 @@
         "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
         "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run hf.co/zai-org/GLM-5.3-Flash",
+      "cliCommand": "ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL",
       "cliSteps": {
         "en": [
           "Install Ollama from the official site (ollama.com).",
           "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run hf.co/zai-org/GLM-5.3-Flash"
+          "Run: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
         ],
         "ko": [
           "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
           "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/zai-org/GLM-5.3-Flash"
+          "아래 명령어를 붙여넣어 실행하세요: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
         ],
         "ja": [
           "公式サイト（ollama.com）からOllamaをインストールします。",
           "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run hf.co/zai-org/GLM-5.3-Flash"
+          "次を実行してください: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
         ],
         "es": [
           "Instala Ollama desde su sitio oficial (ollama.com).",
           "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run hf.co/zai-org/GLM-5.3-Flash"
+          "Ejecuta: ollama run hf.co/unsloth/GLM-5.3-Flash-GGUF:UD-Q4_K_XL"
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-26"
   },
   {
     "slug": "qwen-2-5-coder-7b",
@@ -4954,7 +4952,7 @@
     },
     "description": {
       "en": "Whisper Large v3 Turbo transcribes 1-hour lectures or confidential meetings in minutes using under 4GB memory, with MIT licensing and near-human multilingual accuracy.",
-      "ko": "Whisper Large v3 Turbo는 1시간짜리 강의·회의 녹음 파일을 몇 분 만에 정확히 텍스트로 변환합니다. 기밀 회의록을 외부 서버에 올리지 않아도 되며, 변환 후 EXAONE/NotebookLM으로 요약하면 완벽합니다.",
+      "ko": "Whisper Large v3 Turbo는 1시간짜리 강의·회의 녹음 파일을 몇 분 만에 정확히 텍스트로 변환합니다. 기밀 회의록을 외부 서버에 올리지 않아도 되며, 변환 후 EXAONE/Gemini Notebook으로 요약하면 완벽합니다.",
       "ja": "1時間の会議音声を数分で高精度に文字起こし。MacでもWindowsでも4GB未満のメモリで動作し、外部流出ゼロで安心です。",
       "es": "Transcribe clases o reuniones de una hora en minutos ocupando menos de 4GB de memoria y sin subir audios a internet."
     },

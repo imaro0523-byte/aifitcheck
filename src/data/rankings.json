@@ -107,10 +107,10 @@
       "primaryBenchmark": "Artificial Analysis Intelligence v5.1 #1 (65) · $4/$20 API",
       "scoreDisplay": "AA #1 (65) · 1M Ctx · Half Price vs Fable",
       "highlight": {
-        "en": "Launched Dec 21, 2026: Claude Opus 5.6 claims #1 overall on Artificial Analysis Intelligence v5.1 (65) with always-on Adaptive Thinking, 1M context, 3D/spatial breakthroughs (BenchCAD 89.5% + Claude 3D Builds), and $4/$20 API pricing—half the cost of Claude Fable 5.2—plus holiday 2x usage limits on Pro/Team through Jan 3, 2027.",
-        "ko": "2026년 12월 21일 전격 출시! Artificial Analysis 지능 지수 v5.1 종합 1위(65점)에 등극한 앤트로픽 최신 플래그십입니다. 기본 적응형 추론(Adaptive Thinking)·100만 컨텍스트·공간/3D 인식(BenchCAD 89.5% · Claude 3D Builds)을 탑재하면서도 API 가격은 입력 $4/출력 $20(Fable 5.2의 반값)로 동결했고, 연말 Pro/Team 2배 사용량 프로모션을 제공합니다.",
-        "ja": "2026年12月21日公開。Artificial Analysis知能指数v5.1で総合1位（65点）を獲得。適応型思考・100万コンテキスト・3D/空間推論（BenchCAD 89.5%）を備えつつAPI価格はFable 5.2の半額（$4/$20）です。",
-        "es": "Lanzado el 21 dic. 2026: #1 global en Artificial Analysis v5.1 (65 pts) con pensamiento adaptativo, 1M de contexto, BenchCAD 89.5% y API a $4/$20 (mitad de precio que Fable 5.2)."
+        "en": "Launched Dec 21, 2026: Claude Opus 5.6 claims #1 overall on Artificial Analysis Intelligence v5.1 (65) with always-on Adaptive Thinking, 1M context, 3D/spatial breakthroughs (BenchCAD 91.4% + Claude 3D Builds), and $4/$20 API pricing—half the cost of Claude Fable 5.2—plus holiday 2x usage limits on Pro/Team through Jan 3, 2027.",
+        "ko": "2026년 12월 21일 전격 출시! Artificial Analysis 지능 지수 v5.1 종합 1위(65점)에 등극한 앤트로픽 최신 플래그십입니다. 기본 적응형 추론(Adaptive Thinking)·100만 컨텍스트·공간/3D 인식(BenchCAD 91.4% · Claude 3D Builds)을 탑재하면서도 API 가격은 입력 $4/출력 $20(Fable 5.2의 반값)로 동결했고, 연말 Pro/Team 2배 사용량 프로모션을 제공합니다.",
+        "ja": "2026年12月21日公開。Artificial Analysis知能指数v5.1で総合1位（65点）を獲得。適応型思考・100万コンテキスト・3D/空間推論（BenchCAD 91.4%）を備えつつAPI価格はFable 5.2の半額（$4/$20）です。",
+        "es": "Lanzado el 21 dic. 2026: #1 global en Artificial Analysis v5.1 (65 pts) con pensamiento adaptativo, 1M de contexto, BenchCAD 91.4% y API a $4/$20 (mitad de precio que Fable 5.2)."
       },
       "bestFor": {
         "en": "#1 overall flagship intelligence, long-horizon agents, spatial/3D & complex writing",
@@ -122,7 +122,7 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-opus-5.6",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1000000,
         "lastApiCheck": "2026-12-22"
@@ -136,13 +136,13 @@
       "provider": "OpenAI",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "LMArena Text & WebDev #1 · AA Index #2 (64)",
-      "scoreDisplay": "AA Index 64 (#2) · LMArena #1 · 1.05M",
+      "primaryBenchmark": "LMArena Text & WebDev #1 · AA Index v5.1 61 (#3)",
+      "scoreDisplay": "AA 61 (#3) · LMArena #1 · 1.05M",
       "highlight": {
-        "en": "Released Dec 11, 2026: GPT-6.3 Astra jumped to #1 on LMArena Text (Max) & WebDev and #2 on the Artificial Analysis Intelligence Index (64, just 1 pt behind Claude Fable 5.2 at ~4x lower cost/task), adding 24h Persistent Reasoning Mode and native audio/video.",
-        "ko": "2026년 12월 11일 전격 공개! LMArena 텍스트(Max)·웹개발 1위 및 Artificial Analysis 지능 지수 2위(64점, 1위와 단 1점 차이에 비용 효율 약 4배)로 도약한 최신 플래그십입니다. 24시간 지속 추론 모드와 네이티브 음성·영상을 지원합니다.",
-        "ja": "2026年12月11日公開。LMArena Text/WebDev首位・AA知能指数64（2位・約4倍のコスト効率）。最大24時間の持続推論モードとネイティブ音声・動画に対応。",
-        "es": "Lanzado el 11 de dic. 2026: #1 en LMArena Text/WebDev y #2 en Artificial Analysis (64 pts, ~4x más económico por tarea) con modo de razonamiento persistente de 24h."
+        "en": "Released Dec 11, 2026: GPT-6.3 Astra jumped to #1 on LMArena Text (Max) & WebDev and scores 61 on the Artificial Analysis Intelligence Index v5.1 (Claude Opus 5.6: 65) at about 25% lower cost per task than Opus 5.6, adding 24h Persistent Reasoning Mode and native audio/video.",
+        "ko": "2026년 12월 11일 전격 공개! LMArena 텍스트(Max)·웹개발 1위 및 Artificial Analysis 지능 지수 v5.1 61점(1위 Claude Opus 5.6은 65점, 작업당 비용은 약 25% 낮음)을 기록한 최신 플래그십입니다. 24시간 지속 추론 모드와 네이티브 음성·영상을 지원합니다.",
+        "ja": "2026年12月11日公開。LMArena Text/WebDev首位・AA知能指数v5.1で61（首位Claude Opus 5.6は65、タスク単価は約25%低い）。最大24時間の持続推論モードとネイティブ音声・動画に対応。",
+        "es": "Lanzado el 11 de dic. 2026: #1 en LMArena Text/WebDev y 61 pts en Artificial Analysis v5.1 (Claude Opus 5.6: 65; ~25% menos coste por tarea) con modo de razonamiento persistente de 24h."
       },
       "bestFor": {
         "en": "All-round flagship chat, coding, science & best cost-to-intelligence",
@@ -150,11 +150,11 @@
         "ja": "最高コスパのフラッグシップ業務・精密推論・コーディング",
         "es": "Mejor relación calidad-precio de frontera en chat, código y ciencia"
       },
-      "minVramOrPrice": "Free Tier / ChatGPT Plus · Pro",
+      "minVramOrPrice": "ChatGPT Plus ($20) / Pro · $8/$40 API",
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "openRouterId": "openai/gpt-6.3-astra",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1050000,
         "lastApiCheck": "2026-12-21"
@@ -168,13 +168,13 @@
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "Artificial Analysis Top 3 (59–62) · 1M Unified Context",
-      "scoreDisplay": "AA 59–62 · Carbon (Pro Antigravity / Ultra)",
+      "primaryBenchmark": "AA Index v5.1 Neon 59 · Carbon 55 · 1M Unified Context",
+      "scoreDisplay": "AA 55–59 · Carbon (Pro Antigravity / Ultra)",
       "highlight": {
-        "en": "Gemini 4 Carbon (AA Index 59, long-decode & defensive cybersecurity) and Neon keep Google in the global Top 3 with a 1M unified context window. Carbon is now accessible to Google AI Pro subscribers in agentic dev tools (Google Antigravity) as well as Ultra & API.",
-        "ko": "Gemini 4 Carbon(AA 지수 59 · 장기 디코드·사이버보안 특화)과 Neon 라인업이 100만 통합 컨텍스트로 글로벌 3강을 지킵니다. Carbon은 Google AI Ultra·API뿐 아니라 Google AI Pro 구독자의 에이전트 개발 환경(Google Antigravity 등)까지 확대 제공됩니다.",
-        "ja": "Gemini 4 Carbon（AA 59・長文デコード・サイバー防御特化）とNeonが100万トークンで世界トップ3を維持。Google AI Proの開発環境（Antigravity等）やUltra／APIで利用可能。",
-        "es": "Gemini 4 Carbon (AA 59, decodificación larga y ciberseguridad) y Neon mantienen a Google en el Top 3 global con 1M de contexto; Carbon ya llega a Google AI Pro en entornos agénticos (Antigravity) y Ultra/API."
+        "en": "Gemini 4 Carbon (AA Index 55, long-decode & defensive cybersecurity) and Neon (59) keep Google in the global Top 3 with a 1M unified context window. Carbon is now accessible to Google AI Pro subscribers in agentic dev tools (Google Antigravity) as well as Ultra & API.",
+        "ko": "Gemini 4 Carbon(AA 지수 55 · 장기 디코드·사이버보안 특화)과 Neon(59점) 라인업이 100만 통합 컨텍스트로 글로벌 3강을 지킵니다. Carbon은 Google AI Ultra·API뿐 아니라 Google AI Pro 구독자의 에이전트 개발 환경(Google Antigravity 등)까지 확대 제공됩니다.",
+        "ja": "Gemini 4 Carbon（AA 55・長文デコード・サイバー防御特化）とNeon（59）が100万トークンで世界トップ3を維持。Google AI Proの開発環境（Antigravity等）やUltra／APIで利用可能。",
+        "es": "Gemini 4 Carbon (AA 55, decodificación larga y ciberseguridad) y Neon (59) mantienen a Google en el Top 3 global con 1M de contexto; Carbon ya llega a Google AI Pro en entornos agénticos (Antigravity) y Ultra/API."
       },
       "bestFor": {
         "en": "1M-token deep reasoning, multi-file engineering & defensive security",
@@ -186,7 +186,7 @@
       "licenseOrAccess": "Cloud Web · IDE · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-carbon",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1048576,
         "lastApiCheck": "2026-12-21"
@@ -230,13 +230,13 @@
       "provider": "Anthropic",
       "track": "cloud",
       "category": "chat",
-      "primaryBenchmark": "AA Index v5.1 ~59 (Beats Opus 5.5) · AutomationBench 83.4%",
+      "primaryBenchmark": "AA Index v5.1 ~59 (Beats Opus 5.5) · AutomationBench-AA 83.4%",
       "scoreDisplay": "AA 59 · $0 Free Default · $2/$10 API",
       "highlight": {
-        "en": "Shipped Dec 21, 2026 alongside Opus 5.6 as the brand-new $0 Free-tier default on claude.ai: scores ~59 on AA Intelligence v5.1 (surpassing last-gen flagship Opus 5.5), hits 83.4% on AutomationBench-AA and 70.5% on Terminal-Bench-Science with a 1M context window at $2/$10 API.",
-        "ko": "12월 21일 오푸스 5.6과 동시 출시되어 claude.ai 무료 티어 기본 모델로 올라간 가성비 괴물! AA 지수 약 59점으로 이전 플래그십 Opus 5.5를 추월했고 AutomationBench 83.4%·100만 컨텍스트를 무료 및 $2/$10 API로 제공합니다.",
-        "ja": "12月21日公開でclaude.ai無料枠の標準モデルに昇格。AA約59点で旧フラッグシップOpus 5.5を上回り、AutomationBench 83.4%・100万コンテキストを無料・$2/$10 APIで提供。",
-        "es": "Lanzado el 21 dic. 2026 como modelo gratuito por defecto en claude.ai: ~59 en AA (supera a Opus 5.5), 83.4% en AutomationBench y 1M de contexto ($2/$10 API)."
+        "en": "Shipped Dec 21, 2026 alongside Opus 5.6 as the brand-new $0 Free-tier default on claude.ai: scores ~59 on AA Intelligence v5.1 (surpassing last-gen flagship Opus 5.5), hits 83.4% on AutomationBench-AA and 71.0% on Terminal-Bench-Science with a 1M context window at $2/$10 API.",
+        "ko": "12월 21일 오푸스 5.6과 동시 출시되어 claude.ai 무료 티어 기본 모델로 올라간 가성비 괴물! AA 지수 약 59점으로 이전 플래그십 Opus 5.5를 추월했고 AutomationBench-AA 83.4%·100만 컨텍스트를 무료 및 $2/$10 API로 제공합니다.",
+        "ja": "12月21日公開でclaude.ai無料枠の標準モデルに昇格。AA約59点で旧フラッグシップOpus 5.5を上回り、AutomationBench-AA 83.4%・100万コンテキストを無料・$2/$10 APIで提供。",
+        "es": "Lanzado el 21 dic. 2026 como modelo gratuito por defecto en claude.ai: ~59 en AA (supera a Opus 5.5), 83.4% en AutomationBench-AA y 1M de contexto ($2/$10 API)."
       },
       "bestFor": {
         "en": "$0 free daily coding/automation, Artifacts & cost-efficient 1M API workflows",
@@ -248,7 +248,7 @@
       "licenseOrAccess": "Cloud Free · Pro · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-sonnet-5.6",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1000000,
         "lastApiCheck": "2026-12-22"
@@ -459,13 +459,13 @@
       "provider": "Anthropic",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "AA Intelligence v5.1 #1 (65) · BenchCAD 89.5% · TB-Science 77.6%",
+      "primaryBenchmark": "AA Intelligence v5.1 #1 (65) · BenchCAD 91.4% · TB-Science 79.3%",
       "scoreDisplay": "AA #1 (65) · Spatial/3D & Adaptive Max",
       "highlight": {
-        "en": "Dec 21, 2026 flagship with always-on Adaptive Thinking (low→max): takes #1 on AA Intelligence v5.1 (65), 77.6% on Terminal-Bench-Science, and 89.5% on BenchCAD tool-free spatial/3D reasoning at half the API cost of Fable 5.2.",
-        "ko": "2026년 12월 21일 출시! 적응형 추론(Adaptive Thinking)을 기본 탑재해 AA 지수 v5.1 1위(65점), Terminal-Bench-Science 77.6%, 도면·공간 추론 BenchCAD 89.5%를 기록하면서도 API 비용은 Fable 5.2의 반값($4/$20)으로 낮췄습니다.",
-        "ja": "2026年12月21日公開。適応型思考（low〜max）標準搭載でAA v5.1首位（65点）・TB-Science 77.6%・BenchCAD 89.5%をFable 5.2の半額APIで達成。",
-        "es": "Lanzado el 21 dic. 2026 con pensamiento adaptativo: #1 en AA v5.1 (65), 77.6% en TB-Science y 89.5% en razonamiento espacial BenchCAD a mitad de coste."
+        "en": "Dec 21, 2026 flagship with always-on Adaptive Thinking (low→max): takes #1 on AA Intelligence v5.1 (65), 79.3% on Terminal-Bench-Science, and 91.4% on BenchCAD spatial/3D reasoning (with tools) at half the API cost of Fable 5.2.",
+        "ko": "2026년 12월 21일 출시! 적응형 추론(Adaptive Thinking)을 기본 탑재해 AA 지수 v5.1 1위(65점), Terminal-Bench-Science 79.3%, 도면·공간 추론 BenchCAD 91.4%를 기록하면서도 API 비용은 Fable 5.2의 반값($4/$20)으로 낮췄습니다.",
+        "ja": "2026年12月21日公開。適応型思考（low〜max）標準搭載でAA v5.1首位（65点）・TB-Science 79.3%・BenchCAD 91.4%をFable 5.2の半額APIで達成。",
+        "es": "Lanzado el 21 dic. 2026 con pensamiento adaptativo: #1 en AA v5.1 (65), 79.3% en TB-Science y 91.4% en razonamiento espacial BenchCAD (con herramientas) a mitad de coste."
       },
       "bestFor": {
         "en": "Deep analytical reasoning, CAD/3D spatial engineering & high-stakes research",
@@ -477,7 +477,7 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-opus-5.6",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1000000,
         "lastApiCheck": "2026-12-22"
@@ -491,13 +491,13 @@
       "provider": "OpenAI",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "AA Intelligence #2 (64) · Terminal-Bench-Science 79–83%",
-      "scoreDisplay": "AA 64 · 24h Persistent Reasoning · 1.05M",
+      "primaryBenchmark": "AA Intelligence v5.1 61 (#3) · Terminal-Bench-Science 79–83%",
+      "scoreDisplay": "AA 61 · 24h Persistent Reasoning · 1.05M",
       "highlight": {
-        "en": "Dec 11, 2026 flagship introducing configurable effort (low→max) plus 24-hour Persistent Reasoning Mode—leading Terminal-Bench-Science (79–83%) and legal/financial reasoning at ~4x lower cost per task.",
-        "ko": "2026년 12월 11일 공개된 신형 추론 플래그십! 단계별 추론 강도(low~max)와 최대 24시간 지속 추론 모드를 도입해 과학 벤치마크(Terminal-Bench-Science 79~83%)와 법률·금융 분석을 약 4배 높은 가성비로 처리합니다.",
-        "ja": "2026年12月11日公開。最大24時間の持続推論モードを搭載し、科学・法務・金融推論を約4倍のコスト効率で実行。",
-        "es": "Lanzado el 11 dic. 2026 con modo de razonamiento persistente de 24h, liderando ciencia (79–83%) a ~4x menor costo."
+        "en": "Dec 11, 2026 flagship introducing configurable effort (low→max) plus 24-hour Persistent Reasoning Mode—leading Terminal-Bench-Science (79–83%) and legal/financial reasoning at about 25% lower cost per task than Claude Opus 5.6.",
+        "ko": "2026년 12월 11일 공개된 신형 추론 플래그십! 단계별 추론 강도(low~max)와 최대 24시간 지속 추론 모드를 도입해 과학 벤치마크(Terminal-Bench-Science 79~83%)와 법률·금융 분석을 Claude Opus 5.6보다 약 25% 낮은 작업당 비용으로 처리합니다.",
+        "ja": "2026年12月11日公開。最大24時間の持続推論モードを搭載し、科学・法務・金融推論をClaude Opus 5.6より約25%低いタスク単価で実行。",
+        "es": "Lanzado el 11 dic. 2026 con modo de razonamiento persistente de 24h, liderando ciencia (79–83%) con ~25% menos coste por tarea que Claude Opus 5.6."
       },
       "bestFor": {
         "en": "Hard STEM research, legal/finance & 24h deep reasoning",
@@ -509,7 +509,7 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://chatgpt.com",
       "openRouterId": "openai/gpt-6.3-astra",
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1050000,
         "lastApiCheck": "2026-12-21"
@@ -523,13 +523,13 @@
       "provider": "Google DeepMind",
       "track": "cloud",
       "category": "reasoning",
-      "primaryBenchmark": "AA Index 59 (HLE-Diamond · Terminal-Bench-Science) & 1M Context",
-      "scoreDisplay": "AA 59 (Carbon High) · 1M Long Decode",
+      "primaryBenchmark": "AA Index v5.1 Neon 59 · Carbon 55 · 1M Context",
+      "scoreDisplay": "AA 59 (Neon) · 55 (Carbon) · 1M Long Decode",
       "highlight": {
-        "en": "Gemini 4 Carbon (AA Index 59) leads HLE-Diamond, AA-Omniscience, and defensive security verification with adjustable LOW/MEDIUM/HIGH thinking and 1M unified context—expanded to Google AI Pro in Antigravity alongside Ultra/API.",
-        "ko": "Gemini 4 Carbon(AA 59점)은 HLE-Diamond·AA-Omniscience·보안 취약점 검증 최상위권 모델로, 100만 통합 컨텍스트와 장기 디코드(Long Decode) 추론을 지원하며 Google AI Pro(Antigravity) 및 Ultra·API에서 활용할 수 있습니다.",
-        "ja": "Gemini 4 Carbon（AA 59）はHLE-Diamondやセキュリティ検証で最上位。100万統合コンテキストと調整可能思考レベルを備え、AI Pro（Antigravity）やUltra・APIで提供。",
-        "es": "Gemini 4 Carbon (AA 59) lidera HLE-Diamond y verificación de seguridad con pensamiento ajustable y 1M de contexto unificado, ya disponible en Google AI Pro (Antigravity), Ultra y API."
+        "en": "Gemini 4 Carbon (AA Index 55; Neon scores 59) is strong on HLE-Diamond (69.1%) and defensive security verification with adjustable LOW/MEDIUM/HIGH thinking and 1M unified context—expanded to Google AI Pro in Antigravity alongside Ultra/API.",
+        "ko": "Gemini 4 Carbon(AA 55점, Neon은 59점)은 HLE-Diamond(69.1%)와 보안 취약점 검증에 강한 모델로, 100만 통합 컨텍스트와 장기 디코드(Long Decode) 추론을 지원하며 Google AI Pro(Antigravity) 및 Ultra·API에서 활용할 수 있습니다.",
+        "ja": "Gemini 4 Carbon（AA 55、Neonは59）はHLE-Diamond（69.1%）やセキュリティ検証に強いモデル。100万統合コンテキストと調整可能思考レベルを備え、AI Pro（Antigravity）やUltra・APIで提供。",
+        "es": "Gemini 4 Carbon (AA 55; Neon 59) destaca en HLE-Diamond (69,1%) y verificación de seguridad con pensamiento ajustable y 1M de contexto unificado, ya disponible en Google AI Pro (Antigravity), Ultra y API."
       },
       "bestFor": {
         "en": "Scientific discovery, security audits & 1M cross-document reasoning",
@@ -541,7 +541,7 @@
       "licenseOrAccess": "Cloud Web · IDE · API",
       "officialUrl": "https://gemini.google.com",
       "openRouterId": "google/gemini-4-carbon",
-      "lastVerified": "2026-12-20",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1048576,
         "lastApiCheck": "2026-12-21"
@@ -654,7 +654,7 @@
       "track": "local",
       "category": "reasoning",
       "primaryBenchmark": "Best Single-GPU Open Reasoning",
-      "scoreDisplay": "4.2M+ HF Downloads · Apache 2.0",
+      "scoreDisplay": "3M+ Monthly HF Downloads · Apache 2.0",
       "highlight": {
         "en": "Strongest reasoning density that actually fits on a single 24GB GPU or 32GB Mac Studio without needing a server rack.",
         "ko": "대형 서버 없이 단일 24GB GPU·32GB+ 맥북에서 바로 돌릴 수 있는 현존 최강 워크스테이션급 오픈 추론 모델입니다.",
@@ -687,13 +687,13 @@
       "provider": "Anthropic",
       "track": "cloud",
       "category": "coding",
-      "primaryBenchmark": "Terminal-Bench 4.1 73.2% #1 · FrontierCode 2.0 57.6%",
-      "scoreDisplay": "TB 4.1 73.2% (#1) · FrontierCode 57.6% · $4/$20",
+      "primaryBenchmark": "Terminal-Bench 4.1 73.0% #1 · FrontierCode 2.0 57.6%",
+      "scoreDisplay": "TB 4.1 73.0% (#1) · FrontierCode 57.6% · $4/$20",
       "highlight": {
-        "en": "Launched Dec 21, 2026: rockets to #1 on Terminal-Bench 4.1 (73.2%) and nearly doubles Opus 5.5 on FrontierCode 2.0 (56%–57.6% vs 31%), adding 3D/spatial front-end precision (Claude 3D Builds) and 1M context at flat $4/$20 API pricing.",
-        "ko": "2026년 12월 21일 출시와 동시에 Terminal-Bench 4.1 73.2%(전체 1위)와 FrontierCode 2.0 57.6%(전작 31% 대비 약 2배 점프)를 달성했습니다! 프론트엔드·3D 공간 UI 구현(Claude 3D Builds)까지 압도적이며 API는 $4/$20로 동결됐습니다.",
-        "ja": "2026年12月21日公開でTerminal-Bench 4.1 73.2%（首位）・FrontierCode 2.0 57.6%（前作比ほぼ2倍）を達成。3D/フロントエンド設計と100万トークンを$4/$20 APIで提供。",
-        "es": "Lanzado el 21 dic. 2026: #1 en Terminal-Bench 4.1 (73.2%) y casi duplica a Opus 5.5 en FrontierCode 2.0 (57.6%), con Claude 3D Builds y API a $4/$20."
+        "en": "Launched Dec 21, 2026: rockets to #1 on Terminal-Bench 4.1 (73.0%) and beats Opus 5.5 on FrontierCode 2.0 (57.6% vs 47.3%), adding 3D/spatial front-end precision (Claude 3D Builds) and 1M context at flat $4/$20 API pricing.",
+        "ko": "2026년 12월 21일 출시와 동시에 Terminal-Bench 4.1 73.0%(전체 1위)와 FrontierCode 2.0 57.6%(전작 Opus 5.5는 47.3%)를 달성했습니다! 프론트엔드·3D 공간 UI 구현(Claude 3D Builds)까지 압도적이며 API는 $4/$20로 동결됐습니다.",
+        "ja": "2026年12月21日公開でTerminal-Bench 4.1 73.0%（首位）・FrontierCode 2.0 57.6%（前作は47.3%）を達成。3D/フロントエンド設計と100万トークンを$4/$20 APIで提供。",
+        "es": "Lanzado el 21 dic. 2026: #1 en Terminal-Bench 4.1 (73.0%) y supera a Opus 5.5 en FrontierCode 2.0 (57.6% frente a 47.3%), con Claude 3D Builds y API a $4/$20."
       },
       "bestFor": {
         "en": "Autonomous coding agents, terminal engineering, 3D/front-end UI & refactoring",
@@ -705,7 +705,7 @@
       "licenseOrAccess": "Cloud Web · API",
       "officialUrl": "https://claude.ai",
       "openRouterId": "anthropic/claude-opus-5.6",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
         "contextLength": 1000000,
         "lastApiCheck": "2026-12-22"
@@ -943,17 +943,17 @@
     {
       "rank": 5,
       "id": "local-coding-glm-qwen",
-      "name": "Z.ai GLM-5.3-Flash & Qwen3.8-27B",
-      "provider": "Z.ai / Alibaba Qwen",
+      "name": "Alibaba Qwen3.8-27B",
+      "provider": "Alibaba Qwen",
       "track": "local",
       "category": "coding",
-      "primaryBenchmark": "Top Local Desktop Dev Agents",
-      "scoreDisplay": "5.4M+ HF Downloads · Desktop Ready",
+      "primaryBenchmark": "Single-GPU Local Dev Agent",
+      "scoreDisplay": "3M+ Monthly HF Downloads · 24GB GPU Ready",
       "highlight": {
-        "en": "Most popular open-weight coding models for single-workstation local IDE workflows—high throughput, tool calling, and strong TypeScript/Python accuracy.",
-        "ko": "단일 PC·워크스테이션 로컬 IDE 환경에서 가장 많이 다운로드되는 최신 코딩 오픈웨이트! 빠른 자동완성과 에이전트 도구 호출을 지원합니다.",
-        "ja": "単体PC・ワークステーションのローカルIDEで最も人気の最新オープンコーディングモデル。",
-        "es": "Los modelos abiertos de código más descargados para estaciones locales e IDEs con agentes."
+        "en": "A popular open-weight model for coding in a local IDE on one 24GB GPU or 32GB Mac. (Z.ai GLM-5.3-Flash is a 320B model whose 4-bit file is about 200GB, so it needs a 256GB+ Mac or a server.)",
+        "ko": "24GB GPU 한 장이나 32GB 맥에서 로컬 IDE 코딩용으로 많이 쓰는 오픈웨이트 모델입니다. (Z.ai GLM-5.3-Flash는 320B 모델로 4비트 파일만 약 200GB라 256GB 이상 맥이나 서버가 필요합니다.)",
+        "ja": "24GB GPU 1枚や32GB MacのローカルIDEで人気のオープンモデル。（Z.ai GLM-5.3-Flashは320Bで4ビット版でも約200GBのため、256GB以上のMacかサーバーが必要です。）",
+        "es": "Modelo abierto popular para programar en local con una GPU de 24GB o un Mac de 32GB. (Z.ai GLM-5.3-Flash es de 320B: su versión de 4 bits ocupa unos 200GB y necesita un Mac de 256GB o un servidor.)"
       },
       "bestFor": {
         "en": "Local VS Code / Continue / OpenCode workstations",
@@ -961,18 +961,17 @@
         "ja": "個人PCでのVS Code無料ローカル開発エージェント",
         "es": "Estaciones locales con VS Code, Continue y OpenCode"
       },
-      "minVramOrPrice": "16–24 GB VRAM (Q4 GGUF)",
-      "licenseOrAccess": "Open-Weight (Apache / MIT)",
-      "officialUrl": "https://huggingface.co/zai-org/GLM-5.3-Flash",
-      "localModelSlug": "glm-5-3-flash",
-      "hfRepoId": "zai-org/GLM-5.3-Flash",
-      "openRouterId": "z-ai/glm-5.3-flash",
-      "lastVerified": "2026-12-21",
+      "minVramOrPrice": "18–24 GB VRAM (Q4 GGUF)",
+      "licenseOrAccess": "Open-Weight (Apache 2.0)",
+      "officialUrl": "https://huggingface.co/Qwen/Qwen3.8-27B",
+      "localModelSlug": "qwen-3-8-27b",
+      "hfRepoId": "Qwen/Qwen3.8-27B",
+      "openRouterId": "qwen/qwen3.8-27b",
+      "lastVerified": "2026-12-26",
       "liveMetrics": {
-        "hfDownloads": 3049492,
-        "hfLikes": 3340,
-        "lastApiCheck": "2026-12-21",
-        "contextLength": 1048576
+        "hfDownloads": 3380983,
+        "hfLikes": 21614,
+        "lastApiCheck": "2026-12-21"
       }
     },
     {

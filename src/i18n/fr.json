@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — Quelle IA locale peut tourner sur votre PC, Mac ou mobile ?",
     "siteDescription": "Diagnostic matériel 100 % local dans le navigateur (zéro envoi serveur) : découvrez quels modèles Llama, Qwen, DeepSeek, FLUX et Whisper fonctionnent sur votre appareil, liens officiels anti-arnaque et guide Cloud AI gratuit.",
     "cloudAiTitle": "Guide Cloud AI — Combo 100 % gratuit, offres Pro à 20 $ et confidentialité",
-    "cloudAiDescription": "Comparez le meilleur combo Cloud AI gratuit (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), les abonnements 20 $/mois, le tableau Local vs Cloud et comment désactiver l'entraînement en 10 secondes.",
+    "cloudAiDescription": "Comparez le meilleur combo Cloud AI gratuit (ChatGPT, Claude, Gemini, Perplexity, Gemini Notebook), les abonnements 20 $/mois, le tableau Local vs Cloud et comment désactiver l'entraînement en 10 secondes.",
     "guidesTitle": "Guides IA Locale — Choix VRAM/RAM, LM Studio vs Ollama et Sécurité",
     "guidesDescription": "Guides techniques complets : dimensionnement GPU/RAM, comparatif LM Studio vs Ollama, protection contre les fausses publicités malveillantes et flux hybrides privés.",
     "aboutTitle": "À propos d'AISpecLab — Méthodologie et sources de référence",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnostic Hybride : IA Locale + Cloud AI",
     "lowSpecTitle": "Gagnez du temps : notes hors ligne légères + Combo Cloud AI 100 % gratuit",
-    "lowSpecBody": "Gardez votre appareil léger avec des modèles 1B–3B pour des notes rapides et profitez gratuitement des meilleurs modèles grâce au Combo Cloud AI (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "Gardez votre appareil léger avec des modèles 1B–3B pour des notes rapides et profitez gratuitement des meilleurs modèles grâce au Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
     "lowSpecCta": "Ouvrir le Combo Cloud AI 100 % gratuit →",
     "midSpecTitle": "Équilibre hybride idéal — IA Locale 7B–14B + Cloud gratuit",
     "midSpecBody": "Votre matériel exécute aisément les modèles 7B–14B pour vos documents privés et le code hors ligne, tout en gardant Cloud AI gratuit pour la recherche web en direct.",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Que faire si mon appareil obtient moins de 40 points ?",
-        "a": "Consultez notre Guide Cloud AI pour le Combo 100 % gratuit (ChatGPT Free + NotebookLM + Perplexity + Claude) et les réglages de confidentialité."
+        "a": "Consultez notre Guide Cloud AI pour le Combo 100 % gratuit (ChatGPT Free + Gemini Notebook + Perplexity + Claude) et les réglages de confidentialité."
       }
     ]
   },

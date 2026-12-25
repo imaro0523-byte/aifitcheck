@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — Qual IA Local Roda no Seu PC, Mac ou Celular?",
     "siteDescription": "Diagnóstico 100% local no navegador sem enviar dados: descubra quais modelos Llama, Qwen, DeepSeek, FLUX e Whisper rodam no seu hardware, links oficiais anti-golpe e guia Cloud AI grátis.",
     "cloudAiTitle": "Guia Cloud AI — Combo 100% Grátis, Planos Pro $20 e Privacidade",
-    "cloudAiDescription": "Compare o combo gratuito de IA na nuvem (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), planos de $20/mês, matriz Local vs Nuvem e como desativar o treinamento em 10 segundos.",
+    "cloudAiDescription": "Compare o combo gratuito de IA na nuvem (ChatGPT Free, Claude, Gemini, Perplexity, Gemini Notebook), planos de $20/mês, matriz Local vs Nuvem e como desativar o treinamento em 10 segundos.",
     "guidesTitle": "Guias Técnicos de IA Local — VRAM/RAM, LM Studio vs Ollama e Segurança",
     "guidesDescription": "Guias práticos originais sobre escolha de GPU/RAM, comparação LM Studio vs Ollama, proteção contra anúncios falsos e fluxos híbridos privados.",
     "aboutTitle": "Sobre o AISpecLab — Metodologia e Fontes Oficiais",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnóstico Híbrido: IA Local + Cloud AI",
     "lowSpecTitle": "Economize Tempo: Notas Offline + Combo Cloud AI 100% Grátis",
-    "lowSpecBody": "Use modelos leves (1B–3B) apenas para notas rápidas sem internet e aproveite inteligência de ponta de graça com o Combo Cloud AI (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "Use modelos leves (1B–3B) apenas para notas rápidas sem internet e aproveite inteligência de ponta de graça com o Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
     "lowSpecCta": "Ver Combo Cloud AI 100% Grátis →",
     "midSpecTitle": "Equilíbrio Híbrido Perfeito — IA Local 7B–14B + Cloud Grátis",
     "midSpecBody": "Seu hardware roda modelos 7B–14B com fluidez para documentos privados e código sem enviar dados, usando Cloud AI grátis para busca na web ao vivo.",
@@ -251,7 +251,7 @@
       },
       {
         "q": "O que fazer se meu aparelho fizer menos de 40 pontos?",
-        "a": "Acesse nosso Guia Cloud AI com o Combo 100% Grátis (ChatGPT Free + NotebookLM + Perplexity + Claude)."
+        "a": "Acesse nosso Guia Cloud AI com o Combo 100% Grátis (ChatGPT Free + Gemini Notebook + Perplexity + Claude)."
       }
     ]
   },

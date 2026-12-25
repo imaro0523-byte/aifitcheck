@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — Quale IA Locale Può Girare sul Tuo PC, Mac o Smartphone?",
     "siteDescription": "Diagnostica hardware 100% locale nel browser senza inviare dati: scopri quali modelli Llama, Qwen, DeepSeek, FLUX e Whisper girano sul tuo dispositivo, link ufficiali anti-truffa e guida Cloud AI gratuita.",
     "cloudAiTitle": "Guida Cloud AI — Combo 100% Gratis, Piani Pro 20 $ e Privacy",
-    "cloudAiDescription": "Confronta il miglior combo gratuito Cloud AI (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), piani 20 $/mese, matrice Locale vs Cloud e disattivazione addestramento in 10 secondi.",
+    "cloudAiDescription": "Confronta il miglior combo gratuito Cloud AI (ChatGPT Free, Claude, Gemini, Perplexity, Gemini Notebook), piani 20 $/mese, matrice Locale vs Cloud e disattivazione addestramento in 10 secondi.",
     "guidesTitle": "Guide IA Locale — Scelta VRAM/RAM, LM Studio vs Ollama e Sicurezza",
     "guidesDescription": "Guide tecniche originali su memoria GPU/RAM, confronto LM Studio vs Ollama, difesa da annunci truffa e flussi ibridi privati.",
     "aboutTitle": "Chi Siamo — Metodologia e Fonti Autorevoli",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnosi Ibrida: IA Locale + Cloud AI",
     "lowSpecTitle": "Risparmia Tempo: Note Offline Leggere + Combo Cloud AI 100% Gratis",
-    "lowSpecBody": "Usa modelli compatti (1B–3B) solo per note veloci senza rete e sfrutta gratis l'intelligenza top con il Combo Cloud AI (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "Usa modelli compatti (1B–3B) solo per note veloci senza rete e sfrutta gratis l'intelligenza top con il Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
     "lowSpecCta": "Apri Combo Cloud AI 100% Gratis →",
     "midSpecTitle": "Equilibrio Ibrido Ideale — IA Locale 7B–14B + Cloud Gratuito",
     "midSpecBody": "Il tuo hardware esegue con fluidità modelli 7B–14B per documenti privati e codice offline, affiancando Cloud AI gratis per ricerche web in tempo reale.",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Cosa fare se il mio dispositivo ottiene meno di 40 punti?",
-        "a": "Apri la nostra Guida Cloud AI per il Combo 100% Gratis (ChatGPT Free + NotebookLM + Perplexity + Claude)."
+        "a": "Apri la nostra Guida Cloud AI per il Combo 100% Gratis (ChatGPT Free + Gemini Notebook + Perplexity + Claude)."
       }
     ]
   },

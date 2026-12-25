@@ -251,7 +251,7 @@
       },
       {
         "q": "What if my PC scores below 40 points?",
-        "a": "You don't need to buy an expensive GPU immediately. Visit our Cloud AI Guide for the 100% Free Tier Golden Combo (ChatGPT Free + NotebookLM + Perplexity + Claude) plus 10-second privacy opt-out instructions."
+        "a": "You don't need to buy an expensive GPU immediately. Visit our Cloud AI Guide for the 100% Free Tier Golden Combo (ChatGPT Free + Gemini Notebook + Perplexity + Claude) plus 10-second privacy opt-out instructions."
       }
     ]
   },
@@ -308,7 +308,7 @@
         {
           "heading": "Zero Hardware Telemetry Architecture",
           "paragraphs": [
-            "AISpecLab is deployed as a 100% static site on Cloudflare Pages with zero backend API endpoints and zero hardware databases. WebGPU adapter discovery, compute shader benchmarking, WebGL2 fallback, and deep-scan text parsing execute exclusively inside client-side JavaScript memory.",
+            "AISpecLab is deployed as a 100% static site on Cloudflare Pages with zero backend API endpoints and zero hardware databases. Page visits are counted by an outside service (abacus.jasoncameron.dev). We never send it your hardware specs or results, but like any web request it can see your IP address. WebGPU adapter discovery, compute shader benchmarking, WebGL2 fallback, and deep-scan text parsing execute exclusively inside client-side JavaScript memory.",
             "Optional theme preferences (light/dark) and language banner dismissal are stored strictly in your browser's localStorage/sessionStorage and are never transmitted to any server."
           ]
         },

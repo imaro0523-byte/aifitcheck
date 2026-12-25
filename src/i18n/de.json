@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — Welche lokale KI läuft auf Ihrem PC, Mac oder Smartphone?",
     "siteDescription": "100 % lokaler Browser-Hardware-Check (kein Server-Upload): Prüfen Sie Llama, Qwen, DeepSeek, FLUX & Whisper mit realistischen VRAM-Reserven, sicheren offiziellen Links und kostenlosem Cloud-KI-Guide.",
     "cloudAiTitle": "Cloud-KI-Guide — Kostenlose Kombi, 20-$-Pro-Vergleich & Datenschutz Opt-Out",
-    "cloudAiDescription": "Die beste kostenlose Cloud-KI-Kombination (ChatGPT, Claude, Gemini, Perplexity, NotebookLM), 20-$/Monat-Vergleich, Lokal-vs-Cloud-Matrix und 10-Sekunden-Opt-Out.",
+    "cloudAiDescription": "Die beste kostenlose Cloud-KI-Kombination (ChatGPT, Claude, Gemini, Perplexity, Gemini Notebook), 20-$/Monat-Vergleich, Lokal-vs-Cloud-Matrix und 10-Sekunden-Opt-Out.",
     "guidesTitle": "Lokale KI-Ratgeber — VRAM/RAM-Kaufberatung, LM Studio vs. Ollama & Sicherheit",
     "guidesDescription": "Fundierte Praxis-Ratgeber zu GPU-Speicher, LM Studio vs. Ollama, Schutz vor gefälschten KI-Anzeigen und DSGVO-freundlichen Hybrid-Workflows.",
     "aboutTitle": "Über AISpecLab — Methodik & vertrauenswürdige Quellen",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Hybride Lokal- + Cloud-KI-Diagnose",
     "lowSpecTitle": "Zeit sparen: Leichte Offline-Notizen + 100 % kostenlose Cloud-KI-Kombi",
-    "lowSpecBody": "Nutzen Sie lokal nur kompakte 1B–3B-Modelle für Notizen und setzen Sie für Spitzenqualität kostenlos auf die Cloud-KI-Kombi (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "Nutzen Sie lokal nur kompakte 1B–3B-Modelle für Notizen und setzen Sie für Spitzenqualität kostenlos auf die Cloud-KI-Kombi (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
     "lowSpecCta": "Kostenlose Cloud-KI-Kombi ansehen →",
     "midSpecTitle": "Ausgewogene Hybrid-Klasse — 7B–14B lokal + kostenlose Cloud",
     "midSpecBody": "Ihr Gerät meistert 7B–14B-Modelle für vertrauliche Dokumente und Coding komplett offline, während kostenlose Cloud-KI Live-Webrecherche ergänzt.",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Was tun bei weniger als 40 Punkten?",
-        "a": "Nutzen Sie unseren Cloud-KI-Guide mit der 100 % kostenlosen Gold-Kombi (ChatGPT Free + NotebookLM + Perplexity + Claude)."
+        "a": "Nutzen Sie unseren Cloud-KI-Guide mit der 100 % kostenlosen Gold-Kombi (ChatGPT Free + Gemini Notebook + Perplexity + Claude)."
       }
     ]
   },

@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — PC・Mac・スマホで動くローカルAI無料診断",
     "siteDescription": "ブラウザ内完結・データ送信ゼロ！お使いのGPU・Apple Silicon・iPhone/Androidで快適に動くローカルAIモデル、詐欺広告防止の公式リンク、無料クラウドAIガイドを診断します。",
     "cloudAiTitle": "クラウドAIガイド — 無料黄金セット・月額$20比較・学習オプトアウト",
-    "cloudAiDescription": "ChatGPT無料版・Claude・Gemini・Perplexity・NotebookLMの無料活用術、月額$20プラン比較、ローカルvsクラウド比較表、10秒AI学習オフ設定ガイド。",
+    "cloudAiDescription": "ChatGPT無料版・Claude・Gemini・Perplexity・Gemini Notebookの無料活用術、月額$20プラン比較、ローカルvsクラウド比較表、10秒AI学習オフ設定ガイド。",
     "guidesTitle": "ローカルAI徹底ガイド — VRAM選び方・LM Studio vs Ollama・詐欺対策",
     "guidesDescription": "VRAM・ユニファイドメモリの選び方、LM StudioとOllamaの比較、偽AI広告マルウェア対策、プライバシー重視のハイブリッド運用を解説する専門ガイド集。",
     "aboutTitle": "AISpecLabについて — 診断ロジックと信頼できる参照元",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "ローカルAI × クラウドAI ハイブリッド診断レポート",
     "lowSpecTitle": "時間を節約：軽量オフラインメモ ＋ 完全無料クラウドAI黄金セット",
-    "lowSpecBody": "無理に重いローカルモデルを動かすより、端末内は1B〜3Bの軽量用途に留め、日常作業は100%無料のクラウドAI黄金セット（ChatGPT無料版＋NotebookLM＋Perplexity＋Claude）を活用するのが最も快適です。",
+    "lowSpecBody": "無理に重いローカルモデルを動かすより、端末内は1B〜3Bの軽量用途に留め、日常作業は100%無料のクラウドAI黄金セット（ChatGPT無料版＋Gemini Notebook＋Perplexity＋Claude）を活用するのが最も快適です。",
     "lowSpecCta": "100%無料クラウドAI黄金セットを見る →",
     "midSpecTitle": "バランスの良いハイブリッド帯 — 7B〜14BローカルAI ＋ 無料クラウド併用",
     "midSpecBody": "社外秘ドキュメント要約・プライバシー重視の執筆・コーディング・文字起こしは7B〜14BローカルAIで安全に処理し、最新Web検索だけ無料クラウドAIと組み合わせるのが最適です。",
@@ -251,7 +251,7 @@
       },
       {
         "q": "ローカルAIスコアが40点未満だった場合はどうすればいいですか？",
-        "a": "無理に高価なPCを買わなくても、「クラウドAIガイド」の100%無料黄金セット（ChatGPT無料版・NotebookLM・Perplexity・Claude）と10秒学習オフ設定を使えば、低スペックPCでも最先端AIを安全に無料で活用できます。"
+        "a": "無理に高価なPCを買わなくても、「クラウドAIガイド」の100%無料黄金セット（ChatGPT無料版・Gemini Notebook・Perplexity・Claude）と10秒学習オフ設定を使えば、低スペックPCでも最先端AIを安全に無料で活用できます。"
       }
     ]
   },

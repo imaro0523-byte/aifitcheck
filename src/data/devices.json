@@ -4535,16 +4535,16 @@
     "popularityRank": 30,
     "benchmarkScore": 35,
     "architectureTip": {
-      "en": "Intel Core Ultra Arc Integrated GPU relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "Intel Core Ultra Arc Integrated GPU은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "Intel Core Ultra Arc Integrated GPUは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "Intel Core Ultra Arc Integrated GPU comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "Intel Core Ultra Arc Integrated GPU साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد Intel Core Ultra Arc Integrated GPU على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "Intel Core Ultra Arc Integrated GPU utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "Intel Core Ultra Arc Integrated GPU nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "Intel Core Ultra Arc Integrated GPU usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "Intel Core Ultra Arc Integrated GPU utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "Intel Core Ultra Arc Integrated GPU relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "Intel Core Ultra Arc Integrated GPU은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "Intel Core Ultra Arc Integrated GPUは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "Intel Core Ultra Arc Integrated GPU comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "Intel Core Ultra Arc Integrated GPU साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد Intel Core Ultra Arc Integrated GPU على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "Intel Core Ultra Arc Integrated GPU utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "Intel Core Ultra Arc Integrated GPU nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "Intel Core Ultra Arc Integrated GPU usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "Intel Core Ultra Arc Integrated GPU utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [
@@ -4617,16 +4617,16 @@
     "popularityRank": 15,
     "benchmarkScore": 26,
     "architectureTip": {
-      "en": "Intel Iris Xe Graphics relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "Intel Iris Xe Graphics은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "Intel Iris Xe Graphicsは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "Intel Iris Xe Graphics comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "Intel Iris Xe Graphics साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد Intel Iris Xe Graphics على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "Intel Iris Xe Graphics utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "Intel Iris Xe Graphics nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "Intel Iris Xe Graphics usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "Intel Iris Xe Graphics utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "Intel Iris Xe Graphics relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "Intel Iris Xe Graphics은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "Intel Iris Xe Graphicsは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "Intel Iris Xe Graphics comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "Intel Iris Xe Graphics साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد Intel Iris Xe Graphics على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "Intel Iris Xe Graphics utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "Intel Iris Xe Graphics nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "Intel Iris Xe Graphics usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "Intel Iris Xe Graphics utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [
@@ -4699,16 +4699,16 @@
     "popularityRank": 17,
     "benchmarkScore": 18,
     "architectureTip": {
-      "en": "Intel UHD Graphics relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "Intel UHD Graphics은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "Intel UHD Graphicsは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "Intel UHD Graphics comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "Intel UHD Graphics साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد Intel UHD Graphics على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "Intel UHD Graphics utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "Intel UHD Graphics nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "Intel UHD Graphics usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "Intel UHD Graphics utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "Intel UHD Graphics relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "Intel UHD Graphics은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "Intel UHD Graphicsは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "Intel UHD Graphics comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "Intel UHD Graphics साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد Intel UHD Graphics على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "Intel UHD Graphics utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "Intel UHD Graphics nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "Intel UHD Graphics usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "Intel UHD Graphics utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [
@@ -4781,16 +4781,16 @@
     "popularityRank": 32,
     "benchmarkScore": 42,
     "architectureTip": {
-      "en": "AMD Radeon 890M Integrated (Ryzen AI 9) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "AMD Radeon 890M Integrated (Ryzen AI 9)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "AMD Radeon 890M Integrated (Ryzen AI 9)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "AMD Radeon 890M Integrated (Ryzen AI 9) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "AMD Radeon 890M Integrated (Ryzen AI 9) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد AMD Radeon 890M Integrated (Ryzen AI 9) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "AMD Radeon 890M Integrated (Ryzen AI 9) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "AMD Radeon 890M Integrated (Ryzen AI 9) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "AMD Radeon 890M Integrated (Ryzen AI 9) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "AMD Radeon 890M Integrated (Ryzen AI 9) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "AMD Radeon 890M Integrated (Ryzen AI 9) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "AMD Radeon 890M Integrated (Ryzen AI 9)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "AMD Radeon 890M Integrated (Ryzen AI 9)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "AMD Radeon 890M Integrated (Ryzen AI 9) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "AMD Radeon 890M Integrated (Ryzen AI 9) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد AMD Radeon 890M Integrated (Ryzen AI 9) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "AMD Radeon 890M Integrated (Ryzen AI 9) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "AMD Radeon 890M Integrated (Ryzen AI 9) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "AMD Radeon 890M Integrated (Ryzen AI 9) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "AMD Radeon 890M Integrated (Ryzen AI 9) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [
@@ -4864,16 +4864,16 @@
     "popularityRank": 28,
     "benchmarkScore": 37,
     "architectureTip": {
-      "en": "AMD Radeon 780M Integrated (Ryzen 7) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "AMD Radeon 780M Integrated (Ryzen 7)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "AMD Radeon 780M Integrated (Ryzen 7)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "AMD Radeon 780M Integrated (Ryzen 7) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "AMD Radeon 780M Integrated (Ryzen 7) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد AMD Radeon 780M Integrated (Ryzen 7) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "AMD Radeon 780M Integrated (Ryzen 7) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "AMD Radeon 780M Integrated (Ryzen 7) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "AMD Radeon 780M Integrated (Ryzen 7) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "AMD Radeon 780M Integrated (Ryzen 7) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "AMD Radeon 780M Integrated (Ryzen 7) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "AMD Radeon 780M Integrated (Ryzen 7)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "AMD Radeon 780M Integrated (Ryzen 7)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "AMD Radeon 780M Integrated (Ryzen 7) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "AMD Radeon 780M Integrated (Ryzen 7) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد AMD Radeon 780M Integrated (Ryzen 7) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "AMD Radeon 780M Integrated (Ryzen 7) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "AMD Radeon 780M Integrated (Ryzen 7) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "AMD Radeon 780M Integrated (Ryzen 7) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "AMD Radeon 780M Integrated (Ryzen 7) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [
@@ -4946,16 +4946,16 @@
     "popularityRank": 21,
     "benchmarkScore": 24,
     "architectureTip": {
-      "en": "AMD Radeon(TM) Graphics (Integrated) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, NotebookLM, Perplexity) deliver dramatically faster everyday results.",
-      "ko": "AMD Radeon(TM) Graphics (Integrated)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·NotebookLM·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
-      "ja": "AMD Radeon(TM) Graphics (Integrated)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・NotebookLM・Perplexity）の併用が最も効率的です。",
-      "es": "AMD Radeon(TM) Graphics (Integrated) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, NotebookLM y Perplexity).",
-      "hi": "AMD Radeon(TM) Graphics (Integrated) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, NotebookLM, Perplexity) कहीं अधिक तेज़ है।",
-      "ar": "يعتمد AMD Radeon(TM) Graphics (Integrated) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وNotebookLM وPerplexity) سرعة وجودة أعلى بكثير.",
-      "fr": "AMD Radeon(TM) Graphics (Integrated) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, NotebookLM, Perplexity) offre des réponses bien plus rapides.",
-      "de": "AMD Radeon(TM) Graphics (Integrated) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, NotebookLM, Perplexity) deutlich schneller arbeitet.",
-      "pt": "AMD Radeon(TM) Graphics (Integrated) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, NotebookLM, Perplexity) entrega resultados muito mais rápidos.",
-      "it": "AMD Radeon(TM) Graphics (Integrated) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, NotebookLM, Perplexity) è molto più veloce."
+      "en": "AMD Radeon(TM) Graphics (Integrated) relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "AMD Radeon(TM) Graphics (Integrated)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "AMD Radeon(TM) Graphics (Integrated)は共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "es": "AMD Radeon(TM) Graphics (Integrated) comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "AMD Radeon(TM) Graphics (Integrated) साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "يعتمد AMD Radeon(TM) Graphics (Integrated) على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "AMD Radeon(TM) Graphics (Integrated) utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "AMD Radeon(TM) Graphics (Integrated) nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "AMD Radeon(TM) Graphics (Integrated) usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "AMD Radeon(TM) Graphics (Integrated) utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
     },
     "highlights": {
       "en": [

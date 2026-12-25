@@ -1973,41 +1973,41 @@
       "it": "Recensione Abbonamenti 20 $/mese"
     },
     "title": {
-      "en": "Is $20/mo Still Worth It? Real User Reviews of ChatGPT Plus vs. Claude Pro vs. Gemini vs. Free NotebookLM",
-      "ko": "월 $20 AI 구독, 돈값 할까? ChatGPT Plus vs Claude Pro vs Gemini vs 무료 NotebookLM 실사용 솔직 총정리",
-      "ja": "月額$20課金は本当に必要？ChatGPT Plus・Claude Pro・Gemini・無料NotebookLMの実ユーザー本音比較",
-      "es": "¿Vale la Pena Pagar $20/mes? Reseña Real: ChatGPT Plus vs. Claude Pro vs. Gemini y NotebookLM Gratis",
-      "hi": "क्या $20/माह सब्सक्रिप्शन सही है? ChatGPT Plus, Claude Pro, Gemini और मुफ्त NotebookLM की वास्तविक तुलना",
-      "ar": "هل يستحق اشتراك $20 شهرياً؟ مقارنة واقعية بين ChatGPT Plus وClaude Pro وGemini وNotebookLM المجاني",
-      "fr": "Un Abonnement à 20 $/mois Vaut-il le Coup ? ChatGPT Plus vs Claude Pro vs Gemini & NotebookLM Gratuit",
-      "de": "Lohnen sich 20 $/Monat noch? ChatGPT Plus vs. Claude Pro vs. Gemini & kostenloses NotebookLM",
-      "pt": "Vale Pagar $20/mês? Review Real: ChatGPT Plus vs. Claude Pro vs. Gemini e NotebookLM Grátis",
-      "it": "Vale Davvero 20 $/mese? Recensioni Reali: ChatGPT Plus vs Claude Pro vs Gemini e NotebookLM Gratis"
+      "en": "Is $20/mo Still Worth It? Real User Reviews of ChatGPT Plus vs. Claude Pro vs. Gemini vs. Free Gemini Notebook",
+      "ko": "월 $20 AI 구독, 돈값 할까? ChatGPT Plus vs Claude Pro vs Gemini vs 무료 Gemini Notebook 실사용 솔직 총정리",
+      "ja": "月額$20課金は本当に必要？ChatGPT Plus・Claude Pro・Gemini・無料Gemini Notebookの実ユーザー本音比較",
+      "es": "¿Vale la Pena Pagar $20/mes? Reseña Real: ChatGPT Plus vs. Claude Pro vs. Gemini y Gemini Notebook Gratis",
+      "hi": "क्या $20/माह सब्सक्रिप्शन सही है? ChatGPT Plus, Claude Pro, Gemini और मुफ्त Gemini Notebook की वास्तविक तुलना",
+      "ar": "هل يستحق اشتراك $20 شهرياً؟ مقارنة واقعية بين ChatGPT Plus وClaude Pro وGemini وGemini Notebook المجاني",
+      "fr": "Un Abonnement à 20 $/mois Vaut-il le Coup ? ChatGPT Plus vs Claude Pro vs Gemini & Gemini Notebook Gratuit",
+      "de": "Lohnen sich 20 $/Monat noch? ChatGPT Plus vs. Claude Pro vs. Gemini & kostenloses Gemini Notebook",
+      "pt": "Vale Pagar $20/mês? Review Real: ChatGPT Plus vs. Claude Pro vs. Gemini e Gemini Notebook Grátis",
+      "it": "Vale Davvero 20 $/mese? Recensioni Reali: ChatGPT Plus vs Claude Pro vs Gemini e Gemini Notebook Gratis"
     },
     "summary": {
-      "en": "Synthesizing thousands of user reviews from r/ChatGPT, r/ClaudeAI & r/GeminiAI: Claude’s rate-limit frustration, ChatGPT’s Swiss-army polish, Gemini’s 2TB value, and the \"Free NotebookLM + 1 Sub\" Reddit stack.",
-      "ko": "r/ChatGPT·r/ClaudeAI·r/GeminiAI의 실제 유료 구독자 후기를 종합했습니다. Claude Pro의 사용량 제한 불만, ChatGPT의 만능 편의성, Gemini의 2TB 가성비, 그리고 구독료를 아끼는 \"무료 NotebookLM + 1개 구독(또는 로컬 AI)\" 전략을 정리합니다.",
-      "ja": "Claude Proの利用上限の不満、ChatGPTの万能性、Geminiの2TBコスパ、そして無料NotebookLMを軸にした賢い節約構成を実ユーザー評価からまとめます。",
-      "es": "Consenso real de usuarios: límites de Claude Pro, versatilidad de ChatGPT Plus, 2TB de Gemini y la fórmula inteligente con NotebookLM gratis."
+      "en": "Synthesizing thousands of user reviews from r/ChatGPT, r/ClaudeAI & r/GeminiAI: Claude’s rate-limit frustration, ChatGPT’s Swiss-army polish, Gemini’s 5TB value, and the \"Free Gemini Notebook + 1 Sub\" Reddit stack.",
+      "ko": "r/ChatGPT·r/ClaudeAI·r/GeminiAI의 실제 유료 구독자 후기를 종합했습니다. Claude Pro의 사용량 제한 불만, ChatGPT의 만능 편의성, Gemini의 5TB 가성비, 그리고 구독료를 아끼는 \"무료 Gemini Notebook + 1개 구독(또는 로컬 AI)\" 전략을 정리합니다.",
+      "ja": "Claude Proの利用上限の不満、ChatGPTの万能性、Geminiの5TBコスパ、そして無料Gemini Notebookを軸にした賢い節約構成を実ユーザー評価からまとめます。",
+      "es": "Consenso real de usuarios: límites de Claude Pro, versatilidad de ChatGPT Plus, 5TB de Gemini y la fórmula inteligente con Gemini Notebook gratis."
     },
     "keyTakeaways": {
       "en": [
         "ChatGPT Plus ($20): Best \"Swiss Army Knife\" — fastest everyday UI, Advanced Voice, memory across chats, great general coding.",
         "Claude Pro ($20): Undisputed favorite for complex coding, refactoring, and natural non-robotic prose — but hitting rate limits during heavy sessions is the #1 user complaint.",
-        "Gemini Advanced ($19.99): Unbeatable bundle value (2TB Google One storage + huge PDF/YouTube context + Workspace/Deep Research), though prose sometimes needs more prompt steering.",
-        "The Smart Reddit Stack: Never pay for 3 subscriptions at once — pair 100% FREE Google NotebookLM (50 PDFs + Audio Overviews) with Local AI or at most ONE $20 subscription."
+        "Google AI Pro ($19.99): Unbeatable bundle value (5TB Google One storage + huge PDF/YouTube context + Workspace/Deep Research), though prose sometimes needs more prompt steering.",
+        "The Smart Reddit Stack: Never pay for 3 subscriptions at once — pair 100% FREE Gemini Notebook (50 PDFs + Audio Overviews) with Local AI or at most ONE $20 subscription."
       ],
       "ko": [
         "ChatGPT Plus($20): \"스위스 아미 나이프\" 같은 만능 1순위 — 빠른 UI, 고급 음성 대화, 긴 대화 맥락 기억력이 가장 안정적입니다.",
         "Claude Pro($20): 복잡한 코딩·리팩토링·어색하지 않은 한국어 글쓰기 최강 — 단, 집중 작업 시 금방 걸리는 \"사용량 제한(Rate Limit)\"이 실사용자 불만 1위입니다.",
-        "Gemini Advanced($19.99): 구글 드라이브 2TB 용량 포함 가성비 최강 + 대용량 PDF·유튜브·딥 리서치 강점, 다만 프롬프트 지시를 조금 더 구체적으로 줘야 합니다.",
-        "가장 현명한 지출 전략: 유료 3개를 동시에 결제하지 마세요! 100% 무료 NotebookLM(PDF 50개·오디오 요약) + 로컬 AI를 깔고, 꼭 필요할 때만 유료 1개만 선택하는 것이 대세입니다."
+        "Google AI Pro($19.99): 구글 드라이브 5TB 용량 포함 가성비 최강 + 대용량 PDF·유튜브·딥 리서치 강점, 다만 프롬프트 지시를 조금 더 구체적으로 줘야 합니다.",
+        "가장 현명한 지출 전략: 유료 3개를 동시에 결제하지 마세요! 100% 무료 Gemini Notebook(PDF 50개·오디오 요약) + 로컬 AI를 깔고, 꼭 필요할 때만 유료 1개만 선택하는 것이 대세입니다."
       ]
     },
     "comparisonTable": {
       "caption": {
-        "en": "$20/mo Cloud AI Subscriptions vs. Free NotebookLM — Real Subscriber Consensus",
-        "ko": "월 $20 클라우드 AI 3사 vs 무료 NotebookLM 실구독자 평가 요약"
+        "en": "$20/mo Cloud AI Subscriptions vs. Free Gemini Notebook — Real Subscriber Consensus",
+        "ko": "월 $20 클라우드 AI 3사 vs 무료 Gemini Notebook 실구독자 평가 요약"
       },
       "headers": {
         "en": [
@@ -2055,26 +2055,26 @@
         {
           "en": [
             "Gemini AI Pro ($19.99)",
-            "2TB storage, huge files, Deep Research",
+            "5TB storage, huge files, Deep Research",
             "Needs clearer prompt steering on complex logic",
             "Google Workspace & heavy PDF/video users"
           ],
           "ko": [
             "Gemini AI Pro ($19.99)",
-            "2TB 용량 포함·초대형 파일·구글 연동",
+            "5TB 용량 포함·초대형 파일·구글 연동",
             "복잡한 논리에서 프롬프트 조율 필요",
-            "구글 드라이브·유튜브·2TB 필요자"
+            "구글 드라이브·유튜브·5TB 필요자"
           ]
         },
         {
           "en": [
-            "NotebookLM ($0 Free)",
+            "Gemini Notebook ($0 Free)",
             "50-PDF grounded Q&A + Podcast audio",
             "Not a general open-ended chatbot",
             "Students, researchers & low-spec PCs"
           ],
           "ko": [
-            "NotebookLM (무료 $0)",
+            "Gemini Notebook (무료 $0)",
             "50개 PDF 근거 기반 환각 제로 + 팟캐스트",
             "일반 자유 대화·코딩 챗봇은 아님",
             "대학생·수험생·논문/녹취록 정리"
@@ -2091,11 +2091,11 @@
         "paragraphs": {
           "en": [
             "Paying $20 each for ChatGPT, Claude, and Gemini adds up to $720/year — almost the cost of a brand-new RTX 4070 or Mac mini M4 that runs local AI for $0/month forever! Across Reddit productivity threads, power users increasingly drop extra subscriptions in favor of a tight 2-tool stack.",
-            "First, use 100% free Google NotebookLM for grounded textbook, contract, and lecture synthesis (plus free Perplexity for cited web search). Second, either run Local AI (Qwen 2.5 / EXAONE / DeepSeek-R1) on your PC/Mac for unlimited private drafts, OR keep just ONE $20 subscription matched to your daily bottleneck."
+            "First, use 100% free Gemini Notebook for grounded textbook, contract, and lecture synthesis (plus free Perplexity for cited web search). Second, either run Local AI (Qwen 2.5 / EXAONE / DeepSeek-R1) on your PC/Mac for unlimited private drafts, OR keep just ONE $20 subscription matched to your daily bottleneck."
           ],
           "ko": [
             "ChatGPT·Claude·Gemini를 모두 유료 구독하면 연간 100만 원($720)이 넘습니다. 1년 구독료면 로컬 AI를 평생 무료로 돌리는 Mac mini M4나 RTX 4070 그래픽카드를 살 수 있는 돈입니다.",
-            "그래서 커뮤니티의 실속파 유저들은 구독을 최대 1개로 줄입니다. PDF·강의 공부는 100% 무료 NotebookLM, 실시간 출처 검색은 무료 Perplexity, 기밀 문서·일상 초안은 내 PC 로컬 AI(또는 주력 유료 1개)로 역할을 나누면 체감 지능은 유지하면서 연 수십만 원을 아낄 수 있습니다."
+            "그래서 커뮤니티의 실속파 유저들은 구독을 최대 1개로 줄입니다. PDF·강의 공부는 100% 무료 Gemini Notebook, 실시간 출처 검색은 무료 Perplexity, 기밀 문서·일상 초안은 내 PC 로컬 AI(또는 주력 유료 1개)로 역할을 나누면 체감 지능은 유지하면서 연 수십만 원을 아낄 수 있습니다."
           ]
         }
       },
@@ -2121,12 +2121,12 @@
       },
       "pros": {
         "en": [
-          "Free tier combo (NotebookLM + Perplexity + ChatGPT/Claude Free) solves 80% of everyday needs at $0.",
-          "Picking ONE $20 plan (Claude for code/writing, ChatGPT for all-round, Gemini for 2TB+Google) maximizes ROI."
+          "Free tier combo (Gemini Notebook + Perplexity + ChatGPT/Claude Free) solves 80% of everyday needs at $0.",
+          "Picking ONE $20 plan (Claude for code/writing, ChatGPT for all-round, Gemini for 5TB+Google) maximizes ROI."
         ],
         "ko": [
-          "무료 조합(NotebookLM + Perplexity + ChatGPT/Claude 무료)만으로 일상 수요의 80% 해결.",
-          "유료는 딱 1개만(코딩/글쓰기=Claude, 만능=ChatGPT, 2TB+구글=Gemini) 고르면 가성비 최고."
+          "무료 조합(Gemini Notebook + Perplexity + ChatGPT/Claude 무료)만으로 일상 수요의 80% 해결.",
+          "유료는 딱 1개만(코딩/글쓰기=Claude, 만능=ChatGPT, 5TB+구글=Gemini) 고르면 가성비 최고."
         ]
       },
       "cons": {
@@ -2140,8 +2140,8 @@
         ]
       },
       "bottomLine": {
-        "en": "Bottom Line: Start with 100% Free NotebookLM + Local AI on your existing PC/Mac; only add ONE $20 Pro plan if you consistently hit free daily caps at work.",
-        "ko": "최종 결론: 무료 NotebookLM + 기존 PC 로컬 AI로 시작하고, 업무 중 무료 한도에 매일 걸릴 때만 내 주력 분야에 맞는 $20 구독 딱 1개를 추가하세요!"
+        "en": "Bottom Line: Start with 100% Free Gemini Notebook + Local AI on your existing PC/Mac; only add ONE $20 Pro plan if you consistently hit free daily caps at work.",
+        "ko": "최종 결론: 무료 Gemini Notebook + 기존 PC 로컬 AI로 시작하고, 업무 중 무료 한도에 매일 걸릴 때만 내 주력 분야에 맞는 $20 구독 딱 1개를 추가하세요!"
       }
     },
     "relatedDeviceSlugs": [
@@ -2640,12 +2640,12 @@
       "en": [
         "Red Data (Contracts, payroll, client PII, unreleased code): 100% Local AI only (LM Studio, Ollama, Whisper).",
         "Yellow Data (Anonymized drafts, outlines): Cloud AI ONLY after flipping the 10-second AI Training Opt-Out switch.",
-        "Green Data (Public research, textbooks, news): Free Cloud AI Golden Combo (Perplexity + NotebookLM + ChatGPT/Claude Free)."
+        "Green Data (Public research, textbooks, news): Free Cloud AI Golden Combo (Perplexity + Gemini Notebook + ChatGPT/Claude Free)."
       ],
       "ko": [
         "🔴 빨간불(계약서·고객정보·미공개 코드·회의 녹음): 100% 오프라인 로컬 AI 전용.",
         "🟡 노란불(익명화 기획안·일반 초안): 서비스별 10초 \"AI 학습 끄기(Opt-Out)\" 적용 후 클라우드 활용.",
-        "🟢 초록불(공개 논문·전공 PDF·최신 뉴스 조사): 100% 무료 클라우드 황금 조합(NotebookLM + Perplexity + ChatGPT/Claude 무료)."
+        "🟢 초록불(공개 논문·전공 PDF·최신 뉴스 조사): 100% 무료 클라우드 황금 조합(Gemini Notebook + Perplexity + ChatGPT/Claude 무료)."
       ]
     },
     "sections": [
@@ -2657,11 +2657,11 @@
         "paragraphs": {
           "en": [
             "Office & Legal Professionals: Transcribe confidential meetings offline with Whisper Large v3 Turbo, summarize them with local EXAONE 3.5 or Qwen 2.5, and use Perplexity Free strictly for public market news.",
-            "Students & Researchers: Upload up to 50 public lecture PDFs into Free Google NotebookLM for cited study guides and Audio Overview podcasts, while keeping personal notes offline in PocketPal AI or LM Studio."
+            "Students & Researchers: Upload up to 50 public lecture PDFs into Free Gemini Notebook for cited study guides and Audio Overview podcasts, while keeping personal notes offline in PocketPal AI or LM Studio."
           ],
           "ko": [
             "직장인·기획자: 대외비 회의 녹음은 로컬 Whisper로 받아쓰고 EXAONE 3.5/Qwen 2.5로 오프라인 요약하며, 공개 시장·뉴스 리서치만 무료 Perplexity를 활용합니다.",
-            "대학생·수험생: 전공 PDF·논문 최대 50개를 무료 Google NotebookLM에 올려 출처 기반 퀴즈와 음성 팟캐스트로 공부하고, 이동 중 인터넷이 없을 때는 스마트폰 PocketPal AI로 빠르게 복습합니다."
+            "대학생·수험생: 전공 PDF·논문 최대 50개를 무료 Gemini Notebook에 올려 출처 기반 퀴즈와 음성 팟캐스트로 공부하고, 이동 중 인터넷이 없을 때는 스마트폰 PocketPal AI로 빠르게 복습합니다."
           ]
         }
       }

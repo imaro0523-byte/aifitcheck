@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — क्या आपका PC, Mac या फोन Local AI चला सकता है?",
     "siteDescription": "100% लोकल ब्राउज़र हार्डवेयर जांच (सर्वर पर कोई डेटा अपलोड नहीं): जानें Llama, Qwen, DeepSeek, FLUX और Whisper आपके डिवाइस पर कैसे चलेंगे, साथ में सुरक्षित आधिकारिक लिंक और मुफ्त Cloud AI गाइड।",
     "cloudAiTitle": "Cloud AI गाइड — 100% फ्री गोल्डन कॉम्बो, $20 Pro तुलना और प्राइवेसी सेटिंग",
-    "cloudAiDescription": "ChatGPT Free, Claude, Gemini, Perplexity और NotebookLM का मुफ्त उपयोग, $20/माह Pro प्लान की तुलना, Local vs Cloud तालिका और 10-सेकंड AI ट्रेनिंग बंद करने के चरण।",
+    "cloudAiDescription": "ChatGPT Free, Claude, Gemini, Perplexity और Gemini Notebook का मुफ्त उपयोग, $20/माह Pro प्लान की तुलना, Local vs Cloud तालिका और 10-सेकंड AI ट्रेनिंग बंद करने के चरण।",
     "guidesTitle": "Local AI गहन गाइड — VRAM/RAM चुनाव, LM Studio vs Ollama और सुरक्षा",
     "guidesDescription": "GPU/RAM का सही चुनाव, LM Studio और Ollama की तुलना, नकली AI विज्ञापनों से बचाव और सुरक्षित हाइब्रिड वर्कफ़्लो पर व्यावहारिक तकनीकी गाइड।",
     "aboutTitle": "AISpecLab के बारे में — गणना पद्धति और विश्वसनीय स्रोत",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "हाइब्रिड Local + Cloud AI निदान रिपोर्ट",
     "lowSpecTitle": "समय बचाएं: हल्के ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI गोल्डन कॉम्बो",
-    "lowSpecBody": "इस डिवाइस पर भारी लोकल मॉडल के बजाय केवल 1B–3B हल्के नोट्स चलाएं, और रोज़ाना के कार्यों के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free + NotebookLM + Perplexity + Claude) का उपयोग करें।",
+    "lowSpecBody": "इस डिवाइस पर भारी लोकल मॉडल के बजाय केवल 1B–3B हल्के नोट्स चलाएं, और रोज़ाना के कार्यों के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free + Gemini Notebook + Perplexity + Claude) का उपयोग करें।",
     "lowSpecCta": "100% मुफ्त Cloud AI कॉम्बो देखें →",
     "midSpecTitle": "संतुलित हाइब्रिड स्तर — 7B–14B Local AI + मुफ्त Cloud बैकअप",
     "midSpecBody": "आपका हार्डवेयर निजी दस्तावेज़ों, कोडिंग और दैनिक चैट के लिए 7B–14B लोकल AI आराम से चलाता है, जबकि लाइव वेब रिसर्च के लिए मुफ्त Cloud AI बेहतरीन जोड़ी है।",
@@ -251,7 +251,7 @@
       },
       {
         "q": "यदि मेरा स्कोर 40 से कम है तो क्या करें?",
-        "a": "महंगा GPU खरीदने की जल्दी न करें — हमारे Cloud AI गाइड में 100% मुफ्त गोल्डन कॉम्बो (ChatGPT Free + NotebookLM + Perplexity + Claude) का लाभ उठाएं।"
+        "a": "महंगा GPU खरीदने की जल्दी न करें — हमारे Cloud AI गाइड में 100% मुफ्त गोल्डन कॉम्बो (ChatGPT Free + Gemini Notebook + Perplexity + Claude) का लाभ उठाएं।"
       }
     ]
   },

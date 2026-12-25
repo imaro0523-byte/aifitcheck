@@ -3,7 +3,7 @@
     "siteTitle": "AISpecLab — ¿Qué IA Local Puede Correr Tu PC, Mac o Móvil?",
     "siteDescription": "Diagnóstico 100% local en tu navegador sin subir datos: descubre qué modelos de IA local (Llama, Qwen, DeepSeek, FLUX, Whisper) corren en tu PC o Android, enlaces oficiales anti-estafa y guía Cloud AI gratis.",
     "cloudAiTitle": "Guía Cloud AI — Fórmula 100% Gratis, Planes $20/mes y Privacidad",
-    "cloudAiDescription": "Descubre el combo gratuito de IA en la nube (ChatGPT Free, Claude, Gemini, Perplexity, NotebookLM), comparativa Pro $20/mes, matriz Local vs Nube y cómo desactivar el entrenamiento en 10 segundos.",
+    "cloudAiDescription": "Descubre el combo gratuito de IA en la nube (ChatGPT Free, Claude, Gemini, Perplexity, Gemini Notebook), comparativa Pro $20/mes, matriz Local vs Nube y cómo desactivar el entrenamiento en 10 segundos.",
     "guidesTitle": "Guías Técnicas de IA Local — Compra de GPU/RAM, LM Studio vs Ollama y Seguridad",
     "guidesDescription": "Guías prácticas y originales sobre memoria VRAM/RAM, comparativa LM Studio vs Ollama, defensa contra estafas de IA y flujos híbridos privados.",
     "aboutTitle": "Acerca de AISpecLab — Metodología y Fuentes Oficiales",
@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnóstico Híbrido: IA Local + Cloud AI",
     "lowSpecTitle": "Ahorra Tiempo y Dinero: Notas Offline + Combo Cloud AI 100% Gratis",
-    "lowSpecBody": "No necesitas comprar una PC costosa hoy. Usa modelos mini (1B–3B) solo para notas rápidas sin internet y aprovecha inteligencia tope de gama gratis con nuestro Combo Cloud AI (ChatGPT Free + NotebookLM + Perplexity + Claude).",
+    "lowSpecBody": "No necesitas comprar una PC costosa hoy. Usa modelos mini (1B–3B) solo para notas rápidas sin internet y aprovecha inteligencia tope de gama gratis con nuestro Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
     "lowSpecCta": "Ver Combo Cloud AI 100% Gratis →",
     "midSpecTitle": "Equilibrio Híbrido Ideal — IA Local 7B–14B + Respaldo Cloud Gratis",
     "midSpecBody": "Tu equipo ejecuta fluidamente modelos 7B–14B para documentos privados, chat diario y programación sin subir datos, combinándolo con Cloud AI gratuita para búsquedas en tiempo real.",
@@ -224,7 +224,7 @@
       },
       {
         "heading": "¿Laptop Económica o Android de 8GB? Aprovecha el Enfoque Híbrido",
-        "body": "No hace falta gastar miles de dólares en una GPU para usar inteligencia artificial hoy. Usa apps abiertas gratuitas como PocketPal AI (1.5B) para notas offline y complementa con ChatGPT Free, Google NotebookLM y Perplexity sin pagar suscripciones."
+        "body": "No hace falta gastar miles de dólares en una GPU para usar inteligencia artificial hoy. Usa apps abiertas gratuitas como PocketPal AI (1.5B) para notas offline y complementa con ChatGPT Free, Gemini Notebook y Perplexity sin pagar suscripciones."
       },
       {
         "heading": "Protégete de Estafas y Anuncios Falsos de IA",
@@ -251,7 +251,7 @@
       },
       {
         "q": "¿Qué hago si mi equipo obtiene menos de 40 puntos?",
-        "a": "Visita nuestra Guía Cloud AI: ahí reunimos la Fórmula Dorada 100% Gratis (ChatGPT Free + NotebookLM + Perplexity + Claude) y los pasos de 10 segundos para proteger tu privacidad."
+        "a": "Visita nuestra Guía Cloud AI: ahí reunimos la Fórmula Dorada 100% Gratis (ChatGPT Free + Gemini Notebook + Perplexity + Claude) y los pasos de 10 segundos para proteger tu privacidad."
       }
     ]
   },

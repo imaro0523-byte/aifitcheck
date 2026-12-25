@@ -99,10 +99,10 @@
       },
       "proPriceMonthlyUsd": 20,
       "proTierHighlight": {
-        "en": "Claude Pro ($20/mo): Unlocks brand-new Claude Opus 5.6 (#1 AA Intelligence 65, Terminal-Bench 73.2%, FrontierCode 57.6%, Claude 3D Builds) + Projects + holiday 2x usage promo through Jan 3, 2027.",
-        "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.2% · FrontierCode 57.6% · 3D Builds), Projects, 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
-        "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.2%・3D Builds）＋Projects＋2027年1月3日まで利用上限2倍キャンペーン。",
-        "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.2%, Claude 3D Builds) + promoción navideña 2x hasta el 3 ene. 2027."
+        "en": "Claude Pro ($20/mo): Unlocks brand-new Claude Opus 5.6 (#1 AA Intelligence 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + Projects + holiday 2x usage promo through Jan 3, 2027.",
+        "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.0% · FrontierCode 57.6% · 3D Builds), Projects, 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
+        "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.0%・3D Builds）＋Projects＋2027年1月3日まで利用上限2倍キャンペーン。",
+        "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.0%, Claude 3D Builds) + promoción navideña 2x hasta el 3 ene. 2027."
       },
       "bestFor": {
         "en": [
@@ -173,38 +173,38 @@
       ],
       "bestForCategory": "multimodal",
       "freeTierHighlight": {
-        "en": "Free access to brand-new Gemini Helium (Dec 18, 2026 · 1M context, 5 thinking levels, 2x faster) & Gemini 3 Flash with native Google Search grounding — strongest free live-search all-rounder (closest offline local alternative: Google Gemma 4 12B / 26B-A4B).",
-        "ko": "12/18 신작 Gemini Helium(100만 컨텍스트·5단계 추론·최대 2배 고속)과 Gemini 3 Flash 무료 제공! 구글 실시간 검색 기본 연동 최강 메인 도구 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
-        "ja": "12/18登場のGemini Helium（100万コンテキスト・5段階推論・2倍高速）とGemini 3 Flashを無料提供。Google検索連携の主力ツール（ローカル代替：Gemma 4 12B / 26B-A4B）。",
-        "es": "Acceso gratuito al nuevo Gemini Helium (18 dic. 2026 · 1M ctx, 5 niveles de razonamiento) y Gemini 3 Flash con búsqueda nativa de Google (alternativa local offline: Gemma 4 12B / 26B-A4B)."
+        "en": "Free, with native Google Search grounding. Gemini Helium (Dec 18, 2026 · 1M context) is used automatically when it suits the question; choosing it yourself starts with Google AI Plus ($4.99/mo). Offline local alternative: Google Gemma 4 12B / 26B-A4B.",
+        "ko": "구글 실시간 검색이 연결된 무료 만능 도구. 12/18 신작 Gemini Helium(100만 컨텍스트)은 질문에 맞을 때 자동으로 쓰이고, 직접 고르는 것은 Google AI Plus(월 $4.99)부터입니다. (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B)",
+        "ja": "Google検索と連携した無料の主力ツール。12/18公開のGemini Helium（100万コンテキスト）は質問に応じて自動で使われ、自分で選べるのはGoogle AI Plus（月額$4.99）からです（ローカル代替：Gemma 4 12B / 26B-A4B）。",
+        "es": "Gratis y con búsqueda de Google integrada. Gemini Helium (18 dic. 2026 · 1M de contexto) se usa automáticamente cuando conviene; elegirlo a mano empieza en Google AI Plus ($4.99/mes). Alternativa local: Gemma 4 12B / 26B-A4B."
       },
-      "proPriceMonthlyUsd": 20,
+      "proPriceMonthlyUsd": 19.99,
       "proTierHighlight": {
-        "en": "Google AI Pro ($19.99/mo): Gemini Helium (xhigh) + Gemini 4 Neon in app, Gemini 4 Carbon unlocked in agentic dev tools (Google Antigravity), 2TB cloud storage, Gemini Notebook & Google Flow (1,000 credits).",
-        "ko": "Google AI Pro (월 $19.99 / ₩29,000): 앱 내 Gemini Helium(xhigh)·Gemini 4 Neon + 에이전트 개발 환경(Google Antigravity) 내 최상위 Gemini 4 Carbon 지원 확대 + 드라이브 2TB + Gemini Notebook + Google Flow(1,000 크레딧).",
-        "ja": "Google AI Pro（月額$19.99相当）：Gemini Helium（xhigh）・Gemini 4 Neonに加え、Antigravity等の開発環境で最上位Gemini 4 Carbonも利用可能＋2TB容量＋Gemini Notebook＋Google Flow。",
-        "es": "Google AI Pro ($19.99/mes): Gemini Helium (xhigh) y Gemini 4 Neon + acceso a Gemini 4 Carbon en entornos agénticos (Antigravity) + 2TB + Gemini Notebook + Google Flow."
+        "en": "Google AI Pro ($19.99/mo): Gemini Helium (xhigh) + Gemini 4 Neon in app, Gemini 4 Carbon unlocked in agentic dev tools (Google Antigravity), 5TB cloud storage, Gemini Notebook & Google Flow (1,000 credits).",
+        "ko": "Google AI Pro (월 $19.99 / ₩29,000): 앱 내 Gemini Helium(xhigh)·Gemini 4 Neon + 에이전트 개발 환경(Google Antigravity) 내 최상위 Gemini 4 Carbon 지원 확대 + 드라이브 5TB + Gemini Notebook + Google Flow(1,000 크레딧).",
+        "ja": "Google AI Pro（月額$19.99相当）：Gemini Helium（xhigh）・Gemini 4 Neonに加え、Antigravity等の開発環境で最上位Gemini 4 Carbonも利用可能＋5TB容量＋Gemini Notebook＋Google Flow。",
+        "es": "Google AI Pro ($19.99/mes): Gemini Helium (xhigh) y Gemini 4 Neon + acceso a Gemini 4 Carbon en entornos agénticos (Antigravity) + 5TB + Gemini Notebook + Google Flow."
       },
       "bestFor": {
         "en": [
           "Huge PDF, video & audio files",
           "Android & Google Workspace users",
-          "2TB storage + AI bundle value"
+          "5TB storage + AI bundle value"
         ],
         "ko": [
           "대용량 PDF·유튜브 영상 요약",
           "구글 드라이브·안드로이드 생태계 연동",
-          "2TB 클라우드 용량까지 함께 필요한 분"
+          "5TB 클라우드 용량까지 함께 필요한 분"
         ],
         "ja": [
           "長尺動画・音声・大容量PDFの要約",
           "Google Workspace連携とAndroid活用",
-          "2TBストレージ込みのコスパ重視"
+          "5TBストレージ込みのコスパ重視"
         ],
         "es": [
           "PDF enormes, videos y audios",
           "Usuarios de Android y Google Drive",
-          "Mejor paquete con 2TB de nube"
+          "Mejor paquete con 5TB de nube"
         ]
       },
       "officialWebUrl": "https://gemini.google.com",
@@ -213,31 +213,31 @@
       "optOutGuide": {
         "supported": true,
         "settingPath": {
-          "en": "Gemini Sidebar → Activity → Gemini Apps Activity → Turn off",
-          "ko": "Gemini 좌측 메뉴 → 활동(Activity) → Gemini 앱 활동 → 사용 중지",
-          "ja": "Gemini左メニュー → アクティビティ → Gemini アプリ アクティビティ → オフにする",
-          "es": "Menú lateral de Gemini → Actividad → Actividad en Apps de Gemini → Desactivar"
+          "en": "gemini.google.com → Settings → Gemini History → turn off the AI-training setting (or turn off History)",
+          "ko": "gemini.google.com → 설정 → Gemini 기록 → AI 학습 사용 설정 끄기(또는 기록 사용 중지)",
+          "ja": "gemini.google.com → 設定 → Gemini の履歴 → AI学習への利用をオフ（または履歴をオフ）",
+          "es": "gemini.google.com → Configuración → Historial de Gemini → desactivar el uso para entrenar IA (o desactivar el Historial)"
         },
         "steps": {
           "en": [
-            "Open gemini.google.com and click Activity (clock icon) in the sidebar.",
-            "Click 'Gemini Apps Activity' dropdown at the top.",
-            "Choose 'Turn off' or 'Turn off and delete activity' to stop human review & training."
+            "Open gemini.google.com and click Settings at the bottom, then Gemini History.",
+            "Turn off the setting that lets Google use your chats to train generative AI models. To stop saving chats too, click On → Turn off.",
+            "For a one-off private question, use a Temporary Chat. Google still keeps chats for about two months to run the service."
           ],
           "ko": [
-            "gemini.google.com 좌측 메뉴에서 [활동(시계 아이콘)]을 클릭합니다.",
-            "상단의 'Gemini 앱 활동' 드롭다운을 엽니다.",
-            "'사용 중지' 또는 '사용 중지 및 활동 삭제'를 선택하면 학습·검토에서 제외됩니다."
+            "gemini.google.com 하단의 [설정] → [Gemini 기록]을 엽니다.",
+            "채팅을 생성형 AI 모델 학습에 쓰는 설정을 끕니다. 대화 저장도 멈추려면 위쪽 [사용] → [사용 중지]를 누르세요.",
+            "한 번만 비공개로 물을 때는 임시 채팅을 쓰세요. 기록을 꺼도 서비스 운영을 위해 약 두 달은 보관됩니다."
           ],
           "ja": [
-            "gemini.google.com の左メニューから「アクティビティ」を開きます。",
-            "上部の「Gemini アプリ アクティビティ」プルダウンをクリックします。",
-            "「オフにする」または「オフにしてアクティビティを削除」を選択します。"
+            "gemini.google.com の下部にある「設定」→「Gemini の履歴」を開きます。",
+            "チャットを生成AIモデルのトレーニングに使う設定をオフにします。保存も止める場合は上部の「オン」→「オフにする」を選びます。",
+            "一度だけの質問には一時チャットを使えます。履歴をオフにしても、サービス運営のため約2か月間は保存されます。"
           ],
           "es": [
-            "Abre gemini.google.com y pulsa en Actividad en la barra lateral.",
-            "Abre el menú 'Actividad en Apps de Gemini'.",
-            "Selecciona 'Desactivar' para evitar que tus chats se usen para mejorar el servicio."
+            "Abre gemini.google.com, pulsa Configuración abajo y luego Historial de Gemini.",
+            "Desactiva el ajuste que permite usar tus chats para entrenar modelos de IA generativa. Para dejar de guardarlos, desactiva también el Historial.",
+            "Para una consulta puntual, usa un chat temporal. Aun con el Historial desactivado, Google guarda los chats unos dos meses."
           ]
         },
         "privacyUrl": "https://support.google.com/gemini/answer/13594961"
@@ -327,7 +327,7 @@
     },
     {
       "id": "notebooklm",
-      "name": "Gemini Notebook (구 NotebookLM)",
+      "name": "Gemini Notebook",
       "provider": "Google",
       "tiers": [
         "free-combo",
@@ -414,10 +414,10 @@
       ],
       "bestForCategory": "writing-coding",
       "freeTierHighlight": {
-        "en": "Free access to frontier reasoning (DeepSeek-R1) & coding models — best paired with strict privacy hygiene (no confidential data on web).",
-        "ko": "고성능 추론(DeepSeek-R1)·코딩 모델 무료 사용 가능 — 단, 민감한 개인·회사 정보는 로컬 실행을 권장합니다.",
-        "ja": "高度な推論（DeepSeek-R1）やコーディング支援が無料。機密情報はWeb版に入力せずローカル実行が安心です。",
-        "es": "Acceso gratuito a razonamiento avanzado (DeepSeek-R1) y programación; usa siempre sin datos personales ni confidenciales."
+        "en": "Free chat with DeepSeek’s V4-generation models and a thinking mode. Don’t enter confidential data: chats are processed on servers in China.",
+        "ko": "DeepSeek V4 세대 모델과 생각 모드를 무료로 사용. 대화가 중국 서버에서 처리되므로 민감한 개인·회사 정보는 로컬 실행을 권장합니다.",
+        "ja": "DeepSeek V4世代モデルと思考モードが無料。会話は中国のサーバーで処理されるため、機密情報は入力せずローカル実行が安心です。",
+        "es": "Chat gratuito con los modelos DeepSeek de la generación V4 y modo de razonamiento. Los chats se procesan en servidores en China: no introduzcas datos confidenciales."
       },
       "proPriceMonthlyUsd": null,
       "proTierHighlight": {
@@ -452,36 +452,36 @@
       "iosAppStoreUrl": "https://apps.apple.com/app/deepseek-ai-assistant/id6737597349",
       "androidPlayStoreUrl": "https://play.google.com/store/apps/details?id=com.deepseek.chat",
       "optOutGuide": {
-        "supported": false,
+        "supported": true,
         "settingPath": {
-          "en": "No guaranteed web opt-out — avoid entering personal/work secrets, or run DeepSeek-R1 locally via Ollama/LM Studio",
-          "ko": "웹 학습 거부 보장 제한적 — 개인·업무 기밀 입력 금지, 보안이 필요하면 로컬(Ollama/LM Studio)로 실행하세요",
-          "ja": "Web版の学習オプトアウト保証なし — 個人情報・機密は入力せず、ローカル版（LM Studio/Ollama）を推奨",
-          "es": "Sin exclusión garantizada en web — no introduzcas secretos ni datos privados; usa la versión local para privacidad"
+          "en": "Settings → “Improve the model for everyone” → OFF (chats are still processed on servers in China)",
+          "ko": "설정 → \"모두를 위해 모델 개선\" → 끄기 (대화는 계속 중국 서버에서 처리됩니다)",
+          "ja": "設定 → 「Improve the model for everyone」→ オフ（会話は引き続き中国のサーバーで処理）",
+          "es": "Configuración → “Improve the model for everyone” → desactivar (los chats se siguen procesando en China)"
         },
         "steps": {
           "en": [
-            "Only use DeepSeek Web for public study questions, math, or anonymized code snippets.",
+            "Open Settings and turn off “Improve the model for everyone” so your chats are not used for training.",
             "Never paste passwords, contracts, customer data, or private IDs.",
             "Need private DeepSeek reasoning? Switch to the Local AI tab and run DeepSeek-R1-Distill 100% offline."
           ],
           "ko": [
-            "공개된 학습 질문, 수학 풀이, 익명화된 코드 스니펫 용도로만 사용하세요.",
+            "[설정]에서 \"모두를 위해 모델 개선\"을 끄면 대화가 모델 학습에 쓰이지 않습니다.",
             "비밀번호, 계약서, 고객 정보, 사내 코드는 절대 붙여넣지 마세요.",
             "보안이 필요한 추론 작업은 메인 페이지에서 DeepSeek-R1-Distill 로컬 모델을 설치해 오프라인으로 사용하세요."
           ],
           "ja": [
-            "公開情報の学習、数学、匿名化したコード検証のみに利用してください。",
+            "「設定」で「Improve the model for everyone」をオフにすると、会話が学習に使われなくなります。",
             "パスワード、契約書、個人情報、社内ソースコードは絶対に入力しないでください。",
             "機密データの推論には、メイン診断からDeepSeek-R1-Distillをローカル実行するのが安全です。"
           ],
           "es": [
-            "Úsalo solo para estudio público, matemáticas o código anónimo.",
+            "En Configuración, desactiva “Improve the model for everyone” para que tus chats no se usen en el entrenamiento.",
             "Nunca pegues contraseñas, contratos ni datos personales.",
             "Si necesitas privacidad total, instala DeepSeek-R1-Distill en tu propio equipo desde la página principal."
           ]
         },
-        "privacyUrl": "https://chat.deepseek.com/downloads/DeepSeek%20Privacy%20Policy.html"
+        "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
       },
       "lastVerified": "2026-12-21"
     }
@@ -627,10 +627,10 @@
         "es": "Usa IA local para archivos privados, borradores diarios y uso sin conexión."
       },
       "cloudAi": {
-        "en": "Pair with Free Cloud AI (NotebookLM + Perplexity + ChatGPT/Claude) for web search & complex tasks.",
-        "ko": "최신 웹 검색·복잡한 추론은 무료 클라우드 조합(NotebookLM+Perplexity+ChatGPT/Claude)과 병행!",
-        "ja": "最新検索や超難問だけ無料クラウド（NotebookLM・Perplexity・Claude等）と併用するハイブリッドが最強。",
-        "es": "Combínala con la fórmula Cloud gratuita (NotebookLM + Perplexity + ChatGPT/Claude) para máximo poder."
+        "en": "Pair with Free Cloud AI (Gemini Notebook + Gemini + ChatGPT/Claude) for web search & complex tasks.",
+        "ko": "최신 웹 검색·복잡한 추론은 무료 클라우드 조합(Gemini Notebook+Gemini+ChatGPT/Claude)과 병행!",
+        "ja": "最新検索や超難問だけ無料クラウド（Gemini Notebook・Gemini・Claude等）と併用するハイブリッドが最強。",
+        "es": "Combínala con la fórmula Cloud gratuita (Gemini Notebook + Gemini + ChatGPT/Claude) para máximo poder."
       },
       "winner": "tie"
     }
