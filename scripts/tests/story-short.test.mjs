@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
 import { storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
+import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, writePrompt } from '../write-story-short.mjs';
 
 const SOURCE = 'Two broken phones bought for $340 run a 35B model at 25 tokens per second with 14GB each.';
 const topics = ['phone', 'dollar', 'ram'];
@@ -61,4 +65,105 @@ test('the same photo topic cannot fill four shots in a row', () => {
   const s = story();
   s.beats[0].shots.concat(s.beats[1].shots[0]).forEach((x) => { x.photo = 'phone'; });
   assert.match(problems(s).join(), /fourth in a row/);
+});
+
+test('story bank skips used and expired entries, ignores 3-day age limit, and keeps top 15 by score', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'story-bank-test-'));
+  const file = path.join(dir, 'story-bank.json');
+  try {
+    const now = Date.parse('2026-12-25T15:00:00+09:00');
+    const entries = [
+      { url: 'https://example.com/used', source: 'S', title: 'Used', published: '2026-10-01', score: 99, expires: '2027-01-10' },
+      { url: 'https://example.com/expired', source: 'S', title: 'Expired', published: '2026-12-24', score: 98, expires: '2026-12-24' },
+      { url: 'https://x.com/unreadable', source: 'X', title: 'Unreadable host', published: '2026-12-24', score: 97, expires: '2027-01-10' },
+      ...Array.from({ length: 18 }, (_, i) => ({
+        url: `https://example.com/old-${i + 1}`,
+        source: 'Archive',
+        title: `Old story ${i + 1}`,
+        published: '2026-09-01', // way older than 3 days, must still be kept
+        score: i + 1,
+        expires: '2026-12-25', // valid through end of KST day
+        hookKo: `훅 ${i + 1}`,
+        headlineKo: `헤드라인 ${i + 1}`,
+      })),
+    ];
+    fs.writeFileSync(file, JSON.stringify(entries), 'utf8');
+    const picked = loadBankStories(file, { used: new Set(['https://example.com/used']), now });
+    assert.equal(picked.length, 15);
+    assert.equal(picked[0].score, 18);
+    assert.equal(picked[14].score, 4);
+    assert.equal(picked[0].bank, true);
+    assert.equal(picked[0].hookKo, '훅 18');
+    assert.equal(picked[0].headlineKo, '헤드라인 18');
+    assert.ok(picked.every((e) => e.url !== 'https://example.com/used' && e.url !== 'https://example.com/expired'));
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('missing or broken story bank file returns empty list without throwing', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'story-bank-broken-'));
+  try {
+    assert.deepEqual(loadBankStories(path.join(dir, 'missing.json')), []);
+    const brokenFile = path.join(dir, 'broken.json');
+    fs.writeFileSync(brokenFile, '{not valid json', 'utf8');
+    assert.deepEqual(loadBankStories(brokenFile), []);
+    const nonArray = path.join(dir, 'obj.json');
+    fs.writeFileSync(nonArray, '{"not":"array"}', 'utf8');
+    assert.deepEqual(loadBankStories(nonArray), []);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a story older than two weeks must be told as something that happened back then', () => {
+  const now = Date.parse('2026-12-25T15:00:00+09:00');
+  const old = { source: 'Archive', published: '2025-06-27', title: 'Shop', body: SOURCE, bank: true };
+  assert.match(writePrompt(old, '', { phone: 'x' }, [], now), /happened around 2025-06-27/);
+  assert.doesNotMatch(writePrompt({ ...old, published: '2026-12-23' }, '', { phone: 'x' }, [], now), /happened around/);
+  assert.match(verifyPrompt(story(), old, '', now), /published 2025-06-27; today is 2026-12-25/); // the checker needs both dates
+});
+
+test('mergeCandidates deduplicates bank items already in fresh news and pickPrompt prefers fresh on ties', () => {
+  const fresh = [
+    { source: 'Wccftech', title: 'Fresh GPU incident', url: 'https://example.com/a', published: '2026-12-25' },
+  ];
+  const bank = [
+    { source: 'Wccftech', title: 'Duplicate in bank', url: 'https://example.com/a', published: '2026-12-25', score: 95, bank: true },
+    { source: 'Archive', title: 'Evergreen Mac story', url: 'https://example.com/b', published: '2026-10-01', score: 90, bank: true, hookKo: '맥미니 훅', headlineKo: '맥미니 헤드라인' },
+  ];
+  const merged = mergeCandidates(fresh, bank);
+  assert.equal(merged.length, 2);
+  assert.equal(merged[0].url, 'https://example.com/a');
+  assert.ok(!merged[0].bank);
+  assert.equal(merged[1].url, 'https://example.com/b');
+  assert.equal(merged[1].bank, true);
+
+  const prompt = pickPrompt(merged);
+  assert.match(prompt, /\[fresh\]/i);
+  assert.match(prompt, /\[bank\]/i);
+  assert.match(prompt, /slight preference.*fresh/i);
+});
+
+test('writePrompt passes bank hookKo and headlineKo as optional non-fact suggestions only when present', () => {
+  const baseArticle = { source: 'Archive', published: '2026-10-01', title: 'Broken phones', body: SOURCE };
+  const plainPrompt = writePrompt(baseArticle, '', { phone: 'Android phone' }, []);
+  assert.doesNotMatch(plainPrompt, /OPTIONAL SUGGESTIONS/);
+
+  const bankArticle = {
+    ...baseArticle,
+    bank: true,
+    hookKo: '999달러짜리 폰이 깨졌다고 함',
+    headlineKo: '999달러 폰의 근황',
+  };
+  const suggestedPrompt = writePrompt(bankArticle, '', { phone: 'Android phone' }, []);
+  assert.match(suggestedPrompt, /optional/i);
+  assert.match(suggestedPrompt, /never as facts|not facts/i);
+  assert.match(suggestedPrompt, /999달러짜리 폰이 깨졌다고 함/);
+  assert.match(suggestedPrompt, /999달러 폰의 근황/);
+
+  // Numbers present only in hookKo/headlineKo (999) are still rejected against the article source.
+  const bad = story();
+  bad.beats[0].shots[0].big = '999달러';
+  assert.match(storyProblems(bad, { source: `${bankArticle.title} ${bankArticle.body} ${bankArticle.published}` }).join(), /999/);
 });

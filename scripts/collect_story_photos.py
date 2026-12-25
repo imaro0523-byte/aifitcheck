@@ -25,14 +25,14 @@ PER_TOPIC = 14
 
 # topic -> Commons categories ("cat:") or searches. Topics are the vocabulary a story script may ask for.
 TOPICS = {
-    "broken-phone": ["cat:OnePlus Nord with broken screens", "cat:Cracked LCD"],
+    "broken-phone": ["cat:OnePlus Nord with broken screens", "cat:Cracked LCD", "cracked smartphone screen", "broken iPhone screen", "shattered phone screen"],
     "phone": ["cat:OnePlus 7 Pro", "cat:OnePlus 9 Pro", "cat:Android smartphones", "cat:Smartphones"],
-    "phone-inside": ["smartphone disassembled mainboard", "smartphone teardown"],
+    "phone-inside": ["cat:Disassembled smartphones", "cat:Disassembled mobile phones", "smartphone disassembled mainboard", "smartphone teardown"],
     "rtx-5090": ["GeForce RTX 5090"],
     "rtx-card": ["GeForce RTX 4090", "cat:Nvidia GeForce RTX 3090", "GeForce RTX 3080", "cat:GeForce RTX 2060"],
     "gpu-board": ["cat:Nvidia graphics processing units", "cat:Graphics processing units"],
-    "gpu-memory": ["cat:GDDR6 SDRAM", "GDDR6 memory chip", "HBM memory chip"],
-    "ram": ["cat:DDR5 SDRAM", "cat:DDR4 SDRAM", "cat:SDRAM"],
+    "gpu-memory": ["cat:GDDR6 SDRAM", "cat:GDDR3 SDRAM", "cat:DRAM", "cat:Micron Technology", "cat:Computer memory", "GDDR6 memory chip"],
+    "ram": ["cat:DDR5 SDRAM", "cat:DDR4 SDRAM", "cat:DIMM", "cat:SO-DIMM", "cat:SDRAM"],
     "ssd": ["cat:Solid-state drives", "cat:M.2", "cat:NVM Express"],
     "mac-mini": ["cat:Mac mini M4", "cat:Mac mini (Apple silicon)"],
     "macbook": ["cat:MacBook Air M4", "cat:MacBook Air M3", "cat:MacBook Air M2", "cat:MacBook Pro (Apple silicon)"],
@@ -41,21 +41,33 @@ TOPICS = {
     "galaxy": ["cat:Samsung Galaxy S25 Ultra", "cat:Samsung Galaxy S24 Ultra"],
     "raspberry-pi": ["cat:Raspberry Pi 5"],
     "data-center": ["cat:Server rooms", "cat:Blade servers", "cat:Google data centers"],
-    "computer-shop": ["cat:Computer shops", "cat:Yongsan Electronics Market", "cat:Akihabara"],
-    "desktop-pc": ["cat:Computer cases", "cat:Desktop computers", "gaming PC inside"],
-    "laptop-code": ["cat:Source code", "cat:Computer programming"],
-    "terminal": ["cat:Computer screens", "Linux terminal screen"],
+    "computer-shop": ["cat:Computer shops", "cat:Guang Hua Digital Plaza", "cat:Electronics shops", "cat:Yodobashi Camera", "cat:Best Buy", "cat:Yongsan Electronics Market"],
+    "desktop-pc": ["cat:Gaming desktops", "cat:Computer cases", "cat:Desktop computers", "gaming PC inside"],
+    "laptop-code": ["cat:Computer programming", "cat:Hackathons", "cat:Source code", "cat:Programmers"],
+    "terminal": ["cat:Computer screens", "cat:Terminal emulators", "cat:System administrators", "Linux terminal laptop"],
     "usb-cable": ["cat:USB-C cables", "cat:Ethernet cables", "cat:USB cables"],
-    "nvidia-hq": ["cat:Nvidia"],
+    "nvidia-hq": ["cat:Nvidia offices", "cat:Nvidia", "Nvidia booth Computex", "Nvidia Santa Clara"],
     "jensen-huang": ["Jensen Huang"],
     "sam-altman": ["cat:Sam Altman", "Sam Altman"],
     "dario-amodei": ["cat:Dario Amodei"],
     "apple-store": ["cat:Apple Stores in the United States", "cat:Apple Fifth Avenue"],
-    "google-office": ["cat:Googleplex"],
-    "dollar": ["cat:Money of the United States", "hundred dollar bills stack"],
-    "power-meter": ["cat:Smart meters", "cat:Power strips"],
+    "google-office": ["cat:Googleplex", "cat:Google offices"],
+    "dollar": ["cat:Stacks of banknotes", "cat:Money of the United States", "cat:Banknotes of the United States", "hundred dollar bills stack"],
+    "power-meter": ["cat:Smart meters"],
     "wafer": ["silicon wafer"],
-    "chip-factory": ["cat:Cleanrooms"],
+    "chip-factory": ["cat:Semiconductor fabrication plants", "cat:TSMC", "cat:Cleanrooms", "cat:Cleanroom suits"],
+    "old-pc": ["cat:IBM PC", "cat:1980s personal computers", "cat:1990s personal computers", "cat:CRT monitors", "cat:Retrocomputing"],
+    "gaming-laptop": ["cat:Gaming laptops", "cat:MSI laptops", "cat:Alienware", "cat:Razer laptops"],
+    "server-gpu": ["cat:GPGPU", "Nvidia H100", "Nvidia A100", "Nvidia Tesla GPU", "Nvidia DGX", "cat:Supercomputers"],
+    "hard-drive": ["cat:Hard disks", "cat:Hard disk components", "cat:Damaged hard disks"],
+    "power-socket": ["cat:Power strips", "cat:Circuit breakers", "AC wall electrical outlet plug"],
+    "robot": ["cat:Humanoid robots", "cat:Robot arms", "cat:Industrial robots"],
+    "smart-glasses": ["cat:Smartglasses", "cat:Google Glass", "cat:Apple Vision Pro", "cat:Virtual reality headsets"],
+    "game-console": ["cat:PlayStation 5", "cat:Nintendo Switch", "cat:Xbox Series X", "cat:Handheld game consoles"],
+    "cooling-fan": ["cat:Computer cooling fans", "cat:Computer cooling", "cat:Watercooling (computer)"],
+    "soldering": ["cat:Soldering irons", "cat:Electronics repair", "cat:Soldering"],
+    "warehouse": ["cat:Warehouses", "cat:Pallets", "cat:Cardboard boxes"],
+    "headset": ["cat:Gaming headsets", "cat:Wireless headphones", "cat:AirPods Max", "cat:Headphones"],
 }
 FREE = re.compile(r"^(cc0|public domain|pd\b|cc by \d)", re.I)
 
@@ -67,7 +79,12 @@ def plain(html: str) -> str:
 def usable(info: dict) -> bool:
     meta = info.get("extmetadata", {})
     licence = meta.get("LicenseShortName", {}).get("value", "")
-    return bool(FREE.match(licence)) and info.get("width", 0) >= 900 and info.get("height", 0) >= 600
+    w, h = info.get("width", 0), info.get("height", 0)
+    if not FREE.match(licence) or min(w, h) < 900 or max(w, h) / max(1, min(w, h)) > 2.2:
+        return False
+    if licence.lower().startswith("cc by") and len(plain(meta.get("Artist", {}).get("value", ""))) < 2:
+        return False
+    return True
 
 
 def fetch(url: str, tries: int = 6) -> bytes:
@@ -76,9 +93,10 @@ def fetch(url: str, tries: int = 6) -> bytes:
             with urllib.request.urlopen(urllib.request.Request(url, headers=AGENT), timeout=40) as r:
                 return r.read()
         except urllib.error.HTTPError as exc:
-            if exc.code != 429 or attempt == tries - 1:
+            wait = int(exc.headers.get("retry-after") or 0)
+            if exc.code != 429 or attempt == tries - 1 or wait > 60:  # full-size originals are held back for ten minutes
                 raise
-            time.sleep(max(PAUSE_SEC * (attempt + 2), int(exc.headers.get("retry-after") or 0)))
+            time.sleep(max(PAUSE_SEC * (attempt + 2), wait))
     raise RuntimeError("unreachable")
 
 
@@ -89,7 +107,7 @@ def find(source: str) -> list[dict]:
         pick = {"generator": "search", "gsrnamespace": 6, "gsrlimit": 50, "gsrsearch": f"{source} filetype:bitmap"}
     params = {
         "action": "query", "format": "json", **pick, "prop": "imageinfo", "iiprop": "url|size|extmetadata",
-        "iiextmetadatafilter": "LicenseShortName|Artist", "iiurlwidth": 1280,
+        "iiextmetadatafilter": "LicenseShortName|Artist", "iiurlwidth": 1920,
     }
     for attempt in range(4):
         answer = json.loads(fetch(f"{API}?{urllib.parse.urlencode(params)}"))

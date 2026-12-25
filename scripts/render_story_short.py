@@ -45,8 +45,14 @@ RELATED = {
     "raspberry-pi": ["gpu-board"], "data-center": ["desktop-pc"], "computer-shop": ["desktop-pc"], "desktop-pc": ["rtx-card"],
     "laptop-code": ["terminal", "macbook"], "terminal": ["laptop-code"], "usb-cable": ["data-center"], "nvidia-hq": ["data-center"],
     "jensen-huang": ["nvidia-hq"], "sam-altman": ["laptop-code"], "dario-amodei": ["laptop-code"], "apple-store": ["macbook"],
-    "google-office": ["data-center"], "power-meter": ["data-center"],
+    "google-office": ["data-center"], "power-meter": ["power-socket", "data-center"],
     "wafer": ["chip-factory", "gpu-board"], "chip-factory": ["wafer", "data-center"],
+    "old-pc": ["desktop-pc", "ram"], "gaming-laptop": ["macbook", "laptop-code", "desktop-pc"],
+    "server-gpu": ["data-center", "gpu-board", "rtx-card"], "hard-drive": ["ssd", "desktop-pc"],
+    "power-socket": ["power-meter", "usb-cable"], "robot": ["chip-factory", "data-center"],
+    "smart-glasses": ["iphone", "phone"], "game-console": ["desktop-pc", "rtx-card"],
+    "cooling-fan": ["desktop-pc", "rtx-card"], "soldering": ["gpu-board", "phone-inside"],
+    "warehouse": ["computer-shop", "data-center"], "headset": ["gaming-laptop", "desktop-pc"],
 }
 
 
