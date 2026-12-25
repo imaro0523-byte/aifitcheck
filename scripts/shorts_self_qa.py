@@ -74,7 +74,7 @@ def load_qa_reports() -> dict[str, Any]:
 
 def save_qa_reports(reports: dict[str, Any]) -> None:
     QA_REPORTS_PATH.parent.mkdir(parents=True, exist_ok=True)
-    QA_REPORTS_PATH.write_text(json.dumps(reports, ensure_ascii=False, indent=2), encoding="utf-8")
+    yt_mod.write_safely(QA_REPORTS_PATH, json.dumps(reports, ensure_ascii=False, indent=2))
 
 
 def find_script_for_stem(stem: str) -> dict[str, Any] | None:

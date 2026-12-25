@@ -215,7 +215,7 @@ class ReviewGateTests(Sandbox):
     """The autopilot asks first and uploads only what was approved."""
 
     def _run(self, videos: list[str], reviews: dict | None = None, uploads: int = 0, spacing: float = 9.0,
-             window: bool = True, qa: dict | None = None, story: bool = True, **kwargs):
+             window: bool = True, qa: dict | None = None, story: bool = True, meanwhile=lambda: None, **kwargs):
         for i, name in enumerate(videos):
             mp4 = self.video(name)
             os.utime(mp4, (1_800_000_000 + i, 1_800_000_000 + i))
@@ -231,7 +231,7 @@ class ReviewGateTests(Sandbox):
             fetch_live_channel_schedule=mock.Mock(return_value=live), in_publish_window=mock.Mock(return_value=window),
             count_uploads_today_kst=mock.Mock(return_value=uploads), hours_since_last_upload=mock.Mock(return_value=spacing),
             notify_windows_toast=mock.Mock(), story_ready=mock.Mock(return_value=story),
-            make_story=mock.Mock(return_value=(False, "note")),
+            make_story=mock.Mock(side_effect=lambda _history: meanwhile() or (False, "note")),
         ), mock.patch.object(sched.yt_mod, "get_youtube_service"), mock.patch.object(
             sched.yt_mod, "upload_video", return_value={"videoId": "x", "watchUrl": "https://y/x"}
         ) as upload, mock.patch.object(sched.qa_mod, "run_self_qa", return_value=qa or QA_OK):
@@ -263,6 +263,22 @@ class ReviewGateTests(Sandbox):
                 self.assertEqual(self._run(["b-ko.mp4"], {"b-ko.mp4": "approved!"}, **limits)[1], ["b-ko.mp4"])
                 for f in self.dir.glob("*.mp4"):
                     f.unlink()
+
+    def test_approval_taken_back_while_a_story_is_being_made_stops_the_upload(self) -> None:
+        def take_back() -> None:
+            item = tg.review_of(self.dir / "a-ko.mp4")
+            item["status"] = "rejected"
+            tg.save_item(item)
+
+        self.assertEqual(self._run(["a-ko.mp4"], {"a-ko.mp4": "approved"}, story=False, meanwhile=take_back)[1], [])
+
+    def test_a_setting_changed_during_a_run_is_kept(self) -> None:
+        def switch_off() -> None:
+            (self.dir / "c.json").write_text('{"enabled": false}', encoding="utf-8")
+
+        self._run(["a-ko.mp4"], story=False, meanwhile=switch_off)
+        saved = json.loads((self.dir / "c.json").read_text(encoding="utf-8"))
+        self.assertEqual((saved["enabled"], saved["lastSummary"]), (False, self.report["summary"]))
 
     def test_no_more_videos_are_out_than_slots_left_today(self) -> None:
         names = ["a-ko.mp4", "b-ko.mp4", "c-ko.mp4"]

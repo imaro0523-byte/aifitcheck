@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import subprocess
 import sys
@@ -269,15 +270,14 @@ def fetch_open_github_prs() -> list[dict[str, Any]]:
 
 def send_windows_toast(title: str, message: str) -> bool:
     """Display a clean native Windows notification (non-blocking, zero external deps)."""
-    safe_title = title.replace("'", " ").replace('"', " ")
-    safe_msg = message.replace("'", " ").replace('"', " ")
-    ps_script = f"""
+    # Titles come from outside, so they travel as data and are never part of the command.
+    ps_script = """
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 $n = New-Object System.Windows.Forms.NotifyIcon
 $n.Icon = [System.Drawing.SystemIcons]::Information
-$n.BalloonTipTitle = '{safe_title}'
-$n.BalloonTipText = '{safe_msg}'
+$n.BalloonTipTitle = $env:NOTICE_TITLE
+$n.BalloonTipText = $env:NOTICE_TEXT
 $n.Visible = $true
 $n.ShowBalloonTip(9000)
 Start-Sleep -Milliseconds 1500
@@ -286,6 +286,7 @@ $n.Dispose()
     try:
         subprocess.run(
             ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", ps_script],
+            env={**os.environ, "NOTICE_TITLE": title, "NOTICE_TEXT": message},
             capture_output=True,
             timeout=12,
         )

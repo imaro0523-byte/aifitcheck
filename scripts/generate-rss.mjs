@@ -27,7 +27,11 @@ const newsCatalog = JSON.parse(
   fs.readFileSync(path.resolve('src/data/news.json'), 'utf8')
 );
 
-const pubDate = new Date().toUTCString();
+const builtAt = new Date().toUTCString();
+
+/** Only pages with a real publication day carry one; a build is not a publication. */
+const dateTag = (day) =>
+  day ? `\n      <pubDate>${new Date(`${day}T07:00:00+09:00`).toUTCString()}</pubDate>` : '';
 
 const items = [
   {
@@ -187,11 +191,13 @@ for (const issue of (newsCatalog.issues || []).slice(0, 20)) {
     title: issue.title.ko || issue.title.en,
     link: `${SITE_URL}/ko/news/${issue.slug}/`,
     description: issue.subtitle.ko || issue.subtitle.en,
+    date: issue.date,
   });
   items.push({
     title: issue.title.en,
     link: `${SITE_URL}/en/news/${issue.slug}/`,
     description: issue.subtitle.en,
+    date: issue.date,
   });
 }
 
@@ -201,11 +207,13 @@ for (const guide of guides) {
     title: guide.title.ko || guide.title.en,
     link: `${SITE_URL}/ko/guides/${guide.slug}/`,
     description: guide.summary.ko || guide.summary.en,
+    date: guide.publishedAt,
   });
   items.push({
     title: guide.title.en,
     link: `${SITE_URL}/en/guides/${guide.slug}/`,
     description: guide.summary.en,
+    date: guide.publishedAt,
   });
 }
 
@@ -242,8 +250,7 @@ const xmlItems = items
       <title>${escapeXml(item.title)}</title>
       <link>${escapeXml(item.link)}</link>
       <guid isPermaLink="true">${escapeXml(item.link)}</guid>
-      <description>${escapeXml(item.description)}</description>
-      <pubDate>${pubDate}</pubDate>
+      <description>${escapeXml(item.description)}</description>${dateTag(item.date)}
     </item>`
   )
   .join('\n');
@@ -255,7 +262,7 @@ const rssXml = `<?xml version="1.0" encoding="UTF-8"?>
     <link>${escapeXml(SITE_URL)}/</link>
     <description>Privacy-first 100% local browser Local AI hardware checker, technical guides, Anti-Scam official downloads, and Cloud AI comparisons.</description>
     <language>ko</language>
-    <lastBuildDate>${pubDate}</lastBuildDate>
+    <lastBuildDate>${builtAt}</lastBuildDate>
     <atom:link href="${escapeXml(SITE_URL)}/rss.xml" rel="self" type="application/rss+xml" />
 ${xmlItems}
   </channel>
@@ -276,8 +283,7 @@ function buildLangFeed(lang, channelTitle, channelDesc, langItems) {
       <title>${escapeXml(item.title)}</title>
       <link>${escapeXml(item.link)}</link>
       <guid isPermaLink="true">${escapeXml(item.link)}</guid>
-      <description>${escapeXml(item.description)}</description>
-      <pubDate>${pubDate}</pubDate>
+      <description>${escapeXml(item.description)}</description>${dateTag(item.date)}
     </item>`
     )
     .join('\n');
@@ -288,7 +294,7 @@ function buildLangFeed(lang, channelTitle, channelDesc, langItems) {
     <link>${escapeXml(`${SITE_URL}/${lang}/`)}</link>
     <description>${escapeXml(channelDesc)}</description>
     <language>${lang}</language>
-    <lastBuildDate>${pubDate}</lastBuildDate>
+    <lastBuildDate>${builtAt}</lastBuildDate>
     <atom:link href="${escapeXml(selfUrl)}" rel="self" type="application/rss+xml" />
 ${body}
   </channel>
@@ -375,11 +381,13 @@ for (const cfg of langFeedConfigs) {
       title: pick(issue.title),
       link: `${SITE_URL}/${L}/news/${issue.slug}/`,
       description: pick(issue.subtitle),
+      date: issue.date,
     })),
     ...guides.map((g) => ({
       title: pick(g.title),
       link: `${SITE_URL}/${L}/guides/${g.slug}/`,
       description: pick(g.summary),
+      date: g.publishedAt,
     })),
     ...topDevices.slice(0, 8).map((d) => ({
       title: `${d.name} — Local AI Compatibility`,

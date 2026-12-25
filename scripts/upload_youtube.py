@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import os
 import re
 import sys
 import time
@@ -48,6 +49,19 @@ SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
+
+
+def write_safely(path: Path, text: str) -> None:
+    """Replace a file in one step, so a power cut leaves the old version and never half a file."""
+    tmp = path.with_name(f"{path.name}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    for attempt in range(10):
+        try:
+            return os.replace(tmp, path)
+        except PermissionError:  # Windows refuses while another program is reading the file
+            if attempt == 9:
+                raise
+            time.sleep(0.2)
 
 
 def find_client_secret_file(explicit_path: str | None = None) -> Path | None:
@@ -134,7 +148,8 @@ def parse_schedule_to_utc_iso(schedule_str: str) -> str:
     return utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def get_youtube_service(client_secret_override: str | None = None, force_reauth: bool = False):
+def get_youtube_service(client_secret_override: str | None = None, force_reauth: bool = False, interactive: bool = False):
+    """Without `interactive` a missing login is an error: a scheduled run would wait for ever for someone to sign in."""
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
     from google_auth_oauthlib.flow import InstalledAppFlow
@@ -149,6 +164,8 @@ def get_youtube_service(client_secret_override: str | None = None, force_reauth:
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token and not force_reauth:
             creds.refresh(Request())
+        elif not interactive:
+            raise RuntimeError("유튜브 로그인이 필요합니다: scripts/upload_youtube.py --auth-only")
         else:
             secret_path = find_client_secret_file(client_secret_override)
             if not secret_path:
@@ -161,7 +178,7 @@ def get_youtube_service(client_secret_override: str | None = None, force_reauth:
             print("[auth] IMPORTANT: When Google asks which YouTube channel to use, select '@AISpecLab'!")
             flow = InstalledAppFlow.from_client_secrets_file(str(secret_path), SCOPES)
             creds = flow.run_local_server(port=0, prompt="consent")
-        TOKEN_PATH.write_text(creds.to_json(), encoding="utf-8")
+        write_safely(TOKEN_PATH, creds.to_json())
         print(f"[auth] Saved reusable OAuth token -> {TOKEN_PATH}")
 
     return build("youtube", "v3", credentials=creds)
@@ -197,7 +214,7 @@ def record_history(entry: dict) -> None:
         except Exception:
             history = []
     history.insert(0, entry)
-    HISTORY_PATH.write_text(json.dumps(history[:200], ensure_ascii=False, indent=2), encoding="utf-8")
+    write_safely(HISTORY_PATH, json.dumps(history[:200], ensure_ascii=False, indent=2))
 
 
 def upload_video(
@@ -306,7 +323,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.auth_only:
-        yt = get_youtube_service(args.client_secret or None, force_reauth=args.reauth)
+        yt = get_youtube_service(args.client_secret or None, force_reauth=args.reauth, interactive=True)
         verify_connected_channel(yt)
         return
 
@@ -348,7 +365,7 @@ def main() -> None:
         print(json.dumps(payload_preview, ensure_ascii=False, indent=2))
         return
 
-    yt = get_youtube_service(args.client_secret or None, force_reauth=args.reauth)
+    yt = get_youtube_service(args.client_secret or None, force_reauth=args.reauth, interactive=True)
     verify_connected_channel(yt)
     upload_video(
         youtube=yt,

@@ -453,5 +453,106 @@ class AutopilotGuardTests(unittest.TestCase):
         self.assertEqual(self._run(held=2, cached=False)[1], 2)
 
 
+class YoutubeConnectionTests(unittest.TestCase):
+    OFFLINE = "HTTPSConnectionPool(host='oauth2.googleapis.com', port=443): Max retries exceeded with url: /token"
+
+    def _alerts(self, error: str, runs: int) -> list[str]:
+        with tempfile.TemporaryDirectory() as d:
+            v = Path(d)
+            with mock.patch.multiple(
+                sched, VIDEOS_DIR=v, HISTORY_PATH=v / "h.json", CONFIG_PATH=v / "c.json", LOG_PATH=v / "l.json",
+                LOCK_PATH=v / ".lock", AUTH_ALERT_STAMP_PATH=v / "a", CONNECTION_ALERT_STAMP_PATH=v / "b", notify_owner=mock.DEFAULT,
+            ) as patched, mock.patch.object(sched.yt_mod, "get_youtube_service", side_effect=RuntimeError(error)):
+                for _ in range(runs):
+                    self.assertTrue(sched.run_autopilot()["authError"])
+                return [c.args[0] for c in patched["notify_owner"].call_args_list]
+
+    def test_a_lost_connection_is_not_reported_as_an_expired_login(self) -> None:
+        self.assertEqual(self._alerts(self.OFFLINE, runs=1), [])
+        self.assertIn("만료", self._alerts("invalid_grant: Token has been expired or revoked.", runs=1)[0])
+
+    def test_a_fault_that_stays_is_reported_once(self) -> None:
+        alerts = self._alerts("Expecting value: line 1 column 1 (char 0)", runs=3)
+        self.assertEqual(len(alerts), 1)
+        self.assertNotIn("만료", alerts[0])
+
+    def test_an_unattended_run_never_opens_a_login_page(self) -> None:
+        from google_auth_oauthlib.flow import InstalledAppFlow
+
+        with tempfile.TemporaryDirectory() as d, mock.patch.multiple(
+            sched.yt_mod, SECRETS_DIR=Path(d), TOKEN_PATH=Path(d) / "none.json"
+        ), mock.patch.object(InstalledAppFlow, "from_client_secrets_file") as login:
+            (Path(d) / "client_secret_x.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "--auth-only"):
+                sched.yt_mod.get_youtube_service()
+            login.assert_not_called()
+
+
+class NoticeTests(unittest.TestCase):
+    def test_text_from_the_web_never_becomes_part_of_a_command(self) -> None:
+        import launch_scheduler
+
+        text = "AI\u2019; Start-Process calc; \u2019 <b> & 'x'"
+        for notify in (sched.notify_windows_toast, launch_scheduler.send_windows_toast):
+            with self.subTest(notify.__module__), mock.patch("subprocess.run") as run:
+                notify(text, text)
+            self.assertNotIn("Start-Process", " ".join(run.call_args.args[0]))
+            self.assertIn(text, run.call_args.kwargs["env"].values())
+
+
+class LockTests(unittest.TestCase):
+    def test_a_long_run_keeps_its_lock_and_a_killed_one_leaves_none(self) -> None:
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(sched, "LOCK_PATH", Path(d) / ".lock"):
+            sched.LOCK_PATH.write_text("4711", encoding="utf-8")  # file of a run that was killed a moment ago
+            self.assertFalse(sched.is_locked())
+            self.assertTrue(sched.acquire_lock())
+            try:
+                os.utime(sched.LOCK_PATH, (1, 1))
+                self.assertTrue(sched.is_locked())
+                self.assertFalse(sched.acquire_lock())
+            finally:
+                sched.release_lock()
+            self.assertFalse(sched.is_locked())
+
+
+class SafeWriteTests(unittest.TestCase):
+    def test_a_write_that_is_cut_off_leaves_the_old_history_and_a_busy_file_is_waited_for(self) -> None:
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(sched.yt_mod, "HISTORY_PATH", Path(d) / "h.json"):
+            sched.yt_mod.record_history({"file": "a.mp4"})
+            with mock.patch("os.replace", side_effect=OSError("power cut")), self.assertRaises(OSError):
+                sched.yt_mod.record_history({"file": "b.mp4"})
+            real = os.replace
+            busy = mock.Mock(side_effect=lambda *a: real(*a) if busy.call_count > 2 else (_ for _ in ()).throw(PermissionError()))
+            with mock.patch("os.replace", busy), mock.patch("time.sleep"):
+                sched.yt_mod.record_history({"file": "c.mp4"})
+            kept = json.loads((Path(d) / "h.json").read_text(encoding="utf-8"))
+            self.assertEqual([h["file"] for h in kept], ["c.mp4", "a.mp4"])
+
+
+class StudioAccessTests(unittest.TestCase):
+    def test_other_websites_cannot_use_the_local_studio(self) -> None:
+        import http.client
+        import threading
+
+        import studio_dashboard as studio
+
+        server = studio.ThreadingHTTPServer(("127.0.0.1", 0), studio.StudioHandler)
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        own = f"127.0.0.1:{server.server_address[1]}"
+
+        def status(method: str, **headers: str) -> int:
+            conn = http.client.HTTPConnection(own, timeout=5)
+            conn.request(method, "/api/none", headers=headers)
+            code = conn.getresponse().status
+            conn.close()
+            return code
+
+        self.assertEqual(status("POST", Origin=f"http://{own}"), 404)
+        self.assertEqual(status("POST", Origin="https://evil.example"), 403)
+        self.assertEqual(status("GET", Host="evil.example"), 403)
+
+
 if __name__ == "__main__":
     unittest.main()

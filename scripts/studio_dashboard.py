@@ -1942,6 +1942,16 @@ class StudioHandler(BaseHTTPRequestHandler):
         # Keep terminal clean
         return
 
+    def _from_this_studio(self) -> bool:
+        """Any website open in the owner's browser can send requests to 127.0.0.1, so answer only our own page."""
+        port = self.server.server_address[1]
+        own = {f"127.0.0.1:{port}", f"localhost:{port}"}
+        origin = self.headers.get("Origin")
+        if self.headers.get("Host") in own and (origin is None or origin.removeprefix("http://") in own):
+            return True
+        self.send_error(HTTPStatus.FORBIDDEN, "Not from this studio")
+        return False
+
     def _send_json(self, data: dict, status: int = 200) -> None:
         body = json.dumps(data, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
@@ -2006,6 +2016,8 @@ class StudioHandler(BaseHTTPRequestHandler):
                 remaining -= len(buf)
 
     def do_GET(self) -> None:
+        if not self._from_this_studio():
+            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
         qs = urllib.parse.parse_qs(parsed.query)
@@ -2086,6 +2098,8 @@ class StudioHandler(BaseHTTPRequestHandler):
         self.send_error(HTTPStatus.NOT_FOUND, "Not found")
 
     def do_POST(self) -> None:
+        if not self._from_this_studio():
+            return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
 

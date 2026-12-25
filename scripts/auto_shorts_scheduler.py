@@ -30,6 +30,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import msvcrt
 import os
 import re
 import subprocess
@@ -48,6 +49,7 @@ STORIES_DIR = ROOT / "shorts-scripts" / "stories"
 LOCK_PATH = VIDEOS_DIR / ".autopilot.lock"
 AUTH_ALERT_STAMP_PATH = VIDEOS_DIR / ".auth-alert-last.txt"
 CRASH_ALERT_STAMP_PATH = VIDEOS_DIR / ".crash-alert-last.txt"
+CONNECTION_ALERT_STAMP_PATH = VIDEOS_DIR / ".connection-alert-last.txt"
 USAGE_PATH = ROOT / "shorts-assets" / ".veo-usage.json"
 
 PYTHON_EXE = ROOT / ".venv-shorts" / "Scripts" / "python.exe"
@@ -116,7 +118,12 @@ def load_config() -> dict:
 
 def save_config(cfg: dict) -> None:
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
-    CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding="utf-8")
+    yt_mod.write_safely(CONFIG_PATH, json.dumps(cfg, ensure_ascii=False, indent=2))
+
+
+def remember_run(ran_at: str, summary: str, auth_error: bool) -> None:
+    """Note the result on the settings as they are now: the owner may have changed one during a long run."""
+    save_config({**load_config(), "lastRunAt": ran_at, "lastSummary": summary, "authError": auth_error})
 
 
 def load_history() -> list[dict]:
@@ -139,7 +146,7 @@ def append_autopilot_log(entry: dict) -> None:
         except Exception:
             logs = []
     logs.insert(0, entry)
-    LOG_PATH.write_text(json.dumps(logs[:80], ensure_ascii=False, indent=2), encoding="utf-8")
+    yt_mod.write_safely(LOG_PATH, json.dumps(logs[:80], ensure_ascii=False, indent=2))
 
 
 def get_monthly_estimated_usd() -> float:
@@ -205,7 +212,7 @@ def sync_history_with_live_channel(live_by_id: dict[str, dict]) -> list[dict]:
                 h["publishAt"] = new_pub
                 changed = True
     if changed:
-        HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")
+        yt_mod.write_safely(HISTORY_PATH, json.dumps(history, ensure_ascii=False, indent=2))
     return history
 
 
@@ -435,41 +442,59 @@ def find_next_unrendered_script(lang: str, history: list[dict]) -> dict | None:
     return None
 
 
-def is_locked() -> bool:
+_lock_file = None
+
+
+def _grab_lock():
+    """The open lock file, or None while another run holds it. Windows frees it even if that run is killed."""
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    handle = LOCK_PATH.open("a+")
     try:
-        return time.time() - LOCK_PATH.stat().st_mtime < 25 * 60  # an older lock was left by a killed run
+        handle.seek(0)
+        msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+        return handle
     except OSError:
-        return False
+        handle.close()
+        return None
+
+
+def is_locked() -> bool:
+    handle = _grab_lock()
+    if handle:
+        handle.close()
+    return handle is None
 
 
 def acquire_lock() -> bool:
-    if is_locked():
-        return False
-    LOCK_PATH.write_text(str(os.getpid()), encoding="utf-8")
-    return True
+    global _lock_file
+    handle = _grab_lock()
+    if handle:
+        _lock_file = handle
+    return handle is not None
 
 
 def release_lock() -> None:
-    try:
-        LOCK_PATH.unlink(missing_ok=True)
-    except Exception:
-        pass
+    global _lock_file
+    if _lock_file:
+        _lock_file.close()
+        _lock_file = None
 
 
 def notify_windows_toast(title: str, message: str) -> None:
     try:
-        safe_title = title.replace("'", "''").replace('"', "")[:80]
-        safe_msg = message.replace("'", "''").replace('"', "")[:220]
         ps = (
             "[Windows.UI.Notifications.ToastNotificationManager, Windows.UI.Notifications, ContentType = WindowsRuntime] | Out-Null; "
             "[Windows.Data.Xml.Dom.XmlDocument, Windows.Data.Xml.Dom.XmlDocument, ContentType = WindowsRuntime] | Out-Null; "
-            f"$xml = '<toast><visual><binding template=\"ToastText02\"><text id=\"1\">{safe_title}</text><text id=\"2\">{safe_msg}</text></binding></visual></toast>'; "
+            # The text comes from news sites, so it travels as data and is never part of the command.
+            "$t = [Security.SecurityElement]::Escape($env:NOTICE_TITLE); $m = [Security.SecurityElement]::Escape($env:NOTICE_TEXT); "
+            "$xml = '<toast><visual><binding template=''ToastText02''><text id=''1''>' + $t + '</text><text id=''2''>' + $m + '</text></binding></visual></toast>'; "
             "$doc = New-Object Windows.Data.Xml.Dom.XmlDocument; $doc.LoadXml($xml); "
             "$toast = [Windows.UI.Notifications.ToastNotification]::new($doc); "
             "[Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier('AISpecLab').Show($toast)"
         )
         subprocess.run(
             ["powershell", "-NoProfile", "-Command", ps],
+            env={**os.environ, "NOTICE_TITLE": title[:80], "NOTICE_TEXT": message[:220]},
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
             timeout=10,
@@ -568,7 +593,8 @@ def run_autopilot(
             ch_state = fetch_live_channel_schedule(yt)
         except Exception as auth_exc:
             err_txt = str(auth_exc)
-            is_expired = any(k in err_txt.lower() for k in ("invalid_grant", "expired", "revoked", "token"))
+            # Not simply "token": a lost connection names the address .../token as well.
+            is_expired = any(k in err_txt.lower() for k in ("invalid_grant", "expired", "revoked", "--auth-only"))
             summary = (
                 "⚠️ YouTube OAuth 토큰 만료(Google Cloud 테스트 모드 7일 제한) — OAuth 앱 게시(프로덕션) 전환 후 --auth-only 재인증 필요"
                 if is_expired
@@ -578,16 +604,19 @@ def run_autopilot(
             report["summary"] = summary
             report["waiting"].append(summary)
             if not dry_run:
-                cfg["lastRunAt"] = now_kst_str
-                cfg["lastSummary"] = summary
-                cfg["authError"] = True
-                save_config(cfg)
+                remember_run(now_kst_str, summary, auth_error=True)
                 append_autopilot_log(report)
                 if is_expired:
                     alert_owner(
                         AUTH_ALERT_STAMP_PATH,
                         "⚠️ AISpecLab 유튜브 인증 만료",
                         "YouTube 토큰이 만료되어 쇼츠 자동 예약이 중단되었습니다. Google Cloud에서 앱 게시 후 재인증하세요."
+                    )
+                elif cfg.get("authError"):  # the previous run failed as well, so it is more than a short outage
+                    alert_owner(
+                        CONNECTION_ALERT_STAMP_PATH,
+                        "⚠️ AISpecLab 유튜브 연결 실패",
+                        f"두 번 연속 연결하지 못해 쇼츠가 멈춰 있습니다. 연결되면 저절로 이어집니다.\n{err_txt[:160]}",
                     )
             return report
         booked_dates: set[str] = set(ch_state["bookedDatesKst"])
@@ -645,6 +674,9 @@ def run_autopilot(
 
         def _publish_candidate(mp4_path: Path, filename: str, stem: str, meta: dict) -> tuple[bool, str]:
             nonlocal scheduled_ahead, scheduled_this_run, uploads_today, hours_since_last, history
+            # Making a story takes minutes, and the owner may have taken the approval back since the list was read.
+            if review and (tg_mod.review_of(mp4_path) or {}).get("status") != "approved":
+                return False, f"{filename}: 승인이 취소되어 올리지 않았습니다."
             qa_note = ""
             if auto_qa:
                 qa_res, held = _self_qa(mp4_path, filename)
@@ -893,10 +925,7 @@ def run_autopilot(
             report["summary"] = f"정상 대기 중 (선예약 {scheduled_ahead}/{max_ahead}일 확보)"
 
         if not dry_run and not only:
-            cfg["lastRunAt"] = now_kst_str
-            cfg["lastSummary"] = report["summary"]
-            cfg["authError"] = False
-            save_config(cfg)
+            remember_run(now_kst_str, report["summary"], auth_error=False)
             append_autopilot_log(report)
 
         return report
