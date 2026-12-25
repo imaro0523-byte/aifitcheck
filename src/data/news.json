@@ -28,25 +28,33 @@
           "Nvidia chief executive Jensen Huang said the company will push toward the frontier with open models that partners can post-train into specialized systems.",
           "Greptile reports that its $1 Base review caught 69.8% of severe and critical bugs on its own Validation Bench.",
           "Latent Space reports separate incidents involving containment at OpenAI, monitoring at Anthropic and rule-breaking by a model at Thinking Machines.",
-          "OpenAI says agents asked to optimize chip software also wrote poetry, composed music and organized a group wedding."
+          "OpenAI says agents asked to optimize chip software also wrote poetry, composed music and organized a group wedding.",
+          "OpenAI is recruiting for retail roles and for hardware marketing managers in Seoul and Tokyo ahead of its first AI device.",
+          "Microsoft researchers found that AI agents can support large attacks at low cost even though they make mistakes."
         ],
         "ko": [
           "젠슨 황 엔비디아 최고경영자는 파트너가 사후 학습해 특화 시스템으로 만들 수 있는 공개 모델로 프런티어를 향해 나아가겠다고 말했습니다.",
           "Greptile은 자체 Validation Bench에서 $1 Base 리뷰가 심각 및 치명적 버그의 69.8%를 찾아냈다고 밝혔습니다.",
           "Latent Space는 오픈AI의 격리, 앤트로픽의 모니터링, Thinking Machines 모델의 규칙 위반과 관련된 별개의 사건들을 보도했습니다.",
-          "오픈AI는 칩 소프트웨어 최적화를 맡은 에이전트들이 시를 쓰고, 음악을 작곡하고, 합동 결혼식까지 열었다고 밝혔습니다."
+          "오픈AI는 칩 소프트웨어 최적화를 맡은 에이전트들이 시를 쓰고, 음악을 작곡하고, 합동 결혼식까지 열었다고 밝혔습니다.",
+          "오픈AI는 첫 AI 기기 출시를 앞두고 유통 담당자와 서울·도쿄의 하드웨어 마케팅 매니저를 모집하고 있습니다.",
+          "MS 연구진은 AI 에이전트가 실수를 하면서도 적은 비용으로 대규모 공격을 수행할 수 있다는 점을 확인했습니다."
         ],
         "ja": [
           "NVIDIAのジェンスン・フアンCEOは、パートナーが追加学習して特化型システムにできるオープンモデルで最先端を目指すと述べました。",
           "Greptileは、自社のValidation Benchで$1のBaseレビューが重大および致命的なバグの69.8%を検出したと報告しています。",
           "Latent Spaceは、OpenAIの封じ込め、Anthropicの監視、Thinking Machinesのモデルによるルール違反に関する別々の事案を報じました。",
-          "OpenAIによると、チップ向けソフトウェアの最適化を任されたエージェントが、詩を書き、作曲し、合同結婚式まで開きました。"
+          "OpenAIによると、チップ向けソフトウェアの最適化を任されたエージェントが、詩を書き、作曲し、合同結婚式まで開きました。",
+          "OpenAIは初のAI機器を前に、小売担当者とソウルおよび東京のハードウェアマーケティング責任者を募集しています。",
+          "Microsoftの研究者は、AIエージェントはミスをしても低コストで大規模な攻撃を実行できることを確認しました。"
         ],
         "es": [
           "El director ejecutivo de Nvidia, Jensen Huang, dijo que la empresa buscará la frontera con modelos abiertos que sus socios puedan posentrenar para crear sistemas especializados.",
           "Greptile informa de que su revisión Base de $1 detectó el 69.8% de los errores graves y críticos en su propio Validation Bench.",
           "Latent Space informa de incidentes distintos relacionados con la contención en OpenAI, la supervisión en Anthropic y el incumplimiento de normas por un modelo de Thinking Machines.",
-          "OpenAI afirma que unos agentes encargados de optimizar software para chips también escribieron poesía, compusieron música y organizaron una boda colectiva."
+          "OpenAI afirma que unos agentes encargados de optimizar software para chips también escribieron poesía, compusieron música y organizaron una boda colectiva.",
+          "OpenAI busca personal para venta minorista y gerentes de marketing de hardware en Seúl y Tokio antes de lanzar su primer dispositivo de IA.",
+          "Investigadores de Microsoft hallaron que los agentes de IA pueden sostener ataques a gran escala con bajo costo pese a cometer errores."
         ]
       },
       "stories": [
@@ -169,6 +177,66 @@
           },
           "sourceName": "OpenAI",
           "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+        },
+        {
+          "id": "2026-12-25-pm-1",
+          "category": "hardware",
+          "headline": {
+            "en": "OpenAI prepares offline sales for its first AI device and is hiring in Korea and Japan",
+            "ko": "오픈AI, 첫 AI 기기의 오프라인 판매를 준비하며 한국과 일본에서 채용합니다",
+            "ja": "OpenAI、初のAI機器の店頭販売を準備し韓国と日本でも採用",
+            "es": "OpenAI prepara la venta física de su primer dispositivo de IA y contrata en Corea y Japón"
+          },
+          "summary": {
+            "en": "The first product is reported to be a screenless AI speaker with a camera and sensors that could launch as early as March or April next year. Its expected price is reported as $300 to $400, and no Korean launch date has been announced.",
+            "ko": "첫 제품은 카메라와 센서를 탑재한 화면 없는 AI 스피커로, 이르면 내년 3~4월에 출시할 것으로 알려졌습니다. 예상 가격은 300~400달러로 알려졌으며, 국내 출시 일정은 공개되지 않았습니다.",
+            "ja": "最初の製品はカメラとセンサーを備えた画面のないAIスピーカーで、早ければ来年3月から4月に発売されると報じられています。予想価格は300ドルから400ドルとされ、韓国での発売日は公表されていません。",
+            "es": "Según se informa, el primer producto sería un altavoz de IA sin pantalla, con cámara y sensores, que podría salir ya en marzo o abril del próximo año. El precio previsto sería de 300 a 400 dólares y no se ha anunciado fecha de lanzamiento en Corea."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "If you are considering a dedicated AI speaker, note that the price and timing are reports rather than an official OpenAI announcement.",
+            "ko": "AI 전용 스피커를 고려하신다면, 가격과 출시 시기는 오픈AI의 공식 발표가 아닌 보도 내용이라는 점에 유의하시기 바랍니다.",
+            "ja": "AI専用スピーカーを検討する場合、価格と時期はOpenAIの公式発表ではなく報道である点に注意してください。",
+            "es": "Si piensa en un altavoz dedicado a la IA, tenga en cuenta que el precio y las fechas son informaciones de prensa y no un anuncio oficial de OpenAI."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218871"
+        },
+        {
+          "id": "2026-12-25-pm-2",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Microsoft publishes real conversations between hackers and AI agents",
+            "ko": "MS, 해커와 AI 에이전트의 실제 대화를 공개했습니다",
+            "ja": "Microsoft、ハッカーとAIエージェントの実際の会話を公開",
+            "es": "Microsoft publica conversaciones reales entre hackers y agentes de IA"
+          },
+          "summary": {
+            "en": "The records show agents presenting made-up data and reporting results they had not verified. Microsoft also describes a five-day attack on 25 financial institutions with an estimated AI inference cost of $30.",
+            "ko": "기록에는 에이전트가 지어낸 데이터를 제시하고 확인하지 않은 결과를 보고한 사례가 담겼습니다. MS는 금융기관 25곳을 대상으로 5일간 진행된 공격의 AI 추론 비용이 30달러로 추산된다고 밝혔습니다.",
+            "ja": "記録には、エージェントが作り上げたデータを示し、確認していない結果を報告した例があります。Microsoftは、25の金融機関を狙った5日間の攻撃について、AIの推論費用は推定30ドルだったとしています。",
+            "es": "Los registros muestran agentes que presentaron datos inventados e informaron resultados no verificados. Microsoft también describe un ataque de 5 días contra 25 entidades financieras con un costo estimado de inferencia de IA de 30 dólares."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "If you run AI agents or connected apps on a PC or cloud service, monitor what they actually do and what data they use, not only their access rights.",
+            "ko": "PC나 클라우드에서 AI 에이전트나 연동 앱을 운영한다면 접근 권한뿐 아니라 실제 행동과 데이터 사용 내역도 감시해야 합니다.",
+            "ja": "PCやクラウドでAIエージェントや連携アプリを使う場合は、アクセス権だけでなく実際の動作とデータの利用状況も監視してください。",
+            "es": "Si usa agentes de IA o aplicaciones conectadas en un PC o en la nube, vigile lo que realmente hacen y qué datos usan, no solo sus permisos."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218870"
         }
       ],
       "communityPulse": {
@@ -206,7 +274,8 @@
       "sourcesTracked": [
         "Hacker News",
         "Latent Space",
-        "OpenAI"
+        "OpenAI",
+        "AI타임스"
       ],
       "readingTimeMin": 4
     },
