@@ -30,6 +30,16 @@ function Save-TokenStore([hashtable]$store) {
   Move-Item -Path $tmp -Destination $secretsPath -Force
 }
 
+# When the token stops working (epoch seconds). 0 = never, or Meta did not say.
+function Get-InstagramTokenExpiry([string]$token, [string]$mode, [int64]$now) {
+  if ($mode -eq 'instagram_login') { return $now + (60 * 86400) }
+  try {
+    $enc = [Uri]::EscapeDataString($token)
+    $dbg = Invoke-RestMethod "https://graph.facebook.com/$igApiVersion/debug_token?input_token=$enc&access_token=$enc" -TimeoutSec 20
+    return [int64]$dbg.data.expires_at
+  } catch { return [int64]0 }
+}
+
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'AISpecLab 인스타그램 · 스레드 키 등록'
 $form.ClientSize = '560,460'
@@ -138,7 +148,7 @@ $save.Add_Click({
       }
 
       if (-not $igUserId) { throw 'Instagram 계정 ID를 확인할 수 없습니다.' }
-      $igExpiresAt = if ($apiMode -eq 'instagram_login') { $nowEpoch + (60 * 86400) } else { 0 }
+      $igExpiresAt = Get-InstagramTokenExpiry $igToken $apiMode $nowEpoch
       $store['instagram'] = @{
         accessToken = $igToken
         userId = $igUserId
