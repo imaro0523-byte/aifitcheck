@@ -1727,50 +1727,50 @@
     "hfTrendingLocal": [
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 426,
-        "downloads": 2317,
+        "likes": 427,
+        "downloads": 2461,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
       {
         "id": "google/gmr-v4",
         "likes": 211,
-        "downloads": 156375,
+        "downloads": 177943,
         "url": "https://huggingface.co/google/gmr-v4"
       },
       {
         "id": "google/gnm-v4",
-        "likes": 155,
+        "likes": 158,
         "downloads": 0,
         "url": "https://huggingface.co/google/gnm-v4"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 5123,
-        "downloads": 210061,
+        "likes": 5165,
+        "downloads": 222338,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
-        "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2656,
-        "downloads": 184917,
-        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
-      },
-      {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2789,
-        "downloads": 47052,
+        "likes": 2812,
+        "downloads": 49818,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
       {
+        "id": "moonshotai/Kimi-K3.1-Pro",
+        "likes": 2660,
+        "downloads": 179732,
+        "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
+      },
+      {
         "id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
-        "likes": 1058,
-        "downloads": 1490069,
+        "likes": 1059,
+        "downloads": 1514576,
         "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
       },
       {
         "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "likes": 990,
-        "downloads": 10702,
+        "likes": 1002,
+        "downloads": 11550,
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
     ],
