@@ -1727,7 +1727,7 @@
     "hfTrendingLocal": [
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 425,
+        "likes": 426,
         "downloads": 2317,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
@@ -1739,31 +1739,31 @@
       },
       {
         "id": "google/gnm-v4",
-        "likes": 154,
+        "likes": 155,
         "downloads": 0,
         "url": "https://huggingface.co/google/gnm-v4"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 5090,
+        "likes": 5123,
         "downloads": 210061,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2654,
+        "likes": 2656,
         "downloads": 184917,
         "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2759,
+        "likes": 2789,
         "downloads": 47052,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
       {
         "id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
-        "likes": 1057,
+        "likes": 1058,
         "downloads": 1490069,
         "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
       },
