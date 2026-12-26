@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/vi/</link>
     <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
     <language>vi</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:11:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:11:29 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-vi.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Kiểm tra cấu hình Local AI · So sánh PC vs Cloud (Tiếng Việt)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/vi/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/vi/trends/</guid>
       <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
+    </item>
+    <item>
+      <title>Amazon reportedly in talks to connect OpenAI and Meta agents to its store (+2 more AI stories)</title>
+      <link>https://aispeclab.com/vi/news/2026-12-27-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-27-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Sat, 26 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Devin test finds fewer user complaints with Gemini 4 Neon than with Opus 5.5 (+1 more AI story)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-08-daily-ai-briefing/</guid>
       <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Year-End GPU Buying Truth (8GB vs 12GB+), MacBook M4 Local AI Reviews &amp; Fake AI Ad Scams Alert</title>
-      <link>https://aispeclab.com/vi/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>Our founding digest distills the top real-world lessons repeated daily across r/LocalLLaMA, Quasarzone, Clien, and YouTube AI security channels.</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 cho Local AI (2026): VRAM, Tốc độ &amp; Giá</title>

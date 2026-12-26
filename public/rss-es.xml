@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/es/</link>
     <description>Diagnóstico WebGPU 100% local, calculadora PC vs Cloud AI, rankings y boletín diario.</description>
     <language>es</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:11:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:11:29 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-es.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Test de Hardware IA Local y Noticias IA (Español)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/es/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/es/trends/</guid>
       <description>Diagnóstico WebGPU 100% local, calculadora PC vs Cloud AI, rankings y boletín diario.</description>
+    </item>
+    <item>
+      <title>Amazon negociaría conectar los agentes de OpenAI y Meta a su tienda y 2 más</title>
+      <link>https://aispeclab.com/es/news/2026-12-27-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-27-daily-ai-briefing/</guid>
+      <description>Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente.</description>
+      <pubDate>Sat, 26 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Una prueba de Devin halla menos quejas con Gemini 4 Neon que con Opus 5.5 y 1 más</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-08-daily-ai-briefing/</guid>
       <description>Cómo eligen los usuarios reales entre los líderes en la nube y los nuevos modelos abiertos de 1M de contexto.</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>La verdad al comprar GPU para IA (8GB vs 12GB+), reseñas del MacBook M4 y alerta contra anuncios falsos</title>
-      <link>https://aispeclab.com/es/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>Nuestra edición fundacional resume las lecciones reales más repetidas en Reddit y foros de hardware y seguridad IA.</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 para IA Local (2026): VRAM, Velocidad y Precio</title>

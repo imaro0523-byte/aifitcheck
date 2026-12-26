@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:11:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:11:29 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
+    </item>
+    <item>
+      <title>Amazon、OpenAIとMetaのエージェント連携を協議中との報道 ほか2件</title>
+      <link>https://aispeclab.com/ja/news/2026-12-27-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-27-daily-ai-briefing/</guid>
+      <description>元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。</description>
+      <pubDate>Sat, 26 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Devinの実験で、Gemini 4 NeonはOpus 5.5より利用者の不満が少ない結果に ほか1件</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-08-daily-ai-briefing/</guid>
       <description>12月のランキングを塗り替えたクラウド3強とオープンウェイト3大モデルの実ユーザー比較をまとめました。</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>年末ローカルAI向けGPU選びの真実・MacBook M4長期レビュー・偽AI広告詐欺への警戒</title>
-      <link>https://aispeclab.com/ja/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>創刊号では、Redditや国内外コミュニティで繰り返し議論されるローカルAI向けハード選びとセキュリティ対策を凝縮してお届けします。</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>
