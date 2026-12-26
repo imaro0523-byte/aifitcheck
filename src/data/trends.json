@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-26",
+  "lastSynced": "2026-12-27",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -1191,7 +1191,34 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-en-vibe-coding-games-10",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "Minecraft’s creator vibe-coded a Christmas game after calling AI coding a 'terrible idea'",
+      "source": "Business Insider",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQZVROS0ZqQ2NNMWhpSkdGS2pUakVDRXlMRk15b0VaRkNhdVgxTGNGZTVCZFplaGFVZXB5Y3huejNsa2ZONGdTMExyZ3FtVTdfVlVfM0JhZzZtZXF3WW50dE4wMlR2VmlYVWhCbEFqWUdXUmNzSGY0SGVpLWFWb3BCNk1saFpCcTlmS2FjSjFya2h4NEl4ZzZVYVR4MU1WUkRy?oc=5",
+      "publishedAt": "2026-12-27"
+    },
+    {
       "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "포항테크노파크, AI·바이브코딩 인재 양성 성과 공유",
+      "source": "뉴데일리 대구경북",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZTURPYUpTTV9EdnU2eTRNVGZkRFRKNElSWURub3VWcUF2eU83bDdWeGNhRDdYWG9VREpGTmVYeUJ6b2gyR3lQUi1qb29sbXBieVRZbWxFQmg5OE4zbHdYTUh5dmRhUnR1UnAwUUhhS1R6TlJRTkcxVk1B0gF_QVVfeXFMUEpPX19wdEFaTnRQa21RcWdBN2NiUkxoVjVnOENQRU9rWE54ZDlYZW85U0F4bEd3U3BET0ZadjhMSEtUN2dmQ2tIT0VUeUtfcXRIemhmRlhieTFaaVBRMUQwaEhuYTZYRXRvdV9icWdvY1JzT2VtOWtmaFNPd2JvYw?oc=5",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "인천대, 가족회사 재직자 대상 '바이브코딩' 이틀 실습 특강 진행",
+      "source": "컨슈머타임스",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1UTkhaS2haVWY3dEhNUHNFUGhZVjl1elBhM2JSTkhzVDhUQ0ExWEIzaDJOOGktT2t3bi1EN1EtcF8zMWVKV2Nla2h4NDhsS3oxcDh3Rkp6clNScFNOb29kbEZyY25TVWNEQmc?oc=5",
+      "publishedAt": "2026-12-26"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "피플에듀, 고양 저동중 전교생 426명에 '바이브코딩' AI 교육",
@@ -1207,24 +1234,6 @@
       "source": "AI 매터스",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBKQVVLWEwya3NZRHJDTUU0ZTcyVUVCc1I5dzJhLVZmNkRLYjUxeEd0YVpPdUIzRkNhaHk3Wnl4My1Vc2x0TDlhdE1MZUVzaXM?oc=5",
       "publishedAt": "2026-12-26"
-    },
-    {
-      "id": "pulse-en-ai-tips-18",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "Enthusiasts compared a PC build with two GeForce RTX 5060 Ti 16 GB and NVIDIA DGX Spark for local AI",
-      "source": "GameGPU",
-      "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNOExvS2VZcDNEc2d3UFR1UnBfT0xYU2QxTUNHNFpnb3RaVUhiQmFhWm1ZNGc2NDh1Nmplek5UcnRLeUVGNVJLb2pqc0VFMWpuaEJ2VDk4azVVc3hwX1hDYzBXUWhOLWZUQUVZNzdpeVhheW1KT1dZeFJid0hlWTFVb1haVVNtZ2tGaXBVcUtnTnYzRmhHODg5Z003Q1BOOEhRSVpLaU1WcjlLR1ZVRVVWNGxFR1NTMm9SNmFCOUNhdENoeFliajJ4aWgxNjZoTDFoaWpF?oc=5",
-      "publishedAt": "2026-12-26"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "인천대, 가족회사 재직자 대상 ‘바이브코딩’ 이틀 실습 특강",
-      "source": "일간투데이",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1qQUJBQjRjOWpzaXExWHlqVU9XOG9RMUl2NzZSdjJVOUMtQ3plQ2VHX1d1WHYwYmFmSFltTkZqM3ZOczFLV3lBbmRGWWpyYkVZNmtUb0oyNmpMeUlhVTlUcWJ3MENVOGJCdW1n?oc=5",
-      "publishedAt": "2026-12-25"
     },
     {
       "id": "pulse-ko-ai-side-hustle-4",
@@ -1245,16 +1254,16 @@
       "publishedAt": "2026-12-24"
     },
     {
-      "id": "pulse-en-vibe-coding-games-12",
-      "category": "vibe-coding-games",
+      "id": "pulse-en-ai-tips-17",
+      "category": "ai-tips",
       "lang": "en",
-      "title": "I vibe coded an immigration game: Moving the Goalposts",
-      "source": "Free Movement",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQmlOdm9sLTkyVjB6Ml9BR1FiWGZha2tZMThfenNLRnZTYnA4OG5xUnpuN1VTQTkza0k1VWR1QU8tMUE3djczcUpfcWhqU1VJQ2lqaWpsVGMzTHBlSkEwRXJTSG4tWGJpdTNvUHFfY2gyc3V1YWRTUjhxNWFDNDdtSmlkQkNXMjdjVnc?oc=5",
-      "publishedAt": "2026-12-23"
+      "title": "Technical Report: NVIDIA GB10 Superchip (CPU from DGX Spark) Floorplan Analysis",
+      "source": "TechInsights",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWXhkOTEweGRZOUxtYTRqdzhxZnh4Y2pqd1hvTWNzY0x4WURoN3p0UGFOVHBUYWZVczVUVk55S1RaajJPRk9kMzN3ZGhoTURjczBDa2JjWUtEcGRBUFpMUXlUTmFibGlzQ2tzV0xJVHRRNk5lakRVTVNqMWhJRWtjdFp0eWx6aW9lR2pGVEN1NjEyd0hSOFZicUxmZWJvcXRQNXlhd2g3UFo?oc=5",
+      "publishedAt": "2026-12-24"
     },
     {
-      "id": "pulse-en-free-courses-16",
+      "id": "pulse-en-free-courses-15",
       "category": "free-courses",
       "lang": "en",
       "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
@@ -1263,7 +1272,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-en-ai-tips-19",
+      "id": "pulse-en-ai-tips-18",
       "category": "ai-tips",
       "lang": "en",
       "title": "One Year After Japan's Toggle Holdings Gave Every Engineer a DGX Spark: Real Estate Tech Firm Weighs Returns on a Multi-Million-Yen Investment",
@@ -1281,43 +1290,7 @@
       "publishedAt": "2026-12-22"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "Twitch Streamer xQc Under Fire After Vibe Coding Indie Game Copycat",
-      "source": "Polygon.com",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNU0pGUEZrQWI1U3hHdVBGdzZka0dOSWxwT1NNQ1k4bXNVdDNYZ0NyUlg1NGJ0bkV2UmtaeEJOLTJ4VktDLXo5THZuMWhmZWIzclJ5Z1EwNDRoVDhLRkFWZjlGNTc0YmozM3RWLTJLaVdPQnExcVhVYm5TY2UyYVFvdnU3QzIwNDN0NVE?oc=5",
-      "publishedAt": "2026-12-22"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "과장급 관리자 공무원에 AI 의무교육…실국장은 바이브코딩 실습",
-      "source": "연합뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1JMS1EQTBfaE9qLWNTZWFJRHZXTGdwNnVHNVhlMVhmNHBXdEM0d21sNUQwcENlUTBOTFBMYm9STmlZVEllTTRnR3VkUDZRck9yX0NKQ1p4VVFkS1nSAWBBVV95cUxPREo1S2VTS1BfcjJmUWE2WUVGYnZlTG5meFlDZGh3OW5XanJ5RTg4Sm8xN29Ba3VxUC1OLVRmVnlESXlhZXNYaUdISTA5M2FSUnR6REVIaVpJYVFIM0QyUjY?oc=5",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "pulse-en-ai-tips-20",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "REXL3 v0.1.5: 13 Validated DGX Spark Runtimes Explained",
-      "source": "explainx.ai",
-      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOLU1KWlpHc1BKUEE1aWw5U1lWeWZ3azdBd0NYQnRaVV92ZUNONnFnaTh5VU0wOGs1RjZiRGhSd1BDWDlXXzlOX2REWEx2ZF80T042OTRCbkVzb1JHRGZxckMwanNwREtwdExhUTZkSF9LempDVlJuVE4tZnZVdEQxVEQyckl2MHZMUzFCYk1tVlBDQ2pJSFlPUjUwRjdaSVRfWDVjZHpsbkJzR00?oc=5",
-      "publishedAt": "2026-12-21"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-11",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "Gaming Industry Disturbed by Vibe Coders Cloning Its Biggest Titles",
-      "source": "Futurism",
-      "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbllUOV9XLVI5VmYyRHlSa2w1ZGFsNUpDOGozTW1YYmxBNno2SEVaRnVWakp3cWJzcV8wZjA3MmVneXFwaXE2UmZkVTJabHhuR19nLVU0ZmRFaGF5Z3JIWWJWZkRvcWZ1QVppQ3dQaVVZdXlaWDJjamhhYm1BRUtKamNncTNlQnc?oc=5",
-      "publishedAt": "2026-12-20"
-    },
-    {
-      "id": "pulse-en-free-courses-17",
+      "id": "pulse-en-free-courses-16",
       "category": "free-courses",
       "lang": "en",
       "title": "Free AI course for Canadians: AI for All",
@@ -1335,6 +1308,15 @@
       "publishedAt": "2026-12-15"
     },
     {
+      "id": "pulse-en-vibe-coding-games-11",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "xQc Builds Roblox Game with AI Agent Swarms and Zero Code",
+      "source": "X",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBsT2dJRTAtSG4xWHdlMFdXNklDbE51R2JjSXhmMmpXNXhzSWtDZHV5SjFIaVNTbDluNkEyRTJXS1J3cW54dDFldW9YaU9na3hPNXZLc1VmNA?oc=5",
+      "publishedAt": "2026-12-14"
+    },
+    {
       "id": "pulse-ko-ai-side-hustle-6",
       "category": "ai-side-hustle",
       "lang": "ko",
@@ -1344,13 +1326,31 @@
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "pulse-en-ai-side-hustle-13",
+      "id": "pulse-en-ai-side-hustle-12",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
       "source": "CNBC",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTEhHYWVuUEVxYnZTX3VTNmxnTFNxcjFGNkVNNmZrb1RtOEFVanVjTk14ZWRjc040OU5iSjl6Uy1VUldHLVRSeDhMN0Y3Q0FvYTM2RkFyajdfSlYtSU9VMzNhWDlYWExoZnAwRzZBWnkzeUZNdjNkdWg5bHRpVkZ3azN3SzDSAYoBQVVfeXFMT1lYY0tvM2JxVVlZWlFvbGJmdVotVmJPemRUQXRiNnlpd2tacVhLeGN6S3pveF9EUTh5T0kxSUU0dTBZUFFXUFdYZ2tFd2FoNTBPcXB4WmNrU1RYekc1OGhSeTBHam1QS0VkeXdJRl9WOGgybEtrT2hhOGNXQ0VZYTg0ZVlDOC1VaG5n?oc=5",
       "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-14",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Teen Founder's Viral AI Side Hustle Fades",
+      "source": "Briefs Finance",
+      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbXdMUENNWGxCNUhEbjB0YXJWWmJRUUs4a21VSlp0X0pZZm9uRTNvRVQ1UzVqSXR6UEJ5aXpwNG5EYVZTZE9vYXc2V0dpVEtUTVRfS2N3c2hxUjJyWW1ReVRFMGwzQUZLVkhMLUVrcnVkQVBLbktTUU84WXllNXJoQV8wcXE?oc=5",
+      "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-13",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Could your AI side hustle put your freelance status at risk?",
+      "source": "Training Journal",
+      "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
+      "publishedAt": "2026-11-18"
     }
   ]
 }

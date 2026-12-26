@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/zh-cn/</link>
     <description>100% 浏览器本地检测，支持 Qwen/DeepSeek、Mac mini/DGX Spark 人民币成本对比与魔搭 ModelScope 官方直连指南。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Sat, 26 Dec 2026 10:11:18 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 22:11:29 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-zh-cn.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — 本地 AI 配置检测 · 硬件对比 · AI 日报 (简体中文)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/zh-cn/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/zh-cn/trends/</guid>
       <description>100% 浏览器本地检测，支持 Qwen/DeepSeek、Mac mini/DGX Spark 人民币成本对比与魔搭 ModelScope 官方直连指南。</description>
+    </item>
+    <item>
+      <title>Amazon reportedly in talks to connect OpenAI and Meta agents to its store (+2 more AI stories)</title>
+      <link>https://aispeclab.com/zh-cn/news/2026-12-27-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2026-12-27-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Sat, 26 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Devin test finds fewer user complaints with Gemini 4 Neon than with Opus 5.5 (+1 more AI story)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2026-12-08-daily-ai-briefing/</guid>
       <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Year-End GPU Buying Truth (8GB vs 12GB+), MacBook M4 Local AI Reviews &amp; Fake AI Ad Scams Alert</title>
-      <link>https://aispeclab.com/zh-cn/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>Our founding digest distills the top real-world lessons repeated daily across r/LocalLLaMA, Quasarzone, Clien, and YouTube AI security channels.</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 本地 AI 对比（2026）：显存、速度与性价比</title>

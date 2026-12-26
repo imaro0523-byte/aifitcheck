@@ -1,6 +1,179 @@
 {
-  "lastSynced": "2026-12-26",
+  "lastSynced": "2026-12-27",
   "issues": [
+    {
+      "slug": "2026-12-27-daily-ai-briefing",
+      "issueNumber": 16,
+      "date": "2026-12-27",
+      "badge": {
+        "en": "Issue #16 · 2026-12-27",
+        "ko": "제16호 · 2026-12-27 데일리 브리핑",
+        "ja": "第16号 · 2026-12-27",
+        "es": "Edición #16 · 2026-12-27"
+      },
+      "title": {
+        "en": "Amazon reportedly in talks to connect OpenAI and Meta agents to its store (+2 more AI stories)",
+        "ko": "아마존, 오픈AI·메타 에이전트의 쇼핑 연동을 협의 중이라는 보도 외 2건",
+        "ja": "Amazon、OpenAIとMetaのエージェント連携を協議中との報道 ほか2件",
+        "es": "Amazon negociaría conectar los agentes de OpenAI y Meta a su tienda y 2 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "The Financial Times reports, citing sources, that Amazon is discussing connecting OpenAI's and Meta's AI agents to its shopping platform.",
+          "The Wall Street Journal reports that leaked server data shows North Korea-linked hackers using US AI for luring victims, writing malware and analysing stolen data.",
+          "Texas state Senator Angela Paxton has filed SB 594, which would bar AI systems from being treated as persons under state law."
+        ],
+        "ko": [
+          "파이낸셜타임스는 소식통을 인용해 아마존이 오픈AI와 메타의 AI 에이전트를 자사 쇼핑 플랫폼에 연동하는 방안을 논의 중이라고 보도했습니다.",
+          "월스트리트저널은 유출된 서버 데이터를 통해 북한 관련 해커들이 피해자 유인, 악성코드 제작, 탈취 데이터 분석에 미국산 AI를 활용한 것이 드러났다고 보도했습니다.",
+          "앤절라 팩스턴 텍사스주 상원의원이 AI 시스템을 주법상 인격체로 인정하지 않는 SB 594 법안을 발의했습니다."
+        ],
+        "ja": [
+          "フィナンシャル・タイムズは関係者の話として、AmazonがOpenAIとMetaのAIエージェントを自社の通販プラットフォームに連携させる案を協議していると報じました。",
+          "ウォール・ストリート・ジャーナルは、流出したサーバーのデータから、北朝鮮関連のハッカーが被害者の誘い込み、マルウェア作成、盗んだデータの分析に米国製AIを使っていたことが分かったと報じました。",
+          "テキサス州のアンジェラ・パクストン上院議員が、AIシステムを州法上の人格として認めないSB 594法案を提出しました。"
+        ],
+        "es": [
+          "El Financial Times informa, citando fuentes, que Amazon negocia conectar los agentes de IA de OpenAI y Meta a su plataforma de compras.",
+          "The Wall Street Journal informa que datos filtrados de un servidor muestran que hackers vinculados a Corea del Norte usaron IA estadounidense para atraer víctimas, crear malware y analizar datos robados.",
+          "La senadora estatal de Texas Angela Paxton ha presentado el proyecto SB 594, que impediría considerar a los sistemas de IA como personas según la ley estatal."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2026-12-27-am-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Amazon reportedly in talks to connect OpenAI and Meta agents to its store",
+            "ko": "아마존, 오픈AI·메타 에이전트의 쇼핑 연동을 협의 중이라는 보도",
+            "ja": "Amazon、OpenAIとMetaのエージェント連携を協議中との報道",
+            "es": "Amazon negociaría conectar los agentes de OpenAI y Meta a su tienda"
+          },
+          "summary": {
+            "en": "Amazon had previously blocked outside agents, including Meta's Muse and OpenAI's Dots. On December 21 it partnered with the agent Instinct to allow product search and recommendations, while purchases and payments stay in Amazon's app or website. The talks with Meta and OpenAI are reported to be moving slowly.",
+            "ko": "아마존은 그동안 메타의 Muse와 오픈AI의 Dots를 포함한 외부 에이전트를 차단해 왔습니다. 12월 21일에는 에이전트 Instinct와 제휴해 상품 검색과 추천을 허용했으며, 구매와 결제는 아마존 앱이나 웹사이트에서 하도록 했습니다. 메타 및 오픈AI와의 협상은 더디게 진행되는 것으로 전해졌습니다.",
+            "ja": "Amazonはこれまで、MetaのMuseやOpenAIのDotsを含む外部エージェントを遮断してきました。12月21日にはエージェントのInstinctと提携して商品の検索と推薦を認め、購入と決済はAmazonのアプリかウェブサイトで行う形にしました。MetaやOpenAIとの協議はゆっくり進んでいると報じられています。",
+            "es": "Amazon había bloqueado agentes externos, incluidos Muse de Meta y Dots de OpenAI. El 21 de diciembre se asoció con el agente Instinct para permitir la búsqueda y recomendación de productos, mientras las compras y los pagos se hacen en la app o la web de Amazon. Según la información, las conversaciones con Meta y OpenAI avanzan despacio."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "If you are choosing an AI agent service for shopping, check which stores it can actually access. The Amazon talks with OpenAI and Meta are not a done deal.",
+            "ko": "쇼핑에 쓸 AI 에이전트 서비스를 고른다면 실제로 어떤 쇼핑몰에 접속할 수 있는지 확인하시기 바랍니다. 아마존과 오픈AI, 메타의 협상은 아직 확정되지 않았습니다.",
+            "ja": "買い物用のAIエージェントサービスを選ぶなら、実際にどのストアを利用できるかを確認してください。AmazonとOpenAI、Metaの協議はまだ合意に至っていません。",
+            "es": "Si va a elegir un servicio de agentes de IA para comprar, compruebe a qué tiendas puede acceder realmente. Las negociaciones de Amazon con OpenAI y Meta aún no han cerrado un acuerdo."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218888"
+        },
+        {
+          "id": "2026-12-27-am-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "WSJ: North Korean hackers used US AI services throughout their attacks",
+            "ko": "WSJ \"북한 해커, 범행 전반에 미국산 AI 활용\"",
+            "ja": "WSJ報道、北朝鮮のハッカーが攻撃全体で米国製AIを利用",
+            "es": "WSJ: hackers norcoreanos usaron IA estadounidense en todas las fases de sus ataques"
+          },
+          "summary": {
+            "en": "The FBI says the operation, named FaceStealer, stole more than $400 million in cryptocurrency. Over a year, the hackers accessed Google's Gemini by web browser on 121 days and ChatGPT on 107 days, and also used other services including Claude. Anthropic and OpenAI say they closed related accounts earlier this year, and records show AI models refused some requests.",
+            "ko": "미국 연방수사국(FBI)에 따르면 '페이스스틸러'로 명명된 이 작전으로 4억달러 이상의 암호화폐가 탈취됐습니다. 해커들은 1년 동안 웹 브라우저로 구글 제미나이에 121일, 챗GPT에 107일 접속했고 클로드 등 다른 서비스도 이용했습니다. 앤트로픽과 오픈AI는 올해 초 관련 계정을 폐쇄했다고 밝혔으며, AI 모델이 일부 요청을 거부한 기록도 나왔습니다.",
+            "ja": "FBIによると、FaceStealerと名付けられたこの作戦で4億ドル以上の暗号資産が盗まれました。ハッカーは1年間で、ウェブブラウザからGoogleのGeminiに121日、ChatGPTに107日アクセスし、Claudeなど他のサービスも使っていました。AnthropicとOpenAIは今年の早い時期に関連アカウントを閉鎖したとしており、AIモデルが一部の要求を拒否した記録もありました。",
+            "es": "Según el FBI, la operación, llamada FaceStealer, robó más de 400 millones de dólares en criptomonedas. Durante un año, los hackers accedieron por navegador a Gemini de Google en 121 días y a ChatGPT en 107, y usaron también otros servicios como Claude. Anthropic y OpenAI dicen que cerraron las cuentas relacionadas a principios de este año, y hay registros de que los modelos rechazaron algunas peticiones."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Whatever PC or phone you use, be aware that attackers are using AI for social engineering. A model refusing some requests did not stop this operation from using AI.",
+            "ko": "어떤 PC나 휴대폰을 쓰든 공격자가 사회공학적 공격에 AI를 활용한다는 점에 유의해야 합니다. AI 모델이 일부 요청을 거부했어도 이 조직의 AI 활용을 막지는 못했습니다.",
+            "ja": "どのPCやスマートフォンを使う場合でも、攻撃者がソーシャルエンジニアリングにAIを使っている点に注意が必要です。AIモデルが一部の要求を拒否しても、この組織のAI利用は防げませんでした。",
+            "es": "Use el PC o el teléfono que use, tenga presente que los atacantes emplean IA para la ingeniería social. Que los modelos rechazaran algunas peticiones no impidió que esta operación usara IA."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218889"
+        },
+        {
+          "id": "2026-12-27-am-3",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Texas bill would deny AI legal personhood and property ownership",
+            "ko": "텍사스, AI의 법적 인격과 재산 소유를 금지하는 법안 발의",
+            "ja": "テキサス州でAIの法人格と財産所有を認めない法案",
+            "es": "Un proyecto de ley en Texas negaría a la IA personalidad jurídica y propiedad"
+          },
+          "summary": {
+            "en": "The bill would prohibit AI from marrying, owning property or signing contracts independently, while people could still use AI to make contracts or run businesses. It would apply product liability law to AI systems and stop companies from avoiding liability by citing autonomous behavior. If passed as written, it would take effect on September 1 of next year.",
+            "ko": "이 법안은 AI의 결혼, 재산 소유, 독립적인 계약 체결을 금지하지만, 사람이 AI를 활용해 계약하거나 기업을 운영하는 것은 허용합니다. 또 AI 시스템에 제조물 책임법을 적용하고, 기업이 AI의 자율적 행동을 이유로 책임을 피하지 못하게 합니다. 현재 내용대로 통과하면 내년 9월 1일부터 시행됩니다.",
+            "ja": "法案はAIの結婚、財産所有、独自の契約締結を禁じる一方、人がAIを使って契約したり事業を運営したりすることは認めます。AIシステムには製造物責任法を適用し、企業がAIの自律的な行動を理由に責任を逃れることを防ぎます。現在の内容で可決されれば、来年9月1日に施行されます。",
+            "es": "El proyecto prohibiría que la IA se case, tenga propiedades o firme contratos por sí misma, aunque las personas podrían seguir usándola para contratar o dirigir empresas. Aplicaría la ley de responsabilidad por productos a los sistemas de IA e impediría que las empresas eludan responsabilidades alegando conducta autónoma. Si se aprueba tal como está, entraría en vigor el 1 de septiembre del año que viene."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "This is a proposal, not law, and the article reports no effect on hardware choices. Businesses using AI services in Texas may want to follow its liability provisions.",
+            "ko": "아직 법이 아닌 발의안이며, 기사에는 하드웨어 선택에 미치는 영향이 나와 있지 않습니다. 텍사스에서 AI 서비스를 사용하는 기업은 책임 조항의 진행 상황을 살펴볼 만합니다.",
+            "ja": "これはまだ法律ではなく法案であり、記事はハードウェア選びへの影響を伝えていません。テキサス州でAIサービスを使う企業は、責任に関する条項の行方を追うとよいでしょう。",
+            "es": "Es una propuesta, no una ley, y el artículo no menciona efectos en la elección de hardware. Las empresas que usen servicios de IA en Texas quizá quieran seguir sus disposiciones sobre responsabilidad."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218891"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Commenters debated whether small local models have really caught up with older frontier models, or only do so on benchmark scores.",
+          "ko": "댓글 작성자들은 작은 로컬 모델이 이전 최첨단 모델을 실제로 따라잡았는지, 아니면 벤치마크 점수에서만 그런지를 두고 논쟁했습니다.",
+          "ja": "小型のローカルモデルが以前の最先端モデルに本当に追いついたのか、ベンチマークの点数上だけなのかが議論されました。",
+          "es": "Los comentaristas debatieron si los modelos locales pequeños han alcanzado de verdad a los punteros anteriores o solo en las puntuaciones de benchmarks."
+        },
+        "praised": {
+          "en": "Several users praised Muse Glimmer 1.5 for its knowledge and coding ability, and welcomed the recent progress in local AI.",
+          "ko": "여러 사용자가 Muse Glimmer 1.5의 지식과 코딩 능력을 칭찬하고, 최근 로컬 AI의 발전을 반겼습니다.",
+          "ja": "複数の利用者がMuse Glimmer 1.5の知識量とコーディング能力を評価し、ローカルAIの最近の進歩を歓迎しました。",
+          "es": "Varios usuarios elogiaron los conocimientos y la capacidad de programación de Muse Glimmer 1.5 y celebraron los avances recientes de la IA local."
+        },
+        "criticized": {
+          "en": "Critics said open models remain well behind paid closed models in practical use, and one pointed to smaller context windows, tool-calling trouble and loops.",
+          "ko": "비판하는 쪽은 실제 사용에서 오픈 모델이 유료 비공개 모델에 여전히 크게 뒤진다고 했으며, 한 사용자는 작은 컨텍스트 창, 도구 호출 문제, 반복 루프를 지적했습니다.",
+          "ja": "批判側は、実用面ではオープンモデルは有料の非公開モデルにまだ大きく及ばないと述べ、ある人は小さいコンテキストウィンドウ、ツール呼び出しの不具合、ループを指摘しました。",
+          "es": "Los críticos dijeron que los modelos abiertos siguen muy por detrás de los cerrados de pago en el uso práctico, y uno señaló ventanas de contexto más pequeñas, problemas al llamar herramientas y bucles."
+        },
+        "bottomLine": {
+          "en": "If you are choosing an AI agent service for shopping, check which stores it can actually access. The Amazon talks with OpenAI and Meta are not a done deal.",
+          "ko": "쇼핑에 쓸 AI 에이전트 서비스를 고른다면 실제로 어떤 쇼핑몰에 접속할 수 있는지 확인하시기 바랍니다. 아마존과 오픈AI, 메타의 협상은 아직 확정되지 않았습니다.",
+          "ja": "買い物用のAIエージェントサービスを選ぶなら、実際にどのストアを利用できるかを確認してください。AmazonとOpenAI、Metaの協議はまだ合意に至っていません。",
+          "es": "Si va a elegir un servicio de agentes de IA para comprar, compruebe a qué tiendas puede acceder realmente. Las negociaciones de Amazon con OpenAI y Meta aún no han cerrado un acuerdo."
+        }
+      },
+      "shortsIdea": {
+        "en": "Amazon reportedly in talks to connect OpenAI and Meta agents to its store",
+        "ko": "아마존, 오픈AI·메타 에이전트의 쇼핑 연동을 협의 중이라는 보도",
+        "ja": "Amazon、OpenAIとMetaのエージェント連携を協議中との報道",
+        "es": "Amazon negociaría conectar los agentes de OpenAI y Meta a su tienda"
+      },
+      "sourcesTracked": [
+        "AI타임스"
+      ],
+      "readingTimeMin": 3
+    },
     {
       "slug": "2026-12-26-daily-ai-briefing",
       "issueNumber": 15,
