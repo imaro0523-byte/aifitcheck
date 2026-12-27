@@ -268,6 +268,82 @@ const COPY_MAP: Partial<
     copyBtn: 'คัดลอกข้อความรายงาน',
     copiedBtn: 'คัดลอกแล้ว!',
   },
+  ja: {
+    title: '誤りの報告・改善のご提案',
+    subtitle:
+      '古い仕様や価格、リンク切れ、新機能や機器の追加希望をお知らせください。すべての報告を確認し、内容を精査してからAISpecLabを更新します。',
+    promise:
+      '誤りがあれば認め、速やかに訂正し、お礼をお伝えします。確証がない場合は確認中であることをお知らせします。',
+    kindLabel: 'お問い合わせの種類',
+    kinds: {
+      'spec-correction': {
+        label: '誤り・仕様や価格の訂正',
+        prefix: '[仕様訂正]',
+        placeholder: '例：Xのメモリ帯域幅や実売価格が古いようです…',
+      },
+      'idea-request': {
+        label: '提案・機器やモデルの追加',
+        prefix: '[機能提案]',
+        placeholder: '例：GPUやMacのモデルX、機能Yを追加してください…',
+      },
+      'scam-report': {
+        label: 'リンク切れ・詐欺広告',
+        prefix: '[詐欺・リンク]',
+        placeholder: '例：偽の広告や公式ダウンロードURLのリンク切れがあります…',
+      },
+      general: {
+        label: '一般のお問い合わせ',
+        prefix: '[お問い合わせ]',
+        placeholder: 'ご質問やご意見をお書きください。',
+      },
+    },
+    targetLabel: '関連ページ・機器・モデル（任意）',
+    targetPlaceholder: '例：Mac mini M4 24GB, /en/roi/, DGX Spark',
+    detailLabel: '詳細',
+    sourceLabel: '参考資料・公式情報のURL（任意）',
+    sourcePlaceholder: 'https://...',
+    submitBtn: '入力済みの報告をGitHubで開く',
+    copyBtn: '整形した報告をコピー',
+    copiedBtn: 'コピーしました',
+  },
+  es: {
+    title: 'Informa de un error o sugiere una mejora',
+    subtitle:
+      '¿Viste especificaciones o precios desactualizados o un enlace roto? ¿Quieres solicitar una función o un dispositivo? Verificamos y revisamos cada aviso antes de actualizar AISpecLab.',
+    promise:
+      'Si nos equivocamos, lo reconocemos, lo corregimos cuanto antes y te agradecemos el aviso. Si hay dudas, te lo indicamos mientras verificamos los datos.',
+    kindLabel: 'Tipo de solicitud',
+    kinds: {
+      'spec-correction': {
+        label: 'Error o corrección de especificaciones o precios',
+        prefix: '[Corrección]',
+        placeholder: 'Ejemplo: El ancho de banda de memoria o el precio de mercado de X parece desactualizado…',
+      },
+      'idea-request': {
+        label: 'Idea o nuevo dispositivo o modelo',
+        prefix: '[Sugerencia]',
+        placeholder: 'Ejemplo: Me gustaría que añadieran el modelo X de GPU o Mac o la función Y…',
+      },
+      'scam-report': {
+        label: 'Enlace roto o anuncio fraudulento',
+        prefix: '[Fraude o enlace]',
+        placeholder: 'Ejemplo: Un anuncio falso imita al original o el enlace oficial de descarga no funciona…',
+      },
+      general: {
+        label: 'Consulta general',
+        prefix: '[Consulta]',
+        placeholder: 'Escribe aquí tu pregunta o comentario.',
+      },
+    },
+    targetLabel: 'Página, dispositivo o modelo relacionado (opcional)',
+    targetPlaceholder: 'Ejemplo: Mac mini M4 24GB, /en/roi/, DGX Spark',
+    detailLabel: 'Detalles',
+    sourceLabel: 'URL de referencia o fuente oficial (opcional)',
+    sourcePlaceholder: 'https://...',
+    submitBtn: 'Abrir el informe completado en GitHub',
+    copyBtn: 'Copiar informe con formato',
+    copiedBtn: '¡Copiado!',
+  },
   en: {
     title: 'Report an Error or Suggest an Improvement',
     subtitle:
@@ -324,8 +400,21 @@ export function ContactFeedbackForm({ locale }: ContactFeedbackFormProps) {
   const [copied, setCopied] = useState(false);
 
   const kindInfo = copy.kinds[kind];
-  const issueTitle = `${kindInfo.prefix} ${target.trim() || 'AISpecLab Feedback'}`;
-  const issueBody = [
+  const report = {
+    ja: { title: 'AISpecLabへのご意見', category: '種類', lang: '言語', target: 'ページ・機器・モデル', missing: '未指定', url: '参考URL', none: 'なし', hint: '詳細をご記入ください' },
+    es: { title: 'Comentarios sobre AISpecLab', category: 'Categoría', lang: 'Idioma', target: 'Página, dispositivo o modelo', missing: 'sin especificar', url: 'URL de referencia', none: 'ninguna', hint: 'escribe los detalles aquí' },
+  };
+  const localized = locale === 'ja' || locale === 'es' ? report[locale] : undefined;
+  const issueTitle = `${kindInfo.prefix} ${target.trim() || (localized ? localized.title : 'AISpecLab Feedback')}`;
+  const issueBody = localized ? [
+    `- **${localized.category}:** ${kindInfo.label}`,
+    `- **${localized.lang}:** ${locale}`,
+    `- **${localized.target}:** ${target.trim() || '(' + localized.missing + ')'}`,
+    `- **${localized.url}:** ${sourceUrl.trim() || '(' + localized.none + ')'}`,
+    '',
+    `### ${copy.detailLabel}`,
+    details.trim() || `(${localized.hint})`,
+  ].join('\n') : [
     `- **Category:** ${kind}`,
     `- **Locale:** ${locale}`,
     `- **Page / Device / Model:** ${target.trim() || '(not specified)'}`,

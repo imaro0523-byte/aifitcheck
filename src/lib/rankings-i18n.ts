@@ -175,7 +175,24 @@ const KO_RANKINGS: RankingsUiCopy = {
 };
 
 const JA_RANKINGS: RankingsUiCopy = {
-  ...EN_RANKINGS,
+  autoUpdateBadge: 'GitHub Actionsで毎週自動同期',
+  viewModeLabel: 'ランキング表示',
+  sourcesLabel: '主要ベンチマークの出典',
+  cloudGuideCta: 'クラウドAIガイド',
+  vramOrPriceLabel: {
+    local: 'ハードウェア・重みの規模',
+    cloud: '料金・無料枠',
+  },
+  liveDownloadsLabel: 'HFダウンロード数（30日間）',
+  liveContextLabel: 'コンテキスト',
+  autoSyncPanelTitle: 'ランキングの自動更新の仕組み',
+  autoSyncPanelBody:
+    '毎週月曜日（04:00 UTC）にGitHub ActionsでHugging Face Hub APIとOpenRouterの公開モデルAPIに問い合わせます。各公式ランキングとモデルのURLを確認し、ダウンロード数とコンテキストの指標を更新して、検証済みのプルリクエストを作成します。',
+  hfTrendingTitle: '注目の重み公開ローカルモデル（Hugging Face API）',
+  openRouterNewTitle: '最新の最先端モデル（OpenRouter API）',
+  scannerBannerTitle: 'お使いのPCで動くローカルAIを調べませんか？',
+  scannerBannerSubtitle:
+    'WebGPUで3秒で診断できます。処理は100%ブラウザ内で行い、ハードウェア情報は送信しません。',
   navLabel: 'AIランキング',
   metaTitle: 'ローカルAI・クラウドAI・統合 機能別ランキング — 信頼ベンチマーク比較',
   metaDescription:
@@ -219,7 +236,36 @@ const JA_RANKINGS: RankingsUiCopy = {
 };
 
 const ES_RANKINGS: RankingsUiCopy = {
-  ...EN_RANKINGS,
+  autoUpdateBadge: 'Sincronización semanal automática con GitHub Actions',
+  viewModeLabel: 'Vista de la clasificación',
+  trackHeaders: {
+    combinedTitle: 'Clasificación general (5 mejores de IA local y en la nube)',
+    combinedSubtitle:
+      'Compara en una sola lista la IA propietaria en la nube y la IA local de pesos abiertos.',
+    localTitle: 'Los 3 mejores modelos de IA local (pesos abiertos)',
+    localSubtitle:
+      'Los modelos de pesos abiertos más potentes disponibles en todo el mundo, desde equipos con varias GPU hasta PC de uso doméstico.',
+    cloudTitle: 'Los 3 mejores servicios de IA en la nube (web / API de vanguardia)',
+    cloudSubtitle:
+      'Servicios líderes de pesos cerrados disponibles en aplicaciones web y API oficiales.',
+  },
+  sourcesLabel: 'Fuentes de referencia de las pruebas de rendimiento',
+  cloudGuideCta: 'Guía de IA en la nube',
+  vramOrPriceLabel: {
+    local: 'Hardware y tamaño de los pesos',
+    cloud: 'Precios y plan gratuito',
+  },
+  liveDownloadsLabel: 'Descargas en HF (30 días)',
+  liveContextLabel: 'Contexto',
+  autoSyncPanelTitle: 'Cómo se actualiza automáticamente la clasificación',
+  autoSyncPanelBody:
+    'Cada lunes (04:00 UTC), GitHub Actions consulta la API de Hugging Face Hub y la API pública de modelos de OpenRouter, verifica las URL oficiales de las clasificaciones y los modelos, actualiza las métricas de descargas y contexto y abre una solicitud de incorporación de cambios validada.',
+  hfTrendingTitle: 'Modelos locales de pesos abiertos en tendencia (Hugging Face API)',
+  openRouterNewTitle: 'Últimos lanzamientos de modelos de vanguardia (OpenRouter API)',
+  scannerBannerTitle: '¿Quieres saber qué IA local funciona en tu PC?',
+  scannerBannerSubtitle:
+    'Analiza tu PC en 3 segundos con WebGPU. El análisis se realiza 100% en tu navegador sin enviar datos del hardware.',
+  scannerBannerCta: 'Ver las especificaciones de mi PC →',
   navLabel: 'Ranking IA',
   metaTitle: 'Ranking IA Local, Cloud IA y Combinado por Categoría',
   metaDescription:

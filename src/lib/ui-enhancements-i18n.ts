@@ -304,7 +304,44 @@ const JA_COPY: UiEnhancementsCopy = {
     ],
   },
   cloudCombo: {
-    ...EN_COPY.cloudCombo,
+    recipes: [
+      {
+        id: 'work-study',
+        badge: '組み合わせ1 · レポートと学習',
+        title: '調査 → PDFに基づくノート → 原稿の仕上げ（$0/mo）',
+        whyItWorks:
+          'Gemini Freeで最新のウェブ情報を詳しく調べ、Perplexity FreeのPro検索の上限（1日3回）を避けます。Gemini Notebook（旧NotebookLM）で事実を確認し、ClaudeとChatGPT Freeを交互に使って原稿を整えます。',
+        steps: [
+          { tool: '① Gemini Free / ChatGPT Search', role: 'Pro検索の厳しい制限を避けてGoogleやウェブで最新情報を調査' },
+          { tool: '② Gemini Notebook（無料）', role: 'PDFや文字起こしをアップロードして事実に基づく質疑応答' },
+          { tool: '③ Claude + ChatGPT Free', role: '利用枠を使い分けて構成、文体、スライドを調整' },
+        ],
+      },
+      {
+        id: 'coding',
+        badge: '組み合わせ2 · 開発者向け',
+        title: '無制限のローカル自動補完＋最先端AIでのデバッグ（$0/mo）',
+        whyItWorks:
+          '日常の自動補完はPCで100%無料かつ無制限に使い、クラウドの無料枠は設計に関わる難しいバグの解決に残しておきます。',
+        steps: [
+          { tool: '① Qwen 2.5 Coder（ローカル）', role: 'VS Codeでオフラインの自動補完を無制限に利用' },
+          { tool: '② Claude Free', role: '複雑なリファクタリングと設計レビュー' },
+          { tool: '③ Gemini / ChatGPT Free', role: 'エラーログ、資料、長いコンテキストを確認' },
+        ],
+      },
+      {
+        id: 'privacy-hybrid',
+        badge: '組み合わせ3 · 機密業務',
+        title: '会議や機密文書のオフライン処理＋公開ウェブ情報の調査（$0/mo）',
+        whyItWorks:
+          '非公開の音声や社内原稿は端末に保存したまま、公開情報の調査にはウェブの最新情報を使えます。',
+        steps: [
+          { tool: '① Whisper Turbo（ローカル）', role: '会議をオフラインで無制限に文字起こし' },
+          { tool: '② EXAONE / Qwen（ローカル）', role: '機密メモをオフラインで要約' },
+          { tool: '③ Gemini + Gemini Notebook', role: 'ウェブの公開情報と外部のPDFを検証' },
+        ],
+      },
+    ],
     whyTitle: 'なぜ単独ではなく「黄金コンボ（組み合わせ）」なのか？',
     whyBody:
       '無料プランは1サービスだけだとすぐ利用上限に達します。検索・PDF精読・文章作成/コーディング・機密処理の4役割を最も得意な無料AIで分担することで、月額0円でも有料プランに迫る実用性を実現できます。',
@@ -365,7 +402,52 @@ const ES_COPY: UiEnhancementsCopy = {
     ],
   },
   cloudCombo: {
-    ...EN_COPY.cloudCombo,
+    recipes: [
+      {
+        id: 'work-study',
+        badge: 'Combinación 1 · Informes y estudio',
+        title: 'Investigación → Apuntes basados en PDF → Borrador revisado ($0/mo)',
+        whyItWorks:
+          'Investiga en la web en tiempo real con Gemini Free para evitar el límite de 3 búsquedas Pro al día de Perplexity Free. Comprueba los datos en Gemini Notebook (antes NotebookLM) y alterna Claude y ChatGPT Free para pulir tus borradores.',
+        steps: [
+          { tool: '① Gemini Free / ChatGPT Search', role: 'Investiga en Google y en la web sin los límites estrictos de Pro' },
+          { tool: '② Gemini Notebook (gratis)', role: 'Sube PDF y transcripciones para obtener respuestas sin datos inventados' },
+          { tool: '③ Claude + ChatGPT Free', role: 'Alterna las cuotas para mejorar la estructura, el tono y las diapositivas' },
+        ],
+      },
+      {
+        id: 'coding',
+        badge: 'Combinación 2 · Desarrollo',
+        title: 'Autocompletado local ilimitado y depuración con IA de vanguardia ($0/mo)',
+        whyItWorks:
+          'Usa el autocompletado 100% gratis y sin límites en tu PC y reserva las consultas gratuitas en la nube para errores complejos de arquitectura.',
+        steps: [
+          { tool: '① Qwen 2.5 Coder en local', role: 'Autocompletado ilimitado sin conexión en VS Code' },
+          { tool: '② Claude Free', role: 'Refactorización compleja y revisión de arquitectura' },
+          { tool: '③ Gemini / ChatGPT Free', role: 'Revisa registros de errores, documentación y contextos extensos' },
+        ],
+      },
+      {
+        id: 'privacy-hybrid',
+        badge: 'Combinación 3 · Trabajo confidencial',
+        title: 'Reuniones y documentos sensibles sin conexión e investigación en la web pública ($0/mo)',
+        whyItWorks:
+          'El audio privado y los borradores internos se quedan en tu disco y puedes consultar información pública actualizada en la web.',
+        steps: [
+          { tool: '① Whisper Turbo en local', role: 'Transcripción ilimitada de reuniones sin conexión' },
+          { tool: '② EXAONE / Qwen en local', role: 'Resume notas confidenciales sin conexión' },
+          { tool: '③ Gemini + Gemini Notebook', role: 'Verifica datos públicos de la web y PDF externos' },
+        ],
+      },
+    ],
+    serviceRoles: {
+      chatgpt: 'Consultas cotidianas · ChatGPT Search · Alternancia de cuotas diarias',
+      claude: 'Redacción natural · Programación · Refactorización',
+      gemini: 'Búsqueda principal en tiempo real · Videos y PDF largos · Contenido multimodal',
+      perplexity: 'Apoyo rápido para citas (Pro gratuito limitado a ~3/día)',
+      notebooklm: 'Gemini Notebook (antes NotebookLM) · Análisis basado en 50 PDF',
+      'deepseek-web': 'Matemáticas y razonamiento avanzados gratis (solo datos públicos)',
+    },
     whyTitle: '¿Por qué un "Combo Dorado" y no una sola IA gratis?',
     whyBody:
       'Una sola IA gratuita agota rápido su límite diario. Al combinar 3 o 4 herramientas especializadas (búsqueda, PDFs, redacción/código e IA local offline), logras calidad casi profesional pagando $0/mes.',

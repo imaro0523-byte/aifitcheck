@@ -151,7 +151,42 @@ const KO_TRENDS: TrendsUiCopy = {
 };
 
 const JA_TRENDS: TrendsUiCopy = {
-  ...EN_TRENDS,
+  lastSyncedLabel: '同期日',
+  searchTrendsTitle: '2026年のAI検索トレンド（Google Trends形式）',
+  searchTrendsSubtitle:
+    'AIモデル、ローカルAI環境（Mac mini、DGX Spark、Ollama）、注目の話題（バイブコーディング、AIゲーム、副業）の検索動向を12か月間で比較できます。月をクリックすると数値が表示されます。',
+  openGoogleTrendsCta: 'Google Trendsで最新データを見る',
+  monthLabelPrefix: '2026.',
+  indexFootnote:
+    '検索への関心度を0–100で示した相対指数です（2026.01–2026.12）。地域別の最新情報は「Google Trendsで最新データを見る」から確認できます。',
+  searchPlaceholder: 'バイブコーディング、Godot、YouTube自動化、無料講座、プロンプトなどを検索',
+  allCategories: 'すべてのトレンド',
+  categories: {
+    'vibe-coding-games': 'AIゲーム開発とバイブコーディング',
+    'ai-side-hustle': 'AI副業の実情',
+    'free-courses': '無料の公式AI講座',
+    'ai-tips': 'AI活用のコツ',
+  },
+  difficultyLabels: {
+    beginner: '初心者向け',
+    intermediate: '開発者・クリエイター向け',
+    all: '全レベル対象',
+  },
+  playbooksTitle: '厳選した実践ガイド（誇張なし）',
+  actionStepsTitle: '手順別チェックリスト',
+  hardwareReqTitle: 'この作業におすすめのPC・Macの仕様',
+  recommendedGearCta: '仕様を見る',
+  officialLinksLabel: '公式ツールと無料講座',
+  linksVerifiedBadge: '公式URL確認済み',
+  relatedToolCta: '関連するAISpecLabツールを開く',
+  livePulseTitle: '注目の最新トレンド（毎日自動同期）',
+  livePulseSubtitle:
+    'バイブコーディング、AIゲーム制作、AI副業、活用のコツに関する最新の公開記事や議論を自動で更新します。',
+  livePulseEmpty: '現在の条件に一致する最新情報はまだありません。',
+  readSourceCta: '記事を開く',
+  emptyResults: '該当するガイドがありません。別のキーワードやカテゴリをお試しください。',
+  roiBannerSubtitle:
+    'RedditユーザーによるローカルAIとクラウドAIの品質比較に加え、本体価格と電気代の合計を月額料金と比較できます。',
   navLabel: 'AIトレンド',
   metaTitle: 'AI検索トレンド・実践ワザ・検証済み無料講座・AIゲーム制作（バイブコーディング）',
   metaDescription:
@@ -170,7 +205,42 @@ const JA_TRENDS: TrendsUiCopy = {
 };
 
 const ES_TRENDS: TrendsUiCopy = {
-  ...EN_TRENDS,
+  lastSyncedLabel: 'Última sincronización de tendencias',
+  searchTrendsTitle: 'Tendencias de búsqueda sobre IA en 2026 (estilo Google Trends)',
+  searchTrendsSubtitle:
+    'Compara 12 meses de búsquedas sobre modelos de IA, equipos y herramientas de IA local (Mac mini, DGX Spark, Ollama) y temas en auge (vibe coding, juegos con IA e ingresos extra). Haz clic en un mes para ver los valores.',
+  openGoogleTrendsCta: 'Ver datos en vivo en Google Trends',
+  monthLabelPrefix: '2026.',
+  indexFootnote:
+    'Índice relativo de interés de búsqueda de 0–100 (2026.01–2026.12). Haz clic en «Ver datos en vivo en Google Trends» para consultar datos regionales en tiempo real.',
+  searchPlaceholder: 'Busca vibe coding, Godot, automatización de YouTube, cursos gratuitos, prompts…',
+  allCategories: 'Todas las tendencias',
+  categories: {
+    'vibe-coding-games': 'Desarrollo de juegos con IA y vibe coding',
+    'ai-side-hustle': 'La realidad de ganar dinero extra con IA',
+    'free-courses': 'Cursos oficiales gratuitos de IA',
+    'ai-tips': 'Consejos prácticos de IA',
+  },
+  difficultyLabels: {
+    beginner: 'Para principiantes',
+    intermediate: 'Desarrolladores y creadores',
+    all: 'Todos los niveles',
+  },
+  playbooksTitle: 'Guías prácticas seleccionadas sin exageraciones',
+  actionStepsTitle: 'Lista de tareas paso a paso',
+  hardwareReqTitle: 'Especificaciones de PC o Mac recomendadas para este proceso',
+  recommendedGearCta: 'Ver especificaciones',
+  officialLinksLabel: 'Herramientas oficiales y cursos gratuitos',
+  linksVerifiedBadge: 'URL oficiales verificadas',
+  relatedToolCta: 'Abrir herramienta relacionada de AISpecLab',
+  livePulseTitle: 'Tendencias del momento (sincronización diaria automática)',
+  livePulseSubtitle:
+    'Artículos y debates públicos recientes sobre vibe coding, creación de juegos con IA, ingresos extra con IA y consejos prácticos. Se actualizan automáticamente.',
+  livePulseEmpty: 'Aún no hay novedades que coincidan con tu filtro.',
+  readSourceCta: 'Abrir artículo',
+  emptyResults: 'No hay guías que coincidan con tu búsqueda. Prueba otra palabra clave o categoría.',
+  roiBannerSubtitle:
+    'Consulta cómo comparan los usuarios de Reddit la calidad de la IA local y en la nube, y contrasta el precio inicial y la electricidad con las cuotas mensuales.',
   navLabel: 'Tendencias AI',
   metaTitle: 'Tendencias de Búsqueda IA, Trucos, Cursos Gratis Verificados y Vibe Coding',
   metaDescription:
