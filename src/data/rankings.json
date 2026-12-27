@@ -2042,50 +2042,50 @@
     "hfTrendingLocal": [
       {
         "id": "google/embeddinggemma-biomed",
-        "likes": 452,
-        "downloads": 2461,
+        "likes": 456,
+        "downloads": 2565,
         "url": "https://huggingface.co/google/embeddinggemma-biomed"
       },
       {
         "id": "google/gmr-v4",
         "likes": 211,
-        "downloads": 177943,
+        "downloads": 198856,
         "url": "https://huggingface.co/google/gmr-v4"
       },
       {
         "id": "google/gnm-v4",
-        "likes": 163,
+        "likes": 166,
         "downloads": 0,
         "url": "https://huggingface.co/google/gnm-v4"
       },
       {
         "id": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
-        "likes": 5237,
-        "downloads": 222338,
+        "likes": 5283,
+        "downloads": 235891,
         "url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
       },
       {
         "id": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
-        "likes": 2873,
-        "downloads": 49818,
+        "likes": 2912,
+        "downloads": 52407,
         "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
       },
       {
         "id": "moonshotai/Kimi-K3.1-Pro",
-        "likes": 2682,
-        "downloads": 179732,
+        "likes": 2690,
+        "downloads": 178215,
         "url": "https://huggingface.co/moonshotai/Kimi-K3.1-Pro"
       },
       {
         "id": "mistralai/Voxtral-Mini-4B-Realtime-2602",
         "likes": 1060,
-        "downloads": 1514576,
+        "downloads": 1537988,
         "url": "https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602"
       },
       {
         "id": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
-        "likes": 1038,
-        "downloads": 11550,
+        "likes": 1041,
+        "downloads": 12088,
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
     ],
