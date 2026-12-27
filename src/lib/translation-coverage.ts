@@ -9,14 +9,14 @@ const UNTRANSLATED_FAMILIES = ['news', 'rankings', 'roi', 'trends', 'model', 'gu
 
 const UNTRANSLATED: Partial<Record<Locale, readonly string[]>> = {
   'zh-cn': [...UNTRANSLATED_FAMILIES, 'device'],
-  'zh-tw': [...UNTRANSLATED_FAMILIES, 'device'],
+  'zh-tw': ['news'],
   id: [...UNTRANSLATED_FAMILIES, 'device'],
   vi: UNTRANSLATED_FAMILIES,
   th: UNTRANSLATED_FAMILIES,
   hi: UNTRANSLATED_FAMILIES,
   ar: UNTRANSLATED_FAMILIES,
   fr: UNTRANSLATED_FAMILIES,
-  de: UNTRANSLATED_FAMILIES,
+  de: ['news'],
   pt: ['news'],
   it: UNTRANSLATED_FAMILIES,
 };
