@@ -15,7 +15,9 @@
         "ko": "실시간 웹 검색(ChatGPT Search) 기본 내장! 일상 대화·아이디어·음성 대화·이미지·파일 분석을 무료로 폭넓게 지원.",
         "ja": "リアルタイムWeb検索（ChatGPT Search）標準搭載。日常会話・音声モード・画像・ファイル解析まで無料で幅広く対応。",
         "zh-tw": "提供充裕的免費額度，內建 ChatGPT 搜尋（即時網路解答）、語音模式、圖片生成與檔案上傳功能。",
+        "id": "Akses gratis yang luas dengan ChatGPT Search bawaan (jawaban terkini dari web), mode suara, pembuatan gambar, dan unggah file.",
         "es": "Acceso gratuito con búsqueda web integrada (ChatGPT Search), modo de voz, imágenes y carga de archivos.",
+        "fr": "Accès gratuit généreux avec ChatGPT Search intégré (réponses fondées sur des recherches web en temps réel), mode vocal, génération d’images et importation de fichiers.",
         "de": "Großzügiger kostenloser Zugang mit integrierter ChatGPT Search (aktuelle Web-Antworten), Sprachmodus, Bildgenerierung und Datei-Uploads.",
         "pt": "Acesso gratuito generoso com ChatGPT Search integrado (respostas com dados da web em tempo real), modo de voz, geração de imagens e envio de arquivos."
       },
@@ -25,7 +27,9 @@
         "ko": "ChatGPT Plus ($20/월): 최신 GPT-6.3 Astra (LMArena 텍스트·웹개발 1위), 딥 리서치, 이미지 생성, 고급 음성 모드 제공.",
         "ja": "ChatGPT Plus（月額$20）：最新GPT-6.3 Astra（LMArena首位）、Deep Research、画像生成、高度な音声モード対応。",
         "zh-tw": "ChatGPT Plus（$20/月）：可使用 GPT-6.3 Astra（LMArena 文字與 WebDev 榜首 #1）、Deep Research、圖片生成與 Advanced Voice。",
+        "id": "ChatGPT Plus ($20/bulan): Akses ke GPT-6.3 Astra (peringkat #1 LMArena untuk Teks dan WebDev), Deep Research, pembuatan gambar, dan Advanced Voice.",
         "es": "ChatGPT Plus ($20/mes): Acceso a GPT-6.3 Astra (#1 en LMArena Texto y WebDev), Deep Research, imágenes y voz avanzada.",
+        "fr": "ChatGPT Plus ($20/mois) : accès à GPT-6.3 Astra (#1 sur LMArena Text et WebDev), Deep Research, génération d’images et mode vocal avancé.",
         "de": "ChatGPT Plus ($20/Monat): Zugang zu GPT-6.3 Astra (LMArena #1 bei Text & WebDev), Deep Research, Bildgenerierung und Advanced Voice.",
         "pt": "ChatGPT Plus ($20/mês) dá acesso ao GPT-6.3 Astra (#1 em Text e WebDev no LMArena), Deep Research, geração de imagens e Advanced Voice."
       },
@@ -50,10 +54,20 @@
           "手機語音對話",
           "圖片與 PDF 分析"
         ],
+        "id": [
+          "Tanya jawab sehari-hari dan mencari ide",
+          "Percakapan suara di ponsel",
+          "Analisis gambar dan PDF"
+        ],
         "es": [
           "Preguntas diarias e ideas",
           "Conversación por voz en el móvil",
           "Análisis rápido de fotos y PDF"
+        ],
+        "fr": [
+          "Questions du quotidien et recherche d’idées",
+          "Conversations vocales sur mobile",
+          "Analyse d’images et de PDF"
         ],
         "de": [
           "Alltagsfragen & Brainstorming",
@@ -76,7 +90,9 @@
           "ko": "프로필 아이콘 → 설정 → 데이터 제어 → 모두를 위해 모델 개선 → 끄기(OFF)",
           "ja": "プロフィール → 設定 → データコントロール → すべての人のためにモデルを改善する → オフ",
           "zh-tw": "個人檔案圖示 → 設定 → 資料控制 → 為所有人改進模型 → 關閉",
+          "id": "Ikon profil → Pengaturan → Kontrol Data → Tingkatkan model untuk semua orang → NONAKTIF",
           "es": "Perfil → Configuración → Controles de datos → Mejorar el modelo para todos → Desactivar",
+          "fr": "Icône de profil → Paramètres → Contrôles des données → Améliorer le modèle pour tous → Désactivé",
           "de": "Profilsymbol → Einstellungen → Datenkontrollen → Das Modell für alle verbessern → AUS",
           "pt": "Ícone do perfil → Configurações → Controles de dados → Melhorar o modelo para todos → Desativado"
         },
@@ -101,10 +117,20 @@
             "前往「設定」→「資料控制」。",
             "關閉「為所有人改進模型」（或針對敏感草稿使用暫時聊天）。"
           ],
+          "id": [
+            "Buka ChatGPT di web atau ponsel, lalu ketuk foto profil.",
+            "Buka Pengaturan → Kontrol Data.",
+            "Nonaktifkan 'Tingkatkan model untuk semua orang' (atau gunakan Chat Sementara untuk draf sensitif)."
+          ],
           "es": [
             "Abre ChatGPT en web o app oficial y toca tu perfil.",
             "Entra en Configuración → Controles de datos.",
             "Desactiva 'Mejorar el modelo para todos' (o usa Chat temporal para textos privados)."
+          ],
+          "fr": [
+            "Ouvrez ChatGPT sur le Web ou sur mobile et appuyez sur votre photo de profil.",
+            "Accédez à Paramètres → Contrôles des données.",
+            "Désactivez « Améliorer le modèle pour tous » (ou utilisez un chat temporaire pour vos brouillons sensibles)."
           ],
           "de": [
             "Öffnen Sie ChatGPT im Browser oder auf dem Smartphone und tippen Sie auf Ihr Profilbild.",
@@ -135,7 +161,9 @@
         "ko": "12/21 신작 Claude Sonnet 5.6 무료 기본 탑재(AA 약 59점 · 전작 플래그십 Opus 5.5 추월)! 100만 컨텍스트·Artifacts·자연스러운 한국어 문장력과 코딩을 0원에 제공.",
         "ja": "12/21より無料枠標準がClaude Sonnet 5.6（AA約59点・旧Opus 5.5超え）へ進化。100万コンテキスト・Artifacts・高精度コーディングが無料。",
         "zh-tw": "2026 年 12 月 21 日起預設升級為 Claude Sonnet 5.6（AA ~59，超越前代旗艦 Opus 5.5！），$0 即可享有 1M 上下文、Artifacts 即時預覽，以及頂尖寫作與程式開發能力。",
+        "id": "Sejak 21 Des 2026, model default ditingkatkan ke Claude Sonnet 5.6 (AA ~59, melampaui model flagship sebelumnya, Opus 5.5!) dengan konteks 1M, pratinjau langsung Artifacts, serta kemampuan menulis dan coding kelas atas seharga $0.",
         "es": "Actualizado el 21 dic. 2026 a Claude Sonnet 5.6 gratis por defecto (AA ~59, supera a Opus 5.5), con 1M de contexto y Artifacts.",
+        "fr": "Depuis le 21 décembre 2026, Claude Sonnet 5.6 est le modèle par défaut (AA ~59, devant Opus 5.5, l’ancien modèle phare !). Profitez d’un contexte de 1M, d’aperçus en direct dans Artifacts et de performances de premier plan en rédaction et en programmation pour $0.",
         "de": "Am 21. Dez. 2026 standardmäßig auf Claude Sonnet 5.6 aktualisiert (AA ~59 – übertrifft das frühere Flaggschiff Opus 5.5!) mit 1M Kontext, Artifacts-Live-Vorschauen sowie erstklassigen Text- und Coding-Fähigkeiten für $0.",
         "pt": "Desde a atualização de 21 de dezembro de 2026, o modelo padrão é o Claude Sonnet 5.6 (~59 no AA, à frente do antigo topo de linha Opus 5.5!), com contexto de 1M, prévias em tempo real no Artifacts e desempenho de ponta em escrita e programação por $0."
       },
@@ -145,7 +173,9 @@
         "ko": "Claude Pro ($20/월): 종합 지능 1위(AA 65) 신작 Claude Opus 5.6(Terminal-Bench 73.0% · FrontierCode 57.6% · 3D Builds), 프로젝트 개수 제한 없음(무료는 5개까지), 2027년 1월 3일까지 연말 2배 사용량 프로모션 제공.",
         "ja": "Claude Pro（月額$20）：世界1位（AA 65）の最新Claude Opus 5.6（TB 73.0%・3D Builds）＋Projects無制限（無料は5件まで）＋2027年1月3日まで利用上限2倍キャンペーン。",
         "zh-tw": "Claude Pro（$20/月）：解鎖全新 Claude Opus 5.6（AA Intelligence 65 分第 1 名、Terminal-Bench 73.0%、FrontierCode 57.6%、Claude 3D Builds）+ 無上限 Projects（免費版最多 5 個）+ 至 2027 年 1 月 3 日止的假期 2x 用量優惠。",
+        "id": "Claude Pro ($20/bulan): Akses ke Claude Opus 5.6 terbaru (#1 AA Intelligence 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + Projects tanpa batas (Gratis: hingga 5) + promo kuota penggunaan 2x selama liburan hingga 3 Jan 2027.",
         "es": "Claude Pro ($20/mes): Desbloquea Claude Opus 5.6 (#1 AA 65, Terminal-Bench 73.0%, Claude 3D Builds) + Projects sin límite (Free: hasta 5) + promoción navideña 2x hasta el 3 ene. 2027.",
+        "fr": "Claude Pro ($20/mois) : accès au tout nouveau Claude Opus 5.6 (#1 en intelligence selon AA avec 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + projets illimités (offre gratuite : jusqu’à 5) + offre de fin d’année avec des quotas d’utilisation multipliés par 2x jusqu’au 3 janvier 2027.",
         "de": "Claude Pro ($20/Monat): Schaltet das brandneue Claude Opus 5.6 frei (#1 AA Intelligence 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + unbegrenzte Projects (Free: bis zu 5) + Feiertagsaktion mit 2x Nutzungslimit bis 3. Jan. 2027.",
         "pt": "Claude Pro ($20/mês) libera o novíssimo Claude Opus 5.6 (#1 no AA Intelligence com 65, Terminal-Bench 73.0%, FrontierCode 57.6%, Claude 3D Builds) + Projects ilimitados (Free: até 5) + promoção de fim de ano com 2x o limite de uso até 3 de janeiro de 2027."
       },
@@ -170,10 +200,20 @@
           "全端開發與程式碼重構",
           "長篇結構化文件分析"
         ],
+        "id": [
+          "Esai dan email bisnis dengan bahasa yang alami",
+          "Coding full-stack dan refactoring",
+          "Analisis dokumen panjang yang terstruktur"
+        ],
         "es": [
           "Redacción profesional y correos",
           "Programación y depuración",
           "Análisis profundo de documentos largos"
+        ],
+        "fr": [
+          "Essais et e-mails professionnels au style naturel",
+          "Développement full-stack et refactorisation",
+          "Analyse de longs documents structurés"
         ],
         "de": [
           "Natürliche Texte & geschäftliche E-Mails",
@@ -196,7 +236,9 @@
           "ko": "프로필 메뉴 → 설정 → 개인정보 보호(Privacy) → Claude 개선 도움 → 끄기(OFF)",
           "ja": "プロフィール → 設定 → プライバシー → Claudeの改善に協力する → オフ",
           "zh-tw": "個人選單 → 設定 → 隱私權 → 協助改進 Claude → 關閉",
+          "id": "Menu profil → Pengaturan → Privasi → Bantu tingkatkan Claude → NONAKTIF",
           "es": "Perfil → Configuración → Privacidad → Ayudar a mejorar Claude → Desactivar",
+          "fr": "Menu du profil → Paramètres → Confidentialité → Aider à améliorer Claude → Désactivé",
           "de": "Profilmenü → Einstellungen → Datenschutz → Hilf mit, Claude zu verbessern → AUS",
           "pt": "Menu do perfil → Configurações → Privacidade → Ajudar a melhorar o Claude → Desativado"
         },
@@ -221,10 +263,20 @@
             "開啟「設定」→「隱私權」。",
             "關閉模型訓練授權開關，確保您的對話維持私密。"
           ],
+          "id": [
+            "Masuk ke claude.ai dan klik inisial nama di pojok kiri bawah.",
+            "Buka Pengaturan → Privasi.",
+            "Nonaktifkan izin pelatihan model agar chat tetap privat."
+          ],
           "es": [
             "Inicia sesión en claude.ai y abre el menú de tu perfil.",
             "Ve a Configuración → Privacidad.",
             "Desactiva la opción para mejorar el modelo con tus conversaciones."
+          ],
+          "fr": [
+            "Connectez-vous sur claude.ai et cliquez sur vos initiales en bas à gauche.",
+            "Ouvrez Paramètres → Confidentialité.",
+            "Désactivez l’autorisation d’utiliser vos conversations pour entraîner les modèles afin qu’elles restent privées."
           ],
           "de": [
             "Melden Sie sich unter claude.ai an und klicken Sie unten links auf Ihre Initialen.",
@@ -255,7 +307,9 @@
         "ko": "구글 실시간 검색·이미지 만들기·딥 리서치·Gemini Live를 무료로 쓸 수 있습니다. 무료 앱은 모델을 자동으로 골라 주고 한 번에 약 3만 2천 토큰까지 읽습니다. Gemini Helium 선택은 Google AI Plus(월 $4.99)부터, 100만 컨텍스트는 Google AI Pro부터입니다. 개발자는 Google Antigravity에서 Helium을 무료로 쓸 수 있습니다 (오프라인 로컬 대안: Google Gemma 4 12B / 26B-A4B).",
         "ja": "Google検索連携・画像生成・Deep Research・Gemini Liveを無料で利用可能。無料版はモデルが自動選択され、一度に読めるのは約3.2万トークン。Gemini Heliumの選択はGoogle AI Plus（月$4.99）から、100万コンテキストはGoogle AI Proから。開発者はGoogle AntigravityでHeliumを無料利用できます（ローカル代替：Gemma 4 12B / 26B-A4B）。",
         "zh-tw": "免費 Gemini 應用程式原生整合 Google Search 資訊查證、圖片生成、Deep Research 與 Gemini Live。應用程式會自動為您挑選模型，單次可讀取約 32K tokens；若要自選 Gemini Helium 須訂閱 Google AI Plus（$4.99/月）以上方案，1M 上下文則需 Google AI Pro。開發者可在 Google Antigravity 免費使用 Helium（最接近的離線本機替代模型：Google Gemma 4 12B / 26B-A4B）。",
+        "id": "Aplikasi Gemini gratis dengan dukungan bawaan Google Search sebagai sumber jawaban, pembuatan gambar, Deep Research, dan Gemini Live. Aplikasi memilih model secara otomatis dan membaca sekitar 32K token sekaligus. Pilihan Gemini Helium tersedia mulai paket Google AI Plus ($4.99/bulan), sedangkan konteks 1M tersedia mulai Google AI Pro. Developer bisa menggunakan Helium gratis di Google Antigravity (alternatif lokal offline yang paling mirip: Google Gemma 4 12B / 26B-A4B).",
         "es": "App Gemini gratis con búsqueda de Google, creación de imágenes, Deep Research y Gemini Live. La app elige el modelo y lee unos 32K tokens a la vez; elegir Gemini Helium empieza en Google AI Plus ($4.99/mes) y el contexto de 1M en Google AI Pro. Para programar, Helium es gratis en Google Antigravity (alternativa local offline: Gemma 4 12B / 26B-A4B).",
+        "fr": "L’application Gemini gratuite s’appuie nativement sur Google Search pour étayer ses réponses et propose la création d’images, Deep Research et Gemini Live. Elle choisit le modèle pour vous et lit environ 32K tokens à la fois. Le choix de Gemini Helium est accessible à partir de Google AI Plus ($4.99/mois) et le contexte de 1M à partir de Google AI Pro. Les développeurs peuvent utiliser Helium gratuitement dans Google Antigravity (alternative locale hors ligne la plus proche : Google Gemma 4 12B / 26B-A4B).",
         "de": "Kostenlose Gemini-App mit nativer Google Search-Einbindung, Bilderstellung, Deep Research und Gemini Live. Die App wählt das Modell automatisch aus und verarbeitet rund 32K Token gleichzeitig; die Auswahl von Gemini Helium startet ab Google AI Plus ($4.99/Monat), der 1M Kontext ab Google AI Pro. Entwickler können Helium kostenlos in Google Antigravity nutzen (nächstliegende lokale Offline-Alternative: Google Gemma 4 12B / 26B-A4B).",
         "pt": "O app gratuito do Gemini usa a Pesquisa Google nativamente para fundamentar as respostas e oferece criação de imagens, Deep Research e Gemini Live. O app escolhe o modelo para você e lê cerca de 32K tokens por vez. A opção de escolher o Gemini Helium está disponível a partir do Google AI Plus ($4.99/mês), e o contexto de 1M, a partir do Google AI Pro. Desenvolvedores podem usar o Helium grátis no Google Antigravity (alternativa local offline mais próxima: Google Gemma 4 12B / 26B-A4B)."
       },
@@ -265,7 +319,9 @@
         "ko": "Google AI Pro (월 $19.99 / ₩29,000): 앱 내 Gemini Helium(xhigh)·Gemini 4 Neon + 에이전트 개발 환경(Google Antigravity) 내 최상위 Gemini 4 Carbon 지원 확대 + 드라이브 5TB + Gemini Notebook + Google Flow(1,000 크레딧).",
         "ja": "Google AI Pro（月額$19.99相当）：Gemini Helium（xhigh）・Gemini 4 Neonに加え、Antigravity等の開発環境で最上位Gemini 4 Carbonも利用可能＋5TB容量＋Gemini Notebook＋Google Flow。",
         "zh-tw": "Google AI Pro（$19.99/月）：應用程式內可使用 Gemini Helium（xhigh）+ Gemini 4 Neon，於代理式開發工具（Google Antigravity）解鎖 Gemini 4 Carbon，並包含 5TB 雲端儲存空間、Gemini Notebook 與 Google Flow（1,000 點數）。",
+        "id": "Google AI Pro ($19.99/bulan): Gemini Helium (xhigh) + Gemini 4 Neon di aplikasi, akses Gemini 4 Carbon di alat pengembangan berbasis agen AI (Google Antigravity), penyimpanan cloud 5TB, Gemini Notebook dan Google Flow (1,000 kredit).",
         "es": "Google AI Pro ($19.99/mes): Gemini Helium (xhigh) y Gemini 4 Neon + acceso a Gemini 4 Carbon en entornos agénticos (Antigravity) + 5TB + Gemini Notebook + Google Flow.",
+        "fr": "Google AI Pro ($19.99/mois) : Gemini Helium (xhigh) + Gemini 4 Neon dans l’application, accès à Gemini 4 Carbon dans les outils de développement avec agents IA (Google Antigravity), 5TB de stockage cloud, Gemini Notebook et Google Flow (1,000 crédits).",
         "de": "Google AI Pro ($19.99/Monat): Gemini Helium (xhigh) + Gemini 4 Neon in der App, Gemini 4 Carbon in agentischen Entwickler-Tools (Google Antigravity) freigeschaltet, 5TB Cloud-Speicher, Gemini Notebook & Google Flow (1,000 Credits).",
         "pt": "Google AI Pro ($19.99/mês) inclui Gemini Helium (xhigh) + Gemini 4 Neon no app, acesso ao Gemini 4 Carbon em ferramentas de desenvolvimento com agentes (Google Antigravity), 5TB de armazenamento na nuvem, Gemini Notebook e Google Flow (1,000 créditos)."
       },
@@ -290,10 +346,20 @@
           "Android 與 Google Workspace 使用者",
           "5TB 儲存空間 + AI 組合的高性價比"
         ],
+        "id": [
+          "File PDF, video, dan audio berukuran sangat besar",
+          "Pengguna Android dan Google Workspace",
+          "Paket hemat penyimpanan 5TB + AI"
+        ],
         "es": [
           "PDF enormes, videos y audios",
           "Usuarios de Android y Google Drive",
           "Mejor paquete con 5TB de nube"
+        ],
+        "fr": [
+          "Fichiers PDF, vidéo et audio très volumineux",
+          "Utilisateurs d’Android et de Google Workspace",
+          "Rapport qualité-prix du forfait 5TB de stockage + IA"
         ],
         "de": [
           "Sehr große PDF-, Video- & Audiodateien",
@@ -316,7 +382,9 @@
           "ko": "gemini.google.com → 설정 → Gemini 기록 → AI 학습 사용 설정 끄기(또는 기록 사용 중지)",
           "ja": "gemini.google.com → 設定 → Gemini の履歴 → AI学習への利用をオフ（または履歴をオフ）",
           "zh-tw": "gemini.google.com → 設定 → Gemini 歷史記錄 → 關閉 AI 訓練設定（或關閉歷史記錄）",
+          "id": "gemini.google.com → Pengaturan → Histori Gemini → nonaktifkan pengaturan pelatihan AI (atau nonaktifkan Histori)",
           "es": "gemini.google.com → Configuración → Historial de Gemini → desactivar el uso para entrenar IA (o desactivar el Historial)",
+          "fr": "gemini.google.com → Paramètres → Historique Gemini → désactivez l’option d’entraînement de l’IA (ou désactivez l’historique)",
           "de": "gemini.google.com → Einstellungen → Gemini-Verlauf → Einstellung für KI-Training deaktivieren (oder Verlauf deaktivieren)",
           "pt": "gemini.google.com → Configurações → Histórico do Gemini → desative a opção de treinamento de IA (ou desative o Histórico)"
         },
@@ -341,10 +409,20 @@
             "關閉允許 Google 使用您的對話訓練生成式 AI 模型的設定；若也不想儲存對話紀錄，請點選「開啟」→「關閉」。",
             "若只是單次私密提問，請使用暫時聊天（Temporary Chat）。為維持服務運作，Google 仍會將對話保留約兩個月。"
           ],
+          "id": [
+            "Buka gemini.google.com dan klik Pengaturan di bagian bawah, lalu pilih Histori Gemini.",
+            "Nonaktifkan pengaturan yang mengizinkan Google menggunakan chat untuk melatih model AI generatif. Untuk sekaligus menghentikan penyimpanan chat, klik Aktif → Nonaktifkan.",
+            "Untuk satu pertanyaan privat, gunakan Chat Sementara. Google tetap menyimpan chat selama sekitar dua bulan untuk menjalankan layanan."
+          ],
           "es": [
             "Abre gemini.google.com, pulsa Configuración abajo y luego Historial de Gemini.",
             "Desactiva el ajuste que permite usar tus chats para entrenar modelos de IA generativa. Para dejar de guardarlos, desactiva también el Historial.",
             "Para una consulta puntual, usa un chat temporal. Aun con el Historial desactivado, Google guarda los chats unos dos meses."
+          ],
+          "fr": [
+            "Ouvrez gemini.google.com et cliquez sur Paramètres en bas de la page, puis sur Historique Gemini.",
+            "Désactivez l’option qui autorise Google à utiliser vos conversations pour entraîner ses modèles d’IA générative. Pour arrêter aussi l’enregistrement des conversations, cliquez sur Activé → Désactiver.",
+            "Pour une question privée ponctuelle, utilisez un chat temporaire. Google conserve tout de même les conversations pendant environ deux mois pour assurer le fonctionnement du service."
           ],
           "de": [
             "Öffnen Sie gemini.google.com und klicken Sie unten auf Einstellungen und dann auf Gemini-Verlauf.",
@@ -375,7 +453,9 @@
         "ko": "출처 각주 링크 정리에 특화된 보조 팩트체크 도구 (※ 무료 플랜은 심층 Pro 검색 하루 약 3회 제한이 있어, 일상 검색은 Gemini·ChatGPT Search를 메인으로 두고 출처 교차 검증용으로 쓰는 것을 권장합니다).",
         "ja": "出典リンク付きの事実確認に特化した補助ツール（※無料枠のPro検索は1日約3回制限のため、日常検索はGemini/ChatGPT Searchと併用推奨）。",
         "zh-tw": "提供清楚的內文註腳來源，方便快速事實查核——請注意免費版的 Pro Search 每日上限為 ~3 次，日常大量查詢請改用 Gemini 或 ChatGPT 搜尋。",
+        "id": "Referensi catatan kaki tersusun rapi di dalam teks untuk cek fakta dengan cepat. Perlu diingat, paket gratis membatasi Pro Search hingga ~3/hari, jadi gunakan Gemini/ChatGPT Search untuk pencarian harian dalam jumlah besar.",
         "es": "Citas limpias para verificar fuentes rápidas (la capa gratuita limita Pro Search a ~3/día; úsalo junto a Gemini y ChatGPT Search).",
+        "fr": "Des références discrètes dans le texte renvoient aux notes de bas de page pour vérifier rapidement les faits. Attention, l’offre gratuite limite les recherches Pro à ~3/jour. Si vous faites beaucoup de recherches au quotidien, utilisez Gemini/ChatGPT Search.",
         "de": "Saubere Fußnoten-Quellenangaben direkt im Text für schnelle Faktenchecks – beachten Sie, dass im kostenlosen Tarif Pro Searches auf ~3/Tag begrenzt sind; nutzen Sie für viele tägliche Suchanfragen daher Gemini/ChatGPT Search.",
         "pt": "Referências discretas no texto, em formato de notas de rodapé, facilitam a checagem de fatos. O plano Free limita as buscas Pro a ~3/dia. Se você faz muitas consultas por dia, use Gemini/ChatGPT Search."
       },
@@ -385,7 +465,9 @@
         "ko": "Perplexity Pro ($20/월): 심층 검색 무제한, 딥 리서치 보고서 생성, 최신 모델 자유 전환.",
         "ja": "Perplexity Pro（月額$20）：Pro検索無制限、Deep Research、複数モデルの切り替えに対応。",
         "zh-tw": "Perplexity Pro（$20/月）：不限次數的 Pro Search、Deep Research 報告與多模型切換。",
+        "id": "Perplexity Pro ($20/bulan): Pro Search tanpa batas, laporan Deep Research, dan opsi beralih antarberbagai model.",
         "es": "Perplexity Pro ($20/mes): Búsqueda Pro ilimitada, reportes profundos y cambio entre varios modelos.",
+        "fr": "Perplexity Pro ($20/mois) : recherches Pro illimitées, rapports Deep Research et possibilité de passer d’un modèle à l’autre.",
         "de": "Perplexity Pro ($20/Monat): Unbegrenzte Pro Search, Deep Research-Berichte und Wechsel zwischen mehreren Modellen.",
         "pt": "Perplexity Pro ($20/mês) oferece Pro Search ilimitado, relatórios do Deep Research e a opção de alternar entre vários modelos."
       },
@@ -410,10 +492,20 @@
           "產品與市場研究",
           "最新新聞整理與彙整"
         ],
+        "id": [
+          "Cek fakta dengan referensi langsung di dalam teks",
+          "Riset produk dan pasar",
+          "Rangkuman berita terkini dari berbagai sumber"
+        ],
         "es": [
           "Verificación de datos con fuentes",
           "Comparar precios y productos",
           "Resumen de noticias actuales"
+        ],
+        "fr": [
+          "Vérification des faits avec références dans le texte",
+          "Recherche de produits et études de marché",
+          "Synthèse des dernières actualités"
         ],
         "de": [
           "Faktenchecks mit Quellenangaben im Text",
@@ -436,7 +528,9 @@
           "ko": "설정(Settings) → 계정 → AI 데이터 보존(AI Data Retention) → 끄기(OFF)",
           "ja": "設定 → アカウント → AIデータ保持（AI Data Retention） → オフ",
           "zh-tw": "設定 → 帳戶 → AI 資料保留（AI Data Retention）→ 關閉",
+          "id": "Pengaturan → Akun → Retensi Data AI → NONAKTIF",
           "es": "Configuración → Cuenta → Retención de datos de IA → Desactivar",
+          "fr": "Paramètres → Compte → Conservation des données pour l’IA → Désactivé",
           "de": "Einstellungen → Konto → KI-Datenspeicherung → AUS",
           "pt": "Configurações → Conta → Retenção de dados para IA → Desativado"
         },
@@ -461,10 +555,20 @@
             "捲動找到「AI 資料保留（AI Data Retention）」開關。",
             "將其關閉，避免您的搜尋紀錄被用於訓練模型。"
           ],
+          "id": [
+            "Klik ikon roda gigi (Pengaturan) di kiri bawah perplexity.ai.",
+            "Gulir ke tombol 'Retensi Data AI'.",
+            "Nonaktifkan agar pencarian tidak digunakan untuk melatih model."
+          ],
           "es": [
             "Haz clic en Configuración en la esquina inferior izquierda de perplexity.ai.",
             "Busca el interruptor 'AI Data Retention'.",
             "Desactívalo para que tus búsquedas no entrenen modelos."
+          ],
+          "fr": [
+            "Cliquez sur l’icône en forme d’engrenage (Paramètres) en bas à gauche de perplexity.ai.",
+            "Faites défiler la page jusqu’à l’option « Conservation des données pour l’IA ».",
+            "Désactivez-la pour que vos recherches ne servent pas à entraîner les modèles."
           ],
           "de": [
             "Klicken Sie auf perplexity.ai unten links auf das Zahnradsymbol (Einstellungen).",
@@ -495,7 +599,9 @@
         "ko": "구 NotebookLM(2026년 7월 공식 리브랜딩)! 100% 무료로 PDF·강의록·유튜브·녹취록 최대 50개 소스를 근거 기반으로 환각 없이 정리하고 음성 요약까지 생성합니다.",
         "ja": "旧NotebookLM（2026年7月リブランド）。完全無料で最大50件のPDF・講義ノート・YouTubeを根拠にハルシネーションを抑えて回答・音声概要生成。",
         "zh-tw": "前身為 NotebookLM（2026 年 7 月更名）。100% 免費，可針對最多 50 份 PDF、課堂筆記、YouTube 連結與 Audio Overview Podcast 進行來源佐證問答——超出來源範圍零幻覺。",
+        "id": "Sebelumnya bernama NotebookLM (berganti nama pada Juli 2026). Tanya jawab 100% gratis berdasarkan hingga 50 sumber berupa PDF, catatan kuliah, tautan YouTube, dan podcast Audio Overview — tanpa halusinasi di luar sumber yang diberikan.",
         "es": "Antes NotebookLM (renombrado en julio 2026). 100% Gratis: analiza hasta 50 PDF, apuntes y YouTube con citas exactas y resúmenes en audio.",
+        "fr": "Anciennement NotebookLM (changement de nom en juillet 2026). Questions-réponses 100% gratuites fondées sur vos sources, jusqu’à 50 PDF, notes de cours et liens YouTube, avec des podcasts Audio Overview. Zéro hallucination en dehors de vos sources.",
         "de": "Ehemals NotebookLM (im Juli 2026 umbenannt). 100% kostenlose, quellenbasierte Fragen & Antworten zu bis zu 50 PDFs, Vorlesungsnotizen, YouTube-Links und Audio Overview-Podcasts – keine Halluzinationen außerhalb Ihrer Quellen.",
         "pt": "Antes se chamava NotebookLM (mudou de nome em julho de 2026). Perguntas e respostas 100% grátis com base em até 50 fontes, incluindo PDFs, anotações de aula, links do YouTube e podcasts do Audio Overview, sem nenhuma alucinação com informações de fora das suas fontes."
       },
@@ -505,7 +611,9 @@
         "ko": "개인 구글 계정으로 핵심 기능 전면 무료! (Google AI Pro 구독 시 클라우드 Python 데이터 분석·대용량 한도 확장 추가). 업로드 자료는 기본 학습 제외.",
         "ja": "個人Googleアカウントで主要機能は完全無料（Google AI ProでPythonデータ解析や上限拡張が解放）。資料はデフォルトで学習除外。",
         "zh-tw": "個人 Google 帳戶可完全免費使用 Gemini Notebook 核心功能（Google AI Pro 可解鎖雲端 Python 資料執行與更高上限）。",
+        "id": "Fitur inti Gemini Notebook sepenuhnya gratis untuk akun Google pribadi (Google AI Pro membuka akses ke pemrosesan data dengan Python di cloud dan batas penggunaan yang lebih tinggi).",
         "es": "Funciones principales gratis con cuenta de Google (Google AI Pro añade ejecución Python en la nube y mayores límites).",
+        "fr": "Les fonctions de base de Gemini Notebook sont entièrement gratuites avec un compte Google personnel (Google AI Pro permet d’exécuter du code Python dans le cloud pour traiter les données et relève les limites d’utilisation).",
         "de": "Die Grundfunktionen von Gemini Notebook sind für persönliche Google-Konten komplett kostenlos (Google AI Pro schaltet Python-Datenausführung in der Cloud & höhere Limits frei).",
         "pt": "Os recursos básicos do Gemini Notebook são totalmente gratuitos para contas pessoais do Google (o Google AI Pro libera a execução de código Python na nuvem para trabalhar com dados e oferece limites maiores)."
       },
@@ -530,10 +638,20 @@
           "會議逐字稿與研究論文",
           "無獨立顯卡的低規筆電與手機"
         ],
+        "id": [
+          "Persiapan ujian dan buku teks PDF",
+          "Transkrip rapat dan makalah penelitian",
+          "Laptop dan ponsel berspesifikasi rendah tanpa GPU"
+        ],
         "es": [
           "Estudiar apuntes y PDF universitarios",
           "Resumir actas y libros sin GPU potente",
           "Ideal para laptops modestas y móviles"
+        ],
+        "fr": [
+          "Révisions d’examens et manuels en PDF",
+          "Transcriptions de réunions et articles scientifiques",
+          "PC portables et téléphones peu puissants sans GPU"
         ],
         "de": [
           "Prüfungsvorbereitung & Fachbuch-PDFs",
@@ -554,7 +672,9 @@
           "ko": "기본 보호 적용 — 업로드한 Gemini Notebook(구 NotebookLM) 소스·질문은 기본적으로 모델 학습에 사용되지 않음",
           "ja": "デフォルト保護 — Gemini Notebook（旧NotebookLM）にアップロードした資料は学習に使用されません",
           "zh-tw": "預設即受保護 — Google 不會使用您上傳至 Gemini Notebook 的來源資料訓練模型",
+          "id": "Terlindungi secara default — Google tidak menggunakan sumber yang diunggah ke Gemini Notebook untuk melatih model",
           "es": "Protegido por defecto — Google no entrena sus modelos con tus fuentes subidas a Gemini Notebook",
+          "fr": "Protection par défaut — Google n’utilise pas les sources que vous importez dans Gemini Notebook pour entraîner ses modèles",
           "de": "Standardmäßig geschützt — Google trainiert keine Modelle mit Ihren in Gemini Notebook hochgeladenen Quellen",
           "pt": "Proteção por padrão — o Google não usa as fontes que você envia ao Gemini Notebook para treinar modelos"
         },
@@ -579,10 +699,20 @@
             "若文件包含機密資料，請避免在選填的按讚／倒讚意見回饋中附上檔案。",
             "您隨時可至 notebook.google.com 刪除筆記本，永久移除已上傳的檔案。"
           ],
+          "id": [
+            "Tidak perlu menonaktifkan pengaturan apa pun. Secara default, sumber pribadi dan pertanyaan di Gemini Notebook dikecualikan dari pelatihan.",
+            "Jika dokumen berisi data rahasia, hindari mengirim lampiran opsional saat memberi masukan lewat tombol suka/tidak suka.",
+            "Hapus notebook kapan saja di notebook.google.com untuk menghapus file yang diunggah secara permanen."
+          ],
           "es": [
             "No hace falta configuración extra: tus documentos y consultas quedan excluidos del entrenamiento por defecto.",
             "Evita enviar reportes de feedback manuales con fragmentos sensibles.",
             "Elimina el cuaderno desde notebook.google.com cuando termines para borrar los archivos."
+          ],
+          "fr": [
+            "Aucune option à désactiver : par défaut, vos sources personnelles et vos requêtes dans Gemini Notebook sont exclues de l’entraînement.",
+            "Si un document contient des données confidentielles, évitez de joindre des fichiers aux avis facultatifs envoyés via les boutons pouce levé ou baissé.",
+            "Supprimez vos carnets à tout moment sur notebook.google.com pour effacer définitivement les fichiers importés."
           ],
           "de": [
             "Kein Opt-Out-Schalter erforderlich: Persönliche Quellen und Anfragen in Gemini Notebook sind standardmäßig vom Training ausgeschlossen.",
@@ -613,7 +743,9 @@
         "ko": "DeepSeek V4 세대 모델과 생각 모드를 무료로 사용. 대화가 중국 서버에서 처리되므로 민감한 개인·회사 정보는 로컬 실행을 권장합니다.",
         "ja": "DeepSeek V4世代モデルと思考モードが無料。会話は中国のサーバーで処理されるため、機密情報は入力せずローカル実行が安心です。",
         "zh-tw": "免費使用 DeepSeek 的 V4 世代模型與思考模式對話。切勿輸入機密資料：對話內容會於中國的伺服器進行處理。",
+        "id": "Chat gratis dengan model DeepSeek generasi V4 dan mode berpikir. Jangan masukkan data rahasia karena chat diproses di server di Tiongkok.",
         "es": "Chat gratuito con los modelos DeepSeek de la generación V4 y modo de razonamiento. Los chats se procesan en servidores en China: no introduzcas datos confidenciales.",
+        "fr": "Discutez gratuitement avec les modèles DeepSeek de génération V4 et profitez d’un mode de réflexion. Ne saisissez aucune donnée confidentielle : les conversations sont traitées sur des serveurs en Chine.",
         "de": "Kostenloser Chat mit den DeepSeek-Modellen der V4-Generation samt Denkmodus. Geben Sie keine vertraulichen Daten ein: Chats werden auf Servern in China verarbeitet.",
         "pt": "Chat grátis com modelos da geração V4 da DeepSeek e modo de raciocínio. Não insira dados confidenciais. As conversas são processadas em servidores na China."
       },
@@ -623,7 +755,9 @@
         "ko": "웹·앱 무료 제공. 완벽한 보안이 필요하다면 AISpecLab 로컬 탭의 DeepSeek-R1-Distill을 내 PC에서 오프라인 실행하세요.",
         "ja": "Web・アプリともに無料。完全な機密保護が必要な場合は、ローカルタブのDeepSeek-R1-Distillをオフライン実行してください。",
         "zh-tw": "網頁版與手機版皆可免費對話；若要求 100% 隱私，請透過 LM Studio 或 Ollama 在您自己的硬體上離線執行 DeepSeek-R1-Distill。",
+        "id": "Chat gratis di web dan ponsel. Untuk privasi 100%, jalankan DeepSeek-R1-Distill secara lokal lewat LM Studio atau Ollama di perangkat sendiri.",
         "es": "Gratis en web y móvil. Si necesitas privacidad total, ejecuta DeepSeek-R1-Distill en local desde la pestaña principal.",
+        "fr": "Chat gratuit sur le Web et sur mobile. Pour une confidentialité à 100%, exécutez DeepSeek-R1-Distill en local sur votre matériel via LM Studio ou Ollama.",
         "de": "Kostenloser Web- & Mobile-Chat; für 100% Datenschutz führen Sie DeepSeek-R1-Distill lokal über LM Studio oder Ollama auf Ihrer eigenen Hardware aus.",
         "pt": "Chat grátis no navegador e no celular. Para ter 100% de privacidade, rode o DeepSeek-R1-Distill localmente via LM Studio ou Ollama no seu próprio hardware."
       },
@@ -648,10 +782,20 @@
           "非敏感資料的程式練習",
           "免費比對推理步驟"
         ],
+        "id": [
+          "Teka-teki matematika, logika, dan algoritma",
+          "Latihan coding tanpa data sensitif",
+          "Membandingkan langkah penalaran secara gratis"
+        ],
         "es": [
           "Matemáticas, lógica y algoritmos",
           "Práctica de código sin datos privados",
           "Ver razonamiento paso a paso gratis"
+        ],
+        "fr": [
+          "Énigmes mathématiques, logiques et algorithmiques",
+          "Exercices de programmation sans données sensibles",
+          "Comparaison gratuite des étapes de raisonnement"
         ],
         "de": [
           "Mathe-, Logik- & Algorithmen-Aufgaben",
@@ -674,7 +818,9 @@
           "ko": "설정 → \"모두를 위해 모델 개선\" → 끄기 (대화는 계속 중국 서버에서 처리됩니다)",
           "ja": "設定 → 「Improve the model for everyone」→ オフ（会話は引き続き中国のサーバーで処理）",
           "zh-tw": "設定 →「為所有人改進模型」→ 關閉（對話仍會於中國的伺服器進行處理）",
+          "id": "Pengaturan → “Tingkatkan model untuk semua orang” → NONAKTIF (chat tetap diproses di server di Tiongkok)",
           "es": "Configuración → “Improve the model for everyone” → desactivar (los chats se siguen procesando en China)",
+          "fr": "Paramètres → « Améliorer le modèle pour tous » → Désactivé (les conversations restent traitées sur des serveurs en Chine)",
           "de": "Einstellungen → „Das Modell für alle verbessern“ → AUS (Chats werden weiterhin auf Servern in China verarbeitet)",
           "pt": "Configurações → “Melhorar o modelo para todos” → Desativado (as conversas continuam sendo processadas em servidores na China)"
         },
@@ -699,10 +845,20 @@
             "切勿貼上密碼、合約、客戶資料或個人證件號碼。",
             "需要私密的 DeepSeek 推理功能？請切換至「本機 AI」分頁，100% 離線執行 DeepSeek-R1-Distill。"
           ],
+          "id": [
+            "Buka Pengaturan dan nonaktifkan “Tingkatkan model untuk semua orang” agar chat tidak digunakan untuk pelatihan.",
+            "Jangan pernah tempelkan kata sandi, kontrak, data pelanggan, atau nomor identitas pribadi.",
+            "Butuh kemampuan penalaran DeepSeek secara privat? Buka tab AI Lokal dan jalankan DeepSeek-R1-Distill 100% offline."
+          ],
           "es": [
             "En Configuración, desactiva “Improve the model for everyone” para que tus chats no se usen en el entrenamiento.",
             "Nunca pegues contraseñas, contratos ni datos personales.",
             "Si necesitas privacidad total, instala DeepSeek-R1-Distill en tu propio equipo desde la página principal."
+          ],
+          "fr": [
+            "Ouvrez les paramètres et désactivez « Améliorer le modèle pour tous » pour que vos conversations ne servent pas à l’entraînement.",
+            "Ne collez jamais de mots de passe, de contrats, de données clients ou d’identifiants privés.",
+            "Vous voulez utiliser les capacités de raisonnement de DeepSeek en toute confidentialité ? Passez à l’onglet IA locale et exécutez DeepSeek-R1-Distill 100% hors ligne."
           ],
           "de": [
             "Öffnen Sie die Einstellungen und deaktivieren Sie „Modell für alle verbessern“, damit Ihre Chats nicht für das Training verwendet werden.",
@@ -727,7 +883,9 @@
         "ko": "개인정보·기밀 보안",
         "ja": "プライバシー・機密保護",
         "zh-tw": "隱私與資料安全",
+        "id": "Privasi dan Keamanan Data",
         "es": "Privacidad y seguridad",
+        "fr": "Confidentialité et sécurité des données",
         "de": "Datenschutz & Datensicherheit",
         "pt": "Privacidade e segurança dos dados"
       },
@@ -736,7 +894,9 @@
         "ko": "100% 내 기기 오프라인 처리 — 회사 기밀·일기·계약서 외부 유출 0%.",
         "ja": "100%端末内で完結。機密資料や個人メモが外部サーバーに一切送信されない。",
         "zh-tw": "在您的裝置上 100% 離線運作 — 完全不會有任何資料離開電腦。",
+        "id": "100% offline di perangkat sendiri — tidak ada data yang pernah keluar dari komputer.",
         "es": "100% sin conexión en tu equipo: ningún archivo ni texto sale de tu dispositivo.",
+        "fr": "100% hors ligne sur votre appareil — aucune donnée ne quitte jamais votre ordinateur.",
         "de": "100% offline auf Ihrem Gerät – keinerlei Daten verlassen jemals Ihren Computer.",
         "pt": "100% offline no seu dispositivo — nenhum dado jamais sai do seu computador."
       },
@@ -745,7 +905,9 @@
         "ko": "외부 서버 전송 처리 (반드시 설정에서 '모델 학습 끄기' 필요).",
         "ja": "外部サーバーで処理（必ず設定から「学習オプトアウト」が必要）。",
         "zh-tw": "於服務商伺服器處理（需手動關閉模型訓練授權）。",
+        "id": "Diproses di server penyedia layanan (izin pelatihan harus dinonaktifkan).",
         "es": "Procesado en servidores externos (requiere desactivar el entrenamiento).",
+        "fr": "Traitement sur les serveurs du fournisseur (vous devez désactiver l’autorisation d’utiliser vos données pour l’entraînement).",
         "de": "Verarbeitung auf Anbieter-Servern (Trainings-Opt-in muss ausgeschaltet werden).",
         "pt": "Processamento nos servidores do fornecedor (é preciso desativar a autorização para treinamento)."
       },
@@ -757,7 +919,9 @@
         "ko": "월 유지 비용",
         "ja": "月額コスト",
         "zh-tw": "每月費用",
+        "id": "Biaya Bulanan",
         "es": "Costo mensual",
+        "fr": "Coût mensuel",
         "de": "Monatliche Kosten",
         "pt": "Custo mensal"
       },
@@ -766,7 +930,9 @@
         "ko": "월 0원 무제한 사용 (기존 PC/Mac 활용, 토큰 제한 없음).",
         "ja": "月額0円で無制限利用（既存PC/Macを活用、利用回数制限なし）。",
         "zh-tw": "$0/月不限次數使用（沿用現有 PC/Mac，僅需些許電費）。",
+        "id": "$0/bulan untuk penggunaan tanpa batas (memakai PC/Mac yang sudah ada + sedikit biaya listrik).",
         "es": "$0/mes sin límites diarios (usa tu propio PC o móvil).",
+        "fr": "Utilisation illimitée à $0/mois (avec votre PC/Mac actuel et une faible consommation d’électricité).",
         "de": "$0/Monat bei unbegrenzter Nutzung (nutzt Ihren vorhandenen PC/Mac + geringe Stromkosten).",
         "pt": "Uso ilimitado por $0/mês (aproveita seu PC/Mac atual e consome pouca energia)."
       },
@@ -775,7 +941,9 @@
         "ko": "무료 플랜은 일일 횟수 제한, 프로 구독은 서비스당 월 약 $20(약 2.8만 원).",
         "ja": "無料枠は回数制限あり。Proプランは1サービス月額約$20。",
         "zh-tw": "免費版設有每日額度上限；各項 Pro 訂閱費用各為 ~$20/月。",
+        "id": "Paket gratis memiliki batas harian. Biaya langganan Pro masing-masing ~$20/bulan.",
         "es": "Planes gratis con límites diarios; suscripciones Pro desde ~$20/mes.",
+        "fr": "Les offres gratuites imposent des quotas journaliers. Les abonnements Pro coûtent chacun ~$20/mois.",
         "de": "Kostenlose Tarife haben Tageslimits; Pro-Abos kosten jeweils ~$20/Monat.",
         "pt": "Os planos gratuitos têm limites diários. As assinaturas Pro custam ~$20/mês cada."
       },
@@ -787,7 +955,9 @@
         "ko": "최고 수준 지능·추론력",
         "ja": "最高峰の知能・推論精度",
         "zh-tw": "最高推理能力",
+        "id": "Kemampuan Penalaran Tertinggi",
         "es": "Inteligencia máxima",
+        "fr": "Niveau de raisonnement maximal",
         "de": "Maximale Reasoning-Intelligenz",
         "pt": "Capacidade máxima de raciocínio"
       },
@@ -796,7 +966,9 @@
         "ko": "8B~32B 기준 GPT-4o mini ~ 준플래그십 수준 (일상·코딩에 충분).",
         "ja": "8B〜32BでGPT-4o mini〜中上位クラス相当（日常・開発に十分実用的）。",
         "zh-tw": "8B–32B 模型實力媲美 GPT-4o mini 至中階前沿模型。",
+        "id": "Model 8B–32B mampu menyaingi GPT-4o mini hingga model AI terdepan kelas menengah.",
         "es": "Modelos de 8B–32B equivalen a GPT-4o mini o gama media-alta.",
+        "fr": "Les modèles 8B–32B rivalisent avec des modèles allant de GPT-4o mini au milieu de gamme des modèles de pointe.",
         "de": "8B–32B-Modelle halten mit GPT-4o mini bis hin zu mittelgroßen Frontier-Modellen mit.",
         "pt": "Modelos de 8B–32B rivalizam com opções que vão do GPT-4o mini aos modelos intermediários de última geração."
       },
@@ -805,7 +977,9 @@
         "ko": "초대형 서버 클러스터 기반 최상위 추론·복합 작업에서 압도적 우위.",
         "ja": "超大規模クラスタによる最先端の難問推論・最新情報処理で優位。",
         "zh-tw": "憑藉數千億參數的龐大運算叢集，提供無可匹敵的前沿推理實力。",
+        "id": "Kemampuan penalaran AI terdepan yang tak tertandingi di klaster besar dengan ratusan miliar parameter.",
         "es": "Superior en tareas muy complejas gracias a clústeres masivos en la nube.",
+        "fr": "Capacités de raisonnement de pointe inégalées sur d’immenses clusters faisant tourner des modèles de plusieurs centaines de milliards de paramètres.",
         "de": "Unerreichtes Frontier-Reasoning auf riesigen Clustern mit mehreren Hundert Milliarden Parametern.",
         "pt": "Raciocínio de ponta sem igual em clusters gigantescos com centenas de bilhões de parâmetros."
       },
@@ -817,7 +991,9 @@
         "ko": "필요 하드웨어 사양",
         "ja": "必要なハードウェア",
         "zh-tw": "硬體需求",
+        "id": "Persyaratan Perangkat Keras",
         "es": "Hardware necesario",
+        "fr": "Configuration matérielle requise",
         "de": "Hardware-Anforderungen",
         "pt": "Requisitos de hardware"
       },
@@ -826,7 +1002,9 @@
         "ko": "원활한 대화에 VRAM 8GB+ 또는 Apple Silicon 16GB+ 권장.",
         "ja": "快適な動作にはVRAM 8GB以上、またはApple Silicon 16GB以上が目安。",
         "zh-tw": "流暢對話需 8GB+ VRAM 或 16GB+ Apple Silicon；執行大型模型則需 16–24GB+。",
+        "id": "Butuh VRAM 8GB+ atau Apple Silicon 16GB+ agar chat lancar, dan 16–24GB+ untuk model besar.",
         "es": "Requiere GPU con 8GB+ VRAM o Mac con 16GB+ para fluidez.",
+        "fr": "Pour un chat fluide, prévoyez 8GB+ de VRAM ou 16GB+ sur Apple Silicon, et 16–24GB+ pour les grands modèles.",
         "de": "Benötigt 8GB+ VRAM oder 16GB+ Apple Silicon für flüssiges Chatten; 16–24GB+ für große Modelle.",
         "pt": "Para conversar sem travamentos, você precisa de 8GB+ de VRAM ou de um Mac com Apple Silicon e 16GB+ de memória. Para modelos grandes, 16–24GB+."
       },
@@ -835,7 +1013,9 @@
         "ko": "10년 된 노트북이나 보급형 스마트폰에서도 브라우저만 있으면 쾌적하게 실행.",
         "ja": "古いノートPCやエントリースマホでもブラウザだけで快適に動作。",
         "zh-tw": "在任何平價智慧型手機、Chromebook 或 10 年老筆電上都能流暢運作。",
+        "id": "Berjalan lancar di ponsel murah apa pun, Chromebook, atau laptop berusia 10 tahun.",
         "es": "Funciona perfecto en cualquier Android económico o laptop antigua.",
+        "fr": "Fonctionne sans ralentissement sur n’importe quel smartphone d’entrée de gamme, Chromebook ou PC portable vieux de 10 ans.",
         "de": "Läuft flüssig auf jedem günstigen Smartphone, Chromebook oder 10 Jahre alten Laptop.",
         "pt": "Roda sem travamentos em qualquer smartphone de entrada, Chromebook ou notebook de 10 anos atrás."
       },
@@ -847,7 +1027,9 @@
         "ko": "인터넷 없는 환경(비행기·보안망)",
         "ja": "オフライン・機内・閉域網",
         "zh-tw": "離線與搭機可用性",
+        "id": "Penggunaan Offline dan di Pesawat",
         "es": "Uso sin internet / vuelos",
+        "fr": "Utilisation hors ligne et en avion",
         "de": "Offline- & Flugverfügbarkeit",
         "pt": "Uso offline e em voos"
       },
@@ -856,7 +1038,9 @@
         "ko": "비행기 모드, KTX, 사내 폐쇄망에서도 100% 동일 속도로 작동.",
         "ja": "機内モードや新幹線、社内の閉域ネットワークでも完全に動作。",
         "zh-tw": "關閉 Wi-Fi 也能隨時隨地運作 — 無論搭機、搭車或斷網辦公環境皆適用。",
+        "id": "Bisa digunakan di mana saja saat Wi-Fi mati — di pesawat, kereta, dan kantor dengan jaringan terisolasi.",
         "es": "Funciona sin Wi-Fi ni datos móviles: vuelos, viajes y oficinas cerradas.",
+        "fr": "Fonctionne partout, même avec le Wi-Fi désactivé — en avion, dans le train et dans les bureaux isolés du réseau.",
         "de": "Funktioniert überall ohne WLAN – im Flugzeug, im Zug und in abgeschotteten Büros.",
         "pt": "Funciona em qualquer lugar com o Wi-Fi desligado, inclusive em aviões, trens e escritórios com redes fisicamente isoladas."
       },
@@ -865,7 +1049,9 @@
         "ko": "항상 인터넷 연결 필수, 서버 장애 시 사용 불가.",
         "ja": "常時インターネット接続が必須。サーバー障害時は利用不可。",
         "zh-tw": "必須全程連網；一旦斷線或服務中斷即無法使用。",
+        "id": "Harus selalu terhubung ke internet. Tidak bisa digunakan saat koneksi terputus.",
         "es": "Requiere conexión constante; deja de funcionar si cae el servicio.",
+        "fr": "Nécessite une connexion Internet permanente. Le service s’interrompt en cas de panne.",
         "de": "Erfordert eine ständige Internetverbindung; funktioniert bei Ausfällen nicht.",
         "pt": "Exige conexão constante com a internet e para de funcionar quando a conexão cai."
       },
@@ -877,7 +1063,9 @@
         "ko": "이미지·영상 생성 품질",
         "ja": "画像・動画生成の手軽さ",
         "zh-tw": "圖片與影片生成",
+        "id": "Pembuatan Gambar dan Video",
         "es": "Generación de imagen y video",
+        "fr": "Génération d’images et de vidéos",
         "de": "Bild- & Videogenerierung",
         "pt": "Geração de imagens e vídeos"
       },
@@ -886,7 +1074,9 @@
         "ko": "NVIDIA RTX 12GB+에서는 무제한 고화질 가능, 단 보급형·AMD/Intel 윈도우에서는 난이도 높음.",
         "ja": "NVIDIA RTX 12GB以上なら自由度抜群。内蔵GPUやMacエントリー機では生成に時間がかかる。",
         "zh-tw": "在 NVIDIA RTX 12GB+ 顯卡上表現優異（FLUX/SDXL），在 Windows AMD/Intel 內顯上則較慢或難以執行。",
+        "id": "Sangat lancar di GPU NVIDIA RTX 12GB+ (FLUX/SDXL), lambat atau sulit dijalankan di iGPU AMD/Intel pada Windows.",
         "es": "Excelente en RTX 12GB+ sin censura ni créditos; lento en laptops económicas.",
+        "fr": "Excellentes performances sur les GPU NVIDIA RTX 12GB+ (FLUX/SDXL). Génération lente ou difficile sur les GPU intégrés AMD/Intel sous Windows.",
         "de": "Stark auf NVIDIA RTX 12GB+ GPUs (FLUX/SDXL), langsam oder schwierig auf Windows-iGPUs von AMD/Intel.",
         "pt": "Ótimo desempenho em GPUs NVIDIA RTX com 12GB+ (FLUX/SDXL). Em GPUs integradas AMD/Intel no Windows, a geração é lenta ou difícil de configurar."
       },
@@ -895,7 +1085,9 @@
         "ko": "설치 없이 스마트폰·저사양 PC에서도 몇 초 만에 고화질 이미지·영상 생성.",
         "ja": "環境構築不要でスマホからでも数秒で高品質な画像・動画を生成可能。",
         "zh-tw": "無須任何設定，在任何手機或筆電上都能即時生成高解析度圖片與影片。",
+        "id": "Buat gambar dan video resolusi tinggi seketika di ponsel atau laptop apa pun tanpa pengaturan tambahan.",
         "es": "Resultados rápidos y de alta calidad desde cualquier dispositivo sin instalar nada.",
+        "fr": "Génération instantanée d’images et de vidéos haute résolution sur n’importe quel téléphone ou PC portable, sans configuration.",
         "de": "Sofort hochauflösende Bilder & Videos auf jedem Smartphone oder Laptop ganz ohne Einrichtung.",
         "pt": "Imagens e vídeos em alta resolução na hora, em qualquer celular ou notebook, sem precisar configurar nada."
       },
@@ -907,7 +1099,9 @@
         "ko": "가장 똑똑한 실전 활용법",
         "ja": "最も賢いおすすめ運用",
         "zh-tw": "最佳建議策略",
+        "id": "Strategi Terbaik yang Disarankan",
         "es": "Mejor estrategia práctica",
+        "fr": "Stratégie recommandée en priorité",
         "de": "Beste empfohlene Strategie",
         "pt": "Estratégia mais recomendada"
       },
@@ -916,7 +1110,9 @@
         "ko": "기밀 문서 요약, 오프라인 코딩, 음성 녹취(Whisper)는 로컬 AI로 무료·안전 처리.",
         "ja": "機密文書要約・オフライン開発・文字起こし（Whisper）はローカルAIで安全に無料処理。",
         "zh-tw": "機密文件、離線寫程式、日常草稿與 $0 語音轉文字，交給本機 AI。",
+        "id": "Gunakan AI Lokal untuk dokumen privat, coding offline, draf sehari-hari, dan transkripsi suara seharga $0.",
         "es": "Usa IA local para archivos privados, borradores diarios y uso sin conexión.",
+        "fr": "Utilisez l’IA locale pour vos documents privés, la programmation hors ligne, vos brouillons du quotidien et la transcription vocale à $0.",
         "de": "Nutzen Sie Lokale KI für private Dokumente, Offline-Coding, tägliche Entwürfe & Sprachtranskription für $0.",
         "pt": "Use IA local para documentos privados, programação offline, rascunhos do dia a dia e transcrição de voz por $0."
       },
@@ -925,7 +1121,9 @@
         "ko": "최신 웹 검색·복잡한 추론은 무료 클라우드 조합(Gemini Notebook+Gemini+ChatGPT/Claude)과 병행!",
         "ja": "最新検索や超難問だけ無料クラウド（Gemini Notebook・Gemini・Claude等）と併用するハイブリッドが最強。",
         "zh-tw": "搭配免費雲端 AI（Gemini Notebook + Gemini + ChatGPT/Claude）處理網路搜尋與複雜任務。",
+        "id": "Padukan dengan Cloud AI gratis (Gemini Notebook + Gemini + ChatGPT/Claude) untuk pencarian web dan tugas kompleks.",
         "es": "Combínala con la fórmula Cloud gratuita (Gemini Notebook + Gemini + ChatGPT/Claude) para máximo poder.",
+        "fr": "Complétez avec le Cloud AI gratuit (Gemini Notebook + Gemini + ChatGPT/Claude) pour les recherches web et les tâches complexes.",
         "de": "Kombinieren Sie sie mit kostenloser Cloud-KI (Gemini Notebook + Gemini + ChatGPT/Claude) für Websuche & komplexe Aufgaben.",
         "pt": "Combine com IA grátis na nuvem (Gemini Notebook + Gemini + ChatGPT/Claude) para pesquisas na web e tarefas complexas."
       },

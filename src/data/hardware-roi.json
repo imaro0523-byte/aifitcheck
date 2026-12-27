@@ -9,7 +9,9 @@
         "ko": "입문 초가성비 맥미니",
         "ja": "入門・高コスパ静音",
         "zh-tw": "靜音入門首選",
+        "id": "Pilihan Senyap untuk Pemula",
         "es": "Entrada silenciosa",
+        "fr": "Premiers pas en silence",
         "de": "Leiser Einstiegs-Starter",
         "pt": "Opção silenciosa para começar"
       },
@@ -23,7 +25,9 @@
         "ko": "7B~9B Q4_K_M 쾌적 (가용 ~11.2GB)",
         "ja": "7B〜9B Q4_K_M快適（安全枠 ~11.2GB）",
         "zh-tw": "7B–9B Q4_K_M（~11.2GB 可用）",
+        "id": "7B–9B Q4_K_M (~11.2GB bisa digunakan)",
         "es": "7B–9B Q4_K_M (~11.2GB útiles)",
+        "fr": "7B–9B Q4_K_M (~11.2GB utilisables)",
         "de": "7B–9B Q4_K_M (~11.2GB nutzbar)",
         "pt": "7B–9B Q4_K_M (~11.2GB disponíveis para uso)"
       },
@@ -32,7 +36,9 @@
         "ko": "≈ ChatGPT-4o mini · 무료 클라우드 체감 65~70%",
         "ja": "≈ ChatGPT-4o mini / 無料クラウド体感68%",
         "zh-tw": "≈ ChatGPT-4o mini / Gemini Flash（達前沿水準 ~68%）",
+        "id": "≈ ChatGPT-4o mini / Gemini Flash (~68% dari kemampuan AI terdepan)",
         "es": "≈ ChatGPT-4o mini (~68% del nivel frontera)",
+        "fr": "≈ ChatGPT-4o mini / Gemini Flash (~68% du niveau des modèles de pointe)",
         "de": "≈ ChatGPT-4o mini / Gemini Flash (~68% von Frontier)",
         "pt": "≈ ChatGPT-4o mini / Gemini Flash (~68% do desempenho dos modelos de ponta)"
       },
@@ -41,7 +47,9 @@
         "ko": "개인 문서 요약, 음성 받아쓰기(Whisper), 전기료 걱정 없는 무소음 로컬 AI 첫 입문.",
         "ja": "機密メモ・PDF要約・音声文字起こしを静音＆省電力で始める最初の1台。",
         "zh-tw": "私密日常筆記、PDF 摘要、Whisper STT 語音轉文字，以及全天候 24/7 超靜音入門本機 AI。",
+        "id": "Catatan harian privat, rangkuman PDF, Whisper STT, dan AI Lokal kelas pemula yang nyaris tanpa suara selama 24/7.",
         "es": "Resúmenes privados de PDF, transcripción Whisper y primer equipo silencioso de IA local.",
+        "fr": "Notes privées du quotidien, résumés de PDF, transcription vocale avec Whisper et premiers pas en IA locale 24/7 dans un silence quasi total.",
         "de": "Private Tagesnotizen, PDF-Zusammenfassungen, Whisper STT und ein flüsterleiser 24/7-Einstieg in Lokale KI.",
         "pt": "Anotações privadas do dia a dia, resumos de PDFs, transcrição de voz com Whisper e IA local de entrada quase inaudível 24/7."
       },
@@ -50,7 +58,9 @@
         "ko": "애플은 이 M4 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 지금 나오는 맥미니는 149만 9천 원(M6)부터입니다. 14B 이상 대형 모델은 벅차므로 무거운 추론은 무료 클라우드 AI와 하이브리드로 병행해야 합니다.",
         "ja": "AppleはこのM4モデルの新品販売を終了しており、表示価格は発売時のものです。現行のMac miniは$899（M6）から。 14B以上はメモリ不足になりやすいため、重い推論は無料クラウドとの併用が前提です。",
         "zh-tw": "Apple 已停售這款 M4 全新機型，所示價格為上市原價。現行 Mac mini 售價 $899 起（M6、16GB）。16GB 統一記憶體在執行 14B+ 模型時會遇到瓶頸；重度推理請搭配 $0 免費雲端 AI。",
+        "id": "Apple sudah tidak menjual unit baru model M4 ini. Harga yang ditampilkan adalah harga saat peluncuran. Harga Mac mini saat ini mulai dari $899 (M6, 16GB). Memori terpadu 16GB mencapai batasnya pada model 14B+. Padukan dengan Cloud AI gratis seharga $0 untuk penalaran berat.",
         "es": "Apple ya no vende este modelo M4 nuevo; el precio mostrado es el de lanzamiento. El Mac mini actual parte de $899 (M6). 16GB se quedan cortos para modelos de 14B+; combínalo con capas gratuitas en la nube.",
+        "fr": "Apple ne vend plus ce modèle M4 neuf. Le prix affiché est celui du lancement. Le Mac mini actuel démarre à $899 (M6, 16GB). Les 16GB de mémoire unifiée atteignent leurs limites avec les modèles 14B+. Pour les raisonnements exigeants, complétez avec le Cloud AI gratuit à $0.",
         "de": "Apple verkauft dieses M4-Modell nicht mehr neu; der angezeigte Preis ist der Einführungspreis. Der aktuelle Mac mini startet bei $899 (M6, 16GB). 16GB Unified Memory stoßen bei 14B+-Modellen an ihre Grenzen; kombinieren Sie ihn für anspruchsvolles Reasoning mit kostenloser Cloud-KI für $0.",
         "pt": "A Apple não vende mais este modelo M4 novo. O preço exibido é o de lançamento. O Mac mini atual custa a partir de $899 (M6, 16GB). Os 16GB de memória unificada chegam ao limite com modelos de 14B+. Para tarefas de raciocínio pesado, combine com IA grátis na nuvem por $0."
       }
@@ -62,7 +72,9 @@
         "ko": "맥미니 입문 베스트",
         "ja": "入門ベストバランス",
         "zh-tw": "最佳入門性價比",
+        "id": "Pilihan Paling Hemat untuk Pemula",
         "es": "Mejor equilibrio inicial",
+        "fr": "Meilleur rapport qualité-prix en entrée de gamme",
         "de": "Bestes Preis-Leistungs-Verhältnis im Einstieg",
         "pt": "Melhor custo-benefício de entrada"
       },
@@ -76,7 +88,9 @@
         "ko": "14B 추론·코딩 쾌적 (가용 ~16.8GB)",
         "ja": "14B推論・開発が快適（安全枠 ~16.8GB）",
         "zh-tw": "14B Q4_K_M 流暢執行（~16.8GB 可用）",
+        "id": "14B Q4_K_M lancar (~16.8GB bisa digunakan)",
         "es": "14B fluido para código y chat (~16.8GB útiles)",
+        "fr": "14B Q4_K_M fluide (~16.8GB utilisables)",
         "de": "14B Q4_K_M flüssig (~16.8GB nutzbar)",
         "pt": "14B Q4_K_M sem travamentos (~16.8GB disponíveis para uso)"
       },
@@ -85,7 +99,9 @@
         "ko": "≈ DeepSeek-R1 14B · 유료 입문 클라우드 체감 75~80%",
         "ja": "≈ OpenAI o3-mini軽量・有料クラウド体感78%",
         "zh-tw": "≈ OpenAI o3-mini Light（達付費雲端水準 ~78%）",
+        "id": "≈ OpenAI o3-mini Light (~78% dari kemampuan Cloud AI berbayar)",
         "es": "≈ OpenAI o3-mini ligero (~78% de nube pro)",
+        "fr": "≈ OpenAI o3-mini Light (~78% du niveau du Cloud AI payant)",
         "de": "≈ OpenAI o3-mini Light (~78% der kostenpflichtigen Cloud)",
         "pt": "≈ OpenAI o3-mini Light (~78% do desempenho da IA paga na nuvem)"
       },
@@ -94,7 +110,9 @@
         "ko": "14B급 추론·코딩 모델을 24시간 켜둬도 월 전기료 2~3천 원대인 가장 실속 있는 맥 입문기.",
         "ja": "14Bモデルを24時間動かしても電気代が数百円台の最も実用的なMac入門機。",
         "zh-tw": "執行 14B 推理與寫程式模型的甜蜜點入門機，電費極低（~$2/月）。",
+        "id": "Perangkat kelas pemula yang pas untuk model penalaran dan coding 14B dengan biaya listrik sangat rendah (~$2/bulan).",
         "es": "Punto dulce para modelos de 14B con factura eléctrica mínima incluso encendido 24/7.",
+        "fr": "Le meilleur compromis en entrée de gamme pour les modèles 14B de raisonnement et de programmation, avec une facture d’électricité minime (~$2/mois).",
         "de": "Ausgewogener Einstiegsrechner für 14B-Reasoning- und Coding-Modelle mit winziger Stromrechnung (~$2/Monat).",
         "pt": "Máquina de entrada ideal para modelos de raciocínio e programação de 14B, com gasto baixíssimo de energia (~$2/mês)."
       },
@@ -103,7 +121,9 @@
         "ko": "애플은 이 M4 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 지금 나오는 맥미니는 149만 9천 원(M6)부터입니다. 대역폭이 120 GB/s라 14B 모델 생성 속도는 읽기 편한 수준(~8 tok/s)이며, 이미지 생성은 느립니다.",
         "ja": "AppleはこのM4モデルの新品販売を終了しており、表示価格は発売時のものです。現行のMac miniは$899（M6）から。 帯域幅120 GB/sのため14Bは約8 tok/sと読書ペース。画像生成はNVIDIA GPUに劣ります。",
         "zh-tw": "Apple 已停售這款 M4 全新機型，所示價格為上市原價。現行 Mac mini 售價 $899 起（M6、16GB）。120 GB/s 頻寬讓 14B 模型速度維持在 ~8 tok/s 左右 — 足夠流暢閱讀，但不像 RTX 顯卡那樣瞬間生成。",
+        "id": "Apple sudah tidak menjual unit baru model M4 ini. Harga yang ditampilkan adalah harga saat peluncuran. Harga Mac mini saat ini mulai dari $899 (M6, 16GB). Dengan bandwidth 120 GB/s, kecepatan model 14B berkisar ~8 tok/s — cukup nyaman dibaca, tetapi tidak seketika seperti GPU RTX.",
         "es": "Apple ya no vende este modelo M4 nuevo; el precio mostrado es el de lanzamiento. El Mac mini actual parte de $899 (M6). Con 120 GB/s los modelos 14B rondan ~8 tok/s: cómodos para leer, pero menos rápidos que una RTX.",
+        "fr": "Apple ne vend plus ce modèle M4 neuf. Le prix affiché est celui du lancement. Le Mac mini actuel démarre à $899 (M6, 16GB). Avec 120 GB/s de bande passante, les modèles 14B tournent à ~8 tok/s. Vous pouvez lire au fil de la génération, sans l’instantanéité des GPU RTX.",
         "de": "Apple verkauft dieses M4-Modell nicht mehr neu; der angezeigte Preis ist der Einführungspreis. Der aktuelle Mac mini startet bei $899 (M6, 16GB). Die Bandbreite von 120 GB/s hält 14B-Geschwindigkeiten bei ~8 tok/s – gut lesbar, nicht sofort da wie bei RTX GPUs.",
         "pt": "A Apple não vende mais este modelo M4 novo. O preço exibido é o de lançamento. O Mac mini atual custa a partir de $899 (M6, 16GB). A largura de banda de 120 GB/s mantém a velocidade dos modelos de 14B em ~8 tok/s. Dá para acompanhar a leitura, mas as respostas não são instantâneas como nas GPUs RTX."
       }
@@ -115,7 +135,9 @@
         "ko": "32B·70B 가성비 스위트스팟",
         "ja": "32B・70B静音スイートスポット",
         "zh-tw": "靜音 32B/70B 甜蜜點",
+        "id": "Pilihan Senyap yang Pas untuk 32B/70B",
         "es": "Punto dulce 32B/70B",
+        "fr": "Le bon compromis pour du 32B/70B en silence",
         "de": "Leiser 32B/70B-Sweet-Spot",
         "pt": "Equilíbrio ideal entre silêncio e desempenho em 32B/70B"
       },
@@ -129,7 +151,9 @@
         "ko": "32B 풀컨텍스트 + 70B MLX 진입 (가용 ~44.8GB)",
         "ja": "32B長文快適＋70B MLX対応（安全枠 ~44.8GB）",
         "zh-tw": "32B 長上下文 + 70B MLX（~44.8GB 可用）",
+        "id": "32B dengan konteks panjang + 70B MLX (~44.8GB bisa digunakan)",
         "es": "32B contexto largo + entrada 70B MLX (~44.8GB útiles)",
+        "fr": "32B à contexte long + 70B MLX (~44.8GB utilisables)",
         "de": "32B Long Context + 70B MLX (~44.8GB nutzbar)",
         "pt": "32B com contexto longo + 70B via MLX (~44.8GB disponíveis para uso)"
       },
@@ -138,7 +162,9 @@
         "ko": "≈ Claude Sonnet · GPT-4o 체감 85~90% (문서·단일 코딩)",
         "ja": "≈ Claude Sonnet / GPT-4o体感87%",
         "zh-tw": "≈ Claude Sonnet / GPT-4o（單檔任務達 ~87%）",
+        "id": "≈ Claude Sonnet / GPT-4o (~87% untuk tugas dengan satu file)",
         "es": "≈ Claude Sonnet / GPT-4o (~87% en tareas diarias)",
+        "fr": "≈ Claude Sonnet / GPT-4o (~87% pour les tâches sur un seul fichier)",
         "de": "≈ Claude Sonnet / GPT-4o (~87% bei Einzeldatei-Aufgaben)",
         "pt": "≈ Claude Sonnet / GPT-4o (~87% em tarefas com um único arquivo)"
       },
@@ -147,7 +173,9 @@
         "ko": "32B 코딩 에이전트·사내 문서 RAG를 소음과 전기료 부담 없이 24시간 돌릴 개발자·1인 기업.",
         "ja": "32Bコーディングエージェントや社内RAGを省電力・静音で常時稼働させたい開発者。",
         "zh-tw": "適合需要掌上型 24/7 居家 AI 伺服器，用來跑 32B 程式設計代理與私密 RAG 的開發者與創作者。",
+        "id": "Developer dan kreator yang menginginkan server AI rumahan 24/7 seukuran telapak tangan untuk agen coding 32B dan RAG privat.",
         "es": "Desarrolladores que buscan un servidor doméstico silencioso 24/7 para agentes 32B y RAG privado.",
+        "fr": "Développeurs et créateurs qui veulent un serveur IA domestique 24/7 tenant dans la paume de la main pour des agents de programmation 32B et du RAG privé.",
         "de": "Entwickler & Kreative, die einen handtellergroßen 24/7-Heim-KI-Server für 32B-Coding-Agenten und privates RAG suchen.",
         "pt": "Desenvolvedores e criadores que querem um servidor doméstico de IA que caiba na palma da mão e funcione 24/7 com agentes de programação de 32B e RAG privado."
       },
@@ -156,7 +184,9 @@
         "ko": "애플은 이 M4 Pro 모델을 더는 새 제품으로 팔지 않습니다. 표시된 값은 출시 당시 가격이며, 후속 제품은 맥미니 M5 Pro(최대 64GB)입니다. 레딧 실사용 평에서도 273 GB/s 한계로 70B는 느리다는 지적이 많으며, 14B~32B·MoE 모델에서 가장 빛납니다.",
         "ja": "AppleはこのM4 Proモデルの新品販売を終了しており、表示価格は発売時のものです。後継はMac mini M5 Pro（最大64GB）。 Redditでも273 GB/sでは70Bが遅めとの指摘が多く、14B〜32BやMoEモデル運用で最も輝きます。",
         "zh-tw": "Apple 已停售這款 M4 Pro 全新機型，所示價格為上市原價，後繼機型為 Mac mini M5 Pro（最高 64GB）。Reddit r/LocalLLaMA 指出 273 GB/s 執行 70B 會覺得偏慢，在 14B–32B 與 MoE 模型上表現最亮眼。",
+        "id": "Apple sudah tidak menjual unit baru model M4 Pro ini. Harga yang ditampilkan adalah harga saat peluncuran. Penerusnya adalah Mac mini M5 Pro (hingga 64GB). Menurut komunitas Reddit r/LocalLLaMA, bandwidth 273 GB/s membuat model 70B terasa lambat. Performa terbaiknya ada pada model 14B–32B dan MoE.",
         "es": "Apple ya no vende este modelo M4 Pro nuevo; el precio mostrado es el de lanzamiento. Su sucesor es el Mac mini M5 Pro (hasta 64GB). En Reddit advierten que 273 GB/s se queda lento en 70B; brilla sobre todo en modelos 14B–32B y MoE.",
+        "fr": "Apple ne vend plus ce modèle M4 Pro neuf. Le prix affiché est celui du lancement. Son successeur est le Mac mini M5 Pro (jusqu’à 64GB). Sur Reddit, la communauté r/LocalLLaMA souligne qu’à 273 GB/s, les modèles 70B manquent de réactivité. Cette machine excelle surtout avec les modèles 14B–32B et MoE.",
         "de": "Apple verkauft dieses M4 Pro-Modell nicht mehr neu; der angezeigte Preis ist der Einführungspreis. Nachfolger ist der Mac mini M5 Pro (bis zu 64GB). Auf Reddit r/LocalLLaMA wird angemerkt, dass 70B bei 273 GB/s träge wirken; seine größte Stärke liegt bei 14B–32B- und MoE-Modellen.",
         "pt": "A Apple não vende mais este modelo M4 Pro novo. O preço exibido é o de lançamento. O sucessor é o Mac mini M5 Pro (até 64GB). Segundo a comunidade r/LocalLLaMA do Reddit, os 273 GB/s deixam os modelos de 70B um pouco lentos. O melhor desempenho aparece nos modelos de 14B–32B e MoE."
       }
@@ -168,7 +198,9 @@
         "ko": "휴대용 64GB 최강 맥북",
         "ja": "持ち運べる64GB最強ノート",
         "zh-tw": "隨身 64GB 效能主力",
+        "id": "Perangkat Portabel 64GB Berperforma Tinggi",
         "es": "Portátil 64GB de élite",
+        "fr": "Un concentré de puissance portable avec 64GB",
         "de": "Mobiles 64GB-Kraftpaket",
         "pt": "Potência portátil com 64GB"
       },
@@ -182,7 +214,9 @@
         "ko": "32B 고속(546 GB/s) + 70B MLX (가용 ~44.8GB)",
         "ja": "32B高速（546 GB/s）＋70B MLX（安全枠 ~44.8GB）",
         "zh-tw": "32B 高速（546 GB/s）+ 70B MLX（~44.8GB 可用）",
+        "id": "32B cepat (546 GB/s) + 70B MLX (~44.8GB bisa digunakan)",
         "es": "32B veloz (546 GB/s) + 70B MLX (~44.8GB útiles)",
+        "fr": "32B rapide (546 GB/s) + 70B MLX (~44.8GB utilisables)",
         "de": "32B schnell (546 GB/s) + 70B MLX (~44.8GB nutzbar)",
         "pt": "32B rápido (546 GB/s) + 70B via MLX (~44.8GB disponíveis para uso)"
       },
@@ -191,7 +225,9 @@
         "ko": "≈ 비행기·카페에서도 돌아가는 32B~70B AI 워크스테이션",
         "ja": "≈ 移動先でも動く32B〜70BオフラインAI環境",
         "zh-tw": "≈ 隨身版 Claude Sonnet（離線寫程式達 ~88%）",
+        "id": "≈ Claude Sonnet versi portabel (~88% untuk coding offline)",
         "es": "≈ Estación IA portátil 32B–70B sin conexión",
+        "fr": "≈ Claude Sonnet en version portable (~88% en programmation hors ligne)",
         "de": "≈ Mobiles Claude Sonnet (~88% Offline-Coding)",
         "pt": "≈ Claude Sonnet portátil (~88% em programação offline)"
       },
@@ -200,7 +236,9 @@
         "ko": "외근·출장이 잦은 개발자·영상 편집자 등 노트북 1대로 업무와 고속 로컬 AI를 모두 해결할 분.",
         "ja": "出張先やカフェでも546 GB/sの高速ローカルAIと開発作業を1台で完結させたいプロ向け。",
         "zh-tw": "適合需要隨時隨地靠電池供電、享有 546 GB/s 高速運算且不擔心雲端資料外洩的工程師與商務旅人。",
+        "id": "Engineer dan pengguna yang sering bepergian yang membutuhkan kecepatan 546 GB/s dengan daya baterai di mana saja tanpa kebocoran data ke cloud.",
         "es": "Profesionales en movimiento que necesitan 546 GB/s y privacidad total en un portátil.",
+        "fr": "Ingénieurs et voyageurs qui ont besoin de 546 GB/s sur batterie, où qu’ils soient, sans fuite de données dans le cloud.",
         "de": "Entwickler & Vielreisende, die überall im Akkubetrieb 546 GB/s Tempo ohne Cloud-Datenlecks brauchen.",
         "pt": "Engenheiros e viajantes que precisam de 546 GB/s em qualquer lugar, mesmo na bateria, sem vazamento de dados na nuvem."
       },
@@ -209,7 +247,9 @@
         "ko": "애플은 M4 Max 맥북 프로를 더는 새 제품으로 팔지 않으며(현재 모델은 M5 Max), 표시된 값은 출시 당시 가격입니다. 휴대성에 웃돈이 붙으므로 책상에 두고 쓸 거라면 맥 스튜디오와 비교해 보세요.",
         "ja": "AppleはM4 Max搭載MacBook Proの新品販売を終了しており（現行はM5 Max）、表示価格は発売時のものです。携帯性の分だけ割高なので、据え置きならMac Studioと比較を。",
         "zh-tw": "Apple 已停售全新 M4 Max MacBook Pro（目前現行機型為 M5 Max）；顯示價格為當時的上市定價。筆電本身也包含攜帶性的溢價，如果機器只會固定放在桌上使用，建議一併比較 Mac Studio。",
+        "id": "Apple sudah tidak menjual MacBook Pro M4 Max dalam kondisi baru (model saat ini adalah M5 Max). Harga yang ditampilkan adalah harga saat peluncuran. Harganya juga lebih mahal karena mudah dibawa, jadi bandingkan dengan Mac Studio jika perangkat akan selalu digunakan di meja kerja.",
         "es": "Apple ya no vende nuevo el MacBook Pro M4 Max (el actual es M5 Max); el precio mostrado es el de lanzamiento. Pagas de más por la portabilidad: si va a quedarse en el escritorio, compáralo con un Mac Studio.",
+        "fr": "Apple ne vend plus le MacBook Pro M4 Max neuf (le modèle actuel est le M5 Max). Le prix affiché est celui du lancement. La portabilité a aussi un surcoût. Si la machine doit rester sur un bureau, comparez-la au Mac Studio.",
         "de": "Apple verkauft das M4 Max MacBook Pro nicht mehr neu (das aktuelle Modell ist das M5 Max); der angezeigte Preis ist der Einführungspreis. Zudem zahlen Sie einen Aufpreis für die Mobilität – vergleichen Sie daher auch einen Mac Studio, wenn das Gerät fest auf dem Schreibtisch bleibt.",
         "pt": "A Apple não vende mais o MacBook Pro com M4 Max novo (o modelo atual é o M5 Max). O preço exibido é o de lançamento. Você também paga mais pela portabilidade, então compare com um Mac Studio se o computador for ficar na mesa."
       }
@@ -221,7 +261,9 @@
         "ko": "단일 70B+ 챗봇·코딩 끝판왕",
         "ja": "70B+単一ユーザー最強機",
         "zh-tw": "70B+ 單人使用王者",
+        "id": "Terbaik untuk 70B+ bagi Pengguna Tunggal",
         "es": "Rey 70B+ para usuario único",
+        "fr": "Le champion du 70B+ en solo",
         "de": "70B+-Einzelplatz-König",
         "pt": "Líder em 70B+ para um único usuário"
       },
@@ -235,7 +277,9 @@
         "ko": "70B~120B 고속 추론 (614 GB/s · 가용 ~89.6GB)",
         "ja": "70B〜120B高速推論（614 GB/s・安全枠 ~89.6GB）",
         "zh-tw": "70B–120B 高速執行（614 GB/s · ~89.6GB 可用）",
+        "id": "70B–120B Cepat (614 GB/s · ~89.6GB bisa digunakan)",
         "es": "70B–120B veloz (614 GB/s · ~89.6GB útiles)",
+        "fr": "70B–120B rapide (614 GB/s · ~89.6GB utilisables)",
         "de": "70B–120B schnell (614 GB/s · ~89.6GB nutzbar)",
         "pt": "70B–120B rápido (614 GB/s · ~89.6GB disponíveis para uso)"
       },
@@ -244,7 +288,9 @@
         "ko": "≈ 프론티어 클라우드 체감 90%+ · 무제한 사내 서버",
         "ja": "≈ フロンティア級体感92%・完全オフライン",
         "zh-tw": "≈ 前沿雲端（~92% 離線無上限）",
+        "id": "≈ Cloud AI Tercanggih (~92% Offline & Tanpa Batas)",
         "es": "≈ Nivel frontera ~92% offline sin límites",
+        "fr": "≈ Cloud AI de pointe (~92% hors ligne et sans quota)",
         "de": "≈ Frontier-Cloud (~92% offline & ohne Limits)",
         "pt": "≈ IA de ponta na nuvem (~92% offline e sem limites de uso)"
       },
@@ -253,7 +299,9 @@
         "ko": "CUDA 파인튜닝 없이 70B+ 초거대 모델 챗봇·코딩 속도와 가성비를 최우선으로 두는 개인·소규모 팀.",
         "ja": "CUDA学習が不要で、70B+モデルの応答速度とコスパを最優先する個人・小規模チームに最適。",
         "zh-tw": "想要以比 DGX Spark 更低的市售價格，入手最快速、安靜的桌機，用來執行 70B+ 對話、寫程式與多模型 Apple MLX 的使用者。",
+        "id": "Pengguna yang menginginkan desktop senyap tercepat untuk chat 70B+, coding, dan menjalankan beberapa model sekaligus dengan Apple MLX, dengan harga pasaran lebih rendah dari DGX Spark.",
         "es": "Quienes priorizan máxima velocidad de tokens en 70B+ y silencio frente al sobreprecio de DGX Spark.",
+        "fr": "Utilisateurs qui recherchent l’ordinateur de bureau silencieux le plus rapide pour le chat et la programmation avec des modèles 70B+ et l’exécution de plusieurs modèles via Apple MLX, à un prix de marché inférieur à celui du DGX Spark.",
         "de": "Nutzer, die den schnellsten leisen Desktop für 70B+-Chat, Coding und Multi-Modell-Apple MLX zu einem niedrigeren Straßenpreis als bei der DGX Spark suchen.",
         "pt": "Quem quer o desktop silencioso mais rápido para conversar e programar com modelos de 70B+ e rodar vários modelos via Apple MLX, por um preço de mercado menor que o do DGX Spark."
       },
@@ -262,7 +310,9 @@
         "ko": "가격은 메모리 128GB·저장공간 512GB 기준이며, 원화는 애플의 국내 가격 비율로 계산한 추정치입니다. 네이티브 NVIDIA CUDA·Unsloth 파인튜닝이 불가하며, 이미지·영상 생성 속도는 RTX 5090보다 느립니다.",
         "ja": "価格はメモリ128GB・SSD 512GB構成の場合です。 ネイティブCUDA非対応のため、大規模ファインチューニングや動画生成はNVIDIA機に譲ります。",
         "zh-tw": "此價格為 128GB 記憶體搭配基本款 512GB SSD 的配置。不支援原生 NVIDIA CUDA 或 TensorRT-LLM；在重度擴散生圖／影片生成上慢於 RTX 5090。",
+        "id": "Harga untuk konfigurasi memori 128GB dengan SSD standar 512GB. Tanpa dukungan bawaan NVIDIA CUDA atau TensorRT-LLM. Lebih lambat dari RTX 5090 untuk tugas berat seperti pembuatan gambar dengan model difusi dan pembuatan video.",
         "es": "Precio con 128GB de memoria y SSD básico de 512GB. Sin CUDA nativo ni TensorRT-LLM; más lento que una RTX 5090 en generación intensiva de vídeo.",
+        "fr": "Le prix correspond à la configuration avec 128GB de mémoire et le SSD de base de 512GB. Pas de prise en charge native de NVIDIA CUDA ni de TensorRT-LLM. Moins rapide que la RTX 5090 pour les tâches lourdes de diffusion et de génération vidéo.",
         "de": "Der Preis gilt für 128GB Arbeitsspeicher mit der Basis-SSD mit 512GB. Kein natives NVIDIA CUDA oder TensorRT-LLM; langsamer als die RTX 5090 bei rechenintensiver Diffusions- und Videogenerierung.",
         "pt": "O preço é da configuração com 128GB de memória e o SSD básico de 512GB. Sem suporte nativo a NVIDIA CUDA ou TensorRT-LLM. É mais lento que a RTX 5090 em tarefas pesadas de geração por difusão e de vídeo."
       }
@@ -274,7 +324,9 @@
         "ko": "CUDA · 파인튜닝 · FP4 200B 전용",
         "ja": "CUDA・学習・FP4 200B専用",
         "zh-tw": "CUDA · FP4 200B · 模型微調",
+        "id": "CUDA · FP4 200B · Fine-Tuning",
         "es": "CUDA · FP4 200B · Fine-Tuning",
+        "fr": "CUDA · FP4 200B · Fine-tuning",
         "de": "CUDA · FP4 200B · Fine-Tuning",
         "pt": "CUDA · FP4 200B · Ajuste fino"
       },
@@ -288,7 +340,9 @@
         "ko": "70B 로컬 파인튜닝 · FP4 최대 200B 추론 (128GB 통합)",
         "ja": "70B学習・FP4最大200B推論（128GBユニファイド）",
         "zh-tw": "70B 微調 / 最高 200B FP4（~89.6GB 安全可用）",
+        "id": "Fine-Tuning 70B / hingga 200B FP4 (~89.6GB aman digunakan)",
         "es": "Fine-tuning 70B / inferencia FP4 hasta 200B (128GB)",
+        "fr": "Fine-tuning 70B / jusqu’à 200B FP4 (~89.6GB avec une marge de sécurité)",
         "de": "70B Fine-Tuning / bis zu 200B FP4 (~89.6GB sicher nutzbar)",
         "pt": "Ajuste fino em 70B / até 200B FP4 (~89.6GB para uso seguro)"
       },
@@ -297,7 +351,9 @@
         "ko": "≈ 전용 NVIDIA CUDA AI 연구실 · NeMo/TensorRT 개발기",
         "ja": "≈ 専用NVIDIA CUDA AI研究環境・2台256GB連携",
         "zh-tw": "≈ 私有 CUDA AI 研究主機 + 2 節點叢集",
+        "id": "≈ Komputer Riset AI Privat Berbasis CUDA + Klaster 2 Node",
         "es": "≈ Laboratorio NVIDIA CUDA dedicado + clúster 2 nodos",
+        "fr": "≈ Station privée de recherche en IA sous CUDA + cluster de 2 nœuds",
         "de": "≈ Private CUDA-KI-Forschungsbox + 2-Node-Cluster",
         "pt": "≈ Máquina privada de pesquisa em IA com CUDA + cluster de 2 nós"
       },
@@ -306,7 +362,9 @@
         "ko": "네이티브 CUDA·Unsloth/NeMo 파인튜닝·TensorRT-LLM FP4 프로토타이핑·2대 직결(256GB)이 필요한 AI 개발자·기업.",
         "ja": "CUDA開発・70Bファインチューニング・TensorRT-LLM検証・2台接続（256GB）が必要な企業・研究者向け。",
         "zh-tw": "需要原生 CUDA、70B LoRA 微調、TensorRT-LLM NVFP4，以及 2 台串聯 256GB ConnectX-7 叢集的 AI 工程師、新創團隊與實驗室。",
+        "id": "Engineer AI, startup, dan lab yang membutuhkan dukungan bawaan CUDA, fine-tuning LoRA 70B, TensorRT-LLM NVFP4, dan klaster 2 unit dengan total memori 256GB melalui ConnectX-7.",
         "es": "Ingenieros y laboratorios que requieren CUDA nativo, fine-tuning 70B, NVFP4 y clúster ConnectX-7.",
+        "fr": "Ingénieurs IA, start-up et laboratoires qui ont besoin de CUDA en natif, du fine-tuning LoRA sur des modèles 70B, de TensorRT-LLM NVFP4 et d’un cluster ConnectX-7 de 2 machines totalisant 256GB.",
         "de": "KI-Entwickler, Startups & Labore, die natives CUDA, 70B-LoRA-Fine-Tuning, TensorRT-LLM NVFP4 und ConnectX-7-Clustering mit 2 Geräten (256GB) benötigen.",
         "pt": "Engenheiros de IA, startups e laboratórios que precisam de CUDA nativo, ajuste fino com LoRA em modelos de 70B, TensorRT-LLM NVFP4 e um cluster de 2 unidades com 256GB via ConnectX-7."
       },
@@ -315,7 +373,9 @@
         "ko": "2026년 10월 메모리 값 상승으로 128GB 모델이 약 $6,950(국내 950만 원 이상)로 올랐고, 273 GB/s 대역폭 한계로 단순 챗봇 가성비는 맥 스튜디오·클라우드에 크게 밀립니다.",
         "ja": "2026年10月に128GBモデルが約$6,950へ値上がりし、帯域幅は273 GB/s。単純な個人チャット目的ならクラウド課金やMac Studioが遥かに高コスパです。",
         "zh-tw": "128GB 機型售價於 2026 年 10 月漲至約 $6,950（韓國 ~₩9.5M+），而 273 GB/s 頻寬在單人對話下仍落後 Mac Studio；相較 $20/月 雲端方案，投報率不佳。",
+        "id": "Harga model 128GB naik menjadi sekitar $6,950 pada Oktober 2026 (~₩9.5M+ di Korea). Dengan bandwidth 273 GB/s, performa chat untuk satu pengguna masih di bawah Mac Studio. Nilai investasinya rendah dibandingkan Cloud AI $20/bulan.",
         "es": "El modelo de 128GB subió a unos $6,950 en octubre de 2026 y ancho de banda de 273 GB/s: mal retorno si solo reemplazas planes de $20/mes.",
+        "fr": "Le prix du modèle 128GB est passé à environ $6,950 en octobre 2026 (~₩9.5M+ en Corée). Avec 273 GB/s de bande passante, il reste derrière le Mac Studio pour le chat en solo. Faible retour sur investissement face au cloud à $20/mois.",
         "de": "Der Preis des 128GB-Modells stieg im Oktober 2026 auf etwa $6,950 (~₩9.5M+ in Korea), während die Bandbreite von 273 GB/s im Einzelplatz-Chat hinter dem Mac Studio zurückbleibt; schlechter ROI im Vergleich zur Cloud für $20/Monat.",
         "pt": "O preço do modelo de 128GB subiu para cerca de $6,950 em outubro de 2026 (~₩9.5M+ na Coreia). Com largura de banda de 273 GB/s, fica atrás do Mac Studio no chat para um único usuário. O retorno sobre o investimento é baixo em comparação com a IA na nuvem de $20/mês."
       }
@@ -327,7 +387,9 @@
         "ko": "가성비 윈도우 CUDA 입문 PC",
         "ja": "格安CUDA入門PC構成",
         "zh-tw": "平價 CUDA PC 自組機",
+        "id": "Rakitan PC CUDA Hemat",
         "es": "PC CUDA económica",
+        "fr": "Configuration PC CUDA à petit prix",
         "de": "Günstiger CUDA-PC-Build",
         "pt": "Configuração econômica de PC com CUDA"
       },
@@ -341,7 +403,9 @@
         "ko": "7B~14B 고속 CUDA + SDXL 이미지 (가용 ~11GB)",
         "ja": "7B〜14B高速CUDA＋SDXL画像生成（安全枠 ~11GB）",
         "zh-tw": "7B–14B 高速 CUDA + SDXL（~11GB 可用 VRAM）",
+        "id": "CUDA Cepat untuk 7B–14B + SDXL (~11GB VRAM bisa digunakan)",
         "es": "7B–14B CUDA veloz + imágenes SDXL (~11GB VRAM útil)",
+        "fr": "7B–14B rapide sous CUDA + SDXL (~11GB de VRAM utilisables)",
         "de": "7B–14B schnelles CUDA + SDXL (~11GB nutzbares VRAM)",
         "pt": "7B–14B rápido com CUDA + SDXL (~11GB de VRAM disponíveis para uso)"
       },
@@ -350,7 +414,9 @@
         "ko": "≈ 빠른 8B~14B 챗봇 + 무제한 SDXL 이미지 생성",
         "ja": "≈ 高速8B〜14Bチャット＋無制限SDXL画像生成",
         "zh-tw": "≈ 高速 14B 本機對話 + 無限張 SDXL 生圖",
+        "id": "≈ Chat Lokal 14B Cepat + Gambar SDXL Tanpa Batas",
         "es": "≈ Chat local rápido 8B–14B + imágenes SDXL ilimitadas",
+        "fr": "≈ Chat local 14B rapide + images SDXL illimitées",
         "de": "≈ Schneller lokaler 14B-Chat + unbegrenzte SDXL-Bilder",
         "pt": "≈ Chat local rápido com 14B + imagens ilimitadas com SDXL"
       },
@@ -359,7 +425,9 @@
         "ko": "게임·이미지 생성(SDXL/ComfyUI)과 8B~14B 고속 로컬 챗봇을 100만 원대 조립 PC로 입문할 분.",
         "ja": "ゲームとComfyUI画像生成・8B〜14B高速チャットを低予算Windows PCで両立したい方。",
         "zh-tw": "預算有限、想要平價 CUDA 速度（360 GB/s）、兼顧遊戲與本機 Stable Diffusion／FLUX 草圖生成的 Windows 使用者。",
+        "id": "Pengguna Windows dengan anggaran terbatas yang menginginkan performa CUDA cepat (360 GB/s) dengan harga terjangkau, bermain game, dan membuat draf gambar Stable Diffusion/FLUX secara lokal.",
         "es": "Usuarios de Windows que combinan gaming, Stable Diffusion y LLMs de 8B–14B con presupuesto ajustado.",
+        "fr": "Utilisateurs de Windows à petit budget qui veulent profiter des performances de CUDA (360 GB/s), jouer et générer des ébauches en local avec Stable Diffusion/FLUX.",
         "de": "Windows-Nutzer, die günstiges CUDA-Tempo (360 GB/s), Gaming und lokale Stable Diffusion/FLUX-Entwürfe mit kleinem Budget möchten.",
         "pt": "Usuários do Windows com orçamento limitado que querem a velocidade do CUDA (360 GB/s) por um preço baixo, jogar e gerar prévias localmente com Stable Diffusion/FLUX."
       },
@@ -368,7 +436,9 @@
         "ko": "맥미니 대비 소비전력이 약 8배 높고 팬 소음이 있으며, 32B 이상 대형 모델은 VRAM이 부족합니다.",
         "ja": "Mac miniより消費電力が約8倍高く、32B級大型モデルはVRAM不足で載りません。",
         "zh-tw": "整台桌機耗電量為 Mac mini M4 的 ~8 倍；12GB VRAM 無法完整容納 32B 模型。",
+        "id": "Konsumsi listrik seluruh desktop ~8x lipat Mac mini M4. VRAM 12GB tidak cukup untuk memuat model 32B sepenuhnya.",
         "es": "Consume ~8x más electricidad que un Mac mini M4 y 12GB de VRAM no bastan para modelos de 32B.",
+        "fr": "Le PC de bureau complet consomme ~8x plus d’électricité que le Mac mini M4. Les 12GB de VRAM ne suffisent pas pour charger correctement les modèles 32B.",
         "de": "Ein vollwertiger Desktop verbraucht ~8x so viel Strom wie der Mac mini M4; in 12GB VRAM passen 32B-Modelle nicht sauber hinein.",
         "pt": "O desktop completo consome ~8x a energia do Mac mini M4. Os 12GB de VRAM não acomodam modelos de 32B sem comprometer o desempenho."
       }
@@ -380,7 +450,9 @@
         "ko": "초고속 32GB CUDA·이미지·영상 끝판왕",
         "ja": "爆速32GB CUDA・画像動画最強",
         "zh-tw": "旗艦速度與圖片／影片生成",
+        "id": "Kecepatan Kelas Atas & Pembuatan Gambar/Video",
         "es": "Tope de gama CUDA 32GB",
+        "fr": "Vitesse de pointe et génération d’images et de vidéos",
         "de": "Flaggschiff-Tempo & Bild/Video",
         "pt": "Velocidade de ponta e geração de imagens e vídeos"
       },
@@ -394,7 +466,9 @@
         "ko": "32B 초고속(1792 GB/s) + FLUX·영상 생성 (가용 ~31GB)",
         "ja": "32B爆速（1792 GB/s）＋FLUX・動画生成（安全枠 ~31GB）",
         "zh-tw": "32B 極速（1792 GB/s）+ FLUX Dev / 影片生成（~31GB）",
+        "id": "32B Supercepat (1792 GB/s) + FLUX Dev / Video (~31GB)",
         "es": "32B ultrarrápido (1792 GB/s) + FLUX/Vídeo (~31GB)",
+        "fr": "32B ultrarapide (1792 GB/s) + FLUX Dev / vidéo (~31GB)",
         "de": "32B rasend schnell (1792 GB/s) + FLUX Dev / Video (~31GB)",
         "pt": "32B ultrarrápido (1792 GB/s) + FLUX Dev / vídeo (~31GB)"
       },
@@ -403,7 +477,9 @@
         "ko": "≈ 무제한 FLUX 고화질 + AI 영상 + 초고속 32B 코딩",
         "ja": "≈ 無制限FLUX高画質＋動画生成＋爆速32Bコーディング",
         "zh-tw": "≈ Midjourney Pro + Runway 草稿生成 + 超高速 32B",
+        "id": "≈ Midjourney Pro + Runway Draft + 32B Supercepat",
         "es": "≈ Midjourney ilimitado + Vídeo IA + 32B ultrarrápido",
+        "fr": "≈ Midjourney Pro + Runway Draft + 32B ultrarapide",
         "de": "≈ Midjourney Pro + Runway Draft + ultraschnelles 32B",
         "pt": "≈ Midjourney Pro + Runway Draft + 32B ultrarrápido"
       },
@@ -412,7 +488,9 @@
         "ko": "FLUX 고화질 이미지·AI 영상(Wan/LTX) 대량 생성과 100 tok/s급 체감 속도가 필요한 크리에이터·개발자.",
         "ja": "FLUX画像やAI動画を大量生成し、32Bモデルを爆速で回したいクリエイター・開発者向け。",
         "zh-tw": "需要大量生成數百張 FLUX／ComfyUI 圖片、製作本機 AI 短片，以及即時 32B 回應的創作者。",
+        "id": "Kreator yang membuat ratusan gambar dengan FLUX/ComfyUI, menghasilkan klip video AI secara lokal, dan membutuhkan respons instan dari model 32B.",
         "es": "Creadores que generan cientos de imágenes FLUX, clips de vídeo IA y requieren velocidad instantánea.",
+        "fr": "Créateurs qui génèrent des centaines d’images avec FLUX/ComfyUI, des clips vidéo par IA en local et des réponses instantanées avec des modèles 32B.",
         "de": "Kreative, die Hunderte FLUX/ComfyUI-Bilder, lokale KI-Videoclips und sofortige 32B-Antworten erzeugen.",
         "pt": "Criadores que geram centenas de imagens com FLUX/ComfyUI, clipes de vídeo com IA local e respostas instantâneas com modelos de 32B."
       },
@@ -421,7 +499,9 @@
         "ko": "풀로드 약 580W의 높은 전력·발열이 단점이며, 단일 카드로는 70B 대형 LLM을 통째로 올리기 어렵습니다.",
         "ja": "約580Wの高消費電力と発熱が課題。単体では70BモデルをVRAM内に収められません。",
         "zh-tw": "整機功耗高達 580W 且發熱量高；若無多顯卡配置，32GB VRAM 會將稠密模型限制在 70B 以下。",
+        "id": "Konsumsi daya sistem tinggi (580W) dan menghasilkan banyak panas. Tanpa konfigurasi multi-GPU, VRAM 32GB membatasi ukuran model dense hingga di bawah 70B.",
         "es": "Alto consumo (580W) y calor; con 32GB de VRAM una sola tarjeta no carga modelos densos de 70B.",
+        "fr": "Consommation élevée de 580W pour l’ensemble du système et fort dégagement de chaleur. Sans configuration multi-GPU, les 32GB de VRAM limitent les modèles denses à moins de 70B.",
         "de": "Hohe Systemleistungsaufnahme von 580W und viel Abwärme; 32GB VRAM begrenzen Dense-Modelle ohne Multi-GPU unterhalb von 70B.",
         "pt": "O sistema consome muita energia (580W) e gera muito calor. Sem várias GPUs, os 32GB de VRAM limitam os modelos densos a menos de 70B."
       }
@@ -436,7 +516,9 @@
         "ko": "맥미니 · 맥북 16GB (입문형)",
         "ja": "Mac mini / MacBook 16GB（入門）",
         "zh-tw": "Mac mini / MacBook 16GB（入門級）",
+        "id": "Mac mini / MacBook 16GB (Kelas Pemula)",
         "es": "Mac mini / MacBook 16GB (Inicial)",
+        "fr": "Mac mini / MacBook 16GB (entrée de gamme)",
         "de": "Mac mini / MacBook 16GB (Einstiegsklasse)",
         "pt": "Mac mini / MacBook 16GB (entrada)"
       },
@@ -445,7 +527,9 @@
         "ko": "7B~9B 모델 · 가성비 첫 입문",
         "ja": "7B〜9Bモデル・静音入門",
         "zh-tw": "7B–9B 模型 · 靜音入門",
+        "id": "Model 7B–9B · Perangkat Senyap untuk Pemula",
         "es": "Modelos 7B–9B · Inicio silencioso",
+        "fr": "Modèles 7B–9B · Premiers pas en silence",
         "de": "7B–9B-Modelle · Leiser Starter",
         "pt": "Modelos de 7B–9B · Opção silenciosa para começar"
       },
@@ -461,7 +545,9 @@
         "ko": "유료 클라우드 대비 체감 65~70% (ChatGPT-4o mini · 무료 AI 수준)",
         "ja": "有料クラウド比 体感65〜70%（4o mini・無料枠レベル）",
         "zh-tw": "付費雲端的 ~65–70%（≈ ChatGPT-4o mini / Gemini 免費版）",
+        "id": "~65–70% Performa Cloud AI Berbayar (≈ ChatGPT-4o mini / Gemini Gratis)",
         "es": "~65–70% frente a nube de pago (≈ ChatGPT-4o mini)",
+        "fr": "~65–70% du niveau du Cloud AI payant (≈ ChatGPT-4o mini / Gemini gratuit)",
         "de": "~65–70% der kostenpflichtigen Cloud (≈ ChatGPT-4o mini / kostenloses Gemini)",
         "pt": "~65–70% do desempenho da IA paga na nuvem (≈ ChatGPT-4o mini / Gemini grátis)"
       },
@@ -470,7 +556,9 @@
         "ko": "레딧 r/LocalLLaMA 실사용 종합: 개인 문서 요약, 회의록 받아쓰기(Whisper), 간단한 번역은 무소음·0원으로 만족도가 높지만, 복잡한 코딩이나 긴 문맥 추론은 바로 한계에 부딪힙니다.",
         "ja": "Reddit実使用まとめ：PDF要約やWhisper文字起こしは静音・省電力で高評価ですが、複雑な開発作業は力不足です。",
         "zh-tw": "r/LocalLLaMA 社群共識：非常適合離線 PDF 摘要、會議逐字稿（Whisper）與私密筆記，電費幾乎為零；但不足以應付複雜的多檔案程式開發。",
+        "id": "Kesimpulan komunitas r/LocalLLaMA: Sangat cocok untuk merangkum PDF secara offline, membuat transkrip rapat (Whisper), dan menyimpan catatan privat dengan konsumsi listrik nyaris nol. Belum memadai untuk coding kompleks yang melibatkan banyak file.",
         "es": "Consenso en Reddit: ideal para resúmenes privados y Whisper con gasto eléctrico mínimo, pero insuficiente para programación compleja.",
+        "fr": "Avis général sur r/LocalLLaMA : excellent pour résumer des PDF hors ligne, transcrire des réunions (Whisper) et prendre des notes privées, avec une consommation électrique quasi nulle. Insuffisant pour les tâches de programmation complexes sur plusieurs fichiers.",
         "de": "Konsens auf r/LocalLLaMA: Ideal für Offline-PDF-Zusammenfassungen, Meeting-Transkription (Whisper) und private Notizen bei minimalem Stromverbrauch. Nicht ausreichend für komplexes Multi-File-Coding.",
         "pt": "Consenso no r/LocalLLaMA: ótimo para resumir PDFs offline, transcrever reuniões (Whisper) e fazer anotações privadas com gasto de energia quase zero. Não dá conta de tarefas complexas de programação com vários arquivos."
       },
@@ -479,7 +567,9 @@
         "ko": "무소음·월 전기료 2천 원대, 오프라인 개인정보 완벽 보호, 평소 메인 PC로도 훌륭함.",
         "ja": "静音・電気代数百円・完全オフライン保護・普段使いのMacとして優秀。",
         "zh-tw": "運作極度安靜、電費 ~$2/月、100% 離線隱私，同時也是一台好用的日常 Mac。",
+        "id": "Nyaris tanpa suara, biaya listrik ~$2/bulan, privasi 100% offline, sekaligus Mac yang sangat nyaman untuk penggunaan sehari-hari.",
         "es": "Silencioso, factura mínima, privacidad total y excelente PC diario.",
+        "fr": "Quasi silencieux, ~$2/mois d’électricité, confidentialité 100% hors ligne et excellent Mac pour le quotidien.",
         "de": "Flüsterleise, ~$2/Monat Stromkosten, 100% Offline-Datenschutz und zugleich ein hervorragender Alltags-Mac.",
         "pt": "Quase inaudível, ~$2/mês de energia, privacidade 100% offline e ainda é um excelente Mac para o dia a dia."
       },
@@ -488,7 +578,9 @@
         "ko": "14B 이상 모델은 메모리가 부족해 느려지며, 어려운 질문은 무료 클라우드 AI 병행 필수.",
         "ja": "14B以上はメモリ不足で重くなり、難問は無料クラウド併用が前提。",
         "zh-tw": "執行 14B+ 模型會觸發記憶體置換（swap）而變慢；遇到高難度推理仍須仰賴免費雲端 AI。",
+        "id": "Model 14B+ memicu penggunaan swap dan penurunan performa. Untuk tugas penalaran sulit, masih perlu Cloud AI gratis.",
         "es": "Los modelos de 14B+ se saturan; seguirás necesitando Cloud AI gratis para tareas difíciles.",
+        "fr": "Les modèles 14B+ sollicitent la mémoire virtuelle et provoquent des ralentissements. Vous aurez encore besoin du Cloud AI gratuit pour les raisonnements difficiles.",
         "de": "14B+-Modelle führen zu Swap und Verlangsamungen; für schweres Reasoning brauchen Sie weiterhin kostenlose Cloud-KI.",
         "pt": "Modelos de 14B+ fazem o sistema recorrer à memória swap e ficar mais lento. Você ainda precisa de IA grátis na nuvem para tarefas de raciocínio difíceis."
       },
@@ -502,7 +594,9 @@
         "ko": "맥미니 · 맥북 24GB (실속 입문 베스트)",
         "ja": "Mac mini / MacBook 24GB（実用入門）",
         "zh-tw": "Mac mini / MacBook 24GB（高 CP 值入門）",
+        "id": "Mac mini / MacBook 24GB (Paling Sepadan di Kelas Pemula)",
         "es": "Mac mini / MacBook 24GB (Mejor entrada)",
+        "fr": "Mac mini / MacBook 24GB (meilleur rapport qualité-prix en entrée de gamme)",
         "de": "Mac mini / MacBook 24GB (Preis-Leistungs-Einstieg)",
         "pt": "Mac mini / MacBook 24GB (melhor custo-benefício de entrada)"
       },
@@ -511,7 +605,9 @@
         "ko": "14B 추론·코딩 · 24시간 홈 서버",
         "ja": "14B推論・開発・常時稼働ノード",
         "zh-tw": "14B 推理與寫程式 · 24/7 家用節點",
+        "id": "Penalaran & Coding 14B · Node AI Rumahan 24/7",
         "es": "14B razonamiento y código · 24/7",
+        "fr": "Raisonnement et programmation 14B · Nœud domestique 24/7",
         "de": "14B Reasoning & Coding · 24/7-Heim-Node",
         "pt": "Raciocínio e programação com 14B · Nó doméstico 24/7"
       },
@@ -527,7 +623,9 @@
         "ko": "유료 클라우드 대비 체감 75~80% (일상 업무·초안·간단 코딩 실용권)",
         "ja": "有料クラウド比 体感75〜80%（日常業務・下書き実用圏）",
         "zh-tw": "付費雲端的 ~75–80%（≈ o3-mini Light / 入門付費對話模型）",
+        "id": "~75–80% Performa Cloud AI Berbayar (≈ o3-mini Light / Chat Berbayar Paket Dasar)",
         "es": "~75–80% frente a nube de pago (útil en tareas diarias)",
+        "fr": "~75–80% du niveau du Cloud AI payant (≈ o3-mini Light / chat payant d’entrée de gamme)",
         "de": "~75–80% der kostenpflichtigen Cloud (≈ o3-mini Light / kostenpflichtiger Einstiegs-Chat)",
         "pt": "~75–80% do desempenho da IA paga na nuvem (≈ o3-mini Light / chat pago de entrada)"
       },
@@ -536,7 +634,9 @@
         "ko": "레딧 실사용 종합: 100만 원대 초반으로 14B 모델을 24시간 조용히 돌리는 입문 끝판왕이지만, 대역폭(120 GB/s) 때문에 속도가 초당 약 8단어로 여유로운 편이라 본격적인 코딩 에이전트엔 클라우드가 훨씬 빠릅니다.",
         "ja": "Reddit実使用まとめ：14Bを静音常時稼働する入門最良機ですが、120 GB/s帯域では約8 tok/sのため重い開発ループではクラウドに劣ります。",
         "zh-tw": "r/LocalLLaMA 社群共識：預算有限下最適合跑 14B 模型與 Home Assistant 的靜音家用 AI 主機。不過 120 GB/s 頻寬會將 14B 速度限制在 ~8 tok/s — 用在重度代理式寫程式迴圈上會讓人很煎熬。",
+        "id": "Kesimpulan komunitas r/LocalLLaMA: Komputer AI rumahan senyap terbaik dengan harga terjangkau untuk model 14B dan Home Assistant. Namun, bandwidth 120 GB/s membatasi kecepatan 14B hingga ~8 tok/s, cukup membuat frustrasi saat agen menjalankan tugas coding berat berulang kali.",
         "es": "Consenso en Reddit: mejor caja silenciosa económica para 14B, pero 120 GB/s (~8 tok/s) se queda justa para agentes pesados.",
+        "fr": "Avis général sur r/LocalLLaMA : la meilleure machine IA domestique silencieuse à petit prix pour les modèles 14B et Home Assistant. La bande passante de 120 GB/s limite toutefois les modèles 14B à ~8 tok/s, un rythme frustrant quand les agents de programmation enchaînent les itérations intensives.",
         "de": "Konsens auf r/LocalLLaMA: Die beste günstige, leise Heim-KI-Box für 14B-Modelle & Home Assistant. Allerdings bremst die Bandbreite von 120 GB/s 14B-Modelle auf ~8 tok/s – frustrierend bei intensiven agentischen Coding-Schleifen.",
         "pt": "Consenso no r/LocalLLaMA: é a melhor máquina doméstica de IA silenciosa e econômica para modelos de 14B e Home Assistant. Mas a largura de banda de 120 GB/s limita a velocidade dos modelos de 14B a ~8 tok/s, o que frustra quem usa agentes de programação em ciclos intensivos."
       },
@@ -545,7 +645,9 @@
         "ko": "macOS 일상 앱을 켜둔 채로도 14B 추론·코딩 모델이 안정적으로 돌아감.",
         "ja": "通常アプリを開いたまま14B推論モデルを安定実行可能。",
         "zh-tw": "能順暢執行 14B 推理模型，同時仍保有足夠空間開啟 macOS 應用程式與瀏覽器分頁。",
+        "id": "Menjalankan model penalaran 14B dengan lancar dan masih menyisakan memori untuk aplikasi macOS dan tab browser.",
         "es": "Corre modelos 14B con soltura junto a apps normales de macOS.",
+        "fr": "Exécute sans difficulté les modèles de raisonnement 14B tout en laissant de la mémoire disponible pour les applications macOS et les onglets du navigateur.",
         "de": "Führt 14B-Reasoning-Modelle sauber aus und lässt gleichzeitig Platz für macOS-Apps und Browser-Tabs.",
         "pt": "Roda modelos de raciocínio de 14B sem problemas e ainda sobra memória para apps do macOS e abas do navegador."
       },
@@ -554,7 +656,9 @@
         "ko": "32B급 고급 모델과 빠른 이미지 생성(FLUX)은 여전히 벅참.",
         "ja": "32B級や高速なFLUX画像生成には不足。",
         "zh-tw": "空間過於吃緊，難以勝任 32B 模型或高速 FLUX 生圖。",
+        "id": "Kapasitasnya terlalu terbatas untuk model 32B atau pembuatan gambar FLUX dengan cepat.",
         "es": "Insuficiente para modelos 32B o generación rápida de imágenes FLUX.",
+        "fr": "Configuration trop juste pour les modèles 32B ou la génération rapide d’images avec FLUX.",
         "de": "Zu knapp bemessen für 32B-Modelle oder schnelle FLUX-Bildgenerierung.",
         "pt": "Tem pouca margem para modelos de 32B ou geração rápida de imagens com FLUX."
       },
@@ -568,7 +672,9 @@
         "ko": "맥미니 Pro 48~64GB · 맥북 Max 64GB (실무 투입)",
         "ja": "Mac mini Pro / MacBook Max 48〜64GB（実務級）",
         "zh-tw": "Mac mini Pro / MacBook Max 48–64GB（專業工作）",
+        "id": "Mac mini Pro / MacBook Max 48–64GB (Pekerjaan Profesional)",
         "es": "Mac mini Pro / MacBook Max 48–64GB (Profesional)",
+        "fr": "Mac mini Pro / MacBook Max 48–64GB (usage professionnel)",
         "de": "Mac mini Pro / MacBook Max 48–64GB (Profi-Arbeit)",
         "pt": "Mac mini Pro / MacBook Max 48–64GB (uso profissional)"
       },
@@ -577,7 +683,9 @@
         "ko": "32B~35B MoE · 사내 기밀 코딩·문서 RAG",
         "ja": "32B〜35B MoE・機密コーディング",
         "zh-tw": "32B–35B MoE 與 70B MLX · 私密程式開發",
+        "id": "32B–35B MoE & 70B MLX · Coding Privat",
         "es": "32B–35B MoE · Código privado y RAG",
+        "fr": "32B–35B MoE et 70B MLX · Programmation en toute confidentialité",
         "de": "32B–35B MoE & 70B MLX · Privates Coding",
         "pt": "MoE de 32B–35B e 70B via MLX · Programação com privacidade"
       },
@@ -593,7 +701,9 @@
         "ko": "유료 클라우드 대비 체감 85~90% (단일 파일 코딩·기밀 문서 분석은 유료급!)",
         "ja": "有料クラウド比 体感85〜90%（単一ファイル開発・要約は実務級）",
         "zh-tw": "在單檔案寫程式、摘要與寫作上達付費雲端的 ~85–90%",
+        "id": "~85–90% Performa Cloud AI Berbayar untuk Coding Satu File, Merangkum & Menulis",
         "es": "~85–90% frente a nube de pago en código y documentos diarios",
+        "fr": "~85–90% du niveau du Cloud AI payant pour la programmation sur un seul fichier, les résumés et la rédaction",
         "de": "~85–90% der kostenpflichtigen Cloud bei Einzeldatei-Coding, Zusammenfassungen & Schreiben",
         "pt": "~85–90% do desempenho da IA paga na nuvem em programação com um único arquivo, resumos e escrita"
       },
@@ -602,7 +712,9 @@
         "ko": "레딧 실사용 종합: 32B·MoE 모델부터는 “장난감이 아니라 진짜 실무 도구”라는 평가가 지배적입니다. 단, 맥미니 Pro 64GB(273 GB/s)는 70B가 느려 ‘어중간하다’는 의견도 있어 속도를 원하면 Max 칩(546 GB/s)이 훨씬 쾌적합니다.",
         "ja": "Reddit実使用まとめ：32B・MoEから実用レベルに到達。ただしMac mini Pro（273 GB/s）は70Bが遅いため速度重視ならMax以上が推奨されます。",
         "zh-tw": "r/LocalLLaMA 社群共識：32B 與 MoE 模型能涵蓋 ~80% 的日常寫程式與寫作需求，且無審查或速率限制。請注意：Mac mini Pro（273 GB/s）跑稠密 70B 會明顯偏慢；重視速度請選 Max（546 GB/s）。",
+        "id": "Kesimpulan komunitas r/LocalLLaMA: Model 32B dan MoE bisa menangani ~80% tugas coding dan menulis sehari-hari tanpa sensor atau batas frekuensi permintaan. Perlu diperhatikan: Mac mini Pro (273 GB/s) terasa lambat saat menjalankan model dense 70B. Pilih Max (546 GB/s) jika kecepatan jadi prioritas.",
         "es": "Consenso en Reddit: los modelos 32B y MoE cubren el 80% del trabajo diario sin censura; para velocidad en 70B, mejor chips Max.",
+        "fr": "Avis général sur r/LocalLLaMA : les modèles 32B et MoE couvrent ~80% des besoins quotidiens en programmation et en rédaction, sans censure ni limite de requêtes. Attention, le Mac mini Pro (273 GB/s) manque de réactivité avec les modèles denses 70B. Choisissez le Max (546 GB/s) si la vitesse compte pour vous.",
         "de": "Konsens auf r/LocalLLaMA: 32B- & MoE-Modelle decken ~80% des täglichen Codings und Schreibens ohne Zensur oder Nutzungslimits ab. Achtung: Der Mac mini Pro (273 GB/s) wirkt bei Dense-70B langsam; wählen Sie Max (546 GB/s), wenn es auf Tempo ankommt.",
         "pt": "Consenso no r/LocalLLaMA: modelos de 32B e MoE dão conta de ~80% das tarefas diárias de programação e escrita sem censura nem limites de requisições. Atenção: o Mac mini Pro (273 GB/s) fica lento com modelos densos de 70B. Escolha o Max (546 GB/s) se a velocidade for importante."
       },
@@ -611,7 +723,9 @@
         "ko": "횟수 제한·검열·기밀 유출 걱정 없이 사내 코드·재무·계약서 문서를 무제한 분석.",
         "ja": "回数制限・検閲なしで社内コードや機密文書を無制限処理。",
         "zh-tw": "零速率限制、零安全誤判拒答，能安心處理敏感的公司程式碼與財務文件。",
+        "id": "Tanpa batas frekuensi permintaan, tanpa penolakan keliru karena filter keamanan, serta aman untuk mengolah kode sensitif perusahaan dan dokumen keuangan.",
         "es": "Sin límites de cuota ni fugas de datos para código y finanzas confidenciales.",
+        "fr": "Aucune limite de requêtes, aucun refus injustifié pour des raisons de sécurité. Traite en toute sécurité le code sensible de votre entreprise et vos documents financiers.",
         "de": "Keine Nutzungslimits, keine fälschlichen Sicherheits-Ablehnungen, verarbeitet sensiblen Firmencode & Finanzdokumente sicher.",
         "pt": "Sem limites de requisições nem recusas indevidas por motivos de segurança. Processa com segurança código confidencial da empresa e documentos financeiros."
       },
@@ -620,7 +734,9 @@
         "ko": "수십 개 파일을 동시에 고치는 초대형 코딩 설계는 여전히 최신 클라우드(Claude·ChatGPT)가 한 수 위.",
         "ja": "大規模リファクタリングや最先端推論はクラウド最上位モデルに一歩譲ります。",
         "zh-tw": "大型多檔案架構重構仍落後於前沿的 Claude / ChatGPT 雲端模型。",
+        "id": "Untuk refactoring arsitektur berskala besar yang melibatkan banyak file, performanya masih tertinggal dari model Cloud AI tercanggih Claude / ChatGPT.",
         "es": "La refactorización masiva de múltiples archivos sigue siendo mejor en la nube frontera.",
+        "fr": "Pour les refactorisations d’architecture de grande ampleur sur plusieurs fichiers, les performances restent en retrait par rapport aux modèles cloud de pointe de Claude / ChatGPT.",
         "de": "Umfangreiches Architektur-Refactoring über viele Dateien hinweg hinkt Frontier-Cloud-Modellen von Claude / ChatGPT weiterhin hinterher.",
         "pt": "Ainda fica atrás dos modelos de ponta do Claude / ChatGPT na nuvem em grandes refatorações de arquitetura que envolvem vários arquivos."
       },
@@ -634,7 +750,9 @@
         "ko": "맥 스튜디오 M5 Max 128GB vs NVIDIA DGX 스파크 128GB",
         "ja": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
         "zh-tw": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
+        "id": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
         "es": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
+        "fr": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB",
         "de": "Mac Studio M5 Max 128GB vs. NVIDIA DGX Spark 128GB",
         "pt": "Mac Studio M5 Max 128GB vs NVIDIA DGX Spark 128GB"
       },
@@ -643,7 +761,9 @@
         "ko": "70B~200B · 디지털 독립 · AI 연구·파인튜닝",
         "ja": "70B〜200B・デジタル独立・CUDA研究",
         "zh-tw": "70B–200B FP4 · 數位自主與實驗室",
+        "id": "70B–200B FP4 · Kemandirian Digital & Lab",
         "es": "70B–200B · Independencia digital y CUDA",
+        "fr": "70B–200B FP4 · Indépendance numérique et laboratoires",
         "de": "70B–200B FP4 · Digitale Unabhängigkeit & Labore",
         "pt": "70B–200B FP4 · Independência digital e laboratórios"
       },
@@ -659,7 +779,9 @@
         "ko": "프론티어 클라우드 대비 체감 90~93% (API 정책 변경·장애 없는 완전 독립)",
         "ja": "フロンティア比 体感90〜93%（API変更・障害ゼロの完全独立）",
         "zh-tw": "前沿雲端的 ~90–93%（100% 自主掌控、零 API 變動風險）",
+        "id": "~90–93% Performa Cloud AI Tercanggih (Kepemilikan 100% & Tanpa Perubahan API)",
         "es": "~90–93% del nivel frontera con control y soberanía 100%",
+        "fr": "~90–93% du niveau du Cloud AI de pointe (100% à vous et aucun changement d’API)",
         "de": "~90–93% der Frontier-Cloud (mit 100% Eigentum & ohne API-Änderungen)",
         "pt": "~90–93% do desempenho da IA de ponta na nuvem (com 100% de propriedade e nenhuma mudança de API)"
       },
@@ -668,7 +790,9 @@
         "ko": "레딧 실사용 종합: “월 2.9만 원 아끼려고 600만~1,000만 원짜리를 사는 게 아니라, 어느 날 갑자기 클라우드 모델이 바뀌거나 막히는 걸 피하는 ‘디지털 독립’과 사내 보안·파인튜닝 때문에 산다.” 순수 70B 채팅 속도는 맥 스튜디오(614 GB/s) 압승, CUDA·파인튜닝은 DGX 스파크 승.",
         "ja": "Reddit実使用まとめ：「月$20節約のためではなく、仕様変更や検閲から解放される『デジタル独立』と研究用途で買う」。70B速度はMac Studio、CUDA学習はDGX Sparkが優位。",
         "zh-tw": "r/LocalLLaMA 社群共識：沒有人會為了省下 $20/月 去買一台 $4,000–$6,000+ 的主機 — 買它是為了「數位自主」、團隊隱私與 CUDA 微調。以 70B 對話速度來看，Mac Studio（614 GB/s）比 DGX Spark（273 GB/s）快 2.2 倍；若重視 CUDA／PyTorch／FP4，則是 DGX Spark 勝出。",
+        "id": "Kesimpulan komunitas r/LocalLLaMA: Tak ada yang membeli komputer seharga $4,000–$6,000+ hanya untuk menghemat $20/bulan. Alasan membelinya adalah 'kemandirian digital', privasi tim, dan fine-tuning dengan CUDA. Untuk chat 70B, Mac Studio (614 GB/s) 2.2x lebih cepat dari DGX Spark (273 GB/s). Untuk CUDA/PyTorch/FP4, DGX Spark unggul.",
         "es": "Consenso en Reddit: no se compran para ahorrar $20/mes sino por independencia digital y privacidad. Mac Studio gana en velocidad 70B (614 GB/s); DGX Spark gana en CUDA y fine-tuning.",
+        "fr": "Avis général sur r/LocalLLaMA : personne n’achète une machine à $4,000–$6,000+ juste pour économiser $20/mois. On l’achète pour l’« indépendance numérique », la confidentialité des données de l’équipe et le fine-tuning sous CUDA. Pour le chat avec un modèle 70B, le Mac Studio (614 GB/s) est 2.2x plus rapide que le DGX Spark (273 GB/s). Pour CUDA/PyTorch/FP4, le DGX Spark l’emporte.",
         "de": "Konsens auf r/LocalLLaMA: Niemand kauft eine Box für $4,000–$6,000+, nur um $20/Monat zu sparen – man kauft sie für „digitale Unabhängigkeit“, Team-Datenschutz und CUDA-Fine-Tuning. Beim 70B-Chat-Tempo ist der Mac Studio (614 GB/s) 2.2x schneller als die DGX Spark (273 GB/s); bei CUDA/PyTorch/FP4 gewinnt die DGX Spark.",
         "pt": "Consenso no r/LocalLLaMA: ninguém compra uma máquina de $4,000–$6,000+ só para economizar $20/mês. Você compra pela 'independência digital', pela privacidade da equipe e pelo ajuste fino com CUDA. No chat com modelos de 70B, o Mac Studio (614 GB/s) é 2.2x mais rápido que o DGX Spark (273 GB/s). Para CUDA/PyTorch/FP4, o DGX Spark vence."
       },
@@ -677,7 +801,9 @@
         "ko": "70B+ 대형 모델 상시 구동, 팀 공용 에이전트 서버 구축, DGX 스파크는 2대 직결(256GB)까지 확장.",
         "ja": "70B+常時運用・チーム共有・DGX Sparkは2台連携256GB拡張に対応。",
         "zh-tw": "可私密執行 70B+ 模型、支援團隊多代理人工作流程，DGX Spark 還能串聯 2 台組成 256GB CUDA。",
+        "id": "Menjalankan model 70B+ secara privat dan mendukung alur kerja multiagen untuk tim. DGX Spark bisa menghubungkan 2 unit untuk menyediakan memori 256GB bagi CUDA.",
         "es": "Corre 70B+ en privado, sirve a equipos pequeños y DGX Spark escala a 256GB en clúster.",
+        "fr": "Exécute des modèles 70B+ en toute confidentialité et prend en charge les chaînes de traitement multi-agents en équipe. Le DGX Spark permet de relier 2 machines pour disposer de 256GB sous CUDA.",
         "de": "Führt 70B+ privat aus, unterstützt Multi-Agent-Pipelines im Team, und die DGX Spark koppelt 2 Geräte für 256GB CUDA.",
         "pt": "Roda modelos de 70B+ com privacidade e permite que a equipe use fluxos de trabalho com vários agentes. O DGX Spark conecta 2 unidades para oferecer 256GB com CUDA."
       },
@@ -686,7 +812,9 @@
         "ko": "월 2~5만 원대 라이트 클라우드 구독과 비용만 비교하면 수년 이상 손해이며 초기 세팅·관리 필요.",
         "ja": "月額ライト課金との単純比較では回収不能。環境構築と管理の手間もかかります。",
         "zh-tw": "若只和一般 $20/月 訂閱方案相比，回本效益極差；且須自行設定與管理模型。",
+        "id": "Sangat sulit balik modal dibandingkan langganan $20/bulan untuk penggunaan sesekali. Perlu konfigurasi dan pengelolaan model.",
         "es": "Mala amortización frente a planes de $20/mes y requiere mantenimiento técnico.",
+        "fr": "Très peu rentable face à un abonnement à $20/mois pour un usage occasionnel. Nécessite de configurer la machine et de gérer les modèles.",
         "de": "Miserable Wirtschaftlichkeit gegenüber gelegentlichen $20/Monat-Abos; erfordert Einrichtung & Modellverwaltung.",
         "pt": "Retorno financeiro péssimo em comparação com assinaturas de $20/mês para uso ocasional. Exige configuração e gerenciamento de modelos."
       },
