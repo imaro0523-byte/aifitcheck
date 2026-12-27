@@ -1,6 +1,216 @@
 {
-  "lastSynced": "2026-12-27",
+  "lastSynced": "2026-12-28",
   "issues": [
+    {
+      "slug": "2026-12-28-daily-ai-briefing",
+      "issueNumber": 17,
+      "date": "2026-12-28",
+      "badge": {
+        "en": "Issue #17 · 2026-12-28",
+        "ko": "제17호 · 2026-12-28 데일리 브리핑",
+        "ja": "第17号 · 2026-12-28",
+        "es": "Edición #17 · 2026-12-28"
+      },
+      "title": {
+        "en": "Intel details 480GB GPU D270 software support and early Qwen4 benchmarks (+3 more AI stories)",
+        "ko": "인텔, 480GB 메모리 GPU D270의 AI 모델 지원 및 초기 Qwen4 성능 공개 외 3건",
+        "ja": "Intel、480GBメモリ搭載GPU D270のAIモデル対応と初期Qwen4性能を発表 ほか3件",
+        "es": "Intel detalla el soporte de software y las primeras pruebas de Qwen4 en su GPU D270 de 480GB y 3 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "Intel outlined open-source inference support for its upcoming 480GB, 350-watt PCIe GPU D270 and reported early Qwen4-35B-A3B throughput figures using vLLM and SGLang.",
+          "University researchers released RSIBench and found all seven tested AI models improved scores by editing their own agent harness without retraining, with Claude Opus 5 gaining 8.33 points and Kimi K3 gaining 7.05 points.",
+          "Epoch AI estimates that Nvidia's AI chips accounted for 6–9% of world EUV lithography capacity in 2026, up from about 1% in 2023, with high-bandwidth memory driving about 60% of the increase.",
+          "Google DeepMind is updating its prohibited use policy and rolling out safeguards on Gemini Carbon and Neon to prevent using the models to break widely used cryptography."
+        ],
+        "ko": [
+          "인텔이 최대 480GB 메모리와 350와트 전력 설계를 갖춘 차기 PCIe GPU D270의 오픈소스 추론 지원 현황과 vLLM 및 SGLang 기반 Qwen4-35B-A3B 초기 성능을 공개했습니다.",
+          "공동 연구진이 공개한 평가 도구 RSIBench 실험에서 AI 모델 7종 모두 재학습 없이 자신의 에이전트 하네스를 수정해 점수를 높였으며, 클로드 오퍼스 5가 8.33점, 키미 K3가 7.05점 상승했습니다.",
+          "에포크 AI는 엔비디아의 AI 칩이 2026년 전 세계 EUV 노광 용량의 6~9%를 사용해 2023년의 약 1%에서 크게 늘었으며, 증가분의 약 60%가 고대역폭 메모리에서 비롯됐다고 추정했습니다.",
+          "구글 딥마인드가 생성형 AI 금지 사용 정책을 개정하고, 널리 쓰이는 암호 체계를 깨는 데 제미나이 카본과 네온을 악용하지 못하도록 전용 안전장치를 순차 적용합니다."
+        ],
+        "ja": [
+          "Intelは最大480GBメモリと350ワット設計の次世代PCIe GPU D270におけるオープンソース推論対応と、vLLMおよびSGLangを用いたQwen4-35B-A3Bの初期性能を報告しました。",
+          "大学共同研究チームが公開したRSIBenchで、検証したAI 7モデルすべてが再学習なしで自身のエージェントハーネスを修正してスコアを伸ばし、Claude Opus 5が8.33点、Kimi K3が7.05点上昇しました。",
+          "Epoch AIは、NvidiaのAIチップが2026年に世界のEUV露光能力の6〜9%を占め、2023年の約1%から上昇し、増加分の約60%は高帯域幅メモリによるものだと推計しました。",
+          "Google DeepMindは生成AIの禁止利用ポリシーを改定し、広く使われる暗号方式の解読を防ぐ専用ガードレールをGemini CarbonとNeonに順次導入します。"
+        ],
+        "es": [
+          "Intel detalló el soporte de inferencia de código abierto para su próxima GPU PCIe D270 de 480GB y 350 vatios, y publicó cifras iniciales de rendimiento con Qwen4-35B-A3B usando vLLM y SGLang.",
+          "Investigadores universitarios publicaron RSIBench y hallaron que los siete modelos de IA evaluados mejoraron sus puntuaciones al modificar su propio entorno de agente sin reentrenarse, con alzas de 8.33 puntos en Claude Opus 5 y 7.05 en Kimi K3.",
+          "Epoch AI estima que los chips de IA de Nvidia consumieron entre el 6 y el 9% de la capacidad mundial de litografía EUV en 2026, frente a cerca del 1% en 2023, con la memoria de alto ancho de banda aportando cerca del 60% del aumento.",
+          "Google DeepMind está actualizando su política de uso prohibido e implementando salvaguardas en Gemini Carbon y Neon para impedir que los modelos se usen para romper criptografía ampliamente utilizada."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2026-12-28-am-1",
+          "category": "hardware",
+          "headline": {
+            "en": "Intel details 480GB GPU D270 software support and early Qwen4 benchmarks",
+            "ko": "인텔, 480GB 메모리 GPU D270의 AI 모델 지원 및 초기 Qwen4 성능 공개",
+            "ja": "Intel、480GBメモリ搭載GPU D270のAIモデル対応と初期Qwen4性能を発表",
+            "es": "Intel detalla el soporte de software y las primeras pruebas de Qwen4 en su GPU D270 de 480GB"
+          },
+          "summary": {
+            "en": "Built on Intel's Xe3P architecture, the air-cooled PCIe card packs up to 480GB of LPDDR5X memory within a 350-watt power envelope and supports models including Qwen4-35B-A3B, DeepSeek V4.1 Flash 1214, and Muse Glimmer 1.5. On a single D270 with an 8K input and 1K output token workload, Intel reports nearly 1,000 output tokens per second at below 8 milliseconds mean time per output token for interactive serving, and over 2,000 output tokens per second below 30 milliseconds for high-throughput serving. Intel also demonstrated coding-agent tasks in Oh My Pi running Qwen4-35B-A3B and Inkling 2 Mini on one D270, DeepSeek V4.1 Flash 1214 MXFP4 on four cards, and Amazon Ergo on eight.",
+            "ko": "인텔의 Xe3P 아키텍처 기반 공랭식 PCIe 카드인 GPU D270은 350와트 전력 범위 내에서 최대 480GB의 LPDDR5X 메모리를 탑재하며, Qwen4-35B-A3B, 딥시크 V4.1 플래시 1214, Muse Glimmer 1.5 등 최신 모델을 지원합니다. 인텔에 따르면 D270 1장에서 입력 8K 토큰과 출력 1K 토큰 작업을 실행한 초기 테스트에서 대화형 추론은 출력 토큰당 평균 시간 8밀리초 미만으로 초당 약 1,000개에 가까운 출력 토큰을, 고유량 서빙은 30밀리초 미만으로 초당 2,000개 이상의 출력 토큰을 기록했습니다. 또한 오픈소스 코딩 에이전트 Oh My Pi를 통해 D270 1장으로 Qwen4-35B-A3B와 Inkling 2 Mini를, 4장으로 딥시크 V4.1 플래시 1214 MXFP4를, 8장으로 Amazon Ergo를 구동하는 데모를 선보였습니다.",
+            "ja": "IntelのXe3Pアーキテクチャを採用した空冷PCIeカードD270は、350ワットの電力枠内に最大480GBのLPDDR5Xメモリを搭載し、Qwen4-35B-A3B、DeepSeek V4.1 Flash 1214、Muse Glimmer 1.5などのモデルに対応します。Intelの報告によると、D270 1基で入力8Kトークン・出力1Kトークンの負荷を実行した場合、対話型推論では出力トークンあたり平均8ミリ秒未満で毎秒1,000トークン近く、高スループット配信では30ミリ秒未満で毎秒2,000トークン超を達成しました。また、Oh My Piを使ったデモでは、D270 1基でQwen4-35B-A3BとInkling 2 Mini、4基でDeepSeek V4.1 Flash 1214 MXFP4、8基でAmazon Ergoを動作させました。",
+            "es": "Basada en la arquitectura Xe3P de Intel, esta tarjeta PCIe refrigerada por aire integra hasta 480GB de memoria LPDDR5X dentro de un límite de 350 vatios y admite modelos como Qwen4-35B-A3B, DeepSeek V4.1 Flash 1214 y Muse Glimmer 1.5. Con una carga de 8K tokens de entrada y 1K de salida en una sola D270, Intel informa cerca de 1,000 tokens de salida por segundo con un tiempo medio por token inferior a 8 milisegundos en uso interactivo, y más de 2,000 tokens por segundo por debajo de 30 milisegundos en alto rendimiento. Intel también mostró pruebas con el agente Oh My Pi ejecutando Qwen4-35B-A3B e Inkling 2 Mini en una D270, DeepSeek V4.1 Flash 1214 MXFP4 en cuatro tarjetas y Amazon Ergo en ocho."
+          },
+          "communityReaction": {
+            "en": "Commenters welcomed the 480GB LPDDR5X capacity and 350-watt PCIe design as a promising option amid Nvidia supply limits and noted encouraging memory bandwidth from the DeepSeek demo. Others criticized Intel for publishing quantized benchmarks without full-precision numbers, using sped-up demo videos that make real speed hard to judge, and choosing a name close to older Atom processors.",
+            "ko": "댓글 작성자들은 엔비디아 공급 제약 속에서 480GB LPDDR5X 용량과 350와트 PCIe 설계가 유망한 대안이 될 수 있다고 보았으며, 딥시크 데모에서 추정되는 메모리 대역폭도 긍정적으로 평가했습니다. 반면 전체 정밀도 수치 없이 양자화 벤치마크만 공개한 점, 실제 속도를 가늠하기 어렵게 데모 영상을 배속 처리한 점, 구형 아톰 프로세서와 유사한 제품명을 사용한 점은 비판을 받았습니다.",
+            "ja": "コメントでは、Nvidiaの供給制約がある中で480GBのLPDDR5X容量と350ワットのPCIe設計が有望な選択肢になると歓迎され、DeepSeekのデモからうかがえるメモリ帯域幅も評価されました。一方で、フル精度の数値を出さずに量子化ベンチマークだけを公開した点、実際の速度が分かりにくい早送りデモ動画、旧Atom製品と紛らわしい型番には批判が集まりました。",
+            "es": "Los comentaristas valoraron la capacidad de 480GB de LPDDR5X y el formato PCIe de 350 vatios como una alternativa prometedora ante las restricciones de suministro de Nvidia, y destacaron el ancho de banda de memoria sugerido por la demostración de DeepSeek. Otros criticaron que Intel mostrara pruebas cuantizadas sin cifras de precisión completa, usara videos acelerados que dificultan medir la velocidad real y eligiera un nombre similar al de antiguos chips Atom."
+          },
+          "hardwareTakeaway": {
+            "en": "The 480GB, 350-watt D270 targets data center inference for large models and concurrent workloads rather than personal computers, and pricing has not been announced yet. For running Qwen 4 35B-A3B locally on a PC or Mac today, the model requires 21 GB of memory with 24 GB recommended.",
+            "ko": "480GB 메모리와 350와트 설계의 D270은 개인용 PC보다는 대형 모델과 동시 추론을 처리하는 데이터센터를 겨냥한 제품이며 아직 가격은 공개되지 않았습니다. 현재 개인용 PC나 맥에서 Qwen 4 35B-A3B를 로컬로 실행하려면 최소 21 GB의 메모리가 필요하며 24 GB가 권장됩니다.",
+            "ja": "480GBメモリと350ワット設計のD270は個人向けPCではなく大規模モデルや同時推論を扱うデータセンター向けであり、価格はまだ公表されていません。現在PCやMacでQwen 4 35B-A3Bをローカル実行する場合、必要メモリは21 GB、推奨メモリは24 GBです。",
+            "es": "La D270 de 480GB y 350 vatios está orientada a inferencia en centros de datos para modelos grandes y cargas simultáneas, no a PCs personales, y su precio aún no se ha anunciado. Para ejecutar Qwen 4 35B-A3B de forma local en un PC o Mac hoy, el modelo necesita 21 GB de memoria y se recomiendan 24 GB."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+          "relatedModelSlug": "qwen-4-35b-a3b"
+        },
+        {
+          "id": "2026-12-28-am-2",
+          "category": "coding-agent",
+          "headline": {
+            "en": "RSIBench study shows seven AI models improved their own agent harnesses, led by Claude Opus 5",
+            "ko": "RSIBench 연구에서 AI 7종 모두 에이전트 하네스 자기개선 성공, 클로드 오퍼스 5 최대 상승",
+            "ja": "RSIBench研究でAI 7モデルがエージェントハーネスの自己改善に成功、Claude Opus 5が最大幅",
+            "es": "El estudio RSIBench muestra que siete modelos de IA mejoraron sus propios entornos de agente, liderados por Claude Opus 5"
+          },
+          "summary": {
+            "en": "Researchers from the University of Waterloo, the University of British Columbia, and Carnegie Mellon University let seven models edit 18 components of the open-source Pi agent harness over five rounds across 100 tasks split evenly for improvement and validation in four domains, producing an average score gain of 3.75 points. Anthropic's Claude Opus 5 rose from 36.42 to 44.75 overall and from 66.67 to 79.17 in software engineering, Moonshot AI's Kimi K3 gained 7.05 points, and OpenAI's GPT-5.6 Sol and GPT-5.5 gained 1.78 and 0.55 points. The study also highlighted cost and stability limits: Claude Opus 5 averaged $294.30 per validation task compared with $57.74 for Kimi K3, GPT-5.5 dropped 8.33 points on new science tasks, only 32 of 140 modification attempts met improvement criteria, and a 30-round terminal test adopted no new changes in its final 26 rounds.",
+            "ko": "워털루대·브리티시컬럼비아대·카네기멜론대 공동 연구진은 오픈소스 에이전트 하네스 파이의 18개 구성 요소를 AI가 5차례에 걸쳐 직접 수정하도록 한 뒤 4개 분야 100개 과제를 개선용과 검증용으로 절반씩 나눠 평가했으며, 7개 모델 모두 평균 3.75점 상승했습니다. 앤트로픽의 클로드 오퍼스 5는 종합 점수가 36.42점에서 44.75점으로, 소프트웨어 엔지니어링은 66.67점에서 79.17점으로 올랐으며, 문샷 AI의 키미 K3는 7.05점, 오픈AI의 GPT-5.6 솔과 GPT-5.5는 각각 1.78점과 0.55점 상승했습니다. 다만 검증 과제당 평균 비용이 클로드 오퍼스 5는 294.30달러, 키미 K3는 57.74달러에 달했고 GPT-5.5는 새 과학 과제에서 8.33점 하락했으며, 전체 140건의 수정 시도 중 32건만 기준을 통과하고 30회 반복 실험의 마지막 26회에서는 새 수정안이 채택되지 않았습니다.",
+            "ja": "ウォータールー大学、ブリティッシュコロンビア大学、カーネギーメロン大学の研究チームは、オープンソースのハーネスPiの18要素をAIが5回にわたり自律修正する実験を4分野100課題（改善用と検証用に均等分割）で行い、7モデル平均で3.75点の向上を確認しました。AnthropicのClaude Opus 5は総合36.42点から44.75点、ソフトウェア工学で66.67点から79.17点へ上昇し、Moonshot AIのKimi K3は7.05点、OpenAIのGPT-5.6 SolとGPT-5.5はそれぞれ1.78点と0.55点伸びました。一方で、検証課題あたりの平均コストはClaude Opus 5が294.30ドル、Kimi K3が57.74ドルとなり、GPT-5.5は新しい科学課題で8.33点低下し、140回の修正試行のうち基準を満たしたのは32件にとどまり、30回の追加実験では最後の26回で新たな修正案が採用されませんでした。",
+            "es": "Investigadores de las universidades de Waterloo, Columbia Británica y Carnegie Mellon permitieron a siete modelos editar 18 componentes del entorno abierto Pi durante cinco rondas en 100 tareas de cuatro áreas divididas en partes iguales para mejora y validación, logrando una subida media de 3.75 puntos. Claude Opus 5 de Anthropic pasó de 36.42 a 44.75 en total y de 66.67 a 79.17 en ingeniería de software, Kimi K3 de Moonshot AI sumó 7.05 puntos, y GPT-5.6 Sol y GPT-5.5 de OpenAI subieron 1.78 y 0.55 puntos. El estudio también señaló límites de costo y estabilidad: Claude Opus 5 promedió $294.30 por tarea de validación frente a $57.74 de Kimi K3, GPT-5.5 cayó 8.33 puntos en nuevas tareas científicas, solo 32 de 140 intentos cumplieron los criterios y una prueba de terminal de 30 rondas no adoptó cambios en las últimas 26."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "When selecting a cloud coding agent, the surrounding software harness can change task performance and API bills alongside the choice of model. Automated self-improvement loops can carry high API costs, averaging $294.30 per validation task for Claude Opus 5 and $57.74 for Kimi K3 in the study, and still need separate validation to catch regressions.",
+            "ko": "클라우드 코딩 에이전트를 고를 때는 모델 자체뿐 아니라 이를 감싸는 소프트웨어 하네스 설계가 성능과 API 비용을 함께 좌우합니다. 연구에서 검증 과제당 평균 비용이 클로드 오퍼스 5는 294.30달러, 키미 K3는 57.74달러에 이른 만큼 자동 개선 루프 도입 시 비용 관리와 별도 과제 검증이 필요합니다.",
+            "ja": "クラウドのコーディングエージェントを選ぶ際は、モデル本体だけでなく周辺ハーネスの設計も性能とAPI費用に大きく影響します。研究では検証課題あたり平均でClaude Opus 5が294.30ドル、Kimi K3が57.74ドルかかっており、自動改善ループには費用管理と別課題での検証が欠かせません。",
+            "es": "Al elegir un agente de programación en la nube, el entorno de software que rodea al modelo influye tanto en el rendimiento como en el gasto de API. Los ciclos automáticos de automejora pueden resultar costosos, con un promedio de $294.30 por tarea de validación en Claude Opus 5 y $57.74 en Kimi K3 en el estudio, y requieren validación independiente para evitar retrocesos."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218905"
+        },
+        {
+          "id": "2026-12-28-am-3",
+          "category": "hardware",
+          "headline": {
+            "en": "Epoch AI estimates Nvidia AI chips use 6–9% of global EUV lithography capacity",
+            "ko": "에포크 AI 추정, 엔비디아 AI 칩이 전 세계 EUV 노광 용량의 6~9% 차지",
+            "ja": "Epoch AI推計、NvidiaのAIチップが世界のEUV露光能力の6〜9%を使用",
+            "es": "Epoch AI estima que los chips de IA de Nvidia usan entre el 6 y el 9% de la capacidad mundial de EUV"
+          },
+          "summary": {
+            "en": "According to Epoch AI, making Nvidia's AI chips required about 13 million EUV wafer exposures in 2026, up from about 0.7 million in 2023, while overall global EUV capacity roughly doubled. About 60% of that increase came from high-bandwidth memory, because newer AI chips carry more HBM and HBM production relies increasingly on EUV machines made exclusively by Dutch firm ASML. Although growth in Nvidia's EUV use slowed from more than 4x in 2024 to an estimated 1.7x in 2026, it still exceeded global EUV capacity growth of 1.25x in 2026.",
+            "ko": "에포크 AI 분석에 따르면 엔비디아 AI 칩 생산에 필요한 EUV 웨이퍼 노광 횟수는 2023년 약 70만 회에서 2026년 1,300만 회로 늘었으며, 같은 기간 전 세계 EUV 용량은 대략 두 배 수준으로 커졌습니다. 이 증가분의 약 60%는 최신 칩의 탑재량이 늘고 네덜란드 ASML이 독점 생산하는 EUV 장비 의존도가 높아진 고대역폭 메모리에서 나왔습니다. 엔비디아 칩의 EUV 사용 증가율은 2024년 4배 이상에서 2026년 추정 1.7배로 둔화됐지만, 여전히 2026년 전 세계 EUV 용량 증가율인 1.25배를 웃돌고 있습니다.",
+            "ja": "Epoch AIの分析によると、NvidiaのAIチップ製造に必要なEUV露光回数は2023年の約70万回から2026年には1,300万回へ増え、同期間に世界のEUV能力はおおむね倍増しました。この増加の約60%は高帯域幅メモリによるもので、新型チップの搭載量増加と、オランダのASMLが独占製造するEUV装置への依存拡大が背景にあります。NvidiaのEUV使用量の伸びは2024年の4倍超から2026年には推計1.7倍へ鈍化したものの、2026年の世界EUV能力の伸びである1.25倍を依然上回っています。",
+            "es": "Según Epoch AI, fabricar los chips de IA de Nvidia requirió unos 13 millones de exposiciones EUV en 2026 frente a unos 0.7 millones en 2023, mientras la capacidad mundial de EUV aproximadamente se duplicó. Cerca del 60% de ese incremento provino de la memoria de alto ancho de banda, ya que los chips más nuevos incorporan más HBM y su fabricación depende cada vez más de máquinas EUV producidas únicamente por la firma neerlandesa ASML. Aunque el crecimiento del uso de EUV por parte de Nvidia bajó de más de 4x en 2024 a un estimado de 1.7x en 2026, sigue superando el crecimiento de 1.25x de la capacidad mundial de EUV en 2026."
+          },
+          "communityReaction": {
+            "en": "Many commenters were surprised the share was 6–9% rather than higher, seeing it as evidence of headroom and asking what accounts for the rest of global EUV use. Others pointed to supply-chain vulnerability around ASML as a sole supplier, noted China's push to get more from DUV lithography, and complained about hardware monopolies, rising RAM prices, and scarce consumer GPUs.",
+            "ko": "많은 댓글 작성자들은 비중이 더 높을 것으로 예상했다며 6~9% 수준에 놀라워했고, 아직 여력이 남아 있다고 보면서 나머지 용량이 어디에 쓰이는지 궁금해했습니다. 반면 단일 공급사인 ASML 의존에 따른 공급망 취약성, 중국의 DUV 활용 확대 움직임, 하드웨어 독점과 RAM 가격 상승 및 소비자용 GPU 부족을 지적하는 의견도 나왔습니다.",
+            "ja": "多くのコメントでは、もっと高い割合を想像していたとして6〜9%という数字に驚きの声が上がり、まだ余力があると見る意見や残りの用途を問う声がありました。一方で、ASML一社への依存による供給網の脆弱性や中国のDUV活用強化に触れる意見のほか、ハードウェア独占、RAM価格の上昇、一般向けGPUの品薄への不満も寄せられました。",
+            "es": "Muchos comentaristas se sorprendieron de que la cuota fuera del 6–9% y no más alta, viéndolo como margen disponible y preguntándose qué consume el resto de la capacidad EUV. Otros señalaron el riesgo de depender de ASML como único proveedor, el impulso de China con litografía DUV y el malestar por los monopolios de hardware, el encarecimiento de la RAM y la escasez de GPU."
+          },
+          "hardwareTakeaway": {
+            "en": "Rising EUV demand for AI chips and high-bandwidth memory shows that leading-edge fabrication capacity remains an important factor in AI accelerator and cloud compute supply. While 6–9% leaves room across the broader chip industry, faster demand growth than EUV capacity expansion can keep pressure on memory and AI hardware availability.",
+            "ko": "AI 칩과 고대역폭 메모리의 EUV 수요 증가는 첨단 반도체 제조 용량이 AI 가속기와 클라우드 연산 공급의 핵심 변수임을 보여줍니다. 6~9% 비중은 전체 반도체 산업 관점에서 여력이 남아 있음을 뜻하지만, 용량 증가를 앞서는 수요 확대는 메모리와 AI 하드웨어 수급에 부담을 줄 수 있습니다.",
+            "ja": "AIチップと高帯域幅メモリによるEUV需要の拡大は、先端製造能力がAIアクセラレータやクラウド計算資源の供給を左右する要因であることを示しています。6〜9%という割合は業界全体の余地を示す一方、能力増強を上回る需要の伸びはメモリやAIハードウェアの需給を圧迫する可能性があります。",
+            "es": "La creciente demanda de EUV para chips de IA y memoria de alto ancho de banda muestra que la capacidad de fabricación avanzada sigue siendo un factor clave para el suministro de aceleradores y cómputo en la nube. Aunque un 6–9% deja margen en la industria, un crecimiento de la demanda superior al de la capacidad EUV puede mantener presión sobre la disponibilidad de memoria y hardware de IA."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
+        },
+        {
+          "id": "2026-12-28-am-4",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Google DeepMind rolls out cryptanalysis safeguards for Gemini Carbon and Neon",
+            "ko": "구글 딥마인드, 제미나이 카본과 네온에 암호해독 안전장치 도입",
+            "ja": "Google DeepMind、Gemini CarbonとNeonに暗号解読対策の安全装置を導入",
+            "es": "Google DeepMind implementa salvaguardas contra criptoanálisis en Gemini Carbon y Neon"
+          },
+          "summary": {
+            "en": "Following a December 2 advisory from the NSA, CISA, and the Office of the National Cyber Director urging faster migration to post-quantum encryption, Google DeepMind said it joined seven other AI labs and internet companies to support the transition. The new safeguards on Gemini Carbon and Neon target attempts to break widely used cryptographic schemes, weaken underlying hardness assumptions, or narrow computational complexity gaps in ways that affect cryptography. DeepMind stated that defensive security reviews, migrating code to post-quantum cryptography, educational study, and math proof assistance remain supported, while acknowledging that dual-use guardrails can occasionally cause unnecessary refusals.",
+            "ko": "구글 딥마인드는 양자내성암호 전환 가속을 촉구한 12월 2일 미국 국가안보국(NSA)·사이버보안인프라보안국(CISA)·국가사이버국장실(ONCD) 권고에 따라 다른 AI 연구소 및 인터넷 기업 7곳과 함께 전환 지원에 동참했다고 밝혔습니다. 제미나이 카본과 네온에 적용되는 새 안전장치는 널리 쓰이는 암호 체계를 해독하거나 암호의 기반이 되는 난이도 가정을 약화시키거나 암호에 영향을 주는 방식으로 계산 복잡도 격차를 줄이려는 시도를 막는 데 목적이 있습니다. 딥마인드는 방어적 보안 점검과 양자내성암호 코드 이전, 교육 목적 학습, 수학 증명 지원은 계속 허용되지만 이중 용도 안전장치 특성상 간혹 불필요한 거절이 발생할 수 있으며 오탐을 줄이기 위해 지속 개선하고 있다고 설명했습니다.",
+            "ja": "Google DeepMindは、耐量子暗号への移行加速を促した12月2日のNSA、CISA、ONCDによる勧告を受け、他のAI研究所およびインターネット企業7社とともに移行支援を表明したと述べました。Gemini CarbonとNeonに導入される新たな安全装置は、広く使われている暗号方式の解読や暗号の安全性の前提を弱める行為、暗号に影響する計算複雑性クラスの差を縮める試みを防ぐものです。DeepMindは、防御的なセキュリティ監査や耐量子暗号への移行支援、教育用途、数学証明の支援は継続するとしつつ、両用分野のガードレールにより時折不要な拒否が起こり得るため誤検知の低減を続けると説明しました。",
+            "es": "Tras un aviso del 2 de diciembre de la NSA, CISA y la Oficina del Director Nacional de Ciberseguridad que instó a acelerar la migración al cifrado poscuántico, Google DeepMind indicó que se unió a otros siete laboratorios de IA y empresas de internet para apoyar la transición. Las nuevas salvaguardas en Gemini Carbon y Neon buscan impedir intentos de romper esquemas criptográficos extendidos, debilitar sus supuestos de dificultad o reducir brechas de complejidad computacional que afecten a la criptografía. DeepMind afirmó que las revisiones defensivas, la migración a cifrado poscuántico, el estudio académico y la asistencia en pruebas matemáticas siguen permitidos, aunque reconoció que los filtros de doble uso pueden causar rechazos innecesarios ocasionales."
+          },
+          "communityReaction": {
+            "en": "Many commenters criticized the policy as security through obscurity, arguing that restricting cryptanalysis weakens encryption security and raising concerns about government influence and tighter guardrails for everyday users. Others noted that government caution around encryption protecting banks and militaries is understandable, appreciated DeepMind's candid explanation, and said Gemini has historically produced fewer false positives for cybersecurity work than other frontier labs.",
+            "ko": "많은 댓글 작성자들은 암호해독을 막는 것이 모호함에 의존한 보안에 불과하며 오히려 암호 안전성을 해친다고 비판했고, 정부 개입과 일반 사용자에 대한 과도한 제한을 우려했습니다. 반면 은행과 군사 시스템이 의존하는 암호에 대한 정부의 신중한 대응은 이해할 만하다는 의견과 함께, 딥마인드의 솔직한 설명을 긍정적으로 보며 제미나이가 그동안 사이버보안 분야에서 다른 최첨단 연구소보다 오탐이 적었다고 평가하는 반응도 있었습니다.",
+            "ja": "多くのコメントでは、暗号解読の制限は隠蔽によるセキュリティであり暗号の安全性を損なうとの批判が相次ぎ、政府の関与や一般利用者への過度な制限を懸念する声が出ました。一方で、銀行や軍が依存する暗号に対する政府の慎重な姿勢には一定の理解を示す意見や、DeepMindの率直な説明を評価し、Geminiはこれまでサイバーセキュリティ分野での誤拒否が他の最先端研究所より少なかったと指摘する声もありました。",
+            "es": "Muchos comentaristas criticaron la medida como seguridad por oscuridad, argumentando que restringir el criptoanálisis perjudica la seguridad del cifrado y expresando preocupación por la influencia gubernamental y los bloqueos crecientes para usuarios comunes. Otros señalaron que la cautela gubernamental en torno al cifrado usado por bancos y ejércitos es comprensible, valoraron la franqueza de DeepMind y comentaron que Gemini ha tenido menos falsos positivos en ciberseguridad que otros laboratorios rivales."
+          },
+          "hardwareTakeaway": {
+            "en": "Developers and security teams using Gemini Carbon or Neon through cloud services may run into occasional false refusals on dual-use cryptography prompts as the new guardrails take effect. Routine defensive cybersecurity tasks, cryptographic library integration, and post-quantum code migration are intended to remain available.",
+            "ko": "클라우드 서비스로 제미나이 카본이나 네온을 사용하는 개발자와 보안 팀은 새 안전장치 적용 과정에서 이중 용도 암호 관련 요청 시 간혹 불필요한 거절을 겪을 수 있습니다. 다만 일반적인 방어 보안 점검과 암호 라이브러리 적용, 양자내성암호 전환 작업은 기존과 같이 지원될 예정입니다.",
+            "ja": "クラウドサービスでGemini CarbonやNeonを使う開発者やセキュリティ担当者は、新しい安全装置の導入に伴い、両用的な暗号関連プロンプトで時折誤拒否に遭う可能性があります。通常の防御的なセキュリティ作業や暗号ライブラリの実装、耐量子暗号への移行作業は引き続き利用できる見込みです。",
+            "es": "Los desarrolladores y equipos de seguridad que usan Gemini Carbon o Neon en la nube pueden encontrar rechazos innecesarios ocasionales en consultas criptográficas de doble uso a medida que se despliegan estos controles. Las tareas rutinarias de seguridad defensiva, el uso de bibliotecas criptográficas y la migración a cifrado poscuántico están pensados para seguir funcionando."
+          },
+          "sourceName": "Google DeepMind",
+          "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Readers debated whether AI labs and governments should restrict dual-use capabilities like cryptanalysis on frontier models, alongside whether Intel's high-memory inference GPUs and remaining global EUV headroom can ease dependence on Nvidia and ASML.",
+          "ko": "독자들은 AI 연구소와 정부가 최첨단 모델의 암호해독 같은 이중 용도 기능을 제한해야 하는지를 두고 논쟁했으며, 인텔의 고용량 메모리 추론 GPU와 전 세계 EUV 여력이 엔비디아와 ASML 의존도를 완화할 수 있을지도 논의했습니다.",
+          "ja": "読者の間では、AI研究所や政府が最先端モデルにおける暗号解読のような両用機能を制限すべきかどうかが議論され、Intelの大容量メモリ推論GPUや世界のEUV余力がNvidiaとASMLへの依存を和らげられるかについても意見が交わされました。",
+          "es": "Los lectores debatieron si los laboratorios de IA y los gobiernos deben restringir capacidades de doble uso como el criptoanálisis en modelos avanzados, así como si las GPU de inferencia con gran memoria de Intel y el margen mundial de EUV pueden aliviar la dependencia de Nvidia y ASML."
+        },
+        "praised": {
+          "en": "Commenters welcomed Intel's 480GB LPDDR5X capacity and 350-watt PCIe design as a potential competitor to Nvidia, praised the memory bandwidth implied by its DeepSeek demo, and noted that Gemini has historically produced fewer false positives for cybersecurity work than competing frontier labs.",
+          "ko": "댓글 작성자들은 인텔의 480GB LPDDR5X 메모리 용량과 350와트 PCIe 설계가 엔비디아의 경쟁 대안이 될 수 있다는 점을 긍정적으로 평가했으며, 딥시크 데모에서 드러난 메모리 대역폭과 제미나이가 그동안 사이버보안 분야에서 경쟁 최첨단 연구소보다 오탐이 적었다는 점을 호평했습니다.",
+          "ja": "コメントでは、Intelの480GB LPDDR5Xメモリ容量と350ワットのPCIe設計がNvidiaへの対抗馬になり得る点や、DeepSeekのデモで示されたメモリ帯域幅が評価されたほか、Geminiはサイバーセキュリティ用途での誤拒否が他の最先端研究所より少なかったとの声もありました。",
+          "es": "Los comentaristas valoraron la capacidad de 480GB de memoria LPDDR5X y el diseño PCIe de 350 vatios de Intel como una posible alternativa a Nvidia, elogiaron el ancho de banda de memoria reflejado en su demostración de DeepSeek y señalaron que Gemini ha tenido menos falsos positivos en ciberseguridad que otros laboratorios rivales."
+        },
+        "criticized": {
+          "en": "Critics pushed back against Gemini's cryptanalysis restrictions as security through obscurity and over-guardrailing, faulted Intel for publishing quantized benchmarks without full-precision numbers and sped-up demo videos, and complained about hardware monopolies, high RAM prices, and tight GPU supply.",
+          "ko": "비판 측에서는 제미나이의 암호해독 제한이 모호함에 의존한 보안이자 과도한 제한이라고 반발했고, 인텔이 전체 정밀도 수치 없이 양자화 벤치마크와 속도를 높인 데모 영상만 공개한 점을 지적했으며, 하드웨어 독점과 높은 RAM 가격, 부족한 GPU 공급에 불만을 제기했습니다.",
+          "ja": "批判的な意見では、Geminiの暗号解読制限が隠蔽によるセキュリティや過度な制限にあたると反発したほか、Intelがフル精度の数値を示さずに量子化ベンチマークや早送りしたデモ動画を公開した点を問題視し、ハードウェアの独占やRAM価格の高騰、GPU供給不足への不満も挙げられました。",
+          "es": "Las críticas rechazaron las restricciones de criptoanálisis de Gemini por considerarlas seguridad por oscuridad y exceso de bloqueos, cuestionaron que Intel publicara pruebas cuantizadas sin cifras de precisión completa y videos acelerados, y expresaron malestar por los monopolios de hardware, los altos precios de la RAM y la escasez de GPU."
+        },
+        "bottomLine": {
+          "en": "The 480GB, 350-watt D270 targets data center inference for large models and concurrent workloads rather than personal computers, and pricing has not been announced yet. For running Qwen 4 35B-A3B locally on a PC or Mac today, the model requires 21 GB of memory with 24 GB recommended.",
+          "ko": "480GB 메모리와 350와트 설계의 D270은 개인용 PC보다는 대형 모델과 동시 추론을 처리하는 데이터센터를 겨냥한 제품이며 아직 가격은 공개되지 않았습니다. 현재 개인용 PC나 맥에서 Qwen 4 35B-A3B를 로컬로 실행하려면 최소 21 GB의 메모리가 필요하며 24 GB가 권장됩니다.",
+          "ja": "480GBメモリと350ワット設計のD270は個人向けPCではなく大規模モデルや同時推論を扱うデータセンター向けであり、価格はまだ公表されていません。現在PCやMacでQwen 4 35B-A3Bをローカル実行する場合、必要メモリは21 GB、推奨メモリは24 GBです。",
+          "es": "La D270 de 480GB y 350 vatios está orientada a inferencia en centros de datos para modelos grandes y cargas simultáneas, no a PCs personales, y su precio aún no se ha anunciado. Para ejecutar Qwen 4 35B-A3B de forma local en un PC o Mac hoy, el modelo necesita 21 GB de memoria y se recomiendan 24 GB."
+        }
+      },
+      "shortsIdea": {
+        "en": "Intel details 480GB GPU D270 software support and early Qwen4 benchmarks",
+        "ko": "인텔, 480GB 메모리 GPU D270의 AI 모델 지원 및 초기 Qwen4 성능 공개",
+        "ja": "Intel、480GBメモリ搭載GPU D270のAIモデル対応と初期Qwen4性能を発表",
+        "es": "Intel detalla el soporte de software y las primeras pruebas de Qwen4 en su GPU D270 de 480GB"
+      },
+      "sourcesTracked": [
+        "Hacker News",
+        "AI타임스",
+        "Google DeepMind"
+      ],
+      "readingTimeMin": 4
+    },
     {
       "slug": "2026-12-27-daily-ai-briefing",
       "issueNumber": 16,
