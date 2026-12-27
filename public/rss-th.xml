@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/th/</link>
     <description>สแกนสเปก WebGPU 100% ในเบราว์เซอร์ คำนวณความคุ้มค่าเป็นเงินบาท และสูตร Cloud AI ฟรี 100%</description>
     <language>th</language>
-    <lastBuildDate>Sun, 27 Dec 2026 10:11:26 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 22:14:49 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-th.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — เช็กสเปก Local AI · เทียบซื้อเครื่อง vs คลาวด์ (ภาษาไทย)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/th/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/trends/</guid>
       <description>สแกนสเปก WebGPU 100% ในเบราว์เซอร์ คำนวณความคุ้มค่าเป็นเงินบาท และสูตร Cloud AI ฟรี 100%</description>
+    </item>
+    <item>
+      <title>Intel details 480GB GPU D270 software support and early Qwen4 benchmarks (+3 more AI stories)</title>
+      <link>https://aispeclab.com/th/news/2026-12-28-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/th/news/2026-12-28-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Sun, 27 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Amazon reportedly in talks to connect OpenAI and Meta agents to its store (+2 more AI stories)</title>
@@ -130,157 +137,150 @@
       <pubDate>Tue, 08 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Dec 2026 Frontier Clash: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 &amp; The 1M-Context Open-Weight Surge</title>
-      <link>https://aispeclab.com/th/news/2026-12-08-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/th/news/2026-12-08-daily-ai-briefing/</guid>
-      <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
-      <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
       <title>RTX 5090 vs RTX 5080 สำหรับ Local AI (2026): VRAM ความเร็ว และราคา</title>
       <link>https://aispeclab.com/th/guides/rtx-5090-vs-rtx-5080-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/rtx-5090-vs-rtx-5080-local-ai/</guid>
-      <description>RTX 5090 (32GB) vs RTX 5080 (16GB) for local LLMs: usable VRAM, model sizes each card can run, tok/s, power draw and price. See which models fit your GPU.</description>
+      <description>RTX 5090 (32GB) vs RTX 5080 (16GB) สำหรับรัน Local LLM: VRAM ที่ใช้ได้จริง ขนาดโมเดลที่แต่ละการ์ดรันได้ ความเร็ว tok/s การกินไฟ และราคา ดูว่าโมเดลไหนพอดีกับการ์ดจอของคุณ</description>
       <pubDate>Thu, 17 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>RTX 4060 (8GB) vs. RTX 3060 (12GB) for Local AI: Why Real Users Still Pick the Older 12GB Card</title>
+      <title>RTX 4060 (8GB) vs. RTX 3060 (12GB) สำหรับ Local AI: ทำไมคนใช้งานจริงยังเลือกการ์ดรุ่นเก่า 12GB</title>
       <link>https://aispeclab.com/th/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/rtx-4060-8gb-vs-rtx-3060-12gb-local-ai/</guid>
-      <description>Synthesizing real-world r/LocalLLaMA feedback: why 8GB VRAM hits a brutal PCIe offload cliff once context grows, and how the 3060 12GB unlocks 14B models &amp; FLUX FP8.</description>
+      <description>สรุปเสียงสะท้อนจากผู้ใช้จริงใน r/LocalLLaMA: ทำไม VRAM 8GB ถึงเจอคอขวดความเร็วตกฮวบตอนแบ่งโหลดผ่าน PCIe ทันทีที่ Context ยาวขึ้น และทำไม 3060 12GB ถึงปลดล็อกโมเดล 14B กับ FLUX FP8 ได้</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>MacBook Air M4 (16GB vs. 24GB) for Local AI: Real MLX Speeds, Fanless Heat &amp; Mac mini Warnings</title>
+      <title>MacBook Air M4 (16GB vs. 24GB) สำหรับ Local AI: ความเร็ว MLX จริง ความร้อนไร้พัดลม และข้อควรระวังเทียบกับ Mac mini</title>
       <link>https://aispeclab.com/th/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/macbook-air-m4-16gb-vs-24gb-local-ai-review/</guid>
-      <description>Real owner reports from r/LocalLLaMA &amp; r/MacBookAir: why 24GB is the true sweet spot, why Apple MLX beats GGUF, and when fanless throttling means you should buy a Mac mini M4 instead.</description>
+      <description>รายงานจากเจ้าของเครื่องจริงใน r/LocalLLaMA &amp; r/MacBookAir: ทำไม 24GB ถึงเป็นจุดลงตัวที่แท้จริง, ทำไม Apple MLX ถึงชนะ GGUF และเมื่อไรที่การลดความเร็วจากความร้อนของเครื่องไร้พัดลมแปลว่าคุณควรซื้อ Mac mini M4 แทน</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>EXAONE 3.5 vs. Qwen 2.5 vs. Gemma 2: Honest User Reviews for Korean, Japanese &amp; Multilingual Local AI</title>
+      <title>เทียบ EXAONE 3.5 vs. Qwen 2.5 vs. Gemma 2: รีวิวตรงไปตรงมาจากผู้ใช้จริงสำหรับ Local AI ภาษาเกาหลี ญี่ปุ่น และหลายภาษา</title>
       <link>https://aispeclab.com/th/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/exaone-3-5-vs-qwen-2-5-korean-multilingual-review/</guid>
-      <description>Why global benchmarks rarely tell the full story for non-English users: real user comparisons of natural tone, &quot;translationese,&quot; JSON instruction adherence, and ecosystem support.</description>
+      <description>ทำไมผลเบนช์มาร์กระดับโลกมักบอกเรื่องราวไม่ครบสำหรับผู้ใช้ที่ไม่ใช่ภาษาอังกฤษ: เปรียบเทียบจากประสบการณ์จริงทั้งความเป็นธรรมชาติของสำนวน อาการ &quot;ภาษาแปลแข็งๆ&quot; การทำตามคำสั่ง JSON และการรองรับของระบบนิเวศ</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>DeepSeek-R1 Distill (14B &amp; 32B) Local Review: Brilliant Bug Hunter, But Watch the 20 tok/s Rule</title>
+      <title>รีวิวรัน DeepSeek-R1 Distill (14B &amp; 32B) แบบ Local: นักล่าบั๊กฝีมือฉกาจ แต่ต้องระวังกฎ 20 tok/s</title>
       <link>https://aispeclab.com/th/guides/deepseek-r1-distill-14b-32b-real-user-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/deepseek-r1-distill-14b-32b-real-user-review/</guid>
-      <description>Why r/LocalLLaMA developers love DeepSeek-R1 Distill for architecture design &amp; complex bugs — and why running reasoning models below 20 tok/s feels painfully slow.</description>
+      <description>ทำไมนักพัฒนาใน r/LocalLLaMA ถึงหลงรัก DeepSeek-R1 Distill สำหรับการออกแบบสถาปัตยกรรมระบบและแก้บั๊กซับซ้อน และทำไมการรันโมเดลสายคิดวิเคราะห์ต่ำกว่า 20 tok/s ถึงให้ความรู้สึกช้าจนหงุดหงิด</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>VS Code + Continue + Ollama (Qwen 2.5 Coder) vs. GitHub Copilot: Can Free Local AI Replace Your Subscription?</title>
+      <title>เทียบ VS Code + Continue + Ollama (Qwen 2.5 Coder) vs. GitHub Copilot: Local AI ฟรีใช้แทนแบบเสียรายเดือนได้จริงไหม?</title>
       <link>https://aispeclab.com/th/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/vscode-continue-ollama-qwen-coder-vs-copilot/</guid>
-      <description>Honest feedback from engineers who migrated from Copilot to local Qwen 2.5 Coder (7B/14B/32B): autocomplete latency, FIM quality, setup friction, and the winning hybrid BYOK trick.</description>
+      <description>ฟีดแบ็กตรงไปตรงมาจากวิศวกรที่ย้ายจาก Copilot มารัน Qwen 2.5 Coder (7B/14B/32B) แบบ Local: ความหน่วงของระบบเติมโค้ดอัตโนมัติ คุณภาพ FIM ความยุ่งยากในการตั้งค่า และทริกแบบไฮบริด BYOK ที่ลงตัวที่สุด</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>FLUX.1 Dev vs. Schnell vs. SDXL on 8GB, 12GB &amp; 16GB VRAM: Why r/StableDiffusion Says 12GB Users Should Skip Schnell</title>
+      <title>เทียบ FLUX.1 Dev vs. Schnell vs. SDXL บน VRAM 8GB, 12GB และ 16GB: ทำไม r/StableDiffusion ถึงแนะนำให้คนใช้ 12GB ข้าม Schnell</title>
       <link>https://aispeclab.com/th/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/flux-1-dev-vs-schnell-vs-sdxl-vram-guide/</guid>
-      <description>Clearing up the #1 VRAM misconception on r/StableDiffusion: FLUX Dev and Schnell use the EXACT same 12B VRAM footprint — here is what actually works best on 8GB, 12GB, and 16GB+ cards.</description>
+      <description>ไขความเข้าใจผิดเรื่อง VRAM อันดับ #1 บน r/StableDiffusion: FLUX Dev และ Schnell กิน VRAM จากขนาด 12B เท่ากันเป๊ะ — นี่คือตัวเลือกที่ใช้งานได้จริงดีที่สุดบนการ์ดจอ 8GB, 12GB และ 16GB+</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Whisper Large v3 Turbo vs. ClovaNote &amp; Otter: The $0 Offline Meeting Transcript Pipeline Users Swear By</title>
+      <title>เทียบ Whisper Large v3 Turbo vs. ClovaNote &amp; Otter: สูตรถอดเทปประชุมแบบออฟไลน์ $0 ที่ผู้ใช้ยกนิ้วให้</title>
       <link>https://aispeclab.com/th/guides/whisper-large-v3-turbo-offline-transcription-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/whisper-large-v3-turbo-offline-transcription-review/</guid>
-      <description>Why combining Whisper Large v3 Turbo (only 1.6 GB!) with a local LLM (EXAONE 3.5 / Qwen 2.5) is called the #1 everyday local AI cheat code for students, journalists, and office teams.</description>
+      <description>ทำไมการจับคู่ Whisper Large v3 Turbo (ขนาดแค่ 1.6 GB!) กับ Local LLM (EXAONE 3.5 / Qwen 2.5) ถึงถูกเรียกว่าสูตรโกง Local AI ประจำวันอันดับ #1 สำหรับนักศึกษา นักข่าว และทีมงานออฟฟิศ</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Smartphone Offline AI Reality Check: PocketPal AI &amp; Draw Things Heat, Battery &amp; OOM Crash Limits</title>
+      <title>เช็กความจริง AI ออฟไลน์บนสมาร์ตโฟน: ขีดจำกัดความร้อน แบตเตอรี่ และอาการเด้งเพราะ OOM ของ PocketPal AI และ Draw Things</title>
       <link>https://aispeclab.com/th/guides/smartphone-offline-ai-pocketpal-draw-things-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/smartphone-offline-ai-pocketpal-draw-things-review/</guid>
-      <description>Can an iPhone 16 Pro or Galaxy S25 really replace ChatGPT in Airplane Mode? Honest mobile owner takeaways on 1.5B vs 3B vs 7B models, warmth, and avoiding App Store scam clones.</description>
+      <description>iPhone 16 Pro หรือ Galaxy S25 ใช้แทน ChatGPT ในโหมดเครื่องบินได้จริงไหม? รีวิวตรงไปตรงมาจากผู้ใช้มือถือเรื่องโมเดล 1.5B vs 3B vs 7B ความร้อน และวิธีเลี่ยงแอปโคลนหลอกลวงบน App Store</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>Is $20/mo Still Worth It? Real User Reviews of ChatGPT Plus vs. Claude Pro vs. Gemini vs. Free Gemini Notebook</title>
+      <title>จ่าย $20/เดือน ยังคุ้มอยู่ไหม? รีวิวจากผู้ใช้จริง: ChatGPT Plus vs. Claude Pro vs. Gemini vs. Gemini Notebook ฟรี</title>
       <link>https://aispeclab.com/th/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/chatgpt-plus-vs-claude-pro-vs-gemini-vs-notebooklm-20-review/</guid>
-      <description>Synthesizing thousands of user reviews from r/ChatGPT, r/ClaudeAI &amp; r/GeminiAI: Claude’s rate-limit frustration, ChatGPT’s Swiss-army polish, Gemini’s 5TB value, and the &quot;Free Gemini Notebook + 1 Sub&quot; Reddit stack.</description>
+      <description>สรุปรีวิวผู้ใช้จริงหลายพันรายจาก r/ChatGPT, r/ClaudeAI และ r/GeminiAI: ปัญหาติดโควต้าใช้งานของ Claude, ความครบเครื่องแบบมีดพับสวิสของ ChatGPT, ความคุ้มค่าพื้นที่ 5TB ของ Gemini และสูตรจัดชุด &quot;Gemini Notebook ฟรี + สมัครแค่ 1 ตัว&quot; จากชาว Reddit</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>2026 Local AI Hardware Guide: How Much VRAM or Unified Memory Do You Really Need?</title>
+      <title>คู่มือฮาร์ดแวร์ Local AI ปี 2026: ต้องใช้ VRAM หรือ Unified Memory เท่าไหร่ถึงจะพอจริง?</title>
       <link>https://aispeclab.com/th/guides/vram-ram-local-ai-buying-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/vram-ram-local-ai-buying-guide/</guid>
-      <description>Stop overspending on CPU cores while underbuying GPU memory. Complete memory thresholds, bandwidth math, and budget tiers for 7B, 14B, 32B, 70B LLMs and FLUX.</description>
+      <description>เลิกทุ่มงบเกินจำเป็นกับคอร์ CPU แล้วซื้อแรมการ์ดจอ (GPU) น้อยเกินไป รวมเกณฑ์หน่วยความจำ สูตรคำนวณแบนด์วิดท์ และระดับงบประมาณสำหรับ LLM ขนาด 7B, 14B, 32B, 70B และ FLUX</description>
       <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>LM Studio vs. Ollama vs. PocketPal AI: Which Free Local AI App Should You Choose?</title>
+      <title>LM Studio vs. Ollama vs. PocketPal AI: แอปรัน Local AI ฟรีตัวไหนที่เหมาะกับคุณ?</title>
       <link>https://aispeclab.com/th/guides/lm-studio-vs-ollama-beginner-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/lm-studio-vs-ollama-beginner-guide/</guid>
-      <description>Compare visual ease of use, Apple MLX &amp; Windows Vulkan support, VS Code integration, and offline smartphone apps with real community pros and cons.</description>
+      <description>เปรียบเทียบความง่ายในการใช้งานแบบหน้าต่างกราฟิก การรองรับ Apple MLX และ Windows Vulkan การเชื่อมต่อกับ VS Code และแอปออฟไลน์บนสมาร์ตโฟน พร้อมข้อดี-ข้อเสียจากชุมชนผู้ใช้จริง</description>
       <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>How to Spot Fake Local AI Malware Ads, ClickFix Traps &amp; Scam Mobile Wrapper Apps (2026 Field Guide)</title>
+      <title>วิธีจับโป๊ะโฆษณามัลแวร์ Local AI ปลอม, กับดัก ClickFix และแอปมือถือหุ้มหน้ากากหลอกเก็บเงิน (คู่มือภาคสนามปี 2026)</title>
       <link>https://aispeclab.com/th/guides/anti-scam-local-ai-security-guide/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/anti-scam-local-ai-security-guide/</guid>
-      <description>Three real-world cyberattack patterns targeting local AI newcomers in 2026 — malvertising clones, ClickFix PowerShell lures, and predatory mobile apps — plus a 10-second verification checklist.</description>
+      <description>สามรูปแบบการโจมตีไซเบอร์ที่เกิดขึ้นจริงซึ่งเล็งเป้ามือใหม่สาย Local AI ในปี 2026 — เว็บโคลนจากโฆษณามัลแวร์, กับดักล่อให้รัน ClickFix PowerShell และแอปมือถือขูดรีด — พร้อมเช็กลิสต์ตรวจสอบใน 10 วินาที</description>
       <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
-      <title>The $0/mo Hybrid AI Workflow: Keeping Private Files Local While Using Free Cloud AI Safely</title>
+      <title>เวิร์กโฟลว์ Hybrid AI $0/เดือน: เก็บไฟล์ส่วนตัวไว้ในเครื่อง พร้อมใช้ Cloud AI ฟรีอย่างปลอดภัย</title>
       <link>https://aispeclab.com/th/guides/hybrid-local-cloud-ai-privacy-workflow/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/guides/hybrid-local-cloud-ai-privacy-workflow/</guid>
-      <description>The practical Traffic-Light Privacy Rule separating confidential offline tasks from Free Cloud AI research so you get peak intelligence and airtight security for $0/month.</description>
+      <description>กฎความเป็นส่วนตัวแบบไฟจราจรที่ใช้งานได้จริง แยกงานลับแบบออฟไลน์ออกจากงานค้นคว้าบน Cloud AI ฟรี เพื่อให้ได้ทั้งความฉลาดขั้นสุดและความปลอดภัยแน่นหนาในราคา $0/เดือน</description>
       <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4060 (8GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/rtx-4060-8gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/rtx-4060-8gb/</guid>
-      <description>NVIDIA GeForce RTX 4060 (8GB) delivers 272 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
+      <description>NVIDIA GeForce RTX 4060 (8GB) ให้แบนด์วิดท์ CUDA 272 GB/s พร้อม VRAM แยก 8GB (พื้นที่ใช้งานจริงอย่างปลอดภัย 7GB) แนะนำให้เปิด Flash Attention และ KV-cache quantization ใน LM Studio หรือ Ollama เพื่อรองรับบริบท PDF ที่ยาวขึ้นใน VRAM</description>
+    </item>
+    <item>
+      <title>iPhone 18 Pro (12GB · A20 Pro) — Local AI Compatibility</title>
+      <link>https://aispeclab.com/th/device/iphone-18-pro/</link>
+      <guid isPermaLink="true">https://aispeclab.com/th/device/iphone-18-pro/</guid>
+      <description>iPhone 18 Pro (12GB · A20 Pro) (RAM 12GB, พื้นที่ใช้งานปลอดภัย ~7.2GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI, Private LLM หรือ Draw Things ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ</description>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 3060 (12GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/rtx-3060-12gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/rtx-3060-12gb/</guid>
-      <description>NVIDIA GeForce RTX 3060 (12GB) delivers 360 GB/s CUDA bandwidth with 12GB dedicated VRAM (11GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
+      <description>NVIDIA GeForce RTX 3060 (12GB) ให้แบนด์วิดท์ CUDA 360 GB/s พร้อม VRAM แยก 12GB (พื้นที่ใช้งานจริงอย่างปลอดภัย 11GB) แนะนำให้เปิด Flash Attention และ KV-cache quantization ใน LM Studio หรือ Ollama เพื่อรองรับบริบท PDF ที่ยาวขึ้นใน VRAM</description>
     </item>
     <item>
       <title>iPhone 16 Pro (8GB · A18 Pro) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/iphone-16-pro/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/iphone-16-pro/</guid>
-      <description>iPhone 16 Pro (8GB · A18 Pro) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
+      <description>iPhone 16 Pro (8GB · A18 Pro) (RAM 8GB, พื้นที่ใช้งานปลอดภัย ~4.8GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI, Private LLM หรือ Draw Things ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ</description>
     </item>
     <item>
       <title>NVIDIA GeForce RTX 4090 (24GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/rtx-4090-24gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/rtx-4090-24gb/</guid>
-      <description>NVIDIA GeForce RTX 4090 (24GB) delivers 1008 GB/s CUDA bandwidth with 24GB dedicated VRAM (23GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
+      <description>NVIDIA GeForce RTX 4090 (24GB) ให้แบนด์วิดท์ CUDA 1008 GB/s พร้อม VRAM แยก 24GB (พื้นที่ใช้งานจริงอย่างปลอดภัย 23GB) แนะนำให้เปิด Flash Attention และ KV-cache quantization ใน LM Studio หรือ Ollama เพื่อรองรับบริบท PDF ที่ยาวขึ้นใน VRAM</description>
     </item>
     <item>
       <title>MacBook Air M4 (16GB Unified) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/macbook-air-m4-16gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/macbook-air-m4-16gb/</guid>
-      <description>MacBook Air M4 (16GB Unified) shares 16GB Unified Memory (~11.2GB safely usable at 120 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.</description>
+      <description>MacBook Air M4 (16GB Unified) แชร์ Unified Memory ขนาด 16GB (ใช้งานได้อย่างปลอดภัย ~11.2GB ที่ความเร็ว 120 GB/s) โดยตรงกับคอร์ Metal GPU แนะนำให้เลือกใช้โมเดล Apple MLX ใน LM Studio หรือ Ollama เพื่อรัน Local AI ได้อย่างเงียบ เย็น และประหยัดพลังงาน</description>
     </item>
     <item>
       <title>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) — Local AI Compatibility</title>
       <link>https://aispeclab.com/th/device/galaxy-s25-ultra/</link>
       <guid isPermaLink="true">https://aispeclab.com/th/device/galaxy-s25-ultra/</guid>
-      <description>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.</description>
+      <description>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) (RAM 12GB, พื้นที่ใช้งานปลอดภัย ~7.2GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI หรือ MLC Chat ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ</description>
     </item>
     <item>
-      <title>NVIDIA GeForce RTX 5090 (32GB) — Local AI Compatibility</title>
-      <link>https://aispeclab.com/th/device/rtx-5090-32gb/</link>
-      <guid isPermaLink="true">https://aispeclab.com/th/device/rtx-5090-32gb/</guid>
-      <description>NVIDIA GeForce RTX 5090 (32GB) delivers 1792 GB/s CUDA bandwidth with 32GB dedicated VRAM (31GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-    </item>
-    <item>
-      <title>iPhone 16 Pro Max (8GB · A18 Pro) — Local AI Compatibility</title>
-      <link>https://aispeclab.com/th/device/iphone-16-pro-max/</link>
-      <guid isPermaLink="true">https://aispeclab.com/th/device/iphone-16-pro-max/</guid>
-      <description>iPhone 16 Pro Max (8GB · A18 Pro) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
+      <title>iPhone 17 Pro (12GB · A19 Pro) — Local AI Compatibility</title>
+      <link>https://aispeclab.com/th/device/iphone-17-pro/</link>
+      <guid isPermaLink="true">https://aispeclab.com/th/device/iphone-17-pro/</guid>
+      <description>iPhone 17 Pro (12GB · A19 Pro) (RAM 12GB, พื้นที่ใช้งานปลอดภัย ~7.2GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI, Private LLM หรือ Draw Things ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ</description>
     </item>
   </channel>
 </rss>

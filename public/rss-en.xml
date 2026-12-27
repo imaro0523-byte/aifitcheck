@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/en/</link>
     <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 10:11:26 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 22:14:49 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-en.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Hardware Compatibility (English)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/en/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/trends/</guid>
       <description>100% local browser WebGPU checker, Mac mini/DGX Spark vs Cloud AI calculator, weekly rankings, and daily AI briefings.</description>
+    </item>
+    <item>
+      <title>Intel details 480GB GPU D270 software support and early Qwen4 benchmarks (+3 more AI stories)</title>
+      <link>https://aispeclab.com/en/news/2026-12-28-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-28-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Sun, 27 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Amazon reportedly in talks to connect OpenAI and Meta agents to its store (+2 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-09-daily-ai-briefing/</guid>
       <description>Today’s briefing breaks down how compact single-GPU models and open-weight coding agents are eating into paid subscription share—plus real developer reactions from HN, GeekNews, and Reddit.</description>
       <pubDate>Tue, 08 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Dec 2026 Frontier Clash: Claude Fable 5.2 vs Gemini 4 vs GPT-6.2 &amp; The 1M-Context Open-Weight Surge</title>
-      <link>https://aispeclab.com/en/news/2026-12-08-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-08-daily-ai-briefing/</guid>
-      <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
-      <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 for Local AI (2026): VRAM, Speed &amp; Price</title>
@@ -241,6 +241,12 @@
       <description>NVIDIA GeForce RTX 4060 (8GB) delivers 272 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
     </item>
     <item>
+      <title>iPhone 18 Pro (12GB · A20 Pro) — Local AI Compatibility</title>
+      <link>https://aispeclab.com/en/device/iphone-18-pro/</link>
+      <guid isPermaLink="true">https://aispeclab.com/en/device/iphone-18-pro/</guid>
+      <description>iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
+    </item>
+    <item>
       <title>NVIDIA GeForce RTX 3060 (12GB) — Local AI Compatibility</title>
       <link>https://aispeclab.com/en/device/rtx-3060-12gb/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-3060-12gb/</guid>
@@ -271,16 +277,10 @@
       <description>Samsung Galaxy S25 Ultra (12GB · Snapdragon 8 Elite) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.</description>
     </item>
     <item>
-      <title>NVIDIA GeForce RTX 5090 (32GB) — Local AI Compatibility</title>
-      <link>https://aispeclab.com/en/device/rtx-5090-32gb/</link>
-      <guid isPermaLink="true">https://aispeclab.com/en/device/rtx-5090-32gb/</guid>
-      <description>NVIDIA GeForce RTX 5090 (32GB) delivers 1792 GB/s CUDA bandwidth with 32GB dedicated VRAM (31GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.</description>
-    </item>
-    <item>
-      <title>iPhone 16 Pro Max (8GB · A18 Pro) — Local AI Compatibility</title>
-      <link>https://aispeclab.com/en/device/iphone-16-pro-max/</link>
-      <guid isPermaLink="true">https://aispeclab.com/en/device/iphone-16-pro-max/</guid>
-      <description>iPhone 16 Pro Max (8GB · A18 Pro) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
+      <title>iPhone 17 Pro (12GB · A19 Pro) — Local AI Compatibility</title>
+      <link>https://aispeclab.com/en/device/iphone-17-pro/</link>
+      <guid isPermaLink="true">https://aispeclab.com/en/device/iphone-17-pro/</guid>
+      <description>iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.</description>
     </item>
   </channel>
 </rss>
