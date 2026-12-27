@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
-import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, writePrompt } from '../write-story-short.mjs';
+import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, viewerProblems, viewerPrompt, writePrompt } from '../write-story-short.mjs';
 
 const SOURCE = 'Two broken phones bought for $340 run a 35B model at 25 tokens per second with 14GB each.';
 const topics = ['phone', 'dollar', 'ram'];
@@ -15,6 +15,7 @@ function story(change = {}) {
   return {
     slug: 'Broken Phones!', title: '액정 깨진 폰의 재취업 근황', headline: ['액정 깨진 폰의', '재취업 근황'],
     description: '깨진 폰 이야기.', comment: '서랍을 다시 봄', derived: [],
+    arc: { question: '왜 샀나', answer: '인공지능을 돌리려고', meaning: '깨진 폰도 쓸모가 있다' },
     beats: [0, 3, 6, 9].map((n) => ({ shots: shots.slice(n, n + 3) })), ...change,
   };
 }
@@ -166,4 +167,23 @@ test('writePrompt passes bank hookKo and headlineKo as optional non-fact suggest
   const bad = story();
   bad.beats[0].shots[0].big = '999달러';
   assert.match(storyProblems(bad, { source: `${bankArticle.title} ${bankArticle.body} ${bankArticle.published}` }).join(), /999/);
+});
+
+test('a story without a question, an answer and a meaning is refused', () => {
+  assert.ok(problems(story({ arc: undefined })).some((p) => p.includes('arc.answer')));
+  assert.ok(problems(story({ arc: { question: 'a', answer: ' ', meaning: 'b' } })).some((p) => p.includes('arc.answer')));
+});
+
+test('a viewer who finds no answer or no meaning sends the story back', () => {
+  assert.deepEqual(viewerProblems({ happened: 'x', answer: 'y', meaning: 'z', lost: [] }), []);
+  assert.equal(viewerProblems({ happened: 'x', answer: '', meaning: ' ', lost: ['뜬금없는 문장'] }).length, 3);
+  assert.deepEqual(viewerProblems({ answer: 'y', meaning: 'z', lost: ['하나'] }), []);
+  assert.equal(viewerProblems({ answer: 'y', meaning: 'z', lost: ['하나', '둘'] }).length, 2);
+  assert.equal(viewerProblems(null).length, 2);
+});
+
+test('the viewer sees the narration only, never the article or the planned answer', () => {
+  const p = viewerPrompt(story());
+  assert.ok(p.includes('깨진 폰으로 인공지능을 돌림'));
+  assert.ok(!p.includes('인공지능을 돌리려고'));
 });

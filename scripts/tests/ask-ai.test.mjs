@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  AGY_FIRST_UNTIL,
   AGY_SETTINGS,
   agyArgs,
   askAi,
@@ -13,8 +12,6 @@ import {
 
 const ok = (model) => async () => ({ json: { from: model }, model });
 const broken = (msg) => async () => { throw new Error(msg); };
-const BEFORE_CUTOFF = Date.parse('2026-12-27T19:49:00+09:00');
-const AFTER_CUTOFF = Date.parse('2026-12-27T19:51:00+09:00');
 
 test('the subscription answers first and the paid API is not touched', async () => {
   let paidCalls = 0;
@@ -36,23 +33,13 @@ test('the backup run may use the paid API', async () => {
   assert.equal(r.model, 'gemini');
 });
 
-test('before the cutoff date Antigravity is tried first and Claude second', async () => {
+test('Antigravity is tried first and Claude second', async () => {
   const order = [];
   const antigravity = async () => { order.push('agy'); return { json: { ok: 1 }, model: 'agy' }; };
   const claude = async () => { order.push('claude'); return { json: { ok: 2 }, model: 'claude' }; };
-  const r = await askAi('hi', { antigravity, claude, paid: broken('paid'), allowPaid: true, now: BEFORE_CUTOFF });
+  const r = await askAi('hi', { antigravity, claude, paid: broken('paid'), allowPaid: true });
   assert.equal(r.model, 'agy');
   assert.deepEqual(order, ['agy']);
-  assert.equal(AGY_FIRST_UNTIL, Date.parse('2026-12-27T19:50:00+09:00'));
-});
-
-test('after the cutoff date Claude is tried first and Antigravity second', async () => {
-  const order = [];
-  const antigravity = async () => { order.push('agy'); return { json: { ok: 1 }, model: 'agy' }; };
-  const claude = async () => { order.push('claude'); return { json: { ok: 2 }, model: 'claude' }; };
-  const r = await askAi('hi', { antigravity, claude, paid: broken('paid'), allowPaid: true, now: AFTER_CUTOFF });
-  assert.equal(r.model, 'claude');
-  assert.deepEqual(order, ['claude']);
 });
 
 test('when the first subscription fails it logs one short line and falls back to the second', async () => {
@@ -65,7 +52,6 @@ test('when the first subscription fails it logs one short line and falls back to
       claude: ok('claude-sonnet'),
       paid: broken('paid'),
       allowPaid: false,
-      now: BEFORE_CUTOFF,
     });
     assert.equal(r.model, 'claude-sonnet');
     assert.equal(warnings.length, 1);
@@ -82,7 +68,6 @@ test('after the cutoff date a failing Claude falls back to Antigravity', async (
     antigravity: ok('agy-neon'),
     paid: broken('paid'),
     allowPaid: false,
-    now: AFTER_CUTOFF,
   });
   assert.equal(r.model, 'agy-neon');
 });
@@ -91,13 +76,13 @@ test('when all subscriptions fail every reason is in the error and paid is used 
   let paidCalls = 0;
   const paid = async () => { paidCalls++; throw new Error('gemini depleted'); };
   await assert.rejects(
-    askAi('hi', { antigravity: broken('agy missing'), claude: broken('claude timeout'), paid, allowPaid: false, now: BEFORE_CUTOFF }),
+    askAi('hi', { antigravity: broken('agy missing'), claude: broken('claude timeout'), paid, allowPaid: false }),
     (err) => /agy missing/.test(err.message) && /claude timeout/.test(err.message),
   );
   assert.equal(paidCalls, 0);
 
   await assert.rejects(
-    askAi('hi', { antigravity: broken('agy missing'), claude: broken('claude timeout'), paid, allowPaid: true, now: BEFORE_CUTOFF }),
+    askAi('hi', { antigravity: broken('agy missing'), claude: broken('claude timeout'), paid, allowPaid: true }),
     (err) => /agy missing/.test(err.message) && /claude timeout/.test(err.message) && /gemini depleted/.test(err.message),
   );
   assert.equal(paidCalls, 1);
@@ -137,7 +122,7 @@ test('a provider that failed once is tried last for the rest of the run', async 
   let agyCalls = 0;
   const opts = {
     antigravity: async () => { agyCalls++; throw new Error('quota'); },
-    claude: ok('claude'), paid: broken('paid'), allowPaid: false, now: BEFORE_CUTOFF,
+    claude: ok('claude'), paid: broken('paid'), allowPaid: false,
   };
   const warn = console.warn;
   console.warn = () => {};

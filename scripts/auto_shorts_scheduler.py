@@ -374,10 +374,10 @@ def unrendered_story(history: list[dict]) -> Path | None:
 def make_story(history: list[dict]) -> tuple[bool, str]:
     """Render a waiting story script, or write one about today's news first (text comes from the subscription)."""
 
-    def run(*args: str) -> tuple[bool, str]:
+    def run(*args: str, timeout: int = 900) -> tuple[bool, str]:
         done = subprocess.run(
             list(args), cwd=str(ROOT), stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True,
-            encoding="utf-8", errors="replace", check=False, timeout=900, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
+            encoding="utf-8", errors="replace", check=False, timeout=timeout, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         return done.returncode == 0, (done.stdout or "").strip()
 
@@ -387,7 +387,7 @@ def make_story(history: list[dict]) -> tuple[bool, str]:
             today = dt.datetime.now(KST).strftime("%Y-%m-%d")
             if len(list(STORIES_DIR.glob(f"story-{today}-*"))) >= MAX_STORIES_PER_DAY:
                 return False, f"사건형 쇼츠: 오늘 제작 한도({MAX_STORIES_PER_DAY}편)를 썼습니다."
-            ok, out = run("node", str(SCRIPTS_DIR / "write-story-short.mjs"))
+            ok, out = run("node", str(SCRIPTS_DIR / "write-story-short.mjs"), timeout=2400)  # up to 3 stories, 3 drafts each
             script = unrendered_story(history)
             if not ok or script is None:
                 return False, f"사건형 쇼츠 대본 실패: {out[-200:]}"

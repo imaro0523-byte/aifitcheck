@@ -10,13 +10,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-const AGY_MODEL = process.env.AGY_NEWS_MODEL || 'gemini-4-neon-xhigh';
+const AGY_MODEL = process.env.AGY_NEWS_MODEL || 'gemini-4-neon-high';
 const CLAUDE_MODEL = process.env.CLAUDE_NEWS_MODEL || 'sonnet';
 const GEMINI_BASE = (process.env.GEMINI_API_BASE || 'https://generativelanguage.googleapis.com').replace(/\/+$/, '');
 const GEMINI_MODELS = ['gemini-helium', 'gemini-3.5-flash-lite'];
-
-// Try Antigravity before Claude until the owner's expiring Antigravity quota window ends.
-export const AGY_FIRST_UNTIL = Date.parse('2026-12-27T19:50:00+09:00');
 
 export const AGY_SETTINGS = Object.freeze({
   agentMode: '',
@@ -200,14 +197,11 @@ export async function askAi(
     claude = askClaudeSubscription,
     paid = askGeminiApi,
     allowPaid = process.env.ALLOW_PAID_API === '1',
-    now = Date.now(),
   } = {},
 ) {
   const providers = subscription
     ? [['subscription', subscription]]
-    : now < AGY_FIRST_UNTIL
-      ? [['antigravity', antigravity], ['claude', claude]]
-      : [['claude', claude], ['antigravity', antigravity]];
+    : [['antigravity', antigravity], ['claude', claude]]; // the owner keeps the Claude quota for other work
   providers.sort((a, b) => failedBefore.has(a[1]) - failedBefore.has(b[1]));
 
   const errors = [];
