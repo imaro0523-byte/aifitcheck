@@ -17,7 +17,7 @@ const UNTRANSLATED: Partial<Record<Locale, readonly string[]>> = {
   ar: UNTRANSLATED_FAMILIES,
   fr: UNTRANSLATED_FAMILIES,
   de: UNTRANSLATED_FAMILIES,
-  pt: UNTRANSLATED_FAMILIES,
+  pt: ['news'],
   it: UNTRANSLATED_FAMILIES,
 };
 

@@ -8,25 +8,29 @@
         "en": "HOT TREND · VIBE CODING",
         "ko": "핫트렌드 · 바이브 코딩 게임",
         "ja": "注目 · バイブコーディング",
-        "es": "TENDENCIA · VIBE CODING"
+        "es": "TENDENCIA · VIBE CODING",
+        "pt": "EM ALTA · VIBE CODING"
       },
       "title": {
         "en": "Build a Playable Web & Mobile Game in 1 Hour Without Knowing Code",
         "ko": "코딩 몰라도 1시간 만에 플레이 가능한 웹·모바일 게임 만들기 공식",
         "ja": "プログラミング未経験でも1時間で遊べるWeb・スマホゲームを作る手順",
-        "es": "Crea un juego web y móvil jugable en 1 hora sin saber programar"
+        "es": "Crea un juego web y móvil jugable en 1 hora sin saber programar",
+        "pt": "Crie um jogo para web e celular em 1 hora sem saber programar"
       },
       "summary": {
         "en": "Over half of Vibe Coding builders in 2026 are non-developers shipping playable HTML5 Canvas, Phaser, and Three.js mini-games directly to Cloudflare Pages using AI coding assistants.",
         "ko": "2026년 바이브 코딩 사용자의 절반 이상은 비전공자입니다. Claude·Cursor·Gemini 같은 AI에게 규칙과 조작감을 지시해 HTML5 Canvas·Phaser·Three.js 미니게임을 만들고 Cloudflare Pages에 0원으로 배포하는 실전 공식입니다.",
         "ja": "2026年のバイブコーディング利用者の半数以上は非エンジニアです。AIにルールと操作感を指示してHTML5/Phaser/Three.jsゲームを作り、無料で公開する実践フローです。",
-        "es": "Más de la mitad de quienes hacen Vibe Coding en 2026 no son programadores: crean minijuegos HTML5, Phaser o Three.js con IA y los publican gratis en Cloudflare Pages."
+        "es": "Más de la mitad de quienes hacen Vibe Coding en 2026 no son programadores: crean minijuegos HTML5, Phaser o Three.js con IA y los publican gratis en Cloudflare Pages.",
+        "pt": "Em 2026, mais da metade de quem cria com Vibe Coding não é desenvolvedor e usa assistentes de programação com IA para publicar minijogos prontos para jogar em HTML5 Canvas, Phaser e Three.js diretamente no Cloudflare Pages."
       },
       "costLabel": {
         "en": "$0 Free Tier Possible",
         "ko": "0원 무료 시작 가능",
         "ja": "0円スタート可能",
-        "es": "Inicio gratis ($0)"
+        "es": "Inicio gratis ($0)",
+        "pt": "Dá para usar o plano grátis de $0"
       },
       "difficulty": "beginner",
       "actionSteps": {
@@ -53,13 +57,20 @@
           "Pide a la IA un prototipo jugable en HTML5 Canvas o Phaser.js y pruébalo al instante en el navegador.",
           "Mejora un detalle por turno: efectos de sonido Web Audio, curva de dificultad y botones táctiles.",
           "Publica la carpeta estática gratis en Cloudflare Pages o GitHub Pages."
+        ],
+        "pt": [
+          "Primeiro, descreva o jogo em 5 linhas. Defina o gênero, os controles de 1 botão para celular e desktop, a regra de vitória e derrota e o ciclo de pontuação (nunca comece com 'faça um jogo legal').",
+          "Peça ao Claude, ChatGPT ou Cursor que gere um protótipo jogável em uma única página com HTML5 Canvas ou Phaser.js e teste na hora no navegador.",
+          "Aprimore um aspecto da experiência de jogo por prompt, como efeitos sonoros nas pausas de impacto (Web Audio API), curva de dificuldade, recorde salvo no localStorage e botões de toque no celular.",
+          "Publique a pasta de arquivos estáticos grátis no Cloudflare Pages ou GitHub Pages e compartilhe na hora o link para jogar."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: AI writes 90% of the code in 10 minutes, but fun factor, level balance, and bug cleanup still depend on your direction. Keep your first game tiny (30-second arcade loop) instead of building an MMORPG.",
         "ko": "현실 점검: 코드는 10분 만에 나오지만 ‘재미 밸런스·조작감·버그 정리’는 결국 기획자(나)의 몫입니다. 첫 게임은 RPG가 아니라 30초 아케이드 루프로 작게 완성해야 끝까지 배포할 수 있습니다.",
         "ja": "現実チェック：コードは10分で書けますが、面白さの調整とバグ修正は人間のディレクション次第。最初の1作は30秒で遊べるミニゲームに絞りましょう。",
-        "es": "Realidad: la IA escribe el código en minutos, pero la diversión y el balanceo dependen de tu dirección. Empieza con un bucle arcade de 30 segundos, no con un RPG gigante."
+        "es": "Realidad: la IA escribe el código en minutos, pero la diversión y el balanceo dependen de tu dirección. Empieza con un bucle arcade de 30 segundos, no con un RPG gigante.",
+        "pt": "Na prática, a IA escreve 90% do código em 10 minutos, mas a diversão, o equilíbrio das fases e a correção de bugs ainda dependem das suas orientações. Comece com um jogo bem pequeno (um ciclo de 30 segundos no estilo arcade) em vez de criar um MMORPG."
       },
       "hardwareReq": {
         "goalId": "vibe-coding",
@@ -69,7 +80,8 @@
           "en": "Any modern 8GB+ laptop works (Cloud AI writes code in browser); 16GB Mac/PC recommended for local Cursor + preview.",
           "ko": "일반 노트북(RAM 8GB+)만으로 무료 클라우드 AI 코딩 시작 가능 · 쾌적한 로컬 프리뷰는 16GB RAM 이상 권장",
           "ja": "一般的な8GBノートPCでも開始可能（クラウドAI活用）。快適運用は16GB RAM推奨。",
-          "es": "Cualquier portátil de 8GB+ sirve usando Cloud AI; 16GB RAM recomendados para desarrollo cómodo."
+          "es": "Cualquier portátil de 8GB+ sirve usando Cloud AI; 16GB RAM recomendados para desarrollo cómodo.",
+          "pt": "Qualquer notebook moderno com 8GB+ dá conta (a IA na nuvem escreve o código no navegador). Para usar o Cursor localmente com pré-visualização, recomenda-se um Mac ou PC com 16GB."
         },
         "recommendedDeviceSlug": "mac-mini-m4-16gb",
         "recommendedDeviceLabel": "Mac mini M4 16GB",
@@ -103,7 +115,8 @@
         "en": "Check If My PC Fits Vibe Coding",
         "ko": "내 PC로 바이브 코딩 충분한지 3초 판정",
         "ja": "自分のPCで十分か3秒判定",
-        "es": "Comprobar si mi PC sirve"
+        "es": "Comprobar si mi PC sirve",
+        "pt": "Ver se meu PC dá conta de Vibe Coding"
       },
       "updatedAt": "2026-12-11"
     },
@@ -114,25 +127,29 @@
         "en": "INDIE GAME DEV · FREE ENGINE",
         "ko": "인디 게임 · 무료 엔진 + 로컬 AI",
         "ja": "インディー開発 · 無料エンジン",
-        "es": "INDIE · MOTOR GRATUITO"
+        "es": "INDIE · MOTOR GRATUITO",
+        "pt": "DESENVOLVIMENTO DE JOGOS INDIE · ENGINE GRÁTIS"
       },
       "title": {
         "en": "Solo Indie Game Stack: Godot 4 + Local AI Sprites, Shaders & SFX",
         "ko": "1인 인디 게임 제작 풀스택: Godot 4 + 로컬 AI 그래픽·셰이더·음향 조합",
         "ja": "個人インディー開発スタック：Godot 4＋ローカルAI素材・シェーダー生成",
-        "es": "Stack indie en solitario: Godot 4 + sprites, shaders y SFX con IA local"
+        "es": "Stack indie en solitario: Godot 4 + sprites, shaders y SFX con IA local",
+        "pt": "Ferramentas para criar jogos indie por conta própria com Godot 4 e IA local para sprites, shaders e efeitos sonoros"
       },
       "summary": {
         "en": "Pair the 100% open-source Godot Engine with local image/audio generation (FLUX / SDXL / Kokoro) and AI GDScript co-pilots so you keep 100% copyright & revenue without engine royalties.",
         "ko": "로열티 0% 오픈소스 Godot 엔진과 로컬 이미지 생성(FLUX·SDXL)·AI 코딩을 결합하면 외주비 없이 1인 인디 게임 프로토타입을 완성하고 수익을 100% 가져갈 수 있습니다.",
         "ja": "ロイヤリティ無料のGodot Engineとローカル画像生成・AIコーディングを組み合わせ、個人でインディーゲームのプロトタイプを制作する構成です。",
-        "es": "Combina Godot Engine (100% open-source sin regalías) con generación local de assets e IA para GDScript."
+        "es": "Combina Godot Engine (100% open-source sin regalías) con generación local de assets e IA para GDScript.",
+        "pt": "Combine o Godot Engine, 100% de código aberto, com geração local de imagens e áudio (FLUX / SDXL / Kokoro) e assistentes de IA para programar em GDScript. Assim, você mantém 100% dos direitos autorais e da receita sem pagar royalties pelo uso da engine."
       },
       "costLabel": {
         "en": "100% Open-Source ($0 Royalties)",
         "ko": "로열티 0% · 완전 무료 엔진",
         "ja": "ロイヤリティ0%・完全無料",
-        "es": "Open-Source · 0% regalías"
+        "es": "Open-Source · 0% regalías",
+        "pt": "100% de código aberto ($0 em royalties)"
       },
       "difficulty": "intermediate",
       "actionSteps": {
@@ -155,13 +172,19 @@
           "Instala Godot 4 (~100MB) y apoya tu lógica GDScript con asistentes de código IA.",
           "Si tienes 12GB+ de VRAM, genera fondos y texturas 2D de forma local con FLUX o SDXL.",
           "Usa Blender gratis para retoques 3D y modelos locales para voces y efectos."
+        ],
+        "pt": [
+          "Instale o Godot 4 (leve, ~100MB) e deixe um assistente de programação com IA gerar cenas e lógica de colisão com código limpo em GDScript.",
+          "Confira sua GPU no AISpecLab: com 12GB+ de VRAM, você pode gerar texturas e cenários 2D visualmente consistentes no seu computador com FLUX ou SDXL.",
+          "Use o Blender para fazer ajustes em modelos 3D low-poly grátis e o Hugging Face Spaces para criar protótipos rápidos de áudio e voz."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Steam requires clear disclosure of AI-generated assets. Keep AI for prototyping, coding helpers, and background concepts, while manually polishing core characters & UI for commercial release.",
         "ko": "현실 점검: 스팀(Steam) 등 스토어 출시 시 AI 생성 에셋 사용 여부를 투명하게 고지해야 합니다. 프로토타입·코드·배경 초안에 AI를 쓰되, 핵심 캐릭터와 UI는 직접 리터칭해야 완성도와 신뢰도가 살아납니다.",
         "ja": "現実チェック：Steam販売時はAI生成アセットの開示が必要です。試作とコード補助にAIを活用し、主力キャラクターやUIは丁寧に手直ししましょう。",
-        "es": "Realidad: Steam exige declarar el uso de assets generados con IA. Úsala para prototipos y código, y pule manualmente personajes y UI."
+        "es": "Realidad: Steam exige declarar el uso de assets generados con IA. Úsala para prototipos y código, y pule manualmente personajes y UI.",
+        "pt": "Na prática: a Steam exige que você informe claramente quais recursos do jogo foram gerados por IA. Use a IA para criar protótipos, auxiliar na programação e elaborar conceitos de cenários. Para o lançamento comercial, faça o acabamento dos personagens principais e da interface à mão."
       },
       "hardwareReq": {
         "goalId": "indie-game",
@@ -171,7 +194,8 @@
           "en": "Recommended: 12GB+ VRAM GPU (RTX 3060 12GB / RTX 4070) or 24GB–48GB Mac for Godot 4 + local FLUX/SDXL asset generation (~11GB usable).",
           "ko": "권장: VRAM 12GB+ GPU(RTX 3060 12GB·RTX 4070) 또는 맥미니 M4 Pro 48GB (안전 가용 11GB+ · Godot 4 + 로컬 FLUX/SDXL 이미지 생성 동시 구동)",
           "ja": "推奨：VRAM 12GB+ GPU（RTX 3060 12GB等）または24〜48GB Mac（Godot 4＋ローカルFLUX/SDXL生成）。",
-          "es": "Recomendado: GPU 12GB+ VRAM (RTX 3060 12GB) o Mac 24–48GB para Godot 4 + FLUX/SDXL local."
+          "es": "Recomendado: GPU 12GB+ VRAM (RTX 3060 12GB) o Mac 24–48GB para Godot 4 + FLUX/SDXL local.",
+          "pt": "Recomendado: GPU com 12GB+ de VRAM (RTX 3060 12GB / RTX 4070) ou Mac com 24GB–48GB para usar o Godot 4 e gerar recursos do jogo localmente com FLUX/SDXL (~11GB disponíveis)."
         },
         "recommendedDeviceSlug": "rtx-3060-12gb",
         "recommendedDeviceLabel": "RTX 3060 12GB",
@@ -197,7 +221,8 @@
         "en": "Check My PC Against Indie Game Spec (11GB+)",
         "ko": "내 PC가 인디게임 AI 권장 사양(11GB+)에 맞는지 판정",
         "ja": "自分のPCが推奨要件(11GB+)を満たすか判定",
-        "es": "Ver si mi PC cumple los 11GB+ recomendados"
+        "es": "Ver si mi PC cumple los 11GB+ recomendados",
+        "pt": "Verificar se meu PC atende aos requisitos para criar jogos indie (11GB+)"
       },
       "updatedAt": "2026-12-11"
     },
@@ -208,25 +233,29 @@
         "en": "REALITY CHECK · SIDE HUSTLE",
         "ko": "현실 점검 · AI 부업 유튜브",
         "ja": "現実チェック · AI副業",
-        "es": "REALIDAD · INGRESOS CON IA"
+        "es": "REALIDAD · INGRESOS CON IA",
+        "pt": "NA PRÁTICA · RENDA EXTRA"
       },
       "title": {
         "en": "'Make $5K/mo with AI Automation' YouTube Hype vs What Actually Pays in 2026",
         "ko": "‘AI 부업 월 500만 원’ 유튜브 과장 vs 2026년 진짜 수익 나는 구조 해부",
         "ja": "「AI副業で月50万円」YouTube動画の誇張 vs 2026年に本当に稼げる仕組み",
-        "es": "El mito de 'gana $5,000/mes con IA' en YouTube vs lo que realmente funciona en 2026"
+        "es": "El mito de 'gana $5,000/mes con IA' en YouTube vs lo que realmente funciona en 2026",
+        "pt": "“Ganhe $5K/mês com automação por IA” — o que o YouTube promete e o que realmente dá dinheiro em 2026"
       },
       "summary": {
         "en": "AI side-hustle YouTube channels are exploding in 2026 — often selling overpriced courses on mass-producing generic Shorts or blogs. Here is why YouTube's inauthentic-content policy wipes out pure AI slop, and what real solo pipelines survive.",
         "ko": "AI 부업·쇼츠 자동화 유튜브가 급증하며 수십만~수백만 원대 유료 강의도 쏟아지고 있습니다. 단순 복붙 AI 영상이 왜 수익 창출에서 탈락하는지, 그리고 실제로 살아남는 1인 AI 수익화 공식을 솔직하게 비교합니다.",
         "ja": "AI副業や自動化ショート動画の解説チャンネルが急増していますが、量産系AI動画は収益化停止リスクが高いのが現実。実際に生き残る個人AIパイプラインを整理します。",
-        "es": "Los canales de 'negocios automáticos con IA' explotan en YouTube, pero el contenido repetitivo sin valor humano es desmonetizado. Esto es lo que sí funciona."
+        "es": "Los canales de 'negocios automáticos con IA' explotan en YouTube, pero el contenido repetitivo sin valor humano es desmonetizado. Esto es lo que sí funciona.",
+        "pt": "Os canais do YouTube sobre renda extra com IA estão explodindo em 2026. Muitos vendem cursos caros demais sobre como produzir Shorts ou blogs genéricos em massa. Entenda por que a política de conteúdo não autêntico do YouTube acaba com a monetização de conteúdo de baixa qualidade feito inteiramente por IA e quais fluxos de trabalho ainda funcionam para quem trabalha sozinho."
       },
       "costLabel": {
         "en": "Avoid $500+ Hype Courses",
         "ko": "고액 유료 강의 주의 · 무료 검증",
         "ja": "高額情報商材に注意",
-        "es": "Evita cursos inflados"
+        "es": "Evita cursos inflados",
+        "pt": "Evite cursos de $500+ que vendem ilusões"
       },
       "difficulty": "all",
       "actionSteps": {
@@ -253,13 +282,20 @@
           "Primero crea un recurso real (una calculadora especializada, un sitio de herramientas, un minijuego o un boletín de reseñas verificadas) y usa los Shorts generados con IA exclusivamente para atraer a nuevos usuarios, con verificación humana de los datos.",
           "Mantén los gastos fijos cerca de $0 con planes gratuitos (Cloudflare Pages, GitHub Actions, Ollama/LM Studio en local) hasta que el tráfico orgánico demuestre que hay demanda.",
           "Mide el RPM con honestidad. Las comparativas de finanzas, herramientas de desarrollo y hardware obtienen un RPM de AdSense 3x–8x superior al de los clips de entretenimiento genérico."
+        ],
+        "pt": [
+          "Evite canais de apresentações de slides clonadas por IA de forma 100% automática: o YouTube prevê explicitamente a desmonetização de “conteúdo não autêntico” repetitivo, feito apenas com modelos prontos.",
+          "Primeiro, crie algo de valor (uma calculadora de nicho, um site de ferramentas, um minijogo ou uma newsletter com avaliações verificadas) e use Shorts com IA exclusivamente para atrair público, com checagem dos fatos por pessoas.",
+          "Mantenha os custos fixos perto de $0 com opções gratuitas (Cloudflare Pages, GitHub Actions, Ollama/LM Studio locais) até que o tráfego orgânico comprove a demanda.",
+          "Avalie o RPM com honestidade: comparativos de finanças, ferramentas para desenvolvedores e hardware geram um RPM no AdSense 3x–8x maior que o de vídeos genéricos de entretenimento."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Many 'AI Side Hustle' gurus make 90% of their income selling the course itself, not from the AI bot they demo. Every single tech stack they teach can be learned free from official docs in one weekend.",
         "ko": "현실 점검: ‘AI로 하루 10분 월 500’ 채널 상당수는 AI 자동화 자체보다 유료 강의·전자책 판매로 수익을 냅니다. 그들이 쓰는 기술 스택(무료 API·FFmpeg·GitHub Actions·정적 웹)은 공식 문서만으로 주말이면 0원에 익힐 수 있습니다.",
         "ja": "現実チェック：「AIで月50万」発信者の多くは自動化そのものではなく講座販売が主な収益源です。使われている技術は公式ドキュメントで無料習得できます。",
-        "es": "Realidad: muchos gurús ganan dinero vendiendo el curso, no con el bot que muestran. Toda la pila técnica se aprende gratis en documentación oficial."
+        "es": "Realidad: muchos gurús ganan dinero vendiendo el curso, no con el bot que muestran. Toda la pila técnica se aprende gratis en documentación oficial.",
+        "pt": "Na prática: muitos gurus da “renda extra com IA” ganham 90% da renda com a venda do próprio curso, e não com o bot de IA que mostram. Dá para aprender a usar qualquer conjunto de tecnologias que eles ensinam em um fim de semana, de graça, pela documentação oficial."
       },
       "hardwareReq": {
         "goalId": "side-hustle",
@@ -269,7 +305,8 @@
           "en": "No expensive workstation required to start — existing PC + free cloud APIs work; Mac mini M4 24GB (~28W) shines if running 24/7 local automation.",
           "ko": "초반엔 기존 PC + 무료 API로 0원 시작 가능 · 24시간 로컬 자동화 서버를 돌릴 때만 맥미니 M4 24GB(월 전기료 2천 원대) 추천",
           "ja": "初期は手持ちPC＋無料APIで0円検証。24時間自動化する段階ならMac mini M4 24GBが省電力。",
-          "es": "Empieza con tu PC actual + APIs gratuitas; Mac mini M4 24GB brilla si automatizas 24/7."
+          "es": "Empieza con tu PC actual + APIs gratuitas; Mac mini M4 24GB brilla si automatizas 24/7.",
+          "pt": "Você pode começar sem uma estação de trabalho cara. Seu PC atual e APIs gratuitas na nuvem dão conta do recado. O Mac mini M4 24GB (~28W) se destaca para rodar automações locais 24/7."
         },
         "recommendedDeviceSlug": "mac-mini-m4-24gb",
         "recommendedDeviceLabel": "Mac mini M4 24GB",
@@ -299,7 +336,8 @@
         "en": "Compare PC vs Cloud Subscription Costs",
         "ko": "장비 구매 vs 클라우드 구독 비용 비교하기",
         "ja": "機材費 vs クラウド課金を比較する",
-        "es": "Comparar coste de equipo vs suscripción"
+        "es": "Comparar coste de equipo vs suscripción",
+        "pt": "Comparar custos do PC e das assinaturas na nuvem"
       },
       "updatedAt": "2026-12-11"
     },
@@ -310,25 +348,29 @@
         "en": "SOLO BUILDER · $0 STACK",
         "ko": "1인 개발 · 0원 자동화 스택",
         "ja": "個人開発 · 0円自動化",
-        "es": "SOLO BUILDER · STACK $0"
+        "es": "SOLO BUILDER · STACK $0",
+        "pt": "DESENVOLVIMENTO SOLO · STACK DE $0"
       },
       "title": {
         "en": "Zero-Fixed-Cost Solo AI Web Tool Stack (Static Web + Cron + Free Cloud)",
         "ko": "서버비 0원으로 굴리는 1인 AI 웹 서비스·자동화 파이프라인 구축법",
         "ja": "サーバー代0円で回す個人AI Webツール・自動更新パイプライン構成",
-        "es": "Crea herramientas web con IA y actualización automática por $0 fijos"
+        "es": "Crea herramientas web con IA y actualización automática por $0 fijos",
+        "pt": "Stack sem custos fixos para criar ferramentas web com IA por conta própria (site estático + cron + nuvem grátis)"
       },
       "summary": {
         "en": "Instead of paying $50/mo for cloud servers before your first user arrives, combine Next.js static export, Cloudflare Pages unlimited bandwidth, and scheduled GitHub Actions data syncs.",
         "ko": "방문자도 없는데 월 수만 원씩 클라우드 서버비를 내지 마세요. 정적 웹(Next.js Export) + Cloudflare Pages 무제한 트래픽 + GitHub Actions 매일 자동 데이터 수집 조합이면 서버비 0원으로 글로벌 서비스를 운영할 수 있습니다.",
         "ja": "最初から高額サーバーを借りず、静的サイト＋Cloudflare Pages＋GitHub Actions定期更新の組み合わせなら固定費0円でグローバル公開できます。",
-        "es": "Evita pagar servidores mensuales antes de tener tráfico: combina exportación estática, Cloudflare Pages y actualizaciones programadas con GitHub Actions."
+        "es": "Evita pagar servidores mensuales antes de tener tráfico: combina exportación estática, Cloudflare Pages y actualizaciones programadas con GitHub Actions.",
+        "pt": "Em vez de pagar $50/mês por servidores na nuvem antes de conquistar seu primeiro usuário, combine a exportação estática do Next.js, a largura de banda ilimitada do Cloudflare Pages e a sincronização agendada de dados pelo GitHub Actions."
       },
       "costLabel": {
         "en": "$0/mo Hosting + Optional ~$10 Domain",
         "ko": "호스팅 월 0원 (도메인 연 1만 원대)",
         "ja": "ホスティング月0円",
-        "es": "Hosting $0/mes"
+        "es": "Hosting $0/mes",
+        "pt": "Hospedagem por $0/mês + domínio opcional por ~$10"
       },
       "difficulty": "intermediate",
       "actionSteps": {
@@ -351,13 +393,19 @@
           "Resuelve un cálculo o comparación real 100% en el navegador (cero factura de servidor y privacidad total).",
           "Usa GitHub Actions programados para sincronizar datos públicos cada día o semana.",
           "Publica en Cloudflare Pages gratis con CDN global y monetiza con AdSense o plantillas."
+        ],
+        "pt": [
+          "Resolva de forma simples, direto no navegador, um problema de cálculo ou consulta que dá trabalho no dia a dia (100% no dispositivo do usuário = zero gasto com servidor e privacidade imediata).",
+          "Use fluxos de trabalho com cron no GitHub Actions para buscar dados públicos atualizados de feeds RSS ou APIs e abrir Pull Requests automaticamente todos os dias ou toda semana.",
+          "Hospede no Cloudflare Pages (uso comercial gratuito, CDN global e largura de banda ilimitada para conteúdo estático) e monetize de forma transparente com AdSense ou modelos digitais."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Building the site now takes days, but earning steady Google/Naver search traffic takes 2–6 months of consistent, genuinely useful pages. Consistency beats viral luck.",
         "ko": "현실 점검: AI 덕분에 사이트 제작은 며칠이면 끝나지만, 구글·네이버 검색 유입이 안정되려면 2~6개월의 꾸준한 고품질 업데이트가 필요합니다. 한 방보다 꾸준히 쌓이는 구조가 이깁니다.",
         "ja": "現実チェック：サイト構築は数日で終わりますが、検索流入が安定するには2〜6ヶ月の継続更新が必要です。",
-        "es": "Realidad: construir la web toma días, pero consolidar tráfico orgánico en Google exige 2 a 6 meses de constancia."
+        "es": "Realidad: construir la web toma días, pero consolidar tráfico orgánico en Google exige 2 a 6 meses de constancia.",
+        "pt": "Na prática: hoje, criar o site leva dias, mas conquistar tráfego constante nas buscas do Google/Naver exige 2–6 meses de publicação regular de páginas realmente úteis. A consistência vale mais que a sorte de viralizar."
       },
       "hardwareReq": {
         "goalId": "solo-web",
@@ -367,7 +415,8 @@
           "en": "Runs on any standard laptop (8GB–16GB RAM) because builds & scheduled data syncs execute free inside GitHub Actions & Cloudflare Pages.",
           "ko": "일반 노트북(8~16GB RAM)으로 충분 — 빌드와 매일 데이터 수집이 GitHub Actions·Cloudflare 무료 서버에서 자동 실행됩니다.",
           "ja": "通常の8〜16GBノートPCで十分（ビルドと定期収集はGitHub Actions無料枠で実行）。",
-          "es": "Basta un portátil normal de 8–16GB RAM: los builds y cron corren gratis en GitHub Actions y Cloudflare."
+          "es": "Basta un portátil normal de 8–16GB RAM: los builds y cron corren gratis en GitHub Actions y Cloudflare.",
+          "pt": "Roda em qualquer notebook comum (8GB–16GB de RAM), porque os builds e as sincronizações agendadas de dados são executados de graça no GitHub Actions e no Cloudflare Pages."
         },
         "recommendedDeviceSlug": "macbook-air-m4-16gb",
         "recommendedDeviceLabel": "MacBook Air M4 16GB",
@@ -393,7 +442,8 @@
         "en": "See $0 Free Cloud AI Combo Guide",
         "ko": "0원 무료 클라우드 AI 조합 가이드 보기",
         "ja": "無料クラウドAI組み合わせガイドを見る",
-        "es": "Ver guía del combo Cloud AI gratis"
+        "es": "Ver guía del combo Cloud AI gratis",
+        "pt": "Ver guia do combo gratuito de IA na nuvem por $0"
       },
       "updatedAt": "2026-12-11"
     },
@@ -404,25 +454,29 @@
         "en": "100% FREE · OFFICIAL COURSES",
         "ko": "100% 무료 · 글로벌 공식 AI 강의",
         "ja": "完全無料 · 公式AI講座",
-        "es": "100% GRATIS · CURSOS OFICIALES"
+        "es": "100% GRATIS · CURSOS OFICIALES",
+        "pt": "100% GRÁTIS · CURSOS OFICIAIS"
       },
       "title": {
         "en": "Best 100% Free Official AI Courses (DeepLearning.AI, Anthropic, Google & Hugging Face)",
         "ko": "비싼 돈 내지 마세요! 현업 최고 무료 공식 AI 강의 BEST 4 (수료증·실습 포함)",
         "ja": "高額講座は不要！世界トップ公式の無料AI講座ベスト4（実践・修了証付き）",
-        "es": "Los 4 mejores cursos oficiales y 100% gratuitos de IA (con práctica real)"
+        "es": "Los 4 mejores cursos oficiales y 100% gratuitos de IA (con práctica real)",
+        "pt": "Melhores cursos oficiais de IA 100% grátis (DeepLearning.AI, Anthropic, Google e Hugging Face)"
       },
       "summary": {
         "en": "Before spending money on paid bootcamps, finish these four official free courses built directly by Andrew Ng, Anthropic, Google, and Hugging Face — covering Prompting, AI Agents, MCP, Vibe Coding, and Local LLMs.",
         "ko": "유료 부트캠프나 전자책을 결제하기 전에, 앤드류 응(DeepLearning.AI)·앤트로픽·구글·허깅페이스가 직접 만든 무료 공식 강의 4곳만 완주해도 프롬프트·에이전트·MCP·로컬 AI 실무 기초를 완벽히 뗄 수 있습니다.",
         "ja": "有料スクールに申し込む前に、DeepLearning.AI・Anthropic・Google・Hugging Faceの公式無料講座を押さえれば、プロンプトからAIエージェント・ローカルLLMまで体系的に学べます。",
-        "es": "Antes de pagar bootcamps costosos, completa estos 4 cursos gratuitos oficiales de DeepLearning.AI, Anthropic, Google y Hugging Face."
+        "es": "Antes de pagar bootcamps costosos, completa estos 4 cursos gratuitos oficiales de DeepLearning.AI, Anthropic, Google y Hugging Face.",
+        "pt": "Antes de gastar com bootcamps pagos, conclua estes quatro cursos oficiais gratuitos criados diretamente por Andrew Ng, Anthropic, Google e Hugging Face. Os temas incluem criação de prompts, agentes de IA, MCP, Vibe Coding e LLMs locais."
       },
       "costLabel": {
         "en": "$0 Completely Free",
         "ko": "전액 0원 무료 수강",
         "ja": "完全無料（0円）",
-        "es": "100% Gratis ($0)"
+        "es": "100% Gratis ($0)",
+        "pt": "$0 · Totalmente grátis"
       },
       "difficulty": "beginner",
       "actionSteps": {
@@ -449,13 +503,20 @@
           "Haz los cursos cortos de 1 hora de DeepLearning.AI sobre Vibe Coding, agentes de IA y MCP (creados en colaboración con Anthropic, OpenAI y Google).",
           "Explora Hugging Face Learn para encontrar cursos gratuitos sobre LLM, agentes y modelos locales de pesos abiertos con certificados oficiales.",
           "Usa Google Cloud Skills Boost y Gemini API Docs para acceder a laboratorios gratuitos sobre multimodalidad y flujos de trabajo."
+        ],
+        "pt": [
+          "Comece pelo Interactive Prompt Engineering Tutorial da Anthropic no GitHub (exercícios práticos com respostas reais).",
+          "Faça os Short Courses de 1 hora da DeepLearning.AI sobre Vibe Coding, agentes de IA e MCP (criados em parceria com Anthropic, OpenAI e Google).",
+          "Explore o Hugging Face Learn para fazer cursos gratuitos com certificados oficiais sobre LLMs, agentes e uso local de modelos com pesos abertos.",
+          "Use o Google Cloud Skills Boost e o Gemini API Docs para acessar laboratórios gratuitos sobre multimodalidade e fluxos de trabalho."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Most of these official courses are in English, but modern browser auto-translate + YouTube/Gemini Notebook summaries make them effortless to study in Korean, Japanese, or Spanish for $0.",
         "ko": "현실 점검: 대부분 영어 원문이지만, 브라우저 번역과 Gemini Notebook(구 NotebookLM)에 강의 자료를 넣어 한국어로 질의응답하며 공부하면 100만 원짜리 국내 유료 강의보다 훨씬 최신 지식을 얻을 수 있습니다.",
         "ja": "現実チェック：多くは英語ですが、ブラウザ翻訳やGemini Notebookを使えば日本語でも無料で最新知識を学べます。",
-        "es": "Realidad: muchos cursos están en inglés, pero con traducción del navegador y Gemini Notebook puedes estudiarlos gratis en español sin dificultad."
+        "es": "Realidad: muchos cursos están en inglés, pero con traducción del navegador y Gemini Notebook puedes estudiarlos gratis en español sin dificultad.",
+        "pt": "Na prática: a maioria desses cursos oficiais está em inglês, mas a tradução automática dos navegadores modernos e os resumos do YouTube/Gemini Notebook permitem estudar sem esforço em coreano, japonês ou espanhol por $0."
       },
       "officialLinks": [
         {
@@ -485,7 +546,8 @@
         "en": "Read AISpecLab Deep-Dive AI Guides",
         "ko": "AISpecLab 무료 로컬 AI 심층 가이드 보기",
         "ja": "AISpecLab詳細ガイドを読む",
-        "es": "Leer guías técnicas de AISpecLab"
+        "es": "Leer guías técnicas de AISpecLab",
+        "pt": "Ler os guias aprofundados de IA do AISpecLab"
       },
       "updatedAt": "2026-12-11"
     },
@@ -496,25 +558,29 @@
         "en": "PRO AI TIP · ZERO HALLUCINATION",
         "ko": "실전 AI 꿀팁 · 환각 80% 차단",
         "ja": "実践AIワザ · ハルシネーション対策",
-        "es": "TRUCO IA · CERO ALUCINACIONES"
+        "es": "TRUCO IA · CERO ALUCINACIONES",
+        "pt": "DICA AVANÇADA DE IA · ZERO ALUCINAÇÕES"
       },
       "title": {
         "en": "The 3-Step Verification Prompt & Gemini Notebook Workflow to Slash AI Hallucinations",
         "ko": "AI 거짓말(환각) 80% 줄이는 ‘3단 검증 프롬프트’ + Gemini Notebook 실전 팁",
         "ja": "AIの嘘（ハルシネーション）を80%減らす3段階検証プロンプト＆Gemini Notebook活用術",
-        "es": "El prompt de verificación en 3 pasos + Gemini Notebook para reducir alucinaciones un 80%"
+        "es": "El prompt de verificación en 3 pasos + Gemini Notebook para reducir alucinaciones un 80%",
+        "pt": "Prompt de verificação em 3 etapas e fluxo de trabalho com Gemini Notebook para reduzir drasticamente as alucinações da IA"
       },
       "summary": {
         "en": "Stop trusting one-shot AI answers blindly. Ground your PDFs/notes in Gemini Notebook and force any LLM to separate verified facts from guesses in three structured steps.",
         "ko": "AI에게 한 번만 물어보고 그대로 믿으면 치명적인 거짓 수치·없는 출처가 섞입니다. 문서 기반 Gemini Notebook과 3단 검증 프롬프트만 습관화해도 업무 정확도가 완전히 달라집니다.",
         "ja": "1回の回答を鵜呑みにせず、Gemini Notebookでのソース固定と3段階検証プロンプトを組み合わせるだけで業務精度が劇的に向上します。",
-        "es": "No confíes a ciegas en la primera respuesta: fija tus fuentes en Gemini Notebook y exige separar hechos verificados de suposiciones."
+        "es": "No confíes a ciegas en la primera respuesta: fija tus fuentes en Gemini Notebook y exige separar hechos verificados de suposiciones.",
+        "pt": "Pare de confiar cegamente na primeira resposta da IA. Use seus PDFs e anotações como fontes no Gemini Notebook e obrigue qualquer LLM a separar fatos verificados de suposições em três etapas estruturadas."
       },
       "costLabel": {
         "en": "Works on Free Tier & Local AI",
         "ko": "무료 클라우드 · 로컬 AI 모두 적용",
         "ja": "無料クラウド・ローカル両対応",
-        "es": "Funciona gratis y en local"
+        "es": "Funciona gratis y en local",
+        "pt": "Funciona no plano gratuito e com IA local"
       },
       "difficulty": "beginner",
       "actionSteps": {
@@ -537,13 +603,19 @@
           "Sube tus PDFs y apuntes a Gemini Notebook (NotebookLM) para obtener citas exactas por fuente.",
           "Añade siempre: 'No inventes cifras ni fechas; marca cualquier dato incierto como [SIN VERIFICAR]'.",
           "Revisa el borrador con un segundo modelo distinto antes de publicar."
+        ],
+        "pt": [
+          "Envie os PDFs de referência, relatórios ou anotações de aula para o Gemini Notebook (NotebookLM) para que cada resposta inclua citações clicáveis no próprio texto.",
+          "Acrescente esta instrução de verificação aos prompts importantes: “Liste apenas afirmações respaldadas pelas fontes fornecidas. Marque números ou datas incertos como [NÃO VERIFICADO].”",
+          "Antes de publicar, faça uma checagem rápida com outro modelo (por exemplo, crie o rascunho com Qwen/Llama local ou ChatGPT e revise com Claude ou Gemini)."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Even frontier paid models still invent URLs and outdated prices when asked without grounding. Source-grounding beats upgrading to a $200/mo plan.",
         "ko": "현실 점검: 월 29만 원짜리 최상위 유료 AI도 근거 자료 없이 물어보면 그럴싸한 거짓말을 합니다. 비싼 요금제보다 ‘근거 문서 고정 + 교차 검증’ 습관이 정확도를 훨씬 크게 높입니다.",
         "ja": "現実チェック：月$200の最上位モデルでも根拠なしでは嘘をつきます。高額課金よりソース固定の習慣が精度を左右します。",
-        "es": "Realidad: incluso los planes de $200/mes inventan datos sin fuentes. Anclar documentos supera a pagar más."
+        "es": "Realidad: incluso los planes de $200/mes inventan datos sin fuentes. Anclar documentos supera a pagar más.",
+        "pt": "Na prática: até os modelos pagos mais avançados ainda inventam URLs e preços desatualizados quando você faz perguntas sem fornecer fontes de referência. Basear as respostas em fontes funciona melhor que migrar para um plano de $200/mês."
       },
       "officialLinks": [
         {
@@ -565,7 +637,8 @@
         "en": "See Free Cloud AI & Opt-Out Guide",
         "ko": "무료 클라우드 AI 조합 · 학습 끄기 가이드",
         "ja": "無料クラウドAI＆学習オフ設定を見る",
-        "es": "Ver guía Cloud AI gratis y privacidad"
+        "es": "Ver guía Cloud AI gratis y privacidad",
+        "pt": "Ver guia de IA grátis na nuvem e como desativar o treinamento"
       },
       "updatedAt": "2026-12-11"
     },
@@ -576,25 +649,29 @@
         "en": "COST HACK · HYBRID AI",
         "ko": "비용 절감 팁 · 로컬+클라우드 분업",
         "ja": "コスト削減 · ハイブリッド活用",
-        "es": "AHORRO · ESTRATEGIA HÍBRIDA"
+        "es": "AHORRO · ESTRATEGIA HÍBRIDA",
+        "pt": "DICA DE ECONOMIA · IA HÍBRIDA"
       },
       "title": {
         "en": "Cut AI Subscription & API Bills by 90% With the 'Local Draft + Cloud Finish' Split",
         "ko": "AI 구독·API 비용 90% 아끼는 ‘로컬 초안 + 클라우드 마감’ 분업 전략",
         "ja": "AI課金・APIコストを90%削る「ローカル下書き＋クラウド仕上げ」分業術",
-        "es": "Reduce un 90% tu gasto en IA con la regla 'Borrador Local + Acabado en la Nube'"
+        "es": "Reduce un 90% tu gasto en IA con la regla 'Borrador Local + Acabado en la Nube'",
+        "pt": "Reduza em 90% os gastos com assinaturas e APIs de IA com a estratégia “rascunho local + acabamento na nuvem”"
       },
       "summary": {
         "en": "Don't burn paid frontier token quotas on meeting transcripts, boilerplate translations, or private spreadsheets. Offload 80% of daily repetitive work to free Local AI and reserve Cloud AI strictly for hard reasoning.",
         "ko": "회의록 받아쓰기, 단순 번역, 기밀 문서 요약에 비싼 클라우드 유료 토큰을 태우지 마세요. 일상 반복 작업의 80%는 내 PC 로컬 AI(0원)로 처리하고, 클라우드 AI는 고난도 기획·최종 코드 리뷰에만 쓰는 실전 절약법입니다.",
         "ja": "議事録文字起こしや定型翻訳に高価なクラウドトークンを消費せず、日常処理の80%をローカルAI（0円）に任せる実践節約術です。",
-        "es": "No gastes tokens de pago en transcripciones o borradores simples: mueve el 80% del trabajo rutinario a IA local gratuita y reserva la nube para tareas complejas."
+        "es": "No gastes tokens de pago en transcripciones o borradores simples: mueve el 80% del trabajo rutinario a IA local gratuita y reserva la nube para tareas complejas.",
+        "pt": "Não gaste a cota de tokens dos modelos pagos mais avançados com transcrições de reuniões, traduções de textos padronizados ou planilhas privadas. Passe 80% do trabalho repetitivo diário para a IA local gratuita e reserve a IA na nuvem exclusivamente para tarefas de raciocínio complexo."
       },
       "costLabel": {
         "en": "Saves $20–$100+/mo",
         "ko": "월 3만~15만 원 절약 효과",
         "ja": "月3,000〜15,000円節約",
-        "es": "Ahorra $20–$100+/mes"
+        "es": "Ahorra $20–$100+/mes",
+        "pt": "Economia de $20–$100+/mês"
       },
       "difficulty": "all",
       "actionSteps": {
@@ -617,13 +694,19 @@
           "Usa Whisper local para transcripciones ilimitadas a coste $0.",
           "Instala LM Studio u Ollama con el modelo óptimo para tu equipo en AISpecLab para borradores privados.",
           "Reserva tus límites de Cloud AI solo para arquitectura compleja, búsqueda web y revisión final."
+        ],
+        "pt": [
+          "Rode o Whisper Large v3 Turbo localmente para transcrever reuniões e vídeos do YouTube sem limite por $0 (substitui os minutos pagos de transcrição).",
+          "Instale o LM Studio ou o Ollama com um modelo adequado à sua GPU ou ao seu Mac, escolhido no AISpecLab, para criar rascunhos privados com PDFs, refatorar código e trabalhar com anotações confidenciais de RH e finanças.",
+          "Reserve as cotas de IA na nuvem dos planos gratuitos ou de $20 (Claude, ChatGPT, Gemini) exclusivamente para arquitetura complexa envolvendo vários arquivos, buscas na web em tempo real e acabamento final."
         ]
       },
       "realityCheck": {
         "en": "Reality Check: Even an 8GB laptop or M4 Mac mini handles Whisper STT + 7B–14B private drafts effortlessly. You do NOT need a $5,000 workstation to start saving with Hybrid AI.",
         "ko": "현실 점검: 500만 원짜리 초고가 장비가 없어도 8GB 노트북이나 80만 원대 맥미니만으로 Whisper 녹취 + 7B~14B 초안 분업이 충분합니다. 지금 가진 장비로 바로 시작해 보세요.",
         "ja": "現実チェック：高額ワークステーションは不要。既存のノートPCやMac miniでもWhisper文字起こしと軽量モデル分業は十分実用になります。",
-        "es": "Realidad: no necesitas una estación de $5,000; un portátil de 8GB o Mac mini ya basta para Whisper y borradores locales."
+        "es": "Realidad: no necesitas una estación de $5,000; un portátil de 8GB o Mac mini ya basta para Whisper y borradores locales.",
+        "pt": "Na prática: até um notebook com 8GB ou um Mac mini M4 dá conta sem esforço da transcrição de fala com Whisper STT e da criação de rascunhos privados com modelos de 7B–14B. Você NÃO precisa de uma estação de trabalho de $5,000 para começar a economizar com IA híbrida."
       },
       "hardwareReq": {
         "goalId": "hybrid-local",
@@ -633,7 +716,8 @@
           "en": "Minimum: 8GB GPU or 16GB Mac (~5.5–11GB usable) for Whisper STT + 7B–9B private drafts; 24GB Mac / 12GB+ GPU recommended for 14B models.",
           "ko": "최소: 8GB GPU 또는 16GB 맥(안전 가용 5.5~11GB · Whisper + 7B~9B 초안) · 권장: 24GB 맥미니 또는 12GB+ GPU(14B 모델 쾌적)",
           "ja": "最小：8GB GPUまたは16GB Mac（Whisper＋7B〜9B）。推奨：24GB Macまたは12GB+ GPU。",
-          "es": "Mínimo: GPU 8GB o Mac 16GB para Whisper y 7B–9B; recomendado Mac 24GB o GPU 12GB+."
+          "es": "Mínimo: GPU 8GB o Mac 16GB para Whisper y 7B–9B; recomendado Mac 24GB o GPU 12GB+.",
+          "pt": "Mínimo: GPU de 8GB ou Mac de 16GB (~5.5–11GB disponíveis) para Whisper STT e rascunhos privados com modelos de 7B–9B. Para modelos de 14B, recomendamos Mac de 24GB / GPU de 12GB+."
         },
         "recommendedDeviceSlug": "mac-mini-m4-24gb",
         "recommendedDeviceLabel": "Mac mini M4 24GB",
@@ -655,7 +739,8 @@
         "en": "Check My PC for Local Draft + Cloud Split",
         "ko": "내 PC로 로컬 초안 + 클라우드 분업 가능한지 판정",
         "ja": "自分のPCでローカル分業が可能か判定",
-        "es": "Comprobar si mi PC soporta flujo híbrido"
+        "es": "Comprobar si mi PC soporta flujo híbrido",
+        "pt": "Verificar meu PC para criar rascunhos locais e finalizar na nuvem"
       },
       "updatedAt": "2026-12-11"
     }
@@ -667,13 +752,15 @@
         "en": "AI Models (2026)",
         "ko": "AI 모델 검색 트렌드",
         "ja": "AIモデル検索トレンド",
-        "es": "Modelos IA (2026)"
+        "es": "Modelos IA (2026)",
+        "pt": "Modelos de IA (2026)"
       },
       "subtitle": {
         "en": "Relative search interest index (0–100) showing ChatGPT's high baseline alongside rapid 2026 growth in Gemini, Claude, DeepSeek, and Qwen.",
         "ko": "2026년 1~12월 글로벌 검색 관심도 추이(0~100 지수): ChatGPT의 높은 기본 수요 속에서 Gemini·Claude·Qwen·DeepSeek가 빠르게 점유율을 넓히는 흐름입니다.",
         "ja": "2026年1〜12月の検索関心度推移（0〜100指数）：ChatGPTを軸にGemini・Claude・DeepSeek・Qwenが急伸。",
-        "es": "Índice relativo (0–100) en 2026: ChatGPT mantiene liderazgo mientras Gemini, Claude, DeepSeek y Qwen crecen con fuerza."
+        "es": "Índice relativo (0–100) en 2026: ChatGPT mantiene liderazgo mientras Gemini, Claude, DeepSeek y Qwen crecen con fuerza.",
+        "pt": "Índice de interesse relativo nas buscas (0–100) que mostra o patamar elevado do ChatGPT e o rápido crescimento de Gemini, Claude, DeepSeek e Qwen em 2026."
       },
       "months": [
         "01",
@@ -697,7 +784,8 @@
             "en": "ChatGPT",
             "ko": "ChatGPT",
             "ja": "ChatGPT",
-            "es": "ChatGPT"
+            "es": "ChatGPT",
+            "pt": "ChatGPT"
           },
           "color": "#10b981",
           "points": [
@@ -719,7 +807,8 @@
             "en": "Still #1 household AI, though search share diversified from ~75% toward ~55% as competitors caught up.",
             "ko": "여전히 대중 인지도 1위이지만, 경쟁 모델 성장으로 독점 점유율은 70%대에서 50%대로 분산되는 추세.",
             "ja": "依然として家庭向けAIの#1ですが、競合の追い上げにより検索シェアは~75%から~55%へと分散しました。",
-            "es": "Sigue siendo la IA #1 en los hogares, aunque su cuota de búsquedas pasó de ~75% a cerca de ~55% a medida que sus competidores se pusieron al día y las búsquedas se diversificaron."
+            "es": "Sigue siendo la IA #1 en los hogares, aunque su cuota de búsquedas pasó de ~75% a cerca de ~55% a medida que sus competidores se pusieron al día y las búsquedas se diversificaron.",
+            "pt": "Ainda é a IA #1 entre o público geral, embora sua participação nas buscas tenha caído de ~75% para perto de ~55% à medida que os concorrentes ganharam terreno."
           }
         },
         {
@@ -728,7 +817,8 @@
             "en": "Gemini",
             "ko": "Gemini (제미나이)",
             "ja": "Gemini",
-            "es": "Gemini"
+            "es": "Gemini",
+            "pt": "Gemini"
           },
           "color": "#2563eb",
           "points": [
@@ -750,7 +840,8 @@
             "en": "Fastest mainstream surge powered by Gemini 4, deep OS/mobile integration, and Gemini Notebook.",
             "ko": "제미나이 4·모바일/OS 기본 통합·Gemini Notebook 인기에 힘입어 2026년 가장 가파른 대중 성장.",
             "ja": "Gemini 4、OS・モバイルとの深い統合、Gemini Notebookを原動力に、一般層で最も急速に伸びています。",
-            "es": "El crecimiento más rápido entre el público general, impulsado por Gemini 4, la profunda integración con sistemas operativos y dispositivos móviles, y Gemini Notebook."
+            "es": "El crecimiento más rápido entre el público general, impulsado por Gemini 4, la profunda integración con sistemas operativos y dispositivos móviles, y Gemini Notebook.",
+            "pt": "O crescimento mais rápido entre o público geral, impulsionado pelo Gemini 4, pela integração profunda com sistemas operacionais e dispositivos móveis e pelo Gemini Notebook."
           }
         },
         {
@@ -759,7 +850,8 @@
             "en": "Claude",
             "ko": "Claude (클로드)",
             "ja": "Claude",
-            "es": "Claude"
+            "es": "Claude",
+            "pt": "Claude"
           },
           "color": "#f59e0b",
           "points": [
@@ -781,7 +873,8 @@
             "en": "Surging among developers and knowledge workers for Claude Code, agents, and Vibe Coding.",
             "ko": "클로드 코드·바이브 코딩·실무 글쓰기 호평으로 개발자와 직장인 검색량이 두 배 가까이 급증.",
             "ja": "Claude Code、エージェント、Vibe Codingを目的に、開発者やナレッジワーカーの間で急増しています。",
-            "es": "Crece con fuerza entre desarrolladores y profesionales del conocimiento gracias a Claude Code, los agentes y el Vibe Coding."
+            "es": "Crece con fuerza entre desarrolladores y profesionales del conocimiento gracias a Claude Code, los agentes y el Vibe Coding.",
+            "pt": "Em forte alta entre desenvolvedores e profissionais que trabalham com informação, graças ao Claude Code, aos agentes e ao Vibe Coding."
           }
         },
         {
@@ -790,7 +883,8 @@
             "en": "Qwen (Local #1)",
             "ko": "Qwen (로컬 AI 대세)",
             "ja": "Qwen",
-            "es": "Qwen"
+            "es": "Qwen",
+            "pt": "Qwen (#1 local)"
           },
           "color": "#8b5cf6",
           "points": [
@@ -812,7 +906,8 @@
             "en": "Open-weight powerhouse (Qwen 2.5 / Qwen4 MoE) leading local Mac & GPU downloads.",
             "ko": "맥미니·RTX 로컬 AI 다운로드 1순위로 꼽히는 오픈웨이트 최강자(Qwen 2.5·Qwen4 MoE).",
             "ja": "MacおよびGPU向けローカルダウンロードを牽引するオープンウェイトの実力派（Qwen 2.5 / Qwen4 MoE）です。",
-            "es": "Un referente en modelos de pesos abiertos (Qwen 2.5 / Qwen4 MoE) que lidera las descargas para uso local en Mac y GPU."
+            "es": "Un referente en modelos de pesos abiertos (Qwen 2.5 / Qwen4 MoE) que lidera las descargas para uso local en Mac y GPU.",
+            "pt": "Potência entre os modelos com pesos abertos (Qwen 2.5 / Qwen4 MoE), lidera os downloads para uso local em Macs e GPUs."
           }
         },
         {
@@ -821,7 +916,8 @@
             "en": "DeepSeek",
             "ko": "DeepSeek (딥시크)",
             "ja": "DeepSeek",
-            "es": "DeepSeek"
+            "es": "DeepSeek",
+            "pt": "DeepSeek"
           },
           "color": "#ef4444",
           "points": [
@@ -843,7 +939,8 @@
             "en": "Massive open-weight reasoning breakout that stayed strong among cost-conscious builders.",
             "ko": "저비용 고성능 추론 쇼크 이후 로컬 증류(Distill) 모델과 API 가성비 수요가 꾸준히 유지.",
             "ja": "コスト重視の開発者から根強い支持を集め続けている、オープンウェイト推論モデルの大ヒット作です。",
-            "es": "Un gran salto en el razonamiento con modelos de pesos abiertos que mantuvo su popularidad entre los desarrolladores que cuidan los costos."
+            "es": "Un gran salto en el razonamiento con modelos de pesos abiertos que mantuvo su popularidad entre los desarrolladores que cuidan los costos.",
+            "pt": "Grande destaque em raciocínio com pesos abertos, manteve a popularidade entre desenvolvedores atentos aos custos."
           }
         }
       ]
@@ -854,13 +951,15 @@
         "en": "Local AI Gear & Tools",
         "ko": "맥미니·DGX·로컬 툴 트렌드",
         "ja": "ローカルAI機材・ツール",
-        "es": "Hardware IA Local"
+        "es": "Hardware IA Local",
+        "pt": "Hardware e ferramentas para IA local"
       },
       "subtitle": {
         "en": "Search momentum for Local AI entry hardware (Mac mini, RTX 5090, NVIDIA DGX Spark) and beginner runtimes (Ollama, LM Studio).",
         "ko": "로컬 AI 입문 기기(맥미니 AI·RTX 5090·NVIDIA DGX 스파크)와 필수 실행 툴(Ollama·LM Studio)의 2026년 검색 관심도 변화입니다.",
         "ja": "Mac mini・RTX 5090・DGX SparkやOllama・LM Studioの検索トレンド推移。",
-        "es": "Impulso de búsqueda para Mac mini IA, RTX 5090, DGX Spark, Ollama y LM Studio."
+        "es": "Impulso de búsqueda para Mac mini IA, RTX 5090, DGX Spark, Ollama y LM Studio.",
+        "pt": "Evolução das buscas por hardware para começar com IA local (Mac mini, RTX 5090, NVIDIA DGX Spark) e ambientes de execução para iniciantes (Ollama, LM Studio)."
       },
       "months": [
         "01",
@@ -884,7 +983,8 @@
             "en": "Ollama",
             "ko": "Ollama (올라마)",
             "ja": "Ollama",
-            "es": "Ollama"
+            "es": "Ollama",
+            "pt": "Ollama"
           },
           "color": "#2563eb",
           "points": [
@@ -906,7 +1006,8 @@
             "en": "De facto CLI standard for local AI servers and coding-agent backends.",
             "ko": "로컬 AI 서버와 코딩 에이전트 연동의 사실상 표준으로 꾸준한 우상향.",
             "ja": "ローカルAIサーバーおよびコーディングエージェントのバックエンドにおける事実上のCLI標準です。",
-            "es": "El estándar de facto de línea de comandos para servidores de IA local y backends de agentes de programación."
+            "es": "El estándar de facto de línea de comandos para servidores de IA local y backends de agentes de programación.",
+            "pt": "Padrão de fato em linha de comando para servidores de IA local e backends de agentes de programação."
           }
         },
         {
@@ -915,7 +1016,8 @@
             "en": "Mac mini Local AI",
             "ko": "맥미니 로컬 AI",
             "ja": "Mac mini AI",
-            "es": "Mac mini IA"
+            "es": "Mac mini IA",
+            "pt": "Mac mini para IA local"
           },
           "color": "#10b981",
           "points": [
@@ -937,7 +1039,8 @@
             "en": "Exploding demand as the silent, low-wattage 24/7 Local AI starter desktop.",
             "ko": "무소음·저전력 24시간 로컬 AI 입문 머신으로 2026년 검색량이 약 2배 급등.",
             "ja": "静音・低消費電力で24/7稼働できるローカルAI入門デスクトップとして需要が急増しています。",
-            "es": "La demanda se dispara como equipo de escritorio silencioso y de bajo consumo para iniciarse en la IA local 24/7."
+            "es": "La demanda se dispara como equipo de escritorio silencioso y de bajo consumo para iniciarse en la IA local 24/7.",
+            "pt": "Demanda em disparada como desktop silencioso e de baixo consumo para começar a rodar IA local 24/7."
           }
         },
         {
@@ -946,7 +1049,8 @@
             "en": "LM Studio",
             "ko": "LM Studio",
             "ja": "LM Studio",
-            "es": "LM Studio"
+            "es": "LM Studio",
+            "pt": "LM Studio"
           },
           "color": "#8b5cf6",
           "points": [
@@ -968,7 +1072,8 @@
             "en": "Top beginner GUI app with MLX support for Mac and GGUF one-click downloads.",
             "ko": "초보자 GUI 앱 1위 — 애플 MLX 가속과 원클릭 모델 설치 지원으로 급성장.",
             "ja": "Mac向けMLX対応とGGUFのワンクリックダウンロードを備えた、初心者向けGUIアプリの定番です。",
-            "es": "La aplicación con interfaz gráfica preferida de los principiantes, con soporte para MLX en Mac y descargas de GGUF con un clic."
+            "es": "La aplicación con interfaz gráfica preferida de los principiantes, con soporte para MLX en Mac y descargas de GGUF con un clic.",
+            "pt": "Principal app com interface gráfica para iniciantes, com suporte a MLX no Mac e downloads de GGUF em um clique."
           }
         },
         {
@@ -977,7 +1082,8 @@
             "en": "NVIDIA DGX Spark",
             "ko": "NVIDIA DGX 스파크",
             "ja": "DGX Spark",
-            "es": "DGX Spark"
+            "es": "DGX Spark",
+            "pt": "NVIDIA DGX Spark"
           },
           "color": "#f59e0b",
           "points": [
@@ -999,7 +1105,8 @@
             "en": "Spiked sharply around 64GB/128GB retail launches and CUDA vs Mac Studio comparisons.",
             "ko": "64GB·128GB 출시와 맥 스튜디오 비교 논쟁으로 2026년 하반기 검색량 폭증.",
             "ja": "64GB/128GBモデルの市販開始や、CUDAとMac Studioの比較をめぐって急上昇しました。",
-            "es": "El interés se disparó coincidiendo con la llegada a las tiendas de las versiones de 64GB/128GB y las comparativas entre CUDA y Mac Studio."
+            "es": "El interés se disparó coincidiendo con la llegada a las tiendas de las versiones de 64GB/128GB y las comparativas entre CUDA y Mac Studio.",
+            "pt": "As buscas dispararam na época do lançamento das versões de 64GB/128GB no varejo e das comparações entre CUDA e Mac Studio."
           }
         },
         {
@@ -1008,7 +1115,8 @@
             "en": "RTX 5090 32GB",
             "ko": "RTX 5090 32GB",
             "ja": "RTX 5090",
-            "es": "RTX 5090"
+            "es": "RTX 5090",
+            "pt": "RTX 5090 32GB"
           },
           "color": "#ef4444",
           "points": [
@@ -1030,7 +1138,8 @@
             "en": "High sustained interest for 32GB CUDA speed, FLUX images, and local video generation.",
             "ko": "출시 초기 폭발 이후 32GB VRAM 이미지·영상 생성 끝판왕으로 고정 수요 유지.",
             "ja": "32GB CUDAの高速処理、FLUXによる画像生成、ローカル動画生成への関心が高く維持されています。",
-            "es": "Interés elevado y sostenido por la velocidad de CUDA con 32GB, las imágenes de FLUX y la generación local de video."
+            "es": "Interés elevado y sostenido por la velocidad de CUDA con 32GB, las imágenes de FLUX y la generación local de video.",
+            "pt": "Interesse alto e constante pela velocidade do CUDA com 32GB, pela criação de imagens com FLUX e pela geração local de vídeos."
           }
         }
       ]
@@ -1041,13 +1150,15 @@
         "en": "Vibe Coding & AI Side Hustles",
         "ko": "바이브 코딩 · 게임 · 부업 트렌드",
         "ja": "バイブコーディング・副業",
-        "es": "Vibe Coding e Ingresos IA"
+        "es": "Vibe Coding e Ingresos IA",
+        "pt": "Vibe Coding e renda extra com IA"
       },
       "subtitle": {
         "en": "Breakout practical AI keywords in 2026: Vibe Coding, AI Agents (MCP), building games with AI, AI side hustles, and Gemini Notebook.",
         "ko": "2026년 급상승한 AI 실전 활용 키워드(바이브 코딩·AI 에이전트 MCP·AI 게임 만들기·AI 부업·Gemini Notebook)의 관심도 추이입니다.",
         "ja": "2026年の急上昇AI活用キーワード（バイブコーディング・MCP・AIゲーム制作・AI副業）の推移。",
-        "es": "Palabras clave en auge en 2026: Vibe Coding, Agentes MCP, juegos con IA e ingresos con IA."
+        "es": "Palabras clave en auge en 2026: Vibe Coding, Agentes MCP, juegos con IA e ingresos con IA.",
+        "pt": "Termos de busca em alta sobre usos práticos da IA em 2026: Vibe Coding, agentes de IA (MCP), criação de jogos com IA, renda extra com IA e Gemini Notebook."
       },
       "months": [
         "01",
@@ -1071,7 +1182,8 @@
             "en": "Vibe Coding",
             "ko": "바이브 코딩 (Vibe Coding)",
             "ja": "バイブコーディング",
-            "es": "Vibe Coding"
+            "es": "Vibe Coding",
+            "pt": "Vibe Coding"
           },
           "color": "#8b5cf6",
           "points": [
@@ -1093,7 +1205,8 @@
             "en": "Biggest breakout keyword of 2026 — non-coders building real web apps & mini-games via natural language.",
             "ko": "2026년 최고 급상승 키워드 — 비전공자도 말로 웹앱·게임을 만드는 문화로 확산.",
             "ja": "2026年最大のブレイクキーワードです。非エンジニアが自然言語だけで実用的なWebアプリやミニゲームを構築しています。",
-            "es": "El término de búsqueda que más despuntó en 2026. Personas sin conocimientos de programación crean aplicaciones web reales y minijuegos mediante lenguaje natural."
+            "es": "El término de búsqueda que más despuntó en 2026. Personas sin conocimientos de programación crean aplicaciones web reales y minijuegos mediante lenguaje natural.",
+            "pt": "O termo que mais cresceu nas buscas em 2026 — pessoas sem experiência em programação criando apps web e minijogos reais com linguagem natural."
           }
         },
         {
@@ -1102,7 +1215,8 @@
             "en": "AI Agents & MCP",
             "ko": "AI 에이전트 · MCP",
             "ja": "AIエージェント・MCP",
-            "es": "Agentes IA y MCP"
+            "es": "Agentes IA y MCP",
+            "pt": "Agentes de IA e MCP"
           },
           "color": "#2563eb",
           "points": [
@@ -1124,7 +1238,8 @@
             "en": "Moving from chat Q&A to autonomous multi-tool workflows connected via Model Context Protocol.",
             "ko": "단순 질문을 넘어 AI가 직접 툴·브라우저·코드를 다루는 에이전트 자동화 급증.",
             "ja": "チャットでのQ&Aから、Model Context Protocolで連携する自律的なマルチツールワークフローへと移行しています。",
-            "es": "Se está pasando de las preguntas y respuestas en el chat a flujos de trabajo autónomos con varias herramientas conectadas mediante Model Context Protocol."
+            "es": "Se está pasando de las preguntas y respuestas en el chat a flujos de trabajo autónomos con varias herramientas conectadas mediante Model Context Protocol.",
+            "pt": "Das perguntas e respostas no chat aos fluxos de trabalho autônomos com várias ferramentas conectadas pelo Model Context Protocol."
           }
         },
         {
@@ -1133,7 +1248,8 @@
             "en": "AI Side Hustle / YouTube",
             "ko": "AI 부업 · 쇼츠 자동화",
             "ja": "AI副業・自動化",
-            "es": "Ingresos / YouTube IA"
+            "es": "Ingresos / YouTube IA",
+            "pt": "Renda extra com IA / YouTube"
           },
           "color": "#f59e0b",
           "points": [
@@ -1155,7 +1271,8 @@
             "en": "High search volume driven by YouTube automation videos — making zero-hype reality checks crucial.",
             "ko": "유튜브 부업 영상 증가로 검색량 꾸준 — 과장 유료 강의를 거르는 현실 가이드 수요 급증.",
             "ja": "YouTube自動化動画の影響で検索ボリュームが高まっており、誇張抜きの現実的な検証が不可欠になっています。",
-            "es": "El alto volumen de búsquedas, impulsado por los videos sobre automatización en YouTube, hace crucial contrastar las promesas con la realidad sin exageraciones."
+            "es": "El alto volumen de búsquedas, impulsado por los videos sobre automatización en YouTube, hace crucial contrastar las promesas con la realidad sin exageraciones.",
+            "pt": "O alto volume de buscas impulsionado por vídeos sobre automação no YouTube torna essencial separar a realidade das promessas exageradas."
           }
         },
         {
@@ -1164,7 +1281,8 @@
             "en": "Gemini Notebook (NotebookLM)",
             "ko": "Gemini Notebook (노트북LM)",
             "ja": "Gemini Notebook",
-            "es": "Gemini Notebook"
+            "es": "Gemini Notebook",
+            "pt": "Gemini Notebook (NotebookLM)"
           },
           "color": "#10b981",
           "points": [
@@ -1186,7 +1304,8 @@
             "en": "Favorite $0 study & PDF verification companion for students, researchers, and creators.",
             "ko": "학생·직장인·크리에이터의 0원 PDF 요약·학습·환각 차단 필수 도구로 자리매김.",
             "ja": "学生・研究者・クリエイターに支持される、$0で使える学習・PDF検証の定番パートナーです。",
-            "es": "La herramienta de $0 favorita de estudiantes, investigadores y creadores para estudiar y verificar archivos PDF."
+            "es": "La herramienta de $0 favorita de estudiantes, investigadores y creadores para estudiar y verificar archivos PDF.",
+            "pt": "Ferramenta de $0 preferida de estudantes, pesquisadores e criadores para estudar e verificar informações em PDFs."
           }
         },
         {
@@ -1195,7 +1314,8 @@
             "en": "Make Games with AI",
             "ko": "AI 게임 만들기",
             "ja": "AIゲーム制作",
-            "es": "Crear Juegos con IA"
+            "es": "Crear Juegos con IA",
+            "pt": "Criar jogos com IA"
           },
           "color": "#ef4444",
           "points": [
@@ -1217,7 +1337,8 @@
             "en": "Rapid growth in 1-person HTML5, Three.js, and Godot 4 indie prototypes shipped with AI.",
             "ko": "HTML5·Three.js·Godot 4 기반 1인 웹/인디 게임 제작 튜토리얼 검색량 2배 이상 증가.",
             "ja": "AIを活用して1人で世に出すHTML5、Three.js、Godot 4製インディープロトタイプが急速に増えています。",
-            "es": "Crece rápidamente el número de prototipos independientes en HTML5, Three.js y Godot 4 que desarrolla y publica 1 sola persona con ayuda de la IA."
+            "es": "Crece rápidamente el número de prototipos independientes en HTML5, Three.js y Godot 4 que desarrolla y publica 1 sola persona con ayuda de la IA.",
+            "pt": "Crescimento rápido no número de protótipos de jogos indie publicados por 1 pessoa com ajuda de IA em HTML5, Three.js e Godot 4."
           }
         }
       ]

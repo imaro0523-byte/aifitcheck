@@ -54,6 +54,36 @@ const LABELS: Partial<
     copy: 'Copiar enlace',
     copied: '¡Copiado!',
   },
+  hi: {
+    heading: 'क्या यह उपयोगी लगा? अपने दोस्तों के साथ साझा करें',
+    copy: 'लिंक कॉपी करें',
+    copied: 'कॉपी हो गया!',
+  },
+  ar: {
+    heading: 'هل وجدت هذا مفيدًا؟ شاركه مع مجتمعك',
+    copy: 'نسخ الرابط',
+    copied: 'تم النسخ!',
+  },
+  fr: {
+    heading: 'Cela vous a été utile ? Partagez-le avec votre communauté',
+    copy: 'Copier le lien',
+    copied: 'Copié !',
+  },
+  de: {
+    heading: 'War das hilfreich? Teilen Sie es mit Ihrer Community',
+    copy: 'Link kopieren',
+    copied: 'Kopiert!',
+  },
+  pt: {
+    heading: 'Achou útil? Compartilhe com a sua comunidade',
+    copy: 'Copiar link',
+    copied: 'Copiado!',
+  },
+  it: {
+    heading: 'Ti è stato utile? Condividilo con la tua community',
+    copy: 'Copia link',
+    copied: 'Copiato!',
+  },
   en: {
     heading: 'Found this helpful? Share it with your community',
     copy: 'Copy Link',

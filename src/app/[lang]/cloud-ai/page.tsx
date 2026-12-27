@@ -22,6 +22,7 @@ import {
 import { getDictionary, pickList, pickText } from '@/lib/i18n';
 import { CLOUD_AI_CATALOG } from '@/lib/catalog';
 import { getUiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
+import { translateUi } from '@/lib/ui-text';
 import { AdSlot } from '@/components/AdSlot';
 import { RegionalAccessBanner } from '@/components/RegionalAccessBanner';
 
@@ -57,7 +58,7 @@ export default async function CloudAiPage({
 
   const dict = getDictionary(lang);
   const copy = dict.cloudAiPage;
-  const comboCopy = getUiEnhancementsCopy(lang).cloudCombo;
+  const comboCopy = translateUi(lang, getUiEnhancementsCopy(lang).cloudCombo);
   const freeServices = CLOUD_AI_CATALOG.services.filter((s) =>
     s.tiers.includes('free-combo')
   );

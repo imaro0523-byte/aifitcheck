@@ -4,7 +4,8 @@
     "en": "December 2026 global rankings across all existing Cloud and Open-Weight Local AI models—independent of personal PC specs—combining Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench, and Hugging Face Open ASR. Live Hugging Face downloads, OpenRouter frontier model contexts/releases, and official URLs are auto-synced every Monday via GitHub Actions.",
     "ko": "2026년 12월 기준 개인 PC 사양 제한 없이 현존하는 전 세계 클라우드 AI 및 오픈웨이트 로컬 AI 모델의 객관적 성능 순위입니다. Artificial Analysis(Intelligence · Image · Video · Speech Arena), LMArena, SWE-bench Verified, LiveCodeBench, Hugging Face Open ASR을 종합하며, 매주 월요일 GitHub Actions가 Hugging Face·OpenRouter 공식 API와 출처 링크를 자동 동기화합니다.",
     "ja": "2026年12月時点の現存クラウドAIおよびオープンウェイトモデルの客観的ランキングです。Artificial Analysis・LMArena・SWE-bench Verified・LiveCodeBench・HF Open ASRを総合し、毎週月曜日に自動同期します。",
-    "es": "Ranking global actualizado a diciembre de 2026 de todos los modelos Cloud y Locales (pesos abiertos) existentes según Artificial Analysis, LMArena, SWE-bench Verified, LiveCodeBench y Hugging Face Open ASR."
+    "es": "Ranking global actualizado a diciembre de 2026 de todos los modelos Cloud y Locales (pesos abiertos) existentes según Artificial Analysis, LMArena, SWE-bench Verified, LiveCodeBench y Hugging Face Open ASR.",
+    "pt": "Ranking mundial de dezembro de 2026 com todos os modelos existentes de IA na nuvem e de IA local com pesos abertos, independentemente das especificações do seu PC. Combina dados de Artificial Analysis Intelligence & Media Arenas, LMArena, SWE-bench Verified, LiveCodeBench e Hugging Face Open ASR. Toda segunda-feira, o GitHub Actions sincroniza automaticamente os dados de downloads em tempo real do Hugging Face, as janelas de contexto e os lançamentos de modelos de ponta do OpenRouter e as URLs oficiais."
   },
   "sources": {
     "chat": [
@@ -110,13 +111,15 @@
         "en": "Launched Dec 21, 2026: Claude Opus 5.6 claims #1 overall on Artificial Analysis Intelligence v5.1 (65) with always-on Adaptive Thinking, 1M context, 3D/spatial breakthroughs (BenchCAD 91.4% + Claude 3D Builds), and $4/$20 API pricing—half the cost of Claude Fable 5.2—plus holiday 2x usage limits on Pro/Team through Jan 3, 2027.",
         "ko": "2026년 12월 21일 전격 출시! Artificial Analysis 지능 지수 v5.1 종합 1위(65점)에 등극한 앤트로픽 최신 플래그십입니다. 기본 적응형 추론(Adaptive Thinking)·100만 컨텍스트·공간/3D 인식(BenchCAD 91.4% · Claude 3D Builds)을 탑재하면서도 API 가격은 입력 $4/출력 $20(Fable 5.2의 반값)로 동결했고, 연말 Pro/Team 2배 사용량 프로모션을 제공합니다.",
         "ja": "2026年12月21日公開。Artificial Analysis知能指数v5.1で総合1位（65点）を獲得。適応型思考・100万コンテキスト・3D/空間推論（BenchCAD 91.4%）を備えつつAPI価格はFable 5.2の半額（$4/$20）です。",
-        "es": "Lanzado el 21 dic. 2026: #1 global en Artificial Analysis v5.1 (65 pts) con pensamiento adaptativo, 1M de contexto, BenchCAD 91.4% y API a $4/$20 (mitad de precio que Fable 5.2)."
+        "es": "Lanzado el 21 dic. 2026: #1 global en Artificial Analysis v5.1 (65 pts) con pensamiento adaptativo, 1M de contexto, BenchCAD 91.4% y API a $4/$20 (mitad de precio que Fable 5.2).",
+        "pt": "Lançado em 21 de dezembro de 2026, o Claude Opus 5.6 assume o #1 geral no Artificial Analysis Intelligence v5.1 (65), com Adaptive Thinking sempre ativo, contexto de 1M, avanços em 3D e raciocínio espacial (BenchCAD 91.4% + Claude 3D Builds) e preços de $4/$20 na API, metade do custo do Claude Fable 5.2. A promoção de fim de ano também oferece 2x os limites de uso nos planos Pro/Team até 3 de janeiro de 2027."
       },
       "bestFor": {
         "en": "#1 overall flagship intelligence, long-horizon agents, spatial/3D & complex writing",
         "ko": "종합 지능 1위 플래그십, 장기 자율 에이전트, 3D·공간 설계 및 고난도 보고서",
         "ja": "総合知能1位フラッグシップ・長期エージェント・3D/空間設計",
-        "es": "Inteligencia #1 global, agentes complejos, diseño 3D y redacción experta"
+        "es": "Inteligencia #1 global, agentes complejos, diseño 3D y redacción experta",
+        "pt": "#1 geral em inteligência entre os modelos de ponta, agentes para tarefas de longa duração, raciocínio espacial/3D e escrita complexa"
       },
       "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
@@ -142,13 +145,15 @@
         "en": "Released Dec 11, 2026: GPT-6.3 Astra jumped to #1 on LMArena Text (Max) & WebDev and scores 61 on the Artificial Analysis Intelligence Index v5.1 (Claude Opus 5.6: 65) at about 25% lower cost per task than Opus 5.6, adding 24h Persistent Reasoning Mode and native audio/video.",
         "ko": "2026년 12월 11일 전격 공개! LMArena 텍스트(Max)·웹개발 1위 및 Artificial Analysis 지능 지수 v5.1 61점(1위 Claude Opus 5.6은 65점, 작업당 비용은 약 25% 낮음)을 기록한 최신 플래그십입니다. 24시간 지속 추론 모드와 네이티브 음성·영상을 지원합니다.",
         "ja": "2026年12月11日公開。LMArena Text/WebDev首位・AA知能指数v5.1で61（首位Claude Opus 5.6は65、タスク単価は約25%低い）。最大24時間の持続推論モードとネイティブ音声・動画に対応。",
-        "es": "Lanzado el 11 de dic. 2026: #1 en LMArena Text/WebDev y 61 pts en Artificial Analysis v5.1 (Claude Opus 5.6: 65; ~25% menos coste por tarea) con modo de razonamiento persistente de 24h."
+        "es": "Lanzado el 11 de dic. 2026: #1 en LMArena Text/WebDev y 61 pts en Artificial Analysis v5.1 (Claude Opus 5.6: 65; ~25% menos coste por tarea) con modo de razonamiento persistente de 24h.",
+        "pt": "Lançado em 11 de dezembro de 2026, o GPT-6.3 Astra saltou para o #1 no LMArena Text (Max) e WebDev e marca 61 no Artificial Analysis Intelligence Index v5.1 (Claude Opus 5.6: 65), com custo por tarefa cerca de 25% menor que o do Opus 5.6. As novidades incluem Persistent Reasoning Mode de 24h e suporte nativo a áudio e vídeo."
       },
       "bestFor": {
         "en": "All-round flagship chat, coding, science & best cost-to-intelligence",
         "ko": "최상위 가성비 플래그십, 정밀 추론·코딩·과학·멀티모달 전천후 업무",
         "ja": "最高コスパのフラッグシップ業務・精密推論・コーディング",
-        "es": "Mejor relación calidad-precio de frontera en chat, código y ciencia"
+        "es": "Mejor relación calidad-precio de frontera en chat, código y ciencia",
+        "pt": "Chat de ponta versátil, programação, ciência e a melhor relação entre custo e inteligência"
       },
       "minVramOrPrice": "ChatGPT Plus ($20) / Pro · $8/$40 API",
       "licenseOrAccess": "Cloud Web · API",
@@ -174,13 +179,15 @@
         "en": "Gemini 4 Carbon (AA Index 55, long-decode & defensive cybersecurity) and Neon (59) keep Google in the global Top 3 with a 1M unified context window. Carbon is now accessible to Google AI Pro subscribers in agentic dev tools (Google Antigravity) as well as Ultra & API.",
         "ko": "Gemini 4 Carbon(AA 지수 55 · 장기 디코드·사이버보안 특화)과 Neon(59점) 라인업이 100만 통합 컨텍스트로 글로벌 3강을 지킵니다. Carbon은 Google AI Ultra·API뿐 아니라 Google AI Pro 구독자의 에이전트 개발 환경(Google Antigravity 등)까지 확대 제공됩니다.",
         "ja": "Gemini 4 Carbon（AA 55・長文デコード・サイバー防御特化）とNeon（59）が100万トークンで世界トップ3を維持。Google AI Proの開発環境（Antigravity等）やUltra／APIで利用可能。",
-        "es": "Gemini 4 Carbon (AA 55, decodificación larga y ciberseguridad) y Neon (59) mantienen a Google en el Top 3 global con 1M de contexto; Carbon ya llega a Google AI Pro en entornos agénticos (Antigravity) y Ultra/API."
+        "es": "Gemini 4 Carbon (AA 55, decodificación larga y ciberseguridad) y Neon (59) mantienen a Google en el Top 3 global con 1M de contexto; Carbon ya llega a Google AI Pro en entornos agénticos (Antigravity) y Ultra/API.",
+        "pt": "O Gemini 4 Carbon (55 no AA Index, geração de respostas longas e cibersegurança defensiva) e o Neon (59) mantêm o Google no Top 3 mundial com uma janela de contexto unificada de 1M. Além do acesso pelo plano Ultra e pela API, o Carbon agora está disponível para assinantes do Google AI Pro em ferramentas de desenvolvimento com agentes (Google Antigravity)."
       },
       "bestFor": {
         "en": "1M-token deep reasoning, multi-file engineering & defensive security",
         "ko": "100만 토큰 심층 추론, 대규모 코드·보안 분석, 구글 생태계 연동",
         "ja": "100万トークン深層推論・大規模開発・セキュリティ監査",
-        "es": "Razonamiento profundo 1M, ingeniería multi-archivo y seguridad"
+        "es": "Razonamiento profundo 1M, ingeniería multi-archivo y seguridad",
+        "pt": "Raciocínio profundo com 1M de tokens, engenharia de software com vários arquivos e segurança defensiva"
       },
       "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
       "licenseOrAccess": "Cloud Web · IDE · API",
@@ -205,13 +212,15 @@
         "en": "Launched Dec 18, 2026 as the successor to Gemini Hydrogen: packs a 1M context window and 5 thinking levels (minimal → xhigh), cutting output tokens by 40%+ and running up to 2x faster while reaching AA v5.1 ~55.0 at $1.50/$7.50 per 1M tokens (in the Gemini app from Google AI Plus; free in Google Antigravity).",
         "ko": "2026년 12월 18일 전격 출시된 Gemini Hydrogen 후속 신작! 100만 컨텍스트와 5단계 추론(minimal~xhigh)을 지원하며, 출력 토큰을 40% 이상 절감하고 최대 2배 빠른 속도로 AA v5.1 최대 55.0점을 기록했습니다(제미나이 앱은 Google AI Plus부터, Google Antigravity는 무료, API $1.50/$7.50).",
         "ja": "2026年12月18日公開のHydrogen後継モデル。100万コンテキスト＋5段階推論（minimal〜xhigh）で出力トークンを40%以上削減・最大2倍高速化（GeminiアプリはGoogle AI Plus以上、Antigravityは無料、API $1.50/$7.50）。",
-        "es": "Lanzado el 18 dic. 2026 como sucesor de Hydrogen: 1M de contexto, 5 niveles de razonamiento (minimal a xhigh), 40% menos tokens y 2x más rápido ($1.50/$7.50 en API; en la app Gemini desde Google AI Plus y gratis en Antigravity)."
+        "es": "Lanzado el 18 dic. 2026 como sucesor de Hydrogen: 1M de contexto, 5 niveles de razonamiento (minimal a xhigh), 40% menos tokens y 2x más rápido ($1.50/$7.50 en API; en la app Gemini desde Google AI Plus y gratis en Antigravity).",
+        "pt": "Lançado em 18 de dezembro de 2026 como sucessor do Gemini Hydrogen, traz uma janela de contexto de 1M e 5 níveis de raciocínio (minimal → xhigh). Reduz os tokens de saída em 40%+ e roda até 2x mais rápido, com pontuação de ~55.0 no AA v5.1 a $1.50/$7.50 por 1M de tokens (no app Gemini a partir do Google AI Plus e grátis no Google Antigravity)."
       },
       "bestFor": {
         "en": "High-volume daily workflows, parallel subagents & best speed-to-cost",
         "ko": "고속 일상 업무, 병렬 서브에이전트, 최고 속도 대비 가성비 API",
         "ja": "高速な日常業務・並列サブエージェント・高コスパAPI",
-        "es": "Flujos diarios rápidos, subagentes paralelos y mejor relación velocidad/precio"
+        "es": "Flujos diarios rápidos, subagentes paralelos y mejor relación velocidad/precio",
+        "pt": "Fluxos diários de alto volume, subagentes em paralelo e a melhor relação entre velocidade e custo"
       },
       "minVramOrPrice": "Google AI Plus ($4.99+) · Free in Antigravity · $1.50/$7.50 API",
       "licenseOrAccess": "Cloud Web · AI Studio · API",
@@ -236,13 +245,15 @@
         "en": "Shipped Dec 21, 2026 alongside Opus 5.6 as the brand-new $0 Free-tier default on claude.ai: scores ~59 on AA Intelligence v5.1 (surpassing last-gen flagship Opus 5.5), hits 83.4% on AutomationBench-AA and 71.0% on Terminal-Bench-Science with a 1M context window at $2/$10 API.",
         "ko": "12월 21일 오푸스 5.6과 동시 출시되어 claude.ai 무료 티어 기본 모델로 올라간 가성비 괴물! AA 지수 약 59점으로 이전 플래그십 Opus 5.5를 추월했고 AutomationBench-AA 83.4%·100만 컨텍스트를 무료 및 $2/$10 API로 제공합니다.",
         "ja": "12月21日公開でclaude.ai無料枠の標準モデルに昇格。AA約59点で旧フラッグシップOpus 5.5を上回り、AutomationBench-AA 83.4%・100万コンテキストを無料・$2/$10 APIで提供。",
-        "es": "Lanzado el 21 dic. 2026 como modelo gratuito por defecto en claude.ai: ~59 en AA (supera a Opus 5.5), 83.4% en AutomationBench-AA y 1M de contexto ($2/$10 API)."
+        "es": "Lanzado el 21 dic. 2026 como modelo gratuito por defecto en claude.ai: ~59 en AA (supera a Opus 5.5), 83.4% en AutomationBench-AA y 1M de contexto ($2/$10 API).",
+        "pt": "Lançado em 21 de dezembro de 2026 junto com o Opus 5.6 como novo modelo padrão do plano Free de $0 no claude.ai. Marca ~59 no AA Intelligence v5.1 (superando o Opus 5.5, modelo de ponta da geração anterior), 83.4% no AutomationBench-AA e 71.0% no Terminal-Bench-Science, com janela de contexto de 1M e preços de $2/$10 na API."
       },
       "bestFor": {
         "en": "$0 free daily coding/automation, Artifacts & cost-efficient 1M API workflows",
         "ko": "0원 무료 일상 코딩·SaaS 자동화, Artifacts, 초가성비 100만 컨텍스트 API",
         "ja": "無料の日常コーディング・自動化・Artifacts・高コスパAPI",
-        "es": "Código y automatización gratis en claude.ai, Artifacts y API económica de 1M"
+        "es": "Código y automatización gratis en claude.ai, Artifacts y API económica de 1M",
+        "pt": "Programação e automação diárias grátis a $0, Artifacts e fluxos econômicos via API com contexto de 1M"
       },
       "minVramOrPrice": "$0 Free Tier Default · $2/$10 API",
       "licenseOrAccess": "Cloud Free · Pro · API",
@@ -268,13 +279,15 @@
         "en": "Holds the #1 open-weight score on the Artificial Analysis Intelligence Index (43) with a 1M-token context. Closed frontier models are still well ahead: Claude Opus 5.6 scores 65.",
         "ko": "Artificial Analysis 지능 지수 43점으로 오픈웨이트 1위이며 100만 토큰 컨텍스트를 지원합니다. 다만 유료 최상위 모델과는 아직 차이가 큽니다(Claude Opus 5.6은 65점).",
         "ja": "AA知能指数43でオープンウェイト首位、100万トークン対応。ただし商用最上位（Claude Opus 5.6は65）とはまだ差があります。",
-        "es": "Número 1 open-weight en el índice de Artificial Analysis (43) con 1M de contexto. Los modelos cerrados siguen muy por delante: Claude Opus 5.6 logra 65."
+        "es": "Número 1 open-weight en el índice de Artificial Analysis (43) con 1M de contexto. Los modelos cerrados siguen muy por delante: Claude Opus 5.6 logra 65.",
+        "pt": "Ocupa o 1º lugar entre os modelos de pesos abertos no Artificial Analysis Intelligence Index (43), com contexto de 1M de tokens. Os modelos fechados de ponta ainda estão bem à frente. O Claude Opus 5.6 marca 65."
       },
       "bestFor": {
         "en": "Cluster self-hosting seeking #1 open-weight intelligence",
         "ko": "멀티 GPU·서버 클러스터 환경의 최상위 오픈웨이트 자체 구축",
         "ja": "マルチGPUサーバーでの最高峰オープンAI自社運用",
-        "es": "Clústeres multi-GPU buscando el máximo nivel open-weight"
+        "es": "Clústeres multi-GPU buscando el máximo nivel open-weight",
+        "pt": "Hospedagem em cluster próprio para quem busca o 1º lugar em inteligência entre os modelos de pesos abertos"
       },
       "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
       "licenseOrAccess": "Open-Weight (1M Context)",
@@ -303,13 +316,15 @@
         "en": "Major Dec 14, 2026 upgrade (763B total / 8B–16B active + 196B Engram): adds native parallel tool calling & computer-use agent capabilities—jumping to 61.1 on Terminal-Bench 4.1, 83.3 on OSWorld V2.1, and 65.7 on THU-ResearchMath under MIT.",
         "ko": "2026년 12월 14일 대폭 업그레이드(총 763B·활성 8~16B+Engram 196B)! 병렬 툴 호출과 컴퓨터 유즈 에이전트를 탑재해 Terminal-Bench 4.1 61.1점(기존 39.2), OSWorld V2.1 83.3점, 연구 수학 65.7점을 MIT 라이선스로 달성했습니다.",
         "ja": "2026年12月14日大型更新（総763B・活性8〜16B）。並列ツール呼び出しとComputer Useを搭載し、Terminal-Bench 61.1・OSWorld 83.3をMITライセンスで達成。",
-        "es": "Gran actualización 1214 (763B / 8–16B activos, MIT): añade llamadas paralelas y uso de ordenador, subiendo a 61.1 en Terminal-Bench 4.1 y 83.3 en OSWorld V2.1."
+        "es": "Gran actualización 1214 (763B / 8–16B activos, MIT): añade llamadas paralelas y uso de ordenador, subiendo a 61.1 en Terminal-Bench 4.1 y 83.3 en OSWorld V2.1.",
+        "pt": "Grande atualização de 14 de dezembro de 2026 (763B no total / 8B–16B ativos + 196B Engram). Adiciona suporte nativo a chamadas de ferramentas em paralelo e a agentes que operam o computador. Salta para 61.1 no Terminal-Bench 4.1, 83.3 no OSWorld V2.1 e 65.7 no THU-ResearchMath, sob licença MIT."
       },
       "bestFor": {
         "en": "MIT self-hosted computer-use agents, parallel tool calls & low-cost API",
         "ko": "MIT 자체 구축 컴퓨터 유즈 에이전트, 병렬 툴콜, 초저가 API",
         "ja": "MIT自社ホスティング・Computer Use・並列ツール実行",
-        "es": "Agentes MIT de uso de ordenador, llamadas paralelas y API económica"
+        "es": "Agentes MIT de uso de ordenador, llamadas paralelas y API económica",
+        "pt": "Agentes sob licença MIT que operam o computador em infraestrutura própria, chamadas de ferramentas em paralelo e API de baixo custo"
       },
       "minVramOrPrice": "512GB Mac Ultra / Multi-GPU · Low-Cost API",
       "licenseOrAccess": "MIT (100% Open)",
@@ -338,13 +353,15 @@
         "en": "Released as a preview on Dec 17, 2026 and pretrained jointly with NVIDIA. It scores 37 on Artificial Analysis Intelligence v5.1, behind Kimi K3.1 Pro (43) and DeepSeek V4.1 Flash (40), with 24B of its 422B parameters active, image input and a 1M-token context. It needs a multi-GPU server.",
         "ko": "2026년 12월 17일 NVIDIA와 함께 사전 학습해 공개한 프리뷰 모델입니다. Artificial Analysis 지능 지수 v5.1에서 37점으로 Kimi K3.1 Pro(43점)와 DeepSeek V4.1 Flash(40점) 다음입니다. 4,220억 개 파라미터 중 240억 개만 활성화하며 이미지 입력과 100만 토큰 컨텍스트를 지원합니다. 다중 GPU 서버가 필요합니다.",
         "ja": "2026年12月17日にNVIDIAと共同で事前学習したプレビュー版として公開。Artificial Analysis知能指数v5.1で37点となり、Kimi K3.1 Pro（43点）とDeepSeek V4.1 Flash（40点）に続きます。4,220億パラメータのうち240億のみが稼働し、画像入力と100万トークンに対応します。複数GPUのサーバーが必要です。",
-        "es": "Publicado como versión preliminar el 17 dic. 2026 y preentrenado junto con NVIDIA. Obtiene 37 puntos en Artificial Analysis Intelligence v5.1, por detrás de Kimi K3.1 Pro (43) y DeepSeek V4.1 Flash (40), con 24B de sus 422B parámetros activos, entrada de imagen y contexto de 1M. Requiere un servidor multi-GPU."
+        "es": "Publicado como versión preliminar el 17 dic. 2026 y preentrenado junto con NVIDIA. Obtiene 37 puntos en Artificial Analysis Intelligence v5.1, por detrás de Kimi K3.1 Pro (43) y DeepSeek V4.1 Flash (40), con 24B de sus 422B parámetros activos, entrada de imagen y contexto de 1M. Requiere un servidor multi-GPU.",
+        "pt": "Lançado em versão preliminar em 17 de dezembro de 2026 e pré-treinado em parceria com a NVIDIA. Marca 37 no Artificial Analysis Intelligence v5.1, atrás do Kimi K3.1 Pro (43) e do DeepSeek V4.1 Flash (40), com 24B dos seus 422B de parâmetros ativos, entrada de imagens e contexto de 1M de tokens. Precisa de um servidor com várias GPUs."
       },
       "bestFor": {
         "en": "Self-hosted agents and document work on a company server",
         "ko": "기업 자체 서버의 에이전트·긴 문서 작업",
         "ja": "自社サーバーでのエージェント・長文処理",
-        "es": "Agentes y documentos largos en servidores propios"
+        "es": "Agentes y documentos largos en servidores propios",
+        "pt": "Agentes em infraestrutura própria e trabalho com documentos no servidor da empresa"
       },
       "minVramOrPrice": "4× H200 / 8× H100 Server · $0.21/$0.60 API",
       "licenseOrAccess": "Mistral 5 Open-Weight (free under $1B revenue)",
@@ -366,13 +383,15 @@
         "en": "Released as a preview on Dec 17, 2026. It scores 34 on Artificial Analysis Intelligence v5.1, well above the median of 23 for open models of 40B–150B, with only 7B active parameters. It fits on one H100 or H200 server GPU, not on a typical home PC.",
         "ko": "2026년 12월 17일 공개된 프리뷰 모델입니다. Artificial Analysis 지능 지수 v5.1에서 34점으로, 400억~1,500억 파라미터급 오픈 모델의 중간값 23점을 크게 웃돕니다. 활성 파라미터는 70억 개뿐입니다. H100·H200 서버용 GPU 한 장에서 돌아가지만 일반 가정용 PC에는 맞지 않습니다.",
         "ja": "2026年12月17日公開のプレビュー版。Artificial Analysis知能指数v5.1で34点を獲得し、400億〜1,500億パラメータ級オープンモデルの中央値23点を大きく上回ります。稼働パラメータは70億のみ。H100またはH200のサーバーGPU1枚で動作しますが、一般的な家庭用PCには向きません。",
-        "es": "Publicado como versión preliminar el 17 dic. 2026. Obtiene 34 puntos en Artificial Analysis Intelligence v5.1, muy por encima de la mediana de 23 de los modelos abiertos de 40B–150B, con solo 7B parámetros activos. Cabe en una GPU de servidor H100 o H200, no en un PC doméstico típico."
+        "es": "Publicado como versión preliminar el 17 dic. 2026. Obtiene 34 puntos en Artificial Analysis Intelligence v5.1, muy por encima de la mediana de 23 de los modelos abiertos de 40B–150B, con solo 7B parámetros activos. Cabe en una GPU de servidor H100 o H200, no en un PC doméstico típico.",
+        "pt": "Lançado em versão preliminar em 17 de dezembro de 2026. Marca 34 no Artificial Analysis Intelligence v5.1, bem acima da mediana de 23 dos modelos abertos de 40B–150B, com apenas 7B de parâmetros ativos. Cabe em uma única GPU de servidor H100 ou H200, mas não em um PC doméstico comum."
       },
       "bestFor": {
         "en": "High-volume chat and coding on one server GPU",
         "ko": "서버용 GPU 한 장으로 많은 요청을 처리하는 채팅·코딩",
         "ja": "サーバーGPU1枚での大量チャット・コーディング",
-        "es": "Chat y código de alto volumen en una GPU de servidor"
+        "es": "Chat y código de alto volumen en una GPU de servidor",
+        "pt": "Chat e programação em alto volume com uma única GPU de servidor"
       },
       "minVramOrPrice": "1× H100 / H200 Server GPU · $0.105/$0.30 API",
       "licenseOrAccess": "Mistral 5 Open-Weight (free under $1B revenue)",
@@ -394,13 +413,15 @@
         "en": "Fresh December 2026 Qwen4-35B-A3B (1M context, only 3B active params) and Qwen3.8-27B dominate single-workstation local deployments with Apache 2.0 licensing.",
         "ko": "2026년 12월 출시된 Qwen4-35B-A3B(토큰당 3B 활성 · 100만 컨텍스트)와 Qwen3.8-27B는 단일 24~32GB 워크스테이션·맥북에서 가장 폭발적 인기를 끄는 Apache 2.0 모델입니다.",
         "ja": "2026年12月登場のQwen4-35B-A3B（活性3B・100万コンテキスト）とQwen3.8-27B。単体GPU／Mac最強クラスのApache 2.0モデル。",
-        "es": "Lanzado en dic. 2026: Qwen4-35B-A3B (3B activos, 1M ctx) y Qwen3.8-27B lideran estaciones locales con Apache 2.0."
+        "es": "Lanzado en dic. 2026: Qwen4-35B-A3B (3B activos, 1M ctx) y Qwen3.8-27B lideran estaciones locales con Apache 2.0.",
+        "pt": "Os novos Qwen4-35B-A3B (contexto de 1M, apenas 3B de parâmetros ativos) e Qwen3.8-27B, de dezembro de 2026, dominam o uso local em uma única estação de trabalho, com licença Apache 2.0."
       },
       "bestFor": {
         "en": "24GB–32GB local desktops & Macs (blazing 3B-active speed)",
         "ko": "24~32GB 개인 PC·맥북에서 초고속 구동 가능한 최신 다국어 로컬 AI",
         "ja": "24〜32GBデスクトップ・Macでの超高速ローカル運用",
-        "es": "Desktops y Macs de 24–32GB a velocidad extrema"
+        "es": "Desktops y Macs de 24–32GB a velocidad extrema",
+        "pt": "Uso local em desktops e Macs com 24GB–32GB (altíssima velocidade com 3B de parâmetros ativos)"
       },
       "minVramOrPrice": "20–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -429,13 +450,15 @@
         "en": "Surprise Dec 18, 2026 Meta Apache 2.0 release: 30B dense multimodal (text, image & video) claiming #1 among <40B open-weight models (AA v5.1 31, DeepSWE 74.1%) with 1M context via 4-bit KV cache on a single 24–32GB GPU or Mac.",
         "ko": "2026년 12월 18일 메타 기습 공개! 30B 밀집형·Apache 2.0·텍스트/이미지/영상 멀티모달 모델로 Artificial Analysis 31점(40B 미만 오픈 모델 1위)과 DeepSWE 74.1%를 기록하며 단일 24~32GB PC·맥에서 100만 컨텍스트를 소화합니다.",
         "ja": "2026年12月18日Meta電撃公開！30B密モデル・Apache 2.0でAA 31点（40B未満オープン首位）・DeepSWE 74.1%・100万トークンを単体24〜32GB GPU／Macで実行。",
-        "es": "Lanzamiento sorpresa de Meta el 18 dic. 2026 (Apache 2.0): 30B multimodal líder en <40B abiertos (AA 31, DeepSWE 74.1%) con 1M de contexto en 24–32GB."
+        "es": "Lanzamiento sorpresa de Meta el 18 dic. 2026 (Apache 2.0): 30B multimodal líder en <40B abiertos (AA 31, DeepSWE 74.1%) con 1M de contexto en 24–32GB.",
+        "pt": "Lançamento surpresa da Meta em 18 de dezembro de 2026 sob licença Apache 2.0. Modelo multimodal denso de 30B (texto, imagem e vídeo) que, segundo a Meta, ocupa o 1º lugar entre os modelos de pesos abertos com <40B (31 no AA v5.1, 74.1% no DeepSWE). Oferece contexto de 1M via cache KV de 4 bits em uma única GPU ou Mac com 24–32GB."
       },
       "bestFor": {
         "en": "Single 24–32GB GPU/Mac local coding, agents & 1M video/image chat",
         "ko": "단일 24~32GB GPU·맥 최고 성능 로컬 에이전트·코딩·영상/이미지 분석",
         "ja": "単体24〜32GB GPU／Macでの最強ローカル開発＆マルチモーダル対話",
-        "es": "Código local, agentes y análisis multimodal de 1M en 24–32GB"
+        "es": "Código local, agentes y análisis multimodal de 1M en 24–32GB",
+        "pt": "Programação local, agentes e chat com vídeos e imagens em contexto de 1M em uma única GPU ou Mac com 24–32GB"
       },
       "minVramOrPrice": "22–32 GB VRAM/RAM (INT4 / NVFP4)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -465,13 +488,15 @@
         "en": "Dec 21, 2026 flagship with always-on Adaptive Thinking (low→max): takes #1 on AA Intelligence v5.1 (65), 79.3% on Terminal-Bench-Science, and 91.4% on BenchCAD spatial/3D reasoning (with tools) at half the API cost of Fable 5.2.",
         "ko": "2026년 12월 21일 출시! 적응형 추론(Adaptive Thinking)을 기본 탑재해 AA 지수 v5.1 1위(65점), Terminal-Bench-Science 79.3%, 도면·공간 추론 BenchCAD 91.4%를 기록하면서도 API 비용은 Fable 5.2의 반값($4/$20)으로 낮췄습니다.",
         "ja": "2026年12月21日公開。適応型思考（low〜max）標準搭載でAA v5.1首位（65点）・TB-Science 79.3%・BenchCAD 91.4%をFable 5.2の半額APIで達成。",
-        "es": "Lanzado el 21 dic. 2026 con pensamiento adaptativo: #1 en AA v5.1 (65), 79.3% en TB-Science y 91.4% en razonamiento espacial BenchCAD (con herramientas) a mitad de coste."
+        "es": "Lanzado el 21 dic. 2026 con pensamiento adaptativo: #1 en AA v5.1 (65), 79.3% en TB-Science y 91.4% en razonamiento espacial BenchCAD (con herramientas) a mitad de coste.",
+        "pt": "Modelo de ponta lançado em 21 de dezembro de 2026 com Adaptive Thinking sempre ativo (low→max). Assume o 1º lugar no AA Intelligence v5.1 (65), marca 79.3% no Terminal-Bench-Science e 91.4% em raciocínio espacial/3D no BenchCAD (com ferramentas), pela metade do custo da API do Fable 5.2."
       },
       "bestFor": {
         "en": "Deep analytical reasoning, CAD/3D spatial engineering & high-stakes research",
         "ko": "심층 논리 분석, 3D·도면 공간 추론, 고난도 시스템 설계 및 전문 리서치",
         "ja": "深層論理分析・3D/CAD空間推論・高度システム設計",
-        "es": "Razonamiento analítico profundo, diseño espacial/3D e investigación"
+        "es": "Razonamiento analítico profundo, diseño espacial/3D e investigación",
+        "pt": "Raciocínio analítico aprofundado, engenharia com raciocínio espacial em CAD/3D e pesquisas de alto impacto"
       },
       "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
@@ -497,13 +522,15 @@
         "en": "Dec 11, 2026 flagship introducing configurable effort (low→max) plus 24-hour Persistent Reasoning Mode—leading Terminal-Bench-Science (79–83%) and legal/financial reasoning at about 25% lower cost per task than Claude Opus 5.6.",
         "ko": "2026년 12월 11일 공개된 신형 추론 플래그십! 단계별 추론 강도(low~max)와 최대 24시간 지속 추론 모드를 도입해 과학 벤치마크(Terminal-Bench-Science 79~83%)와 법률·금융 분석을 Claude Opus 5.6보다 약 25% 낮은 작업당 비용으로 처리합니다.",
         "ja": "2026年12月11日公開。最大24時間の持続推論モードを搭載し、科学・法務・金融推論をClaude Opus 5.6より約25%低いタスク単価で実行。",
-        "es": "Lanzado el 11 dic. 2026 con modo de razonamiento persistente de 24h, liderando ciencia (79–83%) con ~25% menos coste por tarea que Claude Opus 5.6."
+        "es": "Lanzado el 11 dic. 2026 con modo de razonamiento persistente de 24h, liderando ciencia (79–83%) con ~25% menos coste por tarea que Claude Opus 5.6.",
+        "pt": "Modelo de ponta lançado em 11 de dezembro de 2026 que introduz o nível de esforço configurável (low→max) e o Persistent Reasoning Mode de 24 horas. Lidera o Terminal-Bench-Science (79–83%) e os testes de raciocínio jurídico e financeiro, com custo por tarefa cerca de 25% menor que o do Claude Opus 5.6."
       },
       "bestFor": {
         "en": "Hard STEM research, legal/finance & 24h deep reasoning",
         "ko": "고난도 과학·수학 연구, 법률·금융 분석, 장시간 심층 추론",
         "ja": "高度STEM研究・法務金融分析・長時間深層推論",
-        "es": "Ciencia STEM, análisis legal/financiero y razonamiento profundo"
+        "es": "Ciencia STEM, análisis legal/financiero y razonamiento profundo",
+        "pt": "Pesquisa avançada em STEM, direito, finanças e raciocínio aprofundado por 24h"
       },
       "minVramOrPrice": "ChatGPT Plus / Pro · API",
       "licenseOrAccess": "Cloud Web · API",
@@ -529,13 +556,15 @@
         "en": "On HLE-Diamond as run by Artificial Analysis, Gemini 4 Neon scores 71.3% and Gemini 4 Carbon 69.1%, behind Claude Opus 5.6 (75.9%) and GPT-6.3 Astra (73.9%). Both offer adjustable thinking levels and 1M unified context, and Carbon is open to Google AI Pro subscribers in Antigravity alongside Ultra/API.",
         "ko": "Artificial Analysis가 잰 HLE-Diamond에서 Gemini 4 Neon은 71.3%, Carbon은 69.1%로 Claude Opus 5.6(75.9%)·GPT-6.3 Astra(73.9%) 다음입니다. 추론 강도 조절과 100만 통합 컨텍스트를 지원하며, Carbon은 Ultra·API와 함께 Google AI Pro(Antigravity)에서도 쓸 수 있습니다.",
         "ja": "Artificial Analysis計測のHLE-DiamondでNeonは71.3%、Carbonは69.1%と、Claude Opus 5.6（75.9%）とGPT-6.3 Astra（73.9%）に次ぐ水準。思考レベル調整と100万統合コンテキストに対応し、CarbonはAI Pro（Antigravity）・Ultra・APIで提供。",
-        "es": "En HLE-Diamond (medido por Artificial Analysis) Gemini 4 Neon logra 71.3% y Carbon 69.1%, tras Claude Opus 5.6 (75.9%) y GPT-6.3 Astra (73.9%). Pensamiento ajustable y 1M de contexto; Carbon llega a Google AI Pro (Antigravity), Ultra y API."
+        "es": "En HLE-Diamond (medido por Artificial Analysis) Gemini 4 Neon logra 71.3% y Carbon 69.1%, tras Claude Opus 5.6 (75.9%) y GPT-6.3 Astra (73.9%). Pensamiento ajustable y 1M de contexto; Carbon llega a Google AI Pro (Antigravity), Ultra y API.",
+        "pt": "No HLE-Diamond aplicado pela Artificial Analysis, o Gemini 4 Neon marca 71.3% e o Gemini 4 Carbon, 69.1%, atrás do Claude Opus 5.6 (75.9%) e do GPT-6.3 Astra (73.9%). Ambos oferecem níveis de raciocínio ajustáveis e contexto unificado de 1M. Além do acesso via Ultra/API, o Carbon está disponível no Antigravity para assinantes do Google AI Pro."
       },
       "bestFor": {
         "en": "Scientific discovery, security audits & 1M cross-document reasoning",
         "ko": "과학·논문 심층 연구, 보안 취약점 검증, 100만 토큰 교차 추론",
         "ja": "科学研究・セキュリティ監査・100万トークン横断推論",
-        "es": "Investigación científica, auditoría de seguridad y razonamiento 1M"
+        "es": "Investigación científica, auditoría de seguridad y razonamiento 1M",
+        "pt": "Descobertas científicas, auditorias de segurança e raciocínio com vários documentos em contexto de 1M"
       },
       "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
       "licenseOrAccess": "Cloud Web · IDE · API",
@@ -561,13 +590,15 @@
         "en": "Leads independent open-weight reasoning and agentic problem-solving benchmarks as of December 2026.",
         "ko": "2026년 12월 기준 오픈웨이트 추론·복합 문제 해결 지표 최상위 모델로, 서버 자체 구축 환경에서 가장 높은 추론 성능을 제공합니다.",
         "ja": "2026年12月時点でオープンウェイト推論・問題解決ベンチマークの首位。",
-        "es": "Líder en benchmarks independientes de razonamiento open-weight en diciembre de 2026."
+        "es": "Líder en benchmarks independientes de razonamiento open-weight en diciembre de 2026.",
+        "pt": "Em dezembro de 2026, lidera os benchmarks independentes de raciocínio e resolução de problemas com agentes entre os modelos de pesos abertos."
       },
       "bestFor": {
         "en": "Maximum open-weight reasoning on server clusters",
         "ko": "서버 클러스터 환경의 최상급 오픈웨이트 추론",
         "ja": "サーバー環境での最高水準オープン推論",
-        "es": "Máximo razonamiento open-weight en clústeres"
+        "es": "Máximo razonamiento open-weight en clústeres",
+        "pt": "Máximo desempenho em raciocínio com modelos de pesos abertos em clusters de servidores"
       },
       "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
       "licenseOrAccess": "Open-Weight (1M Context)",
@@ -596,13 +627,15 @@
         "en": "Successor to DeepSeek-R1 pushing open-weight math, algorithmic reasoning, and enterprise MIT deployment even closer to closed flagships.",
         "ko": "DeepSeek-R1의 계보를 잇는 V4 세대 오픈웨이트 추론 강자! 수학·알고리즘 추론에서 상용 모델과의 격차를 크게 좁혔습니다.",
         "ja": "DeepSeek-R1の後継となるV4世代のオープン推論モデル。数学・アルゴリズムで商用級に迫る。",
-        "es": "Sucesor de DeepSeek-R1 con licencia MIT liderando matemáticas y lógica en pesos abiertos."
+        "es": "Sucesor de DeepSeek-R1 con licencia MIT liderando matemáticas y lógica en pesos abiertos.",
+        "pt": "Sucessor do DeepSeek-R1 que aproxima ainda mais os modelos de pesos abertos dos modelos fechados de ponta em matemática, raciocínio algorítmico e implantação empresarial sob licença MIT."
       },
       "bestFor": {
         "en": "MIT-licensed open math, logic & private reasoning",
         "ko": "MIT 오픈소스 수학·논리 추론 (개인 PC는 R1 Distill 14B 지원)",
         "ja": "MITオープン数学・論理推論（個人PCは蒸留版あり）",
-        "es": "Razonamiento matemático abierto bajo licencia MIT"
+        "es": "Razonamiento matemático abierto bajo licencia MIT",
+        "pt": "Matemática e lógica com modelo aberto sob licença MIT e raciocínio em ambiente privado"
       },
       "minVramOrPrice": "Server (Full V4) · 9.8GB (R1 Distill 14B)",
       "licenseOrAccess": "MIT (100% Free)",
@@ -631,13 +664,15 @@
         "en": "On Artificial Analysis tests it solves 53.5% of the CritPt v2 Hard physics problems, ahead of DeepSeek V4.1 Flash (42%) and Kimi K3.1 Pro (39%), but trails Kimi on HLE-Diamond (32.7% vs 37.3%).",
         "ko": "Artificial Analysis 측정에서 고난도 물리 문제 CritPt v2 Hard의 53.5%를 풀어 DeepSeek V4.1 Flash(42%)와 Kimi K3.1 Pro(39%)를 앞섰습니다. HLE-Diamond에서는 32.7%로 Kimi(37.3%)보다 낮습니다.",
         "ja": "Artificial Analysisの測定で高難度の物理問題CritPt v2 Hardの53.5%を解き、DeepSeek V4.1 Flash（42%）とKimi K3.1 Pro（39%）を上回りました。HLE-Diamondでは32.7%でKimi（37.3%）を下回ります。",
-        "es": "En las pruebas de Artificial Analysis resuelve el 53,5% de los problemas de física CritPt v2 Hard, por delante de DeepSeek V4.1 Flash (42%) y Kimi K3.1 Pro (39%), pero queda por detrás de Kimi en HLE-Diamond (32,7% frente a 37,3%)."
+        "es": "En las pruebas de Artificial Analysis resuelve el 53,5% de los problemas de física CritPt v2 Hard, por delante de DeepSeek V4.1 Flash (42%) y Kimi K3.1 Pro (39%), pero queda por detrás de Kimi en HLE-Diamond (32,7% frente a 37,3%).",
+        "pt": "Nos testes da Artificial Analysis, resolve 53.5% dos problemas de física do CritPt v2 Hard, à frente do DeepSeek V4.1 Flash (42%) e do Kimi K3.1 Pro (39%), mas fica atrás do Kimi no HLE-Diamond (32.7% vs 37.3%)."
       },
       "bestFor": {
         "en": "Science and math reasoning on a company server",
         "ko": "기업·연구실 서버의 과학·수학 추론",
         "ja": "企業・研究室サーバーでの科学・数学推論",
-        "es": "Razonamiento científico y matemático en servidores propios"
+        "es": "Razonamiento científico y matemático en servidores propios",
+        "pt": "Raciocínio científico e matemático no servidor da empresa"
       },
       "minVramOrPrice": "4× H200 / 8× H100 Server · $0.21/$0.60 API",
       "licenseOrAccess": "Mistral 5 Open-Weight (free under $1B revenue)",
@@ -659,13 +694,15 @@
         "en": "Strongest reasoning density that actually fits on a single 24GB GPU or 32GB Mac Studio without needing a server rack.",
         "ko": "대형 서버 없이 단일 24GB GPU·32GB+ 맥북에서 바로 돌릴 수 있는 현존 최강 워크스테이션급 오픈 추론 모델입니다.",
         "ja": "サーバー不要で単体24GB GPU／32GB+ Macで動く現存最強クラスのワークステーション推論モデル。",
-        "es": "Máxima potencia de razonamiento abierto que cabe en una sola GPU de 24GB o Mac de 32GB."
+        "es": "Máxima potencia de razonamiento abierto que cabe en una sola GPU de 24GB o Mac de 32GB.",
+        "pt": "A maior capacidade de raciocínio por parâmetro que de fato cabe em uma única GPU de 24GB ou em um Mac Studio de 32GB, sem precisar de um rack de servidores."
       },
       "bestFor": {
         "en": "Single 24GB–32GB personal workstation reasoning",
         "ko": "단일 24~32GB 개인 PC·맥북의 고성능 오프라인 추론",
         "ja": "単体24〜32GB個人PC・Macでの高精度オフライン推論",
-        "es": "Razonamiento local de élite en una sola GPU de 24–32GB"
+        "es": "Razonamiento local de élite en una sola GPU de 24–32GB",
+        "pt": "Raciocínio em uma única estação de trabalho pessoal com 24GB–32GB"
       },
       "minVramOrPrice": "18–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -693,13 +730,15 @@
         "en": "Launched Dec 21, 2026: rockets to #1 on Terminal-Bench 4.1 (73.0%) and beats Opus 5.5 on FrontierCode 2.0 (57.6% vs 47.3%), adding 3D/spatial front-end precision (Claude 3D Builds) and 1M context at flat $4/$20 API pricing.",
         "ko": "2026년 12월 21일 출시와 동시에 Terminal-Bench 4.1 73.0%(전체 1위)와 FrontierCode 2.0 57.6%(전작 Opus 5.5는 47.3%)를 달성했습니다! 프론트엔드·3D 공간 UI 구현(Claude 3D Builds)까지 압도적이며 API는 $4/$20로 동결됐습니다.",
         "ja": "2026年12月21日公開でTerminal-Bench 4.1 73.0%（首位）・FrontierCode 2.0 57.6%（前作は47.3%）を達成。3D/フロントエンド設計と100万トークンを$4/$20 APIで提供。",
-        "es": "Lanzado el 21 dic. 2026: #1 en Terminal-Bench 4.1 (73.0%) y supera a Opus 5.5 en FrontierCode 2.0 (57.6% frente a 47.3%), con Claude 3D Builds y API a $4/$20."
+        "es": "Lanzado el 21 dic. 2026: #1 en Terminal-Bench 4.1 (73.0%) y supera a Opus 5.5 en FrontierCode 2.0 (57.6% frente a 47.3%), con Claude 3D Builds y API a $4/$20.",
+        "pt": "Lançado em 21 de dezembro de 2026, dispara para o 1º lugar no Terminal-Bench 4.1 (73.0%) e supera o Opus 5.5 no FrontierCode 2.0 (57.6% vs 47.3%). Traz mais precisão espacial e 3D no front-end (Claude 3D Builds) e contexto de 1M com preços fixos de $4/$20 na API."
       },
       "bestFor": {
         "en": "Autonomous coding agents, terminal engineering, 3D/front-end UI & refactoring",
         "ko": "자율 코딩 에이전트(Claude Code), 터미널 엔지니어링, 3D·웹 프론트엔드 리팩토링",
         "ja": "自律コーディングエージェント・ターミナル開発・3D/UI設計",
-        "es": "Agentes de código autónomos, ingeniería de terminal y UI 3D/web"
+        "es": "Agentes de código autónomos, ingeniería de terminal y UI 3D/web",
+        "pt": "Agentes autônomos de programação, engenharia de software no terminal, interfaces 3D e de front-end e refatoração"
       },
       "minVramOrPrice": "Claude Pro ($20 · 2x Promo) / Max · $4/$20 API",
       "licenseOrAccess": "Cloud Web · API",
@@ -725,13 +764,15 @@
         "en": "Dec 11, 2026 release claiming #1 on LMArena WebDev (Max), 67.3% on Terminal-Bench 4.1, 48.4% on FrontierCode-AA 2.0, and 89.6% on Vals Code Migration v1.1 with upgraded frontend design.",
         "ko": "2026년 12월 11일 공개와 동시에 LMArena WebDev 1위 등극! Terminal-Bench 4.1(67.3%), FrontierCode-AA 2.0(48.4%), 코드 마이그레이션 89.6%와 강화된 프론트엔드 UI 구현력으로 개발자 실무 화제작이 되었습니다.",
         "ja": "2026年12月11日公開でLMArena WebDev首位。Terminal-Bench 4.1(67.3%)・コード移行89.6%でフロントエンド設計も大幅強化。",
-        "es": "Lanzado el 11 dic. 2026: #1 en LMArena WebDev, 67.3% en Terminal-Bench 4.1 y 89.6% en migración de código."
+        "es": "Lanzado el 11 dic. 2026: #1 en LMArena WebDev, 67.3% en Terminal-Bench 4.1 y 89.6% en migración de código.",
+        "pt": "Lançado em 11 de dezembro de 2026 com design de front-end aprimorado e resultados anunciados de 1º lugar no LMArena WebDev (Max), 67.3% no Terminal-Bench 4.1, 48.4% no FrontierCode-AA 2.0 e 89.6% no Vals Code Migration v1.1."
       },
       "bestFor": {
         "en": "WebDev UI, code migrations, terminal agents & cost-efficient coding",
         "ko": "프론트엔드·웹개발 UI, 대규모 코드 마이그레이션, 고효율 터미널 코딩 에이전트",
         "ja": "WebDev UI・大規模コード移行・高効率ターミナル開発",
-        "es": "Desarrollo web UI, migración de código y agentes de terminal"
+        "es": "Desarrollo web UI, migración de código y agentes de terminal",
+        "pt": "Interfaces web, migração de código, agentes de terminal e programação com bom custo-benefício"
       },
       "minVramOrPrice": "ChatGPT Plus / Pro · API",
       "licenseOrAccess": "Cloud Web · API",
@@ -757,13 +798,15 @@
         "en": "Gemini 4 Carbon brings long-decode multi-file refactoring, defensive vulnerability patching, and 1M full-repository context—now unlocked inside Google Antigravity for Google AI Pro subscribers alongside Ultra & Vertex AI.",
         "ko": "Gemini 4 Carbon은 100만 토큰 저장소 전체 이해, 장기 디코드 다중 파일 리팩토링, 보안 패치 검증에 특화되었으며 Google AI Pro 구독자도 Antigravity 등 에이전트 개발 환경에서 활용할 수 있습니다.",
         "ja": "Gemini 4 Carbonは100万トークン全体理解と長文リファクタリング・脆弱性修正に強く、Google AI ProのAntigravity環境やUltra／APIで利用可能。",
-        "es": "Gemini 4 Carbon destaca en refactorización multi-archivo, parches de seguridad y contexto 1M, ya desbloqueado para Google AI Pro en Antigravity además de Ultra/API."
+        "es": "Gemini 4 Carbon destaca en refactorización multi-archivo, parches de seguridad y contexto 1M, ya desbloqueado para Google AI Pro en Antigravity además de Ultra/API.",
+        "pt": "O Gemini 4 Carbon traz refatoração de vários arquivos com geração de respostas longas, correção defensiva de vulnerabilidades e contexto de 1M para o repositório inteiro. Agora também está disponível no Google Antigravity para assinantes do Google AI Pro, além do acesso via Ultra e Vertex AI."
       },
       "bestFor": {
         "en": "Whole-repo audits, multi-file refactoring & security patching",
         "ko": "대규모 저장소 리팩토링, 보안 취약점 패치, 에이전트 코딩",
         "ja": "大規模リポジトリ改修・セキュリティパッチ・自律開発",
-        "es": "Refactorización de repositorios completos y parches de seguridad"
+        "es": "Refactorización de repositorios completos y parches de seguridad",
+        "pt": "Auditorias de repositórios inteiros, refatoração de vários arquivos e correções de segurança"
       },
       "minVramOrPrice": "Google AI Pro (Antigravity) / Ultra · API",
       "licenseOrAccess": "Cloud Web · IDE · API",
@@ -788,13 +831,15 @@
         "en": "Launched Dec 18, 2026: engineered specifically for rapid coding agents and parallel subagents—boosting SWE-sweep bug discovery/fixing from 13.5% (Hydrogen) to 18.9% at xhigh while running up to 2x faster with 20–30% lower live cost.",
         "ko": "2026년 12월 18일 출시된 고속 코딩 에이전트 특화 모델! SWE-sweep 버그 탐지·수정률을 기존 Hydrogen(13.5%) 대비 18.9%(xhigh)로 끌어올리면서 코딩 턴 속도는 최대 2배, 실운영 비용은 20~30% 절감했습니다.",
         "ja": "2026年12月18日登場の高速コーディングエージェント特化モデル。SWE-sweep 18.9%（xhigh）・最大2倍速・運用コスト20〜30%削減を実現。",
-        "es": "Lanzado el 18 dic. 2026 para agentes de código rápidos: sube SWE-sweep a 18.9% (xhigh) con turnos 2x más rápidos y 20–30% menos coste."
+        "es": "Lanzado el 18 dic. 2026 para agentes de código rápidos: sube SWE-sweep a 18.9% (xhigh) con turnos 2x más rápidos y 20–30% menos coste.",
+        "pt": "Lançado em 18 de dezembro de 2026, foi desenvolvido especificamente para agentes de programação rápidos e subagentes em paralelo. Eleva a taxa de detecção e correção de bugs no SWE-sweep de 13.5% (Hydrogen) para 18.9% no nível xhigh, rodando até 2x mais rápido com custo de uso 20–30% menor."
       },
       "bestFor": {
         "en": "Parallel coding subagents, rapid iteration & low-cost CI workflows",
         "ko": "병렬 코딩 서브에이전트, 고속 반복 개발, 저비용 자동화 파이프라인",
         "ja": "並列サブエージェント開発・高速反復・低コストCI",
-        "es": "Subagentes de código paralelos e iteración rápida de bajo coste"
+        "es": "Subagentes de código paralelos e iteración rápida de bajo coste",
+        "pt": "Subagentes de programação em paralelo, iterações rápidas e fluxos de CI de baixo custo"
       },
       "minVramOrPrice": "Google AI Plus ($4.99+) · Free in Antigravity · $1.50/$7.50 API",
       "licenseOrAccess": "Cloud Web · Antigravity · API",
@@ -820,13 +865,15 @@
         "en": "Dec 14, 2026 checkpoint (1214) leaps to 61.1 on Terminal-Bench 4.1, 83.3 on OSWorld V2.1, and 13.1 on SWE-sweep with native parallel tool calling under an MIT license. In Artificial Analysis tests it leads Kimi K3.1 Pro on FrontierCode-AA 2.0 (28.4% vs 25.5%) but trails it on Terminal-Bench 4.1 (55.6% vs 69.2%).",
         "ko": "12월 14일 1214 업데이트로 Terminal-Bench 4.1 61.1점, OSWorld V2.1 83.3점, SWE-sweep 13.1점과 네이티브 병렬 툴 호출을 달성한 MIT 오픈웨이트 모델입니다. Artificial Analysis 시험에서는 FrontierCode-AA 2.0이 28.4%로 Kimi K3.1 Pro(25.5%)를 앞서지만, Terminal-Bench 4.1은 55.6%로 Kimi(69.2%)에 뒤집니다.",
         "ja": "12月14日1214更新でTerminal-Bench 61.1・OSWorld 83.3・SWE-sweep 13.1・並列ツール実行を達成したMITオープンモデル。AA計測ではFrontierCode-AA 2.0が28.4%とKimi K3.1 Pro（25.5%）を上回る一方、Terminal-Bench 4.1は55.6%でKimi（69.2%）に及びません。",
-        "es": "La versión 1214 salta a 61.1 en Terminal-Bench 4.1, 83.3 en OSWorld V2.1 y 13.1 en SWE-sweep con llamadas paralelas bajo licencia MIT. Según Artificial Analysis supera a Kimi K3.1 Pro en FrontierCode-AA 2.0 (28.4% vs 25.5%), pero queda detrás en Terminal-Bench 4.1 (55.6% vs 69.2%)."
+        "es": "La versión 1214 salta a 61.1 en Terminal-Bench 4.1, 83.3 en OSWorld V2.1 y 13.1 en SWE-sweep con llamadas paralelas bajo licencia MIT. Según Artificial Analysis supera a Kimi K3.1 Pro en FrontierCode-AA 2.0 (28.4% vs 25.5%), pero queda detrás en Terminal-Bench 4.1 (55.6% vs 69.2%).",
+        "pt": "O checkpoint de 14 de dezembro de 2026 (1214) salta para 61.1 no Terminal-Bench 4.1, 83.3 no OSWorld V2.1 e 13.1 no SWE-sweep, com suporte nativo a chamadas de ferramentas em paralelo sob licença MIT. Nos testes da Artificial Analysis, supera o Kimi K3.1 Pro no FrontierCode-AA 2.0 (28.4% vs 25.5%), mas fica atrás dele no Terminal-Bench 4.1 (55.6% vs 69.2%)."
       },
       "bestFor": {
         "en": "Self-hosted enterprise coding agents, computer-use & parallel tool calls",
         "ko": "기업 자체 서버 코딩 에이전트, 데스크톱 자동화, 병렬 툴 호출",
         "ja": "自社サーバーでの高度コーディング＆デスクトップ自動化エージェント",
-        "es": "Agentes empresariales autoalojados, automatización de escritorio y código"
+        "es": "Agentes empresariales autoalojados, automatización de escritorio y código",
+        "pt": "Agentes de programação em infraestrutura própria da empresa, operação do computador e chamadas de ferramentas em paralelo"
       },
       "minVramOrPrice": "512GB Mac Ultra / Multi-GPU · Low-Cost API",
       "licenseOrAccess": "MIT (100% Free)",
@@ -856,13 +903,15 @@
         "en": "Excels at terminal tool-calling, frontend UI generation, and long-context repository patching across open-weight coding leaderboards.",
         "ko": "터미널 명령 실행, 프론트엔드 UI 코딩, 100만 토큰 저장소 수정에서 최상위 평가를 받는 오픈웨이트 코딩 강자입니다.",
         "ja": "ターミナル操作・フロントエンドUI・100万トークン修正でトップ級のオープンコーディングモデル。",
-        "es": "Destaca en agentes de terminal, código frontend y parches de repositorios largos en pesos abiertos."
+        "es": "Destaca en agentes de terminal, código frontend y parches de repositorios largos en pesos abiertos.",
+        "pt": "Destaca-se nos rankings de programação com modelos de pesos abertos pelas chamadas de ferramentas no terminal, pela geração de interfaces de front-end e pelas correções em repositórios com contexto longo."
       },
       "bestFor": {
         "en": "Frontend engineering & agentic terminal workflows",
         "ko": "프론트엔드 UI 개발 및 터미널 기반 코딩 에이전트",
         "ja": "フロントエンド開発・ターミナル型エージェント",
-        "es": "Desarrollo frontend y flujos de terminal autónomos"
+        "es": "Desarrollo frontend y flujos de terminal autónomos",
+        "pt": "Engenharia de front-end e fluxos de trabalho com agentes no terminal"
       },
       "minVramOrPrice": "Multi-GPU Cluster (Full MoE)",
       "licenseOrAccess": "Open-Weight (1M Context)",
@@ -890,13 +939,15 @@
         "en": "Scores 44.4 on Terminal-Bench 4.1 as run by Artificial Analysis, behind Kimi K3.1 Pro (69.2) and DeepSeek V4.1 Flash (55.6 in the same test) and ahead of Muse Glimmer 1.5 (34.8).",
         "ko": "Artificial Analysis가 직접 돌린 Terminal-Bench 4.1에서 44.4점을 받았습니다. 같은 시험에서 Kimi K3.1 Pro(69.2점)와 DeepSeek V4.1 Flash(55.6점)보다 낮고 Muse Glimmer 1.5(34.8점)보다 높습니다.",
         "ja": "Artificial Analysisが実施したTerminal-Bench 4.1で44.4点。同じ試験でKimi K3.1 Pro（69.2点）とDeepSeek V4.1 Flash（55.6点）を下回り、Muse Glimmer 1.5（34.8点）を上回ります。",
-        "es": "Obtiene 44,4 en Terminal-Bench 4.1 medido por Artificial Analysis, por detrás de Kimi K3.1 Pro (69,2) y DeepSeek V4.1 Flash (55,6 en la misma prueba) y por delante de Muse Glimmer 1.5 (34,8)."
+        "es": "Obtiene 44,4 en Terminal-Bench 4.1 medido por Artificial Analysis, por detrás de Kimi K3.1 Pro (69,2) y DeepSeek V4.1 Flash (55,6 en la misma prueba) y por delante de Muse Glimmer 1.5 (34,8).",
+        "pt": "Marca 44.4 no Terminal-Bench 4.1 aplicado pela Artificial Analysis, atrás do Kimi K3.1 Pro (69.2) e do DeepSeek V4.1 Flash (55.6 no mesmo teste) e à frente do Muse Glimmer 1.5 (34.8)."
       },
       "bestFor": {
         "en": "Self-hosted coding agents for teams",
         "ko": "팀용 자체 서버 코딩 에이전트",
         "ja": "チーム向け自社サーバーのコーディングエージェント",
-        "es": "Agentes de código autoalojados para equipos"
+        "es": "Agentes de código autoalojados para equipos",
+        "pt": "Agentes de programação em infraestrutura própria para equipes"
       },
       "minVramOrPrice": "4× H200 / 8× H100 Server · $0.21/$0.60 API",
       "licenseOrAccess": "Mistral 5 Open-Weight (free under $1B revenue)",
@@ -918,13 +969,15 @@
         "en": "Launched Dec 18, 2026: jumps from 4.4% to 74.1% on DeepSWE v1.1 with 1M context and native vision/video—making it the undisputed #1 Apache 2.0 coding model runnable on a single 24–32GB consumer GPU or Mac.",
         "ko": "12월 18일 메타가 기습 공개한 30B Apache 2.0 코딩 괴물! DeepSWE v1.1 74.1%(전작 4.4%에서 폭등)와 100만 컨텍스트를 단일 24~32GB GPU(RTX 3090/4090/5090)·32GB+ 맥에서 로컬 구동합니다.",
         "ja": "12月18日Meta公開の30B Apache 2.0コーディングモデル。DeepSWE v1.1 74.1%・100万トークンを単体24〜32GB GPUやMacでオフライン実行可能。",
-        "es": "Lanzado el 18 dic. 2026: 74.1% en DeepSWE v1.1 con 1M de contexto y Apache 2.0 en una sola GPU de 24–32GB o Mac."
+        "es": "Lanzado el 18 dic. 2026: 74.1% en DeepSWE v1.1 con 1M de contexto y Apache 2.0 en una sola GPU de 24–32GB o Mac.",
+        "pt": "Lançado em 18 de dezembro de 2026, salta de 4.4% para 74.1% no DeepSWE v1.1, com contexto de 1M e suporte nativo a visão e vídeo. Isso o coloca indiscutivelmente em 1º lugar entre os modelos de programação Apache 2.0 que rodam em uma única GPU de uso doméstico ou em um Mac com 24–32GB."
       },
       "bestFor": {
         "en": "Single-GPU (RTX 3090/4090/5090) & 32GB+ Mac local coding agents",
         "ko": "단일 24~32GB GPU · 32GB+ 맥북/맥미니 최강 로컬 코딩 에이전트",
         "ja": "単体24〜32GB GPU・32GB+ Macでの最強ローカル開発エージェント",
-        "es": "Agentes de código locales en una sola GPU de 24–32GB o Mac de 32GB+"
+        "es": "Agentes de código locales en una sola GPU de 24–32GB o Mac de 32GB+",
+        "pt": "Agentes de programação locais em uma única GPU (RTX 3090/4090/5090) ou em um Mac com 32GB+"
       },
       "minVramOrPrice": "22–32 GB VRAM/RAM (INT4 / NVFP4)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -953,13 +1006,15 @@
         "en": "A popular open-weight model for coding in a local IDE on one 24GB GPU or 32GB Mac. (Z.ai GLM-5.3-Flash is a 320B model whose 4-bit file is about 200GB, so it needs a 256GB+ Mac or a server.)",
         "ko": "24GB GPU 한 장이나 32GB 맥에서 로컬 IDE 코딩용으로 많이 쓰는 오픈웨이트 모델입니다. (Z.ai GLM-5.3-Flash는 320B 모델로 4비트 파일만 약 200GB라 256GB 이상 맥이나 서버가 필요합니다.)",
         "ja": "24GB GPU 1枚や32GB MacのローカルIDEで人気のオープンモデル。（Z.ai GLM-5.3-Flashは320Bで4ビット版でも約200GBのため、256GB以上のMacかサーバーが必要です。）",
-        "es": "Modelo abierto popular para programar en local con una GPU de 24GB o un Mac de 32GB. (Z.ai GLM-5.3-Flash es de 320B: su versión de 4 bits ocupa unos 200GB y necesita un Mac de 256GB o un servidor.)"
+        "es": "Modelo abierto popular para programar en local con una GPU de 24GB o un Mac de 32GB. (Z.ai GLM-5.3-Flash es de 320B: su versión de 4 bits ocupa unos 200GB y necesita un Mac de 256GB o un servidor.)",
+        "pt": "Modelo de pesos abertos popular para programar em uma IDE local com uma única GPU de 24GB ou um Mac de 32GB. (O Z.ai GLM-5.3-Flash é um modelo de 320B cujo arquivo de 4 bits tem cerca de 200GB, por isso precisa de um Mac com 256GB+ ou de um servidor.)"
       },
       "bestFor": {
         "en": "Local VS Code / Continue / OpenCode workstations",
         "ko": "개인 PC·워크스테이션 VS Code 무료 로컬 코딩 에이전트",
         "ja": "個人PCでのVS Code無料ローカル開発エージェント",
-        "es": "Estaciones locales con VS Code, Continue y OpenCode"
+        "es": "Estaciones locales con VS Code, Continue y OpenCode",
+        "pt": "Estações de trabalho locais com VS Code / Continue / OpenCode"
       },
       "minVramOrPrice": "18–24 GB VRAM (Q4 GGUF)",
       "licenseOrAccess": "Open-Weight (Apache 2.0)",
@@ -988,13 +1043,15 @@
         "en": "Sits at #1 on the December 2026 Artificial Analysis Text-to-Image Arena (~1,265 Elo) with unmatched multi-object adherence, typography, and iterative edits.",
         "ko": "2026년 12월 Artificial Analysis Text-to-Image Arena 1위(~1,265 Elo)! 정교한 다중 객체 지시 이행, 완벽한 텍스트 렌더링, 대화형 편집 최강자입니다.",
         "ja": "2026年12月AA Image Arena首位（約1,265 Elo）。複雑な指示追従・文字描写・連続編集で圧倒的。",
-        "es": "Número 1 en AA Image Arena v2.1 (~1,265 Elo) en diciembre de 2026 por fidelidad al prompt y texto."
+        "es": "Número 1 en AA Image Arena v2.1 (~1,265 Elo) en diciembre de 2026 por fidelidad al prompt y texto.",
+        "pt": "Ocupa o 1º lugar na Artificial Analysis Text-to-Image Arena de dezembro de 2026 (~1,265 Elo), com desempenho incomparável na fidelidade a prompts com vários objetos, na tipografia e nas edições sucessivas."
       },
       "bestFor": {
         "en": "Commercial posters, typography & iterative chat edits",
         "ko": "광고 포스터·정확한 텍스트 삽입·대화형 이미지 수정",
         "ja": "広告ポスター・正確な文字入れ・対話ベース編集",
-        "es": "Pósters comerciales, tipografía y edición conversacional"
+        "es": "Pósters comerciales, tipografía y edición conversacional",
+        "pt": "Pôsteres comerciais, tipografia e edições sucessivas pelo chat"
       },
       "minVramOrPrice": "ChatGPT Plus / API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1015,13 +1072,15 @@
         "en": "New in December 2026, Google’s image model scores 1,214 Elo on the Artificial Analysis Text-to-Image Arena, the best result outside OpenAI, and generates and edits images inside the Gemini app.",
         "ko": "2026년 12월에 나온 구글의 이미지 모델입니다. Artificial Analysis 이미지 아레나에서 1,214점으로 OpenAI 모델을 뺀 최고 점수이며, 제미나이 앱 안에서 바로 이미지를 만들고 고칠 수 있습니다.",
         "ja": "2026年12月登場のGoogle画像モデル。AA Image Arenaで1,214 EloとOpenAI以外では最高スコア。Geminiアプリ内で生成・編集できます。",
-        "es": "Nuevo en diciembre de 2026: el modelo de imagen de Google logra 1.214 Elo en Artificial Analysis, el mejor resultado fuera de OpenAI, y crea y edita imágenes dentro de la app Gemini."
+        "es": "Nuevo en diciembre de 2026: el modelo de imagen de Google logra 1.214 Elo en Artificial Analysis, el mejor resultado fuera de OpenAI, y crea y edita imágenes dentro de la app Gemini.",
+        "pt": "Novidade de dezembro de 2026, o modelo de imagens do Google marca 1,214 Elo na Artificial Analysis Text-to-Image Arena, o melhor resultado fora da OpenAI, e gera e edita imagens no app Gemini."
       },
       "bestFor": {
         "en": "Everyday image creation & edits in the Gemini app",
         "ko": "제미나이 앱에서 바로 만드는 일상 이미지·편집",
         "ja": "Geminiアプリでの日常的な画像生成・編集",
-        "es": "Creación y edición diaria de imágenes en la app Gemini"
+        "es": "Creación y edición diaria de imágenes en la app Gemini",
+        "pt": "Criação e edição de imagens no dia a dia pelo app Gemini"
       },
       "minVramOrPrice": "Gemini App · API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1042,13 +1101,15 @@
         "en": "Scores 1,206 Elo on AA-Image-T2I v2.1, right behind OpenAI and Google’s Nano Banana 3, for clean photorealistic textures, lighting fidelity, and commercial prompt accuracy.",
         "ko": "AA Image Arena v2.1 최상위권에 오른 Microsoft의 최신 이미지 모델! 깔끔한 실사 질감, 조명 정확도, 프롬프트 충실도가 탁월합니다.",
         "ja": "AA Image Arena上位に食い込むMicrosoftの最新モデル。自然な実写質感とプロンプト忠実度が高評価。",
-        "es": "En la cima de AA Image Arena por su fotorrealismo limpio y fidelidad comercial al prompt."
+        "es": "En la cima de AA Image Arena por su fotorrealismo limpio y fidelidad comercial al prompt.",
+        "pt": "Marca 1,206 Elo no AA-Image-T2I v2.1, logo atrás da OpenAI e do Nano Banana 3 do Google, com texturas fotorrealistas bem definidas, iluminação fiel e precisão ao seguir prompts comerciais."
       },
       "bestFor": {
         "en": "Photorealistic marketing visuals & clean product shots",
         "ko": "실사 마케팅 에셋, 깔끔한 제품·상업 비주얼",
         "ja": "実写マーケティング素材・クリーンな商品画像",
-        "es": "Activos fotorrealistas de marketing y producto"
+        "es": "Activos fotorrealistas de marketing y producto",
+        "pt": "Imagens fotorrealistas para marketing e fotos de produtos com visual limpo"
       },
       "minVramOrPrice": "Copilot / Azure API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1068,13 +1129,15 @@
         "en": "Kling Image 4.0 surges into the top Image Arena tier alongside Midjourney for cinematic lighting, portrait aesthetics, and visual style consistency.",
         "ko": "Kling Image 4.0과 Midjourney가 시네마틱 조명, 인물 표현, 일관된 화보 스타일 분야에서 최상위 상용 이미지 서비스로 자리 잡았습니다.",
         "ja": "Kling Image 4.0とMidjourneyがシネマティック照明・人物美・スタイル統一で上位を牽引。",
-        "es": "Kling Image 4.0 junto a Midjourney dominan estética cinematográfica y consistencia de estilo."
+        "es": "Kling Image 4.0 junto a Midjourney dominan estética cinematográfica y consistencia de estilo.",
+        "pt": "O Kling Image 4.0 avança para o grupo de líderes da Image Arena ao lado do Midjourney pela iluminação cinematográfica, pela estética dos retratos e pela consistência do estilo visual."
       },
       "bestFor": {
         "en": "Cinematic portraits, concept art & stylized campaigns",
         "ko": "시네마틱 인물, 컨셉 아트, 고품질 스타일 디자인",
         "ja": "シネマティック人物・コンセプトアート・デザイン",
-        "es": "Retratos cinematográficos, arte conceptual y campañas"
+        "es": "Retratos cinematográficos, arte conceptual y campañas",
+        "pt": "Retratos cinematográficos, arte conceitual e campanhas estilizadas"
       },
       "minVramOrPrice": "Free Credits / $10–$30 mo",
       "licenseOrAccess": "Cloud Web",
@@ -1095,13 +1158,15 @@
         "en": "The highest-scoring open-weight image model on Artificial Analysis (1,094 Elo) and MIT-licensed. The developers tested it on one GPU with 80 GB of VRAM, so it is a server model rather than one for a home PC.",
         "ko": "Artificial Analysis 오픈웨이트 이미지 모델 중 점수가 가장 높고(1,094점) MIT 라이선스입니다. 다만 개발사가 확인한 사양이 VRAM 80GB 그래픽카드라, 집 PC보다는 서버용입니다.",
         "ja": "AA Image Arenaのオープンウェイト首位（1,094 Elo）でMITライセンス。開発元の検証環境はVRAM 80GBのGPU1枚で、家庭用PCよりサーバー向けです。",
-        "es": "El modelo de imagen abierto con mayor puntuación en Artificial Analysis (1.094 Elo) y licencia MIT. Sus autores lo probaron en una GPU con 80 GB de VRAM: es para servidores, no para un PC doméstico."
+        "es": "El modelo de imagen abierto con mayor puntuación en Artificial Analysis (1.094 Elo) y licencia MIT. Sus autores lo probaron en una GPU con 80 GB de VRAM: es para servidores, no para un PC doméstico.",
+        "pt": "Modelo de imagens de pesos abertos com a maior pontuação na Artificial Analysis (1,094 Elo), sob licença MIT. Os desenvolvedores o testaram em uma única GPU com 80 GB de VRAM, por isso é um modelo para servidores, não para PCs domésticos."
       },
       "bestFor": {
         "en": "Design & poster images on a server GPU",
         "ko": "서버 GPU로 만드는 디자인·포스터 이미지",
         "ja": "サーバーGPUでのデザイン・ポスター制作",
-        "es": "Diseño y pósters con GPU de servidor"
+        "es": "Diseño y pósters con GPU de servidor",
+        "pt": "Imagens para design e pôsteres em uma GPU de servidor"
       },
       "minVramOrPrice": "80 GB VRAM (developer-tested)",
       "licenseOrAccess": "MIT (100% Free)",
@@ -1128,13 +1193,15 @@
         "en": "Second among open-weight image models on Artificial Analysis (1,064 Elo). Comfy-Org’s compressed versions shrink the main file to 12.5–21 GB, but a 15.7 GB text encoder comes on top, so plan for a 24 GB GPU with plenty of RAM.",
         "ko": "Artificial Analysis 오픈웨이트 이미지 모델 2위(1,064점)입니다. Comfy-Org 압축판은 본체가 12.5~21GB로 줄지만 15.7GB짜리 텍스트 인코더가 따로 필요해, 24GB 그래픽카드와 넉넉한 램을 권합니다.",
         "ja": "AAのオープンウェイト画像モデル2位（1,064 Elo）。Comfy-Orgの圧縮版は本体12.5〜21GBですが、別途15.7GBのテキストエンコーダーが必要なため、24GB GPUと十分なRAMを推奨。",
-        "es": "Segundo entre los modelos de imagen abiertos en Artificial Analysis (1.064 Elo). Las versiones comprimidas de Comfy-Org reducen el archivo principal a 12,5–21 GB, más un codificador de texto de 15,7 GB: conviene una GPU de 24 GB y bastante RAM."
+        "es": "Segundo entre los modelos de imagen abiertos en Artificial Analysis (1.064 Elo). Las versiones comprimidas de Comfy-Org reducen el archivo principal a 12,5–21 GB, más un codificador de texto de 15,7 GB: conviene una GPU de 24 GB y bastante RAM.",
+        "pt": "Segundo colocado entre os modelos de imagens de pesos abertos na Artificial Analysis (1,064 Elo). As versões compactadas da Comfy-Org reduzem o arquivo principal para 12.5–21 GB, mas ainda é preciso somar um codificador de texto de 15.7 GB. Conte com uma GPU de 24 GB e bastante RAM."
       },
       "bestFor": {
         "en": "High-quality local images & edits in ComfyUI",
         "ko": "ComfyUI에서 만드는 고화질 로컬 이미지·편집",
         "ja": "ComfyUIでの高品質ローカル画像生成・編集",
-        "es": "Imágenes y edición locales de alta calidad en ComfyUI"
+        "es": "Imágenes y edición locales de alta calidad en ComfyUI",
+        "pt": "Geração e edição local de imagens de alta qualidade no ComfyUI"
       },
       "minVramOrPrice": "24 GB VRAM + RAM offload (NVFP4 / INT8)",
       "licenseOrAccess": "MiniMax Community (approval needed above $1M revenue or for hosting)",
@@ -1160,13 +1227,15 @@
         "en": "Exploded past 9M Hugging Face downloads for crisp multilingual text rendering (including CJK/Korean), native image editing, and fast Turbo GGUF variants. The license allows non-commercial use only; commercial work needs a separate license from Alibaba.",
         "ko": "Hugging Face 900만 회 이상 다운로드! 한글·영문 다국어 텍스트 삽입과 정밀 이미지 편집에서 압도적인 최신 오픈웨이트 이미지 모델입니다. 단, 라이선스가 비상업적 이용만 허용하므로 상업용으로 쓰려면 알리바바의 별도 허락이 필요합니다.",
         "ja": "Hugging Face 900万DL突破！日本語・英語の文字描写と精密な画像編集で圧倒的評価。 ただしライセンスは非商用限定で、商用利用にはAlibabaの別途許諾が必要です。",
-        "es": "Más de 9M de descargas en Hugging Face por su renderizado multilingüe de texto y edición nativa. La licencia solo permite uso no comercial; para uso comercial hace falta una licencia aparte de Alibaba."
+        "es": "Más de 9M de descargas en Hugging Face por su renderizado multilingüe de texto y edición nativa. La licencia solo permite uso no comercial; para uso comercial hace falta una licencia aparte de Alibaba.",
+        "pt": "Disparou e ultrapassou 9M de downloads no Hugging Face pela nitidez do texto em vários idiomas (incluindo CJK/coreano), pela edição nativa de imagens e pelas versões rápidas Turbo GGUF. A licença permite apenas uso não comercial. Para uso comercial, é preciso obter uma licença separada da Alibaba."
       },
       "bestFor": {
         "en": "Multilingual posters, thumbnails & local image editing",
         "ko": "한글·다국어 텍스트 포스터, 썸네일, 로컬 이미지 편집",
         "ja": "多言語文字入りサムネイル・ローカル画像編集",
-        "es": "Pósters multilingües, miniaturas y edición local"
+        "es": "Pósters multilingües, miniaturas y edición local",
+        "pt": "Pôsteres em vários idiomas, miniaturas e edição local de imagens"
       },
       "minVramOrPrice": "12–16 GB VRAM (Turbo GGUF)",
       "licenseOrAccess": "Qwen Research License (Non-Commercial Only)",
@@ -1192,13 +1261,15 @@
         "en": "A light open-weight image model: the main file is about 5.3–5.8 GB in ComfyUI’s compressed versions, plus a 4.9 GB text encoder. It scores 1,037 Elo on Artificial Analysis. The stronger FLUX 3.1 Image (1,185) is API-only and has no downloadable weights.",
         "ko": "가벼운 오픈웨이트 이미지 모델입니다. ComfyUI 압축판 본체가 약 5.3~5.8GB, 텍스트 인코더가 4.9GB입니다. Artificial Analysis 점수는 1,037점입니다. 더 강력한 FLUX 3.1 Image(1,185점)는 내려받을 수 없는 API 전용 모델입니다.",
         "ja": "軽量なオープンウェイト画像モデル。ComfyUI圧縮版の本体は約5.3〜5.8GB、テキストエンコーダーは4.9GB。AAスコアは1,037 Elo。より高性能なFLUX 3.1 Image（1,185）はAPI専用で重みは非公開です。",
-        "es": "Un modelo de imagen abierto y ligero: unos 5,3–5,8 GB en las versiones comprimidas de ComfyUI más un codificador de texto de 4,9 GB. Logra 1.037 Elo en Artificial Analysis. FLUX 3.1 Image (1.185), más potente, solo existe por API."
+        "es": "Un modelo de imagen abierto y ligero: unos 5,3–5,8 GB en las versiones comprimidas de ComfyUI más un codificador de texto de 4,9 GB. Logra 1.037 Elo en Artificial Analysis. FLUX 3.1 Image (1.185), más potente, solo existe por API.",
+        "pt": "Modelo leve de imagens de pesos abertos. Nas versões compactadas do ComfyUI, o arquivo principal tem cerca de 5.3–5.8 GB, mais um codificador de texto de 4.9 GB. Marca 1,037 Elo na Artificial Analysis. O FLUX 3.1 Image (1,185), mais potente, só está disponível via API e não oferece pesos para download."
       },
       "bestFor": {
         "en": "Fast local ComfyUI images on 8–16 GB GPUs",
         "ko": "8~16GB 그래픽카드의 빠른 ComfyUI 로컬 이미지",
         "ja": "8〜16GB GPUでの高速ローカル画像生成（ComfyUI）",
-        "es": "Imágenes locales rápidas en ComfyUI con 8–16 GB"
+        "es": "Imágenes locales rápidas en ComfyUI con 8–16 GB",
+        "pt": "Geração rápida de imagens localmente no ComfyUI com GPUs de 8–16 GB"
       },
       "minVramOrPrice": "8–16 GB VRAM (NVFP4 / INT8)",
       "licenseOrAccess": "FLUX Kommunity License (non-commercial, limited exceptions)",
@@ -1224,13 +1295,15 @@
         "en": "Still the largest community library of custom character LoRAs, ControlNets, and lightweight checkpoints that run smoothly on 8GB consumer GPUs.",
         "ko": "수만 개의 커스텀 LoRA·ControlNet 생태계와 8~12GB 일반 게이밍 GPU 호환성 면에서 여전히 가장 실용적인 로컬 표준입니다.",
         "ja": "膨大なLoRA・ControlNetエコシステムと8〜12GB一般GPUでの安定稼働が強みの定番。",
-        "es": "Sigue siendo el mayor ecosistema de LoRAs y ControlNet para GPUs domésticas de 8–12GB."
+        "es": "Sigue siendo el mayor ecosistema de LoRAs y ControlNet para GPUs domésticas de 8–12GB.",
+        "pt": "Continua com o maior acervo da comunidade de LoRAs de personagens personalizados, ControlNets e checkpoints leves que rodam sem engasgos em GPUs de uso doméstico de 8GB."
       },
       "bestFor": {
         "en": "8GB–12GB GPUs, custom character LoRAs & ControlNet",
         "ko": "8~12GB 일반 GPU, 캐릭터 LoRA·포즈 제어 워크플로우",
         "ja": "8〜12GB GPU・キャラLoRA・ポーズ制御",
-        "es": "GPUs de 8–12GB, LoRAs de personajes y ControlNet"
+        "es": "GPUs de 8–12GB, LoRAs de personajes y ControlNet",
+        "pt": "GPUs de 8GB–12GB, LoRAs de personagens personalizados e ControlNet"
       },
       "minVramOrPrice": "6.0–10.5 GB VRAM",
       "licenseOrAccess": "Open-Weight",
@@ -1258,13 +1331,15 @@
         "en": "Tops the December 2026 Artificial Analysis Speech Arena at 1,360 Elo. The next four, Mistral Voxtral 3.1 TTS (1,348), Fish Audio S3 Pro (1,344) and ElevenLabs v4 Turbo and v4 (1,344 and 1,342), are within the margin of error.",
         "ko": "2026년 12월 Artificial Analysis 음성 아레나 1위(1,360점)입니다. 바로 뒤의 Mistral Voxtral 3.1 TTS(1,348), Fish Audio S3 Pro(1,344), ElevenLabs v4 Turbo·v4(1,344·1,342)와는 오차 범위 안의 차이입니다.",
         "ja": "2026年12月のAA Speech Arena首位（1,360 Elo）。続くMistral Voxtral 3.1 TTS（1,348）、Fish Audio S3 Pro（1,344）、ElevenLabs v4 Turbo・v4（1,344・1,342）とは誤差範囲内の差です。",
-        "es": "Lidera AA Speech Arena en diciembre de 2026 con 1.360 Elo. Los cuatro siguientes, Mistral Voxtral 3.1 TTS (1.348), Fish Audio S3 Pro (1.344) y ElevenLabs v4 Turbo y v4 (1.344 y 1.342), están dentro del margen de error."
+        "es": "Lidera AA Speech Arena en diciembre de 2026 con 1.360 Elo. Los cuatro siguientes, Mistral Voxtral 3.1 TTS (1.348), Fish Audio S3 Pro (1.344) y ElevenLabs v4 Turbo y v4 (1.344 y 1.342), están dentro del margen de error.",
+        "pt": "Lidera a Artificial Analysis Speech Arena de dezembro de 2026 com 1,360 Elo. Os quatro seguintes, Mistral Voxtral 3.1 TTS (1,348), Fish Audio S3 Pro (1,344) e ElevenLabs v4 Turbo e v4 (1,344 e 1,342), estão dentro da margem de erro."
       },
       "bestFor": {
         "en": "Natural text-to-speech inside your own app",
         "ko": "내 앱·서비스에 넣는 자연스러운 음성 합성",
         "ja": "自社アプリに組み込む自然な音声合成",
-        "es": "Texto a voz natural integrado en tu propia app"
+        "es": "Texto a voz natural integrado en tu propia app",
+        "pt": "Conversão de texto em fala natural no seu próprio app"
       },
       "minVramOrPrice": "Pay-as-you-go API",
       "licenseOrAccess": "Cloud API",
@@ -1285,13 +1360,15 @@
         "en": "In the top five of the December 2026 Artificial Analysis Speech Arena, within the margin of error of first place, with expressive speech, multilingual dubbing and real-time voice agents in one easy web app.",
         "ko": "2026년 12월 Artificial Analysis 음성 아레나 상위 5위 안으로, 1위와 오차 범위 안의 차이입니다. 감정 표현이 자연스러운 음성, 다국어 더빙, 실시간 음성 에이전트를 웹에서 바로 쓸 수 있습니다.",
         "ja": "2026年12月のAA Speech Arenaで上位5位以内、首位とは誤差範囲内。感情豊かなTTS・多言語吹き替え・音声エージェントをWebですぐ使えます。",
-        "es": "Entre los cinco primeros de AA Speech Arena en diciembre de 2026, dentro del margen de error del primero, con voz expresiva, doblaje multilingüe y agentes de voz en una sola web."
+        "es": "Entre los cinco primeros de AA Speech Arena en diciembre de 2026, dentro del margen de error del primero, con voz expresiva, doblaje multilingüe y agentes de voz en una sola web.",
+        "pt": "Está entre os cinco primeiros da Artificial Analysis Speech Arena de dezembro de 2026, dentro da margem de erro em relação ao primeiro colocado. Reúne fala expressiva, dublagem em vários idiomas e agentes de voz em tempo real em um único app web fácil de usar."
       },
       "bestFor": {
         "en": "YouTube narration, multilingual dubbing & voice agents",
         "ko": "유튜브 나레이션, 다국어 더빙, 실시간 AI 음성 에이전트",
         "ja": "YouTubeナレーション・多言語吹き替え・音声エージェント",
-        "es": "Locución de YouTube, doblaje y agentes de voz"
+        "es": "Locución de YouTube, doblaje y agentes de voz",
+        "pt": "Narração para o YouTube, dublagem em vários idiomas e agentes de voz"
       },
       "minVramOrPrice": "Free Tier / Starter $6/mo ($5 yearly)",
       "licenseOrAccess": "Cloud Web · API",
@@ -1312,13 +1389,15 @@
         "en": "Conformer+LLM (Nemotron-3.5-Transcribe / Canary) and TDT (Parakeet v3) architectures dominate Hugging Face's Open ASR Leaderboard for WER accuracy and speed.",
         "ko": "Hugging Face Open ASR 리더보드 정확도·속도 최정상! Conformer+LLM 기반 Nemotron-3.5-Transcribe와 초고속 Parakeet v3가 오픈 음성 인식을 선도합니다.",
         "ja": "HF Open ASRリーダーボード精度・速度トップ。Nemotron-3.5-Transcribeと超高速Parakeet v3が独走。",
-        "es": "Líder absoluto del HF Open ASR Leaderboard en precisión (WER) y velocidad extrema."
+        "es": "Líder absoluto del HF Open ASR Leaderboard en precisión (WER) y velocidad extrema.",
+        "pt": "As arquiteturas Conformer+LLM (Nemotron-3.5-Transcribe / Canary) e TDT (Parakeet v3) dominam o Open ASR Leaderboard do Hugging Face em precisão medida pela taxa de erro por palavra (WER) e velocidade."
       },
       "bestFor": {
         "en": "Ultra-accurate & blisteringly fast offline ASR batches",
         "ko": "최고 정확도·초고속 오프라인 음성 전사 및 대량 자막 생성",
         "ja": "最高精度・超高速オフライン文字起こし・大量字幕生成",
-        "es": "Transcripción offline de máxima precisión y velocidad"
+        "es": "Transcripción offline de máxima precisión y velocidad",
+        "pt": "Reconhecimento automático de fala (ASR) offline em lote com altíssima precisão e velocidade"
       },
       "minVramOrPrice": "2.0 GB (Parakeet) · 16GB (Nemotron 30B)",
       "licenseOrAccess": "CC-BY-4.0 / NVIDIA Open",
@@ -1344,13 +1423,15 @@
         "en": "Built for low-latency streaming speech and real-time conversational voice agents. Sonic 3.6 ranks tenth on the Artificial Analysis Speech Arena (1,297 Elo).",
         "ko": "지연이 짧은 실시간 스트리밍 음성과 대화형 음성 에이전트에 맞춘 서비스입니다. Sonic 3.6은 Artificial Analysis 음성 아레나 10위(1,297점)입니다.",
         "ja": "低遅延ストリーミング音声とリアルタイム会話エージェント向け。Sonic 3.6はAA Speech Arenaで10位（1,297 Elo）。",
-        "es": "Pensado para voz en streaming de baja latencia y agentes conversacionales en vivo. Sonic 3.6 es décimo en AA Speech Arena (1.297 Elo)."
+        "es": "Pensado para voz en streaming de baja latencia y agentes conversacionales en vivo. Sonic 3.6 es décimo en AA Speech Arena (1.297 Elo).",
+        "pt": "Desenvolvido para transmissão de fala com baixa latência e agentes de voz que conversam em tempo real. O Sonic 3.6 ocupa o décimo lugar na Artificial Analysis Speech Arena (1,297 Elo)."
       },
       "bestFor": {
         "en": "Real-time phone/web voice agents & instant TTS",
         "ko": "실시간 전화·웹 AI 보이스 에이전트 및 즉각 응답 TTS",
         "ja": "リアルタイム音声エージェント・即時応答TTS",
-        "es": "Agentes de voz en tiempo real y síntesis instantánea"
+        "es": "Agentes de voz en tiempo real y síntesis instantánea",
+        "pt": "Agentes de voz em tempo real por telefone e na web e conversão instantânea de texto em fala (TTS)"
       },
       "minVramOrPrice": "Free Tier / Usage API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1371,13 +1452,15 @@
         "en": "Whisper Large v3 Turbo (4.3M+ monthly downloads) and the newly released Cohere Transcribe 2.0 lead offline multilingual transcription including Korean.",
         "ko": "월 430만+ 다운로드의 Whisper Large v3 Turbo와 최신 Cohere Transcribe 2.0이 한국어 포함 다국어 오프라인 무제한 회의록 받아쓰기를 선도합니다.",
         "ja": "月430万DL超のWhisper Large v3 Turboと最新Cohere Transcribe 2.0が多言語オフライン文字起こしの標準。",
-        "es": "Whisper Large v3 Turbo y el nuevo Cohere Transcribe 2.0 lideran la transcripción multilingüe offline."
+        "es": "Whisper Large v3 Turbo y el nuevo Cohere Transcribe 2.0 lideran la transcripción multilingüe offline.",
+        "pt": "O Whisper Large v3 Turbo (4.3M+ de downloads mensais) e o recém-lançado Cohere Transcribe 2.0 lideram a transcrição offline em vários idiomas, incluindo coreano."
       },
       "bestFor": {
         "en": "Unlimited offline Korean & 99-language meeting transcripts",
         "ko": "월 한도 없는 기밀 한국어·다국어 회의록 및 유튜브 자막 추출",
         "ja": "無制限の機密議事録・多言語字幕生成",
-        "es": "Actas confidenciales ilimitadas y subtítulos en 99+ idiomas"
+        "es": "Actas confidenciales ilimitadas y subtítulos en 99+ idiomas",
+        "pt": "Transcrição offline ilimitada de reuniões em coreano e em 99 idiomas"
       },
       "minVramOrPrice": "2.5 GB VRAM (MIT / Open)",
       "licenseOrAccess": "MIT / Apache 2.0",
@@ -1405,13 +1488,15 @@
         "en": "Gemini Omni Flash Live leads native multimodal voice interaction, while Naver ClovaNote remains unmatched for Korean multi-speaker meeting diarization.",
         "ko": "Gemini Omni Live가 실시간 멀티모달 음성 대화를 선도하며, 한국어 다자간 회의 화자 분리에서는 월 300분 무료인 클로바노트가 독보적입니다.",
         "ja": "Gemini Omni Liveのネイティブ音声対話と、韓国語話者分離に強いClovaNoteが実務で人気。",
-        "es": "Gemini Omni Live destaca en voz multimodal nativa junto a herramientas especializadas de actas."
+        "es": "Gemini Omni Live destaca en voz multimodal nativa junto a herramientas especializadas de actas.",
+        "pt": "O Gemini Omni Flash Live lidera a interação multimodal nativa por voz, enquanto o Naver ClovaNote continua imbatível na identificação de quem fala em reuniões em coreano com vários participantes."
       },
       "bestFor": {
         "en": "Live screen+voice chat & Korean multi-speaker meetings",
         "ko": "실시간 화면+음성 대화 및 한국어 다자간 회의 화자 분리",
         "ja": "ライブ画面＋音声対話・多人数会議の記録",
-        "es": "Voz multimodal en vivo y reuniones con múltiples hablantes"
+        "es": "Voz multimodal en vivo y reuniones con múltiples hablantes",
+        "pt": "Chat ao vivo com tela e voz e reuniões em coreano com vários participantes"
       },
       "minVramOrPrice": "Free Tier (300 min/mo ClovaNote)",
       "licenseOrAccess": "Cloud Web · App",
@@ -1436,13 +1521,15 @@
         "en": "Kokoro-82M (13.8M downloads a month) runs even without a graphics card, and Qwen3-TTS 1.7B adds voice cloning and design. Both are Apache 2.0, so commercial use is free.",
         "ko": "Kokoro-82M(월 1,380만 회 다운로드)은 그래픽카드 없이도 돌아가고, Qwen3-TTS 1.7B는 목소리 복제·설계까지 됩니다. 둘 다 Apache 2.0이라 상업용으로도 무료입니다.",
         "ja": "Kokoro-82M（月1,380万DL）はGPUなしでも動作し、Qwen3-TTS 1.7Bは声の複製・設計にも対応。どちらもApache 2.0で商用無料です。",
-        "es": "Kokoro-82M (13,8M descargas al mes) funciona incluso sin tarjeta gráfica y Qwen3-TTS 1.7B añade clonación y diseño de voz. Ambos son Apache 2.0, gratis también para uso comercial."
+        "es": "Kokoro-82M (13,8M descargas al mes) funciona incluso sin tarjeta gráfica y Qwen3-TTS 1.7B añade clonación y diseño de voz. Ambos son Apache 2.0, gratis también para uso comercial.",
+        "pt": "O Kokoro-82M (13.8M de downloads por mês) roda até sem placa de vídeo, e o Qwen3-TTS 1.7B adiciona clonagem e criação de vozes. Ambos usam a licença Apache 2.0, por isso o uso comercial é grátis."
       },
       "bestFor": {
         "en": "Free offline Shorts voiceovers & local voice assistants",
         "ko": "0원 오프라인 쇼츠 나레이션·음성 비서 제작",
         "ja": "無料オフライン動画ナレーション・音声アシスタント",
-        "es": "Locución offline gratuita para Shorts y asistentes"
+        "es": "Locución offline gratuita para Shorts y asistentes",
+        "pt": "Narração offline grátis para Shorts e assistentes de voz locais"
       },
       "minVramOrPrice": "1.0 GB VRAM / CPU",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -1469,13 +1556,15 @@
         "en": "Transcribes speech while it is being spoken, about half a second behind, in 13 languages. Mistral reports an average word error rate of 8.7% on FLEURS at that delay (Korean 15.7%), so offline models above remain the better choice when accuracy matters more than speed.",
         "ko": "말하는 동안 약 0.5초 늦게 바로 받아쓰는 13개 언어 모델입니다. Mistral이 밝힌 FLEURS 평균 단어 오류율은 이 지연에서 8.7%이고 한국어는 15.7%입니다. 속도보다 정확도가 중요하면 위의 오프라인 모델이 낫습니다.",
         "ja": "話している最中に約0.5秒遅れで書き起こす13言語対応モデル。Mistralの公表値では、この遅延でのFLEURS平均単語誤り率は8.7%（日本語は9.6%）です。速度より精度を重視するなら上位のオフラインモデルが適しています。",
-        "es": "Transcribe mientras se habla, con medio segundo de retraso, en 13 idiomas. Mistral declara una tasa media de error por palabra del 8,7% en FLEURS con ese retraso (3,3% en español); si importa más la precisión que la velocidad, convienen los modelos sin conexión de arriba."
+        "es": "Transcribe mientras se habla, con medio segundo de retraso, en 13 idiomas. Mistral declara una tasa media de error por palabra del 8,7% en FLEURS con ese retraso (3,3% en español); si importa más la precisión que la velocidad, convienen los modelos sin conexión de arriba.",
+        "pt": "Transcreve a fala em 13 idiomas enquanto a pessoa fala, com cerca de meio segundo de atraso. Com essa latência, a Mistral informa uma taxa média de erro por palavra de 8.7% no FLEURS (15.7% em coreano), por isso os modelos offline acima continuam sendo a melhor escolha quando a precisão importa mais que a velocidade."
       },
       "bestFor": {
         "en": "Live captions and voice assistants",
         "ko": "실시간 자막·음성 비서",
         "ja": "リアルタイム字幕・音声アシスタント",
-        "es": "Subtítulos en vivo y asistentes de voz"
+        "es": "Subtítulos en vivo y asistentes de voz",
+        "pt": "Legendas ao vivo e assistentes de voz"
       },
       "minVramOrPrice": "16 GB+ VRAM (BF16)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -1497,13 +1586,15 @@
         "en": "First on both Artificial Analysis video leaderboards in December 2026: 1,269 Elo for text-to-video and 1,246 for image-to-video, with audio.",
         "ko": "2026년 12월 Artificial Analysis 영상 순위 두 부문 모두 1위입니다. 글로 만드는 영상 1,269점, 사진으로 만드는 영상 1,246점(소리 포함 기준)입니다.",
         "ja": "2026年12月のAA Video Arenaで2部門とも首位。テキスト→動画1,269、画像→動画1,246 Elo（音声付き）。",
-        "es": "Primero en ambas clasificaciones de vídeo de Artificial Analysis en diciembre de 2026: 1.269 Elo en texto a vídeo y 1.246 en imagen a vídeo, con audio."
+        "es": "Primero en ambas clasificaciones de vídeo de Artificial Analysis en diciembre de 2026: 1.269 Elo en texto a vídeo y 1.246 en imagen a vídeo, con audio.",
+        "pt": "Primeiro colocado nos dois rankings de vídeo da Artificial Analysis em dezembro de 2026, com 1,269 Elo na geração de vídeo a partir de texto e 1,246 a partir de imagens, com áudio."
       },
       "bestFor": {
         "en": "Best overall text-to-video & image-to-video",
         "ko": "글·사진으로 만드는 최고 품질 영상",
         "ja": "テキスト・画像からの最高品質動画",
-        "es": "La mejor calidad en texto e imagen a vídeo"
+        "es": "La mejor calidad en texto e imagen a vídeo",
+        "pt": "Melhor desempenho geral na geração de vídeos a partir de texto e imagens"
       },
       "minVramOrPrice": "Free Credits / Paid · $14.76/min API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1524,13 +1615,15 @@
         "en": "Statistically level with Kling 4.5 in text-to-video (1,262 vs 1,269 Elo) and first when sound is left out, at about a third of Kling’s API price per minute.",
         "ko": "글로 만드는 영상에서 Kling 4.5와 오차 범위 안의 2위(1,262점)이고, 소리를 뺀 순위에서는 1위입니다. 분당 API 가격은 Kling의 약 3분의 1입니다.",
         "ja": "テキスト→動画でKling 4.5と誤差範囲内の2位（1,262 Elo）、音声なし部門では首位。1分あたりのAPI価格はKlingの約3分の1です。",
-        "es": "En texto a vídeo empata estadísticamente con Kling 4.5 (1.262 frente a 1.269 Elo) y es primero sin audio, con cerca de un tercio de su precio de API por minuto."
+        "es": "En texto a vídeo empata estadísticamente con Kling 4.5 (1.262 frente a 1.269 Elo) y es primero sin audio, con cerca de un tercio de su precio de API por minuto.",
+        "pt": "Empata estatisticamente com o Kling 4.5 na geração de vídeos a partir de texto (1,262 vs 1,269 Elo) e fica em primeiro lugar quando o som é desconsiderado, por cerca de um terço do preço por minuto da API do Kling."
       },
       "bestFor": {
         "en": "High-quality text-to-video at a low price",
         "ko": "저렴한 고품질 글→영상",
         "ja": "低価格の高品質テキスト動画",
-        "es": "Texto a vídeo de alta calidad a bajo precio"
+        "es": "Texto a vídeo de alta calidad a bajo precio",
+        "pt": "Vídeos de alta qualidade a partir de texto por um preço baixo"
       },
       "minVramOrPrice": "$4.80/min API (720p)",
       "licenseOrAccess": "Cloud Web · API",
@@ -1551,13 +1644,15 @@
         "en": "Second in image-to-video (1,217 Elo) and third in text-to-video (1,238) on Artificial Analysis, but the most expensive of the top three at about $37 per minute through the API.",
         "ko": "Artificial Analysis에서 사진→영상 2위(1,217점), 글→영상 3위(1,238점)입니다. 다만 API 가격은 분당 약 37달러로 상위 3개 중 가장 비쌉니다.",
         "ja": "AAで画像→動画2位（1,217 Elo）、テキスト→動画3位（1,238 Elo）。ただしAPIは1分約37ドルと上位3モデルで最も高価です。",
-        "es": "Segundo en imagen a vídeo (1.217 Elo) y tercero en texto a vídeo (1.238) en Artificial Analysis, aunque es el más caro de los tres: unos 37 dólares por minuto vía API."
+        "es": "Segundo en imagen a vídeo (1.217 Elo) y tercero en texto a vídeo (1.238) en Artificial Analysis, aunque es el más caro de los tres: unos 37 dólares por minuto vía API.",
+        "pt": "Segundo colocado na geração de vídeos a partir de imagens (1,217 Elo) e terceiro a partir de texto (1,238) na Artificial Analysis, mas é o mais caro dos três primeiros, a cerca de $37 por minuto via API."
       },
       "bestFor": {
         "en": "Image-to-video clips & ads",
         "ko": "사진→영상 쇼츠·광고",
         "ja": "画像からのショート動画・広告",
-        "es": "Clips y anuncios a partir de imágenes"
+        "es": "Clips y anuncios a partir de imágenes",
+        "pt": "Clipes e anúncios em vídeo a partir de imagens"
       },
       "minVramOrPrice": "Paid Credits · $37.32/min API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1577,13 +1672,15 @@
         "en": "Seventh and eighth on the December 2026 Artificial Analysis Text-to-Video Arena (Utopai X 1,172, Wan 3.0 1,168 Elo), with audio-synced video generation.",
         "ko": "2026년 12월 Artificial Analysis 글→영상 순위 7~8위(Utopai X 1,172점, Wan 3.0 1,168점)이며, 소리가 맞춰진 영상을 만듭니다.",
         "ja": "2026年12月のAA Text-to-Video Arenaで7〜8位（Utopai X 1,172、Wan 3.0 1,168 Elo）。音声同期の動画生成に対応。",
-        "es": "Séptimo y octavo en AA Text-to-Video en diciembre de 2026 (Utopai X 1.172, Wan 3.0 1.168 Elo), con vídeo sincronizado con audio."
+        "es": "Séptimo y octavo en AA Text-to-Video en diciembre de 2026 (Utopai X 1.172, Wan 3.0 1.168 Elo), con vídeo sincronizado con audio.",
+        "pt": "Sétimo e oitavo colocados na Artificial Analysis Text-to-Video Arena de dezembro de 2026 (Utopai X 1,172, Wan 3.0 1,168 Elo), com geração de vídeos sincronizados com o áudio."
       },
       "bestFor": {
         "en": "Audio-synced text-to-video clips",
         "ko": "소리가 맞춰진 글→영상 클립",
         "ja": "音声同期のテキスト動画",
-        "es": "Clips de texto a vídeo con audio"
+        "es": "Clips de texto a vídeo con audio",
+        "pt": "Clipes gerados a partir de texto com áudio sincronizado"
       },
       "minVramOrPrice": "Cloud Credits / API",
       "licenseOrAccess": "Cloud Web · API",
@@ -1604,13 +1701,15 @@
         "en": "The top open-weight video model on Artificial Analysis for both text- and image-to-video (1,162 and 1,131 Elo). It makes clips of up to 15 seconds with stereo sound at 768p. Compressed ComfyUI files are 16–21 GB plus a 15.7 GB text encoder.",
         "ko": "Artificial Analysis 오픈웨이트 영상 모델 1위입니다(글→영상 1,162점, 사진→영상 1,131점). 768p로 최대 15초 영상을 스테레오 소리까지 함께 만듭니다. ComfyUI 압축판은 본체 16~21GB에 텍스트 인코더 15.7GB가 더 필요합니다.",
         "ja": "AAのオープンウェイト動画モデル首位（テキスト→動画1,162、画像→動画1,131 Elo）。768pで最長15秒、ステレオ音声付き。ComfyUI圧縮版は本体16〜21GB＋テキストエンコーダー15.7GB。",
-        "es": "El mejor modelo de vídeo abierto en Artificial Analysis (1.162 Elo en texto y 1.131 en imagen a vídeo). Crea clips de hasta 15 s a 768p con sonido estéreo. En ComfyUI ocupa 16–21 GB comprimido más un codificador de texto de 15,7 GB."
+        "es": "El mejor modelo de vídeo abierto en Artificial Analysis (1.162 Elo en texto y 1.131 en imagen a vídeo). Crea clips de hasta 15 s a 768p con sonido estéreo. En ComfyUI ocupa 16–21 GB comprimido más un codificador de texto de 15,7 GB.",
+        "pt": "Modelo de vídeo de pesos abertos mais bem colocado na Artificial Analysis tanto na geração a partir de texto quanto de imagens (1,162 e 1,131 Elo). Cria clipes de até 15 segundos com som estéreo em 768p. Os arquivos compactados para o ComfyUI ocupam 16–21 GB, mais um codificador de texto de 15.7 GB."
       },
       "bestFor": {
         "en": "Best offline video with sound on 24 GB+ GPUs",
         "ko": "24GB 이상 그래픽카드의 최고 품질 오프라인 영상(소리 포함)",
         "ja": "24GB以上のGPUでの音声付き高品質ローカル動画",
-        "es": "El mejor vídeo local con sonido en GPUs de 24 GB o más"
+        "es": "El mejor vídeo local con sonido en GPUs de 24 GB o más",
+        "pt": "Melhor geração de vídeos offline com som em GPUs de 24 GB+"
       },
       "minVramOrPrice": "24 GB VRAM + RAM offload (W6A8 / INT8)",
       "licenseOrAccess": "MiniMax Community (approval needed above $20M revenue)",
@@ -1637,13 +1736,15 @@
         "en": "Still the most practical fully free choice: Apache 2.0 with no revenue limit, 21M+ downloads a month, and two sizes, a 14B MoE and a light 5B version, that run in ComfyUI. MiniMax H3 now scores higher on quality.",
         "ko": "매출 제한이 없는 Apache 2.0이라 가장 부담 없이 쓰는 무료 영상 모델입니다. 월 2,100만 회 넘게 다운로드되며, 14B(MoE)와 가벼운 5B 버전을 ComfyUI에서 돌릴 수 있습니다. 화질 점수는 이제 MiniMax H3가 더 높습니다.",
         "ja": "売上制限のないApache 2.0で最も気軽に使える無料動画モデル。月2,100万DL超で、14B（MoE）と軽量5B版をComfyUIで実行可能。品質スコアは現在MiniMax H3が上回ります。",
-        "es": "Sigue siendo la opción gratuita más práctica: Apache 2.0 sin límite de ingresos, más de 21M de descargas al mes y dos tamaños (14B MoE y 5B ligero) para ComfyUI. En calidad, MiniMax H3 ya puntúa más alto."
+        "es": "Sigue siendo la opción gratuita más práctica: Apache 2.0 sin límite de ingresos, más de 21M de descargas al mes y dos tamaños (14B MoE y 5B ligero) para ComfyUI. En calidad, MiniMax H3 ya puntúa más alto.",
+        "pt": "Continua sendo a opção totalmente grátis mais prática, com licença Apache 2.0 sem limite de faturamento, 21M+ de downloads por mês e dois tamanhos que rodam no ComfyUI, um MoE de 14B e uma versão leve de 5B. O MiniMax H3 agora tem pontuação mais alta em qualidade."
       },
       "bestFor": {
         "en": "Free commercial-use local video in ComfyUI",
         "ko": "상업용으로도 무료인 ComfyUI 로컬 영상",
         "ja": "商用無料のローカル動画生成（ComfyUI）",
-        "es": "Vídeo local gratuito, también para uso comercial"
+        "es": "Vídeo local gratuito, también para uso comercial",
+        "pt": "Geração local de vídeos no ComfyUI com uso comercial grátis"
       },
       "minVramOrPrice": "12–24 GB VRAM (GGUF / FP8)",
       "licenseOrAccess": "Apache 2.0 (100% Free)",
@@ -1670,13 +1771,15 @@
         "en": "A popular open video engine with 3.1M+ downloads and 14.6K likes—combining blistering generation speed with Layout-to-Render IC-LoRA control.",
         "ko": "310만+ 다운로드·14,600+ 좋아요를 기록 중인 초고속 최신 오픈 영상 엔진! Layout-to-Render IC-LoRA 정밀 제어와 공간 업스케일러까지 지원합니다.",
         "ja": "310万DL・1.4万いいね突破の超高速最新オープン動画エンジン。IC-LoRA精密制御にも対応。",
-        "es": "Motor de video abierto con 3.1M+ descargas: velocidad extrema y control IC-LoRA preciso."
+        "es": "Motor de video abierto con 3.1M+ descargas: velocidad extrema y control IC-LoRA preciso.",
+        "pt": "Mecanismo aberto de geração de vídeos popular, com 3.1M+ de downloads e 14.6K curtidas. Combina altíssima velocidade de geração com o controle Layout-to-Render IC-LoRA."
       },
       "bestFor": {
         "en": "Rapid local B-roll, layout control & fast iteration",
         "ko": "초고속 로컬 B-roll, 레이아웃 제어 및 빠른 영상 프로토타이핑",
         "ja": "超高速ローカルB-roll・レイアウト制御・試作",
-        "es": "B-roll local ultrarrápido y control preciso de escena"
+        "es": "B-roll local ultrarrápido y control preciso de escena",
+        "pt": "Geração local rápida de cenas de apoio (B-roll), controle de layout e iterações rápidas"
       },
       "minVramOrPrice": "12–24 GB VRAM (FP8 / GGUF)",
       "licenseOrAccess": "Open-Weight",
@@ -1703,13 +1806,15 @@
         "en": "Remains a top open-weight choice for cinematic lighting coherence and extensive community character/style LoRA support on 16GB–24GB GPUs.",
         "ko": "시네마틱 조명 일관성과 방대한 커뮤니티 캐릭터·스타일 LoRA 생태계로 16~24GB 로컬 GPU에서 꾸준히 사랑받는 오픈 모델입니다.",
         "ja": "シネマティックな光表現と豊富なコミュニティLoRA資産で16〜24GB GPUで人気の定番。",
-        "es": "Destacado por su iluminación cinematográfica y amplio ecosistema comunitario de LoRAs."
+        "es": "Destacado por su iluminación cinematográfica y amplio ecosistema comunitario de LoRAs.",
+        "pt": "Continua entre as melhores opções de pesos abertos pela consistência da iluminação cinematográfica e pelo amplo suporte da comunidade a LoRAs de personagens e estilos em GPUs de 16GB–24GB."
       },
       "bestFor": {
         "en": "16GB–24GB GPUs doing custom LoRA cinematic clips",
         "ko": "16~24GB GPU 커스텀 LoRA 시네마틱 영상 렌더링",
         "ja": "16〜24GB GPUでのカスタムLoRA映像制作",
-        "es": "GPUs de 16–24GB con LoRAs cinematográficas"
+        "es": "GPUs de 16–24GB con LoRAs cinematográficas",
+        "pt": "Clipes cinematográficos com LoRAs personalizados em GPUs de 16GB–24GB"
       },
       "minVramOrPrice": "16–24 GB VRAM (FP8)",
       "licenseOrAccess": "Tencent Open License",
