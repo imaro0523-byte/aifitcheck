@@ -1191,6 +1191,42 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "바이브 코딩으로 만든 Go 서플리컨트로 와이파이에 접속했다",
+      "source": "GeekNews",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBKWS04TUgxLVdGRUFxSG9xU0pWR3I5QndHaXk0YTlVeDFudHZyVG9TUGc0d1R6MnQwYW9zUGtTNkhKX2tGTi1BdWZ6RQ?oc=5",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "id": "pulse-ko-ai-tips-7",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 퍼플렉시티 팀메이트에 코드 검토를 계속 맡기는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5TT2FIU3ZhakU5S0gyVV9FUlBLSHFlT1FudUpZaEVueFlLMkVaZGtqU05RYXNoSktfQWpqNmtwbmpjU290WGZoY1JORGJPZEU?oc=5",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 피그마 스펙으로 결제 화면 기획서 써서 공유하는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1MSnI0amNRSHNyYTFydGhobnVUdTV2ZmZ6eUVxTU5mNmJ1YVZ0aGIySDZRM1AyX05Ra2k4dWE0VzBWZ1UxdW5CX1dSTzVaMms?oc=5",
+      "publishedAt": "2026-12-27"
+    },
+    {
+      "id": "pulse-ko-ai-tips-9",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 일레븐랩스로 목소리를 설계해 카페 노래 만드는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1UYm90VUYtckM0NWZNMG1HbXpqUHlhc3hqTVRJc01Iczd3U1pSMk9JS3ZxaW1uM25mdkUxMlNSU3BZaWlXeF9BUElhdGM0TUE?oc=5",
+      "publishedAt": "2026-12-27"
+    },
+    {
       "id": "pulse-en-vibe-coding-games-10",
       "category": "vibe-coding-games",
       "lang": "en",
@@ -1200,40 +1236,22 @@
       "publishedAt": "2026-12-27"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-1",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "포항테크노파크, AI·바이브코딩 인재 양성 성과 공유",
-      "source": "뉴데일리 대구경북",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5ZTURPYUpTTV9EdnU2eTRNVGZkRFRKNElSWURub3VWcUF2eU83bDdWeGNhRDdYWG9VREpGTmVYeUJ6b2gyR3lQUi1qb29sbXBieVRZbWxFQmg5OE4zbHdYTUh5dmRhUnR1UnAwUUhhS1R6TlJRTkcxVk1B0gF_QVVfeXFMUEpPX19wdEFaTnRQa21RcWdBN2NiUkxoVjVnOENQRU9rWE54ZDlYZW85U0F4bEd3U3BET0ZadjhMSEtUN2dmQ2tIT0VUeUtfcXRIemhmRlhieTFaaVBRMUQwaEhuYTZYRXRvdV9icWdvY1JzT2VtOWtmaFNPd2JvYw?oc=5",
-      "publishedAt": "2026-12-26"
-    },
-    {
       "id": "pulse-ko-vibe-coding-games-2",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "인천대, 가족회사 재직자 대상 '바이브코딩' 이틀 실습 특강 진행",
-      "source": "컨슈머타임스",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1UTkhaS2haVWY3dEhNUHNFUGhZVjl1elBhM2JSTkhzVDhUQ0ExWEIzaDJOOGktT2t3bi1EN1EtcF8zMWVKV2Nla2h4NDhsS3oxcDh3Rkp6clNScFNOb29kbEZyY25TVWNEQmc?oc=5",
-      "publishedAt": "2026-12-26"
+      "title": "세종사이버대 AI학과, 바이브코딩으로 나만의 업무시스템 구현…실습 중심 특강 진행",
+      "source": "에너지경제신문",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBfUE1FSWJSWUVJMDllb0JPMjlaUlpUTW1WSldqcXdheU9Vc1p0Q3NNU0RoUV9rQUhIMU5COGx2Qm4tXzJURTNnOWoxYmhzN183RTI4Y0I4V0lmRVk?oc=5",
+      "publishedAt": "2026-12-24"
     },
     {
       "id": "pulse-ko-vibe-coding-games-3",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "피플에듀, 고양 저동중 전교생 426명에 '바이브코딩' AI 교육",
-      "source": "톱뉴스",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0wWW03LWJnS2JLQWhUNjlNTDl1ZHVPdFpwRUJXa242bVBPaTBUSEp3bHJLYlp1WGdZek5BMktDRV9OclRPQ3FGd0E3X0FHRXFBYURseTlrSjhrcU5VVmp0WWhvZVQyQWJKVEppcWZHNA?oc=5",
-      "publishedAt": "2026-12-26"
-    },
-    {
-      "id": "pulse-ko-ai-tips-7",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 노션 노트테이커로 회의록 쓰고 후속 메일까지 준비하는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBKQVVLWEwya3NZRHJDTUU0ZTcyVUVCc1I5dzJhLVZmNkRLYjUxeEd0YVpPdUIzRkNhaHk3Wnl4My1Vc2x0TDlhdE1MZUVzaXM?oc=5",
-      "publishedAt": "2026-12-26"
+      "title": "인천대, 가족회사 재직자 대상 AI 바이브코딩 심화교육 운영",
+      "source": "경인매일",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqOERuU2MxSl9KMU41czkzTldrN3N1cEpzQjJaT3lPTUZxUjRDa3NpemVhcHQ3WmRVUVRWdGx0SHZQZE5QOGhvckIwc0JSMHRmVko1dkM3VWQ1NXVGNWZBUXJ5R2c5cDBD?oc=5",
+      "publishedAt": "2026-12-24"
     },
     {
       "id": "pulse-ko-ai-side-hustle-4",
@@ -1245,15 +1263,6 @@
       "publishedAt": "2026-12-24"
     },
     {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 이디오그램으로 포스터에서 날짜만 바꾸는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE96V1lvdnBrU3dPSXdKWm1uVjVRb3dVQVR4d01NczM4emt0NXJLb255MzRXcE44eFNIWlhqd1NGSmJ5b2RlZENtSjhNWUZ3Skk?oc=5",
-      "publishedAt": "2026-12-24"
-    },
-    {
       "id": "pulse-en-ai-tips-17",
       "category": "ai-tips",
       "lang": "en",
@@ -1261,6 +1270,15 @@
       "source": "TechInsights",
       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNWXhkOTEweGRZOUxtYTRqdzhxZnh4Y2pqd1hvTWNzY0x4WURoN3p0UGFOVHBUYWZVczVUVk55S1RaajJPRk9kMzN3ZGhoTURjczBDa2JjWUtEcGRBUFpMUXlUTmFibGlzQ2tzV0xJVHRRNk5lakRVTVNqMWhJRWtjdFp0eWx6aW9lR2pGVEN1NjEyd0hSOFZicUxmZWJvcXRQNXlhd2g3UFo?oc=5",
       "publishedAt": "2026-12-24"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-13",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "China’s New AI Side Hustle: Renting Out Your Face",
+      "source": "TechRepublic",
+      "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNcTVhaVpzYy1QVzJjTXJFX1lnZjFNXzc0S200MzJmaEJPR0xacGFLM1F0cUFPWDduMXozcWluNTM0U0VCZWloOVBmMnVkaVg4OEljQUJILWZtN052aVNHNUM0cTdTSy00X3dzbEtMMV8wajhMcjducGdsbVB2b09xVHA3WWNVT0JFdXBMb2xNN01kbTJQNVE?oc=5",
+      "publishedAt": "2026-12-23"
     },
     {
       "id": "pulse-en-free-courses-15",
@@ -1279,15 +1297,6 @@
       "source": "BigGo Finance",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UY29CQzlfNTdkU1hPQjdQY0V4LWJBOHdRNTlkcWEtNEt6cVVQUExnc1RHRVFWOWlaWWdPRDdXY0l6ajFOWmZEVndnNHFLTWQ1VElpQnpZaUd6dDZ5R2FpcVI3c1NHMldtZUJrN0M1TWdSQ050OGc?oc=5",
       "publishedAt": "2026-12-23"
-    },
-    {
-      "id": "pulse-ko-ai-tips-9",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 비즈컴 컴퍼스로 제품 스케치의 색과 재질 비교하기",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE15Y2RYTUxYUFI0bko4ajF0SmZvUkxyYzdSRk9EbFRqVUV2NWZqazBrMjFkVGcwd0NqVkk5NE0wZ1BWaWpUNlM1cnVGYXVhSk0?oc=5",
-      "publishedAt": "2026-12-22"
     },
     {
       "id": "pulse-en-free-courses-16",
@@ -1336,15 +1345,6 @@
     },
     {
       "id": "pulse-en-ai-side-hustle-14",
-      "category": "ai-side-hustle",
-      "lang": "en",
-      "title": "Teen Founder's Viral AI Side Hustle Fades",
-      "source": "Briefs Finance",
-      "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbXdMUENNWGxCNUhEbjB0YXJWWmJRUUs4a21VSlp0X0pZZm9uRTNvRVQ1UzVqSXR6UEJ5aXpwNG5EYVZTZE9vYXc2V0dpVEtUTVRfS2N3c2hxUjJyWW1ReVRFMGwzQUZLVkhMLUVrcnVkQVBLbktTUU84WXllNXJoQV8wcXE?oc=5",
-      "publishedAt": "2026-12-12"
-    },
-    {
-      "id": "pulse-en-ai-side-hustle-13",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Could your AI side hustle put your freelance status at risk?",

@@ -27,22 +27,34 @@
         "en": [
           "The Financial Times reports, citing sources, that Amazon is discussing connecting OpenAI's and Meta's AI agents to its shopping platform.",
           "The Wall Street Journal reports that leaked server data shows North Korea-linked hackers using US AI for luring victims, writing malware and analysing stolen data.",
-          "Texas state Senator Angela Paxton has filed SB 594, which would bar AI systems from being treated as persons under state law."
+          "Texas state Senator Angela Paxton has filed SB 594, which would bar AI systems from being treated as persons under state law.",
+          "Epoch AI reports that since January 2024, the best open-weight models that fit on a 48GB MacBook Pro took 11.2 months on average to match frontier capabilities on its own index.",
+          "Neuphonic has released NeuTTS Mini 1, a text-to-speech model that runs directly on devices such as smartphones without an internet connection.",
+          "NVIDIA researcher Yukang Chen released nano-code2video, a framework in which AI agents build 3D videos through code, under the Apache 2.0 license."
         ],
         "ko": [
           "파이낸셜타임스는 소식통을 인용해 아마존이 오픈AI와 메타의 AI 에이전트를 자사 쇼핑 플랫폼에 연동하는 방안을 논의 중이라고 보도했습니다.",
           "월스트리트저널은 유출된 서버 데이터를 통해 북한 관련 해커들이 피해자 유인, 악성코드 제작, 탈취 데이터 분석에 미국산 AI를 활용한 것이 드러났다고 보도했습니다.",
-          "앤절라 팩스턴 텍사스주 상원의원이 AI 시스템을 주법상 인격체로 인정하지 않는 SB 594 법안을 발의했습니다."
+          "앤절라 팩스턴 텍사스주 상원의원이 AI 시스템을 주법상 인격체로 인정하지 않는 SB 594 법안을 발의했습니다.",
+          "Epoch AI는 2024년 1월 이후 48GB 맥북 프로에 들어가는 최고 성능의 오픈웨이트 모델이 자체 지수 기준으로 최첨단 모델 수준에 도달하는 데 평균 11.2개월이 걸렸다고 밝혔습니다.",
+          "Neuphonic이 인터넷 연결 없이 스마트폰 등의 기기에서 직접 실행되는 음성 생성 모델 NeuTTS Mini 1을 공개했습니다.",
+          "엔비디아의 위캉 첸 연구원이 AI 에이전트가 코드로 3D 영상을 제작하는 프레임워크 nano-code2video를 아파치 2.0 라이선스로 공개했습니다."
         ],
         "ja": [
           "フィナンシャル・タイムズは関係者の話として、AmazonがOpenAIとMetaのAIエージェントを自社の通販プラットフォームに連携させる案を協議していると報じました。",
           "ウォール・ストリート・ジャーナルは、流出したサーバーのデータから、北朝鮮関連のハッカーが被害者の誘い込み、マルウェア作成、盗んだデータの分析に米国製AIを使っていたことが分かったと報じました。",
-          "テキサス州のアンジェラ・パクストン上院議員が、AIシステムを州法上の人格として認めないSB 594法案を提出しました。"
+          "テキサス州のアンジェラ・パクストン上院議員が、AIシステムを州法上の人格として認めないSB 594法案を提出しました。",
+          "Epoch AIによると、2024年1月以降、48GBのMacBook Proに収まる最良のオープンウェイトモデルが同社の指標で最先端の能力に並ぶまで、平均11.2か月でした。",
+          "Neuphonicは、インターネット接続なしでスマートフォンなどの端末上で直接動く音声合成モデルNeuTTS Mini 1を公開しました。",
+          "NVIDIAの研究者Yukang Chen氏が、AIエージェントがコードで3D映像を作るフレームワークnano-code2videoをApache 2.0ライセンスで公開しました。"
         ],
         "es": [
           "El Financial Times informa, citando fuentes, que Amazon negocia conectar los agentes de IA de OpenAI y Meta a su plataforma de compras.",
           "The Wall Street Journal informa que datos filtrados de un servidor muestran que hackers vinculados a Corea del Norte usaron IA estadounidense para atraer víctimas, crear malware y analizar datos robados.",
-          "La senadora estatal de Texas Angela Paxton ha presentado el proyecto SB 594, que impediría considerar a los sistemas de IA como personas según la ley estatal."
+          "La senadora estatal de Texas Angela Paxton ha presentado el proyecto SB 594, que impediría considerar a los sistemas de IA como personas según la ley estatal.",
+          "Epoch AI indica que, desde enero de 2024, los mejores modelos de pesos abiertos que caben en un MacBook Pro de 48 GB tardaron 11,2 meses de media en igualar a los punteros según su propio índice.",
+          "Neuphonic ha publicado NeuTTS Mini 1, un modelo de texto a voz que funciona directamente en dispositivos como teléfonos, sin conexión a internet.",
+          "Yukang Chen, investigador de NVIDIA, publicó bajo licencia Apache 2.0 nano-code2video, un entorno en el que agentes de IA crean videos 3D mediante código."
         ]
       },
       "stories": [
@@ -135,6 +147,98 @@
           },
           "sourceName": "AI타임스",
           "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218891"
+        },
+        {
+          "id": "2026-12-27-pm-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "Epoch AI: laptop-sized open models matched frontier models after 11.2 months on average",
+            "ko": "Epoch AI: 노트북급 오픈 모델, 평균 11.2개월 뒤 최첨단 모델 수준에 도달했습니다",
+            "ja": "Epoch AI：ノートPC級のオープンモデル、平均11.2か月で最先端モデルに追いつく",
+            "es": "Epoch AI: los modelos abiertos para portátil igualaron a los punteros tras 11,2 meses de media"
+          },
+          "summary": {
+            "en": "The comparison uses the Epoch Capabilities Index (ECI). Epoch AI also ran a coding-agent task with the three top-scoring models on a 48GB MacBook Pro to confirm they are practical to use. In its table, Meta's Muse Glimmer 1.5 has the highest ECI score among open models under 40 billion parameters.",
+            "ko": "비교에는 Epoch Capabilities Index(ECI)를 사용했습니다. Epoch AI는 실용성을 확인하기 위해 점수 상위 3개 모델로 48GB 맥북 프로에서 코딩 에이전트 작업도 실행했습니다. 표에서 매개변수 400억 개 미만 오픈 모델 중 ECI 점수가 가장 높은 것은 메타의 Muse Glimmer 1.5입니다.",
+            "ja": "比較にはEpoch Capabilities Index（ECI）が使われています。Epoch AIは実用性を確かめるため、上位3モデルで48GBのMacBook Pro上のコーディングエージェント作業も実行しました。同社の表では、400億パラメータ未満のオープンモデルでECIが最も高いのはMetaのMuse Glimmer 1.5です。",
+            "es": "La comparación usa el Epoch Capabilities Index (ECI). Epoch AI también ejecutó una tarea de agente de programación con los tres modelos mejor puntuados en un MacBook Pro de 48 GB para confirmar que son prácticos. En su tabla, Muse Glimmer 1.5 de Meta tiene la puntuación ECI más alta entre los modelos abiertos de menos de 40.000 millones de parámetros."
+          },
+          "communityReaction": {
+            "en": "Several commenters praise Muse Glimmer 1.5 and the recent progress of local models. Others say benchmarks overstate it, that open models still trail paid frontier services in practical use, or that the chart shows the gap growing.",
+            "ko": "여러 댓글은 Muse Glimmer 1.5와 최근 로컬 모델의 발전을 높이 평가합니다. 반면 벤치마크가 성능을 부풀린다거나, 실사용에서는 오픈 모델이 유료 최첨단 서비스에 여전히 뒤처진다거나, 그래프상 격차가 커지고 있다는 의견도 있습니다.",
+            "ja": "複数のコメントはMuse Glimmer 1.5と最近のローカルモデルの進歩を高く評価しています。一方で、ベンチマークは実力を過大に示している、実用では有料の最先端サービスにまだ及ばない、グラフでは差が広がっている、という意見もあります。",
+            "es": "Varios comentarios elogian Muse Glimmer 1.5 y el avance reciente de los modelos locales. Otros sostienen que las pruebas lo exageran, que en el uso práctico los modelos abiertos siguen por detrás de los servicios punteros de pago o que el gráfico muestra una brecha creciente."
+          },
+          "hardwareTakeaway": {
+            "en": "If you want to run coding agents without an API, a 48GB MacBook Pro is the setup Epoch AI tested. Muse Glimmer 1.5 30B needs 21 GB of memory, with 28 GB recommended.",
+            "ko": "API 없이 코딩 에이전트를 쓰려 한다면 Epoch AI가 시험한 구성은 48GB 맥북 프로입니다. Muse Glimmer 1.5 30B는 메모리 21 GB가 필요하며 28 GB를 권장합니다.",
+            "ja": "APIを使わずにコーディングエージェントを動かしたい場合、Epoch AIが試した構成は48GBのMacBook Proです。Muse Glimmer 1.5 30Bには21 GBのメモリが必要で、推奨は28 GBです。",
+            "es": "Si quiere usar agentes de programación sin API, el equipo que probó Epoch AI es un MacBook Pro de 48 GB. Muse Glimmer 1.5 30B necesita 21 GB de memoria y se recomiendan 28 GB."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+          "relatedModelSlug": "meta-muse-glimmer-1-5-30b",
+          "relatedDeviceSlug": "macbook-pro-m4-pro-48gb"
+        },
+        {
+          "id": "2026-12-27-pm-2",
+          "category": "local-ai",
+          "headline": {
+            "en": "Neuphonic releases an 81MB on-device voice model that speaks 9 languages",
+            "ko": "Neuphonic, 9개 언어 음성을 만드는 81MB 온디바이스 모델을 공개했습니다",
+            "ja": "Neuphonic、9言語に対応する81MBの端末内音声モデルを公開",
+            "es": "Neuphonic publica un modelo de voz local de 81 MB que habla 9 idiomas"
+          },
+          "summary": {
+            "en": "The model generates 24kHz speech in 9 languages, including Korean, English, Chinese and Japanese. In the company's own test on 65 smartphones, the median time to first audio was 19 ms on iPhone and 48 ms on Android. A separate 46.9MB voice encoder adds on-device voice cloning.",
+            "ko": "이 모델은 한국어, 영어, 중국어, 일본어 등 9개 언어의 음성을 24kHz로 생성합니다. 회사가 스마트폰 65종으로 자체 평가한 결과, 첫 음성 출력까지의 중앙값은 아이폰 19ms, 안드로이드 48ms였습니다. 별도의 46.9MB 음성 인코더를 추가하면 기기에서 목소리를 복제할 수 있습니다.",
+            "ja": "このモデルは韓国語、英語、中国語、日本語を含む9言語の音声を24kHzで生成します。同社がスマートフォン65機種で行った自社評価では、最初の音声が出るまでの中央値はiPhoneで19ms、Androidで48msでした。別の46.9MBの音声エンコーダーを加えると、端末上で声を複製できます。",
+            "es": "El modelo genera voz a 24 kHz en 9 idiomas, entre ellos coreano, inglés, chino y japonés. En una prueba propia de la empresa con 65 teléfonos, la mediana hasta el primer audio fue de 19 ms en iPhone y 48 ms en Android. Un codificador de voz aparte de 46,9 MB permite clonar voces en el dispositivo."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Offline voice output may not require a cloud service, since the model is 81MB and supports the Neural Engine in iPhones. The speed figures are Neuphonic's own, so check performance on your phone.",
+            "ko": "모델 용량이 81MB이고 아이폰의 뉴럴 엔진을 지원하므로, 오프라인 음성 출력에는 클라우드 서비스가 필요 없을 수 있습니다. 속도 수치는 Neuphonic의 자체 평가이므로 사용하는 휴대폰에서 직접 확인하시기 바랍니다.",
+            "ja": "モデルは81MBでiPhoneのNeural Engineに対応するため、オフラインの音声出力にはクラウドサービスが不要な場合があります。速度の数値はNeuphonicの自社評価なので、お使いの端末で確認してください。",
+            "es": "Para generar voz sin conexión quizá no necesite un servicio en la nube, ya que el modelo ocupa 81 MB y admite el Neural Engine del iPhone. Las cifras de velocidad son de Neuphonic, así que compruebe el rendimiento en su teléfono."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218901"
+        },
+        {
+          "id": "2026-12-27-pm-3",
+          "category": "coding-agent",
+          "headline": {
+            "en": "NVIDIA researcher releases an open-source tool for making 3D videos with code",
+            "ko": "엔비디아 연구원이 코드로 3D 영상을 만드는 도구를 오픈소스로 공개했습니다",
+            "ja": "NVIDIAの研究者、コードで3D映像を作るツールをオープンソースで公開",
+            "es": "Un investigador de NVIDIA publica en código abierto una herramienta para crear videos 3D con código"
+          },
+          "summary": {
+            "en": "The team recreated a rally car video shown with GPT-Ada, using existing models such as GPT-6.3 Astra and Claude and the original as a reference. The 40-second video took 515 agent runs, 33 hours and an estimated $4,500 in model fees, not counting GPU costs. Researchers also had to make manual fixes.",
+            "ko": "연구팀은 GPT-6.3 아스트라와 클로드 등 기존 모델을 사용하고 원본을 참고해 GPT-Ada가 선보인 랠리카 영상을 재현했습니다. 40초 영상에는 에이전트 실행 515회, 33시간, 약 4500달러의 모델 이용 비용이 들었으며 GPU 비용은 별도입니다. 연구팀의 수작업 수정도 필요했습니다.",
+            "ja": "チームはGPT-6.3 AstraやClaudeなどの既存モデルを使い、元の映像を参考にして、GPT-Adaが披露したラリーカー映像を再現しました。40秒の映像にはエージェント実行515回、33時間、推定4500ドルのモデル利用料がかかり、GPU費用は別です。研究者による手作業の修正も必要でした。",
+            "es": "El equipo recreó un video de un coche de rally mostrado con GPT-Ada, usando modelos existentes como GPT-6.3 Astra y Claude y el original como referencia. El video de 40 segundos requirió 515 ejecuciones de agentes, 33 horas y unos 4500 dólares estimados en uso de modelos, sin contar la GPU. Los investigadores también hicieron correcciones manuales."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "A single-agent skill can be installed in Claude Code or Codex. Budget for both model fees and GPU costs, because complex videos can take considerable time and money.",
+            "ko": "단일 에이전트용 스킬은 클로드 코드나 Codex에 설치해 사용할 수 있습니다. 복잡한 영상은 상당한 시간과 비용이 들 수 있으므로 모델 이용료와 GPU 비용을 모두 고려해야 합니다.",
+            "ja": "単一エージェント向けのスキルはClaude CodeやCodexに導入できます。複雑な映像には多くの時間と費用がかかる可能性があるため、モデル利用料とGPU費用の両方を見込んでください。",
+            "es": "Hay una habilidad para un solo agente que se puede instalar en Claude Code o Codex. Presupueste tanto el uso de modelos como la GPU, porque los videos complejos pueden costar mucho tiempo y dinero."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218894"
         }
       ],
       "communityPulse": {
@@ -170,7 +274,8 @@
         "es": "Amazon negociaría conectar los agentes de OpenAI y Meta a su tienda"
       },
       "sourcesTracked": [
-        "AI타임스"
+        "AI타임스",
+        "Hacker News"
       ],
       "readingTimeMin": 3
     },
