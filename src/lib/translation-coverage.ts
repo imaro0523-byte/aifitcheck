@@ -8,17 +8,17 @@ import type { Locale } from '@/types/schema';
 const UNTRANSLATED_FAMILIES = ['news', 'rankings', 'roi', 'trends', 'model', 'guides', 'cloud-ai'];
 
 const UNTRANSLATED: Partial<Record<Locale, readonly string[]>> = {
-  'zh-cn': [...UNTRANSLATED_FAMILIES, 'device'],
+  'zh-cn': ['news'],
   'zh-tw': ['news'],
   id: ['news'],
   vi: ['news'],
   th: ['news'],
   hi: ['news'],
-  ar: UNTRANSLATED_FAMILIES,
+  ar: ['news'],
   fr: ['news'],
   de: ['news'],
   pt: ['news'],
-  it: UNTRANSLATED_FAMILIES,
+  it: ['news'],
 };
 
 /** `subpath` has no locale prefix, e.g. `/model/gemma-4-12b/`. */
