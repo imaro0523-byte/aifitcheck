@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import type { Locale } from '@/types/schema';
+import { isTranslated } from '@/lib/translation-coverage';
 
 export const SITE_NAME = 'AISpecLab';
 
@@ -111,6 +112,7 @@ export function buildLocaleAlternates(subpath: string): Record<string, string> {
   const withTrailing = normalized.endsWith('/') ? normalized : `${normalized}/`;
   const map: Record<string, string> = {};
   for (const loc of SUPPORTED_LOCALES) {
+    if (!isTranslated(loc, withTrailing)) continue;
     map[LOCALE_META[loc].htmlLang] = buildCanonicalUrl(`/${loc}${withTrailing}`);
   }
   map['x-default'] = buildCanonicalUrl(`/en${withTrailing}`);
@@ -142,7 +144,8 @@ export function buildPageMetadata({
 }: PageMetadataOptions): Metadata {
   const normalized = subpath.startsWith('/') ? subpath : `/${subpath}`;
   const withTrailing = normalized.endsWith('/') ? normalized : `${normalized}/`;
-  const canonicalUrl = buildCanonicalUrl(`/${locale}${withTrailing}`);
+  const canonicalLocale = isTranslated(locale, withTrailing) ? locale : 'en';
+  const canonicalUrl = buildCanonicalUrl(`/${canonicalLocale}${withTrailing}`);
   const ogImageUrl = locale === 'ko' ? '/og-image-ko.png' : '/og-image.png';
   const hasBrand = title.toLowerCase().includes(SITE_NAME.toLowerCase());
   const fullSocialTitle = hasBrand ? title : `${title} | ${SITE_NAME}`;

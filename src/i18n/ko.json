@@ -135,7 +135,7 @@
   },
   "modelCard": {
     "statusOptimal": "최적 실행",
-    "statusRunnable": "원활 실행",
+    "statusRunnable": "실행 가능",
     "statusPartialOffload": "부분 GPU 오프로딩 · 속도 저하",
     "statusTooHeavy": "사양 부족",
     "speedLightning": "번개처럼 빠름",
@@ -227,8 +227,8 @@
         "body": "Q4_K_M 모델 크기가 가용 VRAM을 최대 40% 이내로 살짝 초과하더라도 시스템 RAM이 넉넉하면 LM Studio·Ollama가 일부 레이어를 RAM에 나눠 올려 실행할 수 있습니다. AISpecLab은 무조건 불가 처리 대신 '부분 GPU 오프로딩(실행 가능·속도 저하)'으로 현실적인 안내를 제공합니다."
       },
       {
-        "heading": "한국어 로컬 AI 추천: EXAONE 3.5 · Qwen 2.5 · Whisper",
-        "body": "한국어 보고서와 클로바노트 녹취록 정리에는 LG AI연구원의 EXAONE 3.5 7.8B와 Qwen 2.5 시리즈가 번역투 없이 뛰어납니다. 음성 받아쓰기 월 한도가 부족하다면 OpenAI Whisper Large v3 Turbo를 로컬에서 무제한 무료로 실행해 보세요."
+        "heading": "한국어 로컬 AI 추천: Qwen 3.5 · EXAONE 3.5 · Whisper",
+        "body": "한국어 보고서와 클로바노트 녹취록 정리에는 비교적 최신인 Qwen 3.5 9B와 LG AI연구원의 EXAONE 3.5 7.8B를 먼저 써 보세요. 둘 다 8GB 그래픽카드에서 돌아갑니다. 음성 받아쓰기 월 한도가 부족하다면 OpenAI Whisper Large v3 Turbo를 로컬에서 무제한 무료로 실행해 보세요."
       }
     ],
     "faqTitle": "자주 묻는 질문 (FAQ)",
@@ -251,7 +251,7 @@
       },
       {
         "q": "로컬 AI 점수가 40점 미만으로 나오면 AI를 못 쓰나요?",
-        "a": "전혀 그렇지 않습니다! 고가 그래픽카드를 바로 살 필요 없이 상단 [클라우드 AI 가이드]의 100% 무료 황금 조합(ChatGPT 무료·Gemini Notebook·Perplexity·Claude)과 10초 학습 끄기 설정을 활용하면 저사양 기기에서도 최상급 AI를 무료로 쓸 수 있습니다."
+        "a": "전혀 그렇지 않습니다! 고가 그래픽카드를 바로 살 필요 없이 상단 [클라우드 AI 가이드]의 100% 무료 황금 조합(Gemini·Gemini Notebook·ChatGPT·Claude)과 10초 학습 끄기 설정을 활용하면 저사양 기기에서도 최상급 AI를 무료로 쓸 수 있습니다."
       }
     ]
   },
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "공신력 있는 참고 벤치마크 및 데이터 출처",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "공식 오픈소스 모델 가중치, 파라미터 크기, 양자화 파일 용량 및 라이선스 기준", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "실사용자 블라인드 평가 Elo 순위 기반 클라우드 AI 동급 지능 매핑", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "데이터 오염 없는 추론·코딩·수학 객관 벤치마크 참고", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "주요 클라우드 AI 모델 컨텍스트·가격 동향 참조", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "공식 오픈소스 모델 가중치, 파라미터 크기, 양자화 파일 용량 및 라이선스 기준",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "실사용자 블라인드 평가 Elo 순위 기반 클라우드 AI 동급 지능 매핑",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "데이터 오염 없는 추론·코딩·수학 객관 벤치마크 참고",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "주요 클라우드 AI 모델 컨텍스트·가격 동향 참조",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {

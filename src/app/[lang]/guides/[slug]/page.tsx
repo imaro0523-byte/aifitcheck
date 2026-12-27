@@ -1,3 +1,4 @@
+import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -406,13 +407,23 @@ export default async function GuideDetailPage({
               href={`/${lang}/rankings/`}
               className="rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 py-1.5 text-xs font-semibold text-indigo-800 transition hover:bg-indigo-100 dark:border-indigo-900 dark:bg-indigo-950/50 dark:text-indigo-200"
             >
-              {lang === 'ko' ? '최신 로컬+클라우드 AI 순위 →' : 'Best local LLM ranking →'}
+              {pickLang(lang, {
+                ko: '최신 로컬+클라우드 AI 순위 →',
+                en: 'Best local LLM ranking →',
+                ja: 'ローカルLLMランキング →',
+                es: 'Clasificación de los mejores LLM locales →',
+              })}
             </Link>
             <Link
               href={`/${lang}/roi/`}
               className="rounded-lg border border-teal-200 bg-teal-50/70 px-3 py-1.5 text-xs font-semibold text-teal-800 transition hover:bg-teal-100 dark:border-teal-900 dark:bg-teal-950/50 dark:text-teal-200"
             >
-              {lang === 'ko' ? 'Mac Studio vs DGX Spark 계산기 →' : 'Mac Studio vs DGX Spark calculator →'}
+              {pickLang(lang, {
+                ko: 'Mac Studio vs DGX Spark 계산기 →',
+                en: 'Mac Studio vs DGX Spark calculator →',
+                ja: 'Mac Studio vs DGX Spark 比較計算ツール →',
+                es: 'Calculadora de Mac Studio vs DGX Spark →',
+              })}
             </Link>
           </div>
         </section>

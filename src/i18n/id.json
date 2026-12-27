@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "Benchmark & Sumber Data Terpercaya",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Bobot model resmi, jumlah parameter, ukuran kuantisasi, dan lisensi", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Peringkat Elo preferensi manusia untuk kesetaraan Cloud AI", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Evaluasi penalaran, coding, dan matematika bebas kontaminasi", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Referensi jendela konteks dan harga model Cloud AI", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Bobot model resmi, jumlah parameter, ukuran kuantisasi, dan lisensi",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Peringkat Elo preferensi manusia untuk kesetaraan Cloud AI",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Evaluasi penalaran, coding, dan matematika bebas kontaminasi",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Referensi jendela konteks dan harga model Cloud AI",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "Arsitektur Statis Tanpa Telemetri",
           "paragraphs": [
-            "AISpecLab berjalan sebagai situs statis 100% di Cloudflare Pages tanpa API backend dan tanpa basis data perangkat.",
+            "AISpecLab berjalan sebagai situs statis 100% di Cloudflare Pages tanpa API backend dan tanpa basis data perangkat. Kunjungan halaman dihitung oleh layanan eksternal (abacus.jasoncameron.dev). Kami tidak pernah mengirimkan spesifikasi perangkat keras atau hasil Anda ke layanan tersebut, tetapi seperti permintaan web lainnya, layanan itu dapat melihat alamat IP Anda. Untuk menyarankan bahasa, situs ini membaca kode negara dua huruf yang dikembalikan oleh Cloudflare.",
             "Preferensi tema gelap/terang dan bahasa hanya disimpan secara lokal di localStorage browser Anda."
           ]
         },

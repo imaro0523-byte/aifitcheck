@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Hybride Lokal- + Cloud-KI-Diagnose",
     "lowSpecTitle": "Zeit sparen: Leichte Offline-Notizen + 100 % kostenlose Cloud-KI-Kombi",
-    "lowSpecBody": "Nutzen Sie lokal nur kompakte 1B–3B-Modelle für Notizen und setzen Sie für Spitzenqualität kostenlos auf die Cloud-KI-Kombi (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
+    "lowSpecBody": "Nutzen Sie lokal nur kompakte 1B–3B-Modelle für Notizen und setzen Sie für Spitzenqualität kostenlos auf die Cloud-KI-Kombi (Gemini + Gemini Notebook + ChatGPT + Claude).",
     "lowSpecCta": "Kostenlose Cloud-KI-Kombi ansehen →",
     "midSpecTitle": "Ausgewogene Hybrid-Klasse — 7B–14B lokal + kostenlose Cloud",
     "midSpecBody": "Ihr Gerät meistert 7B–14B-Modelle für vertrauliche Dokumente und Coding komplett offline, während kostenlose Cloud-KI Live-Webrecherche ergänzt.",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Was tun bei weniger als 40 Punkten?",
-        "a": "Nutzen Sie unseren Cloud-KI-Guide mit der 100 % kostenlosen Gold-Kombi (ChatGPT Free + Gemini Notebook + Perplexity + Claude)."
+        "a": "Nutzen Sie unseren Cloud-KI-Guide mit der 100 % kostenlosen Gold-Kombi (Gemini + Gemini Notebook + ChatGPT + Claude)."
       }
     ]
   },
@@ -281,22 +281,40 @@
         {
           "heading": "Unsere Mission",
           "paragraphs": [
-            "Nutzer von Windows, Mac und Smartphones schnell, privat und ohne Malware-Risiko zu passenden lokalen KI-Modellen führen."
+            "Nutzer von Windows, Mac und Smartphones schnell, privat und ohne Malware-Risiko zu passenden lokalen KI-Modellen führen.",
+            "AISpecLab schließt diese Lücke mit einem zu 100% privaten, lokal im Browser ausgeführten Diagnosetool, kombiniert mit realistischen Hardware-Margen, Cloud-KI-Intelligenzäquivalenten und einer ehrlichen kostenlosen Cloud-KI-Ausweichlösung für Geräte mit geringer Ausstattung."
           ]
         },
         {
           "heading": "Berechnung von Geschwindigkeit & Speicher",
           "paragraphs": [
-            "Token-Raten basieren auf realer Speicherbandbreite (GB/s) und Q4_K_M-Modellgröße inklusive konservativer OS-Speicherreserven."
+            "Token-Raten basieren auf realer Speicherbandbreite (GB/s) und Q4_K_M-Modellgröße inklusive konservativer OS-Speicherreserven.",
+            "Jede Empfehlung erzwingt strenge Betriebssystem-Reserven: Dedizierte GPUs reservieren 1.0 GB für Anzeige-/Treiberpuffer, Apple Silicon reserviert 30% des gemeinsamen Arbeitsspeichers für macOS, und Smartphones reservieren 40% des RAM, um ein Beenden von Prozessen durch das Betriebssystem wegen Speichermangels zu verhindern."
           ]
         }
       ],
       "sourcesTitle": "Referenz-Benchmarks & Quellen",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Offizielle Gewichte, Parameter und Open-Source-Lizenzen", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Menschliche Elo-Rankings für Cloud-Äquivalente", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Unabhängige Coding-, Mathe- und Reasoning-Tests", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Cloud-Modellkontext und Preisvergleiche", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Offizielle Gewichte, Parameter und Open-Source-Lizenzen",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Menschliche Elo-Rankings für Cloud-Äquivalente",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Unabhängige Coding-, Mathe- und Reasoning-Tests",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Cloud-Modellkontext und Preisvergleiche",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -306,13 +324,20 @@
         {
           "heading": "Statische Architektur ohne Hardware-Telemetrie",
           "paragraphs": [
-            "AISpecLab läuft vollständig statisch auf Cloudflare Pages ohne Benutzerdatenbank. Für Sprachauswahl und Besucherzahl werden ausschließlich der anonyme Ländercode und ein cookie-freier Zähler verwendet."
+            "AISpecLab wird als zu 100% statische Website auf Cloudflare Pages ohne jegliche Backend-API-Endpunkte und ohne jegliche Hardware-Datenbanken bereitgestellt. Die WebGPU-Adaptererkennung, das Compute-Shader-Benchmarking, der WebGL2-Fallback und das Tiefenscan-Textparsing werden ausschließlich im clientseitigen JavaScript-Speicher ausgeführt. Seitenaufrufe werden von einem externen Dienst (abacus.jasoncameron.dev) gezählt. Wir senden ihm niemals Ihre Hardware-Spezifikationen oder Ergebnisse, aber wie bei jeder Webanfrage kann er Ihre IP-Adresse sehen. Um eine Sprache vorzuschlagen, liest die Website den zweibuchstabigen Ländercode, den Cloudflare zurückgibt.",
+            "Optionale Design-Einstellungen (hell/dunkel) sowie das Ausblenden des Sprachbanners werden ausschließlich im localStorage/sessionStorage Ihres Browsers gespeichert und niemals an irgendeinen Server übertragen."
           ]
         },
         {
-          "heading": "Werbung & DSGVO",
+          "heading": "Anti-ClickFix-Garantie",
           "paragraphs": [
-            "Zur kostenlosen Finanzierung können Google-AdSense-Anzeigen gemäß regionaler Einwilligungsregeln eingebunden sein."
+            "Unsere optionalen Tiefenscan-Befehle für Windows PowerShell und macOS Terminal sind kurze, für Menschen lesbare, zu 100% schreibgeschützte Abfragen, die Text in Ihre lokale Zwischenablage kopieren. Sie enthalten keinerlei Netzwerkaufrufe, keinerlei Dateidownloads und keinerlei verschleierten Code."
+          ]
+        },
+        {
+          "heading": "Werbung & Links zu Drittanbietern",
+          "paragraphs": [
+            "Um AISpecLab zu 100% kostenlos zu halten, reservieren wir Werbeflächen mit fester Höhe (Google AdSense), die vorbehaltlich Ihrer regionalen Einwilligungseinstellungen standardmäßige Werbe-Cookies setzen können. Externe offizielle Download-Links führen direkt zu Websites von Drittanbietern, für die deren eigene Datenschutzrichtlinien gelten."
           ]
         }
       ]
@@ -330,7 +355,8 @@
         {
           "heading": "Markenrechte & Lizenzen",
           "paragraphs": [
-            "Alle Marken gehören den jeweiligen Rechteinhabern. Prüfen Sie vor kommerzieller Nutzung stets die Modelllizenz."
+            "Alle Marken gehören den jeweiligen Rechteinhabern. Prüfen Sie vor kommerzieller Nutzung stets die Modelllizenz.",
+            "Obwohl wir jede offizielle Download-URL regelmäßig auf gefälschte Werbeklone hin überprüfen, bleiben die Nutzer selbst dafür verantwortlich, URLs zu überprüfen und die Lizenzbedingungen jedes KI-Modells einzuhalten, bevor sie Downloads durchführen oder Ergebnisse kommerziell nutzen."
           ]
         }
       ]
@@ -342,7 +368,8 @@
         {
           "heading": "Kontaktweg",
           "paragraphs": [
-            "Als datensparsame statische Website nehmen wir Meldungen transparent über unseren öffentlichen GitHub-Issue-Tracker entgegen."
+            "Als datensparsame statische Website nehmen wir Meldungen transparent über unseren öffentlichen GitHub-Issue-Tracker entgegen.",
+            "Bitte geben Sie den genauen Geräte- oder Modellnamen, die fehlerhafte oder verdächtige URL sowie Ihre Betriebssystem-/Browserversion an, damit wir unseren Katalog schnell überprüfen und korrigieren können."
           ]
         }
       ],

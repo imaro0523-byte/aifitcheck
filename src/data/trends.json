@@ -243,14 +243,16 @@
           "단가(RPM)가 높은 주제(IT 장비 비교·생산성 도구·개발·금융 유틸리티)가 일반 유머·썰 쇼츠보다 수익성이 훨씬 높습니다."
         ],
         "ja": [
-          "量産型AIスライド動画は避ける：YouTubeは反復的・無個性な自動生成コンテンツの収益化を厳しく制限しています。",
-          "まず役立つWebツール・計算機・実測レビューなどの本体を作り、AIショートは人間チェック済みの集客導線として使います。",
-          "Cloudflare PagesやGitHub Actions、ローカルAIで固定費ほぼ0円から検証を始めましょう。"
+          "100%自動複製されたAIスライドショーチャンネルは避けてください。YouTubeは反復的でテンプレートだけの「真正性のないコンテンツ（inauthentic content）」を明確に収益化対象外としています。",
+          "まずは実用的な資産（ニッチな計算ツール、ツールサイト、ミニゲーム、検証済みレビューのニュースレターなど）を構築し、AI Shortsは人間によるファクトチェックを行ったうえで、認知獲得の導線としてのみ活用します。",
+          "自然流入で需要が実証されるまでは、無料枠（Cloudflare Pages、GitHub Actions、ローカルのOllama/LM Studio）を活用して固定費をほぼ$0に抑えます。",
+          "RPMを正直に計測してください。金融、開発者ツール、ハードウェア比較は、一般的なエンタメ動画と比べてAdSenseのRPMが3x–8x高くなります。"
         ],
         "es": [
-          "Evita granjas de Shorts 100% clonados: YouTube desmonetiza contenido repetitivo y sin aporte humano.",
-          "Crea primero un activo real (calculadora, herramienta web, minijuego o newsletter verificada) y usa Shorts IA supervisados para atraer tráfico.",
-          "Mantén costes fijos cerca de $0 con Cloudflare Pages, GitHub Actions e IA local hasta validar demanda."
+          "Evita los canales de presentaciones de diapositivas clonadas de forma 100% automática con IA. YouTube retira explícitamente la monetización del 'contenido no auténtico' repetitivo y basado exclusivamente en plantillas.",
+          "Primero crea un recurso real (una calculadora especializada, un sitio de herramientas, un minijuego o un boletín de reseñas verificadas) y usa los Shorts generados con IA exclusivamente para atraer a nuevos usuarios, con verificación humana de los datos.",
+          "Mantén los gastos fijos cerca de $0 con planes gratuitos (Cloudflare Pages, GitHub Actions, Ollama/LM Studio en local) hasta que el tráfico orgánico demuestre que hay demanda.",
+          "Mide el RPM con honestidad. Las comparativas de finanzas, herramientas de desarrollo y hardware obtienen un RPM de AdSense 3x–8x superior al de los clips de entretenimiento genérico."
         ]
       },
       "realityCheck": {
@@ -437,14 +439,16 @@
           "4단계(구글 생태계): Google Cloud Skills Boost·Gemini API 공식 가이드로 멀티모달 자동화를 실습합니다."
         ],
         "ja": [
-          "Anthropic公式プロンプト演習（GitHub）で実践的な指示術を習得します。",
-          "DeepLearning.AIの1時間ショートコースでAIエージェントやMCPを無料で体験します。",
-          "Hugging Face LearnでローカルLLM・エージェントの無料認定コースを学びます。"
+          "まずはGitHubで公開されているAnthropicのInteractive Prompt Engineering Tutorial（解答例付きの実践演習）から始めます。",
+          "Anthropic、OpenAI、Googleと共同制作されたDeepLearning.AIの1時間Short Coursesで、Vibe Coding、AIエージェント、MCPを学びます。",
+          "Hugging Face Learnの、公式修了証付き無料LLM・エージェント・ローカルオープンウェイト講座をチェックしてください。",
+          "Google Cloud Skills BoostとGemini API Docsを使って、無料のマルチモーダル＆ワークフロー演習に取り組みます。"
         ],
         "es": [
-          "Empieza con el tutorial interactivo oficial de Prompt Engineering de Anthropic en GitHub.",
-          "Haz los cursos cortos de 1 hora de DeepLearning.AI sobre Vibe Coding, Agentes IA y MCP.",
-          "Completa Hugging Face Learn para dominar LLMs locales y obtener certificados gratuitos."
+          "Empieza con Interactive Prompt Engineering Tutorial de Anthropic en GitHub (ejercicios prácticos con respuestas reales).",
+          "Haz los cursos cortos de 1 hora de DeepLearning.AI sobre Vibe Coding, agentes de IA y MCP (creados en colaboración con Anthropic, OpenAI y Google).",
+          "Explora Hugging Face Learn para encontrar cursos gratuitos sobre LLM, agentes y modelos locales de pesos abiertos con certificados oficiales.",
+          "Usa Google Cloud Skills Boost y Gemini API Docs para acceder a laboratorios gratuitos sobre multimodalidad y flujos de trabajo."
         ]
       },
       "realityCheck": {
@@ -713,7 +717,9 @@
           "growthLabel": "-12%",
           "takeaway": {
             "en": "Still #1 household AI, though search share diversified from ~75% toward ~55% as competitors caught up.",
-            "ko": "여전히 대중 인지도 1위이지만, 경쟁 모델 성장으로 독점 점유율은 70%대에서 50%대로 분산되는 추세."
+            "ko": "여전히 대중 인지도 1위이지만, 경쟁 모델 성장으로 독점 점유율은 70%대에서 50%대로 분산되는 추세.",
+            "ja": "依然として家庭向けAIの#1ですが、競合の追い上げにより検索シェアは~75%から~55%へと分散しました。",
+            "es": "Sigue siendo la IA #1 en los hogares, aunque su cuota de búsquedas pasó de ~75% a cerca de ~55% a medida que sus competidores se pusieron al día y las búsquedas se diversificaron."
           }
         },
         {
@@ -742,7 +748,9 @@
           "growthLabel": "+46%",
           "takeaway": {
             "en": "Fastest mainstream surge powered by Gemini 4, deep OS/mobile integration, and Gemini Notebook.",
-            "ko": "제미나이 4·모바일/OS 기본 통합·Gemini Notebook 인기에 힘입어 2026년 가장 가파른 대중 성장."
+            "ko": "제미나이 4·모바일/OS 기본 통합·Gemini Notebook 인기에 힘입어 2026년 가장 가파른 대중 성장.",
+            "ja": "Gemini 4、OS・モバイルとの深い統合、Gemini Notebookを原動力に、一般層で最も急速に伸びています。",
+            "es": "El crecimiento más rápido entre el público general, impulsado por Gemini 4, la profunda integración con sistemas operativos y dispositivos móviles, y Gemini Notebook."
           }
         },
         {
@@ -771,7 +779,9 @@
           "growthLabel": "+88%",
           "takeaway": {
             "en": "Surging among developers and knowledge workers for Claude Code, agents, and Vibe Coding.",
-            "ko": "클로드 코드·바이브 코딩·실무 글쓰기 호평으로 개발자와 직장인 검색량이 두 배 가까이 급증."
+            "ko": "클로드 코드·바이브 코딩·실무 글쓰기 호평으로 개발자와 직장인 검색량이 두 배 가까이 급증.",
+            "ja": "Claude Code、エージェント、Vibe Codingを目的に、開発者やナレッジワーカーの間で急増しています。",
+            "es": "Crece con fuerza entre desarrolladores y profesionales del conocimiento gracias a Claude Code, los agentes y el Vibe Coding."
           }
         },
         {
@@ -800,7 +810,9 @@
           "growthLabel": "+115%",
           "takeaway": {
             "en": "Open-weight powerhouse (Qwen 2.5 / Qwen4 MoE) leading local Mac & GPU downloads.",
-            "ko": "맥미니·RTX 로컬 AI 다운로드 1순위로 꼽히는 오픈웨이트 최강자(Qwen 2.5·Qwen4 MoE)."
+            "ko": "맥미니·RTX 로컬 AI 다운로드 1순위로 꼽히는 오픈웨이트 최강자(Qwen 2.5·Qwen4 MoE).",
+            "ja": "MacおよびGPU向けローカルダウンロードを牽引するオープンウェイトの実力派（Qwen 2.5 / Qwen4 MoE）です。",
+            "es": "Un referente en modelos de pesos abiertos (Qwen 2.5 / Qwen4 MoE) que lidera las descargas para uso local en Mac y GPU."
           }
         },
         {
@@ -829,7 +841,9 @@
           "growthLabel": "+11%",
           "takeaway": {
             "en": "Massive open-weight reasoning breakout that stayed strong among cost-conscious builders.",
-            "ko": "저비용 고성능 추론 쇼크 이후 로컬 증류(Distill) 모델과 API 가성비 수요가 꾸준히 유지."
+            "ko": "저비용 고성능 추론 쇼크 이후 로컬 증류(Distill) 모델과 API 가성비 수요가 꾸준히 유지.",
+            "ja": "コスト重視の開発者から根強い支持を集め続けている、オープンウェイト推論モデルの大ヒット作です。",
+            "es": "Un gran salto en el razonamiento con modelos de pesos abiertos que mantuvo su popularidad entre los desarrolladores que cuidan los costos."
           }
         }
       ]
@@ -890,7 +904,9 @@
           "growthLabel": "+48%",
           "takeaway": {
             "en": "De facto CLI standard for local AI servers and coding-agent backends.",
-            "ko": "로컬 AI 서버와 코딩 에이전트 연동의 사실상 표준으로 꾸준한 우상향."
+            "ko": "로컬 AI 서버와 코딩 에이전트 연동의 사실상 표준으로 꾸준한 우상향.",
+            "ja": "ローカルAIサーバーおよびコーディングエージェントのバックエンドにおける事実上のCLI標準です。",
+            "es": "El estándar de facto de línea de comandos para servidores de IA local y backends de agentes de programación."
           }
         },
         {
@@ -919,7 +935,9 @@
           "growthLabel": "+96%",
           "takeaway": {
             "en": "Exploding demand as the silent, low-wattage 24/7 Local AI starter desktop.",
-            "ko": "무소음·저전력 24시간 로컬 AI 입문 머신으로 2026년 검색량이 약 2배 급등."
+            "ko": "무소음·저전력 24시간 로컬 AI 입문 머신으로 2026년 검색량이 약 2배 급등.",
+            "ja": "静音・低消費電力で24/7稼働できるローカルAI入門デスクトップとして需要が急増しています。",
+            "es": "La demanda se dispara como equipo de escritorio silencioso y de bajo consumo para iniciarse en la IA local 24/7."
           }
         },
         {
@@ -948,7 +966,9 @@
           "growthLabel": "+62%",
           "takeaway": {
             "en": "Top beginner GUI app with MLX support for Mac and GGUF one-click downloads.",
-            "ko": "초보자 GUI 앱 1위 — 애플 MLX 가속과 원클릭 모델 설치 지원으로 급성장."
+            "ko": "초보자 GUI 앱 1위 — 애플 MLX 가속과 원클릭 모델 설치 지원으로 급성장.",
+            "ja": "Mac向けMLX対応とGGUFのワンクリックダウンロードを備えた、初心者向けGUIアプリの定番です。",
+            "es": "La aplicación con interfaz gráfica preferida de los principiantes, con soporte para MLX en Mac y descargas de GGUF con un clic."
           }
         },
         {
@@ -977,7 +997,9 @@
           "growthLabel": "+142%",
           "takeaway": {
             "en": "Spiked sharply around 64GB/128GB retail launches and CUDA vs Mac Studio comparisons.",
-            "ko": "64GB·128GB 출시와 맥 스튜디오 비교 논쟁으로 2026년 하반기 검색량 폭증."
+            "ko": "64GB·128GB 출시와 맥 스튜디오 비교 논쟁으로 2026년 하반기 검색량 폭증.",
+            "ja": "64GB/128GBモデルの市販開始や、CUDAとMac Studioの比較をめぐって急上昇しました。",
+            "es": "El interés se disparó coincidiendo con la llegada a las tiendas de las versiones de 64GB/128GB y las comparativas entre CUDA y Mac Studio."
           }
         },
         {
@@ -1006,7 +1028,9 @@
           "growthLabel": "-8%",
           "takeaway": {
             "en": "High sustained interest for 32GB CUDA speed, FLUX images, and local video generation.",
-            "ko": "출시 초기 폭발 이후 32GB VRAM 이미지·영상 생성 끝판왕으로 고정 수요 유지."
+            "ko": "출시 초기 폭발 이후 32GB VRAM 이미지·영상 생성 끝판왕으로 고정 수요 유지.",
+            "ja": "32GB CUDAの高速処理、FLUXによる画像生成、ローカル動画生成への関心が高く維持されています。",
+            "es": "Interés elevado y sostenido por la velocidad de CUDA con 32GB, las imágenes de FLUX y la generación local de video."
           }
         }
       ]
@@ -1067,7 +1091,9 @@
           "growthLabel": "+210%",
           "takeaway": {
             "en": "Biggest breakout keyword of 2026 — non-coders building real web apps & mini-games via natural language.",
-            "ko": "2026년 최고 급상승 키워드 — 비전공자도 말로 웹앱·게임을 만드는 문화로 확산."
+            "ko": "2026년 최고 급상승 키워드 — 비전공자도 말로 웹앱·게임을 만드는 문화로 확산.",
+            "ja": "2026年最大のブレイクキーワードです。非エンジニアが自然言語だけで実用的なWebアプリやミニゲームを構築しています。",
+            "es": "El término de búsqueda que más despuntó en 2026. Personas sin conocimientos de programación crean aplicaciones web reales y minijuegos mediante lenguaje natural."
           }
         },
         {
@@ -1096,7 +1122,9 @@
           "growthLabel": "+158%",
           "takeaway": {
             "en": "Moving from chat Q&A to autonomous multi-tool workflows connected via Model Context Protocol.",
-            "ko": "단순 질문을 넘어 AI가 직접 툴·브라우저·코드를 다루는 에이전트 자동화 급증."
+            "ko": "단순 질문을 넘어 AI가 직접 툴·브라우저·코드를 다루는 에이전트 자동화 급증.",
+            "ja": "チャットでのQ&Aから、Model Context Protocolで連携する自律的なマルチツールワークフローへと移行しています。",
+            "es": "Se está pasando de las preguntas y respuestas en el chat a flujos de trabajo autónomos con varias herramientas conectadas mediante Model Context Protocol."
           }
         },
         {
@@ -1125,7 +1153,9 @@
           "growthLabel": "+49%",
           "takeaway": {
             "en": "High search volume driven by YouTube automation videos — making zero-hype reality checks crucial.",
-            "ko": "유튜브 부업 영상 증가로 검색량 꾸준 — 과장 유료 강의를 거르는 현실 가이드 수요 급증."
+            "ko": "유튜브 부업 영상 증가로 검색량 꾸준 — 과장 유료 강의를 거르는 현실 가이드 수요 급증.",
+            "ja": "YouTube自動化動画の影響で検索ボリュームが高まっており、誇張抜きの現実的な検証が不可欠になっています。",
+            "es": "El alto volumen de búsquedas, impulsado por los videos sobre automatización en YouTube, hace crucial contrastar las promesas con la realidad sin exageraciones."
           }
         },
         {
@@ -1154,7 +1184,9 @@
           "growthLabel": "+78%",
           "takeaway": {
             "en": "Favorite $0 study & PDF verification companion for students, researchers, and creators.",
-            "ko": "학생·직장인·크리에이터의 0원 PDF 요약·학습·환각 차단 필수 도구로 자리매김."
+            "ko": "학생·직장인·크리에이터의 0원 PDF 요약·학습·환각 차단 필수 도구로 자리매김.",
+            "ja": "学生・研究者・クリエイターに支持される、$0で使える学習・PDF検証の定番パートナーです。",
+            "es": "La herramienta de $0 favorita de estudiantes, investigadores y creadores para estudiar y verificar archivos PDF."
           }
         },
         {
@@ -1183,7 +1215,9 @@
           "growthLabel": "+108%",
           "takeaway": {
             "en": "Rapid growth in 1-person HTML5, Three.js, and Godot 4 indie prototypes shipped with AI.",
-            "ko": "HTML5·Three.js·Godot 4 기반 1인 웹/인디 게임 제작 튜토리얼 검색량 2배 이상 증가."
+            "ko": "HTML5·Three.js·Godot 4 기반 1인 웹/인디 게임 제작 튜토리얼 검색량 2배 이상 증가.",
+            "ja": "AIを活用して1人で世に出すHTML5、Three.js、Godot 4製インディープロトタイプが急速に増えています。",
+            "es": "Crece rápidamente el número de prototipos independientes en HTML5, Three.js y Godot 4 que desarrolla y publica 1 sola persona con ayuda de la IA."
           }
         }
       ]

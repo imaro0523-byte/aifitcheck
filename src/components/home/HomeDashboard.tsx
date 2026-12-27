@@ -1,5 +1,6 @@
 'use client';
 
+import { pickLang } from '@/lib/pick-lang';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -550,7 +551,6 @@ export function HomeDashboard({
             : usable >= req.minUsableGB
               ? 'min'
               : 'cloud';
-        const isKo = locale === 'ko';
         return (
           <section className="rounded-2xl border-2 border-violet-400/80 bg-gradient-to-br from-violet-50 via-white to-blue-50/70 p-5 shadow-sm dark:border-violet-700/80 dark:from-violet-950/40 dark:via-slate-900 dark:to-slate-900">
             <div className="flex items-start justify-between gap-3">
@@ -560,9 +560,12 @@ export function HomeDashboard({
                 </span>
                 <div>
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                    {isKo
-                      ? '선택한 AI 작업 기준 · 내 PC 적합도 판정'
-                      : 'Target Workflow Hardware Fit Check'}
+                    {pickLang(locale, {
+                      ko: '선택한 AI 작업 기준 · 내 PC 적합도 판정',
+                      en: 'Target Workflow Hardware Fit Check',
+                      ja: '選択した作業にハードウェアが適しているか確認',
+                      es: 'Comprueba si tu equipo es adecuado para la tarea elegida',
+                    })}
                   </p>
                   <h2 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white">
                     {pickText(activeGoalPlaybook.title, locale)}
@@ -586,18 +589,33 @@ export function HomeDashboard({
             <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {isKo ? '작업 권장 안전 메모리' : 'Recommended Safe Memory'}
+                  {pickLang(locale, {
+                    ko: '작업 권장 안전 메모리',
+                    en: 'Recommended Safe Memory',
+                    ja: '余裕を見込んだ推奨メモリ容量',
+                    es: 'Memoria recomendada con margen de seguridad',
+                  })}
                 </p>
                 <p className="mt-0.5 text-sm font-black text-slate-900 dark:text-white">
                   {req.recommendedUsableGB} GB+{' '}
                   <span className="text-[11px] font-semibold text-slate-400">
-                    ({isKo ? '최소' : 'min'} {req.minUsableGB} GB)
+                    ({pickLang(locale, {
+                      ko: '최소',
+                      en: 'min',
+                      ja: '最低',
+                      es: 'mín.',
+                    })} {req.minUsableGB} GB)
                   </span>
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {isKo ? '현재 선택/측정된 내 기기' : 'Your Scanned / Selected Device'}
+                  {pickLang(locale, {
+                    ko: '현재 선택/측정된 내 기기',
+                    en: 'Your Scanned / Selected Device',
+                    ja: 'スキャンまたは選択したデバイス',
+                    es: 'Tu dispositivo analizado o seleccionado',
+                  })}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-black text-blue-600 dark:text-blue-400">
                   {usable} GB · {profile.matchedDevice?.shortName ?? profile.gpuName}
@@ -613,20 +631,34 @@ export function HomeDashboard({
                 }`}
               >
                 <p className="text-[11px] font-bold">
-                  {isKo ? '즉시 적합도 판정' : 'Instant Fit Verdict'}
+                  {pickLang(locale, {
+                    ko: '즉시 적합도 판정',
+                    en: 'Instant Fit Verdict',
+                    ja: '適合性の即時判定',
+                    es: 'Resultado inmediato de compatibilidad',
+                  })}
                 </p>
                 <p className="mt-0.5 text-xs font-extrabold">
                   {fitLevel === 'optimal'
-                    ? isKo
-                      ? '권장 사양 충족 · 로컬 AI 쾌적 실행!'
-                      : 'Meets Recommended Spec — Smooth Local Run!'
+                    ? pickLang(locale, {
+                      ko: '권장 사양 충족 · 로컬 AI 쾌적 실행!',
+                      en: 'Meets Recommended Spec — Smooth Local Run!',
+                      ja: '推奨要件を満たしています。ローカルで快適に動きます！',
+                      es: 'Cumples los requisitos recomendados. ¡Funciona con fluidez en local!',
+                    })
                     : fitLevel === 'min'
-                      ? isKo
-                        ? '최소 사양 충족 · 경량 모델/클라우드 병행 권장'
-                        : 'Meets Minimum — Use Lighter Models or Hybrid'
-                      : isKo
-                        ? '로컬 단독 부족 · 무료 클라우드 조합/장비 비교 추천'
-                        : 'Under Local Spec — Pair Free Cloud or Check Gear'}
+                      ? pickLang(locale, {
+                        ko: '최소 사양 충족 · 경량 모델/클라우드 병행 권장',
+                        en: 'Meets Minimum — Use Lighter Models or Hybrid',
+                        ja: '最低要件を満たしています。軽量モデルかクラウドとの併用をおすすめします。',
+                        es: 'Cumples los requisitos mínimos. Usa modelos más ligeros o combina el uso local con la nube.',
+                      })
+                      : pickLang(locale, {
+                        ko: '로컬 단독 부족 · 무료 클라우드 조합/장비 비교 추천',
+                        en: 'Under Local Spec — Pair Free Cloud or Check Gear',
+                        ja: 'ローカル実行の要件を満たしていません。無料のクラウドを併用するか、機器を確認してください。',
+                        es: 'No cumples los requisitos locales. Combina tu equipo con la nube gratuita o revisa el hardware.',
+                      })}
                 </p>
               </div>
             </div>
@@ -638,9 +670,12 @@ export function HomeDashboard({
                   className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700"
                 >
                   <span>
-                    {isKo
-                      ? `권장 장비 사양 보기 (${req.recommendedDeviceLabel})`
-                      : `View Recommended Gear (${req.recommendedDeviceLabel})`}
+                    {pickLang(locale, {
+                      ko: `권장 장비 사양 보기 (${req.recommendedDeviceLabel})`,
+                      en: `View Recommended Gear (${req.recommendedDeviceLabel})`,
+                      ja: `推奨機器を見る（${req.recommendedDeviceLabel}）`,
+                      es: `Ver equipo recomendado (${req.recommendedDeviceLabel})`,
+                    })}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -649,13 +684,23 @@ export function HomeDashboard({
                 href={`/${locale}/roi/`}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
-                <span>{isKo ? '장비 vs 구독 비교하기' : 'Compare PC vs Cloud'}</span>
+                <span>{pickLang(locale, {
+                  ko: '장비 vs 구독 비교하기',
+                  en: 'Compare PC vs Cloud',
+                  ja: 'PCとクラウドを比較',
+                  es: 'Compara tu PC con la nube',
+                })}</span>
               </Link>
               <Link
                 href={`/${locale}/trends/`}
                 className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
               >
-                <span>{isKo ? '← AI 트렌드 플레이북으로' : '← Back to AI Trends'}</span>
+                <span>{pickLang(locale, {
+                  ko: '← AI 트렌드 플레이북으로',
+                  en: '← Back to AI Trends',
+                  ja: '← AIトレンドに戻る',
+                  es: '← Volver a las tendencias de IA',
+                })}</span>
               </Link>
             </div>
           </section>

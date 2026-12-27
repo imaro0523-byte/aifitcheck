@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnóstico Híbrido: IA Local + Cloud AI",
     "lowSpecTitle": "Ahorra Tiempo y Dinero: Notas Offline + Combo Cloud AI 100% Gratis",
-    "lowSpecBody": "No necesitas comprar una PC costosa hoy. Usa modelos mini (1B–3B) solo para notas rápidas sin internet y aprovecha inteligencia tope de gama gratis con nuestro Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
+    "lowSpecBody": "No necesitas comprar una PC costosa hoy. Usa modelos mini (1B–3B) solo para notas rápidas sin internet y aprovecha inteligencia tope de gama gratis con nuestro Combo Cloud AI (Gemini + Gemini Notebook + ChatGPT + Claude).",
     "lowSpecCta": "Ver Combo Cloud AI 100% Gratis →",
     "midSpecTitle": "Equilibrio Híbrido Ideal — IA Local 7B–14B + Respaldo Cloud Gratis",
     "midSpecBody": "Tu equipo ejecuta fluidamente modelos 7B–14B para documentos privados, chat diario y programación sin subir datos, combinándolo con Cloud AI gratuita para búsquedas en tiempo real.",
@@ -247,11 +247,11 @@
       },
       {
         "q": "¿Puedo usar IA sin internet en un celular Android económico o iPhone?",
-        "a": "Sí: con 8GB de RAM puedes ejecutar Qwen 2.5 1.5B en PocketPal AI (100% gratis y open source) incluso en modo avión. Recuerda cerrar otras apps antes de abrir el modelo."
+        "a": "Sí: con 8GB de RAM puedes ejecutar Qwen 3.5 4B en PocketPal AI (100% gratis y open source) incluso en modo avión. Recuerda cerrar otras apps antes de abrir el modelo."
       },
       {
         "q": "¿Qué hago si mi equipo obtiene menos de 40 puntos?",
-        "a": "Visita nuestra Guía Cloud AI: ahí reunimos la Fórmula Dorada 100% Gratis (ChatGPT Free + Gemini Notebook + Perplexity + Claude) y los pasos de 10 segundos para proteger tu privacidad."
+        "a": "Visita nuestra Guía Cloud AI: ahí reunimos la Fórmula Dorada 100% Gratis (Gemini + Gemini Notebook + ChatGPT + Claude) y los pasos de 10 segundos para proteger tu privacidad."
       }
     ]
   },
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "Fuentes y Benchmarks de Referencia",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Pesos oficiales, conteo de parámetros, tamaños cuantizados y licencias abiertas", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Rankings humanos Elo para estimar equivalencias de inteligencia Cloud AI", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Evaluaciones objetivas sin contaminación en razonamiento, código y matemáticas", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Referencia de contextos y precios de modelos en la nube", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Pesos oficiales, conteo de parámetros, tamaños cuantizados y licencias abiertas",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Rankings humanos Elo para estimar equivalencias de inteligencia Cloud AI",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Evaluaciones objetivas sin contaminación en razonamiento, código y matemáticas",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Referencia de contextos y precios de modelos en la nube",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "Arquitectura Estática sin Telemetría",
           "paragraphs": [
-            "AISpecLab se aloja como sitio 100% estático en Cloudflare Pages sin APIs de servidor ni bases de datos de hardware. Todo el escaneo WebGPU/WebGL2 y el análisis de texto ocurren únicamente en la memoria de tu navegador.",
+            "AISpecLab se aloja como sitio 100% estático en Cloudflare Pages sin APIs de servidor ni bases de datos de hardware. Todo el escaneo WebGPU/WebGL2 y el análisis de texto ocurren únicamente en la memoria de tu navegador. Las visitas a la página se cuentan mediante un servicio externo (abacus.jasoncameron.dev). Nunca le enviamos las especificaciones de tu hardware ni tus resultados, pero, como en cualquier solicitud web, dicho servicio puede ver tu dirección IP. Para sugerir un idioma, el sitio lee el código de país de dos letras que devuelve Cloudflare.",
             "Solo guardamos en localStorage/sessionStorage tu preferencia de tema claro/oscuro y si cerraste el aviso de idioma."
           ]
         },

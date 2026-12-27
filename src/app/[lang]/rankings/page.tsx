@@ -1,3 +1,4 @@
+import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -40,6 +41,13 @@ function formatMonthLabel(isoDate: string, locale: Locale): string {
     'July', 'August', 'September', 'October', 'November', 'December',
   ];
   const mName = enMonths[month - 1] ?? 'December';
+  if (locale === 'es') {
+    const esMonths = [
+      'enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
+      'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre',
+    ];
+    return `${esMonths[month - 1] ?? 'diciembre'} de ${year}`;
+  }
   if (locale === 'ko') return `${year}년 ${month}월`;
   if (locale === 'ja' || locale === 'zh-cn' || locale === 'zh-tw') return `${year}年${month}月`;
   return `${mName} ${year}`;
@@ -114,7 +122,6 @@ export default async function RankingsPage({
   }
 
   const copy = getRankingsUiCopy(lang);
-  const isKo = lang === 'ko';
   const monthLabel = formatMonthLabel(RANKINGS.lastSynced, lang);
   const { top1, top2, top3, openAiModel, bestLocal, secondLocal, singleGpuLocal, combinedTop } =
     getDynamicLeaders();
@@ -126,8 +133,8 @@ export default async function RankingsPage({
         ? `AI 모델 순위·리더보드 (${monthLabel}) — 로컬 + 클라우드 통합`
         : copy.heroTitle;
 
-  const faqs = isKo
-    ? [
+  const faqs = pickLang(lang, {
+    ko: [
         {
           q: '지금 현존하는 전 세계 1위 AI 모델은 무엇인가요?',
           a: `${monthLabel} 기준 통합 순위 1위는 ${top1}, 2위는 ${top2}(LMArena 텍스트·웹개발 1위), 3위는 ${top3}입니다. 벤치마크가 갱신될 때마다 매주 업데이트됩니다.`,
@@ -144,8 +151,8 @@ export default async function RankingsPage({
           q: '로컬 오픈웨이트 AI가 ChatGPT나 Claude 수준에 근접했나요?',
           a: `${bestLocal}·${secondLocal} 등 최상위 오픈웨이트 모델도 종합 지능 지수에서는 아직 유료 최상위 모델과 차이가 있습니다(Artificial Analysis 43점 대 65점). 다만 문서 요약·번역·간단한 코딩처럼 범위가 정해진 작업은 로컬 모델로도 충분한 경우가 많습니다. 핵심 선택 기준은 기기 비용 vs 월 구독료와 보안입니다.`,
         },
-      ]
-    : [
+      ],
+    en: [
         {
           q: 'What is the #1 AI model right now?',
           a: `As of ${monthLabel}, ${top1} leads the combined ranking, with ${top2} second (#1 on LMArena Text & WebDev) and ${top3} third. Rankings sync weekly as benchmark data updates.`,
@@ -162,7 +169,44 @@ export default async function RankingsPage({
           q: 'Are local AI models as good as ChatGPT or Claude?',
           a: `Flagship open-weight models (${bestLocal}, ${secondLocal}) still trail the best cloud models on overall intelligence (43 vs 65 on Artificial Analysis), but are often good enough for focused jobs such as summaries, translation and simple coding, with full privacy. Compare total hardware + electricity cost against monthly subscriptions in our PC vs Cloud calculator.`,
         },
-      ];
+      ],
+    ja: [
+        {
+          q: '現在1位のAIモデルは何ですか？',
+          a: `${monthLabel}時点の総合首位は${top1}で、2位は${top2}（LMArena TextとWebDevで1位）、3位は${top3}です。ベンチマークの更新に合わせて毎週順位を更新しています。`,
+        },
+        {
+          q: 'AIモデルの中でChatGPTは何位ですか？',
+          a: `${monthLabel}時点で、ChatGPTの最上位プランを支える${openAiModel}は総合2位（Artificial Analysis v5.1で61点、Claude Opus 5.6は65点）、LMArena TextとWebDevで1位です。`,
+        },
+        {
+          q: '自宅で使える最適なローカルLLMは何ですか？',
+          a: '余裕を見込んだ使用可能なVRAMによります。8GBのGPUではQwen 3.5 9Bが快適に動き、12GBならGemma 4 12Bも使えます。16GB/24GBのMacではGemma 4 26B-A4BとDeepSeek-R1 14Bが特に快適で、24GB–32GBのGPUではQwen 4 35B-A3BやQwen 3.8 27Bも動きます。',
+        },
+        {
+          q: 'ローカルAIモデルの性能はChatGPTやClaudeと同等ですか？',
+          a: `重みを公開している最上位モデル（${bestLocal}、${secondLocal}）の総合知能は、最高水準のクラウドモデルにまだ及びません（Artificial Analysisで43対65）。ただし、要約、翻訳、簡単なコーディングなど用途を絞れば十分な場合が多く、プライバシーも完全に守れます。PCとクラウドの比較計算ツールで機器代と電気代の合計を月額料金と比較してください。`,
+        },
+      ],
+    es: [
+        {
+          q: '¿Qué modelo de IA ocupa el puesto 1 actualmente?',
+          a: `En ${monthLabel}, ${top1} lidera la clasificación general, seguido de ${top2} en el puesto 2 (n.º 1 en LMArena Text y WebDev) y ${top3} en el puesto 3. La clasificación se actualiza cada semana con los datos de las pruebas.`,
+        },
+        {
+          q: '¿Qué puesto ocupa ChatGPT entre los modelos de IA?',
+          a: `En ${monthLabel}, ${openAiModel}, el modelo del nivel superior de ChatGPT, ocupa el puesto 2 general (61 en Artificial Analysis v5.1 frente a 65 de Claude Opus 5.6) y el puesto 1 en LMArena Text y WebDev.`,
+        },
+        {
+          q: '¿Cuál es el mejor LLM local que puedes ejecutar en casa?',
+          a: 'Depende de tu VRAM disponible con margen de seguridad. Con una tarjeta de 8GB puedes usar Qwen 3.5 9B con fluidez y con 12GB puedes ejecutar Gemma 4 12B. En Mac de 16GB/24GB destacan Gemma 4 26B-A4B y DeepSeek-R1 14B. Las GPU de 24GB–32GB permiten usar Qwen 4 35B-A3B y Qwen 3.8 27B.',
+        },
+        {
+          q: '¿Son los modelos de IA locales tan buenos como ChatGPT o Claude?',
+          a: `Los mejores modelos de pesos abiertos (${bestLocal}, ${secondLocal}) aún quedan por detrás de los mejores modelos en la nube en inteligencia general (43 frente a 65 en Artificial Analysis). Suelen bastar para tareas concretas como resumir, traducir y programar cosas sencillas con total privacidad. Usa la calculadora de PC vs nube para comparar el costo total del equipo y la electricidad con las suscripciones mensuales.`,
+        },
+      ],
+  });
 
   const vramPicks = [
     {
@@ -171,7 +215,12 @@ export default async function RankingsPage({
       slug: 'qwen-3-5-9b',
       modelName: 'Qwen 3.5 9B',
       alt: 'Gemma 4 E2B / Llama 3.1 8B',
-      bestFor: isKo ? '일상 대화·번역·요약 (8GB 표준)' : 'Everyday chat, summaries & fast coding',
+      bestFor: pickLang(lang, {
+        ko: '일상 대화·번역·요약 (8GB 표준)',
+        en: 'Everyday chat, summaries & fast coding',
+        ja: '日常のチャット、要約、素早いコーディング',
+        es: 'Chat cotidiano, resúmenes y programación rápida',
+      }),
     },
     {
       vram: '12 GB VRAM (RTX 3060 / 4070) · 16GB Mac',
@@ -179,7 +228,12 @@ export default async function RankingsPage({
       slug: 'gemma-4-12b',
       modelName: 'Gemma 4 12B (Multimodal)',
       alt: 'DeepSeek-R1 Distill 14B',
-      bestFor: isKo ? '이미지·음성 통합 멀티모달 · 256K 문맥' : 'Text + vision + audio multimodal & 256K context',
+      bestFor: pickLang(lang, {
+        ko: '이미지·음성 통합 멀티모달 · 256K 문맥',
+        en: 'Text + vision + audio multimodal & 256K context',
+        ja: 'テキスト・画像・音声に対応するマルチモーダル処理と256Kのコンテキスト',
+        es: 'Procesamiento multimodal de texto, imágenes y audio con contexto de 256K',
+      }),
     },
     {
       vram: '16 GB VRAM (RTX 5080 / 4080) · 24GB Mac',
@@ -187,7 +241,12 @@ export default async function RankingsPage({
       slug: 'gemma-4-26b-a4b',
       modelName: 'Gemma 4 26B-A4B (MoE 3.8B Active)',
       alt: 'DeepSeek-R1 Distill Qwen 14B',
-      bestFor: isKo ? '초고속 MoE 대화·추론·코딩 스위트스팟' : 'Blazing MoE speed with 26B depth & thinking',
+      bestFor: pickLang(lang, {
+        ko: '초고속 MoE 대화·추론·코딩 스위트스팟',
+        en: 'Blazing MoE speed with 26B depth & thinking',
+        ja: 'MoEの圧倒的な速さと26Bの深い思考力',
+        es: 'Gran velocidad de MoE con la profundidad y el razonamiento de 26B',
+      }),
     },
     {
       vram: '24–32 GB VRAM (RTX 4090 / 5090) · 32–64GB Mac',
@@ -195,7 +254,12 @@ export default async function RankingsPage({
       slug: 'qwen-4-35b-a3b',
       modelName: 'Qwen 4 35B-A3B / Qwen 3.8 27B',
       alt: 'Qwen 3 Coder 30B-A3B · EXAONE 4.5 33B',
-      bestFor: isKo ? '단일 워크스테이션 최강 로컬 LLM·코딩 에이전트' : 'Best single-GPU reasoning, 1M context & coding agents',
+      bestFor: pickLang(lang, {
+        ko: '단일 워크스테이션 최강 로컬 LLM·코딩 에이전트',
+        en: 'Best single-GPU reasoning, 1M context & coding agents',
+        ja: '単一GPUで最高の推論性能、1Mのコンテキスト、コーディングエージェント',
+        es: 'El mejor razonamiento con una sola GPU, contexto de 1M y agentes de programación',
+      }),
     },
   ];
 
@@ -204,37 +268,67 @@ export default async function RankingsPage({
       slug: 'rtx-5090-32gb',
       name: 'NVIDIA RTX 5090 (32GB)',
       spec: '31 GB safe · 1,792 GB/s',
-      tier: isKo ? '소비자 GPU 속도·용량 1위 (32B+ 쾌적)' : '#1 Consumer GPU (32B–35B MoE blazing fast)',
+      tier: pickLang(lang, {
+        ko: '소비자 GPU 속도·용량 1위 (32B+ 쾌적)',
+        en: '#1 Consumer GPU (32B–35B MoE blazing fast)',
+        ja: '一般向けGPU第1位（32B–35BのMoEが非常に高速）',
+        es: 'GPU de consumo n.º 1 (MoE de 32B–35B a gran velocidad)',
+      }),
     },
     {
       slug: 'rtx-5080-16gb',
       name: 'NVIDIA RTX 5080 (16GB)',
       spec: '15 GB safe · 960 GB/s',
-      tier: isKo ? '14B~26B MoE 초고속 가성비 게이밍+AI' : 'Fast 14B–26B MoE sweet spot at half 5090 price',
+      tier: pickLang(lang, {
+        ko: '14B~26B MoE 초고속 가성비 게이밍+AI',
+        en: 'Fast 14B–26B MoE sweet spot at half 5090 price',
+        ja: '5090の半額で14B–26BのMoEを高速に実行できる好バランス',
+        es: 'Excelente equilibrio para MoE de 14B–26B a gran velocidad por la mitad del precio de la 5090',
+      }),
     },
     {
       slug: 'mac-studio-m5-max-128gb',
       name: 'Mac Studio M5 Max (128GB)',
       spec: '89.6 GB safe · 614 GB/s',
-      tier: isKo ? '단일 사용자 70B+ 조용한 최고 속도' : 'Fastest quiet single-user 70B+ workstation',
+      tier: pickLang(lang, {
+        ko: '단일 사용자 70B+ 조용한 최고 속도',
+        en: 'Fastest quiet single-user 70B+ workstation',
+        ja: '70B+を1人で使うのに最速の静音ワークステーション',
+        es: 'La estación de trabajo silenciosa más rápida para un solo usuario con 70B+',
+      }),
     },
     {
       slug: 'nvidia-dgx-spark-128gb',
       name: 'NVIDIA DGX Spark (128GB)',
       spec: '89.6 GB safe · 273 GB/s',
-      tier: isKo ? '네이티브 CUDA · 70B 파인튜닝 · FP4 200B' : 'Native CUDA, 70B LoRA fine-tuning & FP4 up to 200B',
+      tier: pickLang(lang, {
+        ko: '네이티브 CUDA · 70B 파인튜닝 · FP4 200B',
+        en: 'Native CUDA, 70B LoRA fine-tuning & FP4 up to 200B',
+        ja: 'ネイティブCUDA、70BのLoRA微調整、FP4で最大200B',
+        es: 'CUDA nativo, ajuste fino con LoRA de 70B y hasta 200B en FP4',
+      }),
     },
     {
       slug: 'mac-mini-m4-24gb',
       name: 'Mac mini M4 (24GB)',
       spec: '16.8 GB safe · 120 GB/s',
-      tier: isKo ? '월 3~4천원 전기료 24시간 입문 홈 AI 서버' : 'Silent 24/7 14B–26B MoE starter home AI node',
+      tier: pickLang(lang, {
+        ko: '월 3~4천원 전기료 24시간 입문 홈 AI 서버',
+        en: 'Silent 24/7 14B–26B MoE starter home AI node',
+        ja: '14B–26BのMoE向け静音ホームAIノード（入門用、24/7）',
+        es: 'Nodo doméstico de IA silencioso 24/7 para iniciarte con MoE de 14B–26B',
+      }),
     },
     {
       slug: 'rtx-3060-12gb',
       name: 'NVIDIA RTX 3060 (12GB)',
       spec: '11 GB safe · 360 GB/s',
-      tier: isKo ? '가성비 중고 12GB VRAM 입문 최강' : 'Budget 12GB VRAM king for 9B–14B models',
+      tier: pickLang(lang, {
+        ko: '가성비 중고 12GB VRAM 입문 최강',
+        en: 'Budget 12GB VRAM king for 9B–14B models',
+        ja: '9B–14Bモデル向けでコスパ最高の12GB VRAM搭載機',
+        es: 'La mejor opción económica con 12GB de VRAM para modelos de 9B–14B',
+      }),
     },
   ];
 
@@ -310,22 +404,35 @@ export default async function RankingsPage({
           {heroTitle}
         </h1>
         <p className="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">
-          {isKo
-            ? `${RANKINGS.lastSynced} 기준 전 세계 AI 종합 순위는 ${top1}, ${top2}, ${top3}가 최상위 3강을 형성하고 있으며, 오픈웨이트 로컬 AI는 ${bestLocal}와 ${secondLocal}가 선두를 달리고 있습니다. LMArena · Artificial Analysis · SWE-bench Verified · Hugging Face 실측 데이터를 한 표에서 비교하고 내 PC에서 실행 가능한지 바로 확인하세요.`
-            : `As of ${RANKINGS.lastSynced}, the top AI models overall are ${top1}, ${top2}, and ${top3}, followed by leading open-weight models ${bestLocal} and ${secondLocal}. Compare local and cloud AI side by side using LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face data—and check what hardware each local model actually needs.`}
+          {pickLang(lang, {
+            ko: `${RANKINGS.lastSynced} 기준 전 세계 AI 종합 순위는 ${top1}, ${top2}, ${top3}가 최상위 3강을 형성하고 있으며, 오픈웨이트 로컬 AI는 ${bestLocal}와 ${secondLocal}가 선두를 달리고 있습니다. LMArena · Artificial Analysis · SWE-bench Verified · Hugging Face 실측 데이터를 한 표에서 비교하고 내 PC에서 실행 가능한지 바로 확인하세요.`,
+            en: `As of ${RANKINGS.lastSynced}, the top AI models overall are ${top1}, ${top2}, and ${top3}, followed by leading open-weight models ${bestLocal} and ${secondLocal}. Compare local and cloud AI side by side using LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face data—and check what hardware each local model actually needs.`,
+            ja: `${RANKINGS.lastSynced}時点のAIモデル総合上位は${top1}、${top2}、${top3}で、重みを公開しているモデルのトップを走る${bestLocal}と${secondLocal}が続きます。LMArena、Artificial Analysis、SWE-bench Verified、Hugging FaceのデータでローカルAIとクラウドAIを比較し、各ローカルモデルに実際に必要な機器を確認できます。`,
+            es: `A fecha de ${RANKINGS.lastSynced}, ${top1}, ${top2} y ${top3} lideran la clasificación general de IA. Les siguen ${bestLocal} y ${secondLocal}, los mejores modelos de pesos abiertos. Compara la IA local y en la nube con datos de LMArena, Artificial Analysis, SWE-bench Verified y Hugging Face y comprueba qué equipo necesita cada modelo local.`,
+          })}
         </p>
 
         {/* Answer-First 4-Card Executive Summary */}
         <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl bg-white/10 p-3.5 backdrop-blur-xs ring-1 ring-white/15">
             <p className="text-[11px] font-bold uppercase tracking-wider text-amber-200">
-              {isKo ? '종합 1위 (Cloud)' : 'Best Overall (Cloud)'}
+              {pickLang(lang, {
+                ko: '종합 1위 (Cloud)',
+                en: 'Best Overall (Cloud)',
+                ja: '総合トップ（クラウド）',
+                es: 'Mejor modelo general (nube)',
+              })}
             </p>
             <p className="mt-1 text-sm font-extrabold text-white">{top1}</p>
           </div>
           <div className="rounded-xl bg-white/10 p-3.5 backdrop-blur-xs ring-1 ring-white/15">
             <p className="text-[11px] font-bold uppercase tracking-wider text-sky-200">
-              {isKo ? 'ChatGPT / OpenAI 최고 모델' : 'Best ChatGPT / OpenAI'}
+              {pickLang(lang, {
+                ko: 'ChatGPT / OpenAI 최고 모델',
+                en: 'Best ChatGPT / OpenAI',
+                ja: 'ChatGPT / OpenAIのトップモデル',
+                es: 'Lo mejor de ChatGPT / OpenAI',
+              })}
             </p>
             <p className="mt-1 text-sm font-extrabold text-white">
               {openAiModel} · LMArena #1
@@ -333,7 +440,12 @@ export default async function RankingsPage({
           </div>
           <div className="rounded-xl bg-white/10 p-3.5 backdrop-blur-xs ring-1 ring-white/15">
             <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-200">
-              {isKo ? '오픈웨이트 로컬 1위' : 'Best Open-Weight Local'}
+              {pickLang(lang, {
+                ko: '오픈웨이트 로컬 1위',
+                en: 'Best Open-Weight Local',
+                ja: '重み公開のローカルモデルでトップ',
+                es: 'Mejor modelo local de pesos abiertos',
+              })}
             </p>
             <p className="mt-1 text-sm font-extrabold text-white">{bestLocal}</p>
           </div>
@@ -342,7 +454,12 @@ export default async function RankingsPage({
             className="rounded-xl bg-white/10 p-3.5 backdrop-blur-xs ring-1 ring-white/15 transition hover:bg-white/20"
           >
             <p className="text-[11px] font-bold uppercase tracking-wider text-teal-200">
-              {isKo ? '단일 24GB GPU 최강 로컬' : 'Best Single 24GB GPU Local'}
+              {pickLang(lang, {
+                ko: '단일 24GB GPU 최강 로컬',
+                en: 'Best Single 24GB GPU Local',
+                ja: '24GBのGPU単体で動く最高のローカルモデル',
+                es: 'Mejor modelo local para una sola GPU de 24GB',
+              })}
             </p>
             <p className="mt-1 text-sm font-extrabold text-white">{singleGpuLocal} →</p>
           </Link>
@@ -359,22 +476,33 @@ export default async function RankingsPage({
             <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 dark:text-white">
               <Sparkles className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>
-                {isKo
-                  ? `VRAM 용량별 최고의 로컬 LLM 추천 (${monthLabel})`
-                  : `Best Local LLM Models Ranked by VRAM (${monthLabel})`}
+                {pickLang(lang, {
+                  ko: `VRAM 용량별 최고의 로컬 LLM 추천 (${monthLabel})`,
+                  en: `Best Local LLM Models Ranked by VRAM (${monthLabel})`,
+                  ja: `VRAM容量別ローカルLLMランキング（${monthLabel}）`,
+                  es: `Los mejores LLM locales según la VRAM (${monthLabel})`,
+                })}
               </span>
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
-              {isKo
-                ? '최고의 로컬 LLM은 내 그래픽카드·맥 메모리에 따라 달라집니다. 8GB는 9B, 12GB는 12B 멀티모달, 16GB는 26B MoE, 24GB+는 35B MoE가 최적입니다 (Q4_K_M·OS 여유분 반영).'
-                : 'The best local LLM depends on your VRAM: 8GB cards run 9B models smoothly, 12GB opens 12B multimodal, 16GB unlocks 26B MoE & 14B reasoning, and 24GB reaches 35B-class MoE models (Q4_K_M with OS headroom).'}
+              {pickLang(lang, {
+                ko: '최고의 로컬 LLM은 내 그래픽카드·맥 메모리에 따라 달라집니다. 8GB는 9B, 12GB는 12B 멀티모달, 16GB는 26B MoE, 24GB+는 35B MoE가 최적입니다 (Q4_K_M·OS 여유분 반영).',
+                en: 'The best local LLM depends on your VRAM: 8GB cards run 9B models smoothly, 12GB opens 12B multimodal, 16GB unlocks 26B MoE & 14B reasoning, and 24GB reaches 35B-class MoE models (Q4_K_M with OS headroom).',
+                ja: '最適なローカルLLMはVRAM容量によって変わります。8GBでは9Bが快適に動き、12GBなら12Bのマルチモーダルモデル、16GBなら26BのMoEや14Bの推論モデル、24GBなら35BクラスのMoEが使えます（Q4_K_MでOS用の余裕を確保）。',
+                es: 'El mejor LLM local depende de tu VRAM. Con 8GB puedes ejecutar modelos de 9B con fluidez, con 12GB los multimodales de 12B, con 16GB los MoE de 26B y los de razonamiento de 14B, y con 24GB los MoE de la clase 35B (Q4_K_M con margen para el sistema operativo).',
+              })}
             </p>
           </div>
           <Link
             href={`/${lang}/`}
             className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
           >
-            <span>{isKo ? '내 PC VRAM 3초 자동 진단' : 'Check My PC VRAM Free'}</span>
+            <span>{pickLang(lang, {
+              ko: '내 PC VRAM 3초 자동 진단',
+              en: 'Check My PC VRAM Free',
+              ja: 'PCのVRAMを無料で確認',
+              es: 'Comprueba gratis la VRAM de tu PC',
+            })}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -383,11 +511,36 @@ export default async function RankingsPage({
           <table className="w-full min-w-[680px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950">
-                <th className="px-4 py-3">{isKo ? '하드웨어 / VRAM 구간' : 'Hardware / VRAM Tier'}</th>
-                <th className="px-4 py-3">{isKo ? '안전 가용' : 'Safe Mem'}</th>
-                <th className="px-4 py-3">{isKo ? '1순위 추천 로컬 LLM' : '#1 Local LLM Pick'}</th>
-                <th className="px-4 py-3">{isKo ? '주요 대안' : 'Strong Alternatives'}</th>
-                <th className="px-4 py-3">{isKo ? '최적 용도' : 'Best For'}</th>
+                <th className="px-4 py-3">{pickLang(lang, {
+                  ko: '하드웨어 / VRAM 구간',
+                  en: 'Hardware / VRAM Tier',
+                  ja: 'ハードウェア / VRAM区分',
+                  es: 'Hardware / Nivel de VRAM',
+                })}</th>
+                <th className="px-4 py-3">{pickLang(lang, {
+                  ko: '안전 가용',
+                  en: 'Safe Mem',
+                  ja: '余裕を見込んだ使用可能メモリ',
+                  es: 'Memoria con margen de seguridad',
+                })}</th>
+                <th className="px-4 py-3">{pickLang(lang, {
+                  ko: '1순위 추천 로컬 LLM',
+                  en: '#1 Local LLM Pick',
+                  ja: 'おすすめローカルLLM第1位',
+                  es: 'LLM local recomendado n.º 1',
+                })}</th>
+                <th className="px-4 py-3">{pickLang(lang, {
+                  ko: '주요 대안',
+                  en: 'Strong Alternatives',
+                  ja: 'その他の有力候補',
+                  es: 'Otras buenas opciones',
+                })}</th>
+                <th className="px-4 py-3">{pickLang(lang, {
+                  ko: '최적 용도',
+                  en: 'Best For',
+                  ja: 'おすすめの用途',
+                  es: 'Uso ideal',
+                })}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -420,25 +573,41 @@ export default async function RankingsPage({
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
             <MessageSquare className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <span>
-              {isKo ? 'ChatGPT는 지금 AI 순위에서 몇 위인가요?' : 'Where Does ChatGPT Rank Right Now?'}
+              {pickLang(lang, {
+                ko: 'ChatGPT는 지금 AI 순위에서 몇 위인가요?',
+                en: 'Where Does ChatGPT Rank Right Now?',
+                ja: 'ChatGPTは現在何位ですか？',
+                es: '¿Qué puesto ocupa ChatGPT ahora?',
+              })}
             </span>
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {isKo
-              ? `ChatGPT 최상위 티어를 구동하는 ${openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 v5.1에서 61점으로 Claude Opus 5.6(65점)·Claude Fable 5.2(62점)의 뒤를 잇고, 작업당 비용은 $8.71로 Opus 5.6($11.54)보다 약 25% 낮습니다(2026년 12월 26일 확인). 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`
-              : `${openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—scores 61 on the Artificial Analysis Intelligence Index v5.1, behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62), at about 25% lower cost per task than Opus 5.6 ($8.71 vs $11.54, checked Dec 26, 2026), and holds #1 on LMArena Text (Max) and WebDev.`}
+            {pickLang(lang, {
+              ko: `ChatGPT 최상위 티어를 구동하는 ${openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 v5.1에서 61점으로 Claude Opus 5.6(65점)·Claude Fable 5.2(62점)의 뒤를 잇고, 작업당 비용은 $8.71로 Opus 5.6($11.54)보다 약 25% 낮습니다(2026년 12월 26일 확인). 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`,
+              en: `${openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—scores 61 on the Artificial Analysis Intelligence Index v5.1, behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62), at about 25% lower cost per task than Opus 5.6 ($8.71 vs $11.54, checked Dec 26, 2026), and holds #1 on LMArena Text (Max) and WebDev.`,
+              ja: `ChatGPTの主力モデル${openAiModel}（2026年12月11日公開）は、Artificial Analysis Intelligence Index v5.1で61点を獲得し、Claude Opus 5.6（65点）とClaude Fable 5.2（62点）に続きます。タスクあたりの費用はOpus 5.6より約25%低く（$8.71対$11.54、2026年12月26日確認）、LMArena Text (Max) とWebDevで1位です。`,
+              es: `${openAiModel}, el modelo insignia de ChatGPT lanzado el 11 de diciembre de 2026, obtiene 61 puntos en Artificial Analysis Intelligence Index v5.1, por detrás de Claude Opus 5.6 (65) y Claude Fable 5.2 (62). Su costo por tarea es un 25% menor aproximadamente que el de Opus 5.6 ($8.71 frente a $11.54, verificado el 26 de diciembre de 2026). Ocupa el puesto 1 en LMArena Text (Max) y WebDev.`,
+            })}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-            {isKo
-              ? '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Opus 5.6이 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석은 Google Gemini 4(Google AI Pro 이상)가 강점입니다.'
-              : 'Pick Claude Opus 5.6 for long-horizon coding agents and nuanced writing, GPT-6.3 Astra for WebDev, science, and cost-efficient reasoning, or Gemini 4 for native 1M-token video/audio/PDF analysis.'}
+            {pickLang(lang, {
+              ko: '장기 자율 코딩 에이전트·복합 문서 작성은 Claude Opus 5.6이 앞서며, 100만 토큰 영상·음성·PDF 멀티모달 분석은 Google Gemini 4(Google AI Pro 이상)가 강점입니다.',
+              en: 'Pick Claude Opus 5.6 for long-horizon coding agents and nuanced writing, GPT-6.3 Astra for WebDev, science, and cost-efficient reasoning, or Gemini 4 for native 1M-token video/audio/PDF analysis.',
+              ja: '長期的に作業するコーディングエージェントや繊細な文章表現にはClaude Opus 5.6、WebDev、科学、費用対効果の高い推論にはGPT-6.3 Astra、動画・音声・PDFの1Mトークンのネイティブ分析にはGemini 4がおすすめです。',
+              es: 'Elige Claude Opus 5.6 para agentes de programación de largo plazo y escritura con matices, GPT-6.3 Astra para WebDev, ciencia y razonamiento rentable, o Gemini 4 para análisis nativo de video, audio y PDF con 1M de tokens.',
+            })}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link
               href={`/${lang}/cloud-ai/`}
               className="inline-flex items-center gap-1 rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300"
             >
-              <span>{isKo ? 'ChatGPT · Claude · Gemini 0원/유료 비교' : 'Compare ChatGPT vs Claude vs Gemini Plans'}</span>
+              <span>{pickLang(lang, {
+                ko: 'ChatGPT · Claude · Gemini 0원/유료 비교',
+                en: 'Compare ChatGPT vs Claude vs Gemini Plans',
+                ja: 'ChatGPT・Claude・Geminiのプランを比較',
+                es: 'Compara los planes de ChatGPT, Claude y Gemini',
+              })}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
@@ -448,33 +617,50 @@ export default async function RankingsPage({
           <h2 className="flex items-center gap-2 text-lg font-extrabold text-slate-900 dark:text-white">
             <BookOpen className="h-5 w-5 text-indigo-600 dark:text-indigo-400" aria-hidden="true" />
             <span>
-              {isKo ? 'AI 벤치마크마다 순위가 다른 이유 (핵심 지표 해설)' : 'AI Benchmarks Explained: Why Leaderboards Differ'}
+              {pickLang(lang, {
+                ko: 'AI 벤치마크마다 순위가 다른 이유 (핵심 지표 해설)',
+                en: 'AI Benchmarks Explained: Why Leaderboards Differ',
+                ja: 'AIベンチマーク解説：ランキングによって順位が異なる理由',
+                es: 'Pruebas de IA explicadas. ¿Por qué varían las clasificaciones?',
+              })}
             </span>
           </h2>
           <ul className="mt-3 space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
             <li>
               <strong className="text-slate-900 dark:text-white">Artificial Analysis Index:</strong>{' '}
-              {isKo
-                ? '추론·수학·코딩·지식·비용 효율을 종합한 객관적 복합 지수.'
-                : 'Composite score blending reasoning, math, coding, knowledge, and speed/cost.'}
+              {pickLang(lang, {
+                ko: '추론·수학·코딩·지식·비용 효율을 종합한 객관적 복합 지수.',
+                en: 'Composite score blending reasoning, math, coding, knowledge, and speed/cost.',
+                ja: '推論、数学、コーディング、知識、速度とコストを組み合わせた総合スコアです。',
+                es: 'Puntuación que combina razonamiento, matemáticas, programación, conocimientos, velocidad y costo.',
+              })}
             </li>
             <li>
               <strong className="text-slate-900 dark:text-white">LMArena (Chatbot Arena):</strong>{' '}
-              {isKo
-                ? '실제 사람들이 모델 이름을 가린 블라인드 투표로 뽑은 체감 만족도(Elo).'
-                : 'Blind human side-by-side Elo votes capturing real-world style and helpfulness.'}
+              {pickLang(lang, {
+                ko: '실제 사람들이 모델 이름을 가린 블라인드 투표로 뽑은 체감 만족도(Elo).',
+                en: 'Blind human side-by-side Elo votes capturing real-world style and helpfulness.',
+                ja: '人がモデル名を伏せた回答を並べて比較し、実際の文体や有用性を投票で評価したEloです。',
+                es: 'Votos Elo de personas que comparan respuestas a ciegas para valorar su estilo y utilidad en la práctica.',
+              })}
             </li>
             <li>
               <strong className="text-slate-900 dark:text-white">SWE-bench Verified &amp; Terminal-Bench:</strong>{' '}
-              {isKo
-                ? '실제 GitHub 이슈 수정·터미널 코딩 에이전트 해결률을 측정.'
-                : 'Real GitHub issue resolution and multi-step terminal agent execution rates.'}
+              {pickLang(lang, {
+                ko: '실제 GitHub 이슈 수정·터미널 코딩 에이전트 해결률을 측정.',
+                en: 'Real GitHub issue resolution and multi-step terminal agent execution rates.',
+                ja: '実際のGitHubの課題の解決率と、エージェントがターミナルで複数の手順を実行できた割合です。',
+                es: 'Tasas de resolución de incidencias reales de GitHub y de ejecución de tareas de varios pasos por agentes en la terminal.',
+              })}
             </li>
             <li>
               <strong className="text-slate-900 dark:text-white">Hugging Face Open ASR / Image &amp; Video Arenas:</strong>{' '}
-              {isKo
-                ? '음성인식 오류율(WER) 및 이미지·영상 블라인드 화질 평가.'
-                : 'Word error rate (WER) for speech models and blind visual Elo for image/video.'}
+              {pickLang(lang, {
+                ko: '음성인식 오류율(WER) 및 이미지·영상 블라인드 화질 평가.',
+                en: 'Word error rate (WER) for speech models and blind visual Elo for image/video.',
+                ja: '音声モデルは単語誤り率（WER）、画像・動画はモデル名を伏せた画質評価のEloを使います。',
+                es: 'Tasa de error de palabras (WER) para modelos de voz y Elo visual en pruebas a ciegas para imágenes y videos.',
+              })}
             </li>
           </ul>
         </section>
@@ -487,13 +673,21 @@ export default async function RankingsPage({
             <h2 className="flex items-center gap-2 text-xl font-extrabold text-slate-900 dark:text-white">
               <Cpu className="h-5 w-5 text-blue-600 dark:text-blue-400" aria-hidden="true" />
               <span>
-                {isKo ? '로컬 AI용 GPU · Mac 하드웨어 순위 요약' : 'GPU & Mac Ranking for Local AI (2026)'}
+                {pickLang(lang, {
+                  ko: '로컬 AI용 GPU · Mac 하드웨어 순위 요약',
+                  en: 'GPU & Mac Ranking for Local AI (2026)',
+                  ja: 'ローカルAI向けGPU・Macランキング (2026)',
+                  es: 'Clasificación de GPU y Mac para IA local (2026)',
+                })}
               </span>
             </h2>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-              {isKo
-                ? '로컬 LLM 속도는 메모리 용량(모델 적재 여부)과 메모리 대역폭(tok/s)이 결정합니다.'
-                : 'Local LLM capability is governed by safe memory capacity (what fits) and memory bandwidth (tok/s generation speed).'}
+              {pickLang(lang, {
+                ko: '로컬 LLM 속도는 메모리 용량(모델 적재 여부)과 메모리 대역폭(tok/s)이 결정합니다.',
+                en: 'Local LLM capability is governed by safe memory capacity (what fits) and memory bandwidth (tok/s generation speed).',
+                ja: 'ローカルLLMでは、余裕を見込んだメモリ容量で読み込めるモデルが決まり、メモリ帯域幅で生成速度（tok/s）が決まります。',
+                es: 'La memoria disponible con margen de seguridad determina qué LLM locales caben y el ancho de banda de la memoria determina la velocidad de generación (tok/s).',
+              })}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -501,13 +695,23 @@ export default async function RankingsPage({
               href={`/${lang}/guides/rtx-5090-vs-rtx-5080-local-ai/`}
               className="rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-bold text-blue-700 hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300"
             >
-              {isKo ? 'RTX 5090 vs 5080 비교 가이드 →' : 'RTX 5090 vs 5080 for Local AI →'}
+              {pickLang(lang, {
+                ko: 'RTX 5090 vs 5080 비교 가이드 →',
+                en: 'RTX 5090 vs 5080 for Local AI →',
+                ja: 'ローカルAI向けにRTX 5090と5080を比較 →',
+                es: 'RTX 5090 vs 5080 para IA local →',
+              })}
             </Link>
             <Link
               href={`/${lang}/roi/`}
               className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700 hover:bg-emerald-100 dark:border-emerald-900 dark:bg-emerald-950/60 dark:text-emerald-300"
             >
-              {isKo ? 'Mac Studio vs DGX Spark 계산기 →' : 'Mac Studio vs DGX Spark Calculator →'}
+              {pickLang(lang, {
+                ko: 'Mac Studio vs DGX Spark 계산기 →',
+                en: 'Mac Studio vs DGX Spark Calculator →',
+                ja: 'Mac Studio vs DGX Spark 比較計算ツール →',
+                es: 'Calculadora de Mac Studio vs DGX Spark →',
+              })}
             </Link>
           </div>
         </div>
@@ -534,7 +738,12 @@ export default async function RankingsPage({
         <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400">
           <HelpCircle className="h-5 w-5" aria-hidden="true" />
           <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
-            {isKo ? 'AI 모델 순위 자주 묻는 질문 (FAQ)' : 'AI Model Ranking FAQ'}
+            {pickLang(lang, {
+              ko: 'AI 모델 순위 자주 묻는 질문 (FAQ)',
+              en: 'AI Model Ranking FAQ',
+              ja: 'AIモデルランキングのよくある質問（FAQ）',
+              es: 'Preguntas frecuentes sobre la clasificación de modelos de IA',
+            })}
           </h2>
         </div>
         <div className="mt-5 divide-y divide-slate-200 dark:divide-slate-800">

@@ -174,7 +174,7 @@ test('a pasted scan keeps the measured memory and the right speed', async () => 
 
   // The 5070 laptop chip is sold with 8 GB and with 12 GB.
   const laptop12 = await scan('NVIDIA GeForce RTX 5070 Laptop GPU, 12227 MiB\nRAM_BYTES: 34359738368', 'Intel(R) UHD Graphics');
-  assert.deepEqual([laptop12.matchedDevice, laptop12.vramGB, laptop12.memoryBandwidthGBs, laptop12.category], [null, 12, 384, 'laptop-gpu']);
+  assert.deepEqual([laptop12.matchedDevice?.slug, laptop12.vramGB, laptop12.memoryBandwidthGBs, laptop12.category], ['rtx-5070-laptop-8gb', 12, 384, 'laptop-gpu']);
 
   const card12 = await scan('NVIDIA GeForce RTX 3080, 12288 MiB\nRAM_BYTES: 34359738368', nvidia('RTX 3080'));
   assert.equal(card12.vramGB, 12);

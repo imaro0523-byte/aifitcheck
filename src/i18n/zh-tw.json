@@ -135,7 +135,7 @@
   },
   "modelCard": {
     "statusOptimal": "最佳流暢",
-    "statusRunnable": "可順暢執行",
+    "statusRunnable": "可執行",
     "statusPartialOffload": "顯卡+記憶體混合卸載 · 較慢",
     "statusTooHeavy": "規格不足",
     "speedLightning": "極速秒回",
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "權威基準與公開資料來源",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "官方模型權重、參數量、量化檔案大小與開源授權", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "人類盲測 Elo 排行，作為雲端等效實力對照基準", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "無污染推理、程式設計與數學評測基準", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "前沿雲端模型上下文視窗與費率參考", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "官方模型權重、參數量、量化檔案大小與開源授權",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "人類盲測 Elo 排行，作為雲端等效實力對照基準",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "無污染推理、程式設計與數學評測基準",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "前沿雲端模型上下文視窗與費率參考",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "零硬體遙測純靜態架構",
           "paragraphs": [
-            "AISpecLab 部署於 Cloudflare Pages，為 100% 純靜態網站，無後端 API 與硬體資料庫。WebGPU 偵測、計算與卡片匯出全於瀏覽器本機記憶體執行。",
+            "AISpecLab 部署於 Cloudflare Pages，為 100% 純靜態網站，無後端 API 與硬體資料庫。WebGPU 偵測、計算與卡片匯出全於瀏覽器本機記憶體執行。頁面造訪次數由外部服務（abacus.jasoncameron.dev）統計。我們絕不會向其傳送您的硬體規格或結果，但如同任何網路請求一樣，該服務可以看到您的 IP 位址。為了建議語言，本網站會讀取 Cloudflare 傳回的兩字母國家代碼。",
             "深淺色主題與語言偏好僅存於本機 localStorage／sessionStorage，絕不傳送至任何伺服器。"
           ]
         },

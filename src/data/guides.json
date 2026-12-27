@@ -45,26 +45,28 @@
     },
     "keyTakeaways": {
       "en": [
-        "Quick Verdict: Buy the RTX 5090 (32GB · 1,792 GB/s) if you want 27B–35B Q4_K_M models (Qwen4-35B-A3B, Qwen3.8-27B) or LTX-2.5 video completely inside VRAM at nearly 2x speed. Pick the RTX 5080 (16GB · 960 GB/s) at half the price ($999 vs $1,999) if 12B–14B models + MoE 26B-A4B and 360W efficiency fit your daily workflow.",
+        "Quick Verdict: Buy the RTX 5090 (32GB · 1,792 GB/s) if you want 27B–35B Q4_K_M models (Qwen4-35B-A3B, Qwen3.8-27B) or LTX-2.5 video completely inside VRAM at nearly 2x speed. Pick the RTX 5080 (16GB · 960 GB/s) at half the price ($999 vs $1,999) if 12B–14B models and Gemma 4 26B-A4B (IQ4_XS, 13.6 GB) and 360W efficiency fit your daily workflow.",
         "VRAM gap is the real separator: after Windows' ~1.0 GB OS reserve, RTX 5090 gives ~31 GB usable VRAM vs ~15 GB on RTX 5080 — more than 2x real headroom for weights + long KV cache.",
         "Memory bandwidth jumps +86.7% (1,792 GB/s vs 960 GB/s), making RTX 5090 nearly twice as fast per token on bandwidth-bound local LLM generation and heavy FP4/FP8 video renders.",
         "Power & thermals favor RTX 5080: 360W TDP runs cleanly on an 850W PSU, whereas RTX 5090's 575W TDP demands a 1000W+ ATX 3.1 PSU and strong case airflow."
       ],
       "ko": [
-        "핵심 결론 먼저: Qwen4-35B-A3B·Qwen3.8-27B·EXAONE 4.5 33B 같은 27B~35B급(Q4_K_M) 모델과 LTX-2.5 로컬 영상 생성을 RAM 오프로딩 없이 2배 속도로 돌리려면 RTX 5090(32GB)이 압도적입니다. 반면 절반 가격($999 vs $1,999)·360W 전성비로 12B~14B 및 Gemma 4 26B-A4B MoE를 쾌적하게 쓰려면 RTX 5080(16GB)이 합리적입니다.",
+        "핵심 결론 먼저: Qwen4-35B-A3B·Qwen3.8-27B·EXAONE 4.5 33B 같은 27B~35B급(Q4_K_M) 모델과 LTX-2.5 로컬 영상 생성을 RAM 오프로딩 없이 2배 속도로 돌리려면 RTX 5090(32GB)이 압도적입니다. 반면 절반 가격($999 vs $1,999)·360W 전성비로 12B~14B 및 Gemma 4 26B-A4B IQ4_XS(13.6GB)를 쾌적하게 쓰려면 RTX 5080(16GB)이 합리적입니다.",
         "진짜 승부처는 VRAM 2배 격차: Windows OS 여유분(~1GB)을 제외한 안전 가용 메모리가 RTX 5090은 약 31GB, RTX 5080은 약 15GB로, 긴 컨텍스트(32K~128K) 적재 여유가 완전히 다릅니다.",
         "메모리 대역폭도 1,792 GB/s vs 960 GB/s(+86.7%)로, 단일 유저 LLM 토큰 생성 속도(tok/s)와 FP4/FP8 영상·이미지 생성에서 5090이 체감 1.8~2배 빠릅니다.",
         "전력·시스템 비용은 RTX 5080 우세: 5080(360W)은 850W 파워로 충분하지만, 5090(575W)은 1000W 이상 ATX 3.1 파워와 넉넉한 쿨링 케이스가 필수입니다."
       ],
       "ja": [
-        "結論：27B〜35Bクラス（Qwen4-35B-A3B / Qwen3.8-27B）やLTX-2.5動画生成をフルVRAM・約2倍速で回すならRTX 5090（32GB）。半額（$999）で12B〜14BやGemma 4 26B-A4Bを360Wで快適に動かすならRTX 5080（16GB）。",
-        "OS安全枠（約1GB）控除後の実効VRAMは31GB vs 15GBと2倍以上の差があり、長文KVキャッシュの余裕が大きく異なります。",
-        "メモリ帯域幅は1,792 GB/s vs 960 GB/s（+86.7%）。トークン生成速度でも5090が大きくリードします。"
+        "結論：27B–35BのQ4_K_Mモデル（Qwen4-35B-A3B、Qwen3.8-27B）やLTX-2.5の動画生成をすべてVRAMに収め、2x近い速度で動かしたいなら、RTX 5090（32GB · 1,792 GB/s）がおすすめです。12B–14BモデルとGemma 4 26B-A4B（IQ4_XS、13.6 GB）、そして360Wの電力効率が普段の用途に合うなら、半額（$999 vs $1,999）のRTX 5080（16GB · 960 GB/s）を選びましょう。",
+        "決め手はVRAM容量の差です。WindowsがOS用に~1.0 GBを確保した後、実際に使えるVRAMはRTX 5090が~31 GB、RTX 5080が~15 GBです。モデルの重みと長いコンテキスト用のKVキャッシュに使える容量には、実質2xを超える差があります。",
+        "メモリ帯域幅は+86.7%（1,792 GB/s vs 960 GB/s）と大幅に向上しています。帯域幅がボトルネックになるローカルLLMの生成では、RTX 5090のトークンあたりの処理速度はほぼ倍になり、負荷の高いFP4/FP8の動画レンダリングもほぼ倍の速度でこなせます。",
+        "消費電力と発熱の面ではRTX 5080が有利です。TDPが360Wなので850W電源で問題なく動作します。一方、TDPが575WのRTX 5090には、1000W+のATX 3.1電源と十分なケース内エアフローが必要です。"
       ],
       "es": [
-        "Veredicto rápido: elige RTX 5090 (32GB · 1,792 GB/s) para modelos 27B–35B Q4_K_M (Qwen4-35B-A3B) y vídeo LTX-2.5 sin volcar a RAM. Elige RTX 5080 (16GB · 960 GB/s) a mitad de precio ($999) para 12B–14B y Gemma 4 26B-A4B con 360W.",
-        "Tras reservar ~1GB para el sistema operativo, dispones de ~31GB útiles en la 5090 frente a ~15GB en la 5080.",
-        "El ancho de banda (+86.7%) casi duplica los tok/s en generación local."
+        "Veredicto rápido: Compra la RTX 5090 (32GB · 1,792 GB/s) si quieres ejecutar modelos 27B–35B en Q4_K_M (Qwen4-35B-A3B, Qwen3.8-27B) o generar video con LTX-2.5 íntegramente en la VRAM a casi 2x la velocidad. Elige la RTX 5080 (16GB · 960 GB/s) por la mitad de precio ($999 vs $1,999) si los modelos 12B–14B, Gemma 4 26B-A4B (IQ4_XS, 13.6 GB) y la eficiencia energética de sus 360W se ajustan a tu flujo de trabajo diario.",
+        "La diferencia de VRAM es el factor decisivo: tras descontar los ~1.0 GB que Windows reserva para el sistema operativo, la RTX 5090 ofrece ~31 GB de VRAM utilizable frente a ~15 GB en la RTX 5080, lo que supone más de 2x el margen real para los pesos y una caché KV extensa.",
+        "El ancho de banda de la memoria aumenta un +86.7% (1,792 GB/s vs 960 GB/s), lo que hace que la RTX 5090 sea casi el doble de rápida por token en la generación local con LLM limitada por el ancho de banda y en renderizados de video exigentes en FP4/FP8.",
+        "La RTX 5080 tiene ventaja en consumo y temperaturas: con un TDP de 360W, funciona sin problemas con una fuente de alimentación de 850W, mientras que el TDP de 575W de la RTX 5090 exige una fuente de alimentación ATX 3.1 de 1000W+ y un buen flujo de aire en el gabinete."
       ]
     },
     "comparisonTable": {
@@ -107,6 +109,16 @@
             "전용 VRAM (OS 안전 가용)",
             "32 GB GDDR7 (가용 약 31.0 GB) — 압승",
             "16 GB GDDR7 (가용 약 15.0 GB)"
+          ],
+          "ja": [
+            "専用VRAM（安全使用可能量）",
+            "32 GB GDDR7（安全枠 ~31.0 GB）— 勝者",
+            "16 GB GDDR7（安全枠 ~15.0 GB）"
+          ],
+          "es": [
+            "VRAM dedicada (capacidad utilizable con margen de seguridad)",
+            "32 GB GDDR7 (~31.0 GB con margen de seguridad) — Ganadora",
+            "16 GB GDDR7 (~15.0 GB con margen de seguridad)"
           ]
         },
         {
@@ -119,18 +131,38 @@
             "메모리 대역폭 & FP16 연산",
             "1,792 GB/s · 209 TFLOPS — 압승",
             "960 GB/s · 112 TFLOPS"
+          ],
+          "ja": [
+            "メモリ帯域幅 & FP16",
+            "1,792 GB/s · 209 TFLOPS — 勝者",
+            "960 GB/s · 112 TFLOPS"
+          ],
+          "es": [
+            "Ancho de banda de la memoria y FP16",
+            "1,792 GB/s · 209 TFLOPS — Ganadora",
+            "960 GB/s · 112 TFLOPS"
           ]
         },
         {
           "en": [
             "Max Local LLM (Q4_K_M Full VRAM)",
             "27B–35B (Qwen4-35B-A3B, Qwen3.8-27B, EXAONE 4.5 33B)",
-            "12B–14B Dense + 26B-A4B MoE (DeepSeek R1 14B, Gemma 4 12B/26B-A4B)"
+            "12B–14B Dense (DeepSeek R1 14B, Gemma 4 12B)"
           ],
           "ko": [
             "최대 로컬 LLM (Q4_K_M 완전 적재)",
             "27B~35B급 (Qwen4-35B-A3B, Qwen3.8-27B, EXAONE 4.5 33B)",
-            "12B~14B Dense + 26B-A4B MoE (DeepSeek R1 14B, Gemma 4 12B)"
+            "12B~14B Dense (DeepSeek R1 14B, Gemma 4 12B)"
+          ],
+          "ja": [
+            "ローカルLLMの最大規模（Q4_K_MですべてVRAMに収める場合）",
+            "27B–35B（Qwen4-35B-A3B、Qwen3.8-27B、EXAONE 4.5 33B）",
+            "12B–14BのDenseモデル（DeepSeek R1 14B、Gemma 4 12B）"
+          ],
+          "es": [
+            "Tamaño máximo del LLM local (Q4_K_M íntegramente en VRAM)",
+            "27B–35B (Qwen4-35B-A3B, Qwen3.8-27B, EXAONE 4.5 33B)",
+            "Modelos densos 12B–14B (DeepSeek R1 14B, Gemma 4 12B)"
           ]
         },
         {
@@ -143,6 +175,16 @@
             "14B (Q4_K_M) 예상 속도",
             "약 135~160 tok/s (초고속)",
             "약 75~90 tok/s (매우 빠름)"
+          ],
+          "ja": [
+            "14B Q4_K_Mの推定速度",
+            "~135–160 tok/s（瞬時）",
+            "~75–90 tok/s（爆速）"
+          ],
+          "es": [
+            "Velocidad estimada con 14B Q4_K_M",
+            "~135–160 tok/s (instantánea)",
+            "~75–90 tok/s (rapidísima)"
           ]
         },
         {
@@ -155,6 +197,16 @@
             "로컬 영상·이미지 (LTX-2.5 / FLUX)",
             "FP8·고해상도 여유롭게 완전 적재 — 압승",
             "FP8/Q4_K_M 빠듯하게 적재(장문·고해상도 시 RAM 오프로딩)"
+          ],
+          "ja": [
+            "ローカル動画・画像生成（LTX-2.5 / FLUX）",
+            "FP8/BF16を余裕を持って完全収容 — 勝者",
+            "FP8/Q4_K_Mはギリギリ収容（~14–15 GB）。重い4Kや長尺クリップはオフロード発生"
+          ],
+          "es": [
+            "Video e imágenes en local (LTX-2.5 / FLUX)",
+            "FP8/BF16 cabe por completo y sobra espacio — Ganadora",
+            "FP8/Q4_K_M cabe justo (~14–15 GB). Los clips exigentes en 4K o de larga duración requieren transferir parte de la carga"
           ]
         },
         {
@@ -167,6 +219,16 @@
             "소비전력(TDP) & 권장 파워",
             "575W TDP (1000W 이상 ATX 3.1 파워 필수)",
             "360W TDP (850W 파워 충분) — 승"
+          ],
+          "ja": [
+            "消費電力（TDP）& 電源",
+            "575W TDP（1000W+ ATX 3.1電源が必須）",
+            "360W TDP（850W電源で十分）— 勝者"
+          ],
+          "es": [
+            "Consumo (TDP) y fuente de alimentación",
+            "TDP de 575W (requiere fuente ATX 3.1 de 1000W+)",
+            "TDP de 360W (basta con una fuente de 850W) — Ganadora"
           ]
         },
         {
@@ -179,6 +241,16 @@
             "공식 MSRP & GB당 단가",
             "약 $1,999 (GB당 약 $62.5)",
             "약 $999 (GB당 약 $62.4) — 진입 비용 절반"
+          ],
+          "ja": [
+            "発売時MSRP & VRAM GBあたり単価",
+            "~$1,999（~$62.5 / GB）",
+            "~$999（~$62.4 / GB）— 導入コストが低い"
+          ],
+          "es": [
+            "Precio de venta sugerido de lanzamiento y costo por GB de VRAM",
+            "~$1,999 (~$62.5 / GB)",
+            "~$999 (~$62.4 / GB) — Menor costo inicial"
           ]
         }
       ]
@@ -194,13 +266,23 @@
         "paragraphs": {
           "en": [
             "Both the RTX 5090 and RTX 5080 use NVIDIA's Blackwell architecture with native FP4 Tensor Cores and ultra-fast GDDR7 memory. On raw efficiency per dollar, the $999 RTX 5080 costs roughly the same per gigabyte of VRAM ($62.4/GB) as the $1,999 RTX 5090 ($62.5/GB). Yet in local AI practice, crossing from 15 GB usable VRAM to 31 GB usable VRAM unlocks an entire higher intelligence tier.",
-            "On an RTX 5080 (16GB), after Windows reserves ~1.0 GB, you have ~15 GB for weights plus KV cache. That runs DeepSeek-R1-Distill-Qwen 14B (~9.8 GB), Gemma 4 12B (~8.2 GB), and Qwen 3.5 9B (~6.2 GB) at blistering 75–120+ tok/s, and barely squeezes Gemma 4 26B-A4B MoE (~15 GB) at moderate context. Step up to Qwen 4 35B-A3B (~20.5 GB), Qwen 3.8 27B (~16.5 GB), or EXAONE 4.5 33B (~20 GB), and the 5080 must spill layers over PCIe into system RAM — slashing speed from 80+ tok/s down to 12–18 tok/s.",
+            "On an RTX 5080 (16GB), after Windows reserves ~1.0 GB, you have ~15 GB for weights plus KV cache. That runs DeepSeek-R1-Distill-Qwen 14B (~9.8 GB), Gemma 4 12B (~8.2 GB), and Qwen 3.5 9B (~6.2 GB) at blistering 75–120+ tok/s. Gemma 4 26B-A4B Q4_K_M (16.9 GB) needs slower partial offload to system RAM. Use IQ4_XS (13.6 GB) to fit in VRAM. Step up to Qwen 4 35B-A3B (~20.5 GB), Qwen 3.8 27B (~16.5 GB), or EXAONE 4.5 33B (~20 GB), and the 5080 must spill layers over PCIe into system RAM — slashing speed from 80+ tok/s down to 12–18 tok/s.",
             "The RTX 5090 (32GB) holds all of those 27B–35B Q4_K_M models completely inside 31 GB of safe VRAM with room left over for 64K–128K context windows, local multi-file coding agents, and simultaneous Whisper/TTS pipelines."
           ],
           "ko": [
             "RTX 5090과 RTX 5080 모두 NVIDIA 블랙웰(Blackwell) 아키텍처와 네이티브 FP4 텐서 코어, 초고속 GDDR7 메모리를 탑재했습니다. 심지어 공식 출시가 기준 VRAM 1GB당 단가도 5080($62.4/GB)과 5090($62.5/GB)이 거의 같습니다. 그럼에도 로컬 AI 실전 체감에서 가용 15GB와 가용 31GB는 완전히 다른 모델 체급을 열어줍니다.",
             "RTX 5080(16GB)은 Windows 기본 점유분(~1GB)을 빼면 약 15GB가 남습니다. DeepSeek-R1 14B(약 9.8GB), Gemma 4 12B(약 8.2GB), Qwen 3.5 9B(약 6.2GB)는 초당 75~120토큰 이상으로 날아다니지만, 2026년 주력 플래그십 단일 GPU 모델인 Qwen 4 35B-A3B(약 20.5GB)·Qwen 3.8 27B(약 16.5GB)·EXAONE 4.5 33B(약 20GB)를 올리는 순간 시스템 RAM 오프로딩이 걸리며 속도가 급락합니다.",
             "반면 RTX 5090(32GB)은 27B~35B Q4_K_M 모델을 통째로 VRAM 안에 얹고도 64K~128K 긴 컨텍스트(KV 캐시)와 로컬 코딩 에이전트, 음성 인식(Whisper)을 동시에 띄울 여유가 남습니다."
+          ],
+          "ja": [
+            "RTX 5090とRTX 5080はどちらもNVIDIAのBlackwellアーキテクチャを採用し、FP4にネイティブ対応するTensorコアと超高速のGDDR7メモリを搭載しています。単純にVRAM容量あたりのコストで見ると、$999のRTX 5080（$62.4/GB）と$1,999のRTX 5090（$62.5/GB）はほぼ同じです。ところが、実際にローカルでAIを動かす場合、使えるVRAMが15 GBから31 GBに増えると、賢さが一段上のモデルを使えるようになります。",
+            "RTX 5080（16GB）では、Windowsが~1.0 GBを確保した後、モデルの重みとKVキャッシュに使える容量は~15 GBです。DeepSeek-R1-Distill-Qwen 14B（~9.8 GB）、Gemma 4 12B（~8.2 GB）、Qwen 3.5 9B（~6.2 GB）なら、75–120+ tok/sという非常に高速な生成が可能です。Gemma 4 26B-A4BのQ4_K_M版（16.9 GB）は一部をシステムRAMにオフロードする必要があり、速度が落ちます。VRAMに収めるにはIQ4_XS版（13.6 GB）を使いましょう。Qwen 4 35B-A3B（~20.5 GB）、Qwen 3.8 27B（~16.5 GB）、EXAONE 4.5 33B（~20 GB）にステップアップすると、5080では一部のレイヤーをPCIe経由でシステムRAMに移す必要があり、生成速度は80+ tok/sから12–18 tok/sまで大幅に低下します。",
+            "RTX 5090（32GB）なら、余裕を見て使えるVRAM容量を31 GBとしても、上記の27B–35BのQ4_K_Mモデルはどれも丸ごとVRAMに収まります。さらに、64K–128Kのコンテキストウィンドウを使ったり、複数ファイルを扱うコーディングエージェントをローカルで動かしたり、WhisperとTTSのパイプラインを同時に実行したりする余裕もあります。"
+          ],
+          "es": [
+            "Tanto la RTX 5090 como la RTX 5080 utilizan la arquitectura Blackwell de NVIDIA con núcleos Tensor compatibles de forma nativa con FP4 y memoria GDDR7 ultrarrápida. Si solo se considera el costo por gigabyte de VRAM, la RTX 5080 de $999 ($62.4/GB) cuesta prácticamente lo mismo que la RTX 5090 de $1,999 ($62.5/GB). Sin embargo, en la práctica, al ejecutar IA en local, pasar de 15 GB a 31 GB de VRAM utilizable te da acceso a todo un nivel superior de inteligencia.",
+            "En una RTX 5080 (16GB), después de que Windows reserve ~1.0 GB, te quedan ~15 GB para los pesos y la caché KV. Con ese espacio puedes ejecutar DeepSeek-R1-Distill-Qwen 14B (~9.8 GB), Gemma 4 12B (~8.2 GB) y Qwen 3.5 9B (~6.2 GB) a velocidades vertiginosas de 75–120+ tok/s. Gemma 4 26B-A4B Q4_K_M (16.9 GB) requiere transferir parte del modelo a la RAM del sistema, lo que reduce la velocidad. Usa IQ4_XS (13.6 GB) para que quepa en la VRAM. Si das el salto a Qwen 4 35B-A3B (~20.5 GB), Qwen 3.8 27B (~16.5 GB) o EXAONE 4.5 33B (~20 GB), la 5080 tiene que transferir capas a la RAM del sistema a través de PCIe, lo que reduce drásticamente la velocidad de 80+ tok/s a 12–18 tok/s.",
+            "La RTX 5090 (32GB) permite alojar íntegramente todos esos modelos 27B–35B en Q4_K_M dentro de los 31 GB de VRAM que puedes usar con seguridad y aún deja espacio para ventanas de contexto de 64K–128K, agentes de programación locales que trabajan con varios archivos y flujos de procesamiento simultáneos de Whisper/TTS."
           ]
         }
       },
@@ -219,6 +301,14 @@
           "ko": [
             "단일 사용자의 LLM 텍스트 생성 속도는 메모리 대역폭(GB/s)에 정비례합니다. RTX 5090(512-bit · 1,792 GB/s)은 RTX 5080(256-bit · 960 GB/s)보다 대역폭이 86.7% 넓고 FP16 연산력(209 vs 112 TFLOPS)도 86.6% 높습니다.",
             "다만 14B 이하 모델만 놓고 보면 RTX 5080의 75~90 tok/s 역시 사람이 눈으로 읽는 속도(초당 약 15토큰)보다 훨씬 빨라 이미 즉각적으로 느껴집니다. RTX 5090의 진가는 LTX-2.5 로컬 영상 생성(권장 15~22GB VRAM), FLUX 고해상도 LoRA 합성, 그리고 30B급 추론 모델의 긴 사고 과정(Chain-of-Thought) 대기 시간을 절반으로 줄일 때 확실히 드러납니다."
+          ],
+          "ja": [
+            "シングルユーザーでのLLM推論では、出力トークンごとにアクティブな重みをすべてメモリから読み込むため、メモリ帯域幅がそのままtok/sを左右します。512-bitバスの1,792 GB/sと256-bitバスの960 GB/sを比べると、RTX 5090はメモリ帯域幅が+86.7%、FP16演算性能が+86.6%（209 vs 112 TFLOPS）上回っています。",
+            "正直なところ、14Bモデルではどちらのカードも一瞬で出力が終わる感覚です。RTX 5080の75–90 tok/sでも、すでに人間が読む速度（~15 tok/s）をはるかに超えています。RTX 5090の余裕ある演算性能と32GB VRAMが真価を発揮するのは、マルチモーダルな動画・画像生成です。Lightricks LTX-2.5（14–22 GB VRAM）やFLUXの高解像度ControlNet/LoRAパイプラインを、5090なら過度なCPUオフロードやVRAM不足によるクラッシュなしで、ネイティブFP8のまま動かせます。"
+          ],
+          "es": [
+            "Como la inferencia de LLM para un solo usuario lee de la memoria cada peso activo una vez por cada token de salida, el ancho de banda de la memoria determina directamente los tok/s. Con 1,792 GB/s en un bus de 512-bit frente a 960 GB/s en uno de 256-bit, la RTX 5090 ofrece un +86.7% de ancho de banda de memoria y un +86.6% de capacidad de cómputo FP16 (209 vs 112 TFLOPS).",
+            "Para los modelos 14B, la verdad es que ambas tarjetas dan la sensación de responder al instante. Los 75–90 tok/s de la RTX 5080 ya superan con creces la velocidad de lectura humana (~15 tok/s). Donde realmente destacan la potencia de cómputo adicional y los 32GB de VRAM de la RTX 5090 es en la generación multimodal de video e imágenes: Lightricks LTX-2.5 (14–22 GB de VRAM) y los flujos de trabajo de FLUX en alta resolución con ControlNet/LoRA se ejecutan de forma nativa en FP8 en la 5090 sin tener que transferir gran parte de la carga a la CPU ni sufrir cierres por falta de memoria."
           ]
         }
       },
@@ -237,6 +327,14 @@
           "ko": [
             "그래픽카드 정가만 비교하면 안 됩니다. RTX 5090은 575W 소비전력 때문에 1000W~1200W ATX 3.1 파워와 대형 케이스 업그레이드 비용이 추가로 들기 쉽습니다. 반면 RTX 5080(360W)은 기존 850W 시스템에 바로 장착할 수 있고, 아낀 150만 원 안팎의 차액으로 무거운 작업에만 프론티어 클라우드 AI(ChatGPT Plus·Claude Pro)를 4년 이상 구독하는 하이브리드 전략도 가능합니다.",
             "반대로 이미지·영상 생성(CUDA)보다 70B~120B 초대형 텍스트 모델과 저소음·저전력이 더 중요하다면, 구매 전에 AISpecLab의 Mac Studio vs DGX Spark 비용·성능 계산기에서 통합 메모리 머신과도 비교해 보시길 권합니다."
+          ],
+          "ja": [
+            "MSRP単体だけで比較してはいけません。RTX 5090へのアップグレードでは、1000W–1200WのATX 3.1電源に$150–$250の追加出費が必要になることが多く、575Wの連続負荷による室温上昇も増えます。GPUアップグレードの総予算が$1,200–$1,500前後なら、RTX 5080（16GB）は既存の850W PCの多くにそのまま載せ替えられ、手元に$1,000が残ります。これだけあれば、たまに100B+クラスの知能が必要なタスク向けに、最先端クラウドAIのサブスクリプション（ChatGPT Plus / Claude Pro）を4+年分まかなえる計算です。",
+            "逆に、CUDAによる画像・動画レンダリングではなく、自宅で70B–120B+のテキストLLMを静かに動かすことが主目的なら、購入前に当サイトのPC vs クラウドコスト計算ツールで、両GPUと64GB–128GBのMac StudioやNVIDIA DGX Sparkを比較してみてください。"
+          ],
+          "es": [
+            "No compares solo los precios de venta sugeridos. Dar el salto a una RTX 5090 suele suponer un gasto adicional de $150–$250 en una fuente ATX 3.1 de 1000W–1200W y más calor en la habitación con cargas sostenidas de 575W. Si tu presupuesto total para actualizar la GPU tiene un límite de unos $1,200–$1,500, puedes instalar la RTX 5080 (16GB) directamente en la mayoría de las PC actuales con fuente de 850W y ahorrarte $1,000, suficiente para pagar 4+ años de suscripciones a IA de vanguardia en la nube (ChatGPT Plus / Claude Pro) para las pocas tareas que requieren la inteligencia de modelos 100B+.",
+            "En cambio, si tu objetivo principal es ejecutar en casa y en silencio LLM de texto de 70B–120B+ en lugar de renderizar imágenes o video con CUDA, antes de comprar compara ambas GPU con un Mac Studio de 64GB–128GB o un NVIDIA DGX Spark en nuestra calculadora de costos de PC vs nube."
           ]
         }
       }
@@ -244,7 +342,9 @@
     "communityVerdict": {
       "title": {
         "en": "RTX 5090 vs RTX 5080 — Honest Buying Verdict (2026)",
-        "ko": "RTX 5090 vs RTX 5080 — 2026 로컬 AI 최종 선택 가이드"
+        "ko": "RTX 5090 vs RTX 5080 — 2026 로컬 AI 최종 선택 가이드",
+        "ja": "RTX 5090 vs RTX 5080 — 本音の購入ジャッジ（2026）",
+        "es": "RTX 5090 vs RTX 5080 — Veredicto de compra sincero (2026)"
       },
       "pros": {
         "en": [
@@ -254,6 +354,14 @@
         "ko": [
           "RTX 5090 (32GB): 27B~35B급 로컬 LLM·EXAONE 4.5 33B·LTX-2.5 영상 모델을 1,792 GB/s로 완전 적재하는 단일 GPU 끝판왕.",
           "RTX 5080 (16GB): 절반 가격($999), 360W 전성비(기존 850W 파워 호환), 14B 모델 초고속 실행 + 하이브리드 클라우드 조합에 최적."
+        ],
+        "ja": [
+          "RTX 5090（32GB）：27B–35B Q4_K_M LLMとLTX-2.5 FP8動画をVRAMにネイティブ収容し、1,792 GB/sで駆動。文句なしのシングルGPUローカルAI王者です。",
+          "RTX 5080（16GB）：半額のMSRP（$999）、850W電源で動く360Wの効率性、14Bモデルで75–90 tok/sに加え、4Kゲーミング性能も強力です。"
+        ],
+        "es": [
+          "RTX 5090 (32GB): Los LLM 27B–35B Q4_K_M y la generación de video con LTX-2.5 FP8 caben de forma nativa en la VRAM a 1,792 GB/s. Es la reina indiscutible de la IA local con una sola GPU.",
+          "RTX 5080 (16GB): La mitad del precio de venta sugerido ($999), eficiencia de 360W con fuentes de 850W, 75–90 tok/s con modelos 14B + gran rendimiento en juegos en 4K."
         ]
       },
       "cons": {
@@ -264,11 +372,21 @@
         "ko": [
           "RTX 5090 (32GB): 300만 원대 높은 실구매가, 575W 발열·1000W+ 파워 필수, 70B 이상 초거대 모델은 여전히 단일 카드 한계.",
           "RTX 5080 (16GB): 안전 가용 15GB 한계로 27B~35B급 Q4_K_M 모델과 고해상도 영상 생성에서 RAM 오프로딩 발생."
+        ],
+        "ja": [
+          "RTX 5090（32GB）：実売~$1,999+、575Wの発熱と騒音、1000W+ ATX 3.1電源が必須。それでも70Bモデル未満が上限です。",
+          "RTX 5080（16GB）：安全VRAM上限の15 GBにより、27B–35BモデルではRAMオフロードが発生し、LTX-2.5でもコンテキストの余裕が狭まります。"
+        ],
+        "es": [
+          "RTX 5090 (32GB): Precio de mercado de ~$1,999+, calor y ruido de sus 575W, requiere una fuente ATX 3.1 de 1000W+ y sigue sin llegar a los modelos 70B.",
+          "RTX 5080 (16GB): El límite de 15 GB de VRAM con margen de seguridad obliga a transferir parte de los modelos 27B–35B a la RAM y reduce las ventanas de contexto en LTX-2.5."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Heavy local 32B coding, LTX-2.5/FLUX video, or zero-cloud workstation → RTX 5090 (32GB). Smart $999 value + 14B local privacy + Cloud hybrid → RTX 5080 (16GB).",
-        "ko": "최종 결론: 32B급 로컬 코딩·EXAONE 4.5·LTX-2.5 영상 생성 중심이라면 RTX 5090(32GB) / 합리적 예산으로 14B 로컬 + 클라우드 하이브리드를 노린다면 RTX 5080(16GB)이 정답입니다."
+        "ko": "최종 결론: 32B급 로컬 코딩·EXAONE 4.5·LTX-2.5 영상 생성 중심이라면 RTX 5090(32GB) / 합리적 예산으로 14B 로컬 + 클라우드 하이브리드를 노린다면 RTX 5080(16GB)이 정답입니다.",
+        "ja": "結論：本格的なローカル32Bコーディング、LTX-2.5/FLUX動画生成、または完全脱クラウドのワークステーションなら → RTX 5090（32GB）。$999の賢いコスパ＋14Bローカルのプライバシー重視＋クラウド併用なら → RTX 5080（16GB）です。",
+        "es": "En resumen: Programación intensiva en local con modelos 32B, video con LTX-2.5/FLUX o estación de trabajo sin nube → RTX 5090 (32GB). Buena relación calidad-precio por $999 + privacidad local con modelos 14B + uso híbrido con la nube → RTX 5080 (16GB)."
       }
     },
     "relatedDeviceSlugs": [
@@ -334,14 +452,16 @@
         "순수 게이밍(DLSS 3·전성비 115W)은 RTX 4060 승, 로컬 AI(14B 모델·긴 PDF 요약·FLUX FP8)는 RTX 3060 12GB의 압승입니다."
       ],
       "ja": [
-        "r/LocalLLaMAの鉄則：「計算性能は速度を上げるが、VRAM容量は動くかどうかそのものを決める」。",
-        "RTX 3060 12GBは192-bit（360 GB/s）で、RTX 4060 8GB（128-bit・272 GB/s）より容量だけでなく帯域幅も上回ります。",
-        "4060で7GBを超えるとPCIe x8経由のRAMオフロードが発生し、生成速度が急落します。"
+        "コミュニティの経験則：「演算性能が上がれば返答が速くなる。VRAMが増えればそもそも返答を得られるようになる。」",
+        "RTX 3060 12GBは192-bitの広いメモリバス（360 GB/s）を備えており、RTX 4060 8GBの128-bitバス（272 GB/s）に対し、容量とメモリ帯域幅の両方で新しい世代のカードを上回っています。",
+        "4060ではモデル＋KVキャッシュが使用可能VRAMの~7GBを超えた瞬間、PCIe 4.0 x8インターフェース経由でシステムRAMへレイヤーをオフロードすることになり、急激な速度低下が起きます。",
+        "純粋な1080pゲーミング（DLSS 3）と低消費電力（115W vs 170W）では今もRTX 4060 8GBが優位ですが、ローカルLLMとFLUX/SDXLではRTX 3060 12GBが圧勝します。"
       ],
       "es": [
-        "Regla de r/LocalLLaMA: más cómputo acelera la respuesta, pero más VRAM decide si el modelo corre o colapsa.",
-        "La RTX 3060 12GB tiene bus de 192 bits (360 GB/s) frente a 128 bits (272 GB/s) de la RTX 4060 8GB: gana en capacidad Y ancho de banda.",
-        "Superar 7GB útiles en la 4060 provoca una caída abrupta al descargar capas por PCIe 4.0 x8 a la RAM."
+        "Regla práctica de la comunidad: «Más potencia de cómputo te da una respuesta más rápida. Más VRAM hace posible que recibas una respuesta».",
+        "La RTX 3060 12GB tiene un bus de memoria más amplio de 192-bit (360 GB/s) frente al bus de 128-bit (272 GB/s) de la RTX 4060 8GB. ¡Supera a la tarjeta más reciente TANTO en capacidad COMO en ancho de banda de memoria!",
+        "Cuando un modelo + la caché KV superan los ~7GB de VRAM utilizable de la 4060, su interfaz PCIe 4.0 x8 provoca una caída drástica de velocidad al transferir capas a la RAM del sistema.",
+        "La RTX 4060 8GB sigue ganando si solo te interesa jugar en 1080p (DLSS 3) y consumir menos energía (115W vs 170W), mientras que la RTX 3060 12GB gana con claridad para los LLM locales y FLUX/SDXL."
       ]
     },
     "comparisonTable": {
@@ -384,6 +504,16 @@
             "전용 VRAM (OS 여유분 제외)",
             "8 GB (가용 약 7.0 GB)",
             "12 GB (가용 약 11.0 GB) — 승"
+          ],
+          "ja": [
+            "専用VRAM（安全マージン）",
+            "8 GB（実質使用可能 ~7.0 GB）",
+            "12 GB（実質使用可能 ~11.0 GB）— 勝者"
+          ],
+          "es": [
+            "VRAM dedicada (margen de seguridad)",
+            "8 GB (~7.0 GB utilizables)",
+            "12 GB (~11.0 GB utilizables) — Ganadora"
           ]
         },
         {
@@ -396,6 +526,16 @@
             "메모리 버스 & 대역폭",
             "128-bit · 272 GB/s",
             "192-bit · 360 GB/s — 승"
+          ],
+          "ja": [
+            "メモリバス & 帯域幅",
+            "128-bit · 272 GB/s",
+            "192-bit · 360 GB/s — 勝者"
+          ],
+          "es": [
+            "Bus y ancho de banda de la memoria",
+            "128-bit · 272 GB/s",
+            "192-bit · 360 GB/s — Ganadora"
           ]
         },
         {
@@ -408,6 +548,16 @@
             "7B~8B (Q4_K_M) + 긴 문서",
             "약 38~44 tok/s (8K 안정)",
             "약 48~55 tok/s (32K 장문 여유)"
+          ],
+          "ja": [
+            "7B–8B（Q4_K_M）+ 8Kコンテキスト",
+            "~38–44 tok/s（きれいに収容）",
+            "~48–55 tok/s + 32Kコンテキスト"
+          ],
+          "es": [
+            "7B–8B (Q4_K_M) + contexto de 8K",
+            "~38–44 tok/s (cabe sin problemas)",
+            "~48–55 tok/s + contexto de 32K"
           ]
         },
         {
@@ -420,6 +570,16 @@
             "14B 추론 (DeepSeek-R1 / Phi-4)",
             "부분 RAM 오프로딩 (약 6~9 tok/s)",
             "VRAM 완전 적재 (약 22~28 tok/s) — 승"
+          ],
+          "ja": [
+            "14B推論モデル（DeepSeek-R1 / Phi-4）",
+            "一部RAMオフロード（~6–9 tok/s）",
+            "VRAM完全収容（~22–28 tok/s）— 勝者"
+          ],
+          "es": [
+            "Razonamiento con 14B (DeepSeek-R1 / Phi-4)",
+            "Transferencia parcial a la RAM (~6–9 tok/s)",
+            "Cabe íntegramente en la VRAM (~22–28 tok/s) — Ganadora"
           ]
         },
         {
@@ -432,6 +592,16 @@
             "FLUX.1 이미지 생성 (FP8/NF4)",
             "메모리 압박·RAM 스왑으로 느림",
             "FP8/NF4 실용 구간 (장당 약 35~50초)"
+          ],
+          "ja": [
+            "FLUX.1 Dev / Schnell（FP8/NF4）",
+            "容量ギリギリ、重いRAMスワップ発生",
+            "実用可能（1024px画像あたり~35–50s）"
+          ],
+          "es": [
+            "FLUX.1 Dev / Schnell (FP8/NF4)",
+            "Cabe muy justo, con mucho intercambio de datos con la RAM",
+            "Viable (~35–50s por imagen de 1024px)"
           ]
         },
         {
@@ -444,6 +614,16 @@
             "소비전력 & 게임(DLSS 3)",
             "115W · 최신 Ada 전성비 — 승",
             "170W · 구형 Ampere 아키텍처"
+          ],
+          "ja": [
+            "消費電力 & ゲーミング（DLSS 3）",
+            "115W · 新しいAdaアーキテクチャ — 勝者",
+            "170W · 旧Ampereアーキテクチャ"
+          ],
+          "es": [
+            "Consumo y juegos (DLSS 3)",
+            "115W · Arquitectura Ada más reciente — Ganadora",
+            "170W · Arquitectura Ampere más antigua"
           ]
         }
       ]
@@ -466,6 +646,16 @@
             "스펙표만 보면 2021년 출시된 RTX 3060 대신 최신 RTX 4060을 사는 것이 당연해 보입니다. 실제 1080p 게임 프레임도 4060이 15~20% 높고 전력도 훨씬 적게 먹습니다. 하지만 Reddit r/LocalLLaMA나 국내 로컬 AI 커뮤니티에서는 입을 모아 \"로컬 AI가 목적이라면 8GB 대신 3060 12GB를 사라\"고 조언합니다.",
             "핵심 원인은 LLM의 메모리 점유 방식에 있습니다. 8B Q4_K_M 모델 파일 자체는 약 4.9GB지만, Windows 11 화면 출력과 브라우저가 약 1.0GB를 기본 점유하고, 대화 기록과 PDF 원문을 담는 KV 캐시가 8K~32K로 늘어나면 순식간에 1.5~3.0GB가 추가됩니다.",
             "결국 RTX 4060(8GB)에서 총 점유량이 약 7.0GB를 넘는 순간, 남은 레이어가 PCIe 4.0 x8 버스를 통해 느린 시스템 RAM으로 넘어가면서 체감 속도가 초당 40토큰에서 5~8토큰으로 수직 낙하하는 \"절벽 현상\"이 발생합니다."
+          ],
+          "ja": [
+            "スペック表だけ見ると、2021年発売のRTX 3060より新しいRTX 4060を選ぶのは当然のアップグレードに思えます。1080pのゲームベンチマークでも、RTX 4060は消費電力を大幅に抑えつつ15–20%リードしています。それでもr/LocalLLaMAやローカルAI系Discordの無数のスレッドでは、AI用途の自作PCでは8GBカードを避けるよう一貫して助言されています。",
+            "その原因は、大規模言語モデル（LLM）のメモリ確保の仕組みにあります。7Bや8BのQ4_K_Mモデルファイルはディスク上で約4.9 GBなので、8 GBに余裕で収まりそうに思えます。しかしWindows 11のデスクトップ描画とブラウザだけで~1.0 GBが予約され、さらに会話履歴や貼り付けたPDFテキストを保持するKVキャッシュが、長い質問をした途端に1.5–3.0 GBほど一気に積み上がります。",
+            "RTX 4060で合計メモリ使用量が~7.0 GBを超えた瞬間、llama.cppやOllamaはあふれたレイヤーをPCIe 4.0 x8バス経由でより低速なDDR4/DDR5システムRAMへ追い出します。この挙動はユーザーの間で「崖から落ちるよう」と表現されており、生成速度は軽快な40 tok/sから、もっさりした5–8 tok/sまで一気に落ち込みます。"
+          ],
+          "es": [
+            "Sobre el papel, comprar una RTX 4060 más reciente en vez de una RTX 3060 de 2021 parece una mejora evidente. En las pruebas de rendimiento de juegos en 1080p, la RTX 4060 lleva una ventaja del 15–20% y consume mucha menos electricidad. Sin embargo, en miles de conversaciones en r/LocalLLaMA y en servidores de Discord dedicados a la IA local, los usuarios recomiendan una y otra vez evitar las tarjetas de 8GB al armar un equipo para IA.",
+            "La causa está en cómo asignan la memoria los grandes modelos de lenguaje. El archivo de un modelo 7B u 8B Q4_K_M ocupa unos 4.9 GB en disco, lo que parece dejar un margen de sobra respecto a los 8 GB. Sin embargo, la composición del escritorio de Windows 11 y tu navegador reservan ~1.0 GB, y la caché KV (que almacena tu historial de conversación y el texto que pegas de archivos PDF) pronto suma otros 1.5–3.0 GB en cuanto haces preguntas largas.",
+            "En cuanto la demanda total de memoria supera los ~7.0 GB en una RTX 4060, llama.cpp u Ollama transfiere las capas que no caben a la RAM DDR4/DDR5 del sistema, más lenta, a través del bus PCIe 4.0 x8. Los usuarios describen la experiencia como caer por un precipicio: la velocidad de generación se desploma de unos ágiles 40 tok/s a unos lentos 5–8 tok/s."
           ]
         }
       },
@@ -484,6 +674,14 @@
           "ko": [
             "로컬 LLM의 단어 출력 속도(tok/s)는 GPU 연산 코어보다 메모리 대역폭(GB/s)에 정직하게 비례합니다. 그런데 NVIDIA가 RTX 4060에서 메모리 버스를 128-bit(272 GB/s)로 축소한 반면, 구형 RTX 3060 12GB는 192-bit(360 GB/s)의 넓은 버스를 갖추고 있습니다.",
             "덕분에 실제 LM Studio·Ollama 실측에서도 3060 12GB는 7B~8B 대화 속도가 더 빠를 뿐만 아니라, 여유 4GB 덕분에 DeepSeek-R1 14B·Phi-4 14B·Qwen 2.5 Coder 14B까지 시스템 RAM으로 흘리지 않고 온전히 VRAM 안에서 돌릴 수 있습니다."
+          ],
+          "ja": [
+            "LLMのトークン生成では、語句を生成するたびにVRAMからモデルの重みを連続して読み込むため、純粋なゲームのFPSよりもメモリ帯域幅（GB/s）が速度を大きく左右します。NVIDIAはRTX 3060 12GBに360 GB/sを発揮する広い192-bitバスを搭載したのに対し、RTX 4060 8GBでは272 GB/sの狭い128-bitバスへと削減しました。",
+            "LM StudioやOllamaでの実測テストでも、この88 GB/sの差によってRTX 3060 12GBは7B–8Bチャットモデルで体感できるほど高いtok/sを記録し、同時に~4 GBの余剰VRAMによってQwen 2.5 Coder 14B、DeepSeek-R1-Distill 14B、Phi-4 14BをVRAM内に完全に収められます。"
+          ],
+          "es": [
+            "Como al generar tokens con un LLM se leen secuencialmente los pesos del modelo desde la VRAM por cada palabra generada, el ancho de banda de la memoria (GB/s) influye mucho más en la velocidad que los FPS brutos en juegos. NVIDIA equipó la RTX 3060 12GB con un amplio bus de 192-bit que ofrece 360 GB/s, mientras que en la RTX 4060 8GB redujo el bus a 128-bit y el ancho de banda a 272 GB/s.",
+            "En pruebas reales con LM Studio y Ollama, esos 88 GB/s adicionales permiten a la RTX 3060 12GB generar una cantidad notablemente mayor de tok/s con modelos de chat 7B–8B y, al mismo tiempo, disponer de ~4 GB de VRAM adicional para que Qwen 2.5 Coder 14B, DeepSeek-R1-Distill 14B o Phi-4 14B quepan íntegramente en la VRAM."
           ]
         }
       },
@@ -502,6 +700,14 @@
           "ko": [
             "이미 RTX 4060(8GB)을 보유 중이라면 굳이 서둘러 바꿀 필요는 없습니다. Qwen 2.5 7B, EXAONE 3.5 7.8B, Llama 3.1 8B, Qwen 2.5 Coder 7B(Q4_K_M)를 쓰고, LM Studio에서 Flash Attention과 KV Cache 양자화(Q8_0)를 켜두면 8GB에서도 쾌적하게 일할 수 있습니다.",
             "반면 지금 중고·가성비로 로컬 AI 전용 그래픽카드를 고르는 중이라면 30만 원대 RTX 3060 12GB가 부동의 가성비 왕이며, 예산이 더 있다면 16GB(RTX 4060 Ti 16GB / 5070 Ti) 또는 24GB(중고 RTX 3090)로 넘어가는 것이 커뮤니티 정석입니다."
+          ],
+          "ja": [
+            "すでにRTX 4060 8GBをお持ちでも、慌てる必要はありません。エントリー向けAIカードとしては今も十分優秀です。評価の高い7B–8B Q4_K_Mモデル（Qwen 2.5 7B、EXAONE 3.5 7.8B、Llama 3.1 8B、Qwen 2.5 Coder 7B）を中心に使い、LM StudioでFlash Attention＋Q8_0 KVキャッシュ量子化を有効にしましょう。画像生成もFLUXの代わりにSDXL 1.0を使えば、5–8秒ほどで素早くレンダリングできます。",
+            "これから低予算のローカルAI向けPCを組むなら、$250未満では中古のRTX 3060 12GBが依然として文句なしの王者です。さらに予算を上げてRTX 4060 Ti 16GB、RTX 4070 12GB、あるいは中古のRTX 3090 24GBを選べば、本格的な14B–32BモデルやFLUX.1 Devのワークフローも視野に入ります。"
+          ],
+          "es": [
+            "¿Ya tienes una RTX 4060 8GB? ¡No te preocupes, sigue siendo una tarjeta muy capaz para iniciarte en la IA! Quédate con los mejores modelos 7B–8B Q4_K_M (Qwen 2.5 7B, EXAONE 3.5 7.8B, Llama 3.1 8B, Qwen 2.5 Coder 7B), activa Flash Attention + la cuantización Q8_0 de la caché KV en LM Studio y usa SDXL 1.0 en lugar de FLUX para renderizar imágenes rápidamente en 5–8 segundos.",
+            "¿Buscas una tarjeta específicamente para armar un equipo económico de IA local? Una RTX 3060 12GB usada sigue siendo la reina indiscutible por menos de $250, mientras que dar el salto a una RTX 4060 Ti 16GB, una RTX 4070 12GB o una RTX 3090 24GB usada te permite abordar flujos de trabajo exigentes con modelos 14B–32B y FLUX.1 Dev."
           ]
         }
       }
@@ -509,7 +715,9 @@
     "communityVerdict": {
       "title": {
         "en": "Community Consensus Verdict (r/LocalLLaMA)",
-        "ko": "커뮤니티 실사용 최종 총평 (r/LocalLLaMA & 국내 유저 종합)"
+        "ko": "커뮤니티 실사용 최종 총평 (r/LocalLLaMA & 국내 유저 종합)",
+        "ja": "コミュニティの総意（r/LocalLLaMA）",
+        "es": "Veredicto de consenso de la comunidad (r/LocalLLaMA)"
       },
       "pros": {
         "en": [
@@ -519,6 +727,14 @@
         "ko": [
           "RTX 3060 12GB: 14B 추론·코딩 모델 & FLUX FP8 완전 적재 + 더 넓은 360 GB/s 대역폭.",
           "RTX 4060 8GB: 115W 저전력·저발열, 7B~8B 일상 대화 쾌적, 게임(DLSS 3) 성능 우위."
+        ],
+        "ja": [
+          "RTX 3060 12GB：14B推論・コーディングモデルやFLUX FP8をVRAMに収容でき、360 GB/sの高い帯域幅も強みです。",
+          "RTX 4060 8GB：低発熱・静音な115Wの省電力性で7B–8Bチャットに好適なうえ、DLSS 3対応の優れた1080pゲーミング性能を備えています。"
+        ],
+        "es": [
+          "RTX 3060 12GB: Los modelos de razonamiento y programación 14B y FLUX FP8 caben en la VRAM + mayor ancho de banda de 360 GB/s.",
+          "RTX 4060 8GB: Eficiente con sus 115W, fresca y silenciosa, excelente para chat con modelos 7B–8B + rendimiento superior en juegos en 1080p con DLSS 3."
         ]
       },
       "cons": {
@@ -529,11 +745,21 @@
         "ko": [
           "RTX 4060 8GB: 가용 7GB 초과 시 PCIe x8 오프로딩 속도 절벽, 14B·FLUX 활용 제약.",
           "RTX 3060 12GB: 구형 세대, 170W 소비전력, DLSS 3 미지원."
+        ],
+        "ja": [
+          "RTX 4060 8GB：~7GBを超えると厳しいRAMオフロードの崖に突き当たり、14BやFLUXでは苦戦します。",
+          "RTX 3060 12GB：旧世代で消費電力も170Wと高く、重い学習用途では純粋なFP16演算性能が低めです。"
+        ],
+        "es": [
+          "RTX 4060 8GB: La velocidad se desploma al transferir datos a la RAM cuando supera los ~7GB. Tiene dificultades con los modelos 14B y FLUX.",
+          "RTX 3060 12GB: Generación más antigua, mayor consumo de 170W y menor potencia de cómputo bruto FP16 para entrenamientos exigentes."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Gaming-first → RTX 4060 (8GB). Local AI-first (LLMs, coding, FLUX) → RTX 3060 (12GB) wins hands down.",
-        "ko": "최종 결론: 게임 위주 + 가벼운 7B AI → RTX 4060(8GB) / 로컬 AI·14B 추론·이미지 생성 우선 → RTX 3060(12GB) 압승!"
+        "ko": "최종 결론: 게임 위주 + 가벼운 7B AI → RTX 4060(8GB) / 로컬 AI·14B 추론·이미지 생성 우선 → RTX 3060(12GB) 압승!",
+        "ja": "結論：ゲーム最優先なら → RTX 4060（8GB）。ローカルAI最優先（LLM、コーディング、FLUX）なら → RTX 3060（12GB）の圧勝です。",
+        "es": "En resumen: Si tu prioridad son los juegos → RTX 4060 (8GB). Si tu prioridad es la IA local (LLM, programación, FLUX) → la RTX 3060 (12GB) gana por amplio margen."
       }
     },
     "relatedDeviceSlugs": [
@@ -598,20 +824,24 @@
         "가장 중요한 실사용 경고: 맥북 에어는 팬이 없는(Fanless) 구조라 14B 이상 모델을 연속 실행하면 하판이 금세 뜨거워지며 속도 저하가 옵니다. 장시간 서버·코딩용은 쿨링팬이 있는 Mac mini M4나 MacBook Pro가 훨씬 낫습니다."
       ],
       "ja": [
-        "16GBはmacOSとブラウザで5〜6GB消費するため実質10〜11GB。24GBが14Bモデルを快適に使う最低ラインです。",
-        "Apple SiliconではGGUFよりApple純正MLX（LM Studio対応）が高速かつ省電力です。",
-        "MacBook Airはファンレスのため長時間の連続推論では底面が熱くなりスロットリングが発生します。常時稼働ならファン内蔵のMac mini M4やMacBook Proが有利です。"
+        "16GBユニファイドメモリでは、macOSとブラウザ・IDEを差し引くと残りは~10–11 GB程度になります。7B–8Bには十分ですが、マルチタスクを多用すると窮屈です。",
+        "24GBユニファイドメモリ（安全枠 ~16.8 GB）がコミュニティにおける最低ラインのスイートスポットで、14Bの推論・コーディングモデルを12–20 tok/sでスムーズに動かせます。",
+        "Apple MLX（LM Studioやmlx-lmに組み込み）は、Apple Silicon上で速度・バッテリー効率ともに標準のGGUFを一貫して上回ります。",
+        "重要な注意点：MacBook Airはファンレス設計のため、14B+モデルを長時間連続稼働させると底面がすぐ熱くなり、サーマルスロットリングが発生します。常時稼働のサーバー用途ならMac mini M4またはMacBook Proを選ぶべきです。"
       ],
       "es": [
-        "16GB deja solo ~10–11GB libres tras macOS y el navegador; 24GB es el mínimo recomendado para modelos 14B a 12–20 tok/s.",
-        "Apple MLX (integrado en LM Studio) supera en velocidad y eficiencia a GGUF en Apple Silicon.",
-        "Advertencia clave: el MacBook Air no tiene ventilador y se calienta rápido en sesiones largas de 14B+; para uso continuo conviene Mac mini M4 o MacBook Pro."
+        "Con 16GB de memoria unificada, solo te quedan ~10–11 GB después de descontar lo que usan macOS + el navegador o el IDE. Es excelente para modelos 7B–8B, pero se queda justo si haces muchas tareas a la vez.",
+        "Los 24GB de memoria unificada (~16.8 GB disponibles con margen de seguridad) son el mínimo que la comunidad considera ideal para ejecutar con fluidez modelos de razonamiento y programación 14B a 12–20 tok/s.",
+        "Apple MLX (integrado en LM Studio y mlx-lm) supera sistemáticamente al GGUF estándar en Apple Silicon tanto en velocidad como en eficiencia en el uso de la batería.",
+        "Advertencia importante: El MacBook Air no tiene ventilador. Las sesiones largas e ininterrumpidas con modelos 14B+ calientan rápidamente la parte inferior del chasis y provocan una reducción del rendimiento por temperatura. Si vas a usarlo como servidor de forma continua, deberías comprar un Mac mini M4 o un MacBook Pro."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Real-World Apple M4 Local LLM Performance (MLX 4-bit)",
-        "ko": "Apple M4 시리즈 실사용 로컬 LLM 체감 속도 및 발열 비교 (MLX 4-bit 기준)"
+        "ko": "Apple M4 시리즈 실사용 로컬 LLM 체감 속도 및 발열 비교 (MLX 4-bit 기준)",
+        "ja": "Apple M4の実測ローカルLLM性能（MLX 4-bit）",
+        "es": "Rendimiento real de los LLM locales en Apple M4 (MLX 4-bit)"
       },
       "headers": {
         "en": [
@@ -627,6 +857,20 @@
           "7B~8B 속도",
           "14B 속도",
           "장시간 발열 제어"
+        ],
+        "ja": [
+          "Macモデル",
+          "安全AIメモリ（70%）",
+          "7B–8B速度",
+          "14B速度",
+          "連続冷却性能"
+        ],
+        "es": [
+          "Modelo de Mac",
+          "Memoria para IA con margen de seguridad (70%)",
+          "Velocidad con 7B–8B",
+          "Velocidad con 14B",
+          "Refrigeración en uso continuo"
         ]
       },
       "rows": [
@@ -644,6 +888,20 @@
             "30~45 tok/s",
             "빠듯함(브라우저 열면 스왑)",
             "팬리스(하판 발열 빠름)"
+          ],
+          "ja": [
+            "MacBook Air M4（16GB · 120 GB/s）",
+            "~11.2 GB",
+            "30–45 tok/s",
+            "窮屈（ブラウザ併用でスワップ発生）",
+            "ファンレス（発熱が早い）"
+          ],
+          "es": [
+            "MacBook Air M4 (16GB · 120 GB/s)",
+            "~11.2 GB",
+            "30–45 tok/s",
+            "Justo (usa memoria de intercambio si el navegador está abierto)",
+            "Sin ventilador (se calienta rápido)"
           ]
         },
         {
@@ -660,6 +918,20 @@
             "30~45 tok/s",
             "12~20 tok/s (실전 적정선)",
             "팬리스(장시간 시 속도 저하)"
+          ],
+          "ja": [
+            "MacBook Air M4（24GB · 120 GB/s）",
+            "~16.8 GB",
+            "30–45 tok/s",
+            "12–20 tok/s（スイートスポット）",
+            "ファンレス（長時間ループでスロットリング）"
+          ],
+          "es": [
+            "MacBook Air M4 (24GB · 120 GB/s)",
+            "~16.8 GB",
+            "30–45 tok/s",
+            "12–20 tok/s (punto ideal)",
+            "Sin ventilador (reduce el rendimiento en bucles prolongados)"
           ]
         },
         {
@@ -676,6 +948,20 @@
             "32~48 tok/s",
             "14~20 tok/s",
             "쿨링팬 내장(장시간 안정) — 승"
+          ],
+          "ja": [
+            "Mac mini M4（24GB · 120 GB/s）",
+            "~16.8 GB",
+            "32–48 tok/s",
+            "14–20 tok/s",
+            "アクティブファン（24/7安定稼働）— 勝者"
+          ],
+          "es": [
+            "Mac mini M4 (24GB · 120 GB/s)",
+            "~16.8 GB",
+            "32–48 tok/s",
+            "14–20 tok/s",
+            "Refrigeración activa con ventilador (estable 24/7) — Ganador"
           ]
         },
         {
@@ -692,6 +978,20 @@
             "65~85 tok/s",
             "32~42 tok/s (32B도 16 tok/s)",
             "듀얼 팬 (워크스테이션급)"
+          ],
+          "ja": [
+            "MacBook Pro M4 Pro（48GB · 273 GB/s）",
+            "~33.6 GB",
+            "65–85 tok/s",
+            "32–42 tok/s（+32B @ 16 tok/s）",
+            "デュアルファン（ワークステーション級）"
+          ],
+          "es": [
+            "MacBook Pro M4 Pro (48GB · 273 GB/s)",
+            "~33.6 GB",
+            "65–85 tok/s",
+            "32–42 tok/s (+32B a 16 tok/s)",
+            "Dos ventiladores (nivel de estación de trabajo)"
           ]
         }
       ]
@@ -700,7 +1000,9 @@
       {
         "heading": {
           "en": "1. Why 16GB Feels Fine on Day One — Until You Open Chrome & VS Code",
-          "ko": "1. 16GB 맥북 에어가 첫날엔 괜찮다가 실무에서 답답해지는 이유"
+          "ko": "1. 16GB 맥북 에어가 첫날엔 괜찮다가 실무에서 답답해지는 이유",
+          "ja": "1. 初日は16GBでも十分と感じる理由 — ChromeとVS Codeを開くまでは",
+          "es": "1. Por qué 16GB parecen suficientes el primer día, hasta que abres Chrome y VS Code"
         },
         "paragraphs": {
           "en": [
@@ -710,13 +1012,23 @@
           "ko": [
             "아무 앱도 안 켠 상태에서 16GB 맥북 에어 M4로 로컬 AI를 테스트하면 8B는 물론 14B까지도 얼핏 잘 열리는 것처럼 보입니다. 하지만 실사용자들이 공통적으로 지적하는 함정은 \"실제 업무 환경\"입니다. 크롬 탭 15개, 메신저, VS Code를 함께 띄우면 macOS 기본 점유량이 이미 5~6GB를 넘습니다.",
             "이 상태에서 9GB짜리 14B 모델을 올리면 macOS SSD 메모리 스왑이 심하게 걸려 화면 전체가 버벅거립니다. 반면 24GB 모델은 백그라운드에 7B~14B 모델을 상주시켜 두고도 멀티태스킹이 전혀 흔들리지 않습니다."
+          ],
+          "ja": [
+            "ほかに何も開いていないクリーンな起動直後のmacOSなら、16GBのMacBook Air M4でも理論上は8Bや、ギリギリながら14BのQ4_K_Mモデルをロードできます。しかし実際の購入者が普段の作業ですぐ気づく落とし穴があります。ブラウザのタブを15個、Slack、VS Codeを開いた時点で、macOSはすでにユニファイドメモリを5–6 GB消費しているのです。",
+            "その上から9 GBの14Bモデルをロードしようとすると、macOSがSSDへの激しいメモリスワップを起こし、MacのUIもトークン出力もカクつきます。24GBに増設しておけばこうしたメモリ圧迫がなくなり、7B–14Bのローカルアシスタントを一日中バックグラウンドに常駐させておけます。"
+          ],
+          "es": [
+            "Cuando macOS acaba de arrancar y no hay nada más abierto, técnicamente un MacBook Air M4 de 16GB puede cargar un modelo 8B o incluso, por muy poco, uno 14B Q4_K_M. Quienes lo usan a diario pronto descubren el inconveniente durante la jornada laboral: en cuanto tienes abiertas 15 pestañas del navegador, Slack y VS Code, macOS ya consume 5–6 GB de memoria unificada.",
+            "Si además intentas cargar un modelo 14B de 9 GB, macOS empieza a usar intensivamente el SSD como memoria de intercambio, lo que provoca interrupciones tanto en la interfaz de tu portátil como en la generación de tokens. Dar el salto a 24GB elimina esa presión sobre la memoria y permite que los asistentes locales 7B–14B permanezcan cargados en segundo plano todo el día."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Fanless Reality: Quick Prompts vs. Continuous Agent Loops",
-          "ko": "2. 팬리스(무소음)의 양면성: 가벼운 질문 OK, 장시간 코딩 루프는 주의"
+          "ko": "2. 팬리스(무소음)의 양면성: 가벼운 질문 OK, 장시간 코딩 루프는 주의",
+          "ja": "2. ファンレスの現実：単発プロンプト vs 連続エージェントループ",
+          "es": "2. La realidad de prescindir del ventilador: consultas rápidas frente a bucles continuos de agentes"
         },
         "paragraphs": {
           "en": [
@@ -726,6 +1038,14 @@
           "ko": [
             "맥북 에어 M4는 짧은 이메일 교정, 1~2분짜리 문서 요약, 카페·비행기 오프라인 질문에는 팬 소음 0dB로 완벽합니다. 하지만 DeepSeek-R1의 긴 추론이나 자동화 코딩 에이전트를 5분 이상 연속 실행하면 알루미늄 하판이 빠르게 달아오르며 쓰로틀링으로 속도가 떨어집니다.",
             "로컬 AI를 하루 종일 띄워두는 개발자라면 데스크톱 가성비 끝판왕인 Mac mini M4(24GB, 쿨링팬 내장)나, 대역폭이 2.2배(273 GB/s)로 뛰는 MacBook Pro M4 Pro(24GB/48GB)가 실사용 만족도가 훨씬 높습니다."
+          ],
+          "ja": [
+            "MacBook Airユーザーは、短いメールの下書きやPDFの要約、フライト中のメモ作成などでファンノイズが一切しない点を高く評価しています。しかし、DeepSeek-R1の思考チェーンの実行や自動コーディングエージェントの稼働など、数分にわたる長時間の生成を行うと、Airのアルミ製パッシブヒートシンクは3–5分で熱容量の限界に達します。",
+            "ローカルのコーディングサーバーを常時稼働させたり、一時間におよぶ会議の文字起こしを毎日行ったりする場合、Redditのオーナーたちはデスクトップ向けの予算ならMac mini M4 (24GB)、ノートならM4 Airの120 GB/sの倍以上となる273 GB/sのメモリ帯域幅を備えたMacBook Pro M4 Pro (24GB/48GB)を強く推奨しています。"
+          ],
+          "es": [
+            "A los usuarios del MacBook Air les encanta que no se oiga ningún ventilador al redactar correos breves, resumir PDF o tomar notas durante un vuelo. Sin embargo, la generación continua durante varios minutos —por ejemplo, al ejecutar cadenas de razonamiento de DeepSeek-R1 o agentes de programación automatizados— satura el disipador pasivo de aluminio del Air en 3–5 minutos.",
+            "Si mantienes servidores locales de programación en funcionamiento continuo o transcribes reuniones de una hora a diario, los usuarios de Reddit recomiendan encarecidamente el Mac mini M4 (24GB) si tu presupuesto es para un equipo de escritorio o el MacBook Pro M4 Pro (24GB/48GB), cuyo ancho de banda de 273 GB/s supera con creces el doble de los 120 GB/s del M4 Air."
           ]
         }
       }
@@ -733,7 +1053,9 @@
     "communityVerdict": {
       "title": {
         "en": "Mac Owner Verdict: 16GB vs. 24GB vs. Pro",
-        "ko": "맥 실사용자 최종 결론 (Air 16GB vs 24GB vs mini/Pro)"
+        "ko": "맥 실사용자 최종 결론 (Air 16GB vs 24GB vs mini/Pro)",
+        "ja": "Macオーナーの評価：16GB vs. 24GB vs. Pro",
+        "es": "Veredicto de los usuarios de Mac: 16GB vs. 24GB vs. Pro"
       },
       "pros": {
         "en": [
@@ -743,6 +1065,14 @@
         "ko": [
           "Apple MLX 조합 시 소음 0dB 및 압도적인 배터리 효율.",
           "24GB 모델이면 14B 모델도 초당 12~20토큰으로 실무 읽기 속도 충분."
+        ],
+        "ja": [
+          "静音動作に加え、Apple MLXによる驚くほどのバッテリー効率を実現しています。",
+          "24GBモデルのAirなら14Bモデルが12–20 tok/sで動作し、日常業務でも十分快適に読める速度です。"
+        ],
+        "es": [
+          "Funcionamiento silencioso y una eficiencia energética asombrosa al usar la batería con Apple MLX.",
+          "El Air de 24GB ejecuta modelos de 14B a 12–20 tok/s, una velocidad que permite leer las respuestas sin problemas en el trabajo diario."
         ]
       },
       "cons": {
@@ -753,11 +1083,21 @@
         "ko": [
           "기본 M4 대역폭(120 GB/s) 한계로 32B 모델은 5~9 tok/s로 답답함.",
           "팬리스 에어는 장시간 연속 생성 시 하판 발열 및 쓰로틀링 발생."
+        ],
+        "ja": [
+          "ベースM4の120 GB/sの帯域幅では、32Bモデルが5–9 tok/sまで落ち込み、動作がもたつきます。",
+          "ファンレスのAir筐体は、連続したコーディングやエージェント実行時に目立って発熱します。"
+        ],
+        "es": [
+          "El ancho de banda de 120 GB/s del M4 básico reduce la velocidad de los modelos de 32B a unos lentos 5–9 tok/s.",
+          "El chasis sin ventilador del Air se calienta de forma perceptible durante sesiones prolongadas de programación o ejecución de agentes."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: For occasional offline AI on the go, pick MacBook Air M4 24GB + LM Studio (MLX). For heavy daily coding or 32B models, choose Mac mini M4 or MacBook Pro M4 Pro/Max.",
-        "ko": "최종 결론: 휴대하며 가끔 쓰는 로컬 AI는 MacBook Air M4 24GB + LM Studio(MLX), 장시간 코딩·32B 모델은 Mac mini M4 또는 MacBook Pro M4 Pro 이상이 정답입니다."
+        "ko": "최종 결론: 휴대하며 가끔 쓰는 로컬 AI는 MacBook Air M4 24GB + LM Studio(MLX), 장시간 코딩·32B 모델은 Mac mini M4 또는 MacBook Pro M4 Pro 이상이 정답입니다.",
+        "ja": "結論：外出先でときどきオフラインAIを使う程度なら、MacBook Air M4 24GB + LM Studio (MLX)がおすすめです。毎日のヘビーなコーディングや32Bモデルを扱うなら、Mac mini M4またはMacBook Pro M4 Pro/Maxを選びましょう。",
+        "es": "En resumen: Si usas la IA sin conexión de vez en cuando cuando estás fuera de casa, elige el MacBook Air M4 24GB + LM Studio (MLX). Para programar intensivamente a diario o ejecutar modelos de 32B, elige el Mac mini M4 o el MacBook Pro M4 Pro/Max."
       }
     },
     "relatedDeviceSlugs": [
@@ -833,7 +1173,9 @@
     "comparisonTable": {
       "caption": {
         "en": "Multilingual Local LLM User Comparison (8GB VRAM / 16GB Mac Tier)",
-        "ko": "8GB VRAM / 맥 16GB 기준 한국어·다국어 로컬 AI 3대장 실사용 비교"
+        "ko": "8GB VRAM / 맥 16GB 기준 한국어·다국어 로컬 AI 3대장 실사용 비교",
+        "ja": "多言語ローカルLLMユーザー比較（8GB VRAM / 16GB Macクラス）",
+        "es": "Comparativa de LLM multilingües en local según los usuarios (equipos con 8GB de VRAM / Mac de 16GB)"
       },
       "headers": {
         "en": [
@@ -844,6 +1186,18 @@
         ],
         "ko": [
           "평가 항목",
+          "EXAONE 3.5 (7.8B)",
+          "Qwen 2.5 (7B)",
+          "Gemma 2 (9B)"
+        ],
+        "ja": [
+          "項目",
+          "EXAONE 3.5 (7.8B)",
+          "Qwen 2.5 (7B)",
+          "Gemma 2 (9B)"
+        ],
+        "es": [
+          "Categoría",
           "EXAONE 3.5 (7.8B)",
           "Qwen 2.5 (7B)",
           "Gemma 2 (9B)"
@@ -862,6 +1216,18 @@
             "★★★★★ 네이티브급 (최강)",
             "★★★★☆ 가끔 번역투/한자어",
             "★★★★☆ 부드러운 문체"
+          ],
+          "ja": [
+            "自然な韓国語のトーン",
+            "★★★★★ ネイティブ級",
+            "★★★★☆ ときどき直訳調の表現あり",
+            "★★★★☆ 温かみがあり読みやすい"
+          ],
+          "es": [
+            "Naturalidad del tono en coreano",
+            "★★★★★ Nivel nativo",
+            "★★★★☆ Algunas expresiones literales",
+            "★★★★☆ Tono cercano y fácil de leer"
           ]
         },
         {
@@ -876,6 +1242,18 @@
             "★★☆☆☆ 한·영 특화",
             "★★★★★ 다국어 최강",
             "★★★★☆ 우수"
+          ],
+          "ja": [
+            "日本語 / スペイン語 / 欧州言語",
+            "★★☆☆☆ KO/EN特化",
+            "★★★★★ 最高クラスの多言語性能",
+            "★★★★☆ 優れた文章力"
+          ],
+          "es": [
+            "Japonés / español / idiomas de la UE",
+            "★★☆☆☆ Especialista en KO/EN",
+            "★★★★★ Excelente en varios idiomas",
+            "★★★★☆ Muy buena redacción"
           ]
         },
         {
@@ -890,6 +1268,18 @@
             "★★★☆☆ 무난함",
             "★★★★★ 동급 최강",
             "★★★☆☆ 보통"
+          ],
+          "ja": [
+            "コーディング＆厳格なJSON",
+            "★★★☆☆ 優秀な補助役",
+            "★★★★★ クラス最高",
+            "★★★☆☆ まずまず"
+          ],
+          "es": [
+            "Programación y JSON estricto",
+            "★★★☆☆ Buen asistente",
+            "★★★★★ El mejor de su categoría",
+            "★★★☆☆ Aceptable"
           ]
         },
         {
@@ -904,6 +1294,18 @@
             "32K (회의록 요약 우수)",
             "32K~128K (초장문 유리)",
             "8K (짧아서 분할 필요)"
+          ],
+          "ja": [
+            "長文PDFコンテキスト",
+            "32K（文字起こしに最適）",
+            "32K–128K（優秀）",
+            "8K（短め・分割が必要）"
+          ],
+          "es": [
+            "Ventana de contexto para PDF extensos",
+            "32K (Excelente para transcripciones)",
+            "32K–128K (Excelente)",
+            "8K (Limitada, hay que dividir el documento)"
           ]
         },
         {
@@ -918,6 +1320,18 @@
             "EXAONE Research",
             "Apache 2.0 (상업 자유)",
             "Gemma 이용약관"
+          ],
+          "ja": [
+            "ライセンス",
+            "EXAONE Research",
+            "Apache 2.0（商用利用OK）",
+            "Gemma Terms of Use"
+          ],
+          "es": [
+            "Licencia",
+            "EXAONE Research",
+            "Apache 2.0 (Uso comercial permitido)",
+            "Condiciones de uso de Gemma"
           ]
         }
       ]
@@ -926,7 +1340,9 @@
       {
         "heading": {
           "en": "1. Why EXAONE 3.5 Surprises Korean Office Users",
-          "ko": "1. 한국 직장인·대학생이 EXAONE 3.5에 열광하는 이유"
+          "ko": "1. 한국 직장인·대학생이 EXAONE 3.5에 열광하는 이유",
+          "ja": "1. EXAONE 3.5が韓国のオフィスユーザーを驚かせる理由",
+          "es": "1. Por qué EXAONE 3.5 sorprende a quienes trabajan en oficinas en Corea"
         },
         "paragraphs": {
           "en": [
@@ -936,13 +1352,23 @@
           "ko": [
             "대부분의 해외 오픈소스 모델은 영어·중국어 비중이 압도적으로 높아 한국어 보고서나 공문서를 요약할 때 어색한 직역투가 튀어나오곤 합니다. LG AI연구원이 고품질 한국어·영어 말뭉치로 집중 학습시킨 EXAONE 3.5는 이 지점에서 확실한 차이를 보여줍니다.",
             "실제 사용자 후기들을 보면 존댓말 톤앤매너 유지, 한국 특유의 행정·사회적 맥락 이해, 그리고 Whisper나 클로바노트 회의 녹취록을 임원 보고용 핵심 불릿으로 깔끔하게 다듬는 작업에서 8B 체급 중 가장 만족도가 높습니다."
+          ],
+          "ja": [
+            "欧米や中国のオープンウェイトモデルの多くは英語と中国語のコーパスを中心に学習しているため、韓国語のビジネスメールや法的通知、講義の文字起こしを要約する際に微妙な硬さが出がちです。LG AI Researchは、高品質な韓国語および英語のデータセットを用いてEXAONE 3.5を徹底的に学習させました。",
+            "実際の使用感として、EXAONE 3.5 7.8Bは丁寧な敬語（존댓말）を的確に使いこなし、韓国語特有の慣用表現を保ったまま、乱雑なWhisperやClovaNoteの文字起こしを不自然な言い回しほぼゼロで経営層向けの箇条書きにまとめられると韓国ユーザーから報告されています。"
+          ],
+          "es": [
+            "La mayoría de los modelos occidentales y chinos de pesos abiertos se entrenan principalmente con corpus en inglés y chino, lo que da lugar a cierta rigidez al resumir correos empresariales, avisos legales o transcripciones de clases en coreano. LG AI Research entrenó EXAONE 3.5 con una gran cantidad de datos de alta calidad en coreano e inglés.",
+            "En la práctica, los usuarios coreanos señalan que EXAONE 3.5 7.8B domina las fórmulas de cortesía (존댓말), conserva los modismos coreanos y convierte transcripciones desordenadas de Whisper o ClovaNote en listas de puntos clave listas para presentar a la dirección, prácticamente sin expresiones forzadas."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Why Qwen 2.5 Still Wins as Your Daily All-Rounder & Developer Engine",
-          "ko": "2. 그럼에도 Qwen 2.5를 함께 설치해 둬야 하는 이유"
+          "ko": "2. 그럼에도 Qwen 2.5를 함께 설치해 둬야 하는 이유",
+          "ja": "2. Qwen 2.5が日常の万能モデル＆開発エンジンとして依然強い理由",
+          "es": "2. Por qué Qwen 2.5 sigue siendo la mejor opción como modelo de uso diario y motor de programación"
         },
         "paragraphs": {
           "en": [
@@ -952,6 +1378,14 @@
           "ko": [
             "반면 Qwen 2.5의 강점은 압도적인 \"도구 호환성\"과 \"칼 같은 지시 이행력\"입니다. Ollama·LM Studio·VS Code 확장 등 모든 툴이 최우선으로 지원하며, \"아래 4개 키로 JSON만 출력해\" 같은 엄격한 업무 프롬프트와 코딩·수학에서 동급 최고 점수를 기록합니다. 또한 Apache 2.0 라이선스라 상업 프로젝트에도 부담이 없습니다.",
             "실전 고수들의 결론은 단순합니다. 두 모델 합쳐 디스크 용량이 10GB도 안 되므로 둘 다 받아두고, 한국어 문서 요약·보고서는 EXAONE 3.5, 코딩·데이터 정리·일본어/영어 작업은 Qwen 2.5로 나눠 쓰는 것이 최고입니다."
+          ],
+          "ja": [
+            "Qwen 2.5の強みは、圧倒的なエコシステムと指示への忠実さにあります。Ollama、LM Studio、vLLM、Continue.devといった主要ランタイムはいずれも、公開初日からQwen 2.5向けの最適化を提供しています。厳格なフォーマット指定（「これら4つのキーだけを含む有効なJSONのみを返せ」）にも競合モデルよりはるかに確実に従い、Apache 2.0による商用利用の自由さも備えています。",
+            "パワーユーザーが実践している最も賢い8GB/16GB環境は、両方インストールすることです（合計ディスク容量は10 GB未満です！）。韓国語のビジネス文書作成や要約にはEXAONE 3.5を使い、コーディングやデータ表の作成、多言語翻訳にはQwen 2.5に切り替えて運用します。"
+          ],
+          "es": [
+            "Qwen 2.5 destaca por su dominio del ecosistema y su rigor al seguir instrucciones. Todos los principales entornos de ejecución —Ollama, LM Studio, vLLM, Continue.dev— ofrecen optimizaciones para Qwen 2.5 desde el primer día. Sigue instrucciones de formato estrictas (\"devuelve ÚNICAMENTE JSON válido con estas 4 claves\") con mucha más fiabilidad que otros modelos similares y ofrece la libertad de uso comercial de Apache 2.0.",
+            "¿Cuál es la configuración más inteligente que usan los usuarios avanzados con 8GB/16GB? Instala AMBOS (¡ocupan menos de 10 GB de espacio en disco en total!): usa EXAONE 3.5 para redactar y resumir textos empresariales en coreano y cambia a Qwen 2.5 para programar, crear tablas de datos y traducir entre varios idiomas."
           ]
         }
       }
@@ -959,7 +1393,9 @@
     "communityVerdict": {
       "title": {
         "en": "Community Pick by Use Case",
-        "ko": "목적별 실사용자 최종 추천"
+        "ko": "목적별 실사용자 최종 추천",
+        "ja": "用途別コミュニティ推奨モデル",
+        "es": "La elección de la comunidad según el uso"
       },
       "pros": {
         "en": [
@@ -969,6 +1405,14 @@
         "ko": [
           "EXAONE 3.5: 번역투 없는 한국어 보고서·회의록 요약 최강.",
           "Qwen 2.5: Apache 2.0 상업 자유, 코딩·JSON·다국어 만능."
+        ],
+        "ja": [
+          "EXAONE 3.5：比類のない自然な韓国語のトーンと、32Kの文字起こし要約性能を備えています。",
+          "Qwen 2.5：Apache 2.0の自由度、トップクラスのコーディング/JSON精度、幅広い多言語対応力があります。"
+        ],
+        "es": [
+          "EXAONE 3.5: Naturalidad inigualable en coreano y resumen de transcripciones con un contexto de 32K.",
+          "Qwen 2.5: Libertad de Apache 2.0, precisión de primer nivel en programación y JSON, y fluidez en todos los idiomas del mundo."
         ]
       },
       "cons": {
@@ -979,11 +1423,21 @@
         "ko": [
           "EXAONE 3.5: 글로벌 에이전트/툴 생태계 정보 적음, 상업 배포 시 라이선스 확인 필요.",
           "Qwen 2.5: 한국어 감성 글쓰기에서 간혹 번역투 표현 발생."
+        ],
+        "ja": [
+          "EXAONE 3.5：グローバルでのツール呼び出しエコシステムは小規模で、商用製品への利用前にはResearchライセンスの確認が必要です。",
+          "Qwen 2.5：慣用的な韓国語表現で、ときどき微妙な翻訳調の言い回しが出ることがあります。"
+        ],
+        "es": [
+          "EXAONE 3.5: Ecosistema global más reducido para la invocación de herramientas. Consulta la licencia Research antes de usarlo en productos comerciales.",
+          "Qwen 2.5: Al usar expresiones idiomáticas en coreano, a veces se nota ligeramente que el texto parece traducido."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Keep Qwen 2.5 as your global Swiss-army model, and pair it with EXAONE 3.5 if you write or summarize Korean documents daily.",
-        "ko": "최종 결론: 순수 한국어 문서·보고서 감성은 EXAONE 3.5, 코딩·업무 자동화·다국어 만능은 Qwen 2.5 — 10GB만 투자해 둘 다 설치하는 것이 정석입니다!"
+        "ko": "최종 결론: 순수 한국어 문서·보고서 감성은 EXAONE 3.5, 코딩·업무 자동화·다국어 만능은 Qwen 2.5 — 10GB만 투자해 둘 다 설치하는 것이 정석입니다!",
+        "ja": "結論：万能なグローバルモデルとしてQwen 2.5を常備しつつ、韓国語の文書作成や要約を日常的に行うならEXAONE 3.5を併用するのがおすすめです。",
+        "es": "En resumen: Usa Qwen 2.5 como modelo versátil para trabajar en cualquier idioma y combínalo con EXAONE 3.5 si redactas o resumes documentos en coreano a diario."
       }
     },
     "relatedDeviceSlugs": [
@@ -1043,12 +1497,24 @@
         "100% 프라이버시 해결: 웹 버전의 중국 서버 데이터 수집 우려 없이, MIT 라이선스 Distill 모델을 내 PC에서 인터넷을 끊고 안전하게 실행할 수 있습니다.",
         "실사용 \"20 tok/s 법칙\": 답변 전에 400~1,200개의 `<think>` 사고 과정을 먼저 생성하므로, 초당 8토큰 같은 느린 환경에서는 질문 하나에 1~2분을 기다려야 해 답답합니다.",
         "단순 잡담은 일반 모델(Qwen 2.5 / EXAONE)에 맡기고, DeepSeek-R1은 복잡한 버그 원인 분석·아키텍처 설계·수학/논리 검증 전용으로 쓰는 것이 커뮤니티 정석입니다."
+      ],
+      "ja": [
+        "100%プライバシー保護の優位性：MITライセンスのDeepSeek-R1-Distillをローカルで動かせば外部サーバーにデータを一切送信しないため、DeepSeek Webにおける#1のプライバシー懸念を解消できます。",
+        "20 tok/sの目安：R1は回答を出力する前に400–1,200トークンの非表示の`<think>`推論トークンを生成するため、8 tok/sの環境では返信ごとに1–2分待たされることになります。",
+        "R1 Distill 14B/32Bは「設計者＆バグハンター」として活用しましょう。思考プロセスを持たないモデル（Qwen 2.5）のほうが5x速く答えられるような簡単な即答チャット向けではありません。"
+      ],
+      "es": [
+        "Ventaja del 100% en privacidad: Ejecutar DeepSeek-R1-Distill en local bajo la licencia MIT envía CERO datos a servidores externos, lo que resuelve la preocupación #1 de los usuarios de DeepSeek Web en materia de privacidad.",
+        "La regla de los 20 tok/s: Como R1 genera 400–1,200 tokens ocultos de razonamiento en `<think>` ANTES de responder, ejecutarlo a 8 tok/s supone esperar 1–2 minutos por respuesta.",
+        "Usa R1 Distill 14B/32B como tu \"arquitecto y cazador de errores\", no para conversaciones sencillas y rápidas en las que un modelo sin razonamiento (Qwen 2.5) responde 5x más rápido."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "DeepSeek-R1 Distill (14B) vs. Standard Chat Model (Qwen 2.5 14B)",
-        "ko": "DeepSeek-R1 Distill 14B(추론형) vs 일반 대화형 모델 실사용 차이"
+        "ko": "DeepSeek-R1 Distill 14B(추론형) vs 일반 대화형 모델 실사용 차이",
+        "ja": "DeepSeek-R1 Distill (14B) vs. 標準チャットモデル (Qwen 2.5 14B)",
+        "es": "DeepSeek-R1 Distill (14B) vs. modelo de chat estándar (Qwen 2.5 14B)"
       },
       "headers": {
         "en": [
@@ -1060,6 +1526,16 @@
           "항목",
           "DeepSeek-R1 Distill 14B",
           "일반 대화형 (Qwen 2.5 / EXAONE)"
+        ],
+        "ja": [
+          "比較項目",
+          "DeepSeek-R1 Distill 14B",
+          "標準LLM (Qwen 2.5 / EXAONE)"
+        ],
+        "es": [
+          "Aspecto",
+          "DeepSeek-R1 Distill 14B",
+          "LLM estándar (Qwen 2.5 / EXAONE)"
         ]
       },
       "rows": [
@@ -1073,6 +1549,16 @@
             "최종 답변 시작까지 시간",
             "15~45초 (<think> 사고 후 출력)",
             "1~2초 (즉시 답변 시작)"
+          ],
+          "ja": [
+            "初回回答までの時間",
+            "15–45s（先に<think>を生成）",
+            "1–2s（即座にストリーミング出力）"
+          ],
+          "es": [
+            "Tiempo hasta el inicio de la respuesta",
+            "15–45s (primero genera <think>)",
+            "1–2s (empieza a mostrar la respuesta de inmediato)"
           ]
         },
         {
@@ -1085,6 +1571,16 @@
             "복잡한 버그·수학·로직",
             "★★★★★ 숨은 엣지케이스 포착",
             "★★★☆☆ 성급한 결론 가능"
+          ],
+          "ja": [
+            "複雑なデバッグ＆数学",
+            "★★★★★ 微妙なエッジケースも捕捉",
+            "★★★☆☆ 誤った結論に飛びつくことあり"
+          ],
+          "es": [
+            "Depuración compleja y matemáticas",
+            "★★★★★ Detecta casos límite sutiles",
+            "★★★☆☆ Puede precipitarse y llegar a conclusiones erróneas"
           ]
         },
         {
@@ -1097,6 +1593,16 @@
             "답답하지 않은 최소 속도",
             "20+ tok/s 이상 강력 권장",
             "10+ tok/s면 쾌적"
+          ],
+          "ja": [
+            "快適に使える最低速度",
+            "20+ tok/sを強く推奨",
+            "10+ tok/sでスムーズ"
+          ],
+          "es": [
+            "Velocidad mínima para un uso cómodo",
+            "20+ tok/s muy recomendables",
+            "10+ tok/s ofrecen una experiencia fluida"
           ]
         },
         {
@@ -1109,6 +1615,16 @@
             "추천 하드웨어",
             "RTX 3060 12GB·4070·Mac M4 Pro",
             "RTX 4060 8GB·Mac Air 16GB"
+          ],
+          "ja": [
+            "推奨ハードウェア",
+            "RTX 3060 12GB / 4070 / Mac M4 Pro",
+            "RTX 4060 8GB / Mac Air 16GB"
+          ],
+          "es": [
+            "Hardware recomendado",
+            "RTX 3060 12GB / 4070 / Mac M4 Pro",
+            "RTX 4060 8GB / Mac Air 16GB"
           ]
         }
       ]
@@ -1117,7 +1633,9 @@
       {
         "heading": {
           "en": "1. Why Developers Call R1 Distill a \"Local Refactoring Machine\"",
-          "ko": "1. 개발자들이 R1 Distill을 \"로컬 아키텍처·디버깅 머신\"이라 부르는 이유"
+          "ko": "1. 개발자들이 R1 Distill을 \"로컬 아키텍처·디버깅 머신\"이라 부르는 이유",
+          "ja": "1. 開発者がR1 Distillを「ローカル・リファクタリングマシン」と呼ぶ理由",
+          "es": "1. Por qué los desarrolladores llaman a R1 Distill una \"máquina de refactorización en local\""
         },
         "paragraphs": {
           "en": [
@@ -1127,13 +1645,23 @@
           "ko": [
             "일반 14B 모델은 첫 글자부터 곧장 코드를 쓰기 시작하기 때문에 중간에 설계 가정이 틀려도 그대로 밀어붙이는 경우가 많습니다. 반면 DeepSeek-R1-Distill은 `<think>` 블록 안에서 경계 조건(Edge Case)과 논리 모순을 스스로 검토하고 고친 뒤 최종 답을 내놓습니다.",
             "실제 개발자 커뮤니티에서는 빠른 자동완성은 Qwen 2.5 Coder에 맡기고, 잘 안 풀리는 버그나 코드 리팩토링·설계 검토 시에만 DeepSeek-R1-Distill 14B/32B를 호출하는 2모델 전략이 가장 인기입니다."
+          ],
+          "ja": [
+            "標準的な14Bモデルは最初のトークンからいきなりコードを書き始める傾向があり、関数の途中で誤った前提にはまり込んでしまいがちです。DeepSeek-R1-Distillは、きれいな最終出力を出す前に一度立ち止まり、思考ブロックの中でエッジケースの検証や競合状態の検出、自己修正を行います。",
+            "r/LocalLLaMAのエンジニアたちは、高速なインライン自動補完にはQwen 2.5 Coderを使いつつ、厄介なバグにぶつかったときや完全オフラインで綿密なコードレビューが必要なときにはDeepSeek-R1-Distill 14Bまたは32Bを組み合わせる構成をよく採用しています。"
+          ],
+          "es": [
+            "Los modelos estándar de 14B suelen empezar a escribir código desde el primer token y, a mitad de una función, ya están atados a una premisa equivocada. DeepSeek-R1-Distill se detiene para comprobar casos límite, detectar condiciones de carrera y corregirse dentro de su bloque de razonamiento antes de generar un resultado final limpio.",
+            "En r/LocalLLaMA, los ingenieros suelen combinar Qwen 2.5 Coder para el autocompletado rápido en línea con DeepSeek-R1-Distill 14B o 32B cuando se encuentran con un error difícil de resolver o necesitan una revisión minuciosa del código sin conexión a internet."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Avoiding Infinite Thinking Loops & Slow-Hardware Frustration",
-          "ko": "2. 무한 사고 루프 방지 및 실전 프롬프트 팁"
+          "ko": "2. 무한 사고 루프 방지 및 실전 프롬프트 팁",
+          "ja": "2. 無限思考ループと低速ハードウェアのストレスを避けるコツ",
+          "es": "2. Cómo evitar los bucles de razonamiento infinitos y la frustración de usar hardware lento"
         },
         "paragraphs": {
           "en": [
@@ -1143,6 +1671,14 @@
           "ko": [
             "실사용자들이 공유하는 핵심 팁 2가지가 있습니다. 첫째, Temperature를 0으로 두면 사고 루프에 빠질 수 있으므로 공식 권장값인 0.5~0.7을 유지하세요. 둘째, 긴 System Prompt 대신 User Prompt에 직접 조건을 적을 때 추론 품질이 가장 좋습니다.",
             "만약 8GB GPU의 부분 오프로딩(5~10 tok/s)으로 14B를 돌리면 800토큰짜리 사고 과정을 지켜보는 시간이 너무 길어집니다. 12GB 이상 VRAM에서 20+ tok/s를 확보할 때 비로소 쾌적한 추론 경험을 얻을 수 있습니다."
+          ],
+          "ja": [
+            "実際のユーザーからはふたつの癖が指摘されています。まず、temperatureを0にしてはいけません（思考の反復ループを防ぐため、DeepSeek公式はtemperature 0.5–0.7を推奨しています）。次に、重いシステムプロンプトは避け、より鋭い推論を得るためにすべての指示をユーザープロンプト内に直接記述しましょう。",
+            "RAMへの部分オフロードを使って14Bが5–10 tok/sしか出ないGPU環境では、800トークンの思考を待つのは苦痛に感じられます。その場合は、12GB+のGPUへアップグレードするか、より軽量な7B/8Bの蒸留モデルを実行するのが得策です。"
+          ],
+          "es": [
+            "Los usuarios que lo usan en la práctica destacan dos peculiaridades. Primero, nunca ajustes la temperatura a 0 (DeepSeek recomienda oficialmente una temperatura de 0.5–0.7 para evitar bucles de razonamiento repetitivos). Segundo, evita los prompts de sistema demasiado extensos y coloca todas las instrucciones directamente en el prompt del usuario para obtener un razonamiento más preciso.",
+            "Si tu GPU apenas alcanza 5–10 tok/s con el modelo de 14B al transferir parte de la carga a la RAM, esperar a que genere 800 tokens de razonamiento se te hará eterno. En ese caso, cambia a una GPU de 12GB+ o ejecuta la versión destilada más ligera de 7B/8B."
           ]
         }
       }
@@ -1150,7 +1686,9 @@
     "communityVerdict": {
       "title": {
         "en": "Real-World Verdict on Local DeepSeek-R1 Distill",
-        "ko": "DeepSeek-R1 로컬 실행 실사용 총평"
+        "ko": "DeepSeek-R1 로컬 실행 실사용 총평",
+        "ja": "ローカルDeepSeek-R1 Distillの実戦評価",
+        "es": "Veredicto sobre el uso de DeepSeek-R1 Distill en local en la práctica"
       },
       "pros": {
         "en": [
@@ -1160,6 +1698,14 @@
         "ko": [
           "MIT 오픈소스·100% 오프라인 실행으로 보안·개인정보 우려 완벽 해소.",
           "동급 14B 일반 모델 대비 디버깅·수학·설계 논리력 대폭 상승."
+        ],
+        "ja": [
+          "MITオープンライセンスかつ100%オフライン動作で、クラウドへのデータ漏えいはゼロです。",
+          "標準的な14Bモデルと比べ、デバッグ・数学・アーキテクチャ設計の論理力が大きく向上しています。"
+        ],
+        "es": [
+          "Licencia abierta MIT y funcionamiento 100% sin conexión, sin ninguna filtración de datos a la nube.",
+          "Mejora enorme en depuración, matemáticas y razonamiento sobre arquitectura de software frente a los modelos estándar de 14B."
         ]
       },
       "cons": {
@@ -1170,11 +1716,21 @@
         "ko": [
           "초당 20토큰 미만 하드웨어에서는 사고 대기 시간이 매우 답답함.",
           "단순 번역·짧은 질문에는 일반 모델보다 오히려 비효율적."
+        ],
+        "ja": [
+          "ハードウェアの速度が~20 tok/sを下回ると、回答が出るまでに時間がかかります。",
+          "単純な文法チェックや気軽なQ&Aにはオーバースペックです。"
+        ],
+        "es": [
+          "Las respuestas tardan en llegar si el hardware funciona por debajo de ~20 tok/s.",
+          "Excesivo para correcciones gramaticales sencillas o preguntas informales."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Essential offline brain for 12GB–24GB GPU and 24GB+ Mac owners when solving hard problems — keep a fast non-thinking model alongside it for everyday chat.",
-        "ko": "최종 결론: 12GB~24GB GPU·24GB+ 맥 유저라면 복잡한 문제 해결용으로 필수 설치! 단, 일상 질문은 빠른 일반 모델과 나눠 쓰세요."
+        "ko": "최종 결론: 12GB~24GB GPU·24GB+ 맥 유저라면 복잡한 문제 해결용으로 필수 설치! 단, 일상 질문은 빠른 일반 모델과 나눠 쓰세요.",
+        "ja": "結論：12GB–24GB GPUや24GB+ Macのオーナーにとって、難題を解くための必須のオフライン頭脳と言えます。日常のチャット用には高速な非思考モデルを併設しておきましょう。",
+        "es": "En resumen: Un cerebro sin conexión imprescindible para resolver problemas difíciles si tienes una GPU de 12GB–24GB o un Mac de 24GB+. Ten también a mano un modelo rápido sin razonamiento para las conversaciones cotidianas."
       }
     },
     "relatedDeviceSlugs": [
@@ -1234,12 +1790,24 @@
         "Qwen 2.5 Coder 7B(8GB VRAM)는 실시간 1줄 자동완성(FIM)에 매우 빠르며, 14B~32B는 리팩토링·단위 테스트 작성에서 유료 클라우드 코딩 챗에 맞먹습니다.",
         "Continue + Ollama의 절대 강점: 월 구독료 0원, 사내 비공개 소스코드 외부 전송 0%, 비행기·폐쇄망 완벽 작동.",
         "솔직한 단점: Copilot의 \"설치하자마자 매끄러운 탭 자동완성\" 수준을 맞추려면 Continue 설정(config)과 컨텍스트 길이 튜닝에 15~20분 투자가 필요합니다."
+      ],
+      "ja": [
+        "Qwen 2.5 Coder 7B (8GB VRAM)は高速な単一行Fill-in-the-Middle (FIM)自動補完をスムーズにこなします。14B/32Bはリファクタリングやユニットテストにおいて有料クラウドチャットに匹敵します。",
+        "Continue + Ollamaの最大のメリットは、コストが$0/monthであること、社内の独自ソースコードが企業VPNやノートPCの外に一切送信されないこと、そしてモデルを完全に自由に選べることです。",
+        "率直な最大のデメリットは、Copilotの1クリック導入と比べると、インラインのタブ補完の仕上がりや複数ファイルのリポジトリインデックス作成に、依然として15–20分の手動YAML設定が必要な点です。"
+      ],
+      "es": [
+        "Qwen 2.5 Coder 7B (8GB de VRAM) ofrece un autocompletado Fill-in-the-Middle (FIM) rápido y fluido para una sola línea. Las versiones de 14B/32B rivalizan con los chats de pago en la nube para refactorizar código y crear pruebas unitarias.",
+        "La mayor ventaja de Continue + Ollama: $0/month, nada de código fuente propietario sale de tu VPN corporativa o de tu portátil y tienes total libertad para elegir el modelo.",
+        "La mayor desventaja, siendo honestos: Para afinar el autocompletado en línea con la tecla Tab e indexar repositorios con varios archivos, todavía necesitas 15–20 minutos de configuración manual en YAML, frente a la experiencia de 1 clic de Copilot."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Local Coding Stack (Continue + Ollama + Qwen Coder) vs. GitHub Copilot",
-        "ko": "로컬 코딩 스택(Continue + Ollama) vs GitHub Copilot 실전 비교"
+        "ko": "로컬 코딩 스택(Continue + Ollama) vs GitHub Copilot 실전 비교",
+        "ja": "ローカルコーディング構成 (Continue + Ollama + Qwen Coder) vs. GitHub Copilot",
+        "es": "Herramientas de programación en local (Continue + Ollama + Qwen Coder) vs. GitHub Copilot"
       },
       "headers": {
         "en": [
@@ -1251,6 +1819,16 @@
           "비교 항목",
           "Continue + Ollama (로컬)",
           "GitHub Copilot (무료 / 월 $10부터)"
+        ],
+        "ja": [
+          "機能・項目",
+          "Continue + Ollama（ローカル）",
+          "GitHub Copilot（Free / $10/moから）"
+        ],
+        "es": [
+          "Característica",
+          "Continue + Ollama (Local)",
+          "GitHub Copilot (Gratis / desde $10/mo)"
         ]
       },
       "rows": [
@@ -1264,6 +1842,16 @@
             "월 비용",
             "월 0원 (토큰 무제한)",
             "무료(월 2,000회 완성) · Pro $10/월 · 기업 1인당 $19/월"
+          ],
+          "ja": [
+            "月額コスト",
+            "$0/mo（ローカルトークン無制限）",
+            "Free: 2,000補完/mo · Pro $10/mo · Business $19/user/mo"
+          ],
+          "es": [
+            "Costo mensual",
+            "$0/mo (tokens locales ilimitados)",
+            "Gratis: 2,000 autocompletados/mo · Pro $10/mo · Business $19/user/mo"
           ]
         },
         {
@@ -1276,6 +1864,16 @@
             "소스코드 보안",
             "100% 사내·로컬 완결 (폐쇄망 OK)",
             "외부 클라우드 서버 전송"
+          ],
+          "ja": [
+            "ソースコードのプライバシー",
+            "100%エアギャップ / ローカル完結",
+            "クラウドエンドポイントへ送信"
+          ],
+          "es": [
+            "Privacidad del código fuente",
+            "100% aislado de la red / Solo en local",
+            "Se envía a servidores en la nube"
           ]
         },
         {
@@ -1288,6 +1886,16 @@
             "탭 자동완성(FIM) 매끄러움",
             "우수 (7B / MoE 모델 튜닝 필요)",
             "설치 즉시 최상급 UX"
+          ],
+          "ja": [
+            "タブ自動補完の完成度",
+            "Qwen 7B / DeepSeek-V2 Liteで良好",
+            "設定不要でクラス最高のUX"
+          ],
+          "es": [
+            "Calidad del autocompletado con Tab",
+            "Buena con Qwen 7B / DeepSeek-V2 Lite",
+            "La mejor experiencia de su categoría sin necesidad de configuración"
           ]
         },
         {
@@ -1300,6 +1908,16 @@
             "필요 하드웨어",
             "8GB+ VRAM(7B) · 16~24GB(14B~32B)",
             "저사양 노트북에서도 쾌적"
+          ],
+          "ja": [
+            "必要なハードウェア",
+            "8GB+ VRAM (7B) · 16–24GB (14B–32B)",
+            "軽量なノートPC全般で動作"
+          ],
+          "es": [
+            "Hardware necesario",
+            "8GB+ de VRAM (7B) · 16–24GB (14B–32B)",
+            "Cualquier portátil ligero"
           ]
         }
       ]
@@ -1308,7 +1926,9 @@
       {
         "heading": {
           "en": "1. The Two-Model Local Setup Developers Swear By",
-          "ko": "1. 개발자들이 가장 만족하는 \"2모델 분리\" 로컬 코딩 세팅법"
+          "ko": "1. 개발자들이 가장 만족하는 \"2모델 분리\" 로컬 코딩 세팅법",
+          "ja": "1. 開発者が太鼓判を押す2モデル構成のローカル環境",
+          "es": "1. La configuración local de dos modelos que recomiendan los desarrolladores"
         },
         "paragraphs": {
           "en": [
@@ -1318,13 +1938,23 @@
           "ko": [
             "로컬 VS Code AI를 처음 세팅할 때 가장 많이 하는 실수는 32B 대형 모델 하나로 실시간 탭 자동완성까지 걸어두는 것입니다. 한 줄 자동완성에 2~3초가 걸리면 코딩 리듬이 완전히 끊깁니다.",
             "숙련된 Continue.dev 개발자들은 역할을 정확히 나눕니다. 실시간 탭 자동완성(Autocomplete)에는 초고속 소형 모델(Qwen 2.5 Coder 1.5B/7B 또는 MoE 구조인 DeepSeek-Coder-V2 Lite)을 배치하고, 사이드바 채팅·디버깅·테스트 코드 작성에는 내 GPU가 허락하는 최대 모델(14B~32B)을 연결합니다."
+          ],
+          "ja": [
+            "ローカルのVS Code AIをセットアップする際の初心者の#1の失敗は、リアルタイムのタブ自動補完に重い32Bモデルや推論モデルを単独で割り当ててしまうことです。単一行の補完に3秒も待たされては、コーディングのリズムが完全に崩れてしまいます。",
+            "慣れたContinue.devユーザーは役割をきれいに分けています。即座に反応するFill-in-the-Middleのタブ自動補完には小型で爆速なモデル（Qwen 2.5 Coder 1.5B/7BまたはDeepSeek-Coder-V2 Lite MoE）を専任させ、サイドバーチャットやデバッグ、ユニットテストには手元で最大のモデル（Qwen 2.5 Coder 14B/32BまたはDeepSeek-R1 14B）を割り当てます。"
+          ],
+          "es": [
+            "El error #1 de los principiantes al configurar la IA local en VS Code es usar un único modelo pesado de 32B o de razonamiento para el autocompletado en tiempo real con Tab. Esperar 3 segundos para completar una sola línea rompe por completo tu ritmo de programación.",
+            "Los usuarios experimentados de Continue.dev dividen el trabajo de forma clara: asigna un modelo pequeño y rapidísimo (Qwen 2.5 Coder 1.5B/7B o DeepSeek-Coder-V2 Lite MoE) exclusivamente al autocompletado instantáneo Fill-in-the-Middle con Tab y reserva tu modelo más grande (Qwen 2.5 Coder 14B/32B o DeepSeek-R1 14B) para el chat de la barra lateral, la depuración y las pruebas unitarias."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Honest Verdict: When to Keep Copilot vs. Go 100% Local",
-          "ko": "2. 솔직한 결론: 누가 로컬로 넘어가고, 누가 Copilot을 유지해야 할까?"
+          "ko": "2. 솔직한 결론: 누가 로컬로 넘어가고, 누가 Copilot을 유지해야 할까?",
+          "ja": "2. 率直な評価：Copilotを使い続けるべきケース vs. 100%ローカル移行すべきケース",
+          "es": "2. Veredicto sincero: Cuándo seguir con Copilot y cuándo pasar a una configuración 100% local"
         },
         "paragraphs": {
           "en": [
@@ -1334,6 +1964,14 @@
           "ko": [
             "만약 내장 그래픽 8GB~16GB 슬림 노트북으로 Docker와 빌드를 동시에 돌리는 환경이라면, 로컬 코딩 모델이 메모리를 놓고 싸우게 되므로 Copilot이나 저렴한 BYOK API가 생산성 면에서 유리합니다.",
             "반대로 16GB~24GB RTX 데스크톱이나 24GB~64GB 맥북 프로를 보유했거나, 사내 보안 규정상 코드를 외부에 올릴 수 없다면 Qwen 2.5 Coder + Continue + Ollama 조합만으로 일상 개발 업무의 85~95%를 월 0원으로 거뜬히 해결할 수 있습니다."
+          ],
+          "ja": [
+            "独立GPUのない8GBの薄型軽量ノートPCで作業している場合、TypeScriptのコンパイルやDockerコンテナの実行と並行してローカルの14Bコーディングモデルを動かすと、RAMの奪い合いが起きます。こうした環境では、Copilot（またはContinue内で低コストなBYOK APIキーを使う方法）のほうが毎週何時間もの時間を節約できます。",
+            "反対に、16GB–24GB RTX搭載デスクトップや24GB–64GB Apple Silicon Macを所有している場合、あるいは厳格なNDAやエアギャップのセキュリティ規定の下で働いている場合、Qwen 2.5 Coder + Continue + Ollamaの組み合わせで日々の開発ニーズの85–95%を$0/monthで十分にカバーできます。"
+          ],
+          "es": [
+            "Si trabajas con un portátil delgado y ligero de 8GB sin GPU dedicada, los modelos locales de programación de 14B competirán por la RAM mientras compilas TypeScript o creas contenedores de Docker. En ese caso, Copilot (o una clave de API propia de bajo costo mediante BYOK en Continue) te ahorra horas cada semana.",
+            "En cambio, si tienes un equipo de escritorio con una RTX de 16GB–24GB o un Mac con Apple Silicon de 24GB–64GB, o si trabajas con acuerdos de confidencialidad estrictos o normas de seguridad que exigen aislamiento de la red, Qwen 2.5 Coder + Continue + Ollama ya cubre el 85–95% de las necesidades diarias de ingeniería de software por $0/month."
           ]
         }
       }
@@ -1341,7 +1979,9 @@
     "communityVerdict": {
       "title": {
         "en": "Developer Community Consensus",
-        "ko": "개발자 커뮤니티 실사용 총평"
+        "ko": "개발자 커뮤니티 실사용 총평",
+        "ja": "開発者コミュニティの総意",
+        "es": "Consenso de la comunidad de desarrolladores"
       },
       "pros": {
         "en": [
@@ -1351,6 +1991,14 @@
         "ko": [
           "월 구독료 0원, 100% 비공개 사내 코드 보호, 모델 교체 완전 자유.",
           "Qwen 2.5 Coder 14B/32B는 Python·TS·SQL·Go 실전 품질이 유료급."
+        ],
+        "ja": [
+          "月額料金ゼロ、100%プライベートのコードベース、そしてモデルとプロンプトを完全に制御できます。",
+          "Qwen 2.5 Coder 14B/32BはPython、TypeScript、SQL、Goにおいて有料チャットと同等の品質を発揮します。"
+        ],
+        "es": [
+          "Sin cuotas mensuales, código 100% privado y control total sobre los modelos y los prompts.",
+          "Qwen 2.5 Coder 14B/32B iguala la calidad de los chats de pago para Python, TypeScript, SQL y Go."
         ]
       },
       "cons": {
@@ -1361,11 +2009,21 @@
         "ko": [
           "초기 Continue + Ollama 설정 및 자동완성/채팅 모델 분리 세팅 필요.",
           "16GB 노트북에서 Docker·빌드와 동시 실행 시 메모리 압박."
+        ],
+        "ja": [
+          "Continue + Ollamaの初期設定と、手動でのコンテキスト調整が必要です。",
+          "16GBノートPCではDockerやIDEのビルドとRAMを奪い合います。"
+        ],
+        "es": [
+          "Requiere una configuración inicial de Continue + Ollama y ajustes manuales del contexto.",
+          "Compite por la RAM con las compilaciones de Docker y del IDE en portátiles de 16GB."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Have 12GB+ VRAM or 24GB+ Mac? Try Continue + Ollama + Qwen 2.5 Coder for a week before renewing Copilot — most developers never look back.",
-        "ko": "최종 결론: 12GB+ VRAM 또는 24GB+ 맥을 쓰신다면 Copilot 갱신 전 일주일만 Continue + Ollama + Qwen 2.5 Coder를 써보세요. 보안과 구독료 절감 효과가 압도적입니다."
+        "ko": "최종 결론: 12GB+ VRAM 또는 24GB+ 맥을 쓰신다면 Copilot 갱신 전 일주일만 Continue + Ollama + Qwen 2.5 Coder를 써보세요. 보안과 구독료 절감 효과가 압도적입니다.",
+        "ja": "結論：12GB+ VRAMまたは24GB+ Macをお持ちなら、Copilotを更新する前に一週間ほどContinue + Ollama + Qwen 2.5 Coderを試してみてください。ほとんどの開発者はもう元には戻らなくなります。",
+        "es": "En resumen: ¿Tienes 12GB+ de VRAM o un Mac de 24GB+? Prueba Continue + Ollama + Qwen 2.5 Coder durante una semana antes de renovar Copilot. La mayoría de los desarrolladores nunca vuelve atrás."
       }
     },
     "relatedDeviceSlugs": [
@@ -1426,12 +2084,24 @@
         "가장 흔한 오해 해소: FLUX.1 Schnell이 더 가벼운 모델이 아닙니다! Dev와 Schnell은 완전히 같은 12B 구조라 VRAM 요구량이 동일하며, 단지 생성 스텝 수(4스텝 vs 20스텝)만 다릅니다.",
         "12GB~16GB VRAM 유저라면 FP8 또는 NF4 양자화 FLUX.1 Dev(장당 약 30~50초)가 Schnell 특유의 뭉개지고 평면적인 질감보다 훨씬 압도적인 실사 품질을 냅니다. (단, 상업적 Apache 2.0 라이선스가 필수라면 Schnell 선택!)",
         "8GB VRAM(RTX 4060·3070)에서는 FLUX보다 SDXL 1.0(장당 5~10초, 풍부한 일러스트·애니·ControlNet 생태계)이 실사용 만족도가 훨씬 높습니다."
+      ],
+      "ja": [
+        "重要な事実：FLUX.1 DevとFLUX.1 Schnellはまったく同じ12Bアーキテクチャを共有しており、必要なVRAM容量も完全に同一です。Schnellが減らしているのはステップ数（4ステップ vs 20ステップ）だけです。",
+        "12GB+ VRAM環境（RTX 3060 12GB / 4070 / 4080）では、量子化されたFLUX.1 Dev（FP8またはNF4）が~30–50sではるかにシャープな実写表現を生成するため、Schnellの柔らかく平坦な仕上がりが割に合うことはめったにありません（Apache 2.0の商用ライセンスがどうしても必要な場合を除きます）。",
+        "8GB VRAM環境（RTX 4060 / 3070）では、SDXL 1.0が依然として文句なしの速度とカスタマイズ性の王者です（1024px画像あたり5–10s、巨大なアニメ/ControlNet/LoRAエコシステム）。"
+      ],
+      "es": [
+        "Dato clave: FLUX.1 Dev y FLUX.1 Schnell comparten la misma arquitectura de 12B y necesitan EXACTAMENTE la misma cantidad de VRAM. Schnell solo reduce el número de pasos (4 pasos vs. 20 pasos).",
+        "Con 12GB+ de VRAM (RTX 3060 12GB / 4070 / 4080), FLUX.1 Dev cuantizado (FP8 o NF4) genera imágenes fotorrealistas mucho más nítidas en ~30–50s, por lo que el aspecto más suave y plano de Schnell rara vez compensa (salvo que necesites específicamente la licencia Apache 2.0 para uso comercial).",
+        "Con 8GB de VRAM (RTX 4060 / 3070), SDXL 1.0 sigue siendo el rey indiscutible de la velocidad y la personalización (5–10s por imagen de 1024px y un enorme ecosistema de anime/ControlNet/LoRA)."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Image Generation Real-World Guide by VRAM Tier (1024×1024)",
-        "ko": "VRAM 용량별 로컬 이미지 생성 실사용 비교 (1024×1024 기준)"
+        "ko": "VRAM 용량별 로컬 이미지 생성 실사용 비교 (1024×1024 기준)",
+        "ja": "VRAMクラス別 画像生成の実践ガイド (1024×1024)",
+        "es": "Guía práctica de generación de imágenes según la cantidad de VRAM (1024×1024)"
       },
       "headers": {
         "en": [
@@ -1445,6 +2115,18 @@
           "최고 추천 모델",
           "장당 예상 시간",
           "실사용 특징"
+        ],
+        "ja": [
+          "VRAMクラス",
+          "最適モデル選択",
+          "目安生成時間 / 枚",
+          "主なトレードオフ"
+        ],
+        "es": [
+          "Cantidad de VRAM",
+          "Mejor modelo",
+          "Tiempo habitual por imagen",
+          "Principal ventaja o limitación"
         ]
       },
       "rows": [
@@ -1460,6 +2142,18 @@
             "SDXL 1.0 (FP16)",
             "5~10초",
             "초고속·풍부한 LoRA, 이미지 속 글자 표현 약함"
+          ],
+          "ja": [
+            "8GB VRAM (RTX 4060 / 3070)",
+            "SDXL 1.0 (FP16)",
+            "5–10 sec",
+            "高速でLoRA/ControlNetが豊富。画像内テキストは弱め"
+          ],
+          "es": [
+            "8GB de VRAM (RTX 4060 / 3070)",
+            "SDXL 1.0 (FP16)",
+            "5–10 sec",
+            "Rápido, con un enorme ecosistema de LoRA/ControlNet. Menor calidad del texto dentro de las imágenes"
           ]
         },
         {
@@ -1474,6 +2168,18 @@
             "FLUX.1 Dev (FP8 / NF4)",
             "30~50초",
             "최상급 실사·영문 텍스트·손 묘사 (Schnell 대비 압도적)"
+          ],
+          "ja": [
+            "12GB VRAM (RTX 3060 12GB / 4070)",
+            "FLUX.1 Dev (FP8 / NF4)",
+            "30–50 sec",
+            "最高水準の実写表現と文字描写。品質でSchnellを上回る"
+          ],
+          "es": [
+            "12GB de VRAM (RTX 3060 12GB / 4070)",
+            "FLUX.1 Dev (FP8 / NF4)",
+            "30–50 sec",
+            "Fotorrealismo y tipografía de primer nivel. Supera a Schnell en calidad"
           ]
         },
         {
@@ -1488,6 +2194,18 @@
             "FLUX.1 Dev (FP8 / BF16)",
             "10~25초",
             "LoRA·업스케일링까지 스튜디오급 쾌적한 실무"
+          ],
+          "ja": [
+            "16GB–24GB VRAM (RTX 4080 / 4090)",
+            "FLUX.1 Dev (FP8 / BF16)",
+            "10–25 sec",
+            "LoRAやアップスケーリング込みでスタジオ級の日常運用"
+          ],
+          "es": [
+            "16GB–24GB de VRAM (RTX 4080 / 4090)",
+            "FLUX.1 Dev (FP8 / BF16)",
+            "10–25 sec",
+            "Flujo de trabajo diario de calidad profesional con LoRA y aumento de resolución"
           ]
         },
         {
@@ -1502,6 +2220,18 @@
             "클라우드 AI 권장",
             "설정 난이도 높음",
             "CUDA 미지원으로 환경 구축보다 클라우드 AI가 훨씬 간편"
+          ],
+          "ja": [
+            "Windows AMD / Intel iGPU",
+            "クラウドAI（またはSDXL Vulkan）",
+            "環境により変動（導入が複雑）",
+            "率直な助言：クラウドAIなら何時間もの導入の手間を省ける"
+          ],
+          "es": [
+            "Windows con AMD / GPU integrada Intel",
+            "IA en la nube (o SDXL Vulkan)",
+            "Variable (configuración compleja)",
+            "Consejo sincero: La IA en la nube te ahorra horas de complicaciones con la configuración"
           ]
         }
       ]
@@ -1510,7 +2240,9 @@
       {
         "heading": {
           "en": "1. Why Schnell Looks \"Softer\" — And When You Still Want It",
-          "ko": "1. Schnell이 \"부드럽고 밋밋해 보이는\" 이유와 그럼에도 써야 하는 경우"
+          "ko": "1. Schnell이 \"부드럽고 밋밋해 보이는\" 이유와 그럼에도 써야 하는 경우",
+          "ja": "1. Schnellが「柔らかく」見える理由と、それでも選ぶ価値がある場面",
+          "es": "1. Por qué Schnell se ve más \"suave\" y cuándo sigue siendo una buena opción"
         },
         "paragraphs": {
           "en": [
@@ -1520,13 +2252,23 @@
           "ko": [
             "r/StableDiffusion 비교 테스트에서 유저들이 공통적으로 지적하는 Schnell의 약점은 피부 질감, 옷감 디테일, 명암 대비가 Dev 대비 다소 평면적이고 일러스트처럼 뭉개진다는 점입니다.",
             "그럼에도 Schnell은 두 가지 확실한 무기가 있습니다. 첫째, 상업적 이용이 100% 자유로운 Apache 2.0 라이선스(Dev는 비상업적)라는 점, 둘째, 4스텝 초고속으로 구도 시안을 수십 장 뽑아보는 용도에서는 여전히 최강입니다."
+          ],
+          "ja": [
+            "r/StableDiffusionの比較テスト全般を通じて、4ステップ蒸留のFLUX.1 Schnellは20ステップのFLUX.1 Devに比べて微細なテクスチャ（肌の毛穴、布の織り目、ドラマチックなライティング）が失われやすいとユーザーから繰り返し指摘されています。",
+            "それでもSchnellには強力なメリットがふたつあります。(1) Apache 2.0による商用利用ライセンス（FLUX.1 Devは有料のBFLライセンスがない限り非商用）、そして(2) 最終候補を仕上げる前の高速な4ステップによる構図プロトタイピングです。"
+          ],
+          "es": [
+            "En las pruebas comparativas de r/StableDiffusion, los usuarios señalan una y otra vez que FLUX.1 Schnell destilado de 4 pasos pierde microtexturas (poros de la piel, trama de las telas, iluminación dramática) frente a FLUX.1 Dev de 20 pasos.",
+            "Aun así, Schnell conserva dos grandes ventajas: (1) la licencia Apache 2.0 para uso comercial (mientras que FLUX.1 Dev solo permite el uso no comercial sin una licencia de pago de BFL) y (2) la creación rápida de bocetos de composición en 4 pasos antes de perfeccionar la mejor propuesta."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Why SDXL Refuses to Die in 2026",
-          "ko": "2. FLUX 시대에도 SDXL이 여전히 현역 1티어인 이유"
+          "ko": "2. FLUX 시대에도 SDXL이 여전히 현역 1티어인 이유",
+          "ja": "2. 2026年になってもSDXLが廃れない理由",
+          "es": "2. Por qué SDXL se resiste a morir en 2026"
         },
         "paragraphs": {
           "en": [
@@ -1534,6 +2276,12 @@
           ],
           "ko": [
             "실사 사진과 포스터 속 영어 타이포그래피는 FLUX가 압승이지만, 8GB 그래픽카드 환경이나 애니메이션·웹툰 화풍, 정밀한 포즈 제어(ControlNet)와 수만 개의 성숙한 커뮤니티 체크포인트 생태계에서는 6초 만에 한 장씩 뽑아내는 SDXL이 여전히 대체 불가능합니다."
+          ],
+          "ja": [
+            "FLUXはリアルな写真表現やポスター上の正確な文字描写に優れています。それでも、8GB GPUの所有者やアニメ・イラスト特化のクリエイター、さらにシステムRAMを使わずに6秒で動作する成熟したControlNetのポーズ／深度ワークフローに頼るアーティストにとって、SDXLは依然として代えのきかない存在です。"
+          ],
+          "es": [
+            "FLUX destaca en fotografía realista y en la escritura exacta de palabras en carteles. Sin embargo, SDXL sigue siendo insustituible para quienes tienen una GPU de 8GB, los especialistas en anime e ilustración y los artistas que dependen de flujos de trabajo consolidados de control de poses y profundidad con ControlNet que se ejecutan en 6 segundos sin usar la RAM del sistema."
           ]
         }
       }
@@ -1541,7 +2289,9 @@
     "communityVerdict": {
       "title": {
         "en": "r/StableDiffusion Practical Verdict",
-        "ko": "이미지 생성 커뮤니티 실사용 총평"
+        "ko": "이미지 생성 커뮤니티 실사용 총평",
+        "ja": "r/StableDiffusionの実用評価",
+        "es": "Veredicto práctico de r/StableDiffusion"
       },
       "pros": {
         "en": [
@@ -1551,6 +2301,14 @@
         "ko": [
           "FLUX.1 Dev (FP8/NF4): 12GB+ VRAM에서 압도적 실사·손가락·포스터 텍스트 정확도.",
           "SDXL 1.0: 8GB GPU 초고속 생성(5~10초) + 최강의 애니·ControlNet 생태계."
+        ],
+        "ja": [
+          "FLUX.1 Dev (FP8/NF4)：12GB+ VRAM環境で比類のないプロンプト理解力、人体描写、ライティング、ポスター文字描写を発揮します。",
+          "SDXL 1.0：8GBカードで5–10sという圧倒的な速さに加え、他に類を見ないアニメ/ControlNetエコシステムを備えています。"
+        ],
+        "es": [
+          "FLUX.1 Dev (FP8/NF4): Interpretación de la lógica del prompt, anatomía, iluminación y texto en carteles sin rival con 12GB+ de VRAM.",
+          "SDXL 1.0: Velocidad vertiginosa de 5–10s en tarjetas de 8GB y un ecosistema de anime/ControlNet inigualable."
         ]
       },
       "cons": {
@@ -1561,11 +2319,21 @@
         "ko": [
           "8GB GPU에서 FLUX 실행은 RAM 스왑으로 인해 체감 속도가 느림.",
           "윈도우 AMD·Intel GPU는 ComfyUI/Forge 설정 난이도가 CUDA 대비 높음."
+        ],
+        "ja": [
+          "8GB VRAMでのFLUX運用には大量のRAMスワップと忍耐が必要です。",
+          "Windows環境のAMD/Intel GPUは、ComfyUI/Forgeの対応面で依然としてNVIDIA CUDAに大きく遅れをとっています。"
+        ],
+        "es": [
+          "FLUX con 8GB de VRAM requiere un uso intensivo de la RAM para el intercambio de datos y mucha paciencia.",
+          "En Windows, las GPU AMD/Intel siguen muy por detrás de NVIDIA CUDA en cuanto a compatibilidad con ComfyUI/Forge."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: 8GB VRAM → SDXL 1.0. 12GB–24GB NVIDIA VRAM → FLUX.1 Dev (FP8/NF4) for personal quality, or FLUX.1 Schnell for Apache 2.0 commercial speed.",
-        "ko": "최종 결론: 8GB GPU는 SDXL 1.0, 12GB~24GB NVIDIA GPU는 개인 고화질은 FLUX.1 Dev(FP8/NF4), 상업적 고속 시안은 FLUX.1 Schnell이 정답입니다."
+        "ko": "최종 결론: 8GB GPU는 SDXL 1.0, 12GB~24GB NVIDIA GPU는 개인 고화질은 FLUX.1 Dev(FP8/NF4), 상업적 고속 시안은 FLUX.1 Schnell이 정답입니다.",
+        "ja": "結論：8GB VRAM → SDXL 1.0。12GB–24GB NVIDIA VRAM → 個人利用で画質を重視するなら FLUX.1 Dev (FP8/NF4)、Apache 2.0 での商用利用と速度を重視するなら FLUX.1 Schnell となります。",
+        "es": "En resumen: 8GB de VRAM → SDXL 1.0. 12GB–24GB de VRAM NVIDIA → FLUX.1 Dev (FP8/NF4) si buscas calidad para uso personal, o FLUX.1 Schnell si buscas velocidad para uso comercial con licencia Apache 2.0."
       }
     },
     "relatedDeviceSlugs": [
@@ -1626,12 +2394,24 @@
         "Whisper Large v3 Turbo는 단 1.6GB 다운로드·2.5~4GB 메모리만으로 웬만한 노트북과 맥북(mlx-whisper / Vibe)에서 실시간보다 몇 배 빠르게 작동합니다.",
         "월 무료 시간 제한(클로바노트·Otter)이 전혀 없고, 대외비 회의 음성이 외부 서버로 1초도 나가지 않습니다.",
         "실사용자 필수 팁: Whisper 원문은 긴 독백에서 줄바꿈·문장부호가 투박할 수 있으므로, 전사 텍스트를 로컬 EXAONE 3.5 또는 Qwen 2.5에 넘겨 회의록으로 다듬으면 완벽합니다."
+      ],
+      "ja": [
+        "Whisper Large v3 Turbo に必要な利用可能メモリはわずか ~2.5–4.0 GB です（faster-whisper / mlx-whisper / Vibe 経由で、ほぼすべての RTX GPU や Apple Silicon Mac で高速に動作します）。",
+        "$0/mo で文字起こし時間は 100% 無制限で、機密性の高い会議音声がパソコンの外に出ることは一切ありません。",
+        "実ユーザーのコツ：Whisper の生の書き起こしは長い独り語りで段落分けが抜けることがあるため、テキストをそのままローカルの EXAONE 3.5 や Qwen 2.5 に渡すと、見やすいアクションアイテムへ自動整形できます。"
+      ],
+      "es": [
+        "Whisper Large v3 Turbo solo requiere ~2.5–4.0 GB de memoria disponible (funciona rápido en prácticamente cualquier GPU RTX o Mac con Apple Silicon mediante faster-whisper / mlx-whisper / Vibe).",
+        "Minutos 100% ilimitados por $0/mo y el audio de tus reuniones confidenciales nunca sale de tu computadora.",
+        "Consejo de usuarios experimentados: a veces, las transcripciones sin editar de Whisper omiten los saltos de párrafo en monólogos largos. Pasa el texto directamente a EXAONE 3.5 o Qwen 2.5 en local para que lo convierta automáticamente en una lista clara de tareas pendientes."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Local Whisper Large v3 Turbo vs. Cloud Transcription Apps",
-        "ko": "로컬 Whisper Large v3 Turbo vs 클라우드 녹취 서비스 비교"
+        "ko": "로컬 Whisper Large v3 Turbo vs 클라우드 녹취 서비스 비교",
+        "ja": "ローカル Whisper Large v3 Turbo vs. クラウド文字起こしアプリ",
+        "es": "Whisper Large v3 Turbo en local vs. apps de transcripción en la nube"
       },
       "headers": {
         "en": [
@@ -1643,6 +2423,16 @@
           "비교 항목",
           "Whisper Large v3 Turbo (로컬)",
           "클로바노트 / Otter (클라우드)"
+        ],
+        "ja": [
+          "機能",
+          "Whisper Large v3 Turbo（ローカル）",
+          "ClovaNote / Otter（クラウド）"
+        ],
+        "es": [
+          "Característica",
+          "Whisper Large v3 Turbo (local)",
+          "ClovaNote / Otter (nube)"
         ]
       },
       "rows": [
@@ -1656,6 +2446,16 @@
             "월 무료 시간 한도",
             "무제한 (영구 0원)",
             "월 무료 한도 초과 시 유료"
+          ],
+          "ja": [
+            "月間の分数上限",
+            "無制限（ずっと $0）",
+            "300–600 min 無料、以降は有料"
+          ],
+          "es": [
+            "Límite mensual de minutos",
+            "Ilimitados ($0 para siempre)",
+            "300–600 min gratis, después de pago"
           ]
         },
         {
@@ -1668,6 +2468,16 @@
             "대외비 회의 보안",
             "100% 오프라인 (외부 유출 0%)",
             "음성 파일 서버 업로드"
+          ],
+          "ja": [
+            "機密会議のプライバシー",
+            "100% オフライン（アップロードなし）",
+            "音声をベンダーのクラウドへアップロード"
+          ],
+          "es": [
+            "Privacidad de reuniones confidenciales",
+            "100% sin conexión (sin subir datos)",
+            "El audio se sube a la nube del proveedor"
           ]
         },
         {
@@ -1680,6 +2490,16 @@
             "화자 분리 (누가 말했는지)",
             "별도 플러그인 필요",
             "기본 자동 화자 분리 — 승"
+          ],
+          "ja": [
+            "話者分離（誰が話したか）",
+            "追加プラグインが必要（pyannote）",
+            "標準で自動対応 — 優位"
+          ],
+          "es": [
+            "Diarización (quién habló)",
+            "Requiere un complemento adicional (pyannote)",
+            "Función automática integrada — Ganador"
           ]
         },
         {
@@ -1692,6 +2512,16 @@
             "1시간 녹음 변환 속도",
             "RTX·애플 실리콘 기준 약 2~5분",
             "업로드 + 서버 처리 약 3~6분"
+          ],
+          "ja": [
+            "速度（1 時間の音声）",
+            "RTX / Apple Silicon で 2–5 min",
+            "アップロード＋クラウド処理で 3–6 min"
+          ],
+          "es": [
+            "Velocidad (audio de 1 hora)",
+            "2–5 min en RTX / Apple Silicon",
+            "3–6 min entre la subida y el procesamiento en la nube"
           ]
         }
       ]
@@ -1700,7 +2530,9 @@
       {
         "heading": {
           "en": "1. The 2-Step \"Local Meeting Cheat Code\" Pipeline",
-          "ko": "1. 현업 직장인·대학생이 쓰는 2단계 \"무제한 회의록 치트키\" 파이프라인"
+          "ko": "1. 현업 직장인·대학생이 쓰는 2단계 \"무제한 회의록 치트키\" 파이프라인",
+          "ja": "1. 2 ステップの「ローカル会議チートコード」パイプライン",
+          "es": "1. El truco para procesar tus reuniones en local en 2 pasos"
         },
         "paragraphs": {
           "en": [
@@ -1710,13 +2542,23 @@
           "ko": [
             "1단계: 녹음 파일(MP3/M4A/WAV)을 무료 오픈소스 GUI 앱인 Vibe(whisper.cpp 기반) 또는 맥용 mlx-whisper에 끌어다 놓고 Large v3 Turbo로 텍스트를 뽑습니다. 영문 전문 용어가 섞인 한국어 회의·강의도 정확도가 놀라울 정도로 높습니다.",
             "2단계: 추출된 텍스트를 LM Studio의 EXAONE 3.5 7.8B(한국어) 또는 Qwen 2.5 7B/14B에 넣고 \"문장 부호와 오탈자를 다듬고, 주제별 핵심 요약·결정 사항·할 일(Action Item) 표로 정리해 줘\"라고 입력하면 3분 만에 완벽한 회의록이 완성됩니다."
+          ],
+          "ja": [
+            "Step 1：録音した MP3、M4A、または WAV ファイルを、Large v3 Turbo モデルを指定した Vibe（whisper.cpp ベースの無料オープンソース GUI）や Mac の mlx-whisper にドロップします。英語と韓国語が混ざった専門用語でも、驚くほど正確に文字起こしできます。",
+            "Step 2：出来上がった書き起こしを、EXAONE 3.5 7.8B（韓国語向け）または Qwen 2.5 7B/14B（多言語向け）を動かしている LM Studio に貼り付け、「句読点を整え、トピックごとにまとめ、決定事項と担当者付きのアクションアイテムを抽出して」といったシンプルなプロンプトを入力します。総コストは $0、アップロードされるデータ量は 0 bytes です。"
+          ],
+          "es": [
+            "Paso 1: Carga tu grabación en MP3, M4A o WAV en Vibe (interfaz gráfica gratuita y de código abierto basada en whisper.cpp) o en mlx-whisper si usas Mac, con el modelo Large v3 Turbo. Incluso la jerga técnica que mezcla inglés y coreano se transcribe con una precisión asombrosa.",
+            "Paso 2: Pega la transcripción terminada en LM Studio con EXAONE 3.5 7.8B (para coreano) o Qwen 2.5 7B/14B (para uso internacional) y dale una instrucción sencilla: \"Corrige la puntuación, agrupa el contenido por temas y extrae las decisiones + las tareas pendientes con sus responsables.\" Costo total: $0. Total de datos subidos: 0 bytes."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Honest Caveat: When Cloud Apps Like ClovaNote Still Win",
-          "ko": "2. 솔직한 비교: 클로바노트가 여전히 편한 순간은?"
+          "ko": "2. 솔직한 비교: 클로바노트가 여전히 편한 순간은?",
+          "ja": "2. 正直な注意点：ClovaNote のようなクラウドアプリが依然として勝る場面",
+          "es": "2. Seamos sinceros: cuándo siguen ganando las apps en la nube como ClovaNote"
         },
         "paragraphs": {
           "en": [
@@ -1724,6 +2566,12 @@
           ],
           "ko": [
             "스마트폰으로 6명이 동시에 말하는 회의를 녹음해 \"참석자 1, 참석자 2\" 화자 분리와 구간 재생까지 모바일에서 바로 보고 싶다면 클로바노트가 여전히 편리합니다. 하지만 강의 녹음, 1:1 인터뷰, 유튜브 자막 제작, 외부 유출이 금지된 사내 회의록에서는 로컬 Whisper Large v3 Turbo가 압도적입니다."
+          ],
+          "ja": [
+            "スマホで 6 人の座談会を録音し、音声タイムスタンプと同期した自動話者ラベル（「話者 1、話者 2、話者 3」）が急ぎで必要な場合は、初期状態のまま使える ClovaNote や Otter の方が依然として便利です。一方、1-on-1 のインタビューや講義、YouTube 字幕、企業の機密会議では、ローカルの Whisper Large v3 Turbo に勝るものはありません。"
+          ],
+          "es": [
+            "Si grabas mesas redondas de 6 personas con tu teléfono y necesitas con urgencia etiquetas automáticas que identifiquen a cada participante (\"Participante 1, Participante 2, Participante 3\") y estén sincronizadas con las marcas de tiempo del audio, ClovaNote u Otter siguen siendo más cómodos desde el primer momento. Para entrevistas 1 a 1, clases, subtítulos de YouTube y reuniones empresariales confidenciales, Whisper Large v3 Turbo en local es imbatible."
           ]
         }
       }
@@ -1731,7 +2579,9 @@
     "communityVerdict": {
       "title": {
         "en": "Real-World Voice AI Verdict",
-        "ko": "음성 받아쓰기 실사용자 최종 평가"
+        "ko": "음성 받아쓰기 실사용자 최종 평가",
+        "ja": "実用目線の音声 AI 評価",
+        "es": "Veredicto sobre la IA de voz en la práctica"
       },
       "pros": {
         "en": [
@@ -1741,6 +2591,14 @@
         "ko": [
           "1.6GB 가벼운 용량으로 보급형 노트북·기본 맥북에서도 초고속 변환.",
           "MIT 오픈소스·99개 언어 지원·월 시간 제한 완전 무료."
+        ],
+        "ja": [
+          "1.6 GB の軽量モデルなので、古めのノート PC や標準構成の MacBook Air でも高速に動作します。",
+          "MIT ライセンスで、99 言語のオフライン文字起こしが $0 で無制限に使えます。"
+        ],
+        "es": [
+          "El pequeño modelo de 1.6 GB funciona rápido incluso en laptops antiguas y en el MacBook Air básico.",
+          "Transcripción ilimitada sin conexión por $0 en 99 idiomas con licencia MIT."
         ]
       },
       "cons": {
@@ -1751,11 +2609,21 @@
         "ko": [
           "기본 상태에서는 다중 화자 분리 미지원.",
           "긴 독백은 로컬 LLM 후처리로 문단을 다듬어야 깔끔함."
+        ],
+        "ja": [
+          "話者分離の追加セットアップなしでは、複数話者の自動ラベル付けに対応していません。",
+          "長い独り語りでは、LLM による句読点の整形を併用すると効果的です。"
+        ],
+        "es": [
+          "No incluye etiquetado de varios participantes sin configurar la diarización por separado.",
+          "En los monólogos largos, conviene usar un LLM para corregir la puntuación."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Even if your PC cannot run 32B chat models, Whisper Large v3 Turbo is the highest-ROI local AI tool almost anyone can run today.",
-        "ko": "최종 결론: 내 PC 사양이 높지 않더라도 당장 체감 효용이 가장 큰 1순위 로컬 AI가 바로 Whisper Large v3 Turbo입니다!"
+        "ko": "최종 결론: 내 PC 사양이 높지 않더라도 당장 체감 효용이 가장 큰 1순위 로컬 AI가 바로 Whisper Large v3 Turbo입니다!",
+        "ja": "結論：お使いの PC で 32B チャットモデルが動かなくても、Whisper Large v3 Turbo は今すぐほとんどの人が動かせる、最も ROI の高いローカル AI ツールです。",
+        "es": "En resumen: aunque tu PC no pueda ejecutar modelos de chat de 32B, Whisper Large v3 Turbo es la herramienta de IA local con mayor retorno de la inversión que casi cualquiera puede ejecutar hoy."
       }
     },
     "relatedDeviceSlugs": [
@@ -1814,12 +2682,24 @@
         "8GB RAM 폰(아이폰 15/16 프로, 갤럭시 S24)의 현실 적정선은 1.5B~3B(Q4_K_M)입니다. 7B 이상을 억지로 올리면 폰이 뜨거워지거나 OS가 즉시 앱을 강제 종료(OOM)합니다.",
         "12GB~16GB 플래그십 안드로이드(갤럭시 S25 울트라, 픽셀 9 프로, 원플러스 13)는 3B~3.8B 모델까지 여유 있게 실행합니다.",
         "모바일 OS는 전체 RAM의 약 60%를 넘기면 앱을 바로 죽이므로, 실행 전 무거운 게임·브라우저 앱을 정리하고 짧게 쓰는 것이 핵심입니다."
+      ],
+      "ja": [
+        "8GB 搭載スマホ（iPhone 15/16 Pro、Galaxy S24）の現実的なスイートスポットは 1.5B–3B の Q4_K_M モデル（Qwen 2.5 1.5B / Llama 3.2 3B）です。無理に 7B を動かすと即座に OOM で強制終了するか、強い発熱が発生します。",
+        "12GB–16GB 搭載の Android フラッグシップ機（Galaxy S25 Ultra、Pixel 9 Pro、OnePlus 13）なら、3.8B モデル（MLC Chat / PocketPal 経由の Phi-3.5 Mini）が余裕を持って軽快に動作します。",
+        "モバイル向けモデルを読み込む前に、重いゲームやブラウザのタブは必ず閉じておきましょう。iOS や Android は物理 RAM の ~60% を超えるアプリを積極的に強制終了します。"
+      ],
+      "es": [
+        "La opción más equilibrada y realista para teléfonos con 8GB (iPhone 15/16 Pro, Galaxy S24) son los modelos de 1.5B–3B en Q4_K_M (Qwen 2.5 1.5B / Llama 3.2 3B). Si intentas ejecutar uno de 7B, la app se cierra de inmediato por falta de memoria o el teléfono se calienta hasta resultar incómodo.",
+        "En teléfonos Android de gama alta con 12GB–16GB (Galaxy S25 Ultra, Pixel 9 Pro, OnePlus 13), los modelos de 3.8B (Phi-3.5 Mini mediante MLC Chat / PocketPal) funcionan con fluidez y dejan memoria de sobra.",
+        "Cierra siempre los juegos exigentes y las pestañas del navegador antes de cargar un modelo en tu teléfono. iOS y Android cierran de forma agresiva las apps que superan el ~60% de la RAM física."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Mobile RAM Tier vs. Safe Offline AI Models (PocketPal / Draw Things)",
-        "ko": "스마트폰 RAM 용량별 안전 실행 가능 오프라인 AI 기준표"
+        "ko": "스마트폰 RAM 용량별 안전 실행 가능 오프라인 AI 기준표",
+        "ja": "スマホ RAM 容量別・安全に動くオフライン AI モデル一覧（PocketPal / Draw Things）",
+        "es": "RAM del teléfono y modelos de IA que puedes ejecutar sin conexión de forma segura (PocketPal / Draw Things)"
       },
       "headers": {
         "en": [
@@ -1833,6 +2713,18 @@
           "최적 오프라인 모델",
           "체감 속도",
           "발열·배터리 체감"
+        ],
+        "ja": [
+          "スマホ RAM（安全圏 60%）",
+          "最適なオフラインモデル",
+          "一般的な速度",
+          "発熱 / バッテリーへの影響"
+        ],
+        "es": [
+          "RAM del teléfono (60% seguro)",
+          "Mejor modelo sin conexión",
+          "Velocidad habitual",
+          "Calentamiento / Impacto en la batería"
         ]
       },
       "rows": [
@@ -1848,6 +2740,18 @@
             "Qwen 2.5 1.5B (1.1GB)",
             "12~20 tok/s",
             "약한 미열 · 짧은 메모 적합"
+          ],
+          "ja": [
+            "6 GB（安全圏 ~3.6 GB）",
+            "Qwen 2.5 1.5B (Q4_K_M · 1.1GB)",
+            "12–20 tok/s",
+            "ほんのり温かい程度 · メモ用途なら安心"
+          ],
+          "es": [
+            "6 GB (~3.6 GB de uso seguro)",
+            "Qwen 2.5 1.5B (Q4_K_M · 1.1GB)",
+            "12–20 tok/s",
+            "Se calienta un poco · Seguro para tomar notas"
           ]
         },
         {
@@ -1862,6 +2766,18 @@
             "Llama 3.2 3B / Gemma 2 2B / Draw Things",
             "10~18 tok/s",
             "3~5분 연속 사용 시 따뜻한 발열"
+          ],
+          "ja": [
+            "8 GB（安全圏 ~4.8 GB）",
+            "Llama 3.2 3B / Gemma 2 2B / Draw Things",
+            "10–18 tok/s",
+            "3–5 min の連続使用で温かくなる"
+          ],
+          "es": [
+            "8 GB (~4.8 GB de uso seguro)",
+            "Llama 3.2 3B / Gemma 2 2B / Draw Things",
+            "10–18 tok/s",
+            "Se calienta tras 3–5 min de uso continuo"
           ]
         },
         {
@@ -1876,6 +2792,18 @@
             "Phi-3.5 Mini 3.8B (MLC/PocketPal)",
             "15~25 tok/s",
             "비행기·해외여행 오프라인 쾌적"
+          ],
+          "ja": [
+            "12–16 GB（安全圏 ~7.2–9.6 GB）",
+            "Phi-3.5 Mini 3.8B (MLC/PocketPal)",
+            "15–25 tok/s",
+            "短距離フライトや旅行中でも快適"
+          ],
+          "es": [
+            "12–16 GB (~7.2–9.6 GB de uso seguro)",
+            "Phi-3.5 Mini 3.8B (MLC/PocketPal)",
+            "15–25 tok/s",
+            "Cómodo para vuelos cortos y viajes"
           ]
         }
       ]
@@ -1884,7 +2812,9 @@
       {
         "heading": {
           "en": "1. What Offline Phone AI Is Great For — And What It Cannot Replace",
-          "ko": "1. 스마트폰 오프라인 AI가 진짜 빛나는 순간 vs 한계"
+          "ko": "1. 스마트폰 오프라인 AI가 진짜 빛나는 순간 vs 한계",
+          "ja": "1. スマホのオフライン AI が得意なこと、代替できないこと",
+          "es": "1. Para qué es excelente la IA sin conexión en tu teléfono y qué no puede reemplazar"
         },
         "paragraphs": {
           "en": [
@@ -1894,13 +2824,23 @@
           "ko": [
             "1.5B~3B 스마트폰 모델에게 최신 상식이나 전문 법률 분석을 기대하면 실망합니다. 대신 PocketPal AI가 진짜 진가를 발휘하는 순간은 인터넷이 끊긴 장거리 비행기, 로밍 없는 해외여행 회화·메모 정리, 아무에게도 보여주기 싫은 개인 일기 요약입니다.",
             "아이폰 15/16 프로나 아이패드 유저라면 100% 무료 앱인 Draw Things로 크레딧 결제 없이 오프라인 이미지(SDXL Turbo)를 뽑아내는 재미와 실용성도 매우 높게 평가받습니다."
+          ],
+          "ja": [
+            "スマホ上の 1.5B モデルに、雑学の正確さや長文の法務分析で ChatGPT-4o 並みの実力を期待してはいけません。PocketPal AI が真価を発揮するのは、飛行機内や地下鉄、ローミングなしの海外旅行、プライベートな日記作成、ちょっとした文章の校正、そして圏外での基本的な旅行翻訳といった場面です。",
+            "一方、iPhone 15/16 Pro や M シリーズの iPad を使う Apple ユーザーの間では Draw Things が高く評価されています。Apple Neural Engine 上で SDXL Turbo による画像生成をローカル実行でき、クラウドクレジット不要の完全無料アプリです。"
+          ],
+          "es": [
+            "No esperes que un modelo de 1.5B en tu teléfono iguale a ChatGPT-4o en preguntas de cultura general o análisis jurídicos extensos. PocketPal AI realmente destaca en vuelos, en el metro, en viajes al extranjero sin roaming, para llevar un diario privado, hacer correcciones gramaticales rápidas y traducir frases básicas de viaje sin señal de internet.",
+            "Por su parte, los usuarios de Apple con iPhone 15/16 Pro y iPad con chips de la serie M hablan maravillas de Draw Things, una app totalmente gratuita que genera imágenes con SDXL Turbo en local mediante el Apple Neural Engine sin consumir créditos en la nube."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Warning: Watch Out for $9.99/Week App Store Wrapper Scams",
-          "ko": "2. 주의: 앱스토어 \"오프라인 AI 프로\" 주간 1만 원대 사기 구독 앱 조심"
+          "ko": "2. 주의: 앱스토어 \"오프라인 AI 프로\" 주간 1만 원대 사기 구독 앱 조심",
+          "ja": "2. 注意：$9.99/Week を請求する App Store のラッパー詐欺アプリに警戒を",
+          "es": "2. Advertencia: cuidado con las apps fraudulentas de la App Store que cobran $9.99/semana por funciones gratuitas"
         },
         "paragraphs": {
           "en": [
@@ -1908,6 +2848,12 @@
           ],
           "ko": [
             "앱스토어·구글 플레이에 \"오프라인 AI\"를 검색하면 무료 오픈소스 llama.cpp에 껍데기만 씌워 주당 1만 원대 자동 결제를 유도하는 스캠 앱이 수십 개 뜹니다. 반드시 AISpecLab의 검증된 공식 링크(PocketPal AI, MLC Chat, Draw Things)로만 설치하세요."
+          ],
+          "ja": [
+            "スマホのアプリストアで「Offline AI」と検索すると、無料のオープンソース llama.cpp モデルを詰め替えただけで $9.99/week のサブスクリプションを要求するコピー系ラッパーアプリが何十個も出てきます。AISpecLab 内の公式ストアリンクから、PocketPal AI、MLC Chat、Draw Things のような検証済みの無料オープンソースアプリだけを使うようにしてください。"
+          ],
+          "es": [
+            "Al buscar \"IA sin conexión\" en las tiendas de apps móviles, aparecen decenas de apps casi idénticas que exigen suscripciones de $9.99/semana solo por ofrecer modelos gratuitos y de código abierto de llama.cpp con otra interfaz. Usa exclusivamente apps gratuitas y de código abierto verificadas como PocketPal AI, MLC Chat o Draw Things y descárgalas desde los enlaces oficiales a las tiendas que encontrarás en AISpecLab."
           ]
         }
       }
@@ -1915,7 +2861,9 @@
     "communityVerdict": {
       "title": {
         "en": "Mobile Owner Reality Check",
-        "ko": "스마트폰 오프라인 AI 실사용 총평"
+        "ko": "스마트폰 오프라인 AI 실사용 총평",
+        "ja": "スマホ所有者のリアルな評価",
+        "es": "La experiencia real de quienes usan IA en el teléfono"
       },
       "pros": {
         "en": [
@@ -1925,6 +2873,14 @@
         "ko": [
           "비행기 모드·데이터 제로 환경에서 완전 오프라인 작동.",
           "PocketPal AI(양대 OS)와 Draw Things(iOS)는 광고·구독 함정 없는 검증 무료 앱."
+        ],
+        "ja": [
+          "機内モードでも 100% 動作し、モバイルデータ通信量もサブスク費用も一切かかりません。",
+          "PocketPal AI (iOS/Android) と Draw Things (iOS) は本当に無料で信頼できるアプリです。"
+        ],
+        "es": [
+          "Funciona al 100% en modo avión sin costos de datos móviles ni suscripciones.",
+          "PocketPal AI (iOS/Android) y Draw Things (iOS) son realmente gratuitas y confiables."
         ]
       },
       "cons": {
@@ -1935,11 +2891,21 @@
         "ko": [
           "장시간 연속 대화 시 폰 발열과 배터리 소모가 뚜렷함.",
           "1.5B~3B는 짧은 메모·번역용 — 인터넷 연결 시엔 무료 클라우드 AI가 훨씬 똑똑함."
+        ],
+        "ja": [
+          "長時間の生成では発熱やバッテリー消費が目立ちます。",
+          "1.5B–3B クラスの賢さは旅行メモや短文のリライト向けです。オンライン時は無料のクラウド AI を使いましょう。"
+        ],
+        "es": [
+          "Calentamiento y consumo de batería perceptibles al generar contenido durante períodos prolongados.",
+          "La capacidad de los modelos de 1.5B–3B es adecuada para notas de viaje y reescrituras breves. Usa IA gratuita en la nube cuando tengas conexión."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Install PocketPal AI + Qwen 2.5 1.5B before your next flight as a pocket offline backup, and rely on Free Cloud AI apps when you have Wi-Fi.",
-        "ko": "최종 결론: 다음 비행기·해외여행 전에 PocketPal AI + Qwen 2.5 1.5B를 무료 비상용으로 챙겨두고, 평소 인터넷이 될 때는 무료 클라우드 AI 앱과 병행하세요."
+        "ko": "최종 결론: 다음 비행기·해외여행 전에 PocketPal AI + Qwen 2.5 1.5B를 무료 비상용으로 챙겨두고, 평소 인터넷이 될 때는 무료 클라우드 AI 앱과 병행하세요.",
+        "ja": "結論：次のフライト前にポケット用のオフラインバックアップとして PocketPal AI + Qwen 2.5 1.5B をインストールしておき、Wi-Fi があるときは無料のクラウド AI アプリを活用しましょう。",
+        "es": "En resumen: instala PocketPal AI + Qwen 2.5 1.5B antes de tu próximo vuelo como respaldo de bolsillo sin conexión y usa apps de IA gratuitas en la nube cuando tengas Wi-Fi."
       }
     },
     "relatedDeviceSlugs": [
@@ -2002,12 +2968,26 @@
         "Claude Pro($20): 복잡한 코딩·리팩토링·어색하지 않은 한국어 글쓰기 최강 — 단, 집중 작업 시 금방 걸리는 \"사용량 제한(Rate Limit)\"이 실사용자 불만 1위입니다.",
         "Google AI Pro($19.99): 구글 드라이브 5TB 용량 포함 가성비 최강 + 대용량 PDF·유튜브·딥 리서치 강점, 다만 프롬프트 지시를 조금 더 구체적으로 줘야 합니다.",
         "가장 현명한 지출 전략: 유료 3개를 동시에 결제하지 마세요! 100% 무료 Gemini Notebook(구 NotebookLM, PDF 50개·오디오 요약) + 로컬 AI를 깔고, 꼭 필요할 때만 유료 1개만 선택하는 것이 대세입니다."
+      ],
+      "ja": [
+        "ChatGPT Plus ($20)：最強の「万能ツール」です。普段使いで最も軽快な UI、Advanced Voice、チャットをまたぐメモリ機能、優れた汎用コーディング性能を備えています。",
+        "Claude Pro ($20)：複雑なコーディングやリファクタリング、機械っぽさのない自然な文章では不動の人気を誇りますが、ヘビーな作業中にレート制限へ引っかかる点がユーザーの不満 #1 です。",
+        "Google AI Pro ($19.99)：5TB の Google One ストレージ、巨大な PDF/YouTube コンテキスト、Workspace/Deep Research まで付いてセットのお得感は圧倒的ですが、文章生成ではプロンプトでの細かい指示が必要になることがあります。",
+        "Reddit 発の賢い組み合わせ：3 つのサブスクリプションに同時課金せず、100% 無料の Google Gemini Notebook（旧 NotebookLM。50 件の PDF ＋ Audio Overviews）に、ローカル AI または多くてもひとつだけの $20 サブスクリプションを組み合わせましょう。"
+      ],
+      "es": [
+        "ChatGPT Plus ($20): La mejor \"navaja suiza\". La interfaz más rápida para el día a día, voz avanzada, memoria entre chats y muy buen rendimiento en programación general.",
+        "Claude Pro ($20): El favorito indiscutible para programación compleja, refactorización y redacción natural sin tono robótico, aunque alcanzar los límites de uso durante sesiones intensivas es la queja #1 de los usuarios.",
+        "Google AI Pro ($19.99): Una oferta imbatible por todo lo que incluye (5TB de almacenamiento en Google One + enorme ventana de contexto para PDF/YouTube + Workspace/Deep Research), aunque a veces hay que dar instrucciones más precisas para la redacción.",
+        "La combinación inteligente que recomienda Reddit: nunca pagues 3 suscripciones a la vez. Combina Google Gemini Notebook, 100% GRATIS (antes NotebookLM, 50 PDF + resúmenes de audio), con IA local o, como máximo, UNA suscripción de $20."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "$20/mo Cloud AI Subscriptions vs. Free Gemini Notebook — Real Subscriber Consensus",
-        "ko": "월 $20 클라우드 AI 3사 vs 무료 Gemini Notebook 실구독자 평가 요약"
+        "ko": "월 $20 클라우드 AI 3사 vs 무료 Gemini Notebook 실구독자 평가 요약",
+        "ja": "$20/mo クラウド AI サブスク vs. 無料 Gemini Notebook — 実際の契約者の評価まとめ",
+        "es": "Suscripciones de IA en la nube de $20/mo vs. Gemini Notebook gratis — Consenso de suscriptores reales"
       },
       "headers": {
         "en": [
@@ -2021,6 +3001,18 @@
           "최대 강점",
           "실구독자 불만 1위",
           "가장 잘 맞는 유형"
+        ],
+        "ja": [
+          "サービス",
+          "最大の強み",
+          "ユーザーの不満 #1",
+          "向いているユーザー層"
+        ],
+        "es": [
+          "Servicio",
+          "Principal fortaleza",
+          "Queja #1 de los usuarios",
+          "Perfil de usuario ideal"
         ]
       },
       "rows": [
@@ -2036,6 +3028,18 @@
             "가장 빠른 만능 UI·음성·기억력",
             "지나친 동조 성향·추론 모드 한도",
             "일상·업무 만능 1개만 고를 분"
+          ],
+          "ja": [
+            "ChatGPT Plus ($20)",
+            "最速の万能型、音声、メモリ",
+            "同調しすぎに感じることがある／重い推論の上限",
+            "普段使いの万能派＆音声ユーザー"
+          ],
+          "es": [
+            "ChatGPT Plus ($20)",
+            "La opción más versátil y rápida, voz, memoria",
+            "Puede parecer demasiado complaciente y tiene límites para el razonamiento intensivo",
+            "Usuarios que buscan versatilidad en el día a día y quienes usan la voz"
           ]
         },
         {
@@ -2050,6 +3054,18 @@
             "최상급 코딩·자연스러운 글쓰기·Projects",
             "집중 코딩 시 빠른 사용량 제한 도달",
             "개발자·기획자·에세이 작성자"
+          ],
+          "ja": [
+            "Claude Pro ($20)",
+            "最もきれいなコード、自然な文章、Projects",
+            "集中コーディング時の厳しいレート制限",
+            "ソフトウェアエンジニア＆プロの書き手"
+          ],
+          "es": [
+            "Claude Pro ($20)",
+            "El código más limpio, redacción natural, Projects",
+            "Límites de uso estrictos al programar de forma intensiva",
+            "Ingenieros de software y escritores profesionales"
           ]
         },
         {
@@ -2064,6 +3080,18 @@
             "5TB 용량 포함·초대형 파일·구글 연동",
             "복잡한 논리에서 프롬프트 조율 필요",
             "구글 드라이브·유튜브·5TB 필요자"
+          ],
+          "ja": [
+            "Google AI Pro ($19.99)",
+            "5TB ストレージ、巨大ファイル、Deep Research",
+            "複雑な論理では明確なプロンプト誘導が必要",
+            "Google Workspace＆大量の PDF/動画ユーザー"
+          ],
+          "es": [
+            "Google AI Pro ($19.99)",
+            "5TB de almacenamiento, archivos enormes, Deep Research",
+            "Requiere instrucciones más claras para tareas de lógica compleja",
+            "Usuarios de Google Workspace y quienes trabajan mucho con PDF y videos"
           ]
         },
         {
@@ -2078,6 +3106,18 @@
             "50개 PDF 근거 기반 환각 제로 + 팟캐스트",
             "일반 자유 대화·코딩 챗봇은 아님",
             "대학생·수험생·논문/녹취록 정리"
+          ],
+          "ja": [
+            "Gemini Notebook（旧 NotebookLM、$0）",
+            "50 件の PDF 根拠付き Q&A ＋ ポッドキャスト音声",
+            "汎用的な自由会話チャットボットではない",
+            "学生、研究者＆低スペック PC ユーザー"
+          ],
+          "es": [
+            "Gemini Notebook (antes NotebookLM, $0)",
+            "Preguntas y respuestas basadas en 50 PDF + audio tipo pódcast",
+            "No es un chatbot de propósito general para conversaciones abiertas",
+            "Estudiantes, investigadores y usuarios de PC de prestaciones modestas"
           ]
         }
       ]
@@ -2086,7 +3126,9 @@
       {
         "heading": {
           "en": "1. Why Paying for Multiple $20 AI Subscriptions Rarely Pays Off",
-          "ko": "1. 월 $60씩 3개 구독할 필요가 없는 이유"
+          "ko": "1. 월 $60씩 3개 구독할 필요가 없는 이유",
+          "ja": "1. 複数の $20 AI サブスクリプションに課金しても元を取りにくい理由",
+          "es": "1. Por qué rara vez vale la pena pagar varias suscripciones de IA de $20"
         },
         "paragraphs": {
           "en": [
@@ -2096,13 +3138,23 @@
           "ko": [
             "ChatGPT·Claude·Gemini를 모두 유료 구독하면 연간 100만 원($720)이 넘습니다. 월 구독료 없이 로컬 AI를 돌릴 수 있는 새 맥미니(149만 9천 원부터) 값의 3분의 2에 해당하는 돈입니다.",
             "그래서 커뮤니티의 실속파 유저들은 구독을 최대 1개로 줄입니다. PDF·강의 공부는 100% 무료 Gemini Notebook(구 NotebookLM), 실시간 출처 검색은 무료 Perplexity, 기밀 문서·일상 초안은 내 PC 로컬 AI(또는 주력 유료 1개)로 역할을 나누면 체감 지능은 유지하면서 연 수십만 원을 아낄 수 있습니다."
+          ],
+          "ja": [
+            "ChatGPT、Claude、Gemini にそれぞれ $20 ずつ払うと合計 $720/year になり、月額無料でローカル AI を動かせる新品の Mac mini（$899〜）の価格の大部分に相当します。Reddit の生産性スレッドでも、パワーユーザーの間で余分なサブスクリプションを解約し、厳選した 2 ツール構成へ絞る動きが広がっています。",
+            "まず、100% 無料の Google Gemini Notebook（旧 NotebookLM）を教科書・契約書・講義資料の根拠付き整理に使います（出典付きの Web 検索には無料の Perplexity を併用します）。次に、自分の PC/Mac でローカル AI（Qwen 2.5 / EXAONE / DeepSeek-R1）を動かして無制限のプライベート下書きに使うか、あるいは日々のボトルネックに合った $20 サブスクリプションをひとつだけ残す構成にします。"
+          ],
+          "es": [
+            "Pagar $20 por cada servicio de ChatGPT, Claude y Gemini suma $720/año, gran parte de lo que cuesta un Mac mini nuevo (desde $899), que ejecuta IA local sin cuota mensual. En los hilos de Reddit sobre productividad, cada vez más usuarios avanzados cancelan suscripciones adicionales y se quedan con una combinación de solo 2 herramientas.",
+            "Primero, usa Google Gemini Notebook (antes NotebookLM), 100% gratis, para elaborar síntesis basadas en libros de texto, contratos y clases (más la versión gratuita de Perplexity para búsquedas web con fuentes citadas). Después, ejecuta IA local (Qwen 2.5 / EXAONE / DeepSeek-R1) en tu PC/Mac para crear borradores privados sin límites O conserva solo UNA suscripción de $20 que resuelva el principal obstáculo en tu trabajo diario."
           ]
         }
       },
       {
         "heading": {
           "en": "2. Don’t Forget the 10-Second Privacy Opt-Out Before Using Any Cloud Tier",
-          "ko": "2. 무료·유료 클라우드 AI 쓰기 전 반드시 켜야 할 10초 프라이버시 체크"
+          "ko": "2. 무료·유료 클라우드 AI 쓰기 전 반드시 켜야 할 10초 프라이버시 체크",
+          "ja": "2. どのクラウドプランを使う前にも、10 秒で済むプライバシーのオプトアウトをお忘れなく",
+          "es": "2. Antes de usar cualquier plan en la nube, recuerda dedicar 10 segundos a desactivar el uso de tus chats para entrenamiento"
         },
         "paragraphs": {
           "en": [
@@ -2110,6 +3162,12 @@
           ],
           "ko": [
             "무료 플랜이든 월 $20 유료 플랜이든 개인 계정은 기본적으로 대화 내용이 모델 개선 학습에 활용되도록 켜져 있는 경우가 많습니다. AISpecLab의 [클라우드 AI 가이드] 페이지에 정리된 서비스별 10초 학습 끄기(Opt-Out) 경로를 먼저 적용하시고, 대외비 문서는 반드시 로컬 AI로 처리하세요."
+          ],
+          "ja": [
+            "無料プランでも $20 の Pro プランでも、ChatGPT、Claude、Gemini、Perplexity の一般的な個人向けアカウントは、初期設定でチャット履歴が将来のモデル学習に利用される設定になっていることがよくあります。各サービスの 10 秒オプトアウト手順は専用のクラウド AI ガイドにまとめていますので、そちらを確認しつつ、本当に機密性の高い契約書などは必ずローカル AI だけで扱うようにしてください。"
+          ],
+          "es": [
+            "Tanto si eliges el plan gratuito como el Pro de $20, las cuentas personales de ChatGPT, Claude, Gemini y Perplexity suelen permitir por defecto que tus chats se usen para entrenar futuros modelos. Consulta nuestra guía específica de IA en la nube para ver los pasos exactos para desactivar esta opción en 10 segundos en cada servicio y usa exclusivamente IA local para los contratos realmente confidenciales."
           ]
         }
       }
@@ -2117,7 +3175,9 @@
     "communityVerdict": {
       "title": {
         "en": "Smart Budget Verdict for 2026",
-        "ko": "2026년 가장 현명한 AI 구독 전략 총평"
+        "ko": "2026년 가장 현명한 AI 구독 전략 총평",
+        "ja": "2026 年版・賢い予算配分の結論",
+        "es": "Veredicto para aprovechar al máximo tu presupuesto en 2026"
       },
       "pros": {
         "en": [
@@ -2127,6 +3187,14 @@
         "ko": [
           "무료 조합(Gemini Notebook + Perplexity + ChatGPT/Claude 무료)만으로 일상 수요의 80% 해결.",
           "유료는 딱 1개만(코딩/글쓰기=Claude, 만능=ChatGPT, 5TB+구글=Gemini) 고르면 가성비 최고."
+        ],
+        "ja": [
+          "無料プランの組み合わせ（Gemini Notebook + Perplexity + ChatGPT/Claude Free）だけで、日常用途の 80% を $0 でまかなえます。",
+          "$20 プランをひとつだけ選ぶ（コードや文章なら Claude、万能さなら ChatGPT、5TB+Google 連携なら Gemini）ことで ROI を最大化できます。"
+        ],
+        "es": [
+          "La combinación de planes gratuitos (Gemini Notebook + Perplexity + ChatGPT/Claude gratis) cubre el 80% de las necesidades diarias por $0.",
+          "Elegir UN plan de $20 (Claude para programación y redacción, ChatGPT para uso general, Gemini para 5TB+Google) maximiza el retorno de la inversión."
         ]
       },
       "cons": {
@@ -2137,11 +3205,21 @@
         "ko": [
           "2~3개 동시 구독은 기능 중복으로 연 70~100만 원 지출.",
           "클라우드 사용량 제한(특히 Claude) 때문에 로컬 AI 백업이 없으면 작업 흐름이 끊길 수 있음."
+        ],
+        "ja": [
+          "2–3 個のプランを同時契約すると、機能が重複したまま $480–$720/year を消費してしまいます。",
+          "ローカル AI のバックアップがないと、クラウドのレート制限でヘビーな作業が中断されがちです。"
+        ],
+        "es": [
+          "Suscribirte a 2–3 planes a la vez te hace gastar $480–$720/año en funciones que se superponen.",
+          "Los límites de uso de la nube siguen interrumpiendo los flujos de trabajo intensivos si no cuentas con IA local como respaldo."
         ]
       },
       "bottomLine": {
         "en": "Bottom Line: Start with 100% Free Gemini Notebook + Local AI on your existing PC/Mac; only add ONE $20 Pro plan if you consistently hit free daily caps at work.",
-        "ko": "최종 결론: 무료 Gemini Notebook + 기존 PC 로컬 AI로 시작하고, 업무 중 무료 한도에 매일 걸릴 때만 내 주력 분야에 맞는 $20 구독 딱 1개를 추가하세요!"
+        "ko": "최종 결론: 무료 Gemini Notebook + 기존 PC 로컬 AI로 시작하고, 업무 중 무료 한도에 매일 걸릴 때만 내 주력 분야에 맞는 $20 구독 딱 1개를 추가하세요!",
+        "ja": "結論：まずは手元の PC/Mac で 100% 無料の Gemini Notebook ＋ ローカル AI から始め、仕事で日々の無料上限に毎回達する場合にのみ、$20 の Pro プランをひとつだけ追加しましょう。",
+        "es": "En resumen: empieza con Gemini Notebook 100% gratis + IA local en el PC/Mac que ya tienes. Añade solo UN plan Pro de $20 si alcanzas constantemente los límites diarios gratuitos en el trabajo."
       }
     },
     "relatedDeviceSlugs": [
@@ -2200,12 +3278,24 @@
         "메모리 용량(GB)이 실행 가능 여부를, 메모리 대역폭(GB/s)이 출력 속도(tok/s)를 결정합니다.",
         "OS 안전 여유분 필수 반영: 외장 GPU = VRAM − 1GB, 애플 실리콘 = 통합 메모리 70%, 스마트폰 = RAM 60%.",
         "억지로 2비트(Q2_K) 압축하지 마세요 — 깔끔한 8B(Q4_K_M)가 망가진 32B(Q2_K)보다 훨씬 똑똑합니다."
+      ],
+      "ja": [
+        "メモリ容量（GB）は「どのモデルが載るか」を決め、メモリ帯域幅（GB/s）は「トークンがどれだけ速く出力されるか」を決めます。",
+        "OS 用の余裕分は必ず差し引いて考えます。単体 GPU ＝ VRAM − 1 GB、Apple Silicon ＝ ユニファイドメモリの 70%、スマホ ＝ 60% RAM です。",
+        "パラメータ数の大きいモデルを無理に載せるためだけに Q4_K_M 未満へ量子化するのは禁物です。破綻した 32B Q2_K より、品質の保たれた 8B Q4_K_M の方が優秀です。"
+      ],
+      "es": [
+        "La capacidad de la memoria (GB) determina QUÉ modelos caben. El ancho de banda de la memoria (GB/s) determina A QUÉ VELOCIDAD se generan los tokens.",
+        "Reserva siempre un margen para el sistema operativo: GPU dedicada = VRAM − 1 GB, Apple Silicon = 70% de la memoria unificada, teléfonos = 60% de la RAM.",
+        "Nunca comprimas por debajo de Q4_K_M solo para que quepa un modelo con más parámetros. Un modelo de 8B en Q4_K_M que conserva su calidad supera a uno de 32B en Q2_K que ya no funciona bien."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "2026 Local AI Memory Tiers & Model Ceiling (Q4_K_M Floor)",
-        "ko": "2026년 메모리 티어별 실행 가능 로컬 AI 상한선 (Q4_K_M 기준)"
+        "ko": "2026년 메모리 티어별 실행 가능 로컬 AI 상한선 (Q4_K_M 기준)",
+        "ja": "2026 年版・ローカル AI メモリ階層とモデル上限（Q4_K_M 下限）",
+        "es": "Niveles de memoria para IA local en 2026 y tamaño máximo de modelo (mínimo Q4_K_M)"
       },
       "headers": {
         "en": [
@@ -2219,6 +3309,18 @@
           "쾌적 실행 LLM 상한",
           "이미지 · 음성",
           "대표 추천 하드웨어"
+        ],
+        "ja": [
+          "メモリ階層",
+          "快適に動く最大 LLM",
+          "画像 / 音声",
+          "代表的なハードウェア"
+        ],
+        "es": [
+          "Nivel de memoria",
+          "LLM más grande que funciona con fluidez",
+          "Imagen / Voz",
+          "Hardware representativo"
         ]
       },
       "rows": [
@@ -2232,6 +3334,18 @@
           "ko": [
             "8GB VRAM / 맥 16GB",
             "7B~9B (EXAONE·Qwen·Llama)",
+            "SDXL + Whisper",
+            "RTX 4060 · MacBook Air M4 16GB"
+          ],
+          "ja": [
+            "8GB VRAM / 16GB Mac",
+            "7B–9B (Llama 3.1, Qwen 2.5, EXAONE)",
+            "SDXL + Whisper",
+            "RTX 4060 · MacBook Air M4 16GB"
+          ],
+          "es": [
+            "8GB de VRAM / Mac con 16GB",
+            "7B–9B (Llama 3.1, Qwen 2.5, EXAONE)",
             "SDXL + Whisper",
             "RTX 4060 · MacBook Air M4 16GB"
           ]
@@ -2248,6 +3362,18 @@
             "14B~22B (DeepSeek-R1·Phi-4·Codestral)",
             "FLUX.1 Dev FP8 + Whisper",
             "RTX 3060 12GB · 4070 · Mac 24GB"
+          ],
+          "ja": [
+            "12–16GB VRAM / 24GB Mac",
+            "14B–22B (DeepSeek-R1 14B, Phi-4, Codestral)",
+            "FLUX.1 Dev FP8 + Whisper",
+            "RTX 3060 12GB · 4070 · Mac 24GB"
+          ],
+          "es": [
+            "12–16GB de VRAM / Mac con 24GB",
+            "14B–22B (DeepSeek-R1 14B, Phi-4, Codestral)",
+            "FLUX.1 Dev FP8 + Whisper",
+            "RTX 3060 12GB · 4070 · Mac 24GB"
           ]
         },
         {
@@ -2261,6 +3387,18 @@
             "24GB VRAM / 맥 36~48GB",
             "32B 플래그십 (Qwen 32B / Coder 32B)",
             "FLUX Dev + 로컬 영상",
+            "RTX 3090/4090 · MacBook Pro 48GB"
+          ],
+          "ja": [
+            "24GB VRAM / 36–48GB Mac",
+            "32B フラッグシップ (Qwen 2.5 32B / Coder 32B)",
+            "FLUX Dev + LTX-Video",
+            "RTX 3090/4090 · MacBook Pro 48GB"
+          ],
+          "es": [
+            "24GB de VRAM / Mac con 36–48GB",
+            "Modelo de gama alta de 32B (Qwen 2.5 32B / Coder 32B)",
+            "FLUX Dev + LTX-Video",
             "RTX 3090/4090 · MacBook Pro 48GB"
           ]
         },
@@ -2276,6 +3414,18 @@
             "70B 워크스테이션 (Llama 3.3 70B)",
             "올인원 스튜디오",
             "2x RTX 3090/4090 · Mac Max 64~128GB"
+          ],
+          "ja": [
+            "48GB+ マルチ GPU / 64–128GB Mac",
+            "70B ワークステーション (Llama 3.3 70B)",
+            "フルスタジオ構成",
+            "2x RTX 3090/4090 · Mac Max 64–128GB"
+          ],
+          "es": [
+            "48GB+ con varias GPU / Mac con 64–128GB",
+            "Modelo de 70B para estaciones de trabajo (Llama 3.3 70B)",
+            "Conjunto completo de herramientas de estudio",
+            "2x RTX 3090/4090 · Mac Max 64–128GB"
           ]
         }
       ]
@@ -2284,7 +3434,9 @@
       {
         "heading": {
           "en": "1. The Bandwidth Formula Every Local AI Buyer Should Know",
-          "ko": "1. 로컬 AI 구매 전 꼭 알아야 할 대역폭 속도 공식"
+          "ko": "1. 로컬 AI 구매 전 꼭 알아야 할 대역폭 속도 공식",
+          "ja": "1. ローカル AI 向けマシン購入前に知っておきたい帯域幅の計算式",
+          "es": "1. La fórmula del ancho de banda que debes conocer si compras equipo para IA local"
         },
         "paragraphs": {
           "en": [
@@ -2294,13 +3446,23 @@
           "ko": [
             "토큰 생성 시 GPU는 매 단어마다 모델 전체 가중치를 메모리에서 읽어옵니다. 간단한 실전 공식은 `예상 tok/s ≈ (메모리 대역폭 GB/s ÷ 모델 용량 GB) × 0.75`입니다.",
             "실제 대입해 보면 RTX 4060(272 GB/s)으로 4.9GB 8B 모델은 약 41 tok/s, RTX 4090(1,008 GB/s)으로 20GB 32B 모델은 약 38 tok/s, MacBook Air M4(120 GB/s)로 8B 모델은 약 18 tok/s가 나옵니다."
+          ],
+          "ja": [
+            "テキスト生成中、GPU はトークンごとにモデルのアクティブな全パラメータをメモリから毎回読み込みます。簡単な目安となる計算式は、推定 tok/s ≈ (メモリ帯域幅 GB/s ÷ モデルのディスク容量 GB) × 0.75（効率係数）です。",
+            "実際の数値を当てはめてみると、RTX 4060（272 GB/s）で 4.9 GB の 8B モデルを動かすと ~41 tok/s、RTX 4090（1,008 GB/s）で 20 GB の 32B モデルを動かすと ~38 tok/s、MacBook Air M4（120 GB/s）で同じ 4.9 GB の 8B モデルを動かすと ~18 tok/s に達します。"
+          ],
+          "es": [
+            "Durante la generación de texto, tu GPU lee de la memoria cada parámetro activo del modelo una vez por token. Una regla práctica sencilla: tok/s estimados ≈ (ancho de banda de la memoria en GB/s ÷ tamaño del modelo en disco en GB) × 0.75 de eficiencia.",
+            "Veamos cifras reales: una RTX 4060 (272 GB/s) que ejecuta un modelo de 8B de 4.9 GB alcanza ~41 tok/s, una RTX 4090 (1,008 GB/s) que ejecuta un modelo de 32B de 20 GB alcanza ~38 tok/s y un MacBook Air M4 (120 GB/s) que ejecuta el mismo modelo de 8B de 4.9 GB alcanza ~18 tok/s."
           ]
         }
       },
       {
         "heading": {
           "en": "2. NVIDIA CUDA vs. Apple Silicon Unified Memory vs. AMD/Intel",
-          "ko": "2. NVIDIA CUDA vs 애플 실리콘 통합 메모리 vs AMD/Intel 선택 기준"
+          "ko": "2. NVIDIA CUDA vs 애플 실리콘 통합 메모리 vs AMD/Intel 선택 기준",
+          "ja": "2. NVIDIA CUDA vs. Apple Silicon ユニファイドメモリ vs. AMD/Intel",
+          "es": "2. NVIDIA CUDA vs. memoria unificada de Apple Silicon vs. AMD/Intel"
         },
         "paragraphs": {
           "en": [
@@ -2308,6 +3470,12 @@
           ],
           "ko": [
             "속도와 FLUX·영상 생성 호환성은 NVIDIA CUDA가 압승입니다. 저소음·저전력·48GB~128GB 대용량 메모리는 애플 실리콘이 유리합니다. AMD Radeon과 Intel Arc는 LM Studio(Vulkan) 기반 텍스트·코딩 가성비가 좋지만, 윈도우 이미지·영상은 여전히 CUDA 생태계가 앞섭니다."
+          ],
+          "ja": [
+            "NVIDIA RTX は素の tok/s 速度と、CUDA による手軽な FLUX / 動画生成で優位に立ちます。Apple Silicon は省電力性、極めて静かな動作音、そして単体 GPU では非常に高額になる大容量メモリ（48GB–128GB）が強みです。AMD Radeon や Intel Arc は LM Studio の Vulkan 経由でテキスト・コーディング用途の VRAM コスパに優れますが、Windows の画像・動画生成ワークフローでは依然として CUDA が有利です。"
+          ],
+          "es": [
+            "NVIDIA RTX gana en velocidad bruta en tok/s y facilidad para generar imágenes con FLUX y videos mediante CUDA. Apple Silicon gana en eficiencia energética, funcionamiento prácticamente silencioso y grandes capacidades de memoria (48GB–128GB) que costarían miles en GPU dedicadas. AMD Radeon e Intel Arc ofrecen una muy buena relación entre VRAM y precio para texto y programación mediante Vulkan en LM Studio, aunque en Windows los flujos de trabajo de imagen y video siguen favoreciendo a CUDA."
           ]
         }
       }
@@ -2369,12 +3537,24 @@
         "LM Studio(lmstudio.ai): 터미널 없이 ChatGPT처럼 PDF 요약·채팅·Apple MLX·윈도우 Vulkan을 바로 쓰는 초보자 1순위.",
         "Ollama(ollama.com): `ollama run qwen2.5:7b` 1줄 실행, VS Code Continue 코딩 연동, Open WebUI 서버에 최적인 개발자 표준.",
         "PocketPal AI: 아이폰·안드로이드 사기 구독 없는 100% 무료 오픈소스 오프라인 모바일 앱."
+      ],
+      "ja": [
+        "LM Studio (lmstudio.ai)：初心者向けのオールインワン GUI として最適で、PDF のドラッグ＆ドロップ、Apple MLX、Windows の AMD/Intel Vulkan に対応しています。",
+        "Ollama (ollama.com)：1 行の CLI（`ollama run qwen2.5:7b`）や VS Code Continue、Open WebUI と連携するのに最適な、軽量のバックグラウンドエンジンです。",
+        "PocketPal AI (iOS/Android)：サブスクリプションの罠が一切ない、100% 無料・オープンソースの最適なオフラインスマホアプリです。"
+      ],
+      "es": [
+        "LM Studio (lmstudio.ai): La mejor interfaz gráfica todo en uno para principiantes, con compatibilidad para arrastrar y soltar archivos PDF, Apple MLX y Vulkan para AMD/Intel en Windows.",
+        "Ollama (ollama.com): El mejor motor ligero en segundo plano para usar la CLI con 1 línea (`ollama run qwen2.5:7b`), Continue en VS Code y Open WebUI.",
+        "PocketPal AI (iOS/Android): La mejor app para teléfonos que funciona sin conexión, 100% gratuita, de código abierto y sin trampas de suscripción."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "LM Studio vs. Ollama vs. PocketPal AI Feature Matrix",
-        "ko": "LM Studio vs Ollama vs PocketPal AI 기능 비교표"
+        "ko": "LM Studio vs Ollama vs PocketPal AI 기능 비교표",
+        "ja": "LM Studio vs. Ollama vs. PocketPal AI 機能比較表",
+        "es": "Comparativa de funciones de LM Studio, Ollama y PocketPal AI"
       },
       "headers": {
         "en": [
@@ -2385,6 +3565,18 @@
         ],
         "ko": [
           "비교 항목",
+          "LM Studio",
+          "Ollama",
+          "PocketPal AI"
+        ],
+        "ja": [
+          "比較項目",
+          "LM Studio",
+          "Ollama",
+          "PocketPal AI"
+        ],
+        "es": [
+          "Criterio",
           "LM Studio",
           "Ollama",
           "PocketPal AI"
@@ -2403,6 +3595,18 @@
             "초보자·직장인·맥 MLX 유저",
             "개발자·VS Code·자동화 서버",
             "아이폰·갤럭시 오프라인"
+          ],
+          "ja": [
+            "向いているユーザー",
+            "初心者、事務用途、Mac MLX",
+            "開発者、VS Code、サーバー運用",
+            "iPhone & Android オフライン利用"
+          ],
+          "es": [
+            "Ideal para",
+            "Principiantes, trabajo de oficina, Mac con MLX",
+            "Desarrolladores, VS Code, servidores",
+            "iPhone y Android sin conexión"
           ]
         },
         {
@@ -2417,6 +3621,18 @@
             "친절한 데스크톱 GUI + CLI",
             "터미널 CLI + 로컬 API",
             "모바일 전용 앱"
+          ],
+          "ja": [
+            "インターフェース",
+            "洗練されたデスクトップ GUI + CLI",
+            "ターミナル CLI + ローカル API",
+            "ネイティブモバイルアプリ"
+          ],
+          "es": [
+            "Interfaz",
+            "Interfaz gráfica de escritorio cuidada + CLI",
+            "CLI en la terminal + API local",
+            "App móvil nativa"
           ]
         },
         {
@@ -2431,6 +3647,18 @@
             "기본 1클릭 지원",
             "GGUF 기본 (Metal/CUDA/ROCm)",
             "Metal(iOS) · 모바일 가속"
+          ],
+          "ja": [
+            "Apple MLX & Vulkan",
+            "標準搭載の 1 クリック切替",
+            "GGUF 標準 (Metal/CUDA/ROCm)",
+            "Metal (iOS) / CPU-GPU (Android)"
+          ],
+          "es": [
+            "Apple MLX y Vulkan",
+            "Selector integrado de 1 clic",
+            "GGUF por defecto (Metal/CUDA/ROCm)",
+            "Metal (iOS) / CPU-GPU (Android)"
           ]
         },
         {
@@ -2445,6 +3673,18 @@
             "lmstudio.ai",
             "ollama.com",
             "GitHub / 공식 앱스토어"
+          ],
+          "ja": [
+            "公式ドメイン",
+            "lmstudio.ai",
+            "ollama.com",
+            "GitHub / App Store / Play"
+          ],
+          "es": [
+            "Dominio oficial",
+            "lmstudio.ai",
+            "ollama.com",
+            "GitHub / App Store / Play"
           ]
         }
       ]
@@ -2453,7 +3693,9 @@
       {
         "heading": {
           "en": "1. Why Most Desktop Users Start With LM Studio — Then Add Ollama Later",
-          "ko": "1. 입문은 LM Studio로, 개발 연동은 Ollama로 확장하는 정석 루트"
+          "ko": "1. 입문은 LM Studio로, 개발 연동은 Ollama로 확장하는 정석 루트",
+          "ja": "1. 多くのデスクトップユーザーがまず LM Studio から始め、あとから Ollama を追加する理由",
+          "es": "1. Por qué la mayoría de los usuarios de computadoras empiezan con LM Studio y después añaden Ollama"
         },
         "paragraphs": {
           "en": [
@@ -2463,6 +3705,14 @@
           "ko": [
             "LM Studio는 10GB 모델을 받기 전에 내 PC에서 돌아갈지 아이콘으로 미리 알려주고, PDF 파일을 채팅창에 끌어다 놓아 바로 요약할 수 있습니다. 특히 맥북에서는 Apple MLX 버전을 1클릭으로 받아 일반 GGUF보다 10~25% 빠른 속도를 낼 수 있습니다.",
             "Ollama는 자동화·개발 연동의 표준입니다. 설치 후 트레이에 가볍게 떠 있으면서 VS Code Continue, Open WebUI, 옵시디언 플러그인 등 수백 개 오픈소스 도구와 즉시 연결됩니다."
+          ],
+          "ja": [
+            "LM Studioは、10 GBのファイルをダウンロードする前にハードウェアの適合アイコンをリアルタイムで表示し、PDFをチャットへそのままドラッグ＆ドロップできるうえ、トグルひとつでローカルのOpenAI互換サーバーを公開できます。Apple Silicon搭載Macでは、LM StudioネイティブのMLX版ダウンロードが汎用GGUFより安定して10–25%高速に動作します。",
+            "自動化したい場面で真価を発揮するのがOllamaです。インストールは30秒で完了し、システムトレイで静かに常駐しながら、数百ものオープンソースアプリ（Continue.dev、Open WebUI、AnythingLLM、Obsidianプラグイン）をそのまま動かせます。"
+          ],
+          "es": [
+            "LM Studio muestra en tiempo real iconos que indican si tu hardware es compatible antes de que descargues un archivo de 10 GB, te permite arrastrar y soltar archivos PDF directamente en el chat y ofrece un servidor local compatible con OpenAI que puedes activar con un solo interruptor. En las Mac con Apple Silicon, los modelos nativos en formato MLX que descargas desde LM Studio funcionan de forma constante un 10–25% más rápido que los GGUF genéricos.",
+            "Ollama destaca cuando quieres automatizar tareas. Se instala en 30 segundos, funciona discretamente en la bandeja del sistema y es compatible desde el primer momento con cientos de aplicaciones de código abierto (Continue.dev, Open WebUI, AnythingLLM y complementos de Obsidian)."
           ]
         }
       }
@@ -2519,12 +3769,24 @@
         "LM Studio·Ollama·ComfyUI·Whisper 같은 무료 도구를 검색할 때 최상단 [스폰서/광고] 링크는 절대 클릭하지 마세요.",
         "ClickFix 공격 적색 경보: `curl`, `iwr`, `Invoke-WebRequest`, `iex`, Base64 문자열이 섞인 명령어를 복사·실행하라고 하면 100% 악성코드입니다.",
         "진짜 오프라인 모바일 앱(PocketPal AI·MLC Chat·Draw Things)은 주간 1만 원대 강제 결제를 요구하지 않습니다."
+      ],
+      "ja": [
+        "無料のオープンソースツール（LM Studio、Ollama、ComfyUI、Whisper）をダウンロードする際は、「スポンサー」（\"Sponsored\"）表示の検索広告を絶対にクリックしないでください。",
+        "ClickFix攻撃に厳重警戒が必要です。`curl`、`wget`、`iwr`、`Invoke-WebRequest`、`iex`、またはBase64文字列を含むコピーしたコマンドは絶対に実行しないでください。",
+        "正規のオフライン対応モバイルAIアプリ（PocketPal AI、MLC Chat、Draw Things）は無料であり、ユーザーを$9.99/weekのサブスクリプションの罠にかけることはありません。"
+      ],
+      "es": [
+        "Nunca hagas clic en anuncios de búsqueda marcados como \"Patrocinado\" cuando descargues herramientas gratuitas de código abierto (LM Studio, Ollama, ComfyUI, Whisper).",
+        "Alerta máxima ante los ataques ClickFix: NUNCA ejecutes comandos copiados que contengan `curl`, `wget`, `iwr`, `Invoke-WebRequest`, `iex` o cadenas Base64.",
+        "Las aplicaciones móviles legítimas de IA sin conexión (PocketPal AI, MLC Chat, Draw Things) son gratuitas y nunca atrapan a los usuarios en suscripciones de $9.99/semana."
       ]
     },
     "comparisonTable": {
       "caption": {
         "en": "Safe Official Tool Check vs. Common Scam Patterns",
-        "ko": "안전한 공식 도구 vs 대표 사기·악성코드 패턴 구별표"
+        "ko": "안전한 공식 도구 vs 대표 사기·악성코드 패턴 구별표",
+        "ja": "安全な公式ツールの確認方法 vs. よくある詐欺パターン",
+        "es": "Verificación segura de herramientas oficiales frente a patrones de estafa habituales"
       },
       "headers": {
         "en": [
@@ -2536,6 +3798,16 @@
           "공격 유형",
           "사기·악성코드 적신호",
           "안전한 검증 습관"
+        ],
+        "ja": [
+          "攻撃の種類",
+          "詐欺の危険サイン",
+          "安全な確認習慣"
+        ],
+        "es": [
+          "Tipo de ataque",
+          "Señal de alerta de estafa",
+          "Práctica de verificación segura"
         ]
       },
       "rows": [
@@ -2549,6 +3821,16 @@
             "검색 사칭 광고",
             "유사 도메인(`lm-studio-kr`, `ollama-free`) + [스폰서] 표시",
             "정확한 공식 도메인(`lmstudio.ai`, `ollama.com`) 직접 확인"
+          ],
+          "ja": [
+            "検索マルバタイジング",
+            "「スポンサー」（\"Sponsored\"）表示の類似ドメイン（`lm-studio-pro.org`、`ollama-win.com`）",
+            "正規の公式ドメイン（`lmstudio.ai`、`ollama.com`）を直接入力するか、検証済みリンクを使用します"
+          ],
+          "es": [
+            "Publicidad maliciosa en buscadores",
+            "Dominio que imita al oficial (`lm-studio-pro.org`, `ollama-win.com`) marcado como \"Patrocinado\"",
+            "Escribe el dominio oficial exacto (`lmstudio.ai`, `ollama.com`) o usa enlaces verificados"
           ]
         },
         {
@@ -2561,6 +3843,16 @@
             "ClickFix 명령어",
             "Win+R에 `iwr ... | iex` 또는 Base64 난독화 문자열 붙여넣기 유도",
             "다운로드·네트워크 호출 0%인 짧은 평문 읽기 전용 명령어만 허용"
+          ],
+          "ja": [
+            "ClickFix PowerShell",
+            "サイト上でWin+Rを押させ、`iwr ... | iex` やBase64テキストの貼り付けを求めてくる",
+            "ネットワーク通信ゼロの、短く平文で100%読み取り専用のクエリのみを許可します"
+          ],
+          "es": [
+            "ClickFix en PowerShell",
+            "El sitio te pide que presiones Win+R y pegues `iwr ... | iex` o texto en Base64",
+            "Permite únicamente consultas breves en texto plano, 100% de solo lectura y con CERO llamadas de red"
           ]
         },
         {
@@ -2573,6 +3865,16 @@
             "모바일 스캠 앱",
             "\"3일 무료 체험 후 주당 13,000원 자동 결제\" 유도",
             "공식 GitHub·검증 개발자(PocketPal AI, Draw Things) 확인"
+          ],
+          "ja": [
+            "モバイルラッパー詐欺",
+            "「Offline ChatGPT Pro — 3日間トライアル後、$9.99/week」",
+            "オープンソースのGitHubリンク（PocketPal AI、MLC Chat、Draw Things）を確認します"
+          ],
+          "es": [
+            "Estafas con aplicaciones móviles que sirven de interfaz",
+            "\"ChatGPT Pro sin conexión — 3 días de prueba y luego $9.99/semana\"",
+            "Verifica los enlaces de los proyectos de código abierto en GitHub (PocketPal AI, MLC Chat, Draw Things)"
           ]
         }
       ]
@@ -2581,7 +3883,9 @@
       {
         "heading": {
           "en": "1. Why AISpecLab Built an Anti-ClickFix Deep Scan Standard",
-          "ko": "1. AISpecLab이 Anti-ClickFix 투명 읽기 전용 원칙을 고수하는 이유"
+          "ko": "1. AISpecLab이 Anti-ClickFix 투명 읽기 전용 원칙을 고수하는 이유",
+          "ja": "1. AISpecLabがアンチClickFixのDeep Scan基準を構築した理由",
+          "es": "1. Por qué AISpecLab creó un estándar de análisis profundo contra ClickFix"
         },
         "paragraphs": {
           "en": [
@@ -2591,6 +3895,14 @@
           "ko": [
             "최근 Windows 사용자를 노리는 ClickFix 공격은 \"보안 확인\" 또는 \"드라이버 점검\"을 빙자해 PowerShell에 난독화된 원격 실행 스크립트(`iwr ... | iex`)를 붙여넣게 만듭니다.",
             "AISpecLab의 선택형 딥스캔 명령어는 단 1개의 네트워크 호출이나 파일 다운로드·Base64 없이 로컬 `nvidia-smi`와 64비트 레지스트리 VRAM만 읽어 클립보드에 복사하므로, 사용자가 붙여넣기 전에 내용을 눈으로 직접 확인하고 100% 안심하고 사용할 수 있습니다."
+          ],
+          "ja": [
+            "ClickFixは、Windowsユーザーを狙うソーシャルエンジニアリング攻撃の中でも最も急増している手口のひとつとなっており、訪問者をだまして難読化されたダウンローダーをPowerShellやWin+Rに貼り付けさせます。信頼できる開発者向けツールであれば、コマンドのすべての文字を3秒で確認できるべきです。",
+            "AISpecLabの任意機能であるDeep Scanコマンドは、ネットワーク通信（`curl`/`iwr`/`iex`）、ファイル書き込み、Base64を一切含みません。ローカルの `nvidia-smi`、64-bitレジストリのVRAM、およびRAMを参照するのみで、平文テキストをクリップボードにコピーするため、ローカルで貼り付ける前にすべての記述を確認できます。"
+          ],
+          "es": [
+            "ClickFix se ha convertido en uno de los ataques de ingeniería social que más rápido crecen entre los usuarios de Windows. Engaña a los visitantes para que peguen código ofuscado de descarga en PowerShell o Win+R. Cualquier herramienta de desarrollo confiable debería permitirte revisar cada carácter de un comando en 3 segundos.",
+            "El comando opcional Deep Scan de AISpecLab no realiza ninguna llamada de red (`curl`/`iwr`/`iex`), no escribe en ningún archivo ni contiene Base64. Se limita a consultar `nvidia-smi` en tu equipo, la VRAM en el Registro de 64 bits y la RAM, y copia texto plano al portapapeles para que puedas revisar cada palabra antes de pegarlo localmente."
           ]
         }
       }
@@ -2646,13 +3958,25 @@
         "🔴 빨간불(계약서·고객정보·미공개 코드·회의 녹음): 100% 오프라인 로컬 AI 전용.",
         "🟡 노란불(익명화 기획안·일반 초안): 서비스별 10초 \"AI 학습 끄기(Opt-Out)\" 적용 후 클라우드 활용.",
         "🟢 초록불(공개 논문·전공 PDF·최신 뉴스 조사): 100% 무료 클라우드 황금 조합(Gemini Notebook + Perplexity + ChatGPT/Claude 무료)."
+      ],
+      "ja": [
+        "レッドデータ（契約書、給与データ、顧客の個人情報、未公開コード）：100%ローカルAIのみを使用します（LM Studio、Ollama、Whisper）。",
+        "イエローデータ（匿名化した下書き、構成案）：10秒でできるAI学習オプトアウトのスイッチを切り替えた場合に限り、クラウドAIを使用します。",
+        "グリーンデータ（公開調査資料、教科書、ニュース）：無料クラウドAIの鉄板コンボ（Perplexity + Gemini Notebook + ChatGPT/Claude Free）を活用します。"
+      ],
+      "es": [
+        "Datos en rojo (contratos, nóminas, información personal identificable de clientes, código aún no publicado): solo IA 100% local (LM Studio, Ollama, Whisper).",
+        "Datos en amarillo (borradores anonimizados, esquemas): usa IA en la nube SOLO después de desactivar el uso de tus datos para entrenar la IA, un ajuste que te lleva 10 segundos.",
+        "Datos en verde (investigaciones públicas, libros de texto, noticias): combinación estrella de IA gratuita en la nube (Perplexity + Gemini Notebook + ChatGPT/Claude Free)."
       ]
     },
     "sections": [
       {
         "heading": {
           "en": "1. Putting the Traffic-Light Rule Into Daily Practice",
-          "ko": "1. 직장인·학생·개발자별 월 0원 하이브리드 실전 조합 예시"
+          "ko": "1. 직장인·학생·개발자별 월 0원 하이브리드 실전 조합 예시",
+          "ja": "1. 信号機ルールを日々の業務・学習に落とし込む",
+          "es": "1. Cómo aplicar la regla del semáforo en tu día a día"
         },
         "paragraphs": {
           "en": [
@@ -2662,6 +3986,14 @@
           "ko": [
             "직장인·기획자: 대외비 회의 녹음은 로컬 Whisper로 받아쓰고 EXAONE 3.5/Qwen 2.5로 오프라인 요약하며, 공개 시장·뉴스 리서치만 무료 Perplexity를 활용합니다.",
             "대학생·수험생: 전공 PDF·논문 최대 50개를 무료 Gemini Notebook에 올려 출처 기반 퀴즈와 음성 팟캐스트로 공부하고, 이동 중 인터넷이 없을 때는 스마트폰 PocketPal AI로 빠르게 복습합니다."
+          ],
+          "ja": [
+            "ビジネス・法務の現場では、機密会議をWhisper Large v3 Turboでオフライン文字起こしし、ローカルのEXAONE 3.5やQwen 2.5で要約したうえで、公開されている市場ニュースの調査にのみPerplexity Freeを使います。",
+            "学生・研究者の場合は、公開講義のPDFを最大50件まで無料のGemini Notebookにアップロードして出典付きの学習ガイドやAudio Overviewポッドキャストを作成し、個人的なノートはPocketPal AIやLM Studioでオフライン管理します。"
+          ],
+          "es": [
+            "Profesionales de oficina y del ámbito jurídico: transcribe reuniones confidenciales sin conexión con Whisper Large v3 Turbo, resúmelas localmente con EXAONE 3.5 o Qwen 2.5 y usa Perplexity Free exclusivamente para consultar noticias públicas del mercado.",
+            "Estudiantes e investigadores: sube hasta 50 archivos PDF de clases públicas a la versión gratuita de Gemini Notebook para obtener guías de estudio con citas y podcasts de Audio Overview, y guarda tus notas personales sin conexión en PocketPal AI o LM Studio."
           ]
         }
       }

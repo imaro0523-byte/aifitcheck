@@ -1,3 +1,4 @@
+import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -131,7 +132,6 @@ export default async function DeviceDetailPage({
     }
   };
 
-  const isKo = lang === 'ko';
   const isRtx5090Or5080 =
     device.slug === 'rtx-5090-32gb' || device.slug === 'rtx-5080-16gb';
   const isMacOrDgx =
@@ -240,16 +240,25 @@ export default async function DeviceDetailPage({
       <section className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-blue-200 bg-blue-50/70 px-5 py-4 dark:border-blue-900/60 dark:bg-blue-950/30">
         <p className="text-xs font-semibold text-slate-800 sm:text-sm dark:text-slate-200">
           {isRtx5090Or5080
-            ? isKo
-              ? 'RTX 5090(32GB)과 RTX 5080(16GB) 중 고민 중이신가요? VRAM·속도·전력·가격을 직접 비교해 보세요.'
-              : 'Deciding between RTX 5090 (32GB) and RTX 5080 (16GB)? Compare usable VRAM, tok/s, watts and price side by side.'
+            ? pickLang(lang, {
+              ko: 'RTX 5090(32GB)과 RTX 5080(16GB) 중 고민 중이신가요? VRAM·속도·전력·가격을 직접 비교해 보세요.',
+              en: 'Deciding between RTX 5090 (32GB) and RTX 5080 (16GB)? Compare usable VRAM, tok/s, watts and price side by side.',
+              ja: 'RTX 5090 (32GB) と RTX 5080 (16GB) で迷っていますか？実際に使えるVRAM、tok/s、消費電力（ワット）、価格を並べて比較できます。',
+              es: '¿Dudas entre RTX 5090 (32GB) y RTX 5080 (16GB)? Compara la VRAM disponible, los tok/s, el consumo en vatios y el precio.',
+            })
             : isMacOrDgx
-              ? isKo
-                ? 'Mac Studio · Mac mini · NVIDIA DGX Spark 기기값과 전기료, 클라우드 구독 대비 본전 회수 기간을 비교해 보세요.'
-                : 'Compare Mac Studio (M5 Max & M3 Ultra), Mac mini, and NVIDIA DGX Spark cost, watts, and break-even vs Cloud AI.'
-              : isKo
-                ? '이 기기에서 돌릴 최적 모델을 VRAM 구간별 최신 AI 모델 순위와 비교해 보세요.'
-                : 'See how the models runnable on this device rank on our weekly Local + Cloud AI leaderboard.'}
+              ? pickLang(lang, {
+                ko: 'Mac Studio · Mac mini · NVIDIA DGX Spark 기기값과 전기료, 클라우드 구독 대비 본전 회수 기간을 비교해 보세요.',
+                en: 'Compare Mac Studio (M5 Max & M3 Ultra), Mac mini, and NVIDIA DGX Spark cost, watts, and break-even vs Cloud AI.',
+                ja: 'Mac Studio (M5 Max & M3 Ultra)、Mac mini、NVIDIA DGX Sparkの価格、消費電力（ワット）、クラウドAIと比べて元が取れるまでの期間を比較できます。',
+                es: 'Compara el precio y el consumo en vatios de Mac Studio (M5 Max & M3 Ultra), Mac mini y NVIDIA DGX Spark y calcula cuándo recuperas la inversión frente a la IA en la nube.',
+              })
+              : pickLang(lang, {
+                ko: '이 기기에서 돌릴 최적 모델을 VRAM 구간별 최신 AI 모델 순위와 비교해 보세요.',
+                en: 'See how the models runnable on this device rank on our weekly Local + Cloud AI leaderboard.',
+                ja: 'このデバイスで動くモデルの順位を、ローカルAIとクラウドAIの週間総合ランキングで確認できます。',
+                es: 'Consulta la posición de los modelos que puedes ejecutar en este dispositivo en la clasificación semanal de IA local y en la nube.',
+              })}
         </p>
         <div className="flex flex-wrap gap-2">
           {isRtx5090Or5080 && (
@@ -257,7 +266,12 @@ export default async function DeviceDetailPage({
               href={`/${lang}/guides/rtx-5090-vs-rtx-5080-local-ai/`}
               className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-blue-700"
             >
-              <span>{isKo ? 'RTX 5090 vs 5080 로컬 AI 비교' : 'RTX 5090 vs 5080 for local AI'}</span>
+              <span>{pickLang(lang, {
+                ko: 'RTX 5090 vs 5080 로컬 AI 비교',
+                en: 'RTX 5090 vs 5080 for local AI',
+                ja: 'ローカルAI向けにRTX 5090と5080を比較',
+                es: 'RTX 5090 vs 5080 para IA local',
+              })}</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}
@@ -269,14 +283,24 @@ export default async function DeviceDetailPage({
                 : 'border border-blue-200 bg-white text-blue-700 hover:bg-blue-50 dark:border-blue-800 dark:bg-slate-900 dark:text-blue-300'
             }`}
           >
-            <span>{isKo ? 'Mac Studio vs DGX Spark 계산기' : 'Mac Studio vs DGX Spark calculator'}</span>
+            <span>{pickLang(lang, {
+              ko: 'Mac Studio vs DGX Spark 계산기',
+              en: 'Mac Studio vs DGX Spark calculator',
+              ja: 'Mac Studio vs DGX Spark 比較計算ツール',
+              es: 'Calculadora de Mac Studio vs DGX Spark',
+            })}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
           <Link
             href={`/${lang}/rankings/`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-blue-200 bg-white px-3.5 py-2 text-xs font-bold text-blue-700 transition hover:bg-blue-50 dark:border-blue-800 dark:bg-slate-900 dark:text-blue-300"
           >
-            <span>{isKo ? '로컬 LLM 순위 보기' : 'Best local LLM ranking'}</span>
+            <span>{pickLang(lang, {
+              ko: '로컬 LLM 순위 보기',
+              en: 'Best local LLM ranking',
+              ja: 'ローカルLLMランキング',
+              es: 'Clasificación de los mejores LLM locales',
+            })}</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

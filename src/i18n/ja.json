@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "ローカルAI × クラウドAI ハイブリッド診断レポート",
     "lowSpecTitle": "時間を節約：軽量オフラインメモ ＋ 完全無料クラウドAI黄金セット",
-    "lowSpecBody": "無理に重いローカルモデルを動かすより、端末内は1B〜3Bの軽量用途に留め、日常作業は100%無料のクラウドAI黄金セット（ChatGPT無料版＋Gemini Notebook＋Perplexity＋Claude）を活用するのが最も快適です。",
+    "lowSpecBody": "無理に重いローカルモデルを動かすより、端末内は1B〜3Bの軽量用途に留め、日常作業は100%無料のクラウドAI黄金セット（Gemini＋Gemini Notebook＋ChatGPT＋Claude）を活用するのが最も快適です。",
     "lowSpecCta": "100%無料クラウドAI黄金セットを見る →",
     "midSpecTitle": "バランスの良いハイブリッド帯 — 7B〜14BローカルAI ＋ 無料クラウド併用",
     "midSpecBody": "社外秘ドキュメント要約・プライバシー重視の執筆・コーディング・文字起こしは7B〜14BローカルAIで安全に処理し、最新Web検索だけ無料クラウドAIと組み合わせるのが最適です。",
@@ -135,7 +135,7 @@
   },
   "modelCard": {
     "statusOptimal": "最適動作",
-    "statusRunnable": "快適動作",
+    "statusRunnable": "動作可能",
     "statusPartialOffload": "部分GPUオフロード · 速度低下",
     "statusTooHeavy": "スペック不足",
     "speedLightning": "超高速",
@@ -239,7 +239,7 @@
       },
       {
         "q": "MacBook Air（8GB / 16GB / 24GB）ではどのモデルが快適ですか？",
-        "a": "16GBモデルならQwen 2.5 7BやLlama 3.1 8B（Q4_K_M）が非常に快適です。24GB以上ならDeepSeek-R1 14BやQwen 2.5 Coder 14B、8GBモデルならLlama 3.2 3Bなどの軽量モデルが適しています。"
+        "a": "16GBモデルならQwen 3.5 9BやGemma 4 12B（Q4_K_M）が動作します。24GB以上ならDeepSeek-R1 14BやQwen 2.5 Coder 14Bも余裕を持って使え、8GBモデルならLlama 3.2 3Bなどの軽量モデルが適しています。"
       },
       {
         "q": "なぜデフォルトでQ4_K_M以上の量子化を推奨するのですか？",
@@ -251,7 +251,7 @@
       },
       {
         "q": "ローカルAIスコアが40点未満だった場合はどうすればいいですか？",
-        "a": "無理に高価なPCを買わなくても、「クラウドAIガイド」の100%無料黄金セット（ChatGPT無料版・Gemini Notebook・Perplexity・Claude）と10秒学習オフ設定を使えば、低スペックPCでも最先端AIを安全に無料で活用できます。"
+        "a": "無理に高価なPCを買わなくても、「クラウドAIガイド」の100%無料黄金セット（Gemini・Gemini Notebook・ChatGPT・Claude）と10秒学習オフ設定を使えば、低スペックPCでも最先端AIを安全に無料で活用できます。"
       }
     ]
   },
@@ -288,17 +288,33 @@
         {
           "heading": "速度（tok/s）と安全メモリ枠の算出基準",
           "paragraphs": [
-            "LLMの生成速度は主にメモリ帯域幅（GB/s）に律速します。AISpecLabはハードウェアのメモリ帯域幅、モデル稼働サイズ、マルチGPU効率、部分RAMオフロード時の減速係数を加味して現実的な速度帯を推定します。",
+            "LLMの生成速度は主にメモリ帯域幅（GB/s）に左右されます。AISpecLabはハードウェアのメモリ帯域幅、モデル稼働サイズ、マルチGPU効率、部分RAMオフロード時の減速係数を加味して現実的な速度帯を推定します。",
             "さらにOSの安定動作を守るため、外付けGPUはVRAM − 1GB、Apple Siliconはユニファイドメモリの70%、スマートフォンはRAMの60%を安全上限として計算しています。"
           ]
         }
       ],
       "sourcesTitle": "信頼できるベンチマーク・データ参照元",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "公式モデル重み、パラメータ数、量子化ファイル容量、ライセンス情報", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "人間評価Eloランキングに基づくクラウドAI相当知能の参照", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "データ汚染を排した推論・コーディング・数学ベンチマーク", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "主要クラウドモデルのコンテキスト長・価格動向の参照", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "公式モデル重み、パラメータ数、量子化ファイル容量、ライセンス情報",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "人間評価Eloランキングに基づくクラウドAI相当知能の参照",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "データ汚染を排した推論・コーディング・数学ベンチマーク",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "主要クラウドモデルのコンテキスト長・価格動向の参照",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "サーバー送信ゼロの静的アーキテクチャ",
           "paragraphs": [
-            "AISpecLabはバックエンドAPIやデータベースを持たない100%静的サイトとしてCloudflare Pagesで運用されています。WebGPU検出、演算ベンチマーク、WebGL2フォールバック、テキスト解析はすべてクライアント側のブラウザメモリ内でのみ実行されます。",
+            "AISpecLabはバックエンドAPIやデータベースを持たない100%静的サイトとしてCloudflare Pagesで運用されています。WebGPU検出、演算ベンチマーク、WebGL2フォールバック、テキスト解析はすべてクライアント側のブラウザメモリ内でのみ実行されます。ページの訪問数は外部サービス（abacus.jasoncameron.dev）によってカウントされます。お客様のハードウェア仕様や結果をこのサービスに送信することは決してありませんが、あらゆるWebリクエストと同様に、このサービスはお客様のIPアドレスを確認できます。言語を提案するため、当サイトはCloudflareが返す2文字の国コードを読み取ります。",
             "ダーク/ライトテーマ設定および言語バナーの非表示状態はブラウザのlocalStorage/sessionStorageにのみ保存されます。"
           ]
         },

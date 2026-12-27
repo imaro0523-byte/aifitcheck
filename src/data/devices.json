@@ -501,8 +501,7 @@
     "shortName": "RTX 4070 Ti Super 16GB",
     "aliases": [
       "rtx 4070 ti super",
-      "geforce rtx 4070 ti super",
-      "rtx 4070 ti"
+      "geforce rtx 4070 ti super"
     ],
     "category": "desktop-gpu",
     "vendor": "nvidia",
@@ -1568,8 +1567,7 @@
     "aliases": [
       "gtx 1660 super",
       "gtx 1660 ti",
-      "gtx 1660",
-      "rtx 2060"
+      "gtx 1660"
     ],
     "category": "desktop-gpu",
     "vendor": "nvidia",
@@ -2058,7 +2056,6 @@
     "shortName": "RX 7600 8GB",
     "aliases": [
       "rx 7600",
-      "rx 7600 xt",
       "radeon rx 7600"
     ],
     "category": "desktop-gpu",
@@ -5428,7 +5425,7 @@
     "memoryType": "mobile-ram",
     "vramGB": 6,
     "defaultRamGB": 6,
-    "memoryBandwidthGBs": 42,
+    "memoryBandwidthGBs": 34.1,
     "fp16Tflops": 3.1,
     "supportsMultiGpu": false,
     "isLaptop": false,
@@ -5450,47 +5447,47 @@
     },
     "highlights": {
       "en": [
-        "~3.6 GB safe usable AI memory (42 GB/s bandwidth)",
+        "~3.6 GB safe usable AI memory (34.1 GB/s bandwidth)",
         "Best suited for lightweight 1B–3B offline notes + Free Cloud AI combo",
         "Zero-upload local browser & offline desktop compatibility"
       ],
       "ko": [
-        "OS 안전 여유분 반영 가용 메모리 약 3.6 GB (대역폭 42 GB/s)",
+        "OS 안전 여유분 반영 가용 메모리 약 3.6 GB (대역폭 34.1 GB/s)",
         "1B~3B 초경량 오프라인 메모 + 무료 클라우드 AI 조합 권장",
         "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
       ],
       "ja": [
-        "OS安全マージン込みの利用可能メモリ 約3.6 GB（帯域 42 GB/s）",
+        "OS安全マージン込みの利用可能メモリ 約3.6 GB（帯域 34.1 GB/s）",
         "1B〜3B超軽量オフライン用途＋無料クラウドAI併用が最適",
         "外部送信なしの完全オフラインAI実行に対応"
       ],
       "es": [
-        "~3.6 GB de memoria útil segura para IA (42 GB/s)",
+        "~3.6 GB de memoria útil segura para IA (34.1 GB/s)",
         "Óptimo para notas offline 1B–3B y combinación con Cloud AI gratuita",
         "Compatible con ejecución 100% privada sin subir datos a servidores"
       ],
       "hi": [
-        "~3.6 GB सुरक्षित AI मेमोरी (42 GB/s बैंडविड्थ)",
+        "~3.6 GB सुरक्षित AI मेमोरी (34.1 GB/s बैंडविड्थ)",
         "हल्के 1B–3B ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI कॉम्बो के लिए उपयुक्त"
       ],
       "ar": [
-        "~3.6 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 42 GB/s)",
+        "~3.6 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 34.1 GB/s)",
         "مثالي لملاحظات 1B–3B الخفيفة + باقة Cloud AI المجانية 100%"
       ],
       "fr": [
-        "~3.6 Go de mémoire IA sûre (42 Go/s de bande passante)",
+        "~3.6 Go de mémoire IA sûre (34.1 Go/s de bande passante)",
         "Idéal pour notes hors ligne 1B–3B + Combo Cloud AI gratuit"
       ],
       "de": [
-        "~3.6 GB sicher nutzbarer KI-Speicher (42 GB/s Bandbreite)",
+        "~3.6 GB sicher nutzbarer KI-Speicher (34.1 GB/s Bandbreite)",
         "Ideal für kompakte 1B–3B Notizen + kostenlose Cloud-KI-Kombi"
       ],
       "pt": [
-        "~3.6 GB de memória segura para IA (42 GB/s de largura de banda)",
+        "~3.6 GB de memória segura para IA (34.1 GB/s de largura de banda)",
         "Ideal para notas offline 1B–3B + Combo Cloud AI 100% grátis"
       ],
       "it": [
-        "~3.6 GB di memoria IA sicura (42 GB/s di banda)",
+        "~3.6 GB di memoria IA sicura (34.1 GB/s di banda)",
         "Ideale per note offline 1B–3B + Combo Cloud AI 100% gratis"
       ]
     }
@@ -6503,7 +6500,7 @@
     "vramGB": 48,
     "defaultRamGB": 48,
     "memoryBandwidthGBs": 273,
-    "fp16Tflops": 9.2,
+    "fp16Tflops": 18.4,
     "supportsMultiGpu": false,
     "isLaptop": false,
     "isIntegrated": false,
@@ -6587,7 +6584,7 @@
     "vramGB": 64,
     "defaultRamGB": 64,
     "memoryBandwidthGBs": 273,
-    "fp16Tflops": 9.2,
+    "fp16Tflops": 18.4,
     "supportsMultiGpu": false,
     "isLaptop": false,
     "isIntegrated": false,
@@ -6734,6 +6731,1446 @@
       "it": [
         "~89,6 GB di memoria sicura con 614 GB/s di banda",
         "Oltre 2x più veloce del DGX Spark sui 70B per uso singolo (~95W)"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5060-8gb",
+    "name": "NVIDIA GeForce RTX 5060 (8GB)",
+    "shortName": "RTX 5060 8GB",
+    "aliases": [
+      "rtx 5060",
+      "geforce rtx 5060"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 448,
+    "fp16Tflops": 38,
+    "supportsMultiGpu": true,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 5,
+    "benchmarkScore": 66,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5060 (8GB) delivers 448 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.",
+      "ko": "NVIDIA GeForce RTX 5060 (8GB)은(는) 8GB 전용 VRAM(OS 여유분 제외 약 7GB 활용)과 448 GB/s CUDA 대역폭을 제공합니다. LM Studio·Ollama에서 Flash Attention을 켜면 긴 문서 요약과 코딩 응답 속도가 더욱 안정적입니다.",
+      "ja": "NVIDIA GeForce RTX 5060 (8GB)は8GBの専用VRAM（安全マージン込み約7GB）と448 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。",
+      "es": "NVIDIA GeForce RTX 5060 (8GB) ofrece 8GB de VRAM dedicada (~7GB útiles) y 448 GB/s con CUDA. Activa Flash Attention en LM Studio u Ollama para ganar estabilidad y contexto más largo.",
+      "hi": "NVIDIA GeForce RTX 5060 (8GB) (8GB VRAM, 448 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5060 (8GB) (8GB VRAM، عرض نطاق 448 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. فعّل Flash Attention لاستيعاب سياق أطول.",
+      "fr": "NVIDIA GeForce RTX 5060 (8GB) (8 Go VRAM, 448 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Activez Flash Attention pour de longs PDF.",
+      "de": "NVIDIA GeForce RTX 5060 (8GB) (8 GB VRAM, 448 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Aktivieren Sie Flash Attention für lange Kontexte.",
+      "pt": "NVIDIA GeForce RTX 5060 (8GB) (8GB VRAM, 448 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Ative Flash Attention para PDFs longos.",
+      "it": "NVIDIA GeForce RTX 5060 (8GB) (8GB VRAM, 448 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Attiva Flash Attention per contesti lunghi."
+    },
+    "highlights": {
+      "en": [
+        "~7 GB safe usable AI memory (448 GB/s bandwidth)",
+        "Solid entry-level local AI for 3B–8B models + partial offload"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7 GB (대역폭 448 GB/s)",
+        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7 GB（帯域 448 GB/s）",
+        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能"
+      ],
+      "es": [
+        "~7 GB de memoria útil segura para IA (448 GB/s)",
+        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM"
+      ],
+      "hi": [
+        "~7 GB सुरक्षित AI मेमोरी (448 GB/s बैंडविड्थ)",
+        "3B–8B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~7 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 448 GB/s)",
+        "توازن ممتاز لنماذج 3B–8B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~7 Go de mémoire IA sûre (448 Go/s de bande passante)",
+        "Bon équilibre pour modèles 3B–8B et déchargement hybride"
+      ],
+      "de": [
+        "~7 GB sicher nutzbarer KI-Speicher (448 GB/s Bandbreite)",
+        "Solide Basis für 3B–8B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~7 GB de memória segura para IA (448 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 3B–8B e offload híbrido"
+      ],
+      "it": [
+        "~7 GB di memoria IA sicura (448 GB/s di banda)",
+        "Ottimo equilibrio per chat 3B–8B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5060-ti-16gb",
+    "name": "NVIDIA GeForce RTX 5060 Ti (16GB)",
+    "shortName": "RTX 5060 Ti 16GB",
+    "aliases": [
+      "rtx 5060 ti 16gb",
+      "geforce rtx 5060 ti 16gb"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 16,
+    "defaultRamGB": 32,
+    "memoryBandwidthGBs": 448,
+    "fp16Tflops": 47,
+    "supportsMultiGpu": true,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 6,
+    "benchmarkScore": 79,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5060 Ti (16GB) delivers 448 GB/s CUDA bandwidth with 16GB dedicated VRAM (15GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.",
+      "ko": "NVIDIA GeForce RTX 5060 Ti (16GB)은(는) 16GB 전용 VRAM(OS 여유분 제외 약 15GB 활용)과 448 GB/s CUDA 대역폭을 제공합니다. LM Studio·Ollama에서 Flash Attention을 켜면 긴 문서 요약과 코딩 응답 속도가 더욱 안정적입니다.",
+      "ja": "NVIDIA GeForce RTX 5060 Ti (16GB)は16GBの専用VRAM（安全マージン込み約15GB）と448 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。",
+      "es": "NVIDIA GeForce RTX 5060 Ti (16GB) ofrece 16GB de VRAM dedicada (~15GB útiles) y 448 GB/s con CUDA. Activa Flash Attention en LM Studio u Ollama para ganar estabilidad y contexto más largo.",
+      "hi": "NVIDIA GeForce RTX 5060 Ti (16GB) (16GB VRAM, 448 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5060 Ti (16GB) (16GB VRAM، عرض نطاق 448 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. فعّل Flash Attention لاستيعاب سياق أطول.",
+      "fr": "NVIDIA GeForce RTX 5060 Ti (16GB) (16 Go VRAM, 448 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Activez Flash Attention pour de longs PDF.",
+      "de": "NVIDIA GeForce RTX 5060 Ti (16GB) (16 GB VRAM, 448 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Aktivieren Sie Flash Attention für lange Kontexte.",
+      "pt": "NVIDIA GeForce RTX 5060 Ti (16GB) (16GB VRAM, 448 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Ative Flash Attention para PDFs longos.",
+      "it": "NVIDIA GeForce RTX 5060 Ti (16GB) (16GB VRAM, 448 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Attiva Flash Attention per contesti lunghi."
+    },
+    "highlights": {
+      "en": [
+        "~15 GB safe usable AI memory (448 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 15 GB (대역폭 448 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約15 GB（帯域 448 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能"
+      ],
+      "es": [
+        "~15 GB de memoria útil segura para IA (448 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes"
+      ],
+      "hi": [
+        "~15 GB सुरक्षित AI मेमोरी (448 GB/s बैंडविड्थ)",
+        "7B–14B रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~15 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 448 GB/s)",
+        "أداء فائق لنماذج 7B–14B والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~15 Go de mémoire IA sûre (448 Go/s de bande passante)",
+        "Haute performance pour 7B–14B, code avancé et images FLUX"
+      ],
+      "de": [
+        "~15 GB sicher nutzbarer KI-Speicher (448 GB/s Bandbreite)",
+        "Spitzenleistung für 7B–14B Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~15 GB de memória segura para IA (448 GB/s de largura de banda)",
+        "Alto desempenho para 7B–14B, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~15 GB di memoria IA sicura (448 GB/s di banda)",
+        "Alte prestazioni per 7B–14B, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5060-ti-8gb",
+    "name": "NVIDIA GeForce RTX 5060 Ti (8GB)",
+    "shortName": "RTX 5060 Ti 8GB",
+    "aliases": [
+      "rtx 5060 ti",
+      "geforce rtx 5060 ti",
+      "rtx 5060 ti 8gb"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 448,
+    "fp16Tflops": 47,
+    "supportsMultiGpu": true,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 14,
+    "benchmarkScore": 67,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5060 Ti (8GB) delivers 448 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.",
+      "ko": "NVIDIA GeForce RTX 5060 Ti (8GB)은(는) 8GB 전용 VRAM(OS 여유분 제외 약 7GB 활용)과 448 GB/s CUDA 대역폭을 제공합니다. LM Studio·Ollama에서 Flash Attention을 켜면 긴 문서 요약과 코딩 응답 속도가 더욱 안정적입니다.",
+      "ja": "NVIDIA GeForce RTX 5060 Ti (8GB)は8GBの専用VRAM（安全マージン込み約7GB）と448 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。",
+      "es": "NVIDIA GeForce RTX 5060 Ti (8GB) ofrece 8GB de VRAM dedicada (~7GB útiles) y 448 GB/s con CUDA. Activa Flash Attention en LM Studio u Ollama para ganar estabilidad y contexto más largo.",
+      "hi": "NVIDIA GeForce RTX 5060 Ti (8GB) (8GB VRAM, 448 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5060 Ti (8GB) (8GB VRAM، عرض نطاق 448 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. فعّل Flash Attention لاستيعاب سياق أطول.",
+      "fr": "NVIDIA GeForce RTX 5060 Ti (8GB) (8 Go VRAM, 448 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Activez Flash Attention pour de longs PDF.",
+      "de": "NVIDIA GeForce RTX 5060 Ti (8GB) (8 GB VRAM, 448 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Aktivieren Sie Flash Attention für lange Kontexte.",
+      "pt": "NVIDIA GeForce RTX 5060 Ti (8GB) (8GB VRAM, 448 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Ative Flash Attention para PDFs longos.",
+      "it": "NVIDIA GeForce RTX 5060 Ti (8GB) (8GB VRAM, 448 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Attiva Flash Attention per contesti lunghi."
+    },
+    "highlights": {
+      "en": [
+        "~7 GB safe usable AI memory (448 GB/s bandwidth)",
+        "Solid entry-level local AI for 3B–8B models + partial offload"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7 GB (대역폭 448 GB/s)",
+        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7 GB（帯域 448 GB/s）",
+        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能"
+      ],
+      "es": [
+        "~7 GB de memoria útil segura para IA (448 GB/s)",
+        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM"
+      ],
+      "hi": [
+        "~7 GB सुरक्षित AI मेमोरी (448 GB/s बैंडविड्थ)",
+        "3B–8B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~7 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 448 GB/s)",
+        "توازن ممتاز لنماذج 3B–8B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~7 Go de mémoire IA sûre (448 Go/s de bande passante)",
+        "Bon équilibre pour modèles 3B–8B et déchargement hybride"
+      ],
+      "de": [
+        "~7 GB sicher nutzbarer KI-Speicher (448 GB/s Bandbreite)",
+        "Solide Basis für 3B–8B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~7 GB de memória segura para IA (448 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 3B–8B e offload híbrido"
+      ],
+      "it": [
+        "~7 GB di memoria IA sicura (448 GB/s di banda)",
+        "Ottimo equilibrio per chat 3B–8B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5050-8gb",
+    "name": "NVIDIA GeForce RTX 5050 (8GB)",
+    "shortName": "RTX 5050 8GB",
+    "aliases": [
+      "rtx 5050",
+      "geforce rtx 5050"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 320,
+    "fp16Tflops": 26,
+    "supportsMultiGpu": true,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 23,
+    "benchmarkScore": 62,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5050 (8GB) delivers 320 GB/s CUDA bandwidth with 8GB dedicated VRAM (7GB safe usable margin). Enable Flash Attention and KV-cache quantization in LM Studio or Ollama to squeeze even longer PDF contexts into VRAM.",
+      "ko": "NVIDIA GeForce RTX 5050 (8GB)은(는) 8GB 전용 VRAM(OS 여유분 제외 약 7GB 활용)과 320 GB/s CUDA 대역폭을 제공합니다. LM Studio·Ollama에서 Flash Attention을 켜면 긴 문서 요약과 코딩 응답 속도가 더욱 안정적입니다.",
+      "ja": "NVIDIA GeForce RTX 5050 (8GB)は8GBの専用VRAM（安全マージン込み約7GB）と320 GB/sのCUDA帯域幅を備えます。LM StudioやOllamaでFlash Attentionを有効にすると長文処理がより快適になります。",
+      "es": "NVIDIA GeForce RTX 5050 (8GB) ofrece 8GB de VRAM dedicada (~7GB útiles) y 320 GB/s con CUDA. Activa Flash Attention en LM Studio u Ollama para ganar estabilidad y contexto más largo.",
+      "hi": "NVIDIA GeForce RTX 5050 (8GB) (8GB VRAM, 320 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5050 (8GB) (8GB VRAM، عرض نطاق 320 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. فعّل Flash Attention لاستيعاب سياق أطول.",
+      "fr": "NVIDIA GeForce RTX 5050 (8GB) (8 Go VRAM, 320 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Activez Flash Attention pour de longs PDF.",
+      "de": "NVIDIA GeForce RTX 5050 (8GB) (8 GB VRAM, 320 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Aktivieren Sie Flash Attention für lange Kontexte.",
+      "pt": "NVIDIA GeForce RTX 5050 (8GB) (8GB VRAM, 320 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Ative Flash Attention para PDFs longos.",
+      "it": "NVIDIA GeForce RTX 5050 (8GB) (8GB VRAM, 320 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Attiva Flash Attention per contesti lunghi."
+    },
+    "highlights": {
+      "en": [
+        "~7 GB safe usable AI memory (320 GB/s bandwidth)",
+        "Solid entry-level local AI for 3B–8B models + partial offload"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7 GB (대역폭 320 GB/s)",
+        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7 GB（帯域 320 GB/s）",
+        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能"
+      ],
+      "es": [
+        "~7 GB de memoria útil segura para IA (320 GB/s)",
+        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM"
+      ],
+      "hi": [
+        "~7 GB सुरक्षित AI मेमोरी (320 GB/s बैंडविड्थ)",
+        "3B–8B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~7 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 320 GB/s)",
+        "توازن ممتاز لنماذج 3B–8B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~7 Go de mémoire IA sûre (320 Go/s de bande passante)",
+        "Bon équilibre pour modèles 3B–8B et déchargement hybride"
+      ],
+      "de": [
+        "~7 GB sicher nutzbarer KI-Speicher (320 GB/s Bandbreite)",
+        "Solide Basis für 3B–8B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~7 GB de memória segura para IA (320 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 3B–8B e offload híbrido"
+      ],
+      "it": [
+        "~7 GB di memoria IA sicura (320 GB/s di banda)",
+        "Ottimo equilibrio per chat 3B–8B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "rx-9060-xt-16gb",
+    "name": "AMD Radeon RX 9060 XT (16GB)",
+    "shortName": "RX 9060 XT 16GB",
+    "aliases": [
+      "rx 9060 xt 16gb",
+      "radeon rx 9060 xt 16gb"
+    ],
+    "category": "desktop-gpu",
+    "vendor": "amd",
+    "architecture": "rocm",
+    "memoryType": "dedicated-vram",
+    "vramGB": 16,
+    "defaultRamGB": 32,
+    "memoryBandwidthGBs": 320,
+    "fp16Tflops": 51,
+    "supportsMultiGpu": true,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 13,
+    "benchmarkScore": 73,
+    "architectureTip": {
+      "en": "AMD Radeon RX 9060 XT (16GB) (16GB VRAM, 320 GB/s) runs local text & coding LLMs smoothly via LM Studio's Vulkan or ROCm backend. On Windows, image/video tools require extra setup compared to CUDA, so Cloud AI is often simpler for heavy image generation.",
+      "ko": "AMD Radeon RX 9060 XT (16GB)(16GB VRAM, 320 GB/s)은 LM Studio의 Vulkan·ROCm 백엔드로 텍스트·코딩 로컬 AI가 쾌적하게 작동합니다. 단, 윈도우 환경에서 이미지·영상 생성은 CUDA 대비 설정이 까다로우므로 클라우드 AI 병행을 권장합니다.",
+      "ja": "AMD Radeon RX 9060 XT (16GB)（16GB VRAM・320 GB/s）はLM StudioのVulkan/ROCm経由でテキスト・コーディングAIが快適です。Windowsでの画像・動画生成は設定のハードルが高いため、クラウドAIの併用が手軽です。",
+      "es": "AMD Radeon RX 9060 XT (16GB) (16GB VRAM, 320 GB/s) ejecuta modelos de chat y código muy bien con Vulkan/ROCm en LM Studio. En Windows, generar imágenes o video requiere más configuración que CUDA, así que Cloud AI suele ser más práctico.",
+      "hi": "AMD Radeon RX 9060 XT (16GB) (16GB VRAM, 320 GB/s) LM Studio के Vulkan बैकएंड से चैट और कोडिंग मॉडल सुचारु चलाता है। Windows पर इमेज/वीडियो जनरेशन के लिए Cloud AI अधिक सरल है।",
+      "ar": "يشغّل AMD Radeon RX 9060 XT (16GB) (16GB VRAM، 320 GB/s) نماذج المحادثة والبرمجة بسلاسة عبر Vulkan في LM Studio، بينما يُعد Cloud AI أسهل لتوليد الصور والفيديو على Windows.",
+      "fr": "AMD Radeon RX 9060 XT (16GB) (16 Go VRAM, 320 Go/s) exécute très bien le chat et le code via LM Studio (Vulkan). Pour les images/vidéos sous Windows, Cloud AI reste plus simple.",
+      "de": "AMD Radeon RX 9060 XT (16GB) (16 GB VRAM, 320 GB/s) läuft zuverlässig für Chat & Coding über LM Studio (Vulkan). Für Bild- und Videogenerierung unter Windows ist Cloud-KI komfortabler.",
+      "pt": "AMD Radeon RX 9060 XT (16GB) (16GB VRAM, 320 GB/s) roda muito bem chat e código via LM Studio (Vulkan). Para imagens/vídeo no Windows, Cloud AI é mais prático.",
+      "it": "AMD Radeon RX 9060 XT (16GB) (16GB VRAM, 320 GB/s) gestisce bene chat e codice tramite LM Studio (Vulkan); per immagini e video su Windows è più pratico Cloud AI."
+    },
+    "highlights": {
+      "en": [
+        "~15 GB safe usable AI memory (320 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 15 GB (대역폭 320 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約15 GB（帯域 320 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能"
+      ],
+      "es": [
+        "~15 GB de memoria útil segura para IA (320 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes"
+      ],
+      "hi": [
+        "~15 GB सुरक्षित AI मेमोरी (320 GB/s बैंडविड्थ)",
+        "7B–14B रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~15 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 320 GB/s)",
+        "أداء فائق لنماذج 7B–14B والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~15 Go de mémoire IA sûre (320 Go/s de bande passante)",
+        "Haute performance pour 7B–14B, code avancé et images FLUX"
+      ],
+      "de": [
+        "~15 GB sicher nutzbarer KI-Speicher (320 GB/s Bandbreite)",
+        "Spitzenleistung für 7B–14B Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~15 GB de memória segura para IA (320 GB/s de largura de banda)",
+        "Alto desempenho para 7B–14B, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~15 GB di memoria IA sicura (320 GB/s di banda)",
+        "Alte prestazioni per 7B–14B, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5090-laptop-24gb",
+    "name": "NVIDIA GeForce RTX 5090 Laptop (24GB)",
+    "shortName": "RTX 5090 Laptop",
+    "aliases": [
+      "rtx 5090 laptop",
+      "geforce rtx 5090 laptop"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 24,
+    "defaultRamGB": 64,
+    "memoryBandwidthGBs": 896,
+    "fp16Tflops": 91,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 21,
+    "benchmarkScore": 91,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5090 Laptop (24GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "NVIDIA GeForce RTX 5090 Laptop (24GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "NVIDIA GeForce RTX 5090 Laptop (24GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "es": "NVIDIA GeForce RTX 5090 Laptop (24GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "NVIDIA GeForce RTX 5090 Laptop (24GB) (24GB VRAM, 896 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5090 Laptop (24GB) (24GB VRAM، عرض نطاق 896 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "NVIDIA GeForce RTX 5090 Laptop (24GB) (24 Go VRAM, 896 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "NVIDIA GeForce RTX 5090 Laptop (24GB) (24 GB VRAM, 896 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "NVIDIA GeForce RTX 5090 Laptop (24GB) (24GB VRAM, 896 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "NVIDIA GeForce RTX 5090 Laptop (24GB) (24GB VRAM, 896 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "~23 GB safe usable AI memory (896 GB/s bandwidth)",
+        "Flagship local AI speed for 14B–32B+ reasoning, coding & FLUX images",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 23 GB (대역폭 896 GB/s)",
+        "14B~32B+ 고성능 추론·코딩 및 FLUX 이미지 생성까지 쾌적한 최상위급",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約23 GB（帯域 896 GB/s）",
+        "14B〜32B+の高度な推論・開発・FLUX画像生成まで快適なフラッグシップ級",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~23 GB de memoria útil segura para IA (896 GB/s)",
+        "Rendimiento tope de gama para 14B–32B+, código avanzado e imágenes FLUX",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~23 GB सुरक्षित AI मेमोरी (896 GB/s बैंडविड्थ)",
+        "14B–32B+ रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~23 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 896 GB/s)",
+        "أداء فائق لنماذج 14B–32B+ والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~23 Go de mémoire IA sûre (896 Go/s de bande passante)",
+        "Haute performance pour 14B–32B+, code avancé et images FLUX"
+      ],
+      "de": [
+        "~23 GB sicher nutzbarer KI-Speicher (896 GB/s Bandbreite)",
+        "Spitzenleistung für 14B–32B+ Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~23 GB de memória segura para IA (896 GB/s de largura de banda)",
+        "Alto desempenho para 14B–32B+, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~23 GB di memoria IA sicura (896 GB/s di banda)",
+        "Alte prestazioni per 14B–32B+, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5080-laptop-16gb",
+    "name": "NVIDIA GeForce RTX 5080 Laptop (16GB)",
+    "shortName": "RTX 5080 Laptop",
+    "aliases": [
+      "rtx 5080 laptop",
+      "geforce rtx 5080 laptop"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 16,
+    "defaultRamGB": 32,
+    "memoryBandwidthGBs": 896,
+    "fp16Tflops": 70,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 17,
+    "benchmarkScore": 87,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5080 Laptop (16GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "NVIDIA GeForce RTX 5080 Laptop (16GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "NVIDIA GeForce RTX 5080 Laptop (16GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "es": "NVIDIA GeForce RTX 5080 Laptop (16GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "NVIDIA GeForce RTX 5080 Laptop (16GB) (16GB VRAM, 896 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5080 Laptop (16GB) (16GB VRAM، عرض نطاق 896 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "NVIDIA GeForce RTX 5080 Laptop (16GB) (16 Go VRAM, 896 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "NVIDIA GeForce RTX 5080 Laptop (16GB) (16 GB VRAM, 896 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "NVIDIA GeForce RTX 5080 Laptop (16GB) (16GB VRAM, 896 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "NVIDIA GeForce RTX 5080 Laptop (16GB) (16GB VRAM, 896 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "~15 GB safe usable AI memory (896 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 15 GB (대역폭 896 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約15 GB（帯域 896 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~15 GB de memoria útil segura para IA (896 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~15 GB सुरक्षित AI मेमोरी (896 GB/s बैंडविड्थ)",
+        "7B–14B रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~15 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 896 GB/s)",
+        "أداء فائق لنماذج 7B–14B والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~15 Go de mémoire IA sûre (896 Go/s de bande passante)",
+        "Haute performance pour 7B–14B, code avancé et images FLUX"
+      ],
+      "de": [
+        "~15 GB sicher nutzbarer KI-Speicher (896 GB/s Bandbreite)",
+        "Spitzenleistung für 7B–14B Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~15 GB de memória segura para IA (896 GB/s de largura de banda)",
+        "Alto desempenho para 7B–14B, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~15 GB di memoria IA sicura (896 GB/s di banda)",
+        "Alte prestazioni per 7B–14B, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5070-ti-laptop-12gb",
+    "name": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB)",
+    "shortName": "RTX 5070 Ti Laptop",
+    "aliases": [
+      "rtx 5070 ti laptop",
+      "geforce rtx 5070 ti laptop"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 12,
+    "defaultRamGB": 32,
+    "memoryBandwidthGBs": 672,
+    "fp16Tflops": 52,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 12,
+    "benchmarkScore": 79,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "es": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12GB VRAM, 672 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12GB VRAM، عرض نطاق 672 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12 Go VRAM, 672 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12 GB VRAM, 672 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12GB VRAM, 672 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "NVIDIA GeForce RTX 5070 Ti Laptop (12GB) (12GB VRAM, 672 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "~11 GB safe usable AI memory (672 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 11 GB (대역폭 672 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約11 GB（帯域 672 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~11 GB de memoria útil segura para IA (672 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~11 GB सुरक्षित AI मेमोरी (672 GB/s बैंडविड्थ)",
+        "7B–14B रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~11 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 672 GB/s)",
+        "أداء فائق لنماذج 7B–14B والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~11 Go de mémoire IA sûre (672 Go/s de bande passante)",
+        "Haute performance pour 7B–14B, code avancé et images FLUX"
+      ],
+      "de": [
+        "~11 GB sicher nutzbarer KI-Speicher (672 GB/s Bandbreite)",
+        "Spitzenleistung für 7B–14B Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~11 GB de memória segura para IA (672 GB/s de largura de banda)",
+        "Alto desempenho para 7B–14B, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~11 GB di memoria IA sicura (672 GB/s di banda)",
+        "Alte prestazioni per 7B–14B, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5070-laptop-8gb",
+    "name": "NVIDIA GeForce RTX 5070 Laptop (8GB)",
+    "shortName": "RTX 5070 Laptop",
+    "aliases": [
+      "rtx 5070 laptop",
+      "geforce rtx 5070 laptop"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 384,
+    "fp16Tflops": 43,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 9,
+    "benchmarkScore": 64,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5070 Laptop (8GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "NVIDIA GeForce RTX 5070 Laptop (8GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "NVIDIA GeForce RTX 5070 Laptop (8GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "es": "NVIDIA GeForce RTX 5070 Laptop (8GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "NVIDIA GeForce RTX 5070 Laptop (8GB) (8GB VRAM, 384 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5070 Laptop (8GB) (8GB VRAM، عرض نطاق 384 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "NVIDIA GeForce RTX 5070 Laptop (8GB) (8 Go VRAM, 384 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "NVIDIA GeForce RTX 5070 Laptop (8GB) (8 GB VRAM, 384 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "NVIDIA GeForce RTX 5070 Laptop (8GB) (8GB VRAM, 384 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "NVIDIA GeForce RTX 5070 Laptop (8GB) (8GB VRAM, 384 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "~7 GB safe usable AI memory (384 GB/s bandwidth)",
+        "Solid entry-level local AI for 3B–8B models + partial offload",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7 GB (대역폭 384 GB/s)",
+        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7 GB（帯域 384 GB/s）",
+        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~7 GB de memoria útil segura para IA (384 GB/s)",
+        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~7 GB सुरक्षित AI मेमोरी (384 GB/s बैंडविड्थ)",
+        "3B–8B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~7 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 384 GB/s)",
+        "توازن ممتاز لنماذج 3B–8B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~7 Go de mémoire IA sûre (384 Go/s de bande passante)",
+        "Bon équilibre pour modèles 3B–8B et déchargement hybride"
+      ],
+      "de": [
+        "~7 GB sicher nutzbarer KI-Speicher (384 GB/s Bandbreite)",
+        "Solide Basis für 3B–8B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~7 GB de memória segura para IA (384 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 3B–8B e offload híbrido"
+      ],
+      "it": [
+        "~7 GB di memoria IA sicura (384 GB/s di banda)",
+        "Ottimo equilibrio per chat 3B–8B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "rtx-5060-laptop-8gb",
+    "name": "NVIDIA GeForce RTX 5060 Laptop (8GB)",
+    "shortName": "RTX 5060 Laptop",
+    "aliases": [
+      "rtx 5060 laptop",
+      "geforce rtx 5060 laptop"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 384,
+    "fp16Tflops": 33,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 7,
+    "benchmarkScore": 62,
+    "architectureTip": {
+      "en": "NVIDIA GeForce RTX 5060 Laptop (8GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "NVIDIA GeForce RTX 5060 Laptop (8GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "NVIDIA GeForce RTX 5060 Laptop (8GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "es": "NVIDIA GeForce RTX 5060 Laptop (8GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "NVIDIA GeForce RTX 5060 Laptop (8GB) (8GB VRAM, 384 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "يدعم NVIDIA GeForce RTX 5060 Laptop (8GB) (8GB VRAM، عرض نطاق 384 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "NVIDIA GeForce RTX 5060 Laptop (8GB) (8 Go VRAM, 384 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "NVIDIA GeForce RTX 5060 Laptop (8GB) (8 GB VRAM, 384 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "NVIDIA GeForce RTX 5060 Laptop (8GB) (8GB VRAM, 384 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "NVIDIA GeForce RTX 5060 Laptop (8GB) (8GB VRAM, 384 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "~7 GB safe usable AI memory (384 GB/s bandwidth)",
+        "Solid entry-level local AI for 3B–8B models + partial offload",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7 GB (대역폭 384 GB/s)",
+        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7 GB（帯域 384 GB/s）",
+        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~7 GB de memoria útil segura para IA (384 GB/s)",
+        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~7 GB सुरक्षित AI मेमोरी (384 GB/s बैंडविड्थ)",
+        "3B–8B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~7 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 384 GB/s)",
+        "توازن ممتاز لنماذج 3B–8B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~7 Go de mémoire IA sûre (384 Go/s de bande passante)",
+        "Bon équilibre pour modèles 3B–8B et déchargement hybride"
+      ],
+      "de": [
+        "~7 GB sicher nutzbarer KI-Speicher (384 GB/s Bandbreite)",
+        "Solide Basis für 3B–8B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~7 GB de memória segura para IA (384 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 3B–8B e offload híbrido"
+      ],
+      "it": [
+        "~7 GB di memoria IA sicura (384 GB/s di banda)",
+        "Ottimo equilibrio per chat 3B–8B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "ryzen-ai-max-plus-395-128gb",
+    "name": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB)",
+    "shortName": "Ryzen AI Max+ 395 128GB",
+    "aliases": [
+      "ryzen ai max+ 395",
+      "ryzen ai max plus 395",
+      "radeon 8060s 128gb"
+    ],
+    "category": "integrated-gpu",
+    "vendor": "amd",
+    "architecture": "integrated",
+    "memoryType": "unified-memory",
+    "vramGB": 128,
+    "defaultRamGB": 128,
+    "memoryBandwidthGBs": 256,
+    "fp16Tflops": 30,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": true,
+    "releaseYear": 2025,
+    "popularityRank": 18,
+    "benchmarkScore": 93,
+    "architectureTip": {
+      "en": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) relies on shared system RAM rather than fast dedicated VRAM.",
+      "ko": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB)은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다.",
+      "ja": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB)は共有メモリを使う内蔵GPUです。",
+      "es": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) comparte la RAM del sistema en lugar de VRAM dedicada.",
+      "hi": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) साझा सिस्टम RAM का उपयोग करता है।",
+      "ar": "يعتمد AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) على ذاكرة النظام المشتركة.",
+      "fr": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) utilise la RAM partagée.",
+      "de": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) nutzt geteilten Arbeitsspeicher.",
+      "pt": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) usa memória RAM compartilhada.",
+      "it": "AMD Ryzen AI Max+ 395 (Radeon 8060S) (128GB) utilizza RAM condivisa."
+    },
+    "highlights": {
+      "en": [
+        "~64 GB safe usable AI memory (256 GB/s bandwidth)",
+        "Flagship local AI speed for 14B–32B+ reasoning, coding & FLUX images"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 64 GB (대역폭 256 GB/s)",
+        "14B~32B+ 고성능 추론·코딩 및 FLUX 이미지 생성까지 쾌적한 최상위급"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約64 GB（帯域 256 GB/s）",
+        "14B〜32B+の高度な推論・開発・FLUX画像生成まで快適なフラッグシップ級"
+      ],
+      "es": [
+        "~64 GB de memoria útil segura para IA (256 GB/s)",
+        "Rendimiento tope de gama para 14B–32B+, código avanzado e imágenes FLUX"
+      ],
+      "hi": [
+        "~64 GB सुरक्षित AI मेमोरी (256 GB/s बैंडविड्थ)",
+        "14B–32B+ रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~64 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 256 GB/s)",
+        "أداء فائق لنماذج 14B–32B+ والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~64 Go de mémoire IA sûre (256 Go/s de bande passante)",
+        "Haute performance pour 14B–32B+, code avancé et images FLUX"
+      ],
+      "de": [
+        "~64 GB sicher nutzbarer KI-Speicher (256 GB/s Bandbreite)",
+        "Spitzenleistung für 14B–32B+ Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~64 GB de memória segura para IA (256 GB/s de largura de banda)",
+        "Alto desempenho para 14B–32B+, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~64 GB di memoria IA sicura (256 GB/s di banda)",
+        "Alte prestazioni per 14B–32B+, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "macbook-air-m5-16gb",
+    "name": "MacBook Air M5 (16GB Unified)",
+    "shortName": "MacBook Air M5 16GB",
+    "aliases": [
+      "macbook air m5",
+      "macbook air m5 16gb",
+      "m5 16gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 153,
+    "fp16Tflops": 9,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 4,
+    "benchmarkScore": 70,
+    "architectureTip": {
+      "en": "MacBook Air M5 (16GB Unified) shares 16GB Unified Memory (~11.2GB safely usable at 153 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.",
+      "ko": "MacBook Air M5 (16GB Unified)은(는) 16GB 통합 메모리(안전 활용 약 11.2GB, 153 GB/s)를 GPU가 직접 공유합니다. LM Studio의 Apple MLX 엔진이나 Ollama를 쓰면 저소음·저발열로 쾌적하게 로컬 AI를 실행할 수 있습니다.",
+      "ja": "MacBook Air M5 (16GB Unified)は16GBのユニファイドメモリ（安全利用枠 約11.2GB・153 GB/s）をMetal GPUが直接参照できます。LM StudioのApple MLXやOllamaを使うと静音・省電力で快適にローカルAIが動作します。",
+      "es": "MacBook Air M5 (16GB Unified) comparte 16GB de memoria unificada (~11.2GB útiles a 153 GB/s) con Metal. Usa modelos Apple MLX en LM Studio u Ollama para disfrutar de IA local silenciosa y de bajo consumo.",
+      "hi": "MacBook Air M5 (16GB Unified) अपनी 16GB यूनिफाइड मेमोरी (~11.2GB सुरक्षित, 153 GB/s) को सीधे Metal GPU के साथ साझा करता है। शांत और तेज़ लोकल AI के लिए LM Studio में Apple MLX चुनें।",
+      "ar": "يشارك MacBook Air M5 (16GB Unified) ذاكرته الموحدة 16GB (~11.2GB آمنة، 153 GB/s) مباشرة مع أنوية Metal GPU. يُفضَّل استخدام نماذج Apple MLX عبر LM Studio لأداء هادئ وموفر للطاقة.",
+      "fr": "MacBook Air M5 (16GB Unified) partage 16 Go de mémoire unifiée (~11.2 Go sûrs, 153 Go/s) avec Metal. Privilégiez les modèles Apple MLX dans LM Studio pour une IA silencieuse et fluide.",
+      "de": "MacBook Air M5 (16GB Unified) teilt 16 GB Unified Memory (~11.2 GB sicher nutzbar, 153 GB/s) direkt mit der Metal-GPU. Nutzen Sie Apple MLX in LM Studio oder Ollama für leise, effiziente lokale KI.",
+      "pt": "MacBook Air M5 (16GB Unified) compartilha 16GB de memória unificada (~11.2GB úteis, 153 GB/s) com Metal. Prefira modelos Apple MLX no LM Studio para IA silenciosa e eficiente.",
+      "it": "MacBook Air M5 (16GB Unified) condivide 16GB di memoria unificata (~11.2GB sicuri, 153 GB/s) con Metal. Usa modelli Apple MLX su LM Studio o Ollama per IA silenziosa ed efficiente."
+    },
+    "highlights": {
+      "en": [
+        "~11.2 GB safe usable AI memory (153 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 11.2 GB (대역폭 153 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約11.2 GB（帯域 153 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~11.2 GB de memoria útil segura para IA (153 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~11.2 GB सुरक्षित AI मेमोरी (153 GB/s बैंडविड्थ)",
+        "7B–14B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~11.2 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 153 GB/s)",
+        "توازن ممتاز لنماذج 7B–14B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~11.2 Go de mémoire IA sûre (153 Go/s de bande passante)",
+        "Bon équilibre pour modèles 7B–14B et déchargement hybride"
+      ],
+      "de": [
+        "~11.2 GB sicher nutzbarer KI-Speicher (153 GB/s Bandbreite)",
+        "Solide Basis für 7B–14B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~11.2 GB de memória segura para IA (153 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 7B–14B e offload híbrido"
+      ],
+      "it": [
+        "~11.2 GB di memoria IA sicura (153 GB/s di banda)",
+        "Ottimo equilibrio per chat 7B–14B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "macbook-pro-m5-pro-24gb",
+    "name": "MacBook Pro M5 Pro (24GB Unified)",
+    "shortName": "MacBook Pro M5 Pro 24GB",
+    "aliases": [
+      "macbook pro m5 pro",
+      "macbook pro m5 pro 24gb",
+      "m5 pro 24gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 24,
+    "defaultRamGB": 24,
+    "memoryBandwidthGBs": 307,
+    "fp16Tflops": 18,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 8,
+    "benchmarkScore": 82,
+    "architectureTip": {
+      "en": "MacBook Pro M5 Pro (24GB Unified) shares 24GB Unified Memory (~16.8GB safely usable at 307 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.",
+      "ko": "MacBook Pro M5 Pro (24GB Unified)은(는) 24GB 통합 메모리(안전 활용 약 16.8GB, 307 GB/s)를 GPU가 직접 공유합니다. LM Studio의 Apple MLX 엔진이나 Ollama를 쓰면 저소음·저발열로 쾌적하게 로컬 AI를 실행할 수 있습니다.",
+      "ja": "MacBook Pro M5 Pro (24GB Unified)は24GBのユニファイドメモリ（安全利用枠 約16.8GB・307 GB/s）をMetal GPUが直接参照できます。LM StudioのApple MLXやOllamaを使うと静音・省電力で快適にローカルAIが動作します。",
+      "es": "MacBook Pro M5 Pro (24GB Unified) comparte 24GB de memoria unificada (~16.8GB útiles a 307 GB/s) con Metal. Usa modelos Apple MLX en LM Studio u Ollama para disfrutar de IA local silenciosa y de bajo consumo.",
+      "hi": "MacBook Pro M5 Pro (24GB Unified) अपनी 24GB यूनिफाइड मेमोरी (~16.8GB सुरक्षित, 307 GB/s) को सीधे Metal GPU के साथ साझा करता है। शांत और तेज़ लोकल AI के लिए LM Studio में Apple MLX चुनें।",
+      "ar": "يشارك MacBook Pro M5 Pro (24GB Unified) ذاكرته الموحدة 24GB (~16.8GB آمنة، 307 GB/s) مباشرة مع أنوية Metal GPU. يُفضَّل استخدام نماذج Apple MLX عبر LM Studio لأداء هادئ وموفر للطاقة.",
+      "fr": "MacBook Pro M5 Pro (24GB Unified) partage 24 Go de mémoire unifiée (~16.8 Go sûrs, 307 Go/s) avec Metal. Privilégiez les modèles Apple MLX dans LM Studio pour une IA silencieuse et fluide.",
+      "de": "MacBook Pro M5 Pro (24GB Unified) teilt 24 GB Unified Memory (~16.8 GB sicher nutzbar, 307 GB/s) direkt mit der Metal-GPU. Nutzen Sie Apple MLX in LM Studio oder Ollama für leise, effiziente lokale KI.",
+      "pt": "MacBook Pro M5 Pro (24GB Unified) compartilha 24GB de memória unificada (~16.8GB úteis, 307 GB/s) com Metal. Prefira modelos Apple MLX no LM Studio para IA silenciosa e eficiente.",
+      "it": "MacBook Pro M5 Pro (24GB Unified) condivide 24GB di memoria unificata (~16.8GB sicuri, 307 GB/s) con Metal. Usa modelli Apple MLX su LM Studio o Ollama per IA silenziosa ed efficiente."
+    },
+    "highlights": {
+      "en": [
+        "~16.8 GB safe usable AI memory (307 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 16.8 GB (대역폭 307 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約16.8 GB（帯域 307 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~16.8 GB de memoria útil segura para IA (307 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~16.8 GB सुरक्षित AI मेमोरी (307 GB/s बैंडविड्थ)",
+        "7B–14B रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~16.8 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 307 GB/s)",
+        "أداء فائق لنماذج 7B–14B والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~16.8 Go de mémoire IA sûre (307 Go/s de bande passante)",
+        "Haute performance pour 7B–14B, code avancé et images FLUX"
+      ],
+      "de": [
+        "~16.8 GB sicher nutzbarer KI-Speicher (307 GB/s Bandbreite)",
+        "Spitzenleistung für 7B–14B Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~16.8 GB de memória segura para IA (307 GB/s de largura de banda)",
+        "Alto desempenho para 7B–14B, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~16.8 GB di memoria IA sicura (307 GB/s di banda)",
+        "Alte prestazioni per 7B–14B, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "macbook-pro-m5-max-36gb",
+    "name": "MacBook Pro M5 Max (36GB Unified)",
+    "shortName": "MacBook Pro M5 Max 36GB",
+    "aliases": [
+      "macbook pro m5 max",
+      "macbook pro m5 max 36gb",
+      "max 36gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 36,
+    "defaultRamGB": 36,
+    "memoryBandwidthGBs": 460,
+    "fp16Tflops": 30,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 19,
+    "benchmarkScore": 91,
+    "architectureTip": {
+      "en": "MacBook Pro M5 Max (36GB Unified) shares 36GB Unified Memory (~25.2GB safely usable at 460 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.",
+      "ko": "MacBook Pro M5 Max (36GB Unified)은(는) 36GB 통합 메모리(안전 활용 약 25.2GB, 460 GB/s)를 GPU가 직접 공유합니다. LM Studio의 Apple MLX 엔진이나 Ollama를 쓰면 저소음·저발열로 쾌적하게 로컬 AI를 실행할 수 있습니다.",
+      "ja": "MacBook Pro M5 Max (36GB Unified)は36GBのユニファイドメモリ（安全利用枠 約25.2GB・460 GB/s）をMetal GPUが直接参照できます。LM StudioのApple MLXやOllamaを使うと静音・省電力で快適にローカルAIが動作します。",
+      "es": "MacBook Pro M5 Max (36GB Unified) comparte 36GB de memoria unificada (~25.2GB útiles a 460 GB/s) con Metal. Usa modelos Apple MLX en LM Studio u Ollama para disfrutar de IA local silenciosa y de bajo consumo.",
+      "hi": "MacBook Pro M5 Max (36GB Unified) अपनी 36GB यूनिफाइड मेमोरी (~25.2GB सुरक्षित, 460 GB/s) को सीधे Metal GPU के साथ साझा करता है। शांत और तेज़ लोकल AI के लिए LM Studio में Apple MLX चुनें।",
+      "ar": "يشارك MacBook Pro M5 Max (36GB Unified) ذاكرته الموحدة 36GB (~25.2GB آمنة، 460 GB/s) مباشرة مع أنوية Metal GPU. يُفضَّل استخدام نماذج Apple MLX عبر LM Studio لأداء هادئ وموفر للطاقة.",
+      "fr": "MacBook Pro M5 Max (36GB Unified) partage 36 Go de mémoire unifiée (~25.2 Go sûrs, 460 Go/s) avec Metal. Privilégiez les modèles Apple MLX dans LM Studio pour une IA silencieuse et fluide.",
+      "de": "MacBook Pro M5 Max (36GB Unified) teilt 36 GB Unified Memory (~25.2 GB sicher nutzbar, 460 GB/s) direkt mit der Metal-GPU. Nutzen Sie Apple MLX in LM Studio oder Ollama für leise, effiziente lokale KI.",
+      "pt": "MacBook Pro M5 Max (36GB Unified) compartilha 36GB de memória unificada (~25.2GB úteis, 460 GB/s) com Metal. Prefira modelos Apple MLX no LM Studio para IA silenciosa e eficiente.",
+      "it": "MacBook Pro M5 Max (36GB Unified) condivide 36GB di memoria unificata (~25.2GB sicuri, 460 GB/s) con Metal. Usa modelli Apple MLX su LM Studio o Ollama per IA silenziosa ed efficiente."
+    },
+    "highlights": {
+      "en": [
+        "~25.2 GB safe usable AI memory (460 GB/s bandwidth)",
+        "Flagship local AI speed for 14B–32B+ reasoning, coding & FLUX images",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 25.2 GB (대역폭 460 GB/s)",
+        "14B~32B+ 고성능 추론·코딩 및 FLUX 이미지 생성까지 쾌적한 최상위급",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約25.2 GB（帯域 460 GB/s）",
+        "14B〜32B+の高度な推論・開発・FLUX画像生成まで快適なフラッグシップ級",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~25.2 GB de memoria útil segura para IA (460 GB/s)",
+        "Rendimiento tope de gama para 14B–32B+, código avanzado e imágenes FLUX",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~25.2 GB सुरक्षित AI मेमोरी (460 GB/s बैंडविड्थ)",
+        "14B–32B+ रीजनिंग, कोडिंग और FLUX के लिए उच्च प्रदर्शन"
+      ],
+      "ar": [
+        "~25.2 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 460 GB/s)",
+        "أداء فائق لنماذج 14B–32B+ والبرمجة وتوليد صور FLUX"
+      ],
+      "fr": [
+        "~25.2 Go de mémoire IA sûre (460 Go/s de bande passante)",
+        "Haute performance pour 14B–32B+, code avancé et images FLUX"
+      ],
+      "de": [
+        "~25.2 GB sicher nutzbarer KI-Speicher (460 GB/s Bandbreite)",
+        "Spitzenleistung für 14B–32B+ Reasoning, Coding & FLUX-Bilder"
+      ],
+      "pt": [
+        "~25.2 GB de memória segura para IA (460 GB/s de largura de banda)",
+        "Alto desempenho para 14B–32B+, código avançado e imagens FLUX"
+      ],
+      "it": [
+        "~25.2 GB di memoria IA sicura (460 GB/s di banda)",
+        "Alte prestazioni per 14B–32B+, codice avanzato e immagini FLUX"
+      ]
+    }
+  },
+  {
+    "slug": "macbook-pro-m6-16gb",
+    "name": "MacBook Pro M6 (16GB Unified)",
+    "shortName": "MacBook Pro M6 16GB",
+    "aliases": [
+      "macbook pro m6",
+      "macbook pro m6 16gb",
+      "m6 16gb"
+    ],
+    "category": "apple-silicon",
+    "vendor": "apple",
+    "architecture": "apple-unified",
+    "memoryType": "unified-memory",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 153,
+    "fp16Tflops": 10,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 10,
+    "benchmarkScore": 71,
+    "architectureTip": {
+      "en": "MacBook Pro M6 (16GB Unified) shares 16GB Unified Memory (~11.2GB safely usable at 153 GB/s) directly with Metal GPU cores. Prefer Apple MLX models in LM Studio or Ollama for silent, cool, and energy-efficient local AI.",
+      "ko": "MacBook Pro M6 (16GB Unified)은(는) 16GB 통합 메모리(안전 활용 약 11.2GB, 153 GB/s)를 GPU가 직접 공유합니다. LM Studio의 Apple MLX 엔진이나 Ollama를 쓰면 저소음·저발열로 쾌적하게 로컬 AI를 실행할 수 있습니다.",
+      "ja": "MacBook Pro M6 (16GB Unified)は16GBのユニファイドメモリ（安全利用枠 約11.2GB・153 GB/s）をMetal GPUが直接参照できます。LM StudioのApple MLXやOllamaを使うと静音・省電力で快適にローカルAIが動作します。",
+      "es": "MacBook Pro M6 (16GB Unified) comparte 16GB de memoria unificada (~11.2GB útiles a 153 GB/s) con Metal. Usa modelos Apple MLX en LM Studio u Ollama para disfrutar de IA local silenciosa y de bajo consumo.",
+      "hi": "MacBook Pro M6 (16GB Unified) अपनी 16GB यूनिफाइड मेमोरी (~11.2GB सुरक्षित, 153 GB/s) को सीधे Metal GPU के साथ साझा करता है। शांत और तेज़ लोकल AI के लिए LM Studio में Apple MLX चुनें।",
+      "ar": "يشارك MacBook Pro M6 (16GB Unified) ذاكرته الموحدة 16GB (~11.2GB آمنة، 153 GB/s) مباشرة مع أنوية Metal GPU. يُفضَّل استخدام نماذج Apple MLX عبر LM Studio لأداء هادئ وموفر للطاقة.",
+      "fr": "MacBook Pro M6 (16GB Unified) partage 16 Go de mémoire unifiée (~11.2 Go sûrs, 153 Go/s) avec Metal. Privilégiez les modèles Apple MLX dans LM Studio pour une IA silencieuse et fluide.",
+      "de": "MacBook Pro M6 (16GB Unified) teilt 16 GB Unified Memory (~11.2 GB sicher nutzbar, 153 GB/s) direkt mit der Metal-GPU. Nutzen Sie Apple MLX in LM Studio oder Ollama für leise, effiziente lokale KI.",
+      "pt": "MacBook Pro M6 (16GB Unified) compartilha 16GB de memória unificada (~11.2GB úteis, 153 GB/s) com Metal. Prefira modelos Apple MLX no LM Studio para IA silenciosa e eficiente.",
+      "it": "MacBook Pro M6 (16GB Unified) condivide 16GB di memoria unificata (~11.2GB sicuri, 153 GB/s) con Metal. Usa modelli Apple MLX su LM Studio o Ollama per IA silenziosa ed efficiente."
+    },
+    "highlights": {
+      "en": [
+        "~11.2 GB safe usable AI memory (153 GB/s bandwidth)",
+        "Strong daily local AI for 7B–14B chat, coding & SDXL/FLUX workflows",
+        "Portable form factor — keep charger plugged in for peak tok/s"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 11.2 GB (대역폭 153 GB/s)",
+        "7B~14B 한국어 대화·코딩·이미지 생성을 실전 활용하기 좋은 밸런스",
+        "휴대형 기기 — 전원 어댑터 연결 시 최대 토큰 속도 유지"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約11.2 GB（帯域 153 GB/s）",
+        "7B〜14Bの日本語チャット・コーディングに実用的なバランス性能",
+        "モバイル筐体 — AC電源接続で最大生成速度を維持"
+      ],
+      "es": [
+        "~11.2 GB de memoria útil segura para IA (153 GB/s)",
+        "Excelente equilibrio para chat 7B–14B, programación y generación de imágenes",
+        "Equipo portátil: mantén el cargador conectado para máxima velocidad"
+      ],
+      "hi": [
+        "~11.2 GB सुरक्षित AI मेमोरी (153 GB/s बैंडविड्थ)",
+        "7B–14B चैट, कोडिंग और हाइब्रिड ऑफ़लोड के लिए संतुलित क्षमता"
+      ],
+      "ar": [
+        "~11.2 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 153 GB/s)",
+        "توازن ممتاز لنماذج 7B–14B للمحادثة والبرمجة اليومية"
+      ],
+      "fr": [
+        "~11.2 Go de mémoire IA sûre (153 Go/s de bande passante)",
+        "Bon équilibre pour modèles 7B–14B et déchargement hybride"
+      ],
+      "de": [
+        "~11.2 GB sicher nutzbarer KI-Speicher (153 GB/s Bandbreite)",
+        "Solide Basis für 7B–14B Chat, Coding & Teil-Offloading"
+      ],
+      "pt": [
+        "~11.2 GB de memória segura para IA (153 GB/s de largura de banda)",
+        "Ótimo equilíbrio para modelos 7B–14B e offload híbrido"
+      ],
+      "it": [
+        "~11.2 GB di memoria IA sicura (153 GB/s di banda)",
+        "Ottimo equilibrio per chat 7B–14B, codice e offload ibrido"
+      ]
+    }
+  },
+  {
+    "slug": "iphone-17",
+    "name": "iPhone 17 (8GB · A19)",
+    "shortName": "iPhone 17",
+    "aliases": [
+      "iphone 17",
+      "iphone17"
+    ],
+    "category": "smartphone",
+    "vendor": "apple",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 8,
+    "defaultRamGB": 8,
+    "memoryBandwidthGBs": 68.3,
+    "fp16Tflops": 3.76,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 6,
+    "benchmarkScore": 42,
+    "architectureTip": {
+      "en": "iPhone 17 (8GB · A19) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.",
+      "ko": "iPhone 17 (8GB · A19)(8GB RAM, 안전 가용 약 4.8GB)에서는 PocketPal AI·Private LLM·Draw Things 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
+      "ja": "iPhone 17 (8GB · A19)（8GB RAM・安全枠 約4.8GB）ではPocketPal AI・Private LLM・Draw Thingsで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
+      "es": "iPhone 17 (8GB · A19) (8GB RAM, ~4.8GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI, Private LLM o Draw Things. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
+      "hi": "iPhone 17 (8GB · A19) (8GB RAM, ~4.8GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
+      "ar": "يمكن لجهاز iPhone 17 (8GB · A19) (8GB RAM، حوالي 4.8GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
+      "fr": "iPhone 17 (8GB · A19) (8 Go RAM, ~4.8 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
+      "de": "iPhone 17 (8GB · A19) (8 GB RAM, ~4.8 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
+      "pt": "iPhone 17 (8GB · A19) (8GB RAM, ~4.8GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
+      "it": "iPhone 17 (8GB · A19) (8GB RAM, ~4.8GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+    },
+    "highlights": {
+      "en": [
+        "~4.8 GB safe usable AI memory (68.3 GB/s bandwidth)",
+        "Best suited for lightweight 1B–3B offline notes + Free Cloud AI combo",
+        "Zero-upload local browser & offline desktop compatibility"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 4.8 GB (대역폭 68.3 GB/s)",
+        "1B~3B 초경량 오프라인 메모 + 무료 클라우드 AI 조합 권장",
+        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約4.8 GB（帯域 68.3 GB/s）",
+        "1B〜3B超軽量オフライン用途＋無料クラウドAI併用が最適",
+        "外部送信なしの完全オフラインAI実行に対応"
+      ],
+      "es": [
+        "~4.8 GB de memoria útil segura para IA (68.3 GB/s)",
+        "Óptimo para notas offline 1B–3B y combinación con Cloud AI gratuita",
+        "Compatible con ejecución 100% privada sin subir datos a servidores"
+      ],
+      "hi": [
+        "~4.8 GB सुरक्षित AI मेमोरी (68.3 GB/s बैंडविड्थ)",
+        "हल्के 1B–3B ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI कॉम्बो के लिए उपयुक्त"
+      ],
+      "ar": [
+        "~4.8 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 68.3 GB/s)",
+        "مثالي لملاحظات 1B–3B الخفيفة + باقة Cloud AI المجانية 100%"
+      ],
+      "fr": [
+        "~4.8 Go de mémoire IA sûre (68.3 Go/s de bande passante)",
+        "Idéal pour notes hors ligne 1B–3B + Combo Cloud AI gratuit"
+      ],
+      "de": [
+        "~4.8 GB sicher nutzbarer KI-Speicher (68.3 GB/s Bandbreite)",
+        "Ideal für kompakte 1B–3B Notizen + kostenlose Cloud-KI-Kombi"
+      ],
+      "pt": [
+        "~4.8 GB de memória segura para IA (68.3 GB/s de largura de banda)",
+        "Ideal para notas offline 1B–3B + Combo Cloud AI 100% grátis"
+      ],
+      "it": [
+        "~4.8 GB di memoria IA sicura (68.3 GB/s di banda)",
+        "Ideale per note offline 1B–3B + Combo Cloud AI 100% gratis"
+      ]
+    }
+  },
+  {
+    "slug": "iphone-17-pro",
+    "name": "iPhone 17 Pro (12GB · A19 Pro)",
+    "shortName": "iPhone 17 Pro",
+    "aliases": [
+      "iphone 17 pro",
+      "iphone17 pro"
+    ],
+    "category": "smartphone",
+    "vendor": "apple",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 4.98,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 3,
+    "benchmarkScore": 50,
+    "architectureTip": {
+      "en": "iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.",
+      "ko": "iPhone 17 Pro (12GB · A19 Pro)(12GB RAM, 안전 가용 약 7.2GB)에서는 PocketPal AI·Private LLM·Draw Things 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
+      "ja": "iPhone 17 Pro (12GB · A19 Pro)（12GB RAM・安全枠 約7.2GB）ではPocketPal AI・Private LLM・Draw Thingsで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
+      "es": "iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI, Private LLM o Draw Things. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
+      "hi": "iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
+      "ar": "يمكن لجهاز iPhone 17 Pro (12GB · A19 Pro) (12GB RAM، حوالي 7.2GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
+      "fr": "iPhone 17 Pro (12GB · A19 Pro) (12 Go RAM, ~7.2 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
+      "de": "iPhone 17 Pro (12GB · A19 Pro) (12 GB RAM, ~7.2 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
+      "pt": "iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
+      "it": "iPhone 17 Pro (12GB · A19 Pro) (12GB RAM, ~7.2GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+    },
+    "highlights": {
+      "en": [
+        "~7.2 GB safe usable AI memory (76.8 GB/s bandwidth)",
+        "Best suited for lightweight 1B–3B offline notes + Free Cloud AI combo",
+        "Zero-upload local browser & offline desktop compatibility"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7.2 GB (대역폭 76.8 GB/s)",
+        "1B~3B 초경량 오프라인 메모 + 무료 클라우드 AI 조합 권장",
+        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7.2 GB（帯域 76.8 GB/s）",
+        "1B〜3B超軽量オフライン用途＋無料クラウドAI併用が最適",
+        "外部送信なしの完全オフラインAI実行に対応"
+      ],
+      "es": [
+        "~7.2 GB de memoria útil segura para IA (76.8 GB/s)",
+        "Óptimo para notas offline 1B–3B y combinación con Cloud AI gratuita",
+        "Compatible con ejecución 100% privada sin subir datos a servidores"
+      ],
+      "hi": [
+        "~7.2 GB सुरक्षित AI मेमोरी (76.8 GB/s बैंडविड्थ)",
+        "हल्के 1B–3B ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI कॉम्बो के लिए उपयुक्त"
+      ],
+      "ar": [
+        "~7.2 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 76.8 GB/s)",
+        "مثالي لملاحظات 1B–3B الخفيفة + باقة Cloud AI المجانية 100%"
+      ],
+      "fr": [
+        "~7.2 Go de mémoire IA sûre (76.8 Go/s de bande passante)",
+        "Idéal pour notes hors ligne 1B–3B + Combo Cloud AI gratuit"
+      ],
+      "de": [
+        "~7.2 GB sicher nutzbarer KI-Speicher (76.8 GB/s Bandbreite)",
+        "Ideal für kompakte 1B–3B Notizen + kostenlose Cloud-KI-Kombi"
+      ],
+      "pt": [
+        "~7.2 GB de memória segura para IA (76.8 GB/s de largura de banda)",
+        "Ideal para notas offline 1B–3B + Combo Cloud AI 100% grátis"
+      ],
+      "it": [
+        "~7.2 GB di memoria IA sicura (76.8 GB/s di banda)",
+        "Ideale per note offline 1B–3B + Combo Cloud AI 100% gratis"
+      ]
+    }
+  },
+  {
+    "slug": "iphone-18-pro",
+    "name": "iPhone 18 Pro (12GB · A20 Pro)",
+    "shortName": "iPhone 18 Pro",
+    "aliases": [
+      "iphone 18 pro",
+      "iphone18 pro"
+    ],
+    "category": "smartphone",
+    "vendor": "apple",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 115.2,
+    "fp16Tflops": 5.81,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 1,
+    "benchmarkScore": 56,
+    "architectureTip": {
+      "en": "iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB safe budget) can run compact 1B–3B offline models via PocketPal AI, Private LLM, or Draw Things. Close background apps before loading models to prevent iOS/Android memory kills.",
+      "ko": "iPhone 18 Pro (12GB · A20 Pro)(12GB RAM, 안전 가용 약 7.2GB)에서는 PocketPal AI·Private LLM·Draw Things 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
+      "ja": "iPhone 18 Pro (12GB · A20 Pro)（12GB RAM・安全枠 約7.2GB）ではPocketPal AI・Private LLM・Draw Thingsで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
+      "es": "iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI, Private LLM o Draw Things. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
+      "hi": "iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
+      "ar": "يمكن لجهاز iPhone 18 Pro (12GB · A20 Pro) (12GB RAM، حوالي 7.2GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
+      "fr": "iPhone 18 Pro (12GB · A20 Pro) (12 Go RAM, ~7.2 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
+      "de": "iPhone 18 Pro (12GB · A20 Pro) (12 GB RAM, ~7.2 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
+      "pt": "iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
+      "it": "iPhone 18 Pro (12GB · A20 Pro) (12GB RAM, ~7.2GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+    },
+    "highlights": {
+      "en": [
+        "~7.2 GB safe usable AI memory (115.2 GB/s bandwidth)",
+        "Best suited for lightweight 1B–3B offline notes + Free Cloud AI combo",
+        "Zero-upload local browser & offline desktop compatibility"
+      ],
+      "ko": [
+        "OS 안전 여유분 반영 가용 메모리 약 7.2 GB (대역폭 115.2 GB/s)",
+        "1B~3B 초경량 오프라인 메모 + 무료 클라우드 AI 조합 권장",
+        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+      ],
+      "ja": [
+        "OS安全マージン込みの利用可能メモリ 約7.2 GB（帯域 115.2 GB/s）",
+        "1B〜3B超軽量オフライン用途＋無料クラウドAI併用が最適",
+        "外部送信なしの完全オフラインAI実行に対応"
+      ],
+      "es": [
+        "~7.2 GB de memoria útil segura para IA (115.2 GB/s)",
+        "Óptimo para notas offline 1B–3B y combinación con Cloud AI gratuita",
+        "Compatible con ejecución 100% privada sin subir datos a servidores"
+      ],
+      "hi": [
+        "~7.2 GB सुरक्षित AI मेमोरी (115.2 GB/s बैंडविड्थ)",
+        "हल्के 1B–3B ऑफ़लाइन नोट्स + 100% मुफ्त Cloud AI कॉम्बो के लिए उपयुक्त"
+      ],
+      "ar": [
+        "~7.2 GB ذاكرة آمنة للذكاء الاصطناعي (عرض نطاق 115.2 GB/s)",
+        "مثالي لملاحظات 1B–3B الخفيفة + باقة Cloud AI المجانية 100%"
+      ],
+      "fr": [
+        "~7.2 Go de mémoire IA sûre (115.2 Go/s de bande passante)",
+        "Idéal pour notes hors ligne 1B–3B + Combo Cloud AI gratuit"
+      ],
+      "de": [
+        "~7.2 GB sicher nutzbarer KI-Speicher (115.2 GB/s Bandbreite)",
+        "Ideal für kompakte 1B–3B Notizen + kostenlose Cloud-KI-Kombi"
+      ],
+      "pt": [
+        "~7.2 GB de memória segura para IA (115.2 GB/s de largura de banda)",
+        "Ideal para notas offline 1B–3B + Combo Cloud AI 100% grátis"
+      ],
+      "it": [
+        "~7.2 GB di memoria IA sicura (115.2 GB/s di banda)",
+        "Ideale per note offline 1B–3B + Combo Cloud AI 100% gratis"
       ]
     }
   }

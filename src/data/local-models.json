@@ -8,7 +8,7 @@
     "popularityRank": 2,
     "parameterCountB": 30,
     "recommendedQuant": "INT4 / NVFP4",
-    "minMemoryGB": 21,
+    "minMemoryGB": 22.4,
     "recommendedMemoryGB": 28,
     "longContextExtraGB": 4,
     "diskSizeGB": 21.8,
@@ -624,10 +624,10 @@
     "popularityRank": 3,
     "parameterCountB": 26,
     "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 15,
-    "recommendedMemoryGB": 18,
+    "minMemoryGB": 17.5,
+    "recommendedMemoryGB": 20,
     "longContextExtraGB": 3.5,
-    "diskSizeGB": 15.2,
+    "diskSizeGB": 16.9,
     "workloadFactor": 4.8,
     "speedUnit": "tok/s",
     "cloudEquivalent": "≈ Gemini Flash-Class Local MoE (256K)",
@@ -640,54 +640,54 @@
     "hfRepoId": "google/gemma-4-26B-A4B-it",
     "openRouterId": "google/gemma-4-26b-a4b-it",
     "tagline": {
-      "en": "Google DeepMind's Apache 2.0 26B MoE activating just 3.8B params—blazing speed on 16GB–24GB GPUs & 24GB Macs!",
-      "ko": "구글 딥마인드 Apache 2.0 26B MoE(활성 3.8B)! 16~24GB GPU와 맥미니 M4 24GB에서 체감 4B 속도로 26B 지능 구현.",
-      "ja": "Google DeepMind製Apache 2.0の26B MoE（活性3.8B）。16〜24GB GPUや24GB Macで超高速動作！",
-      "es": "MoE Apache 2.0 de Google DeepMind (26B totales, solo 3.8B activos): velocidad fulgurante en 16–24GB."
+      "en": "Google DeepMind’s 26B MoE activates 3.8B parameters per token under Apache 2.0.",
+      "ko": "구글 딥마인드의 26B MoE 모델로 토큰당 3.8B만 활성화합니다(Apache 2.0).",
+      "ja": "Google DeepMindの26B MoE。トークンごとに3.8Bが有効になります（Apache 2.0）。",
+      "es": "MoE de Google DeepMind con 26B parámetros y 3,8B activos por token (Apache 2.0)."
     },
     "description": {
       "en": "Gemma 4 26B-A4B delivers native text+vision understanding, built-in thinking mode, and a 256K context window while reading only ~3.8B active parameters per token—making it one of 2026's fastest workstation models.",
-      "ko": "Gemma 4 26B-A4B는 256K 긴 문맥과 네이티브 이미지 이해, 내장 사고 모드를 제공하면서 토큰당 3.8B만 연산해 RTX 5070 Ti/4080(16GB) 및 24GB 맥미니·맥북에서 폭발적인 속도를 냅니다.",
-      "ja": "256Kコンテキスト・画像理解・思考モードを備え、活性3.8Bのみで16〜24GB環境にて驚くほど軽快に動作します。",
+      "ko": "Gemma 4 26B-A4B는 256K 긴 문맥과 네이티브 이미지 이해, 내장 사고 모드를 제공하면서 토큰당 3.8B만 연산합니다.",
+      "ja": "256Kコンテキスト・画像理解・思考モードを備え、各トークンで3.8Bだけを有効にします。",
       "es": "Ofrece contexto de 256K, visión nativa y modo de razonamiento con velocidad cercana a un modelo 4B gracias a su diseño MoE."
     },
     "bestFor": {
       "en": [
-        "RTX 5070 Ti / 4080 (16GB) & Mac mini M4 24GB sweet spot",
+        "24 GB GPUs or Macs with 32 GB or more",
         "Ultra-fast local multimodal chat & thinking",
         "Apache 2.0 unrestricted commercial use"
       ],
       "ko": [
-        "RTX 4080/5070 Ti(16GB) · 맥미니 M4 24GB 최고의 황금 밸런스",
+        "24GB GPU 또는 32GB 이상 Mac",
         "빠른 이미지+텍스트 멀티모달 대화",
         "상업적 제약 없는 Apache 2.0 라이선스"
       ],
       "ja": [
-        "16GB GPU・24GB Mac miniの黄金バランス",
+        "24GB GPUまたは32GB以上のMac",
         "高速マルチモーダル対話と思考モード",
         "商用利用しやすいApache 2.0"
       ],
       "es": [
-        "Equilibrio ideal en GPUs de 16GB y Mac mini 24GB",
+        "GPU de 24 GB o Mac de 32 GB o más",
         "Chat multimodal ultrarrápido",
         "Licencia Apache 2.0 sin restricciones"
       ]
     },
     "limitations": {
       "en": [
-        "Needs ~15GB usable memory to load all MoE experts without offload",
+        "Q4_K_M (16.9 GB) needs 17.5 GB usable. With 16 GB VRAM (15 GB usable), use slower partial RAM offload or IQ4_XS (13.6 GB).",
         "For dense reasoning max depth, Gemma 4 31B or Qwen 3.8 27B edge ahead"
       ],
       "ko": [
-        "오프로드 없이 풀 속도를 내려면 약 15GB 이상 가용 메모리 필요",
+        "Q4_K_M(16.9GB)은 가용 메모리 17.5GB가 필요합니다. 16GB GPU(가용 15GB)에서는 일부를 시스템 RAM에 올려 속도가 느려지거나, IQ4_XS(13.6GB)를 사용할 수 있습니다.",
         "초고난도 단일 추론 깊이는 31B/27B 밀집 모델이 약간 앞섬"
       ],
       "ja": [
-        "オフロードなしには約15GB以上の利用可能メモリが必要",
+        "Q4_K_M（16.9GB）には空き17.5GBが必要です。16GB GPU（使用可能15GB）では一部をRAMに移すと低速になるため、IQ4_XS（13.6GB）も選べます。",
         "最深の推論密度では31B/27B密モデルが僅差で優位"
       ],
       "es": [
-        "Necesita ~15GB utilizables para cargar todos los expertos",
+        "Q4_K_M (16,9 GB) requiere 17,5 GB libres. Con 16 GB de VRAM (15 GB útiles), carga parte en RAM a menor velocidad o usa IQ4_XS (13,6 GB).",
         "Los modelos densos de 27–31B lo superan ligeramente en lógica extrema"
       ]
     },
@@ -839,7 +839,8 @@
         "超長文時はKVキャッシュ分メモリ増"
       ],
       "es": [
-        "En GPUs de 8GB requiere offload parcial a RAM; usar Qwen 3.5 9B para máxima velocidad"
+        "Si tu GPU tiene 8GB de VRAM (RTX 4060), necesitas transferir parte de la carga a la RAM o usar Gemma 4 E4B / Qwen 3.5 9B",
+        "Los contextos muy largos de 256K necesitan RAM adicional para la caché KV"
       ]
     },
     "officialLinks": [
@@ -991,7 +992,8 @@
         "8GB GPUではコンテキスト長を適切に設定推奨"
       ],
       "es": [
-        "Para programación compleja en múltiples archivos convienen 27B–35B"
+        "Los modelos de 27B–35B siguen siendo mejores para tareas complejas de programación con agentes que abarcan varios archivos",
+        "Mantén el contexto reducido en tarjetas con un límite estricto de 8GB de VRAM"
       ]
     },
     "officialLinks": [
@@ -1293,7 +1295,8 @@
         "24GB VRAMまたは32GB+メモリが必要"
       ],
       "es": [
-        "Requiere 24GB VRAM o 32GB+ de memoria unificada"
+        "Capta peor los matices del coreano y el japonés que Qwen 4 y EXAONE 4.5",
+        "Requiere 24GB de VRAM o 32GB+ de memoria unificada"
       ]
     },
     "officialLinks": [
@@ -2187,10 +2190,12 @@
         "기본 컨텍스트(8K)가 짧아 초대형 PDF 요약에는 Qwen/EXAONE이 유리"
       ],
       "ja": [
-        "コンテキスト長（8K）が短めのため長大PDFには不向き"
+        "ネイティブのコンテキスト長は8Kで、Llama 3.1 / Qwen 2.5より短いです",
+        "大量のPDFを一括投入する用途には向いていません"
       ],
       "es": [
-        "Ventana de contexto de 8K más corta para PDFs muy extensos"
+        "La ventana de contexto nativa de 8K es más corta que la de Llama 3.1 / Qwen 2.5",
+        "No está diseñado para procesar cantidades enormes de archivos PDF"
       ]
     },
     "officialLinks": [
@@ -2331,10 +2336,12 @@
         "영어 중심으로 학습되어 한국어 문장력은 Qwen/EXAONE 대비 낮음"
       ],
       "ja": [
-        "英語中心の学習のため日本語表現はやや硬め"
+        "英語中心の学習データのため、韓国語や日本語の文章は自然さに欠けます",
+        "純粋なGPU処理速度を引き出すには12GB+のVRAMが必要です"
       ],
       "es": [
-        "Mejor en inglés que en redacción literaria en español"
+        "Se entrenó principalmente en inglés y redacta textos menos naturales en coreano y japonés",
+        "Requiere 12GB+ de VRAM para alcanzar la velocidad que ofrece la ejecución íntegra en GPU"
       ]
     },
     "officialLinks": [
@@ -2477,10 +2484,12 @@
         "한국어 전문 작업은 Qwen 2.5 / EXAONE 권장"
       ],
       "ja": [
-        "8GB GPUでは部分オフロードとなり速度低下"
+        "8GB VRAM搭載GPUでは一部をRAMへオフロードする必要があり、~40%遅くなります",
+        "韓国語の品質はQwen 2.5やEXAONE 3.5に及びません"
       ],
       "es": [
-        "En GPUs de 8GB necesita descarga parcial a RAM"
+        "Las GPU con 8GB de VRAM requieren transferir parte de la carga a la RAM (~40% más lento)",
+        "La calidad en coreano es inferior a la de Qwen 2.5 y EXAONE 3.5"
       ]
     },
     "officialLinks": [
@@ -2858,10 +2867,10 @@
     "popularityRank": 1,
     "parameterCountB": 30.5,
     "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 18.5,
+    "minMemoryGB": 19.2,
     "recommendedMemoryGB": 22,
     "longContextExtraGB": 4,
-    "diskSizeGB": 18.2,
+    "diskSizeGB": 18.6,
     "workloadFactor": 4.5,
     "speedUnit": "tok/s",
     "cloudEquivalent": "≈ Agentic IDE Coding (3B-Active Speed)",
@@ -2909,19 +2918,19 @@
     },
     "limitations": {
       "en": [
-        "Needs ~18.5GB+ usable memory to avoid RAM offload",
+        "Needs ~19.2GB+ usable memory to avoid RAM offload",
         "Frontier cloud models (Claude Fable 5.2 / GPT-6.3 Astra) still lead massive greenfield architectures"
       ],
       "ko": [
-        "오프로드 없이 최고 속도를 내려면 18.5GB 이상 가용 메모리 필요",
+        "오프로드 없이 최고 속도를 내려면 19.2GB 이상 가용 메모리 필요",
         "초대형 신규 아키텍처 설계는 Claude Fable 5.2·GPT-6.3 Astra가 우위"
       ],
       "ja": [
-        "約18.5GB以上の利用可能メモリを推奨",
+        "約19.2GB以上の利用可能メモリを推奨",
         "超大規模設計では商用最上位モデルが優位"
       ],
       "es": [
-        "Necesita ~18.5GB utilizables",
+        "Necesita ~19.2GB utilizables",
         "Modelos cloud de frontera aún lideran arquitecturas masivas"
       ]
     },
@@ -3054,8 +3063,9 @@
         "MITライセンスの商用セルフホスト"
       ],
       "es": [
-        "Agentes de código en Mac de 256GB o servidores",
-        "Equipos que alojan su propio modelo de código"
+        "Agentes de programación con licencia MIT en una Mac o un servidor con 256GB+",
+        "Equipos que alojan un modelo de programación privado en su propia infraestructura",
+        "Alojamiento en infraestructura propia para uso comercial con licencia MIT"
       ]
     },
     "limitations": {
@@ -3588,10 +3598,10 @@
     "popularityRank": 14,
     "parameterCountB": 15.7,
     "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 10.5,
+    "minMemoryGB": 11,
     "recommendedMemoryGB": 12,
     "longContextExtraGB": 3,
-    "diskSizeGB": 9.8,
+    "diskSizeGB": 10.4,
     "workloadFactor": 3.2,
     "speedUnit": "tok/s",
     "cloudEquivalent": "≈ GPT-4 Turbo (Fast MoE Coding)",
@@ -3637,16 +3647,16 @@
     },
     "limitations": {
       "en": [
-        "Still needs ~10.5GB memory to hold all experts even though generation is very fast"
+        "Still needs ~11GB memory to hold all experts even though generation is very fast"
       ],
       "ko": [
-        "속도는 매우 빠르지만 전체 모델 적재에 약 10.5GB 메모리 필요"
+        "속도는 매우 빠르지만 전체 모델 적재에 약 11GB 메모리 필요"
       ],
       "ja": [
-        "生成は爆速だがモデル全体の保持に約10.5GBのメモリが必要"
+        "生成は爆速だがモデル全体の保持に約11GBのメモリが必要"
       ],
       "es": [
-        "Aunque genera rapidísimo, requiere ~10.5GB libres para cargar todos los expertos"
+        "Aunque genera rapidísimo, requiere ~11GB libres para cargar todos los expertos"
       ]
     },
     "officialLinks": [
@@ -3913,8 +3923,9 @@
         "文字入れ・ポスター制作"
       ],
       "es": [
-        "Fotorrealismo y edición por referencia",
-        "GPUs RTX de 8–12GB con ComfyUI"
+        "Generación de imágenes fotorrealistas y edición con imágenes de referencia",
+        "GPU RTX de 8GB–12GB con ComfyUI FP8/GGUF",
+        "Tipografía nítida y diseño de carteles"
       ]
     },
     "limitations": {
@@ -3931,7 +3942,8 @@
         "商用利用時はライセンス要確認"
       ],
       "es": [
-        "Más lento en GPUs AMD/Intel en Windows que en NVIDIA CUDA"
+        "En Windows, las GPU AMD/Intel son mucho más lentas que NVIDIA CUDA",
+        "Consulta las condiciones de la licencia de BFL para la redistribución comercial"
       ]
     },
     "officialLinks": [
@@ -4031,8 +4043,9 @@
         "商品写真・サムネイル制作"
       ],
       "es": [
-        "Generación ultrarrápida en 8–12GB VRAM",
-        "Uso comercial libre Apache 2.0"
+        "Iteraciones de imágenes en menos de 5 segundos en GPU de 8GB–12GB",
+        "Generación de imágenes con licencia Apache 2.0 favorable al uso comercial",
+        "Textos bilingües en inglés y chino e imágenes de productos"
       ]
     },
     "limitations": {
@@ -4049,7 +4062,8 @@
         "最高速度はNVIDIA CUDA推奨"
       ],
       "es": [
-        "Ecosistema de LoRAs más joven que SDXL/FLUX.1"
+        "Por ahora, el ecosistema de LoRA es más pequeño que el de SDXL/FLUX.1",
+        "Para alcanzar la máxima velocidad necesitas NVIDIA CUDA o Apple Silicon"
       ]
     },
     "officialLinks": [
@@ -4164,10 +4178,12 @@
         "8GB GPU는 메모리 오프로딩으로 다소 느림"
       ],
       "ja": [
-        "WindowsのAMD/Intel GPUでは環境構築が難しくクラウドAIが手軽"
+        "CUDAのないWindowsのAMD/Intel GPUでは動作が遅いため、iGPU環境ではクラウドAIを使用してください",
+        "快適に生成するには12GB+のVRAMが必要です"
       ],
       "es": [
-        "Lento en gráficas integradas o AMD/Intel en Windows; mejor en RTX 12GB+"
+        "Es lento en GPU AMD/Intel sin CUDA en Windows. Usa IA en la nube si tienes una iGPU",
+        "Necesita 12GB+ de VRAM para generar imágenes con rapidez"
       ]
     },
     "officialLinks": [
@@ -4588,7 +4604,7 @@
     "koreanFluent": false,
     "mobileCompatible": true,
     "amdIntelWindowsNote": true,
-    "license": "CreativeML Open RAIL-M",
+    "license": "Check the Stability AI licence",
     "hfRepoId": "stabilityai/sd-turbo",
     "tagline": {
       "en": "Entry-level 2GB image model runnable even on 4GB–6GB laptops and 8GB MacBooks.",
@@ -4735,8 +4751,9 @@
         "商用しやすいApache 2.0動画生成"
       ],
       "es": [
-        "Clips T2V e I2V locales sin suscripción",
-        "GPUs RTX de 12–24GB con ComfyUI"
+        "Generación local de tomas de apoyo a partir de texto e imágenes",
+        "GPU NVIDIA RTX de 12GB–24GB (ComfyUI)",
+        "Flujos de trabajo de video sin conexión y sin censura con licencia Apache 2.0"
       ]
     },
     "limitations": {
@@ -4753,7 +4770,8 @@
         "音声同時生成にはLTX-2.5が適しています"
       ],
       "es": [
-        "Conviene GPU NVIDIA de 12GB+; para audio sincronizado usar LTX-2.5"
+        "Requiere una GPU NVIDIA CUDA de 12GB+ para lograr tiempos de generación prácticos",
+        "No genera audio sincronizado de forma nativa (usa LTX-2.5 para audio+video)"
       ]
     },
     "officialLinks": [
@@ -4815,7 +4833,7 @@
     "minMemoryGB": 15,
     "recommendedMemoryGB": 22,
     "longContextExtraGB": 0,
-    "diskSizeGB": 14,
+    "diskSizeGB": 21.5,
     "workloadFactor": 48,
     "speedUnit": "sec/clip",
     "cloudEquivalent": "≈ Synced Sound + Video Local Studio (3.3M DL)",
@@ -4853,8 +4871,9 @@
         "16〜24GB+ NVIDIA RTX"
       ],
       "es": [
-        "Videos locales con sonido sincronizado",
-        "Control de cámara mediante IC-LoRA en ComfyUI"
+        "Clips de audio + video sincronizados sin necesidad de diseñar el sonido por separado",
+        "Control de cámara y estilo con IC-LoRA en ComfyUI",
+        "GPU NVIDIA RTX de 16GB–24GB+"
       ]
     },
     "limitations": {
@@ -4871,7 +4890,8 @@
         "NVIDIA CUDA環境を強く推奨"
       ],
       "es": [
-        "Requiere 16–24GB VRAM para máxima calidad; NVIDIA CUDA recomendado"
+        "La máxima calidad requiere 16GB–24GB de VRAM (si tienes una GPU de 8GB, conviene usar Wan 2.1 o IA en la nube)",
+        "Se recomienda especialmente NVIDIA CUDA"
       ]
     },
     "officialLinks": [
@@ -5428,10 +5448,10 @@
     "popularityRank": 1,
     "parameterCountB": 2.3,
     "recommendedQuant": "Q4_K_M",
-    "minMemoryGB": 2.6,
+    "minMemoryGB": 3.4,
     "recommendedMemoryGB": 3.5,
     "longContextExtraGB": 1,
-    "diskSizeGB": 2.4,
+    "diskSizeGB": 3.1,
     "workloadFactor": 2.4,
     "speedUnit": "tok/s",
     "cloudEquivalent": "≈ 2026 Pocket Multimodal AI (128K Offline)",
@@ -5490,7 +5510,8 @@
         "高度な開発はデスクトップまたはクラウド併用推奨"
       ],
       "es": [
-        "Cierra apps en segundo plano en móviles de 6–8GB"
+        "En teléfonos de 6GB–8GB, cierra las aplicaciones en segundo plano que consuman muchos recursos antes de cargar el modelo",
+        "Las tareas complejas de programación y matemáticas todavía requieren modelos más grandes de escritorio o en la nube"
       ]
     },
     "officialLinks": [
@@ -5624,8 +5645,9 @@
         "オフライン要約・語学学習"
       ],
       "es": [
-        "Smartphones de 8–16GB y portátiles económicos",
-        "Estudio y resúmenes sin conexión"
+        "Teléfonos de gama alta de 8GB–16GB (Galaxy S25 / iPhone 16 Pro)",
+        "Portátiles delgados de 8GB/16GB con GPU integrada",
+        "Notas sin conexión en coreano, japonés, chino y español"
       ]
     },
     "limitations": {
@@ -5638,10 +5660,12 @@
         "스마트폰에서 장시간 연속 사용 시 발열 주의"
       ],
       "ja": [
-        "6GBメモリ機種はより軽量なGemma 4 E2B推奨"
+        "6GB搭載スマホでは、より軽量なGemma 4 E2B (2.4GB) を優先してください",
+        "サーマルスロットリングを避けるため、スマホでのセッションは短時間に抑えてください"
       ],
       "es": [
-        "En móviles de 6GB conviene Gemma 4 E2B"
+        "En teléfonos de 6GB, es preferible usar Gemma 4 E2B (2.4GB), que es más ligero",
+        "Mantén las sesiones cortas en el teléfono para evitar que el rendimiento se reduzca por el calor"
       ]
     },
     "officialLinks": [
@@ -6229,7 +6253,7 @@
     "koreanFluent": false,
     "mobileCompatible": true,
     "amdIntelWindowsNote": false,
-    "license": "Free App / Open Weights",
+    "license": "Stability AI Non-Commercial",
     "hfRepoId": "stabilityai/sdxl-turbo",
     "tagline": {
       "en": "100% free offline AI image generation right on iPhone 15/16 Pro, iPad, and Apple Silicon Macs.",

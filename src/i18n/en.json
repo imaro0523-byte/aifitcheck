@@ -251,7 +251,7 @@
       },
       {
         "q": "What if my PC scores below 40 points?",
-        "a": "You don't need to buy an expensive GPU immediately. Visit our Cloud AI Guide for the 100% Free Tier Golden Combo (ChatGPT Free + Gemini Notebook + Perplexity + Claude) plus 10-second privacy opt-out instructions."
+        "a": "You don't need to buy an expensive GPU immediately. Visit our Cloud AI Guide for the 100% Free Tier Golden Combo (Gemini + Gemini Notebook + ChatGPT + Claude) plus 10-second privacy opt-out instructions."
       }
     ]
   },
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "Authoritative Benchmarks & Data Sources",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Official model weights, parameter counts, quantization sizes, and open licenses", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Human-preference Elo rankings informing Cloud AI intelligence equivalents", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Contamination-free reasoning, coding, and math evaluations", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Frontier cloud model context windows and pricing benchmarks", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Official model weights, parameter counts, quantization sizes, and open licenses",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Human-preference Elo rankings informing Cloud AI intelligence equivalents",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Contamination-free reasoning, coding, and math evaluations",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Frontier cloud model context windows and pricing benchmarks",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {

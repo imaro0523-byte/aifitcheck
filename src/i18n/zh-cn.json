@@ -35,7 +35,7 @@
     "dismissButton": "关闭"
   },
   "hero": {
-    "privacyBadge": "100% 浏览器本地检测 · 零服务器上传 · 无需翻墙",
+    "privacyBadge": "100% 浏览器本地检测 · 零服务器上传",
     "title": "你的电脑、Mac 或手机，实际能跑哪些本地 AI？",
     "subtitle": "3 秒本地 WebGPU 无感检测，严格扣除系统安全显存余量，对比云端大模型等效智商，并提供防假广告的官方安全下载链接（支持魔搭 ModelScope 指引）。",
     "scanButton": "立即免费检测我的设备",
@@ -135,8 +135,8 @@
   },
   "modelCard": {
     "statusOptimal": "流畅推荐",
-    "statusRunnable": "可稳定运行",
-    "statusPartialOffload": "显存+内存混合卸载 · 稍慢",
+    "statusRunnable": "可运行",
+    "statusPartialOffload": "显存+内存混合卸载 · 较慢",
     "statusTooHeavy": "显存不足",
     "speedLightning": "极速秒出",
     "speedSmooth": "流畅好用",
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "权威基准与公开数据来源",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "官方模型权重、参数量、量化体积与开源许可证", "url": "https://huggingface.co" },
-        { "name": "魔搭社区 ModelScope", "role": "中国大陆官方直连开源模型镜像与 Qwen/DeepSeek 权重", "url": "https://modelscope.cn" },
-        { "name": "LMArena (Chatbot Arena)", "role": "人类盲测 Elo 排名，用于校对云端智商等效等级", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "无数据污染的推理、代码与数学评测基准", "url": "https://livebench.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "官方模型权重、参数量、量化体积与开源许可证",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "魔搭社区 ModelScope",
+          "role": "中国大陆官方直连开源模型镜像与 Qwen/DeepSeek 权重",
+          "url": "https://modelscope.cn"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "人类盲测 Elo 排名，用于校对云端智商等效等级",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "无数据污染的推理、代码与数学评测基准",
+          "url": "https://livebench.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "零硬件遥测纯静态架构",
           "paragraphs": [
-            "AISpecLab 是部署在 Cloudflare Pages 上的 100% 静态网站，无后端 API、无账号系统、无硬件数据库。WebGPU 识别与计算全部在浏览器本地完成。",
+            "AISpecLab 是部署在 Cloudflare Pages 上的 100% 静态网站，无后端 API、无账号系统、无硬件数据库。WebGPU 识别与计算全部在浏览器本地完成。页面访问次数由外部服务（abacus.jasoncameron.dev）统计。我们绝不会向其发送您的硬件规格或结果，但与任何网络请求一样，该服务可以看到您的 IP 地址。为了推荐语言，本网站会读取 Cloudflare 返回的两字母国家代码。",
             "深浅色主题与语言偏好仅保存在您本机的 localStorage/sessionStorage 中，绝不外传。"
           ]
         },

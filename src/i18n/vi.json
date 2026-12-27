@@ -135,7 +135,7 @@
   },
   "modelCard": {
     "statusOptimal": "Tối ưu",
-    "statusRunnable": "Chạy tốt",
+    "statusRunnable": "Chạy được",
     "statusPartialOffload": "Chia tải GPU+RAM · Chậm hơn",
     "statusTooHeavy": "Quá nặng",
     "speedLightning": "Siêu nhanh",
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "Nguồn dữ liệu & Bảng xếp hạng uy tín",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Trọng số chính thức, số tham số, kích thước lượng tử và giấy phép", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Bảng xếp hạng Elo do người dùng đánh giá để quy đổi tương đương Cloud AI", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Bài đánh giá suy luận, lập trình và toán học chống rò rỉ dữ liệu", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Chuẩn so sánh ngữ cảnh và chi phí các mô hình Cloud AI", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Trọng số chính thức, số tham số, kích thước lượng tử và giấy phép",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Bảng xếp hạng Elo do người dùng đánh giá để quy đổi tương đương Cloud AI",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Bài đánh giá suy luận, lập trình và toán học chống rò rỉ dữ liệu",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Chuẩn so sánh ngữ cảnh và chi phí các mô hình Cloud AI",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "Kiến trúc tĩnh không thu thập phần cứng",
           "paragraphs": [
-            "AISpecLab vận hành như một trang web tĩnh 100% trên Cloudflare Pages, không có API máy chủ và không lưu cơ sở dữ liệu thiết bị.",
+            "AISpecLab vận hành như một trang web tĩnh 100% trên Cloudflare Pages, không có API máy chủ và không lưu cơ sở dữ liệu thiết bị. Lượt truy cập trang được đếm bởi một dịch vụ bên ngoài (abacus.jasoncameron.dev). Chúng tôi không bao giờ gửi thông số phần cứng hay kết quả của bạn cho dịch vụ đó, nhưng giống như mọi yêu cầu web khác, dịch vụ này có thể thấy địa chỉ IP của bạn. Để đề xuất ngôn ngữ, trang web đọc mã quốc gia gồm hai chữ cái do Cloudflare trả về.",
             "Tùy chọn giao diện sáng/tối và ngôn ngữ chỉ lưu cục bộ trong localStorage trình duyệt của bạn."
           ]
         },

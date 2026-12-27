@@ -1,4 +1,6 @@
 import type { MetadataRoute } from 'next';
+import { isTranslated } from '@/lib/translation-coverage';
+import type { Locale } from '@/types/schema';
 import {
   buildLocaleAlternates,
   SITE_URL,
@@ -169,5 +171,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  return entries;
+  return entries.filter((entry) => {
+    const [, locale, subpath] = entry.url.slice(SITE_URL.length).match(/^\/([^/]+)(\/.*)$/) ?? [];
+    return isTranslated(locale as Locale, subpath);
+  });
 }

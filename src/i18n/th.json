@@ -135,8 +135,8 @@
   },
   "modelCard": {
     "statusOptimal": "ลื่นที่สุด",
-    "statusRunnable": "ใช้งานได้ดี",
-    "statusPartialOffload": "แบ่งโหลด GPU+RAM · ช้าลงเล็กน้อย",
+    "statusRunnable": "รันได้",
+    "statusPartialOffload": "แบ่งโหลด GPU+RAM · ช้าลง",
     "statusTooHeavy": "สเปกไม่พอ",
     "speedLightning": "เร็วมาก",
     "speedSmooth": "ลื่นไหล",
@@ -295,10 +295,26 @@
       ],
       "sourcesTitle": "แหล่งข้อมูลและเกณฑ์อ้างอิงที่เชื่อถือได้",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "ไฟล์โมเดลทางการ จำนวนพารามิเตอร์ ขนาดควอนไทซ์ และสัญญาอนุญาต", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "อันดับคะแนน Elo จากผู้ใช้จริงสำหรับเทียบเท่า Cloud AI", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "ชุดทดสอบเหตุผล โค้ด และคณิตศาสตร์ที่ปราศจากข้อมูลรั่วไหล", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "ข้อมูลอ้างอิงขนาดบริบทและราคาโมเดล Cloud AI ชั้นนำ", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "ไฟล์โมเดลทางการ จำนวนพารามิเตอร์ ขนาดควอนไทซ์ และสัญญาอนุญาต",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "อันดับคะแนน Elo จากผู้ใช้จริงสำหรับเทียบเท่า Cloud AI",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "ชุดทดสอบเหตุผล โค้ด และคณิตศาสตร์ที่ปราศจากข้อมูลรั่วไหล",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "ข้อมูลอ้างอิงขนาดบริบทและราคาโมเดล Cloud AI ชั้นนำ",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -308,7 +324,7 @@
         {
           "heading": "โครงสร้างสแตติกไม่เก็บข้อมูลเครื่อง",
           "paragraphs": [
-            "AISpecLab ทำงานเป็นเว็บสแตติก 100% บน Cloudflare Pages ไม่มี API หลังบ้านและไม่มีฐานข้อมูลอุปกรณ์",
+            "AISpecLab ทำงานเป็นเว็บสแตติก 100% บน Cloudflare Pages ไม่มี API หลังบ้านและไม่มีฐานข้อมูลอุปกรณ์ การเข้าชมหน้าเว็บถูกนับโดยบริการภายนอก (abacus.jasoncameron.dev) เราจะไม่ส่งสเปกฮาร์ดแวร์หรือผลลัพธ์ของคุณไปยังบริการนั้นโดยเด็ดขาด แต่เช่นเดียวกับคำขอเว็บใดๆ บริการนั้นสามารถเห็นที่อยู่ IP ของคุณได้ เพื่อแนะนำภาษา เว็บไซต์จะอ่านรหัสประเทศสองตัวอักษรที่ Cloudflare ส่งกลับมา",
             "ค่าธีมมืด/สว่างและภาษาที่เลือกเก็บไว้เฉพาะใน localStorage ของเบราว์เซอร์คุณเท่านั้น"
           ]
         },

@@ -114,7 +114,7 @@
   "hybridReport": {
     "sectionTitle": "Diagnostic Hybride : IA Locale + Cloud AI",
     "lowSpecTitle": "Gagnez du temps : notes hors ligne légères + Combo Cloud AI 100 % gratuit",
-    "lowSpecBody": "Gardez votre appareil léger avec des modèles 1B–3B pour des notes rapides et profitez gratuitement des meilleurs modèles grâce au Combo Cloud AI (ChatGPT Free + Gemini Notebook + Perplexity + Claude).",
+    "lowSpecBody": "Gardez votre appareil léger avec des modèles 1B–3B pour des notes rapides et profitez gratuitement des meilleurs modèles grâce au Combo Cloud AI (Gemini + Gemini Notebook + ChatGPT + Claude).",
     "lowSpecCta": "Ouvrir le Combo Cloud AI 100 % gratuit →",
     "midSpecTitle": "Équilibre hybride idéal — IA Locale 7B–14B + Cloud gratuit",
     "midSpecBody": "Votre matériel exécute aisément les modèles 7B–14B pour vos documents privés et le code hors ligne, tout en gardant Cloud AI gratuit pour la recherche web en direct.",
@@ -135,7 +135,7 @@
   },
   "modelCard": {
     "statusOptimal": "Optimal",
-    "statusRunnable": "Fluide",
+    "statusRunnable": "Exécutable",
     "statusPartialOffload": "Déchargement GPU+RAM · Plus lent",
     "statusTooHeavy": "Trop lourd",
     "speedLightning": "Ultra-rapide",
@@ -251,7 +251,7 @@
       },
       {
         "q": "Que faire si mon appareil obtient moins de 40 points ?",
-        "a": "Consultez notre Guide Cloud AI pour le Combo 100 % gratuit (ChatGPT Free + Gemini Notebook + Perplexity + Claude) et les réglages de confidentialité."
+        "a": "Consultez notre Guide Cloud AI pour le Combo 100 % gratuit (Gemini + Gemini Notebook + ChatGPT + Claude) et les réglages de confidentialité."
       }
     ]
   },
@@ -281,22 +281,40 @@
         {
           "heading": "Notre mission",
           "paragraphs": [
-            "Aider chaque utilisateur PC, Mac ou smartphone à identifier rapidement les modèles IA locaux compatibles tout en évitant les fausses pubs malveillantes."
+            "Aider chaque utilisateur PC, Mac ou smartphone à identifier rapidement les modèles IA locaux compatibles tout en évitant les fausses pubs malveillantes.",
+            "AISpecLab comble cet écart grâce à un outil de diagnostic 100% privé et local dans le navigateur, associé à des marges matérielles réalistes, à des équivalents d'intelligence d'IA cloud et à une solution de repli honnête d'IA cloud gratuite pour les appareils aux spécifications modestes."
           ]
         },
         {
           "heading": "Calcul de vitesse et marges mémoire",
           "paragraphs": [
-            "Nos estimations tok/s reposent sur la bande passante mémoire (Go/s) et la taille quantifiée Q4_K_M avec des marges OS réalistes."
+            "Nos estimations tok/s reposent sur la bande passante mémoire (Go/s) et la taille quantifiée Q4_K_M avec des marges OS réalistes.",
+            "Chaque recommandation impose une marge stricte pour le système d'exploitation : les GPU dédiés réservent 1.0 GB pour les tampons d'affichage/de pilotes, Apple Silicon réserve 30% de la mémoire unifiée pour macOS, et les smartphones réservent 40% de la RAM afin d'éviter les arrêts forcés par manque de mémoire du système d'exploitation."
           ]
         }
       ],
       "sourcesTitle": "Sources et benchmarks de référence",
       "sources": [
-        { "name": "Hugging Face Hub", "role": "Poids officiels, paramètres et licences open source", "url": "https://huggingface.co" },
-        { "name": "LMArena (Chatbot Arena)", "role": "Classements humains Elo pour les équivalences Cloud AI", "url": "https://lmarena.ai" },
-        { "name": "LiveBench", "role": "Évaluations objectives de raisonnement, code et maths", "url": "https://livebench.ai" },
-        { "name": "OpenRouter Public Catalog", "role": "Référence des modèles Cloud et tarifs", "url": "https://openrouter.ai" }
+        {
+          "name": "Hugging Face Hub",
+          "role": "Poids officiels, paramètres et licences open source",
+          "url": "https://huggingface.co"
+        },
+        {
+          "name": "LMArena (Chatbot Arena)",
+          "role": "Classements humains Elo pour les équivalences Cloud AI",
+          "url": "https://lmarena.ai"
+        },
+        {
+          "name": "LiveBench",
+          "role": "Évaluations objectives de raisonnement, code et maths",
+          "url": "https://livebench.ai"
+        },
+        {
+          "name": "OpenRouter Public Catalog",
+          "role": "Référence des modèles Cloud et tarifs",
+          "url": "https://openrouter.ai"
+        }
       ]
     },
     "privacy": {
@@ -306,13 +324,20 @@
         {
           "heading": "Architecture statique zéro télémétrie matérielle",
           "paragraphs": [
-            "AISpecLab est un site statique hébergé sur Cloudflare Pages sans base de données utilisateur. Un compteur anonyme sans cookies et le code pays Cloudflare servent uniquement à l'affichage des visites et de la langue."
+            "AISpecLab est déployé en tant que site 100% statique sur Cloudflare Pages, sans aucun point de terminaison d'API backend et sans aucune base de données matérielle. La détection d'adaptateur WebGPU, le benchmark des shaders de calcul, le repli WebGL2 et l'analyse de texte du scan approfondi s'exécutent exclusivement dans la mémoire JavaScript côté client. Les visites de la page sont comptées par un service externe (abacus.jasoncameron.dev). Nous ne lui envoyons jamais les spécifications de votre matériel ni vos résultats, mais comme pour toute requête web, il peut voir votre adresse IP. Pour suggérer une langue, le site lit le code pays à deux lettres renvoyé par Cloudflare.",
+            "Les préférences de thème facultatives (clair/sombre) et la fermeture de la bannière de langue sont stockées strictement dans le localStorage/sessionStorage de votre navigateur et ne sont jamais transmises à aucun serveur."
           ]
         },
         {
-          "heading": "Publicité et RGPD",
+          "heading": "Garantie anti-ClickFix",
           "paragraphs": [
-            "Pour rester 100 % gratuit, le site peut afficher des annonces Google AdSense soumises à votre consentement régional (RGPD)."
+            "Nos commandes facultatives de scan approfondi pour Windows PowerShell et macOS Terminal sont des requêtes courtes, lisibles par un humain et 100% en lecture seule qui copient du texte dans votre presse-papiers local. Elles ne contiennent aucun appel réseau, aucun téléchargement de fichier et aucun code obfusqué."
+          ]
+        },
+        {
+          "heading": "Publicité et liens tiers",
+          "paragraphs": [
+            "Pour garder AISpecLab 100% gratuit, nous réservons des emplacements publicitaires à hauteur fixe (Google AdSense) susceptibles de déposer des cookies publicitaires standard selon vos préférences de consentement régionales. Les liens de téléchargement officiels externes mènent directement vers des sites tiers régis par leurs propres politiques de confidentialité."
           ]
         }
       ]
@@ -330,7 +355,8 @@
         {
           "heading": "Marques et licences",
           "paragraphs": [
-            "Toutes les marques citées appartiennent à leurs détenteurs respectifs. Vérifiez toujours la licence de chaque modèle avant usage commercial."
+            "Toutes les marques citées appartiennent à leurs détenteurs respectifs. Vérifiez toujours la licence de chaque modèle avant usage commercial.",
+            "Bien que nous vérifiions régulièrement chaque URL de téléchargement officielle contre les faux clones publicitaires, les utilisateurs restent responsables de confirmer les URL et de respecter les conditions de licence de chaque modèle d'IA avant de télécharger ou de commercialiser des résultats."
           ]
         }
       ]
@@ -342,7 +368,8 @@
         {
           "heading": "Comment nous contacter",
           "paragraphs": [
-            "Notre site statique sans compte accepte tous les signalements et demandes via notre suivi public GitHub Issues."
+            "Notre site statique sans compte accepte tous les signalements et demandes via notre suivi public GitHub Issues.",
+            "Veuillez indiquer le nom exact de l'appareil ou du modèle, l'URL défectueuse ou suspecte ainsi que la version de votre système d'exploitation/navigateur afin que nous puissions vérifier et corriger rapidement notre catalogue."
           ]
         }
       ],
