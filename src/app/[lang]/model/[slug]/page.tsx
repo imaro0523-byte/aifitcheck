@@ -1,3 +1,5 @@
+import { translateUi } from '@/lib/ui-text';
+import { fillUi } from '@/lib/fill-ui';
 import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -55,37 +57,37 @@ export async function generateMetadata({
       ? 'LTX-2 / LTX-2.5 Video Model: VRAM, Speed & Local Setup (2026)'
       : model.slug === 'deepseek-r1-distill-qwen-14b'
         ? 'DeepSeek R1 14B (Distill Qwen): VRAM, Speed & Local Setup (2026)'
-        : `${model.name}: VRAM, Speed & Local Setup (2026)`;
+        : `{name}: VRAM, Speed & Local Setup (2026)`;
 
   const koTitle =
     model.slug === 'ltx-2-5-video'
       ? 'LTX-2 / LTX-2.5 로컬 영상 AI: 필요 VRAM·속도·설치 가이드 (2026)'
       : model.slug === 'deepseek-r1-distill-qwen-14b'
         ? 'DeepSeek R1 14B 최소 사양 · VRAM · 로컬 실행 속도 (2026)'
-        : `${model.name} 최소 사양 · VRAM · 로컬 실행 속도 (2026)`;
+        : `{name} 최소 사양 · VRAM · 로컬 실행 속도 (2026)`;
 
   const titleByLocale = {
     en: enTitle,
     ko: koTitle,
-    ja: `${model.name} 推奨スペック・必要VRAMと安全な公式インストール手順`,
-    'zh-cn': `${model.name} 最低配置要求、显存需求与官方安全安装指南`,
-    'zh-tw': `${model.name} 最低規格需求、VRAM 建議與防詐官方安裝指南`,
-    vi: `Cấu hình chạy ${model.name}, yêu cầu VRAM & Tải chính thức an toàn`,
-    id: `Spesifikasi Minimum ${model.name}, Kebutuhan VRAM & Unduhan Resmi Aman`,
-    th: `สเปกขั้นต่ำ ${model.name}, ความต้องการ VRAM และวิธีติดตั้งทางการปลอดภัย`,
-    es: `Requisitos de ${model.name}, VRAM y Descarga Oficial Segura`,
-    hi: `${model.name} हार्डवेयर आवश्यकताएं, VRAM और सुरक्षित आधिकारिक डाउनलोड`,
-    ar: `متطلبات ${model.name} وذاكرة VRAM ودليل التثبيت الرسمي الآمن`,
-    fr: `Prérequis ${model.name}, VRAM et Téléchargement Officiel Sûr`,
-    de: `${model.name} Systemanforderungen, VRAM & Sicherer Download`,
-    pt: `Requisitos do ${model.name}, VRAM e Download Oficial Seguro`,
-    it: `Requisiti ${model.name}, VRAM e Download Ufficiale Sicuro`,
+    ja: `{name} 推奨スペック・必要VRAMと安全な公式インストール手順`,
+    'zh-cn': `{name} 最低配置要求、显存需求与官方安全安装指南`,
+    'zh-tw': `{name} 最低規格需求、VRAM 建議與防詐官方安裝指南`,
+    vi: `Cấu hình chạy {name}, yêu cầu VRAM & Tải chính thức an toàn`,
+    id: `Spesifikasi Minimum {name}, Kebutuhan VRAM & Unduhan Resmi Aman`,
+    th: `สเปกขั้นต่ำ {name}, ความต้องการ VRAM และวิธีติดตั้งทางการปลอดภัย`,
+    es: `Requisitos de {name}, VRAM y Descarga Oficial Segura`,
+    hi: `{name} हार्डवेयर आवश्यकताएं, VRAM और सुरक्षित आधिकारिक डाउनलोड`,
+    ar: `متطلبات {name} وذاكرة VRAM ودليل التثبيت الرسمي الآمن`,
+    fr: `Prérequis {name}, VRAM et Téléchargement Officiel Sûr`,
+    de: `{name} Systemanforderungen, VRAM & Sicherer Download`,
+    pt: `Requisitos do {name}, VRAM e Download Oficial Seguro`,
+    it: `Requisiti {name}, VRAM e Download Ufficiale Sicuro`,
   } as const;
 
   return buildPageMetadata({
     locale: lang,
     subpath: `/model/${model.slug}/`,
-    title: titleByLocale[lang],
+    title: fillUi(translateUi(lang, titleByLocale[lang]), { name: model.name }),
     description: pickText(model.description, lang),
   });
 }
@@ -184,68 +186,68 @@ export default async function ModelDetailPage({
     ...extraModelFaq,
     pickLang(lang, {
       ko: {
-          q: `${model.name} 실행에 필요한 최소 VRAM·RAM 용량은 얼마인가요?`,
-          a: `${model.recommendedQuant} 양자화 기준 최소 ${model.minMemoryGB}GB, 긴 컨텍스트 포함 권장 ${model.recommendedMemoryGB}GB의 가용 메모리가 필요합니다. 디스크 저장 공간은 약 ${model.diskSizeGB}GB(100Mbps 기준 약 ${dlMinutes}분 다운로드)를 확보하세요.`,
+          q: `{name} 실행에 필요한 최소 VRAM·RAM 용량은 얼마인가요?`,
+          a: `{recommendedQuant} 양자화 기준 최소 {minMemoryGB}GB, 긴 컨텍스트 포함 권장 {recommendedMemoryGB}GB의 가용 메모리가 필요합니다. 디스크 저장 공간은 약 {diskSizeGB}GB(100Mbps 기준 약 {dlMinutes}분 다운로드)를 확보하세요.`,
         },
       en: {
-          q: `How much VRAM or RAM do I need to run ${model.name} locally?`,
-          a: `In ${model.recommendedQuant} quantization, ${model.name} requires at least ${model.minMemoryGB} GB usable memory (${model.recommendedMemoryGB} GB recommended for longer context) and ${model.diskSizeGB} GB of free disk space.`,
+          q: `How much VRAM or RAM do I need to run {name} locally?`,
+          a: `In {recommendedQuant} quantization, {name} requires at least {minMemoryGB} GB usable memory ({recommendedMemoryGB} GB recommended for longer context) and {diskSizeGB} GB of free disk space.`,
         },
       ja: {
-          q: `${model.name}をローカルで動かすには、VRAMまたはRAMがどれくらい必要ですか？`,
-          a: `${model.name}を${model.recommendedQuant}で量子化した場合、使用可能なメモリが最低${model.minMemoryGB} GB（長いコンテキストには${model.recommendedMemoryGB} GBを推奨）、ディスクの空き容量が${model.diskSizeGB} GB必要です。`,
+          q: `{name}をローカルで動かすには、VRAMまたはRAMがどれくらい必要ですか？`,
+          a: `{name}を{recommendedQuant}で量子化した場合、使用可能なメモリが最低{minMemoryGB} GB（長いコンテキストには{recommendedMemoryGB} GBを推奨）、ディスクの空き容量が{diskSizeGB} GB必要です。`,
         },
       es: {
-          q: `¿Cuánta VRAM o RAM necesitas para ejecutar ${model.name} en local?`,
-          a: `Con cuantización ${model.recommendedQuant}, ${model.name} necesita al menos ${model.minMemoryGB} GB de memoria disponible (se recomiendan ${model.recommendedMemoryGB} GB para contextos más largos) y ${model.diskSizeGB} GB de espacio libre en disco.`,
+          q: `¿Cuánta VRAM o RAM necesitas para ejecutar {name} en local?`,
+          a: `Con cuantización {recommendedQuant}, {name} necesita al menos {minMemoryGB} GB de memoria disponible (se recomiendan {recommendedMemoryGB} GB para contextos más largos) y {diskSizeGB} GB de espacio libre en disco.`,
         },
-    }),
+    }, { name: model.name, recommendedQuant: model.recommendedQuant, minMemoryGB: model.minMemoryGB, recommendedMemoryGB: model.recommendedMemoryGB, diskSizeGB: model.diskSizeGB, dlMinutes }),
     pickLang(lang, {
       ko: {
-          q: `${model.name}을 가장 쾌적하게 돌릴 수 있는 대표 기기는 무엇인가요?`,
+          q: `{name}을 가장 쾌적하게 돌릴 수 있는 대표 기기는 무엇인가요?`,
           a: topDeviceNames
-            ? `대표 추천 기기는 ${topDeviceNames} 등입니다. 상단의 내 PC 3초 진단을 실행하면 보유 중인 GPU·맥북의 예상 속도를 즉시 계산해 드립니다.`
-            : `일반 PC에서는 쾌적하게 돌리기 어렵습니다. 가용 VRAM 또는 통합 메모리가 최소 ${model.minMemoryGB}GB 필요하므로 대용량 메모리 워크스테이션이나 멀티 GPU 서버가 필요합니다.`,
+            ? `대표 추천 기기는 {topDeviceNames} 등입니다. 상단의 내 PC 3초 진단을 실행하면 보유 중인 GPU·맥북의 예상 속도를 즉시 계산해 드립니다.`
+            : `일반 PC에서는 쾌적하게 돌리기 어렵습니다. 가용 VRAM 또는 통합 메모리가 최소 {minMemoryGB}GB 필요하므로 대용량 메모리 워크스테이션이나 멀티 GPU 서버가 필요합니다.`,
         },
       en: {
-          q: `Which GPUs and Macs run ${model.name} best?`,
+          q: `Which GPUs and Macs run {name} best?`,
           a: topDeviceNames
-            ? `Top compatible hardware includes ${topDeviceNames}. Run our instant browser hardware scan to see exact tok/s estimates on your own GPU or Mac.`
-            : `No ordinary PC runs it comfortably. It needs at least ${model.minMemoryGB} GB of usable VRAM or unified memory, which means a high-memory workstation or a multi-GPU server.`,
+            ? `Top compatible hardware includes {topDeviceNames}. Run our instant browser hardware scan to see exact tok/s estimates on your own GPU or Mac.`
+            : `No ordinary PC runs it comfortably. It needs at least {minMemoryGB} GB of usable VRAM or unified memory, which means a high-memory workstation or a multi-GPU server.`,
         },
       ja: {
-          q: `${model.name}を最も快適に使えるGPUやMacはどれですか？`,
+          q: `{name}を最も快適に使えるGPUやMacはどれですか？`,
           a: topDeviceNames
-            ? `特におすすめなのは${topDeviceNames}などです。ブラウザですぐにハードウェアをスキャンして、お使いのGPUやMacでの推定速度（tok/s）を詳しく確認できます。`
-            : `一般的なPCでは快適に動きません。使用可能なVRAMまたはユニファイドメモリが最低${model.minMemoryGB} GB必要なため、大容量メモリ搭載のワークステーションか複数のGPUを搭載したサーバーが必要です。`,
+            ? `特におすすめなのは{topDeviceNames}などです。ブラウザですぐにハードウェアをスキャンして、お使いのGPUやMacでの推定速度（tok/s）を詳しく確認できます。`
+            : `一般的なPCでは快適に動きません。使用可能なVRAMまたはユニファイドメモリが最低{minMemoryGB} GB必要なため、大容量メモリ搭載のワークステーションか複数のGPUを搭載したサーバーが必要です。`,
         },
       es: {
-          q: `¿En qué GPU y Mac funciona mejor ${model.name}?`,
+          q: `¿En qué GPU y Mac funciona mejor {name}?`,
           a: topDeviceNames
-            ? `Entre los equipos más compatibles están ${topDeviceNames}. Ejecuta el análisis instantáneo en el navegador para obtener una estimación precisa de los tok/s en tu GPU o Mac.`
-            : `Ningún PC convencional lo ejecuta con fluidez. Necesitas al menos ${model.minMemoryGB} GB de VRAM o memoria unificada disponible, por lo que hace falta una estación de trabajo con mucha memoria o un servidor con varias GPU.`,
+            ? `Entre los equipos más compatibles están {topDeviceNames}. Ejecuta el análisis instantáneo en el navegador para obtener una estimación precisa de los tok/s en tu GPU o Mac.`
+            : `Ningún PC convencional lo ejecuta con fluidez. Necesitas al menos {minMemoryGB} GB de VRAM o memoria unificada disponible, por lo que hace falta una estación de trabajo con mucha memoria o un servidor con varias GPU.`,
         },
-    }),
+    }, { name: model.name, topDeviceNames, minMemoryGB: model.minMemoryGB }),
     pickLang(lang, {
       ko: {
-          q: `${model.name}의 체감 성능은 클라우드 AI 중 어느 수준인가요?`,
+          q: `{name}의 체감 성능은 클라우드 AI 중 어느 수준인가요?`,
           a: needsServer
-            ? `${model.cloudEquivalent} 수준입니다. ${model.license} 라이선스이지만 서버급 메모리가 필요해, 일반 PC에서는 인터넷 API로 쓰는 편이 현실적입니다.`
-            : `커뮤니티 실사용 기준 ${model.cloudEquivalent} 수준에 근접하며, ${model.license} 라이선스로 ${model.installGuide.guiToolName} 공식 앱을 통해 100% 오프라인으로 안전하게 실행할 수 있습니다.`,
+            ? `{cloudEquivalent} 수준입니다. {license} 라이선스이지만 서버급 메모리가 필요해, 일반 PC에서는 인터넷 API로 쓰는 편이 현실적입니다.`
+            : `커뮤니티 실사용 기준 {cloudEquivalent} 수준에 근접하며, {license} 라이선스로 {guiToolName} 공식 앱을 통해 100% 오프라인으로 안전하게 실행할 수 있습니다.`,
         },
       en: {
-          q: `How smart is ${model.name} compared to Cloud AI, and how do I install it safely?`,
-          a: `${model.name} performs roughly at the ${model.cloudEquivalent} level under the ${model.license} license. Always download via verified official links (${model.installGuide.guiToolName} or official Hugging Face repos) to avoid scam installers.`,
+          q: `How smart is {name} compared to Cloud AI, and how do I install it safely?`,
+          a: `{name} performs roughly at the {cloudEquivalent} level under the {license} license. Always download via verified official links ({guiToolName} or official Hugging Face repos) to avoid scam installers.`,
         },
       ja: {
-          q: `${model.name}の性能はクラウドAIと比べてどうですか？安全にインストールする方法はありますか？`,
-          a: `${model.name}の性能はおおむね${model.cloudEquivalent}と同等で、ライセンスは${model.license}です。偽のインストーラーを避けるため、必ず確認済みの公式リンク（${model.installGuide.guiToolName}またはHugging Faceの公式リポジトリ）からダウンロードしてください。`,
+          q: `{name}の性能はクラウドAIと比べてどうですか？安全にインストールする方法はありますか？`,
+          a: `{name}の性能はおおむね{cloudEquivalent}と同等で、ライセンスは{license}です。偽のインストーラーを避けるため、必ず確認済みの公式リンク（{guiToolName}またはHugging Faceの公式リポジトリ）からダウンロードしてください。`,
         },
       es: {
-          q: `¿Cómo se compara ${model.name} con la IA en la nube y cómo puedes instalarlo de forma segura?`,
-          a: `${model.name} ofrece un rendimiento similar al de ${model.cloudEquivalent} y usa la licencia ${model.license}. Para evitar instaladores fraudulentos, descarga siempre desde enlaces oficiales verificados (${model.installGuide.guiToolName} o repositorios oficiales de Hugging Face).`,
+          q: `¿Cómo se compara {name} con la IA en la nube y cómo puedes instalarlo de forma segura?`,
+          a: `{name} ofrece un rendimiento similar al de {cloudEquivalent} y usa la licencia {license}. Para evitar instaladores fraudulentos, descarga siempre desde enlaces oficiales verificados ({guiToolName} o repositorios oficiales de Hugging Face).`,
         },
-    }),
+    }, { name: model.name, cloudEquivalent: model.cloudEquivalent, license: model.license, guiToolName: model.installGuide.guiToolName }),
   ];
 
   const breadcrumbJsonLd = {
@@ -491,11 +493,11 @@ export default async function ModelDetailPage({
           <HelpCircle className="h-5 w-5" aria-hidden="true" />
           <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
             {pickLang(lang, {
-              ko: `${model.name} 자주 묻는 질문 (FAQ)`,
-              en: `${model.name} Local Setup FAQ`,
-              ja: `${model.name}のローカルセットアップに関するよくある質問（FAQ）`,
-              es: `Preguntas frecuentes sobre la configuración local de ${model.name}`,
-            })}
+              ko: `{name} 자주 묻는 질문 (FAQ)`,
+              en: `{name} Local Setup FAQ`,
+              ja: `{name}のローカルセットアップに関するよくある質問（FAQ）`,
+              es: `Preguntas frecuentes sobre la configuración local de {name}`,
+            }, { name: model.name })}
           </h2>
         </div>
 

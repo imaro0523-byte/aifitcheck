@@ -28,9 +28,10 @@ import {
   type RankingsCatalog,
 } from '@/types/schema';
 import { pickText } from '@/lib/i18n';
-import { getRankingsUiCopy, type RankingViewMode } from '@/lib/rankings-i18n';
+import type { RankingsUiCopy, RankingViewMode } from '@/lib/rankings-i18n';
 
 interface RankingsExplorerProps {
+  copy: RankingsUiCopy;
   locale: Locale;
   catalog: RankingsCatalog;
 }
@@ -64,13 +65,14 @@ function formatCompactNumber(n: number): string {
 }
 
 function RankingCard({
+  copy,
   entry,
   locale,
 }: {
   entry: RankedAiEntry;
+  copy: RankingsUiCopy;
   locale: Locale;
 }) {
-  const copy = getRankingsUiCopy(locale);
   const isLocal = entry.track === 'local';
 
   return (
@@ -218,10 +220,9 @@ function RankingCard({
   );
 }
 
-export function RankingsExplorer({ locale, catalog }: RankingsExplorerProps) {
+export function RankingsExplorer({ copy, locale, catalog }: RankingsExplorerProps) {
   const [activeCategory, setActiveCategory] = useState<RankingCategory>('chat');
   const [viewMode, setViewMode] = useState<RankingViewMode>('all');
-  const copy = useMemo(() => getRankingsUiCopy(locale), [locale]);
 
   const combinedEntries = useMemo(
     () =>
@@ -459,7 +460,7 @@ export function RankingsExplorer({ locale, catalog }: RankingsExplorerProps) {
 
               <div className="space-y-4">
                 {localEntries.map((entry) => (
-                  <RankingCard key={entry.id} entry={entry} locale={locale} />
+                  <RankingCard copy={copy} key={entry.id} entry={entry} locale={locale} />
                 ))}
               </div>
             </section>
@@ -486,7 +487,7 @@ export function RankingsExplorer({ locale, catalog }: RankingsExplorerProps) {
 
               <div className="space-y-4">
                 {cloudEntries.map((entry) => (
-                  <RankingCard key={entry.id} entry={entry} locale={locale} />
+                  <RankingCard copy={copy} key={entry.id} entry={entry} locale={locale} />
                 ))}
               </div>
             </section>

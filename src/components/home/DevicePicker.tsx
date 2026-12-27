@@ -16,13 +16,12 @@ import type {
   DeviceCategory,
   DeviceSpec,
   Dictionary,
-  Locale,
   MultiGpuCount,
 } from '@/types/schema';
-import { getUiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
+import type { UiEnhancementsCopy } from '@/lib/ui-enhancements-i18n';
 
 interface DevicePickerProps {
-  locale: Locale;
+  copy: UiEnhancementsCopy['picker'];
   devices: DeviceSpec[];
   selectedSlug: string | null;
   selectedDeviceName?: string | null;
@@ -62,7 +61,7 @@ const CATEGORIES: Array<'all' | DeviceCategory> = [
 ];
 
 export function DevicePicker({
-  locale,
+  copy: uiCopy,
   devices,
   selectedSlug,
   selectedDeviceName,
@@ -84,7 +83,6 @@ export function DevicePicker({
   const [listOpen, setListOpen] = useState(false);
 
   const copy = dict.devicePicker;
-  const uiCopy = getUiEnhancementsCopy(locale).picker;
 
   const popularDevices = useMemo(() => {
     const map = new Map(devices.map((d) => [d.slug, d]));

@@ -1,3 +1,4 @@
+import { translateUi } from '@/lib/ui-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -28,7 +29,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
-  const copy = getTrendsUiCopy(lang);
+  const copy = translateUi(lang, getTrendsUiCopy(lang));
   return buildPageMetadata({
     locale: lang,
     subpath: '/trends/',
@@ -47,7 +48,7 @@ export default async function AiTrendsPage({
     notFound();
   }
 
-  const copy = getTrendsUiCopy(lang);
+  const copy = translateUi(lang, getTrendsUiCopy(lang));
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -95,7 +96,7 @@ export default async function AiTrendsPage({
       </section>
 
       {/* Interactive Playbooks + Live Trend Pulse */}
-      <TrendsExplorer locale={lang} catalog={localizeForClient(TRENDS_CATALOG, lang)} />
+      <TrendsExplorer copy={copy} locale={lang} catalog={localizeForClient(TRENDS_CATALOG, lang)} />
 
       <AdSlot slotId="trends-mid-leaderboard" variant="horizontal" />
 

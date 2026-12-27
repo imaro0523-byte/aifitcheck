@@ -26,9 +26,10 @@ import type {
 } from '@/types/schema';
 import { AI_TREND_CATEGORIES } from '@/types/schema';
 import { pickList, pickText } from '@/lib/i18n';
-import { getTrendsUiCopy } from '@/lib/trends-i18n';
+import type { TrendsUiCopy } from '@/lib/trends-i18n';
 
 interface TrendsExplorerProps {
+  copy: TrendsUiCopy;
   locale: Locale;
   catalog: TrendsCatalog;
 }
@@ -52,13 +53,14 @@ const CATEGORY_BADGE_STYLE: Record<AiTrendCategory, string> = {
 };
 
 function SearchTrendsChart({
+  copy,
   locale,
   groups,
 }: {
+  copy: TrendsUiCopy;
   locale: Locale;
   groups: SearchTrendGroup[];
 }) {
-  const copy = getTrendsUiCopy(locale);
   const [groupId, setGroupId] = useState<string>(groups[0]?.id ?? 'ai-models');
   const [selectedMonthIdx, setSelectedMonthIdx] = useState<number>(11);
   const [hiddenKeywords, setHiddenKeywords] = useState<Record<string, boolean>>({});
@@ -333,8 +335,7 @@ function SearchTrendsChart({
   );
 }
 
-export function TrendsExplorer({ locale, catalog }: TrendsExplorerProps) {
-  const copy = getTrendsUiCopy(locale);
+export function TrendsExplorer({ copy, locale, catalog }: TrendsExplorerProps) {
   const [activeCategory, setActiveCategory] = useState<'all' | AiTrendCategory>('all');
   const [query, setQuery] = useState('');
 
@@ -377,7 +378,7 @@ export function TrendsExplorer({ locale, catalog }: TrendsExplorerProps) {
     <div className="space-y-8">
       {/* 1. Google Trends-Style AI Search Interest Visual Chart */}
       {catalog.searchTrends && catalog.searchTrends.length > 0 && (
-        <SearchTrendsChart locale={locale} groups={catalog.searchTrends} />
+        <SearchTrendsChart copy={copy} locale={locale} groups={catalog.searchTrends} />
       )}
 
       {/* 2. Filter Tabs + Instant Search */}

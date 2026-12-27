@@ -1,3 +1,4 @@
+import { translateUi } from '@/lib/ui-text';
 import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -23,7 +24,7 @@ import {
   HARDWARE_ROI_CATALOG,
   LOCAL_MODELS,
 } from '@/lib/catalog';
-import { getRoiUiCopy } from '@/lib/roi-data';
+import { getRoiPresets, getRoiUiCopy } from '@/lib/roi-data';
 import { HardwareRoiCalculator } from '@/components/roi/HardwareRoiCalculator';
 import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
@@ -39,7 +40,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
-  const copy = getRoiUiCopy(lang);
+  const copy = translateUi(lang, getRoiUiCopy(lang));
   return buildPageMetadata({
     locale: lang,
     subpath: '/roi/',
@@ -58,7 +59,7 @@ export default async function HardwareRoiPage({
     notFound();
   }
 
-  const copy = getRoiUiCopy(lang);
+  const copy = translateUi(lang, getRoiUiCopy(lang));
 
   const webAppJsonLd = {
     '@context': 'https://schema.org',
@@ -318,6 +319,7 @@ export default async function HardwareRoiPage({
 
       {/* Reddit Tier Guide + Interactive Hardware vs Cloud Calculator + Auto Watchlist */}
       <HardwareRoiCalculator
+        copy={{ ...copy, ...getRoiPresets(lang, text => translateUi(lang, text)) }}
         locale={lang}
         devices={localizeForClient(DEVICES, lang)}
         models={localizeForClient(LOCAL_MODELS, lang)}

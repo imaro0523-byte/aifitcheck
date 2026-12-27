@@ -1,3 +1,4 @@
+import { translateUi } from '@/lib/ui-text';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import {
@@ -103,10 +104,10 @@ export default async function LocaleLayout({
   }
 
   const dict = getDictionary(lang);
-  const rankingsNavLabel = getRankingsUiCopy(lang).navLabel;
-  const roiNavLabel = getRoiUiCopy(lang).navLabel;
-  const trendsNavLabel = getTrendsUiCopy(lang).navLabel;
-  const newsNavLabel = getNewsUiCopy(lang).navLabel;
+  const rankingsNavLabel = translateUi(lang, getRankingsUiCopy(lang)).navLabel;
+  const roiNavLabel = translateUi(lang, getRoiUiCopy(lang)).navLabel;
+  const trendsNavLabel = translateUi(lang, getTrendsUiCopy(lang)).navLabel;
+  const newsNavLabel = translateUi(lang, getNewsUiCopy(lang)).navLabel;
   const dir = LOCALE_META[lang].dir;
 
   const siteGraphJsonLd = {

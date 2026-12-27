@@ -1,3 +1,4 @@
+import { translateUi } from '@/lib/ui-text';
 import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -165,7 +166,7 @@ export default async function GuideDetailPage({
       related: 'Verifica Hardware e Modelli Correlati',
     },
   };
-  const labels = verdictLabels[lang];
+  const labels = translateUi(lang, verdictLabels[lang]);
 
   const moreGuides = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 3);
 

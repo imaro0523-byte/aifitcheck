@@ -33,14 +33,10 @@ import {
   buildProfileFromDevice,
 } from '@/lib/calculator';
 import { pickText } from '@/lib/i18n';
-import {
-  CLOUD_SUBSCRIPTION_PRESETS,
-  getRoiUiCopy,
-  ROI_MATCHUP_PRESETS,
-  type HardwareRoiPreset,
-} from '@/lib/roi-data';
+import type { CalculatorCopy, HardwareRoiPreset } from '@/lib/roi-data';
 
 interface HardwareRoiCalculatorProps {
+  copy: CalculatorCopy;
   locale: Locale;
   devices: DeviceSpec[];
   models: LocalModelSpec[];
@@ -174,6 +170,7 @@ function formatSpeed(rec: ModelRecommendation | null): string {
 }
 
 export function HardwareRoiCalculator({
+  copy,
   locale,
   devices,
   models,
@@ -183,7 +180,7 @@ export function HardwareRoiCalculator({
   const localCurrency = defaultCurrencyForLocale(locale);
   const [currency, setCurrency] = useState<CurrencyCode>(localCurrency);
   const currCfg = CURRENCIES[currency];
-  const copy = getRoiUiCopy(locale);
+  const { subscriptions, matchups } = copy;
   const calculatorRef = useRef<HTMLDivElement>(null);
 
   const presets = hardwareCatalog.presets;
@@ -219,7 +216,7 @@ export function HardwareRoiCalculator({
   const [cloudPresetId, setCloudPresetId] = useState<string>('dual-40');
   const [monthlyCloudSpend, setMonthlyCloudSpend] = useState<number>(
     convertCloudPreset(
-      CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === 'dual-40') ?? {
+      subscriptions.find((c) => c.id === 'dual-40') ?? {
         monthlyUsd: 40,
         monthlyKrw: 58000,
       },
@@ -235,7 +232,7 @@ export function HardwareRoiCalculator({
     setPrimaryPrice(convertPresetPrice(p1, next));
     setComparePrice(convertPresetPrice(p2, next));
     setElectricityRate(CURRENCIES[next].defaultElecPerKwh);
-    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === cloudPresetId);
+    const cp = subscriptions.find((c) => c.id === cloudPresetId);
     if (cp) {
       setMonthlyCloudSpend(convertCloudPreset(cp, next));
     } else {
@@ -265,11 +262,11 @@ export function HardwareRoiCalculator({
   };
 
   const applyMatchup = (matchupId: string) => {
-    const m = ROI_MATCHUP_PRESETS.find((x) => x.id === matchupId);
+    const m = matchups.find((x) => x.id === matchupId);
     if (!m) return;
     selectPrimary(m.primarySlug);
     selectCompare(m.compareSlug);
-    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === m.cloudPresetId);
+    const cp = subscriptions.find((c) => c.id === m.cloudPresetId);
     if (cp) {
       setCloudPresetId(cp.id);
       setMonthlyCloudSpend(convertCloudPreset(cp, currency));
@@ -277,7 +274,7 @@ export function HardwareRoiCalculator({
   };
 
   const selectCloudPreset = (presetId: string) => {
-    const cp = CLOUD_SUBSCRIPTION_PRESETS.find((c) => c.id === presetId);
+    const cp = subscriptions.find((c) => c.id === presetId);
     if (!cp) return;
     setCloudPresetId(cp.id);
     setMonthlyCloudSpend(convertCloudPreset(cp, currency));
@@ -509,7 +506,7 @@ export function HardwareRoiCalculator({
             <span>{copy.quickMatchupsTitle}</span>
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
-            {ROI_MATCHUP_PRESETS.map((m) => {
+            {matchups.map((m) => {
               const active =
                 primarySlug === m.primarySlug && compareSlug === m.compareSlug;
               return (
@@ -523,7 +520,7 @@ export function HardwareRoiCalculator({
                       : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
                   }`}
                 >
-                  {pickText(m.label, locale)}
+                  {m.label}
                 </button>
               );
             })}
@@ -791,7 +788,7 @@ export function HardwareRoiCalculator({
             </div>
 
             <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
-              {CLOUD_SUBSCRIPTION_PRESETS.map((cp) => {
+              {subscriptions.map((cp) => {
                 const active = cloudPresetId === cp.id;
                 return (
                   <button
@@ -805,10 +802,10 @@ export function HardwareRoiCalculator({
                     }`}
                   >
                     <p className="text-xs font-extrabold text-slate-900 dark:text-white">
-                      {pickText(cp.label, locale)}
+                      {cp.label}
                     </p>
                     <p className="mt-1 text-[11px] leading-snug text-slate-500 dark:text-slate-400">
-                      {pickText(cp.detail, locale)}
+                      {cp.detail}
                     </p>
                   </button>
                 );

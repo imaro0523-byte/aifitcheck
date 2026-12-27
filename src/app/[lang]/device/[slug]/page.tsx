@@ -1,3 +1,5 @@
+import { translateUi } from '@/lib/ui-text';
+import { fillUi } from '@/lib/fill-ui';
 import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -52,27 +54,27 @@ export async function generateMetadata({
   const dName = device.name.length > 32 ? device.shortName : device.name;
 
   const titleByLocale = {
-    en: `${dName} Local AI Compatibility & Benchmark`,
-    ko: `${dName} 로컬 AI 호환성 · VRAM 실행 모델 진단`,
-    ja: `${dName} ローカルAI対応モデル・ベンチマーク診断`,
-    'zh-cn': `${dName} 本地 AI 兼容性与可运行模型评测`,
-    'zh-tw': `${dName} 本地 AI 相容性與可執行模型評測`,
-    vi: `Độ tương thích Local AI & Benchmark cho ${dName}`,
-    id: `Kompatibilitas Local AI & Benchmark ${dName}`,
-    th: `ความเข้ากันได้ Local AI และผลทดสอบ ${dName}`,
-    es: `Compatibilidad de IA Local para ${dName}`,
-    hi: `${dName} Local AI संगतता और बेंचमार्क`,
-    ar: `توافق الذكاء الاصطناعي المحلي لجهاز ${dName}`,
-    fr: `Compatibilité IA Locale pour ${dName}`,
-    de: `${dName} Lokale KI-Kompatibilität & Benchmark`,
-    pt: `Compatibilidade de IA Local para ${dName}`,
-    it: `Compatibilità IA Locale per ${dName}`,
+    en: `{name} Local AI Compatibility & Benchmark`,
+    ko: `{name} 로컬 AI 호환성 · VRAM 실행 모델 진단`,
+    ja: `{name} ローカルAI対応モデル・ベンチマーク診断`,
+    'zh-cn': `{name} 本地 AI 兼容性与可运行模型评测`,
+    'zh-tw': `{name} 本地 AI 相容性與可執行模型評測`,
+    vi: `Độ tương thích Local AI & Benchmark cho {name}`,
+    id: `Kompatibilitas Local AI & Benchmark {name}`,
+    th: `ความเข้ากันได้ Local AI และผลทดสอบ {name}`,
+    es: `Compatibilidad de IA Local para {name}`,
+    hi: `{name} Local AI संगतता और बेंचमार्क`,
+    ar: `توافق الذكاء الاصطناعي المحلي لجهاز {name}`,
+    fr: `Compatibilité IA Locale pour {name}`,
+    de: `{name} Lokale KI-Kompatibilität & Benchmark`,
+    pt: `Compatibilidade de IA Local para {name}`,
+    it: `Compatibilità IA Locale per {name}`,
   } as const;
 
   return buildPageMetadata({
     locale: lang,
     subpath: `/device/${device.slug}/`,
-    title: titleByLocale[lang],
+    title: fillUi(translateUi(lang, titleByLocale[lang]), { name: dName }),
     description: pickText(device.architectureTip, lang),
   });
 }

@@ -1,3 +1,4 @@
+import { translateUi } from '@/lib/ui-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -27,7 +28,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
-  const copy = getNewsUiCopy(lang);
+  const copy = translateUi(lang, getNewsUiCopy(lang));
   return buildPageMetadata({
     locale: lang,
     subpath: '/news/',
@@ -46,7 +47,7 @@ export default async function NewsArchivePage({
     notFound();
   }
 
-  const copy = getNewsUiCopy(lang);
+  const copy = translateUi(lang, getNewsUiCopy(lang));
 
   const collectionJsonLd = {
     '@context': 'https://schema.org',
@@ -94,7 +95,7 @@ export default async function NewsArchivePage({
         </p>
       </section>
 
-      <NewsExplorer locale={lang} issues={localizeForClient(NEWS_ISSUES, lang)} />
+      <NewsExplorer copy={copy} locale={lang} issues={localizeForClient(NEWS_ISSUES, lang)} />
 
       <AdSlot slotId="news-archive-leaderboard" variant="horizontal" />
 

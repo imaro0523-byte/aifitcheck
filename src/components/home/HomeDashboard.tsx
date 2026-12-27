@@ -1,6 +1,7 @@
 'use client';
 
-import { pickLang } from '@/lib/pick-lang';
+import { fillUi } from '@/lib/fill-ui';
+import type { HomeCopy } from '@/lib/home-i18n';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
@@ -47,11 +48,7 @@ import type {
 import { SITE_URL } from '@/lib/site-config';
 import { RegionalAccessBanner } from '@/components/RegionalAccessBanner';
 import { pickText } from '@/lib/i18n';
-import {
-  getUiEnhancementsCopy,
-  type ModelSortOption,
-  type ModelStatusFilter,
-} from '@/lib/ui-enhancements-i18n';
+import type { ModelSortOption, ModelStatusFilter } from '@/lib/ui-enhancements-i18n';
 import {
   buildHybridDiagnosisReport,
   buildProfileFromDevice,
@@ -70,6 +67,7 @@ import { SafeInstallModal } from './SafeInstallModal';
 export type GoalPlaybook = Pick<AiTrendPlaybook, 'title' | 'hardwareReq'>;
 
 interface HomeDashboardProps {
+  copy: HomeCopy;
   locale: Locale;
   dict: Dictionary;
   devices: DeviceSpec[];
@@ -213,6 +211,7 @@ function gradeBadgeColor(grade: AiGrade): string {
 }
 
 export function HomeDashboard({
+  copy: uiCopy,
   locale,
   dict,
   devices,
@@ -265,7 +264,6 @@ export function HomeDashboard({
     }
   }, [goalPlaybooks]);
 
-  const uiCopy = useMemo(() => getUiEnhancementsCopy(locale), [locale]);
 
   const scanId = useRef(0);
   const cancelPendingScan = useRef<() => void>(() => {});
@@ -560,12 +558,7 @@ export function HomeDashboard({
                 </span>
                 <div>
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-violet-700 dark:text-violet-300">
-                    {pickLang(locale, {
-                      ko: '선택한 AI 작업 기준 · 내 PC 적합도 판정',
-                      en: 'Target Workflow Hardware Fit Check',
-                      ja: '選択した作業にハードウェアが適しているか確認',
-                      es: 'Comprueba si tu equipo es adecuado para la tarea elegida',
-                    })}
+                    {uiCopy.workflowTitle}
                   </p>
                   <h2 className="mt-0.5 text-base font-extrabold text-slate-900 dark:text-white">
                     {pickText(activeGoalPlaybook.title, locale)}
@@ -589,33 +582,18 @@ export function HomeDashboard({
             <div className="mt-3.5 grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {pickLang(locale, {
-                    ko: '작업 권장 안전 메모리',
-                    en: 'Recommended Safe Memory',
-                    ja: '余裕を見込んだ推奨メモリ容量',
-                    es: 'Memoria recomendada con margen de seguridad',
-                  })}
+                  {uiCopy.safeMemory}
                 </p>
                 <p className="mt-0.5 text-sm font-black text-slate-900 dark:text-white">
                   {req.recommendedUsableGB} GB+{' '}
                   <span className="text-[11px] font-semibold text-slate-400">
-                    ({pickLang(locale, {
-                      ko: '최소',
-                      en: 'min',
-                      ja: '最低',
-                      es: 'mín.',
-                    })} {req.minUsableGB} GB)
+                    ({uiCopy.minimum} {req.minUsableGB} GB)
                   </span>
                 </p>
               </div>
               <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-800 dark:bg-slate-950/70">
                 <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                  {pickLang(locale, {
-                    ko: '현재 선택/측정된 내 기기',
-                    en: 'Your Scanned / Selected Device',
-                    ja: 'スキャンまたは選択したデバイス',
-                    es: 'Tu dispositivo analizado o seleccionado',
-                  })}
+                  {uiCopy.yourDevice}
                 </p>
                 <p className="mt-0.5 truncate text-sm font-black text-blue-600 dark:text-blue-400">
                   {usable} GB · {profile.matchedDevice?.shortName ?? profile.gpuName}
@@ -631,34 +609,14 @@ export function HomeDashboard({
                 }`}
               >
                 <p className="text-[11px] font-bold">
-                  {pickLang(locale, {
-                    ko: '즉시 적합도 판정',
-                    en: 'Instant Fit Verdict',
-                    ja: '適合性の即時判定',
-                    es: 'Resultado inmediato de compatibilidad',
-                  })}
+                  {uiCopy.verdict}
                 </p>
                 <p className="mt-0.5 text-xs font-extrabold">
                   {fitLevel === 'optimal'
-                    ? pickLang(locale, {
-                      ko: '권장 사양 충족 · 로컬 AI 쾌적 실행!',
-                      en: 'Meets Recommended Spec — Smooth Local Run!',
-                      ja: '推奨要件を満たしています。ローカルで快適に動きます！',
-                      es: 'Cumples los requisitos recomendados. ¡Funciona con fluidez en local!',
-                    })
+                    ? uiCopy.recommended
                     : fitLevel === 'min'
-                      ? pickLang(locale, {
-                        ko: '최소 사양 충족 · 경량 모델/클라우드 병행 권장',
-                        en: 'Meets Minimum — Use Lighter Models or Hybrid',
-                        ja: '最低要件を満たしています。軽量モデルかクラウドとの併用をおすすめします。',
-                        es: 'Cumples los requisitos mínimos. Usa modelos más ligeros o combina el uso local con la nube.',
-                      })
-                      : pickLang(locale, {
-                        ko: '로컬 단독 부족 · 무료 클라우드 조합/장비 비교 추천',
-                        en: 'Under Local Spec — Pair Free Cloud or Check Gear',
-                        ja: 'ローカル実行の要件を満たしていません。無料のクラウドを併用するか、機器を確認してください。',
-                        es: 'No cumples los requisitos locales. Combina tu equipo con la nube gratuita o revisa el hardware.',
-                      })}
+                      ? uiCopy.minimumMet
+                      : uiCopy.insufficient}
                 </p>
               </div>
             </div>
@@ -670,12 +628,7 @@ export function HomeDashboard({
                   className="inline-flex items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700"
                 >
                   <span>
-                    {pickLang(locale, {
-                      ko: `권장 장비 사양 보기 (${req.recommendedDeviceLabel})`,
-                      en: `View Recommended Gear (${req.recommendedDeviceLabel})`,
-                      ja: `推奨機器を見る（${req.recommendedDeviceLabel}）`,
-                      es: `Ver equipo recomendado (${req.recommendedDeviceLabel})`,
-                    })}
+                    {fillUi(uiCopy.viewGear, { device: String(req.recommendedDeviceLabel) })}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -684,23 +637,13 @@ export function HomeDashboard({
                 href={`/${locale}/roi/`}
                 className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-blue-500 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
               >
-                <span>{pickLang(locale, {
-                  ko: '장비 vs 구독 비교하기',
-                  en: 'Compare PC vs Cloud',
-                  ja: 'PCとクラウドを比較',
-                  es: 'Compara tu PC con la nube',
-                })}</span>
+                <span>{uiCopy.compare}</span>
               </Link>
               <Link
                 href={`/${locale}/trends/`}
                 className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-white"
               >
-                <span>{pickLang(locale, {
-                  ko: '← AI 트렌드 플레이북으로',
-                  en: '← Back to AI Trends',
-                  ja: '← AIトレンドに戻る',
-                  es: '← Volver a las tendencias de IA',
-                })}</span>
+                <span>{uiCopy.back}</span>
               </Link>
             </div>
           </section>
@@ -912,7 +855,7 @@ export function HomeDashboard({
 
       {/* Consumer Device Picker + RAM + Multi-GPU (Collapsed by default) */}
       <DevicePicker
-        locale={locale}
+        copy={uiCopy.picker}
         devices={devices}
         selectedSlug={profile.deviceSlug}
         selectedDeviceName={profile.matchedDevice?.shortName ?? profile.gpuName}
@@ -1067,10 +1010,10 @@ export function HomeDashboard({
             <span>{dict.hybridReport.cloudEquivExplainer}</span>
           </p>
           <span className="font-semibold text-slate-600 dark:text-slate-300">
-            {uiCopy.modelControls.showingCount(
-              displayedRecommendations.length,
-              activeRecommendations.length
-            )}
+            {fillUi(uiCopy.modelControls.showingCount, {
+              shown: displayedRecommendations.length,
+              total: activeRecommendations.length,
+            })}
           </span>
         </div>
 

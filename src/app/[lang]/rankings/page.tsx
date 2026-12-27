@@ -1,3 +1,5 @@
+import { fillUi } from '@/lib/fill-ui';
+import { translateUi } from '@/lib/ui-text';
 import { pickLang } from '@/lib/pick-lang';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -50,7 +52,9 @@ function formatMonthLabel(isoDate: string, locale: Locale): string {
   }
   if (locale === 'ko') return `${year}년 ${month}월`;
   if (locale === 'ja' || locale === 'zh-cn' || locale === 'zh-tw') return `${year}年${month}月`;
-  return `${mName} ${year}`;
+  return fillUi(translateUi(locale, '{month} {year}'), {
+    month: translateUi(locale, mName), year,
+  });
 }
 
 function getDynamicLeaders() {
@@ -85,7 +89,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { lang } = await params;
   if (!isValidLocale(lang)) return {};
-  const copy = getRankingsUiCopy(lang);
+  const copy = translateUi(lang, getRankingsUiCopy(lang));
   const monthLabel = formatMonthLabel(RANKINGS.lastSynced, lang);
   const { top1, top2, top3 } = getDynamicLeaders();
 
@@ -121,7 +125,7 @@ export default async function RankingsPage({
     notFound();
   }
 
-  const copy = getRankingsUiCopy(lang);
+  const copy = translateUi(lang, getRankingsUiCopy(lang));
   const monthLabel = formatMonthLabel(RANKINGS.lastSynced, lang);
   const { top1, top2, top3, openAiModel, bestLocal, secondLocal, singleGpuLocal, combinedTop } =
     getDynamicLeaders();
@@ -137,11 +141,11 @@ export default async function RankingsPage({
     ko: [
         {
           q: '지금 현존하는 전 세계 1위 AI 모델은 무엇인가요?',
-          a: `${monthLabel} 기준 통합 순위 1위는 ${top1}, 2위는 ${top2}(LMArena 텍스트·웹개발 1위), 3위는 ${top3}입니다. 벤치마크가 갱신될 때마다 매주 업데이트됩니다.`,
+          a: `{monthLabel} 기준 통합 순위 1위는 {top1}, 2위는 {top2}(LMArena 텍스트·웹개발 1위), 3위는 {top3}입니다. 벤치마크가 갱신될 때마다 매주 업데이트됩니다.`,
         },
         {
           q: 'ChatGPT(OpenAI)는 현재 AI 순위에서 몇 위인가요?',
-          a: `ChatGPT 최신 플래그십인 ${openAiModel}는 ${monthLabel} 기준 통합 2위(Artificial Analysis v5.1 61점, 1위 Claude Opus 5.6은 65점)이며 LMArena 텍스트·웹개발 부문 1위를 기록 중입니다.`,
+          a: `ChatGPT 최신 플래그십인 {openAiModel}는 {monthLabel} 기준 통합 2위(Artificial Analysis v5.1 61점, 1위 Claude Opus 5.6은 65점)이며 LMArena 텍스트·웹개발 부문 1위를 기록 중입니다.`,
         },
         {
           q: '집 PC나 맥북에서 돌릴 수 있는 최고의 로컬 LLM은 무엇인가요?',
@@ -149,17 +153,17 @@ export default async function RankingsPage({
         },
         {
           q: '로컬 오픈웨이트 AI가 ChatGPT나 Claude 수준에 근접했나요?',
-          a: `${bestLocal}·${secondLocal} 등 최상위 오픈웨이트 모델도 종합 지능 지수에서는 아직 유료 최상위 모델과 차이가 있습니다(Artificial Analysis 43점 대 65점). 다만 문서 요약·번역·간단한 코딩처럼 범위가 정해진 작업은 로컬 모델로도 충분한 경우가 많습니다. 핵심 선택 기준은 기기 비용 vs 월 구독료와 보안입니다.`,
+          a: `{bestLocal}·{secondLocal} 등 최상위 오픈웨이트 모델도 종합 지능 지수에서는 아직 유료 최상위 모델과 차이가 있습니다(Artificial Analysis 43점 대 65점). 다만 문서 요약·번역·간단한 코딩처럼 범위가 정해진 작업은 로컬 모델로도 충분한 경우가 많습니다. 핵심 선택 기준은 기기 비용 vs 월 구독료와 보안입니다.`,
         },
       ],
     en: [
         {
           q: 'What is the #1 AI model right now?',
-          a: `As of ${monthLabel}, ${top1} leads the combined ranking, with ${top2} second (#1 on LMArena Text & WebDev) and ${top3} third. Rankings sync weekly as benchmark data updates.`,
+          a: `As of {monthLabel}, {top1} leads the combined ranking, with {top2} second (#1 on LMArena Text & WebDev) and {top3} third. Rankings sync weekly as benchmark data updates.`,
         },
         {
           q: 'Where does ChatGPT rank among AI models?',
-          a: `${openAiModel}, powering ChatGPT's flagship tier, ranks #2 in our combined ranking (Artificial Analysis v5.1: 61, vs 65 for Claude Opus 5.6) and #1 on LMArena Text and WebDev as of ${monthLabel}.`,
+          a: `{openAiModel}, powering ChatGPT's flagship tier, ranks #2 in our combined ranking (Artificial Analysis v5.1: 61, vs 65 for Claude Opus 5.6) and #1 on LMArena Text and WebDev as of {monthLabel}.`,
         },
         {
           q: 'What is the best local LLM I can run at home?',
@@ -167,17 +171,17 @@ export default async function RankingsPage({
         },
         {
           q: 'Are local AI models as good as ChatGPT or Claude?',
-          a: `Flagship open-weight models (${bestLocal}, ${secondLocal}) still trail the best cloud models on overall intelligence (43 vs 65 on Artificial Analysis), but are often good enough for focused jobs such as summaries, translation and simple coding, with full privacy. Compare total hardware + electricity cost against monthly subscriptions in our PC vs Cloud calculator.`,
+          a: `Flagship open-weight models ({bestLocal}, {secondLocal}) still trail the best cloud models on overall intelligence (43 vs 65 on Artificial Analysis), but are often good enough for focused jobs such as summaries, translation and simple coding, with full privacy. Compare total hardware + electricity cost against monthly subscriptions in our PC vs Cloud calculator.`,
         },
       ],
     ja: [
         {
           q: '現在1位のAIモデルは何ですか？',
-          a: `${monthLabel}時点の総合首位は${top1}で、2位は${top2}（LMArena TextとWebDevで1位）、3位は${top3}です。ベンチマークの更新に合わせて毎週順位を更新しています。`,
+          a: `{monthLabel}時点の総合首位は{top1}で、2位は{top2}（LMArena TextとWebDevで1位）、3位は{top3}です。ベンチマークの更新に合わせて毎週順位を更新しています。`,
         },
         {
           q: 'AIモデルの中でChatGPTは何位ですか？',
-          a: `${monthLabel}時点で、ChatGPTの最上位プランを支える${openAiModel}は総合2位（Artificial Analysis v5.1で61点、Claude Opus 5.6は65点）、LMArena TextとWebDevで1位です。`,
+          a: `{monthLabel}時点で、ChatGPTの最上位プランを支える{openAiModel}は総合2位（Artificial Analysis v5.1で61点、Claude Opus 5.6は65点）、LMArena TextとWebDevで1位です。`,
         },
         {
           q: '自宅で使える最適なローカルLLMは何ですか？',
@@ -185,17 +189,17 @@ export default async function RankingsPage({
         },
         {
           q: 'ローカルAIモデルの性能はChatGPTやClaudeと同等ですか？',
-          a: `重みを公開している最上位モデル（${bestLocal}、${secondLocal}）の総合知能は、最高水準のクラウドモデルにまだ及びません（Artificial Analysisで43対65）。ただし、要約、翻訳、簡単なコーディングなど用途を絞れば十分な場合が多く、プライバシーも完全に守れます。PCとクラウドの比較計算ツールで機器代と電気代の合計を月額料金と比較してください。`,
+          a: `重みを公開している最上位モデル（{bestLocal}、{secondLocal}）の総合知能は、最高水準のクラウドモデルにまだ及びません（Artificial Analysisで43対65）。ただし、要約、翻訳、簡単なコーディングなど用途を絞れば十分な場合が多く、プライバシーも完全に守れます。PCとクラウドの比較計算ツールで機器代と電気代の合計を月額料金と比較してください。`,
         },
       ],
     es: [
         {
           q: '¿Qué modelo de IA ocupa el puesto 1 actualmente?',
-          a: `En ${monthLabel}, ${top1} lidera la clasificación general, seguido de ${top2} en el puesto 2 (n.º 1 en LMArena Text y WebDev) y ${top3} en el puesto 3. La clasificación se actualiza cada semana con los datos de las pruebas.`,
+          a: `En {monthLabel}, {top1} lidera la clasificación general, seguido de {top2} en el puesto 2 (n.º 1 en LMArena Text y WebDev) y {top3} en el puesto 3. La clasificación se actualiza cada semana con los datos de las pruebas.`,
         },
         {
           q: '¿Qué puesto ocupa ChatGPT entre los modelos de IA?',
-          a: `En ${monthLabel}, ${openAiModel}, el modelo del nivel superior de ChatGPT, ocupa el puesto 2 general (61 en Artificial Analysis v5.1 frente a 65 de Claude Opus 5.6) y el puesto 1 en LMArena Text y WebDev.`,
+          a: `En {monthLabel}, {openAiModel}, el modelo del nivel superior de ChatGPT, ocupa el puesto 2 general (61 en Artificial Analysis v5.1 frente a 65 de Claude Opus 5.6) y el puesto 1 en LMArena Text y WebDev.`,
         },
         {
           q: '¿Cuál es el mejor LLM local que puedes ejecutar en casa?',
@@ -203,10 +207,10 @@ export default async function RankingsPage({
         },
         {
           q: '¿Son los modelos de IA locales tan buenos como ChatGPT o Claude?',
-          a: `Los mejores modelos de pesos abiertos (${bestLocal}, ${secondLocal}) aún quedan por detrás de los mejores modelos en la nube en inteligencia general (43 frente a 65 en Artificial Analysis). Suelen bastar para tareas concretas como resumir, traducir y programar cosas sencillas con total privacidad. Usa la calculadora de PC vs nube para comparar el costo total del equipo y la electricidad con las suscripciones mensuales.`,
+          a: `Los mejores modelos de pesos abiertos ({bestLocal}, {secondLocal}) aún quedan por detrás de los mejores modelos en la nube en inteligencia general (43 frente a 65 en Artificial Analysis). Suelen bastar para tareas concretas como resumir, traducir y programar cosas sencillas con total privacidad. Usa la calculadora de PC vs nube para comparar el costo total del equipo y la electricidad con las suscripciones mensuales.`,
         },
       ],
-  });
+  }, { monthLabel, top1, top2, top3, openAiModel, bestLocal, secondLocal });
 
   const vramPicks = [
     {
@@ -405,11 +409,11 @@ export default async function RankingsPage({
         </h1>
         <p className="mt-3 max-w-4xl text-sm leading-relaxed text-blue-100 sm:text-base">
           {pickLang(lang, {
-            ko: `${RANKINGS.lastSynced} 기준 전 세계 AI 종합 순위는 ${top1}, ${top2}, ${top3}가 최상위 3강을 형성하고 있으며, 오픈웨이트 로컬 AI는 ${bestLocal}와 ${secondLocal}가 선두를 달리고 있습니다. LMArena · Artificial Analysis · SWE-bench Verified · Hugging Face 실측 데이터를 한 표에서 비교하고 내 PC에서 실행 가능한지 바로 확인하세요.`,
-            en: `As of ${RANKINGS.lastSynced}, the top AI models overall are ${top1}, ${top2}, and ${top3}, followed by leading open-weight models ${bestLocal} and ${secondLocal}. Compare local and cloud AI side by side using LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face data—and check what hardware each local model actually needs.`,
-            ja: `${RANKINGS.lastSynced}時点のAIモデル総合上位は${top1}、${top2}、${top3}で、重みを公開しているモデルのトップを走る${bestLocal}と${secondLocal}が続きます。LMArena、Artificial Analysis、SWE-bench Verified、Hugging FaceのデータでローカルAIとクラウドAIを比較し、各ローカルモデルに実際に必要な機器を確認できます。`,
-            es: `A fecha de ${RANKINGS.lastSynced}, ${top1}, ${top2} y ${top3} lideran la clasificación general de IA. Les siguen ${bestLocal} y ${secondLocal}, los mejores modelos de pesos abiertos. Compara la IA local y en la nube con datos de LMArena, Artificial Analysis, SWE-bench Verified y Hugging Face y comprueba qué equipo necesita cada modelo local.`,
-          })}
+            ko: `{lastSynced} 기준 전 세계 AI 종합 순위는 {top1}, {top2}, {top3}가 최상위 3강을 형성하고 있으며, 오픈웨이트 로컬 AI는 {bestLocal}와 {secondLocal}가 선두를 달리고 있습니다. LMArena · Artificial Analysis · SWE-bench Verified · Hugging Face 실측 데이터를 한 표에서 비교하고 내 PC에서 실행 가능한지 바로 확인하세요.`,
+            en: `As of {lastSynced}, the top AI models overall are {top1}, {top2}, and {top3}, followed by leading open-weight models {bestLocal} and {secondLocal}. Compare local and cloud AI side by side using LMArena, Artificial Analysis, SWE-bench Verified, and Hugging Face data—and check what hardware each local model actually needs.`,
+            ja: `{lastSynced}時点のAIモデル総合上位は{top1}、{top2}、{top3}で、重みを公開しているモデルのトップを走る{bestLocal}と{secondLocal}が続きます。LMArena、Artificial Analysis、SWE-bench Verified、Hugging FaceのデータでローカルAIとクラウドAIを比較し、各ローカルモデルに実際に必要な機器を確認できます。`,
+            es: `A fecha de {lastSynced}, {top1}, {top2} y {top3} lideran la clasificación general de IA. Les siguen {bestLocal} y {secondLocal}, los mejores modelos de pesos abiertos. Compara la IA local y en la nube con datos de LMArena, Artificial Analysis, SWE-bench Verified y Hugging Face y comprueba qué equipo necesita cada modelo local.`,
+          }, { lastSynced: RANKINGS.lastSynced, top1, top2, top3, bestLocal, secondLocal })}
         </p>
 
         {/* Answer-First 4-Card Executive Summary */}
@@ -467,7 +471,7 @@ export default async function RankingsPage({
       </section>
 
       {/* Interactive Local vs Cloud Rankings Explorer */}
-      <RankingsExplorer locale={lang} catalog={localizeForClient(RANKINGS, lang)} />
+      <RankingsExplorer copy={copy} locale={lang} catalog={localizeForClient(RANKINGS, lang)} />
 
       {/* Best Local LLM by VRAM Table (targets: best local llm, local llm ranking) */}
       <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
@@ -477,11 +481,11 @@ export default async function RankingsPage({
               <Sparkles className="h-5 w-5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
               <span>
                 {pickLang(lang, {
-                  ko: `VRAM 용량별 최고의 로컬 LLM 추천 (${monthLabel})`,
-                  en: `Best Local LLM Models Ranked by VRAM (${monthLabel})`,
-                  ja: `VRAM容量別ローカルLLMランキング（${monthLabel}）`,
-                  es: `Los mejores LLM locales según la VRAM (${monthLabel})`,
-                })}
+                  ko: `VRAM 용량별 최고의 로컬 LLM 추천 ({monthLabel})`,
+                  en: `Best Local LLM Models Ranked by VRAM ({monthLabel})`,
+                  ja: `VRAM容量別ローカルLLMランキング（{monthLabel}）`,
+                  es: `Los mejores LLM locales según la VRAM ({monthLabel})`,
+                }, { monthLabel })}
               </span>
             </h2>
             <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300">
@@ -583,11 +587,11 @@ export default async function RankingsPage({
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {pickLang(lang, {
-              ko: `ChatGPT 최상위 티어를 구동하는 ${openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 v5.1에서 61점으로 Claude Opus 5.6(65점)·Claude Fable 5.2(62점)의 뒤를 잇고, 작업당 비용은 $8.71로 Opus 5.6($11.54)보다 약 25% 낮습니다(2026년 12월 26일 확인). 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`,
-              en: `${openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—scores 61 on the Artificial Analysis Intelligence Index v5.1, behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62), at about 25% lower cost per task than Opus 5.6 ($8.71 vs $11.54, checked Dec 26, 2026), and holds #1 on LMArena Text (Max) and WebDev.`,
-              ja: `ChatGPTの主力モデル${openAiModel}（2026年12月11日公開）は、Artificial Analysis Intelligence Index v5.1で61点を獲得し、Claude Opus 5.6（65点）とClaude Fable 5.2（62点）に続きます。タスクあたりの費用はOpus 5.6より約25%低く（$8.71対$11.54、2026年12月26日確認）、LMArena Text (Max) とWebDevで1位です。`,
-              es: `${openAiModel}, el modelo insignia de ChatGPT lanzado el 11 de diciembre de 2026, obtiene 61 puntos en Artificial Analysis Intelligence Index v5.1, por detrás de Claude Opus 5.6 (65) y Claude Fable 5.2 (62). Su costo por tarea es un 25% menor aproximadamente que el de Opus 5.6 ($8.71 frente a $11.54, verificado el 26 de diciembre de 2026). Ocupa el puesto 1 en LMArena Text (Max) y WebDev.`,
-            })}
+              ko: `ChatGPT 최상위 티어를 구동하는 {openAiModel}(2026년 12월 11일 공개)는 Artificial Analysis 지능 지수 v5.1에서 61점으로 Claude Opus 5.6(65점)·Claude Fable 5.2(62점)의 뒤를 잇고, 작업당 비용은 $8.71로 Opus 5.6($11.54)보다 약 25% 낮습니다(2026년 12월 26일 확인). 특히 LMArena 블라인드 선호도 텍스트(Max)·웹개발(WebDev) 부문에서는 단독 1위를 기록 중입니다.`,
+              en: `{openAiModel} (released Dec 11, 2026)—the flagship model behind ChatGPT—scores 61 on the Artificial Analysis Intelligence Index v5.1, behind Claude Opus 5.6 (65) and Claude Fable 5.2 (62), at about 25% lower cost per task than Opus 5.6 ($8.71 vs $11.54, checked Dec 26, 2026), and holds #1 on LMArena Text (Max) and WebDev.`,
+              ja: `ChatGPTの主力モデル{openAiModel}（2026年12月11日公開）は、Artificial Analysis Intelligence Index v5.1で61点を獲得し、Claude Opus 5.6（65点）とClaude Fable 5.2（62点）に続きます。タスクあたりの費用はOpus 5.6より約25%低く（$8.71対$11.54、2026年12月26日確認）、LMArena Text (Max) とWebDevで1位です。`,
+              es: `{openAiModel}, el modelo insignia de ChatGPT lanzado el 11 de diciembre de 2026, obtiene 61 puntos en Artificial Analysis Intelligence Index v5.1, por detrás de Claude Opus 5.6 (65) y Claude Fable 5.2 (62). Su costo por tarea es un 25% menor aproximadamente que el de Opus 5.6 ($8.71 frente a $11.54, verificado el 26 de diciembre de 2026). Ocupa el puesto 1 en LMArena Text (Max) y WebDev.`,
+            }, { openAiModel })}
           </p>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
             {pickLang(lang, {

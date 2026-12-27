@@ -1,3 +1,5 @@
+import { getHomeCopy } from '@/lib/home-i18n';
+import { translateUi } from '@/lib/ui-text';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -57,9 +59,9 @@ export default async function LocaleHomePage({
   }
 
   const dict = getDictionary(lang);
-  const newsCopy = getNewsUiCopy(lang);
-  const roiCopy = getRoiUiCopy(lang);
-  const trendsCopy = getTrendsUiCopy(lang);
+  const newsCopy = translateUi(lang, getNewsUiCopy(lang));
+  const roiCopy = translateUi(lang, getRoiUiCopy(lang));
+  const trendsCopy = translateUi(lang, getTrendsUiCopy(lang));
   const popularDevices = getPopularDevices(12);
   const topModels = LOCAL_MODELS.slice(0, 12);
 
@@ -101,6 +103,7 @@ export default async function LocaleHomePage({
       />
 
       <HomeDashboard
+        copy={getHomeCopy(lang)}
         locale={lang}
         dict={dict}
         devices={localizeForClient(DEVICES, lang)}

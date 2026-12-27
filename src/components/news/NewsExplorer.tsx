@@ -18,9 +18,10 @@ import {
   type NewsStoryCategory,
 } from '@/types/schema';
 import { pickList, pickText } from '@/lib/i18n';
-import { getNewsUiCopy } from '@/lib/news-i18n';
+import type { NewsUiCopy } from '@/lib/news-i18n';
 
 interface NewsExplorerProps {
+  copy: NewsUiCopy;
   locale: Locale;
   issues: DailyNewsIssue[];
 }
@@ -40,8 +41,7 @@ function categoryBadgeStyle(cat: NewsStoryCategory): string {
   }
 }
 
-export function NewsExplorer({ locale, issues }: NewsExplorerProps) {
-  const copy = useMemo(() => getNewsUiCopy(locale), [locale]);
+export function NewsExplorer({ copy, locale, issues }: NewsExplorerProps) {
   const [selectedCategory, setSelectedCategory] = useState<'all' | NewsStoryCategory>('all');
   const [query, setQuery] = useState('');
 

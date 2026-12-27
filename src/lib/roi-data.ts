@@ -703,3 +703,17 @@ const ROI_COPY_MAP: Partial<Record<Locale, RoiUiCopy>> = {
 export function getRoiUiCopy(locale: Locale): RoiUiCopy {
   return ROI_COPY_MAP[locale] ?? EN_ROI;
 }
+
+export function getRoiPresets(locale: Locale, translate: (text: string) => string) {
+  const text = (value: LocalizedString) => translate(value[locale] ?? value.en);
+  return {
+    subscriptions: CLOUD_SUBSCRIPTION_PRESETS.map(({ label, detail, ...preset }) => ({
+      ...preset, label: text(label), detail: text(detail),
+    })),
+    matchups: ROI_MATCHUP_PRESETS.map(({ label, ...preset }) => ({
+      ...preset, label: text(label),
+    })),
+  };
+}
+
+export type CalculatorCopy = RoiUiCopy & ReturnType<typeof getRoiPresets>;

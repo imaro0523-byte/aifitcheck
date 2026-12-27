@@ -1,3 +1,5 @@
+import { getContactCopy } from '@/lib/contact-i18n';
+import { translateUi } from '@/lib/ui-text';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ExternalLink, Flag } from 'lucide-react';
@@ -61,7 +63,7 @@ export default async function ContactPage({
         </p>
       </header>
 
-      <ContactFeedbackForm locale={lang} />
+      <ContactFeedbackForm copy={translateUi(lang, getContactCopy(lang))} locale={lang} />
 
       {page.sections.map((sec, idx) => (
         <section
