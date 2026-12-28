@@ -28,25 +28,33 @@
           "Intel outlined open-source inference support for its upcoming 480GB, 350-watt PCIe GPU D270 and reported early Qwen4-35B-A3B throughput figures using vLLM and SGLang.",
           "University researchers released RSIBench and found all seven tested AI models improved scores by editing their own agent harness without retraining, with Claude Opus 5 gaining 8.33 points and Kimi K3 gaining 7.05 points.",
           "Epoch AI estimates that Nvidia's AI chips accounted for 6–9% of world EUV lithography capacity in 2026, up from about 1% in 2023, with high-bandwidth memory driving about 60% of the increase.",
-          "Google DeepMind is updating its prohibited use policy and rolling out safeguards on Gemini Carbon and Neon to prevent using the models to break widely used cryptography."
+          "Google DeepMind is updating its prohibited use policy and rolling out safeguards on Gemini Carbon and Neon to prevent using the models to break widely used cryptography.",
+          "OpenAI released 8 math papers and Lean code on GitHub claiming an internal model proved the strong form of the Birch and Swinnerton-Dyer conjecture, while outside verification remains incomplete.",
+          "China's National People's Congress Standing Committee started its first review of a draft national AI law with 6 chapters and 81 articles covering both industry promotion and risk-based safety rules."
         ],
         "ko": [
           "인텔이 최대 480GB 메모리와 350와트 전력 설계를 갖춘 차기 PCIe GPU D270의 오픈소스 추론 지원 현황과 vLLM 및 SGLang 기반 Qwen4-35B-A3B 초기 성능을 공개했습니다.",
           "공동 연구진이 공개한 평가 도구 RSIBench 실험에서 AI 모델 7종 모두 재학습 없이 자신의 에이전트 하네스를 수정해 점수를 높였으며, 클로드 오퍼스 5가 8.33점, 키미 K3가 7.05점 상승했습니다.",
           "에포크 AI는 엔비디아의 AI 칩이 2026년 전 세계 EUV 노광 용량의 6~9%를 사용해 2023년의 약 1%에서 크게 늘었으며, 증가분의 약 60%가 고대역폭 메모리에서 비롯됐다고 추정했습니다.",
-          "구글 딥마인드가 생성형 AI 금지 사용 정책을 개정하고, 널리 쓰이는 암호 체계를 깨는 데 제미나이 카본과 네온을 악용하지 못하도록 전용 안전장치를 순차 적용합니다."
+          "구글 딥마인드가 생성형 AI 금지 사용 정책을 개정하고, 널리 쓰이는 암호 체계를 깨는 데 제미나이 카본과 네온을 악용하지 못하도록 전용 안전장치를 순차 적용합니다.",
+          "오픈AI는 비공개 내부 모델로 버치-스위너턴다이어(BSD) 추측의 강한 형태를 증명했다고 주장하며 논문 8편과 린(Lean) 코드를 깃허브에 공개했고, 외부 검증은 아직 완료되지 않았습니다.",
+          "중국 전국인민대표대회 상무위원회가 산업 육성과 위험 기반 안전 규제를 담은 6장 81개 조항의 인공지능법 초안 첫 심의를 시작했습니다."
         ],
         "ja": [
           "Intelは最大480GBメモリと350ワット設計の次世代PCIe GPU D270におけるオープンソース推論対応と、vLLMおよびSGLangを用いたQwen4-35B-A3Bの初期性能を報告しました。",
           "大学共同研究チームが公開したRSIBenchで、検証したAI 7モデルすべてが再学習なしで自身のエージェントハーネスを修正してスコアを伸ばし、Claude Opus 5が8.33点、Kimi K3が7.05点上昇しました。",
           "Epoch AIは、NvidiaのAIチップが2026年に世界のEUV露光能力の6〜9%を占め、2023年の約1%から上昇し、増加分の約60%は高帯域幅メモリによるものだと推計しました。",
-          "Google DeepMindは生成AIの禁止利用ポリシーを改定し、広く使われる暗号方式の解読を防ぐ専用ガードレールをGemini CarbonとNeonに順次導入します。"
+          "Google DeepMindは生成AIの禁止利用ポリシーを改定し、広く使われる暗号方式の解読を防ぐ専用ガードレールをGemini CarbonとNeonに順次導入します。",
+          "OpenAIは非公開の内部モデルでバーチ・スウィナートン＝ダイアー（BSD）予想の強い形を証明したと主張し、論文8本とLeanコードをGitHubで公開しましたが、外部検証は完了していません。",
+          "中国の全国人民代表大会常務委員会は、産業育成とリスク別の安全規制をまとめた6章81条の人工知能法草案の初審議に入りました。"
         ],
         "es": [
           "Intel detalló el soporte de inferencia de código abierto para su próxima GPU PCIe D270 de 480GB y 350 vatios, y publicó cifras iniciales de rendimiento con Qwen4-35B-A3B usando vLLM y SGLang.",
           "Investigadores universitarios publicaron RSIBench y hallaron que los siete modelos de IA evaluados mejoraron sus puntuaciones al modificar su propio entorno de agente sin reentrenarse, con alzas de 8.33 puntos en Claude Opus 5 y 7.05 en Kimi K3.",
           "Epoch AI estima que los chips de IA de Nvidia consumieron entre el 6 y el 9% de la capacidad mundial de litografía EUV en 2026, frente a cerca del 1% en 2023, con la memoria de alto ancho de banda aportando cerca del 60% del aumento.",
-          "Google DeepMind está actualizando su política de uso prohibido e implementando salvaguardas en Gemini Carbon y Neon para impedir que los modelos se usen para romper criptografía ampliamente utilizada."
+          "Google DeepMind está actualizando su política de uso prohibido e implementando salvaguardas en Gemini Carbon y Neon para impedir que los modelos se usen para romper criptografía ampliamente utilizada.",
+          "OpenAI publicó 8 artículos matemáticos y código en Lean en GitHub afirmando que un modelo interno probó la forma fuerte de la conjetura de Birch y Swinnerton-Dyer, aunque la verificación externa sigue incompleta.",
+          "El Comité Permanente de la Asamblea Popular Nacional de China comenzó la primera deliberación de un proyecto de ley nacional de IA de 6 capítulos y 81 artículos que combina fomento industrial y regulación por riesgo."
         ]
       },
       "stories": [
@@ -170,6 +178,66 @@
           },
           "sourceName": "Google DeepMind",
           "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+        },
+        {
+          "id": "2026-12-28-pm-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenAI claims proof of strong BSD conjecture as independent verification continues",
+            "ko": "오픈AI가 BSD 추측 강한 형태 증명을 주장했고 외부 검증이 진행 중입니다",
+            "ja": "OpenAIがBSD予想の強い形の証明を主張、外部検証が進行中",
+            "es": "OpenAI afirma haber probado la forma fuerte de la conjetura BSD mientras sigue la verificación"
+          },
+          "summary": {
+            "en": "Following its December 19 claim on the rank part of the BSD conjecture, OpenAI stated on December 27 that an unreleased internal model also solved the leading coefficient formula and extended the proof to abelian varieties, noting the papers are closer to raw research data than finished academic papers. MIT mathematician Andrew Sutherland reported that all 48 checks passed on the December 19 proof and 70 of 88 checks passed on the new proof, while the Shoal math community reported formal verification results for 3 core theorems on December 28. Human mathematicians must still verify whether the Lean statements accurately match the mathematical definitions of the BSD conjecture, and the Clay Mathematics Institute reclassified the problem as active while noting that Millennium Prize review requires at least 2 years after publication in a recognized venue.",
+            "ko": "지난 19일 BSD 추측의 랭크 부분 증명을 발표한 데 이어, 오픈AI는 27일 비공개 내부 모델로 선도계수 공식까지 해결하고 증명을 아벨 다양체로 확장했다고 주장하며 공개 자료가 완성된 학술 논문보다 가공되지 않은 연구 데이터에 가깝다고 설명했습니다. MIT의 앤드루 서덜랜드 교수는 19일 증명이 48개 검사를 모두 통과했고 새 증명은 88개 검사 중 70개가 통과했다고 밝혔으며, 수학 연구 커뮤니티 쇼얼은 28일 핵심 정리 3개의 형식 검증 결과를 공개했습니다. 린 코드의 명제가 실제 BSD 추측 정의를 정확히 반영했는지는 수학자들이 별도로 확인해야 하며, 클레이 수학연구소는 이 문제를 검증 진행 중으로 재분류하고 상금 심사에는 학술 매체 게재 후 최소 2년이 필요하다고 밝혔습니다.",
+            "ja": "12月19日にBSD予想のランク部分の証明を発表したのに続き、OpenAIは12月27日、非公開の内部モデルで先頭係数の公式も解決し証明をアーベル多様体へ拡張したと主張し、公開論文は完成した学術論文より未加工の研究データに近いと説明しました。MITのアンドリュー・サザーランド教授は19日の証明が48件の検査すべてを通過し、新たな証明は88件中70件が通過したと報告し、数学コミュニティのShoalも28日に主要定理3件の形式検証結果を公開しました。Leanコードの定義が実際のBSD予想を正確に反映しているかは人間の数学者が確認する必要があり、クレイ数学研究所は同問題を検証中に再分類したうえで、賞金審査には認められた学術媒体への掲載後少なくとも2年が必要と示しています。",
+            "es": "Tras su anuncio del 19 de diciembre sobre la parte del rango de la conjetura BSD, OpenAI afirmó el 27 de diciembre que un modelo interno no público también resolvió la fórmula del coeficiente principal y amplió la prueba a variedades abelianas, señalando que los documentos se acercan más a datos de investigación sin procesar que a artículos académicos terminados. El matemático del MIT Andrew Sutherland informó que la prueba del 19 de diciembre superó las 48 comprobaciones y que 70 de 88 comprobaciones pasaron en la nueva prueba, mientras que la comunidad matemática Shoal publicó el 28 de diciembre resultados de verificación formal de 3 teoremas centrales. Los matemáticos humanos aún deben confirmar si el código Lean refleja fielmente las definiciones reales de la conjetura, y el Instituto Clay de Matemáticas reclasificó el problema como activo recordando que el premio exige al menos 2 años tras su publicación en un medio reconocido."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Because OpenAI used an unreleased internal model, this capability is unavailable on local PCs, Macs, phones, or public cloud APIs. Readers choosing cloud AI services for formal math or verification work should rely on shipping features with completed verification rather than pending research claims.",
+            "ko": "이번 연구에는 일반에 공개되지 않은 오픈AI 내부 모델이 사용되었기 때문에 개인 PC나 맥, 스마트폰은 물론 공개 클라우드 서비스에서도 바로 이용할 수 없습니다. 형식 수학이나 검증용 클라우드 AI 서비스를 선택할 때는 미완료 연구 주장이 아니라 검증이 끝난 정식 제공 기능을 기준으로 판단해야 합니다.",
+            "ja": "この研究には一般非公開のOpenAI内部モデルが使われているため、ローカルのPC、Mac、スマートフォンだけでなく公開クラウドサービスでも現時点では利用できません。形式数学や検証用途でクラウドAIを選ぶ際は、検証途中の研究発表ではなく提供済みの機能と検証結果を基準に判断する必要があります。",
+            "es": "Como OpenAI utilizó un modelo interno no público, esta capacidad no está disponible en PC, Mac, teléfonos ni API públicas en la nube. Quienes elijan un servicio de IA en la nube para matemáticas formales o verificación deben basarse en funciones ya lanzadas y verificadas en lugar de anuncios pendientes de revisión."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218912"
+        },
+        {
+          "id": "2026-12-28-pm-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "China begins legislative review of comprehensive 81-article AI law",
+            "ko": "중국 전인대 상무위원회가 81개 조항 규모의 AI 종합법 심의에 착수했습니다",
+            "ja": "中国、81条からなる包括的なAI法案の審議を開始",
+            "es": "China inicia la revisión legislativa de una ley integral de IA de 81 artículos"
+          },
+          "summary": {
+            "en": "According to Xinhua News Agency on December 28, the draft Artificial Intelligence Law expands beyond earlier service-specific rules to cover AI from research and development through real-world deployment, more than 3 years after entering the legislative plan in June 2023. The bill classifies AI by risk level and type, adds special provisions for core AI, and defines legal liability for safety failures or serious harm, though Xinhua released only an outline without risk criteria, penalty levels, or a definition of core AI. The legislative push accompanies China's AI+ action plan, which targets over 70% adoption of next-generation smart terminals and AI agents by next year and over 90% by 2030.",
+            "ko": "28일 신화통신에 따르면, 2023년 6월 입법 계획에 포함된 지 3년여 만에 심의에 들어간 이번 초안은 기존 개별 서비스 규제를 넘어 연구개발부터 실제 활용까지 AI 산업 전반을 포괄합니다. 법안은 위험 수준과 유형에 따라 AI를 차등 관리하고 핵심 AI에 대한 특별 규정과 안전 의무 위반 시 법적 책임을 담았지만, 신화통신이 개요만 공개해 핵심 AI 정의와 위험 등급 기준, 처벌 수위는 아직 확인되지 않았습니다. 이번 입법은 차세대 지능형 단말기와 AI 에이전트 보급률을 내년까지 70% 이상, 2030년까지 90% 이상으로 높이려는 중국의 AI+ 행동 계획과 맞물려 추진되고 있습니다.",
+            "ja": "12月28日の新華社通信によると、2023年6月に立法計画へ盛り込まれてから3年余りを経て審議が始まった同草案は、従来の個別サービス規制を超え、研究開発から実運用までAI産業全体を対象とします。リスク水準や種類に応じた管理、中核AIに関する特別規定、安全義務違反や重大被害への法的責任を含みますが、概要のみの公開で中核AIの定義やリスク区分基準、罰則水準は明らかになっていません。この立法は、次世代スマート端末やAIエージェントの普及率を来年までに70%以上、2030年までに90%以上とするAI+行動計画と並行して進められています。",
+            "es": "Según informó la agencia Xinhua el 28 de diciembre, el borrador llega más de 3 años después de entrar en el plan legislativo en junio de 2023 y amplía las normas previas por servicio para abarcar la IA desde la investigación y el desarrollo hasta su uso real. El texto clasifica la IA según el nivel y tipo de riesgo, añade disposiciones especiales para la IA central y establece responsabilidades legales por incumplimientos de seguridad o daños graves, aunque Xinhua solo difundió un resumen sin definir la IA central, los criterios de riesgo ni las sanciones. La iniciativa acompaña al plan de acción AI+, que busca superar el 70% de adopción de terminales inteligentes y agentes de IA para el próximo año y el 90% en 2030."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Businesses and developers using Chinese cloud AI services or AI-enabled smart devices should monitor upcoming definitions of core AI and final risk tiers for compliance impact. Buyers comparing cross-border cloud AI platforms will need to account for how national safety and liability rules shape service terms.",
+            "ko": "중국 기반 클라우드 AI 서비스나 지능형 단말기, AI 에이전트를 도입하려는 기업과 개발자는 향후 핵심 AI 정의와 세부 규제 기준에 따른 준수 요건 변화를 주시해야 합니다. 해외 클라우드 AI 플랫폼을 비교 선택할 때도 국가별 안전 규제와 법적 책임 기준이 서비스 운영에 미치는 영향을 고려할 필요가 있습니다.",
+            "ja": "中国系のクラウドAIサービスやAI対応端末、エージェントの利用を検討する企業や開発者は、今後公表される中核AIの定義や詳細な規制基準に注意が必要です。国境を越えてクラウドAIサービスを選ぶ際も、各国の安全義務や規制要件が提供形態に与える影響を確認しておくべきです。",
+            "es": "Las empresas y desarrolladores que utilicen servicios chinos de IA en la nube o dispositivos inteligentes con agentes deberán seguir de cerca las futuras definiciones de IA central y los requisitos de cumplimiento. Al elegir plataformas en la nube, conviene tener en cuenta cómo estas normas nacionales pueden influir en la disponibilidad y las obligaciones de seguridad."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218940"
         }
       ],
       "communityPulse": {
