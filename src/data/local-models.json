@@ -315,7 +315,7 @@
         "pt": "Baixe o Meta Muse Glimmer 1.5 somente de huggingface.co/meta-models, ollama.com ou lmstudio.ai. Nunca execute instaladores de shell de procedência desconhecida encontrados em anúncios nos buscadores.",
         "it": "Scarica Meta Muse Glimmer 1.5 solo da huggingface.co/meta-models, ollama.com o lmstudio.ai. Non eseguire mai script di installazione da shell di provenienza sconosciuta trovati negli annunci dei motori di ricerca."
       },
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run muse-glimmer-1.5",
@@ -397,7 +397,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-22"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "deepseek-v4-1-flash-1214",
@@ -705,7 +705,7 @@
         "pt": "Cuidado com anúncios falsos de 'DeepSeek V4 Desktop EXE' nos buscadores. Use somente deepseek.com ou huggingface.co/deepseek-ai.",
         "it": "Attenzione ai falsi annunci 'DeepSeek V4 Desktop EXE' sui motori di ricerca. Usa solo deepseek.com o huggingface.co/deepseek-ai."
       },
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Hugging Face Hub",
       "cliToolUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
       "cliCommand": "hf download deepseek-ai/DeepSeek-V4.1-Flash-1214",
@@ -787,7 +787,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-22"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-4-35b-a3b",
@@ -1100,7 +1100,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen4:35b-a3b",
@@ -1197,7 +1197,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-26"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-3-8-27b",
@@ -1510,7 +1510,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3.8:27b",
@@ -1592,7 +1592,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "gemma-4-26b-a4b",
@@ -1905,7 +1905,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:26b",
@@ -1987,7 +1987,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "gemma-4-12b",
@@ -2299,7 +2299,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:12b",
@@ -2381,7 +2381,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-3-5-9b",
@@ -2694,7 +2694,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3.5:9b",
@@ -2776,7 +2776,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "exaone-4-5-33b",
@@ -3087,7 +3087,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run hf.co/LGAI-EXAONE/EXAONE-4.5-33B-GGUF:Q4_K_M",
@@ -3169,7 +3169,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "meta-muse-glimmer-30b",
@@ -3481,7 +3481,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run muse-glimmer:30b",
@@ -3563,7 +3563,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "llama-3-2-3b",
@@ -3934,9 +3934,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "llama-3-1-8b",
@@ -4328,9 +4328,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-2-5-7b",
@@ -4722,9 +4722,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "exaone-3-5-7-8b",
@@ -5114,9 +5114,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "deepseek-r1-distill-qwen-14b",
@@ -5508,9 +5508,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "gemma-2-9b",
@@ -5896,9 +5896,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "phi-4-14b",
@@ -6284,9 +6284,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "mistral-nemo-12b",
@@ -6674,9 +6674,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-2-5-32b",
@@ -7063,9 +7063,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "llama-3-3-70b",
@@ -7452,9 +7452,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-3-coder-30b-a3b",
@@ -7767,7 +7767,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3-coder:30b",
@@ -7849,7 +7849,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "glm-5-3-flash",
@@ -8156,7 +8156,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Hugging Face Hub",
       "cliToolUrl": "https://huggingface.co/unsloth/GLM-5.3-Flash-GGUF",
       "cliCommand": "hf download unsloth/GLM-5.3-Flash-GGUF --include \"UD-Q4_K_XL/*\"",
@@ -8238,7 +8238,7 @@
         ]
       }
     },
-    "lastVerified": "2026-12-26",
+    "lastVerified": "2026-12-28",
     "openRouterId": "z-ai/glm-5.3-flash"
   },
   {
@@ -8611,9 +8611,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-2-5-coder-14b",
@@ -8985,9 +8985,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-2-5-coder-32b",
@@ -9360,9 +9360,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "deepseek-coder-v2-lite",
@@ -9733,9 +9733,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "codestral-22b",
@@ -10106,9 +10106,9 @@
         "pt": "Anúncios falsos no Google Ads que se passam por \"LM Studio Pro\" ou \"Ollama Windows Setup\" costumam distribuir instaladores com malware que rouba informações. Sempre confira se o domínio é exatamente lmstudio.ai ou ollama.com.",
         "it": "I falsi annunci su Google Ads che si spacciano per \"LM Studio Pro\" o \"Ollama Windows Setup\" spesso includono malware che rubano dati. Verifica sempre che il dominio sia esattamente lmstudio.ai oppure ollama.com."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "flux-2-klein-9b",
@@ -10413,9 +10413,9 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo ComfyUI ou pelo Ollama. Confira se o domínio HTTPS corresponde exatamente ao indicado acima.",
         "it": "Evita gli annunci nei risultati di ricerca che si spacciano per ComfyUI o Ollama usando domini simili a quelli ufficiali. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "z-image-turbo",
@@ -10720,9 +10720,9 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo ComfyUI ou pelo Ollama. Confira se o domínio HTTPS corresponde exatamente ao indicado acima.",
         "it": "Evita gli annunci nei risultati di ricerca che si spacciano per ComfyUI o Ollama usando domini simili a quelli ufficiali. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "flux-1-schnell",
@@ -11027,9 +11027,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "flux-1-dev",
@@ -11334,9 +11334,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "sdxl-1-0",
@@ -11626,9 +11626,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "sd-3-5-medium",
@@ -11918,9 +11918,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "sd-1-5-turbo",
@@ -12210,9 +12210,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "wan-2-2-ti2v-5b",
@@ -12517,9 +12517,9 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo ComfyUI ou pelo Ollama. Confira se o domínio HTTPS corresponde exatamente ao indicado acima.",
         "it": "Evita gli annunci nei risultati di ricerca che si spacciano per ComfyUI o Ollama usando domini simili a quelli ufficiali. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "ltx-2-5-video",
@@ -12824,9 +12824,9 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo ComfyUI ou pelo Ollama. Confira se o domínio HTTPS corresponde exatamente ao indicado acima.",
         "it": "Evita gli annunci nei risultati di ricerca che si spacciano per ComfyUI o Ollama usando domini simili a quelli ufficiali. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "whisper-large-v3-turbo",
@@ -13203,9 +13203,9 @@
         "pt": "Não pague a sites suspeitos que anunciam o \"Whisper AI Pro Downloader\" — o OpenAI Whisper e o Vibe são 100% gratuitos e de código aberto no GitHub.",
         "it": "Non pagare sui siti sospetti che pubblicizzano \"Whisper AI Pro Downloader\" — OpenAI Whisper e Vibe sono 100% gratuiti e open source su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "kokoro-82m-tts",
@@ -13497,9 +13497,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "wan-2-1-t2v-1-3b",
@@ -13789,9 +13789,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "ltx-video-2b",
@@ -14081,9 +14081,9 @@
         "pt": "Evite links pagos de \"AI Image Generator Cracked EXE\" no YouTube ou sites de instaladores falsos — o ComfyUI e o Forge são 100% grátis e de código aberto no GitHub.",
         "it": "Evita i link a pagamento su YouTube con la dicitura \"AI Image Generator Cracked EXE\" e i falsi portali di download degli installer — ComfyUI e Forge sono open source e gratuiti al 100% su GitHub."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "gemma-4-e2b-mobile",
@@ -14395,7 +14395,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo PocketPal AI ou pelo Ollama. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini ingannevoli degli annunci di ricerca che si spacciano per PocketPal AI o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run gemma4:e2b",
@@ -14479,7 +14479,7 @@
       "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
       "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "qwen-3-5-4b-mobile",
@@ -14791,7 +14791,7 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo PocketPal AI ou pelo Ollama. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini ingannevoli degli annunci di ricerca che si spacciano per PocketPal AI o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-21",
+      "lastVerified": "2026-12-28",
       "cliToolName": "Ollama",
       "cliToolUrl": "https://ollama.com",
       "cliCommand": "ollama run qwen3.5:4b",
@@ -14875,7 +14875,7 @@
       "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
       "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "pocketpal-qwen-2-5-1-5b",
@@ -15174,9 +15174,9 @@
         "pt": "As lojas de apps estão cheias de apps fraudulentos chamados \"Offline Chat AI Pro\" que cobram $9.99/semana por uma interface para outros serviços. Confira o nome exato do desenvolvedor na página oficial da loja abaixo.",
         "it": "Gli store sono pieni di app truffa chiamate \"Offline Chat AI Pro\" che fanno pagare 9.99 $/settimana per una semplice interfaccia. Controlla il nome esatto dello sviluppatore nella scheda ufficiale dello store qui sotto."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "pocketpal-llama-3-2-3b",
@@ -15474,9 +15474,9 @@
         "pt": "As lojas de apps estão cheias de apps fraudulentos chamados \"Offline Chat AI Pro\" que cobram $9.99/semana por uma interface para outros serviços. Confira o nome exato do desenvolvedor na página oficial da loja abaixo.",
         "it": "Gli store sono pieni di app truffa chiamate \"Offline Chat AI Pro\" che fanno pagare 9.99 $/settimana per una semplice interfaccia. Controlla il nome esatto dello sviluppatore nella scheda ufficiale dello store qui sotto."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "private-llm-gemma-2-2b",
@@ -15769,9 +15769,9 @@
         "pt": "As lojas de apps estão cheias de apps fraudulentos chamados \"Offline Chat AI Pro\" que cobram $9.99/semana por uma interface para outros serviços. Confira o nome exato do desenvolvedor na página oficial da loja abaixo.",
         "it": "Gli store sono pieni di app truffa chiamate \"Offline Chat AI Pro\" che fanno pagare 9.99 $/settimana per una semplice interfaccia. Controlla il nome esatto dello sviluppatore nella scheda ufficiale dello store qui sotto."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "mlc-chat-phi-3-5-mini",
@@ -16064,9 +16064,9 @@
         "pt": "As lojas de apps estão cheias de apps fraudulentos chamados \"Offline Chat AI Pro\" que cobram $9.99/semana por uma interface para outros serviços. Confira o nome exato do desenvolvedor na página oficial da loja abaixo.",
         "it": "Gli store sono pieni di app truffa chiamate \"Offline Chat AI Pro\" che fanno pagare 9.99 $/settimana per una semplice interfaccia. Controlla il nome esatto dello sviluppatore nella scheda ufficiale dello store qui sotto."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   },
   {
     "slug": "draw-things-sdxl-turbo",
@@ -16357,8 +16357,8 @@
         "pt": "As lojas de apps estão cheias de apps fraudulentos chamados \"Offline Chat AI Pro\" que cobram $9.99/semana por uma interface para outros serviços. Confira o nome exato do desenvolvedor na página oficial da loja abaixo.",
         "it": "Gli store sono pieni di app truffa chiamate \"Offline Chat AI Pro\" che fanno pagare 9.99 $/settimana per una semplice interfaccia. Controlla il nome esatto dello sviluppatore nella scheda ufficiale dello store qui sotto."
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
-    "lastVerified": "2026-12-21"
+    "lastVerified": "2026-12-28"
   }
 ]

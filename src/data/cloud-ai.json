@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-22",
+  "lastSynced": "2026-12-28",
   "services": [
     {
       "id": "chatgpt",
@@ -223,7 +223,7 @@
         },
         "privacyUrl": "https://privacy.openai.com/"
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "claude",
@@ -447,7 +447,7 @@
         },
         "privacyUrl": "https://privacy.anthropic.com/"
       },
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "gemini",
@@ -895,7 +895,7 @@
         },
         "privacyUrl": "https://www.perplexity.ai/hub/legal/privacy-policy"
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "notebooklm",
@@ -1117,7 +1117,7 @@
         },
         "privacyUrl": "https://support.google.com/notebooklm/answer/16164461"
       },
-      "lastVerified": "2026-12-26"
+      "lastVerified": "2026-12-28"
     },
     {
       "id": "deepseek-web",
@@ -1341,7 +1341,7 @@
         },
         "privacyUrl": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html"
       },
-      "lastVerified": "2026-12-21"
+      "lastVerified": "2026-12-28"
     }
   ],
   "comparisonMatrix": [
