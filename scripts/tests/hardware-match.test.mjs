@@ -12,7 +12,7 @@ const ts = require('typescript');
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'hw-match-'));
 after(() => fs.rmSync(out, { recursive: true, force: true }));
-for (const file of ['types/schema', 'lib/known-gpus', 'lib/hardware-detector', 'lib/deep-scan-parser', 'lib/calculator', 'lib/compare']) {
+for (const file of ['types/schema', 'lib/known-gpus', 'lib/hardware-detector', 'lib/deep-scan-parser', 'lib/calculator', 'lib/compare', 'lib/device-guides', 'lib/device-sources']) {
   const source = fs.readFileSync(path.join(repo, `src/${file}.ts`), 'utf8');
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: 'commonjs', target: 'es2022' } });
   fs.writeFileSync(path.join(out, `${path.basename(file)}.js`), outputText.replace(/require\("@\/(lib|types)\//g, 'require("./'));
@@ -22,8 +22,54 @@ const { detectHardwareProfile, findKnownGpu, isLikelyIntegratedRenderer, matchDe
 const { applyDeepScanToProfile, parseDeepScanText } = require(path.join(out, 'deep-scan-parser.js'));
 const devices = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/devices.json'), 'utf8'));
 const models = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/local-models.json'), 'utf8'));
-const { defaults, familyOf, modelsFor } = require(path.join(out,'compare.js'));
+const { defaults, familyOf, modelsFor, availableIn } = require(path.join(out,'compare.js'));
+const { clips, comparisonPath, highlights } = require(path.join(out,'device-guides.js'));
+const { deviceSources } = require(path.join(out,'device-sources.js'));
 const { estimateInference, buildProfileFromDevice } = require(path.join(out,'calculator.js'));
+
+test('Android includes Galaxy and other Android brands and excludes Apple devices and apps', () => {
+  const phones = devices.filter(d => availableIn('android',d));
+  for (const key of ['oneplus','xiaomi','vivo','oppo','honor','poco','redmi','realme','galaxy','pixel']) {
+    assert.ok(phones.some(d => d.slug.startsWith(key+'-')),key);
+  }
+  assert.ok(phones.every(d => d.category === 'smartphone' && !d.slug.startsWith('iphone-')));
+  assert.ok(modelsFor('android',models).every(m => m.installGuide.androidStoreUrl));
+  for(const [slug,url] of Object.entries(deviceSources)) {
+    assert.ok(devices.some(d=>d.slug===slug));
+    assert.equal(new URL(url).protocol,'https:');
+  }
+});
+
+test('guide links, video comparisons, and captions resolve for each device', () => {
+  const get = slug => devices.find(d=>d.slug===slug);
+  for (const [family,slugs] of Object.entries(highlights)) {
+    for (const slug of slugs) assert.ok(availableIn(family,get(slug)),slug);
+  }
+  for (const clip of clips) {
+    for (const slug of [clip.device,clip.other]) assert.ok(availableIn(clip.family,get(slug)));
+    const options = modelsFor(clip.family,models);
+    for (const id of clip.models) assert.ok(options.some(m=>m.slug===id));
+    for (const lang of ['ko','en']) {
+      const target = comparisonPath(lang,clip);
+      assert.ok(target.startsWith(`/${lang}/${clip.family}/?device=${clip.device}&compare=${clip.other}`));
+      for (const ext of ['mp4','vtt','webp']) {
+        const file=path.join(repo,'public','device-clips',`${clip.key}-${lang}.${ext}`);
+        assert.ok(fs.statSync(file).size>100);
+        if(ext==='vtt') assert.match(fs.readFileSync(file,'utf8'),/^WEBVTT/);
+      }
+    }
+  }
+});
+
+test('short and 32K Gemma estimates distinguish physical 12 and 16 GB Android variants', () => {
+  const model = models.find(m => m.slug === 'gemma-4-e4b');
+  const long = {...model,minMemoryGB:model.minMemoryGB+model.longContextExtraGB};
+  for (const size of [12,16]) {
+    const phone = buildProfileFromDevice(devices.find(d=>d.slug===`oneplus-15-${size}gb`));
+    assert.notEqual(estimateInference(model,phone).status,'too-heavy');
+    assert.equal(estimateInference(long,phone).status==='too-heavy',size===12);
+  }
+});
 
 test('comparison defaults resolve to real devices and filter OS-specific apps', () => {
   for (const [family, pair] of Object.entries(defaults)) {

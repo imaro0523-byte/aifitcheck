@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.567
+Does a 32 gig 5090 have enough memory for Qwen four?
+
+2
+00:00:04.567 --> 00:00:08.767
+Check both files. This version comes with a separate lookup table.
+
+3
+00:00:08.767 --> 00:00:15.167
+With both loaded, we estimate 36.5 gigs, above our 31 gig video memory budget.
+
+4
+00:00:15.167 --> 00:00:20.700
+A compatible runtime can move part of that load to system RAM, at a speed cost.
+
+5
+00:00:20.700 --> 00:00:26.633
+Want a model that fits? Compare Gemma 4 31B on AISpecLab.

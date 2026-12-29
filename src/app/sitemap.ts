@@ -73,7 +73,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: getAlts('/'),
     });
 
-    for (const family of families) entries.push({
+    for (const family of [...families, 'shorts']) entries.push({
       url: `${SITE_URL}/${locale}/${family}/`,
       lastModified: new Date(Math.max(siteLatestDate.getTime(), Date.parse('2026-12-29'))),
       changeFrequency: 'weekly',

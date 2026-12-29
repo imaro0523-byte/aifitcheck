@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.133
+Can a 16 gig Mac mini handle a 14 billion parameter coding model?
+
+2
+00:00:05.133 --> 00:00:09.967
+We leave space for macOS and budget 11.2 gigabytes for AI.
+
+3
+00:00:09.967 --> 00:00:16.133
+A short question with Qwen2.5 Coder 14B takes about 9.8 gigabytes.
+
+4
+00:00:16.133 --> 00:00:22.733
+But at 32 K context, we estimate 13.3. A full codebase can push you over budget.
+
+5
+00:00:22.733 --> 00:00:28.533
+Try one function at a time, or switch to seven B. Compare both on AISpecLab.

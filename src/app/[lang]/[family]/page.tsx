@@ -1,13 +1,15 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { HardwareCompare } from '@/components/HardwareCompare';
+import { GuideLinks } from '@/components/DeviceGuide';
+import { guideCopy } from '@/lib/device-guides';
 import { buildProfileFromDevice } from '@/lib/calculator';
 import { DEVICES, LOCAL_MODELS } from '@/lib/catalog';
 import { getDictionary } from '@/lib/i18n';
 import { localizeForClient } from '@/lib/localize';
 import { macCopy } from '@/lib/mac-copy';
 import { buildPageMetadata, isValidLocale, SUPPORTED_LOCALES } from '@/lib/site-config';
-import { compareCopy, families, familyOf, modelsFor, phoneFamily, type Family } from '@/lib/compare';
+import { availableIn, compareCopy, families, modelsFor, phoneFamily, type Family } from '@/lib/compare';
 import type { Locale } from '@/types/schema';
 
 type Props = { params: Promise<{ lang: string; family: string }> };
@@ -16,8 +18,7 @@ export function generateStaticParams() {
   return SUPPORTED_LOCALES.flatMap(lang => families.map(family => ({lang, family})));
 }
 
-const devicesFor = (family: Family) => DEVICES.filter(d =>
-  familyOf(d) === family || (family === 'laptop' && d.category === 'laptop-gpu'));
+const devicesFor = (family: Family) => DEVICES.filter(d => availableIn(family, d));
 
 function heading(lang: Locale, family: Family) {
   const c = compareCopy(lang);
@@ -25,9 +26,10 @@ function heading(lang: Locale, family: Family) {
   const description = {
     mac: 'Mac mini · Mac Studio · MacBook Air / Pro / Neo',
     rtx: 'GeForce RTX 30 / 40 / 50 · VRAM − 1 GB',
-    laptop: 'Intel · AMD Radeon · GeForce RTX',
+    laptop: 'Intel · AMD Radeon · GeForce RTX · Lenovo · HUAWEI',
     iphone: 'iOS · PocketPal AI · Private LLM · MLC Chat',
     galaxy: 'Android · PocketPal AI · MLC Chat',
+    android: 'Xiaomi · OnePlus · OPPO · vivo · HONOR · realme · POCO · REDMI · Pixel · Galaxy',
   }[family];
   const rule = phoneFamily(family) ? 'RAM × 60%' : family === 'rtx' ? d.modelCard.statusPartialOffload :
     family === 'laptop' ? 'iGPU ≈ RAM × 50% · dGPU = VRAM − 1 GB' : '';
@@ -44,7 +46,7 @@ export async function generateMetadata({ params }: Props) {
   if (!isValidLocale(lang) || !family) return {};
   const {title, description, intro} = heading(lang, family);
   return buildPageMetadata({ locale: lang, subpath: `/${family}/`,
-    title: `${title} · ${description}`, description: `${description} · ${intro}` });
+    title: `${title} · ${family === 'android' ? 'Xiaomi, OnePlus, OPPO, vivo' : description}`, description: `${description} · ${intro}` });
 }
 
 // Compare only published results from the same index release.
@@ -97,12 +99,14 @@ export default async function ComparePage({ params }: Props) {
       <header className="space-y-3">
         <div className="text-xs font-bold tracking-wider text-blue-700 dark:text-blue-300" dir="ltr">{description}</div>
         <h1 className="text-balance text-3xl font-extrabold tracking-tight sm:text-4xl">{title}</h1>
-        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{intro}</p>
+        <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-300">{intro} {phoneFamily(family) && guideCopy(lang).region}</p>
+        <Link className="me-4 inline-block text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300" href="#device-guides">{guideCopy(lang).heading} ↓</Link>
         <a href="#quality" className="inline-block text-sm font-semibold text-blue-700 hover:underline dark:text-blue-300">
           Claude · Codex · Gemini vs Muse · Qwen4 ↓
         </a>
       </header>
       <HardwareCompare key={family} {...props} />
+      <div id="device-guides" className="scroll-mt-32"><GuideLinks lang={lang} family={family}/></div>
       <section id="quality" className="scroll-mt-32 space-y-4 rounded-2xl bg-slate-950 p-5 text-white sm:p-8">
         <h2 className="text-xl font-bold">Artificial Analysis Intelligence Index v5.1</h2>
         <p className="text-sm leading-relaxed text-slate-300">2026-12 · {copy.caveat}</p>

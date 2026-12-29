@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.967
+Do four extra gigs matter for offline AI on a phone?
+
+2
+00:00:03.967 --> 00:00:10.600
+At sixty percent of physical RAM, our estimates are 9.6 versus 7.2 gigs.
+
+3
+00:00:10.600 --> 00:00:14.667
+Gemma 4 E4B fits both estimates for short prompts.
+
+4
+00:00:14.667 --> 00:00:20.800
+For a longer chat we estimate 7.3 gigs. That is right at the smaller phone’s limit.
+
+5
+00:00:20.800 --> 00:00:25.700
+Check app support, then try airplane mode. Compare phones on AISpecLab.

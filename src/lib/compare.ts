@@ -1,17 +1,24 @@
 import type { DeviceSpec, LocalModelSpec, Locale } from '@/types/schema';
 
-export const families = ['mac', 'rtx', 'laptop', 'iphone', 'galaxy'] as const;
+export const families = ['mac', 'rtx', 'laptop', 'iphone', 'galaxy', 'android'] as const;
 export type Family = typeof families[number];
 
 export function familyOf(device: DeviceSpec): Family | undefined {
   if (device.category === 'apple-silicon') return 'mac';
   if (device.slug.startsWith('iphone-')) return 'iphone';
   if (device.slug.startsWith('galaxy-')) return 'galaxy';
+  if (device.category === 'smartphone') return 'android';
   if (device.slug.startsWith('rtx-')) return 'rtx';
   if (device.category === 'integrated-gpu' || device.category === 'laptop-gpu') return 'laptop';
 }
 
-export const phoneFamily = (f: Family) => f === 'iphone' || f === 'galaxy';
+export const phoneFamily = (f: Family) => f === 'iphone' || f === 'galaxy' || f === 'android';
+
+export function availableIn(f: Family, device: DeviceSpec) {
+  const family = familyOf(device);
+  return f === family || (f === 'laptop' && device.category === 'laptop-gpu') ||
+    (f === 'android' && family === 'galaxy');
+}
 
 export function portableTextModel(m: LocalModelSpec) {
   return ['qwen-3-5-2b', 'gemma-4-e4b', 'qwen-3-5-4b-mobile', 'gemma-4-e2b-mobile'].includes(m.slug);
@@ -32,6 +39,7 @@ export const defaults: Record<Family, [string,string]> = {
   laptop: ['intel-iris-xe', 'amd-radeon-890m'],
   iphone: ['iphone-17', 'iphone-18-pro-max'],
   galaxy: ['galaxy-s26-fe', 'galaxy-s26-ultra-12gb'],
+  android: ['oneplus-15-16gb', 'xiaomi-18-pro-12gb'],
 };
 
 const labels = {
@@ -55,5 +63,5 @@ const labels = {
 export function compareCopy(lang: Locale) {
   const [title, laptop, note, daily, weekly, monthly, mentions, missing, caveat] = labels[lang];
   return { title, note, daily, weekly, monthly, mentions, missing, caveat,
-    names: { mac:'Mac', rtx:'RTX', laptop, iphone:'iPhone', galaxy:'Galaxy' } };
+    names: { mac:'Mac', rtx:'RTX', laptop, iphone:'iPhone', galaxy:'Galaxy', android:'Android' } };
 }

@@ -31,7 +31,7 @@ import {
   buildProfileFromDevice,
 } from '@/lib/calculator';
 import { AdSlot } from '@/components/AdSlot';
-import { CompareLinks } from '@/components/CompareLinks';
+import { DeviceGuide, guideInfo } from '@/components/DeviceGuide';
 
 export function generateStaticParams() {
   const params: { lang: string; slug: string }[] = [];
@@ -54,6 +54,7 @@ export async function generateMetadata({
   if (!device) return {};
 
   const dName = device.name.length > 32 ? device.shortName : device.name;
+  const guide = guideInfo(lang,device);
 
   const titleByLocale = {
     en: `{name} Local AI Compatibility & Benchmark`,
@@ -76,8 +77,8 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: lang,
     subpath: `/device/${device.slug}/`,
-    title: fillUi(translateUi(lang, titleByLocale[lang]), { name: dName }),
-    description: pickText(device.architectureTip, lang),
+    title: guide?.question ?? fillUi(translateUi(lang, titleByLocale[lang]), { name: dName }),
+    description: guide?.description ?? pickText(device.architectureTip, lang),
   });
 }
 
@@ -100,7 +101,7 @@ export default async function DeviceDetailPage({
   const family = familyOf(device);
   const mobile = device.memoryType === 'mobile-ram';
   const candidates = mobile
-    ? modelsFor(family === 'iphone' ? 'iphone' : 'galaxy', LOCAL_MODELS)
+    ? modelsFor(family === 'iphone' ? 'iphone' : 'android', LOCAL_MODELS)
     : LOCAL_MODELS.filter(m => m.category !== 'mobile' || portableTextModel(m) ||
       (family === 'mac' && m.slug === 'draw-things-sdxl-turbo'));
   const report = buildHybridDiagnosisReport(
@@ -212,7 +213,7 @@ export default async function DeviceDetailPage({
         </div>
 
         {family && (
-          <div className="mt-5"><CompareLinks lang={lang} device={device} /></div>
+          <div className="mt-5"><DeviceGuide lang={lang} device={device} /></div>
         )}
         {/* Spec Cards */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">

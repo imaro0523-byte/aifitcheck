@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.633
+Can an eight gig Redmi run the same offline AI as a twelve gig Poco?
+
+2
+00:00:04.633 --> 00:00:10.300
+Ignore virtual RAM. Budget sixty percent of physical memory for the model.
+
+3
+00:00:10.300 --> 00:00:17.300
+At around 5.7 gigs, Gemma 4 E4B fits our Poco budget, but exceeds the Redmi estimate.
+
+4
+00:00:17.300 --> 00:00:23.100
+The smaller E2B version takes an estimated 3.4 gigs and fits both.
+
+5
+00:00:23.100 --> 00:00:28.600
+Check app support and try a short chat first. Compare your phone on AISpecLab.
