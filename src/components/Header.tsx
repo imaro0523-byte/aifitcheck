@@ -86,7 +86,7 @@ export function Header({ locale, labels }: HeaderProps) {
   const isActive = (href: string) => {
     const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
     if (href === `/${locale}/`) return normalizedPath === href;
-    if (href === `/${locale}/mac/`) return /^\/(mac|rtx|laptop|iphone|galaxy)\//.test(restPath);
+    if (href === `/${locale}/mac/`) return /^\/(mac|rtx|laptop|iphone|galaxy|android|shorts)\//.test(restPath);
     return normalizedPath.startsWith(href);
   };
 

@@ -1,0 +1,21 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.933
+Will Gemma 4 12B fit entirely on an eight gig RTX 4060?
+
+2
+00:00:05.933 --> 00:00:11.000
+Set one gigabyte aside for the display and other apps. That leaves seven.
+
+3
+00:00:11.000 --> 00:00:16.767
+Our 4-bit estimate is 8.2 gigs. Some weights need to move to system memory.
+
+4
+00:00:16.767 --> 00:00:22.233
+For short chats, Qwen3.5 9B fits at around 6.2 gigs.
+
+5
+00:00:22.233 --> 00:00:28.633
+A 12 gig 3060 has room for both models individually. Compare on AISpecLab.

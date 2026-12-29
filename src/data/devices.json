@@ -8854,8 +8854,7 @@
     "shortName": "Xiaomi 14 Ultra",
     "aliases": [
       "xiaomi 14 ultra",
-      "xiaomi 14",
-      "xiaomi 15"
+      "xiaomi 14 ultra 16gb"
     ],
     "category": "smartphone",
     "vendor": "qualcomm",
@@ -8872,97 +8871,82 @@
     "popularityRank": 31,
     "benchmarkScore": 51,
     "architectureTip": {
-      "en": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, ~9.6GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.",
-      "ko": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3)(16GB RAM, 안전 가용 약 9.6GB)에서는 PocketPal AI·MLC Chat 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
-      "ja": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3)（16GB RAM・安全枠 約9.6GB）ではPocketPal AI・MLC Chatで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
-      "zh-cn": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3)（内存 16GB，安全可用约 9.6GB）可通过 PocketPal AI 或 MLC Chat 离线运行 1B–3B 轻量模型。加载模型前请关闭后台应用，避免 iOS/Android 因内存不足强制结束应用进程。",
-      "zh-tw": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3)（16GB RAM，安全可用空間 ~9.6GB）可透過 PocketPal AI 或 MLC Chat 執行精巧的 1B–3B 離線模型。載入模型前請先關閉背景應用程式，以避免 iOS/Android 因記憶體不足強制終止。",
-      "vi": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, mức an toàn ~9.6GB) có thể chạy các mô hình ngoại tuyến gọn nhẹ 1B–3B qua PocketPal AI hoặc MLC Chat. Hãy đóng các ứng dụng chạy nền trước khi nạp mô hình để tránh iOS/Android tự động tắt do tràn bộ nhớ.",
-      "id": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (RAM 16GB, batas aman ~9.6GB) bisa menjalankan model ringan 1B–3B secara offline lewat PocketPal AI atau MLC Chat. Tutup aplikasi latar belakang sebelum memuat model agar iOS/Android tidak menghentikan aplikasi karena kekurangan memori.",
-      "th": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (RAM 16GB, พื้นที่ใช้งานปลอดภัย ~9.6GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI หรือ MLC Chat ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ",
-      "es": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, ~9.6GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI o MLC Chat. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
-      "hi": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, ~9.6GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
-      "ar": "يمكن لجهاز Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM، حوالي 9.6GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
-      "fr": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16 Go RAM, ~9.6 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
-      "de": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16 GB RAM, ~9.6 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
-      "pt": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, ~9.6GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
-      "it": "Xiaomi 14 Ultra (16GB · Snapdragon 8 Gen 3) (16GB RAM, ~9.6GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+      "en": "Xiaomi 14 Ultra · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Xiaomi 14 Ultra · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Xiaomi 14 Ultra · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Xiaomi 14 Ultra · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Xiaomi 14 Ultra · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Xiaomi 14 Ultra · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Xiaomi 14 Ultra · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Xiaomi 14 Ultra · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Xiaomi 14 Ultra · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Xiaomi 14 Ultra · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Xiaomi 14 Ultra · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Xiaomi 14 Ultra · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Xiaomi 14 Ultra · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Xiaomi 14 Ultra · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Xiaomi 14 Ultra · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
     },
     "highlights": {
       "en": [
-        "~9.6 GB safe usable AI memory (68 GB/s bandwidth)",
-        "Solid entry-level local AI for 3B–8B models + partial offload",
-        "Zero-upload local browser & offline desktop compatibility"
+        "Snapdragon 8 Gen 3 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ko": [
-        "OS 안전 여유분 반영 가용 메모리 약 9.6 GB (대역폭 68 GB/s)",
-        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양",
-        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+        "Snapdragon 8 Gen 3 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ja": [
-        "OS安全マージン込みの利用可能メモリ 約9.6 GB（帯域 68 GB/s）",
-        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能",
-        "外部送信なしの完全オフラインAI実行に対応"
+        "Snapdragon 8 Gen 3 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "zh-cn": [
-        "扣除安全余量后，AI 可用内存 ~9.6 GB（带宽 68 GB/s）",
-        "本地 AI 入门表现扎实，适合 3B–8B 模型，支持部分卸载",
-        "兼容无需上传数据的浏览器本地运行模式和离线桌面应用"
+        "Snapdragon 8 Gen 3 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "zh-tw": [
-        "~9.6 GB 安全可用 AI 記憶體（68 GB/s 頻寬）",
-        "紮實的入門級本機 AI 表現，可執行 3B–8B 模型搭配部分卸載",
-        "相容免上傳本機瀏覽器與離線桌面應用"
+        "Snapdragon 8 Gen 3 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "vi": [
-        "~9.6 GB bộ nhớ AI khả dụng an toàn (băng thông 68 GB/s)",
-        "Local AI nhập môn ổn định cho mô hình 3B–8B + offload một phần",
-        "Tương thích trình duyệt cục bộ không gửi dữ liệu & ứng dụng máy tính ngoại tuyến"
+        "Snapdragon 8 Gen 3 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "id": [
-        "~9.6 GB memori yang aman digunakan untuk AI (bandwidth 68 GB/s)",
-        "Andal untuk mulai menjalankan AI lokal dengan model 3B–8B + offload sebagian",
-        "Kompatibel dengan AI lokal di browser dan aplikasi desktop offline tanpa unggah data"
+        "Snapdragon 8 Gen 3 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "th": [
-        "หน่วยความจำ AI ใช้งานได้อย่างปลอดภัย ~9.6 GB (แบนด์วิดท์ 68 GB/s)",
-        "Local AI ระดับเริ่มต้นที่ลงตัวสำหรับโมเดลขนาด 3B–8B + การทำ partial offload",
-        "รองรับการทำงานในเบราว์เซอร์แบบไม่อัปโหลดข้อมูลและแอปเดสก์ท็อปแบบออฟไลน์"
+        "Snapdragon 8 Gen 3 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "es": [
-        "~9.6 GB de memoria útil segura para IA (68 GB/s)",
-        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM",
-        "Compatible con ejecución 100% privada sin subir datos a servidores"
+        "Snapdragon 8 Gen 3 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "hi": [
-        "~9.6 GB सुरक्षित उपयोगी AI मेमोरी (68 GB/s बैंडविड्थ)",
-        "3B–8B मॉडल + पार्शियल ऑफ़लोड के लिए भरोसेमंद एंट्री-लेवल लोकल AI",
-        "ज़ीरो-अपलोड लोकल ब्राउज़र और ऑफ़लाइन डेस्कटॉप कम्पैटिबिलिटी"
+        "Snapdragon 8 Gen 3 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ar": [
-        "~9.6 GB ذاكرة آمنة قابلة للاستخدام للذكاء الاصطناعي (عرض نطاق 68 GB/s)",
-        "أداء مبدئي متماسك للذكاء الاصطناعي المحلي لنماذج 3B–8B + تفريغ جزئي",
-        "متوافق مع التشغيل المحلي في المتصفح بدون رفع بيانات ومع تطبيقات سطح المكتب دون اتصال"
+        "Snapdragon 8 Gen 3 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "fr": [
-        "~9.6 GB de mémoire utilisable sans risque pour l’IA (bande passante de 68 GB/s)",
-        "Bonne configuration d’entrée de gamme pour l’IA locale avec des modèles 3B–8B et déchargement partiel sur le GPU",
-        "Compatible avec l’IA locale dans le navigateur et hors ligne sur ordinateur, sans aucun envoi serveur"
+        "Snapdragon 8 Gen 3 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "de": [
-        "~9.6 GB sicher nutzbarer KI-Speicher (68 GB/s Bandbreite)",
-        "Solider Einstieg in lokale KI für 3B–8B-Modelle + partielles Offloading",
-        "Ohne Server-Upload im lokalen Browser & offline am Desktop nutzbar"
+        "Snapdragon 8 Gen 3 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "pt": [
-        "~9.6 GB de memória disponíveis com segurança para IA (68 GB/s de largura de banda)",
-        "Boa opção de entrada para IA local com modelos de 3B–8B e offload parcial",
-        "Compatível com execução local no navegador sem enviar dados e com uso offline no desktop"
+        "Snapdragon 8 Gen 3 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "it": [
-        "~9.6 GB di memoria utilizzabile in sicurezza per l’AI (larghezza di banda di 68 GB/s)",
-        "Una buona base per iniziare con l’AI locale, con modelli da 3B–8B e offload parziale",
-        "Compatibile con l’uso in locale nel browser senza inviare dati e offline su desktop"
+        "Snapdragon 8 Gen 3 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
       ]
     }
   },
@@ -8972,7 +8956,7 @@
     "shortName": "OnePlus 13",
     "aliases": [
       "oneplus 13",
-      "oneplus 12"
+      "oneplus 13 16gb"
     ],
     "category": "smartphone",
     "vendor": "qualcomm",
@@ -8989,97 +8973,82 @@
     "popularityRank": 25,
     "benchmarkScore": 53,
     "architectureTip": {
-      "en": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, ~9.6GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.",
-      "ko": "OnePlus 13 (16GB · Snapdragon 8 Elite)(16GB RAM, 안전 가용 약 9.6GB)에서는 PocketPal AI·MLC Chat 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
-      "ja": "OnePlus 13 (16GB · Snapdragon 8 Elite)（16GB RAM・安全枠 約9.6GB）ではPocketPal AI・MLC Chatで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
-      "zh-cn": "OnePlus 13 (16GB · Snapdragon 8 Elite)（内存 16GB，安全可用约 9.6GB）可通过 PocketPal AI 或 MLC Chat 离线运行 1B–3B 轻量模型。加载模型前请关闭后台应用，避免 iOS/Android 因内存不足强制结束应用进程。",
-      "zh-tw": "OnePlus 13 (16GB · Snapdragon 8 Elite)（16GB RAM，安全可用空間 ~9.6GB）可透過 PocketPal AI 或 MLC Chat 執行精巧的 1B–3B 離線模型。載入模型前請先關閉背景應用程式，以避免 iOS/Android 因記憶體不足強制終止。",
-      "vi": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, mức an toàn ~9.6GB) có thể chạy các mô hình ngoại tuyến gọn nhẹ 1B–3B qua PocketPal AI hoặc MLC Chat. Hãy đóng các ứng dụng chạy nền trước khi nạp mô hình để tránh iOS/Android tự động tắt do tràn bộ nhớ.",
-      "id": "OnePlus 13 (16GB · Snapdragon 8 Elite) (RAM 16GB, batas aman ~9.6GB) bisa menjalankan model ringan 1B–3B secara offline lewat PocketPal AI atau MLC Chat. Tutup aplikasi latar belakang sebelum memuat model agar iOS/Android tidak menghentikan aplikasi karena kekurangan memori.",
-      "th": "OnePlus 13 (16GB · Snapdragon 8 Elite) (RAM 16GB, พื้นที่ใช้งานปลอดภัย ~9.6GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI หรือ MLC Chat ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ",
-      "es": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, ~9.6GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI o MLC Chat. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
-      "hi": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, ~9.6GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
-      "ar": "يمكن لجهاز OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM، حوالي 9.6GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
-      "fr": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16 Go RAM, ~9.6 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
-      "de": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16 GB RAM, ~9.6 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
-      "pt": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, ~9.6GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
-      "it": "OnePlus 13 (16GB · Snapdragon 8 Elite) (16GB RAM, ~9.6GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+      "en": "OnePlus 13 · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "OnePlus 13 · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "OnePlus 13 · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "OnePlus 13 · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "OnePlus 13 · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "OnePlus 13 · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "OnePlus 13 · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "OnePlus 13 · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "OnePlus 13 · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "OnePlus 13 · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "OnePlus 13 · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "OnePlus 13 · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "OnePlus 13 · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "OnePlus 13 · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "OnePlus 13 · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
     },
     "highlights": {
       "en": [
-        "~9.6 GB safe usable AI memory (76 GB/s bandwidth)",
-        "Solid entry-level local AI for 3B–8B models + partial offload",
-        "Zero-upload local browser & offline desktop compatibility"
+        "Snapdragon 8 Elite · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ko": [
-        "OS 안전 여유분 반영 가용 메모리 약 9.6 GB (대역폭 76 GB/s)",
-        "3B~8B 로컬 모델 입문 및 부분 GPU 오프로딩에 적합한 실속 사양",
-        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+        "Snapdragon 8 Elite · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ja": [
-        "OS安全マージン込みの利用可能メモリ 約9.6 GB（帯域 76 GB/s）",
-        "3B〜8Bモデル入門や部分オフロードに適したエントリー性能",
-        "外部送信なしの完全オフラインAI実行に対応"
+        "Snapdragon 8 Elite · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "zh-cn": [
-        "扣除安全余量后，AI 可用内存 ~9.6 GB（带宽 76 GB/s）",
-        "本地 AI 入门表现扎实，适合 3B–8B 模型，支持部分卸载",
-        "兼容无需上传数据的浏览器本地运行模式和离线桌面应用"
+        "Snapdragon 8 Elite · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "zh-tw": [
-        "~9.6 GB 安全可用 AI 記憶體（76 GB/s 頻寬）",
-        "紮實的入門級本機 AI 表現，可執行 3B–8B 模型搭配部分卸載",
-        "相容免上傳本機瀏覽器與離線桌面應用"
+        "Snapdragon 8 Elite · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "vi": [
-        "~9.6 GB bộ nhớ AI khả dụng an toàn (băng thông 76 GB/s)",
-        "Local AI nhập môn ổn định cho mô hình 3B–8B + offload một phần",
-        "Tương thích trình duyệt cục bộ không gửi dữ liệu & ứng dụng máy tính ngoại tuyến"
+        "Snapdragon 8 Elite · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "id": [
-        "~9.6 GB memori yang aman digunakan untuk AI (bandwidth 76 GB/s)",
-        "Andal untuk mulai menjalankan AI lokal dengan model 3B–8B + offload sebagian",
-        "Kompatibel dengan AI lokal di browser dan aplikasi desktop offline tanpa unggah data"
+        "Snapdragon 8 Elite · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "th": [
-        "หน่วยความจำ AI ใช้งานได้อย่างปลอดภัย ~9.6 GB (แบนด์วิดท์ 76 GB/s)",
-        "Local AI ระดับเริ่มต้นที่ลงตัวสำหรับโมเดลขนาด 3B–8B + การทำ partial offload",
-        "รองรับการทำงานในเบราว์เซอร์แบบไม่อัปโหลดข้อมูลและแอปเดสก์ท็อปแบบออฟไลน์"
+        "Snapdragon 8 Elite · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "es": [
-        "~9.6 GB de memoria útil segura para IA (76 GB/s)",
-        "Ideal para iniciarse en modelos 3B–8B y descarga híbrida GPU+RAM",
-        "Compatible con ejecución 100% privada sin subir datos a servidores"
+        "Snapdragon 8 Elite · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "hi": [
-        "~9.6 GB सुरक्षित उपयोगी AI मेमोरी (76 GB/s बैंडविड्थ)",
-        "3B–8B मॉडल + पार्शियल ऑफ़लोड के लिए भरोसेमंद एंट्री-लेवल लोकल AI",
-        "ज़ीरो-अपलोड लोकल ब्राउज़र और ऑफ़लाइन डेस्कटॉप कम्पैटिबिलिटी"
+        "Snapdragon 8 Elite · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "ar": [
-        "~9.6 GB ذاكرة آمنة قابلة للاستخدام للذكاء الاصطناعي (عرض نطاق 76 GB/s)",
-        "أداء مبدئي متماسك للذكاء الاصطناعي المحلي لنماذج 3B–8B + تفريغ جزئي",
-        "متوافق مع التشغيل المحلي في المتصفح بدون رفع بيانات ومع تطبيقات سطح المكتب دون اتصال"
+        "Snapdragon 8 Elite · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "fr": [
-        "~9.6 GB de mémoire utilisable sans risque pour l’IA (bande passante de 76 GB/s)",
-        "Bonne configuration d’entrée de gamme pour l’IA locale avec des modèles 3B–8B et déchargement partiel sur le GPU",
-        "Compatible avec l’IA locale dans le navigateur et hors ligne sur ordinateur, sans aucun envoi serveur"
+        "Snapdragon 8 Elite · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "de": [
-        "~9.6 GB sicher nutzbarer KI-Speicher (76 GB/s Bandbreite)",
-        "Solider Einstieg in lokale KI für 3B–8B-Modelle + partielles Offloading",
-        "Ohne Server-Upload im lokalen Browser & offline am Desktop nutzbar"
+        "Snapdragon 8 Elite · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "pt": [
-        "~9.6 GB de memória disponíveis com segurança para IA (76 GB/s de largura de banda)",
-        "Boa opção de entrada para IA local com modelos de 3B–8B e offload parcial",
-        "Compatível com execução local no navegador sem enviar dados e com uso offline no desktop"
+        "Snapdragon 8 Elite · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
       ],
       "it": [
-        "~9.6 GB di memoria utilizzabile in sicurezza per l’AI (larghezza di banda di 76 GB/s)",
-        "Una buona base per iniziare con l’AI locale, con modelli da 3B–8B e offload parziale",
-        "Compatibile con l’uso in locale nel browser senza inviare dati e offline su desktop"
+        "Snapdragon 8 Elite · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
       ]
     }
   },
@@ -9088,10 +9057,8 @@
     "name": "Redmi Note 13 Pro (8GB · Budget Android)",
     "shortName": "Redmi Note 13 Pro",
     "aliases": [
-      "redmi note 13",
-      "redmi note 14",
-      "poco x6",
-      "budget android"
+      "redmi note 13 pro",
+      "redmi note 13 pro 8gb"
     ],
     "category": "smartphone",
     "vendor": "qualcomm",
@@ -9108,97 +9075,82 @@
     "popularityRank": 33,
     "benchmarkScore": 24,
     "architectureTip": {
-      "en": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, ~4.8GB safe budget) can run compact 1B–3B offline models via PocketPal AI or MLC Chat. Close background apps before loading models to prevent iOS/Android memory kills.",
-      "ko": "Redmi Note 13 Pro (8GB · Budget Android)(8GB RAM, 안전 가용 약 4.8GB)에서는 PocketPal AI·MLC Chat 앱으로 1B~3B 경량 오프라인 AI를 실행할 수 있습니다. 실행 전 백그라운드 앱을 정리하면 튕김(OOM)을 예방할 수 있습니다.",
-      "ja": "Redmi Note 13 Pro (8GB · Budget Android)（8GB RAM・安全枠 約4.8GB）ではPocketPal AI・MLC Chatで1B〜3Bの軽量オフラインAIが動作します。起動前にバックグラウンドアプリを閉じると強制終了を防げます。",
-      "zh-cn": "Redmi Note 13 Pro (8GB · Budget Android)（内存 8GB，安全可用约 4.8GB）可通过 PocketPal AI 或 MLC Chat 离线运行 1B–3B 轻量模型。加载模型前请关闭后台应用，避免 iOS/Android 因内存不足强制结束应用进程。",
-      "zh-tw": "Redmi Note 13 Pro (8GB · Budget Android)（8GB RAM，安全可用空間 ~4.8GB）可透過 PocketPal AI 或 MLC Chat 執行精巧的 1B–3B 離線模型。載入模型前請先關閉背景應用程式，以避免 iOS/Android 因記憶體不足強制終止。",
-      "vi": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, mức an toàn ~4.8GB) có thể chạy các mô hình ngoại tuyến gọn nhẹ 1B–3B qua PocketPal AI hoặc MLC Chat. Hãy đóng các ứng dụng chạy nền trước khi nạp mô hình để tránh iOS/Android tự động tắt do tràn bộ nhớ.",
-      "id": "Redmi Note 13 Pro (8GB · Budget Android) (RAM 8GB, batas aman ~4.8GB) bisa menjalankan model ringan 1B–3B secara offline lewat PocketPal AI atau MLC Chat. Tutup aplikasi latar belakang sebelum memuat model agar iOS/Android tidak menghentikan aplikasi karena kekurangan memori.",
-      "th": "Redmi Note 13 Pro (8GB · Budget Android) (RAM 8GB, พื้นที่ใช้งานปลอดภัย ~4.8GB) สามารถรันโมเดลออฟไลน์ขนาดกะทัดรัด 1B–3B ผ่าน PocketPal AI หรือ MLC Chat ควรปิดแอปที่ทำงานอยู่เบื้องหลังก่อนโหลดโมเดลเพื่อป้องกันไม่ให้ iOS/Android สั่งปิดแอปเพราะหน่วยความจำไม่พอ",
-      "es": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, ~4.8GB útiles) ejecuta modelos offline de 1B–3B con PocketPal AI o MLC Chat. Cierra apps en segundo plano antes de cargar un modelo para evitar cierres por memoria.",
-      "hi": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, ~4.8GB सुरक्षित सीमा) PocketPal AI या MLC Chat के ज़रिए 1B–3B ऑफ़लाइन मॉडल चला सकता है। मॉडल लोड करने से पहले बैकग्राउंड ऐप्स बंद करें।",
-      "ar": "يمكن لجهاز Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM، حوالي 4.8GB آمنة) تشغيل نماذج 1B–3B دون إنترنت عبر PocketPal AI أو MLC Chat. أغلق التطبيقات بالخلفية قبل التحميل لتفادي الإغلاق.",
-      "fr": "Redmi Note 13 Pro (8GB · Budget Android) (8 Go RAM, ~4.8 Go sûrs) exécute des modèles hors ligne 1B–3B via PocketPal AI ou MLC Chat. Fermez les applications en arrière-plan avant de charger un modèle.",
-      "de": "Redmi Note 13 Pro (8GB · Budget Android) (8 GB RAM, ~4.8 GB sicher) führt kompakte 1B–3B Offline-Modelle über PocketPal AI oder MLC Chat aus. Schließen Sie zuvor schwere Hintergrund-Apps.",
-      "pt": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, ~4.8GB úteis) executa modelos offline 1B–3B via PocketPal AI ou MLC Chat. Feche apps em segundo plano antes de carregar modelos.",
-      "it": "Redmi Note 13 Pro (8GB · Budget Android) (8GB RAM, ~4.8GB sicuri) esegue modelli offline 1B–3B con PocketPal AI o MLC Chat. Chiudi le app pesanti in background prima di caricare un modello."
+      "en": "Redmi Note 13 Pro · Safe Usable AI Memory ≈ 4.8 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Redmi Note 13 Pro · 안전 가용 AI 메모리 ≈ 4.8 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Redmi Note 13 Pro · 安全利用可能AIメモリ ≈ 4.8 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Redmi Note 13 Pro · 系统安全可用 AI 显存 ≈ 4.8 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Redmi Note 13 Pro · 系統安全可用 AI 記憶體 ≈ 4.8 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Redmi Note 13 Pro · Bộ nhớ AI khả dụng an toàn ≈ 4.8 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Redmi Note 13 Pro · Memori AI Aman Tersedia ≈ 4.8 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Redmi Note 13 Pro · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 4.8 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Redmi Note 13 Pro · Memoria Segura para IA ≈ 4.8 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Redmi Note 13 Pro · सुरक्षित उपलब्ध AI मेमोरी ≈ 4.8 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Redmi Note 13 Pro · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 4.8 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Redmi Note 13 Pro · Mémoire IA sûre disponible ≈ 4.8 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Redmi Note 13 Pro · Sicher nutzbarer KI-Speicher ≈ 4.8 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Redmi Note 13 Pro · Memória Segura para IA ≈ 4.8 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Redmi Note 13 Pro · Memoria IA Sicura Disponibile ≈ 4.8 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
     },
     "highlights": {
       "en": [
-        "~4.8 GB safe usable AI memory (34 GB/s bandwidth)",
-        "Best suited for lightweight 1B–3B offline notes + Free Cloud AI combo",
-        "Zero-upload local browser & offline desktop compatibility"
+        "Android · System RAM 8 GB",
+        "Safe Usable AI Memory ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "ko": [
-        "OS 안전 여유분 반영 가용 메모리 약 4.8 GB (대역폭 34 GB/s)",
-        "1B~3B 초경량 오프라인 메모 + 무료 클라우드 AI 조합 권장",
-        "서버 전송 없는 100% 로컬 오프라인 AI 실행 환경 지원"
+        "Android · 시스템 RAM 8 GB",
+        "안전 가용 AI 메모리 ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "ja": [
-        "OS安全マージン込みの利用可能メモリ 約4.8 GB（帯域 34 GB/s）",
-        "1B〜3B超軽量オフライン用途＋無料クラウドAI併用が最適",
-        "外部送信なしの完全オフラインAI実行に対応"
+        "Android · システムRAM 8 GB",
+        "安全利用可能AIメモリ ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "zh-cn": [
-        "AI 安全可用内存约 4.8 GB（带宽 34 GB/s）",
-        "最适合用 1B–3B 轻量模型离线处理笔记，搭配免费云端 AI 使用",
-        "支持在浏览器本地运行和桌面端离线运行，数据零上传"
+        "Android · 系统内存 (RAM) 8 GB",
+        "系统安全可用 AI 显存 ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "zh-tw": [
-        "~4.8 GB 安全可用 AI 記憶體（34 GB/s 頻寬）",
-        "最適合輕量 1B–3B 離線筆記 + 免費雲端 AI 組合",
-        "相容免上傳本機瀏覽器與離線桌面應用"
+        "Android · 系統記憶體 (RAM) 8 GB",
+        "系統安全可用 AI 記憶體 ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "vi": [
-        "~4.8 GB bộ nhớ AI khả dụng an toàn (băng thông 34 GB/s)",
-        "Phù hợp nhất cho ghi chú ngoại tuyến gọn nhẹ 1B–3B + combo Cloud AI miễn phí",
-        "Tương thích trình duyệt cục bộ không gửi dữ liệu & ứng dụng máy tính ngoại tuyến"
+        "Android · RAM hệ thống 8 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "id": [
-        "~4.8 GB memori yang aman digunakan untuk AI (bandwidth 34 GB/s)",
-        "Paling cocok untuk membuat catatan offline dengan model ringan 1B–3B + Cloud AI gratis",
-        "Kompatibel dengan AI lokal di browser dan aplikasi desktop offline tanpa unggah data"
+        "Android · RAM Sistem 8 GB",
+        "Memori AI Aman Tersedia ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "th": [
-        "หน่วยความจำ AI ใช้งานได้อย่างปลอดภัย ~4.8 GB (แบนด์วิดท์ 34 GB/s)",
-        "เหมาะที่สุดสำหรับงานจดโน้ตออฟไลน์ด้วยโมเดลขนาดเล็ก 1B–3B ควบคู่กับ Cloud AI ฟรี",
-        "รองรับการทำงานในเบราว์เซอร์แบบไม่อัปโหลดข้อมูลและแอปเดสก์ท็อปแบบออฟไลน์"
+        "Android · แรมระบบ (RAM) 8 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "es": [
-        "~4.8 GB de memoria útil segura para IA (34 GB/s)",
-        "Óptimo para notas offline 1B–3B y combinación con Cloud AI gratuita",
-        "Compatible con ejecución 100% privada sin subir datos a servidores"
+        "Android · RAM del Sistema 8 GB",
+        "Memoria Segura para IA ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "hi": [
-        "~4.8 GB सुरक्षित उपयोगी AI मेमोरी (34 GB/s बैंडविड्थ)",
-        "हल्के 1B–3B ऑफ़लाइन नोट्स + मुफ्त Cloud AI कॉम्बो के लिए सबसे उपयुक्त",
-        "ज़ीरो-अपलोड लोकल ब्राउज़र और ऑफ़लाइन डेस्कटॉप कम्पैटिबिलिटी"
+        "Android · सिस्टम RAM 8 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "ar": [
-        "~4.8 GB ذاكرة آمنة قابلة للاستخدام للذكاء الاصطناعي (عرض نطاق 34 GB/s)",
-        "الأنسب للملاحظات الخفيفة دون اتصال بنماذج 1B–3B + توليفة Cloud AI المجاني",
-        "متوافق مع التشغيل المحلي في المتصفح بدون رفع بيانات ومع تطبيقات سطح المكتب دون اتصال"
+        "Android · ذاكرة RAM للنظام 8 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "fr": [
-        "~4.8 GB de mémoire utilisable sans risque pour l’IA (bande passante de 34 GB/s)",
-        "Idéal pour la prise de notes hors ligne avec des modèles légers 1B–3B en complément du Cloud AI gratuit",
-        "Compatible avec l’IA locale dans le navigateur et hors ligne sur ordinateur, sans aucun envoi serveur"
+        "Android · RAM système 8 GB",
+        "Mémoire IA sûre disponible ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "de": [
-        "~4.8 GB sicher nutzbarer KI-Speicher (34 GB/s Bandbreite)",
-        "Ideal für kompakte 1B–3B-Offline-Notizen + kostenlose Cloud-KI-Kombination",
-        "Ohne Server-Upload im lokalen Browser & offline am Desktop nutzbar"
+        "Android · System-RAM 8 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "pt": [
-        "~4.8 GB de memória que você pode usar com segurança para IA (34 GB/s de largura de banda)",
-        "Ideal para fazer anotações offline com modelos leves de 1B–3B e usar o combo gratuito de IA na nuvem",
-        "Compatível com uso local no navegador e offline no desktop, sem enviar dados"
+        "Android · RAM do Sistema 8 GB",
+        "Memória Segura para IA ≈ 4.8 GB · Gemma 4 E2B"
       ],
       "it": [
-        "~4.8 GB di memoria utilizzabile in sicurezza per l’AI (larghezza di banda di 34 GB/s)",
-        "Ideale per prendere appunti offline con modelli leggeri da 1B–3B in abbinamento alla Cloud AI gratuita",
-        "Compatibile con l’uso in locale nel browser senza inviare dati e offline su desktop"
+        "Android · RAM di Sistema 8 GB",
+        "Memoria IA Sicura Disponibile ≈ 4.8 GB · Gemma 4 E2B"
       ]
     }
   },
@@ -16310,6 +16262,1843 @@
       "it": [
         "RAM di Sistema 8 GB · ≈ 64 GB/s",
         "PocketPal AI · Qwen3.5 2B · Gemma 4 E2B"
+      ]
+    }
+  },
+  {
+    "slug": "xiaomi-17-12gb",
+    "name": "Xiaomi 17 12GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "Xiaomi 17 12GB",
+    "aliases": [
+      "xiaomi 17 12gb",
+      "xiaomi 17 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 146,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "Xiaomi 17 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Xiaomi 17 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Xiaomi 17 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Xiaomi 17 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Xiaomi 17 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Xiaomi 17 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Xiaomi 17 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Xiaomi 17 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Xiaomi 17 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Xiaomi 17 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Xiaomi 17 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Xiaomi 17 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Xiaomi 17 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Xiaomi 17 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Xiaomi 17 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "xiaomi-17-ultra-16gb",
+    "name": "Xiaomi 17 Ultra 16GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "Xiaomi 17 Ultra 16GB",
+    "aliases": [
+      "xiaomi 17 ultra 16gb",
+      "xiaomi 17 ultra 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 147,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "Xiaomi 17 Ultra 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Xiaomi 17 Ultra 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Xiaomi 17 Ultra 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Xiaomi 17 Ultra 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Xiaomi 17 Ultra 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Xiaomi 17 Ultra 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Xiaomi 17 Ultra 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Xiaomi 17 Ultra 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Xiaomi 17 Ultra 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Xiaomi 17 Ultra 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Xiaomi 17 Ultra 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Xiaomi 17 Ultra 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Xiaomi 17 Ultra 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Xiaomi 17 Ultra 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Xiaomi 17 Ultra 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "xiaomi-18-pro-12gb",
+    "name": "Xiaomi 18 Pro 12GB · Snapdragon 8 Elite Gen 6",
+    "shortName": "Xiaomi 18 Pro 12GB",
+    "aliases": [
+      "xiaomi 18 pro 12gb",
+      "xiaomi 18 pro 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 148,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "Xiaomi 18 Pro 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Xiaomi 18 Pro 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Xiaomi 18 Pro 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Xiaomi 18 Pro 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Xiaomi 18 Pro 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Xiaomi 18 Pro 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Xiaomi 18 Pro 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Xiaomi 18 Pro 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Xiaomi 18 Pro 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Xiaomi 18 Pro 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Xiaomi 18 Pro 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Xiaomi 18 Pro 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Xiaomi 18 Pro 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Xiaomi 18 Pro 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Xiaomi 18 Pro 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 6 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 6 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 6 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 6 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 6 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 6 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 6 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 6 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 6 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 6 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 6 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 6 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 6 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 6 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 6 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "redmi-note-15-pro-plus-5g-8gb",
+    "name": "REDMI Note 15 Pro+ 5G 8GB · Snapdragon 7s Gen 4",
+    "shortName": "REDMI Note 15 Pro+ 5G 8GB",
+    "aliases": [
+      "redmi note 15 pro+ 5g 8gb",
+      "redmi note 15 pro+ 5g 8 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 8,
+    "defaultRamGB": 8,
+    "memoryBandwidthGBs": 34,
+    "fp16Tflops": 1.5,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 149,
+    "benchmarkScore": 24,
+    "architectureTip": {
+      "en": "REDMI Note 15 Pro+ 5G 8GB · Safe Usable AI Memory ≈ 4.8 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "REDMI Note 15 Pro+ 5G 8GB · 안전 가용 AI 메모리 ≈ 4.8 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "REDMI Note 15 Pro+ 5G 8GB · 安全利用可能AIメモリ ≈ 4.8 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "REDMI Note 15 Pro+ 5G 8GB · 系统安全可用 AI 显存 ≈ 4.8 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "REDMI Note 15 Pro+ 5G 8GB · 系統安全可用 AI 記憶體 ≈ 4.8 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "REDMI Note 15 Pro+ 5G 8GB · Bộ nhớ AI khả dụng an toàn ≈ 4.8 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "REDMI Note 15 Pro+ 5G 8GB · Memori AI Aman Tersedia ≈ 4.8 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "REDMI Note 15 Pro+ 5G 8GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 4.8 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "REDMI Note 15 Pro+ 5G 8GB · Memoria Segura para IA ≈ 4.8 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "REDMI Note 15 Pro+ 5G 8GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 4.8 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "REDMI Note 15 Pro+ 5G 8GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 4.8 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "REDMI Note 15 Pro+ 5G 8GB · Mémoire IA sûre disponible ≈ 4.8 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "REDMI Note 15 Pro+ 5G 8GB · Sicher nutzbarer KI-Speicher ≈ 4.8 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "REDMI Note 15 Pro+ 5G 8GB · Memória Segura para IA ≈ 4.8 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "REDMI Note 15 Pro+ 5G 8GB · Memoria IA Sicura Disponibile ≈ 4.8 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 7s Gen 4 · System RAM 8 GB",
+        "Safe Usable AI Memory ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "ko": [
+        "Snapdragon 7s Gen 4 · 시스템 RAM 8 GB",
+        "안전 가용 AI 메모리 ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "ja": [
+        "Snapdragon 7s Gen 4 · システムRAM 8 GB",
+        "安全利用可能AIメモリ ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "zh-cn": [
+        "Snapdragon 7s Gen 4 · 系统内存 (RAM) 8 GB",
+        "系统安全可用 AI 显存 ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "zh-tw": [
+        "Snapdragon 7s Gen 4 · 系統記憶體 (RAM) 8 GB",
+        "系統安全可用 AI 記憶體 ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "vi": [
+        "Snapdragon 7s Gen 4 · RAM hệ thống 8 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "id": [
+        "Snapdragon 7s Gen 4 · RAM Sistem 8 GB",
+        "Memori AI Aman Tersedia ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "th": [
+        "Snapdragon 7s Gen 4 · แรมระบบ (RAM) 8 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "es": [
+        "Snapdragon 7s Gen 4 · RAM del Sistema 8 GB",
+        "Memoria Segura para IA ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "hi": [
+        "Snapdragon 7s Gen 4 · सिस्टम RAM 8 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "ar": [
+        "Snapdragon 7s Gen 4 · ذاكرة RAM للنظام 8 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "fr": [
+        "Snapdragon 7s Gen 4 · RAM système 8 GB",
+        "Mémoire IA sûre disponible ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "de": [
+        "Snapdragon 7s Gen 4 · System-RAM 8 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "pt": [
+        "Snapdragon 7s Gen 4 · RAM do Sistema 8 GB",
+        "Memória Segura para IA ≈ 4.8 GB · Gemma 4 E2B"
+      ],
+      "it": [
+        "Snapdragon 7s Gen 4 · RAM di Sistema 8 GB",
+        "Memoria IA Sicura Disponibile ≈ 4.8 GB · Gemma 4 E2B"
+      ]
+    }
+  },
+  {
+    "slug": "redmi-note-15-pro-plus-5g-12gb",
+    "name": "REDMI Note 15 Pro+ 5G 12GB · Snapdragon 7s Gen 4",
+    "shortName": "REDMI Note 15 Pro+ 5G 12GB",
+    "aliases": [
+      "redmi note 15 pro+ 5g 12gb",
+      "redmi note 15 pro+ 5g 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 34,
+    "fp16Tflops": 1.5,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 150,
+    "benchmarkScore": 24,
+    "architectureTip": {
+      "en": "REDMI Note 15 Pro+ 5G 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "REDMI Note 15 Pro+ 5G 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "REDMI Note 15 Pro+ 5G 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "REDMI Note 15 Pro+ 5G 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "REDMI Note 15 Pro+ 5G 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "REDMI Note 15 Pro+ 5G 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "REDMI Note 15 Pro+ 5G 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "REDMI Note 15 Pro+ 5G 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "REDMI Note 15 Pro+ 5G 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "REDMI Note 15 Pro+ 5G 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "REDMI Note 15 Pro+ 5G 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "REDMI Note 15 Pro+ 5G 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "REDMI Note 15 Pro+ 5G 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "REDMI Note 15 Pro+ 5G 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "REDMI Note 15 Pro+ 5G 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 7s Gen 4 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 7s Gen 4 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 7s Gen 4 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 7s Gen 4 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 7s Gen 4 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 7s Gen 4 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 7s Gen 4 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 7s Gen 4 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 7s Gen 4 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 7s Gen 4 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 7s Gen 4 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 7s Gen 4 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 7s Gen 4 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 7s Gen 4 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 7s Gen 4 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "poco-f8-ultra-12gb",
+    "name": "POCO F8 Ultra 12GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "POCO F8 Ultra 12GB",
+    "aliases": [
+      "poco f8 ultra 12gb",
+      "poco f8 ultra 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 151,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "POCO F8 Ultra 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "POCO F8 Ultra 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "POCO F8 Ultra 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "POCO F8 Ultra 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "POCO F8 Ultra 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "POCO F8 Ultra 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "POCO F8 Ultra 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "POCO F8 Ultra 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "POCO F8 Ultra 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "POCO F8 Ultra 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "POCO F8 Ultra 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "POCO F8 Ultra 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "POCO F8 Ultra 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "POCO F8 Ultra 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "POCO F8 Ultra 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "poco-f8-ultra-16gb",
+    "name": "POCO F8 Ultra 16GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "POCO F8 Ultra 16GB",
+    "aliases": [
+      "poco f8 ultra 16gb",
+      "poco f8 ultra 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 152,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "POCO F8 Ultra 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "POCO F8 Ultra 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "POCO F8 Ultra 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "POCO F8 Ultra 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "POCO F8 Ultra 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "POCO F8 Ultra 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "POCO F8 Ultra 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "POCO F8 Ultra 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "POCO F8 Ultra 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "POCO F8 Ultra 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "POCO F8 Ultra 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "POCO F8 Ultra 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "POCO F8 Ultra 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "POCO F8 Ultra 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "POCO F8 Ultra 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "oneplus-15-12gb",
+    "name": "OnePlus 15 12GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "OnePlus 15 12GB",
+    "aliases": [
+      "oneplus 15 12gb",
+      "oneplus 15 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 153,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "OnePlus 15 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "OnePlus 15 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "OnePlus 15 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "OnePlus 15 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "OnePlus 15 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "OnePlus 15 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "OnePlus 15 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "OnePlus 15 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "OnePlus 15 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "OnePlus 15 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "OnePlus 15 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "OnePlus 15 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "OnePlus 15 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "OnePlus 15 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "OnePlus 15 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "oneplus-15-16gb",
+    "name": "OnePlus 15 16GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "OnePlus 15 16GB",
+    "aliases": [
+      "oneplus 15 16gb",
+      "oneplus 15 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 154,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "OnePlus 15 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "OnePlus 15 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "OnePlus 15 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "OnePlus 15 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "OnePlus 15 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "OnePlus 15 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "OnePlus 15 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "OnePlus 15 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "OnePlus 15 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "OnePlus 15 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "OnePlus 15 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "OnePlus 15 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "OnePlus 15 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "OnePlus 15 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "OnePlus 15 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "oppo-find-x9-pro-16gb",
+    "name": "OPPO Find X9 Pro 16GB · Dimensity 9500",
+    "shortName": "OPPO Find X9 Pro 16GB",
+    "aliases": [
+      "oppo find x9 pro 16gb",
+      "oppo find x9 pro 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "mediatek",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 155,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "OPPO Find X9 Pro 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "OPPO Find X9 Pro 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "OPPO Find X9 Pro 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "OPPO Find X9 Pro 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "OPPO Find X9 Pro 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "OPPO Find X9 Pro 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "OPPO Find X9 Pro 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "OPPO Find X9 Pro 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "OPPO Find X9 Pro 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "OPPO Find X9 Pro 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "OPPO Find X9 Pro 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "OPPO Find X9 Pro 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "OPPO Find X9 Pro 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "OPPO Find X9 Pro 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "OPPO Find X9 Pro 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Dimensity 9500 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Dimensity 9500 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Dimensity 9500 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Dimensity 9500 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Dimensity 9500 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Dimensity 9500 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Dimensity 9500 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Dimensity 9500 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Dimensity 9500 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Dimensity 9500 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Dimensity 9500 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Dimensity 9500 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Dimensity 9500 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Dimensity 9500 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Dimensity 9500 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "vivo-x300-pro-16gb",
+    "name": "vivo X300 Pro 16GB · Dimensity 9500",
+    "shortName": "vivo X300 Pro 16GB",
+    "aliases": [
+      "vivo x300 pro 16gb",
+      "vivo x300 pro 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "mediatek",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 156,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "vivo X300 Pro 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "vivo X300 Pro 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "vivo X300 Pro 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "vivo X300 Pro 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "vivo X300 Pro 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "vivo X300 Pro 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "vivo X300 Pro 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "vivo X300 Pro 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "vivo X300 Pro 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "vivo X300 Pro 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "vivo X300 Pro 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "vivo X300 Pro 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "vivo X300 Pro 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "vivo X300 Pro 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "vivo X300 Pro 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Dimensity 9500 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Dimensity 9500 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Dimensity 9500 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Dimensity 9500 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Dimensity 9500 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Dimensity 9500 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Dimensity 9500 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Dimensity 9500 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Dimensity 9500 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Dimensity 9500 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Dimensity 9500 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Dimensity 9500 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Dimensity 9500 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Dimensity 9500 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Dimensity 9500 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "vivo-x500-pro-12gb",
+    "name": "vivo X500 Pro 12GB · Dimensity 9600 Pro",
+    "shortName": "vivo X500 Pro 12GB",
+    "aliases": [
+      "vivo x500 pro 12gb",
+      "vivo x500 pro 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "mediatek",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 157,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "vivo X500 Pro 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "vivo X500 Pro 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "vivo X500 Pro 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "vivo X500 Pro 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "vivo X500 Pro 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "vivo X500 Pro 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "vivo X500 Pro 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "vivo X500 Pro 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "vivo X500 Pro 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "vivo X500 Pro 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "vivo X500 Pro 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "vivo X500 Pro 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "vivo X500 Pro 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "vivo X500 Pro 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "vivo X500 Pro 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Dimensity 9600 Pro · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Dimensity 9600 Pro · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Dimensity 9600 Pro · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Dimensity 9600 Pro · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Dimensity 9600 Pro · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Dimensity 9600 Pro · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Dimensity 9600 Pro · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Dimensity 9600 Pro · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Dimensity 9600 Pro · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Dimensity 9600 Pro · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Dimensity 9600 Pro · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Dimensity 9600 Pro · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Dimensity 9600 Pro · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Dimensity 9600 Pro · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Dimensity 9600 Pro · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "vivo-x500-pro-16gb",
+    "name": "vivo X500 Pro 16GB · Dimensity 9600 Pro",
+    "shortName": "vivo X500 Pro 16GB",
+    "aliases": [
+      "vivo x500 pro 16gb",
+      "vivo x500 pro 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "mediatek",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 158,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "vivo X500 Pro 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "vivo X500 Pro 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "vivo X500 Pro 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "vivo X500 Pro 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "vivo X500 Pro 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "vivo X500 Pro 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "vivo X500 Pro 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "vivo X500 Pro 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "vivo X500 Pro 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "vivo X500 Pro 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "vivo X500 Pro 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "vivo X500 Pro 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "vivo X500 Pro 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "vivo X500 Pro 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "vivo X500 Pro 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Dimensity 9600 Pro · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Dimensity 9600 Pro · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Dimensity 9600 Pro · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Dimensity 9600 Pro · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Dimensity 9600 Pro · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Dimensity 9600 Pro · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Dimensity 9600 Pro · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Dimensity 9600 Pro · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Dimensity 9600 Pro · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Dimensity 9600 Pro · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Dimensity 9600 Pro · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Dimensity 9600 Pro · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Dimensity 9600 Pro · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Dimensity 9600 Pro · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Dimensity 9600 Pro · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "honor-magic8-pro-12gb",
+    "name": "HONOR Magic8 Pro 12GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "HONOR Magic8 Pro 12GB",
+    "aliases": [
+      "honor magic8 pro 12gb",
+      "honor magic8 pro 12 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 12,
+    "defaultRamGB": 12,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 159,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "HONOR Magic8 Pro 12GB · Safe Usable AI Memory ≈ 7.2 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "HONOR Magic8 Pro 12GB · 안전 가용 AI 메모리 ≈ 7.2 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "HONOR Magic8 Pro 12GB · 安全利用可能AIメモリ ≈ 7.2 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "HONOR Magic8 Pro 12GB · 系统安全可用 AI 显存 ≈ 7.2 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "HONOR Magic8 Pro 12GB · 系統安全可用 AI 記憶體 ≈ 7.2 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "HONOR Magic8 Pro 12GB · Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "HONOR Magic8 Pro 12GB · Memori AI Aman Tersedia ≈ 7.2 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "HONOR Magic8 Pro 12GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "HONOR Magic8 Pro 12GB · Memoria Segura para IA ≈ 7.2 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "HONOR Magic8 Pro 12GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "HONOR Magic8 Pro 12GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "HONOR Magic8 Pro 12GB · Mémoire IA sûre disponible ≈ 7.2 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "HONOR Magic8 Pro 12GB · Sicher nutzbarer KI-Speicher ≈ 7.2 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "HONOR Magic8 Pro 12GB · Memória Segura para IA ≈ 7.2 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "HONOR Magic8 Pro 12GB · Memoria IA Sicura Disponibile ≈ 7.2 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 12 GB",
+        "Safe Usable AI Memory ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 12 GB",
+        "안전 가용 AI 메모리 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 12 GB",
+        "安全利用可能AIメモリ ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 12 GB",
+        "系统安全可用 AI 显存 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 12 GB",
+        "系統安全可用 AI 記憶體 ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 12 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 12 GB",
+        "Memori AI Aman Tersedia ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 12 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 12 GB",
+        "Memoria Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 12 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 12 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 12 GB",
+        "Mémoire IA sûre disponible ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 12 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 12 GB",
+        "Memória Segura para IA ≈ 7.2 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 12 GB",
+        "Memoria IA Sicura Disponibile ≈ 7.2 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "honor-magic8-pro-16gb",
+    "name": "HONOR Magic8 Pro 16GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "HONOR Magic8 Pro 16GB",
+    "aliases": [
+      "honor magic8 pro 16gb",
+      "honor magic8 pro 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2026,
+    "popularityRank": 160,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "HONOR Magic8 Pro 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "HONOR Magic8 Pro 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "HONOR Magic8 Pro 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "HONOR Magic8 Pro 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "HONOR Magic8 Pro 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "HONOR Magic8 Pro 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "HONOR Magic8 Pro 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "HONOR Magic8 Pro 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "HONOR Magic8 Pro 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "HONOR Magic8 Pro 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "HONOR Magic8 Pro 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "HONOR Magic8 Pro 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "HONOR Magic8 Pro 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "HONOR Magic8 Pro 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "HONOR Magic8 Pro 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "realme-gt-8-pro-16gb",
+    "name": "realme GT 8 Pro 16GB · Snapdragon 8 Elite Gen 5",
+    "shortName": "realme GT 8 Pro 16GB",
+    "aliases": [
+      "realme gt 8 pro 16gb",
+      "realme gt 8 pro 16 gb"
+    ],
+    "category": "smartphone",
+    "vendor": "qualcomm",
+    "architecture": "mobile-npu",
+    "memoryType": "mobile-ram",
+    "vramGB": 16,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 76.8,
+    "fp16Tflops": 6.2,
+    "supportsMultiGpu": false,
+    "isLaptop": false,
+    "isIntegrated": false,
+    "releaseYear": 2025,
+    "popularityRank": 161,
+    "benchmarkScore": 53,
+    "architectureTip": {
+      "en": "realme GT 8 Pro 16GB · Safe Usable AI Memory ≈ 9.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "realme GT 8 Pro 16GB · 안전 가용 AI 메모리 ≈ 9.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "realme GT 8 Pro 16GB · 安全利用可能AIメモリ ≈ 9.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "realme GT 8 Pro 16GB · 系统安全可用 AI 显存 ≈ 9.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "realme GT 8 Pro 16GB · 系統安全可用 AI 記憶體 ≈ 9.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "realme GT 8 Pro 16GB · Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "realme GT 8 Pro 16GB · Memori AI Aman Tersedia ≈ 9.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "realme GT 8 Pro 16GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "realme GT 8 Pro 16GB · Memoria Segura para IA ≈ 9.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "realme GT 8 Pro 16GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "realme GT 8 Pro 16GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "realme GT 8 Pro 16GB · Mémoire IA sûre disponible ≈ 9.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "realme GT 8 Pro 16GB · Sicher nutzbarer KI-Speicher ≈ 9.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "realme GT 8 Pro 16GB · Memória Segura para IA ≈ 9.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "realme GT 8 Pro 16GB · Memoria IA Sicura Disponibile ≈ 9.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "highlights": {
+      "en": [
+        "Snapdragon 8 Elite Gen 5 · System RAM 16 GB",
+        "Safe Usable AI Memory ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ko": [
+        "Snapdragon 8 Elite Gen 5 · 시스템 RAM 16 GB",
+        "안전 가용 AI 메모리 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ja": [
+        "Snapdragon 8 Elite Gen 5 · システムRAM 16 GB",
+        "安全利用可能AIメモリ ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-cn": [
+        "Snapdragon 8 Elite Gen 5 · 系统内存 (RAM) 16 GB",
+        "系统安全可用 AI 显存 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "zh-tw": [
+        "Snapdragon 8 Elite Gen 5 · 系統記憶體 (RAM) 16 GB",
+        "系統安全可用 AI 記憶體 ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "vi": [
+        "Snapdragon 8 Elite Gen 5 · RAM hệ thống 16 GB",
+        "Bộ nhớ AI khả dụng an toàn ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "id": [
+        "Snapdragon 8 Elite Gen 5 · RAM Sistem 16 GB",
+        "Memori AI Aman Tersedia ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "th": [
+        "Snapdragon 8 Elite Gen 5 · แรมระบบ (RAM) 16 GB",
+        "หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "es": [
+        "Snapdragon 8 Elite Gen 5 · RAM del Sistema 16 GB",
+        "Memoria Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "hi": [
+        "Snapdragon 8 Elite Gen 5 · सिस्टम RAM 16 GB",
+        "सुरक्षित उपलब्ध AI मेमोरी ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "ar": [
+        "Snapdragon 8 Elite Gen 5 · ذاكرة RAM للنظام 16 GB",
+        "الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "fr": [
+        "Snapdragon 8 Elite Gen 5 · RAM système 16 GB",
+        "Mémoire IA sûre disponible ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "de": [
+        "Snapdragon 8 Elite Gen 5 · System-RAM 16 GB",
+        "Sicher nutzbarer KI-Speicher ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "pt": [
+        "Snapdragon 8 Elite Gen 5 · RAM do Sistema 16 GB",
+        "Memória Segura para IA ≈ 9.6 GB · Gemma 4 E4B"
+      ],
+      "it": [
+        "Snapdragon 8 Elite Gen 5 · RAM di Sistema 16 GB",
+        "Memoria IA Sicura Disponibile ≈ 9.6 GB · Gemma 4 E4B"
+      ]
+    }
+  },
+  {
+    "slug": "huawei-matebook-14-2024",
+    "name": "HUAWEI MateBook 14 (2024) · Core Ultra 7 155H · Intel Arc · 16GB",
+    "shortName": "HUAWEI MateBook 14 (2024)",
+    "aliases": [
+      "huawei matebook 14",
+      "matebook 14 2024",
+      "matebook 14 155h"
+    ],
+    "category": "integrated-gpu",
+    "vendor": "intel",
+    "architecture": "integrated",
+    "memoryType": "unified-memory",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 90,
+    "fp16Tflops": 4.5,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": true,
+    "releaseYear": 2024,
+    "popularityRank": 162,
+    "benchmarkScore": 35,
+    "architectureTip": {
+      "en": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU relies on shared system RAM rather than fast dedicated VRAM. Compact 3B–7B chat models can run slowly via CPU/Vulkan, while Free Cloud AIs (ChatGPT Free, Gemini Notebook, Perplexity) deliver dramatically faster everyday results.",
+      "ko": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU은(는) 전용 VRAM 대신 시스템 RAM을 공유하는 내장 그래픽입니다. 3B~7B 경량 모델은 가볍게 체험할 수 있으나, 일상·학습 생산성은 무료 클라우드 AI 조합(ChatGPT 무료·Gemini Notebook·Perplexity)과 병행하는 편이 훨씬 쾌적합니다.",
+      "ja": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPUは共有メモリを使う内蔵GPUのため、3B〜7Bの軽量モデルは動作するものの速度は控えめです。日常作業には無料クラウドAI（ChatGPT無料版・Gemini Notebook・Perplexity）の併用が最も効率的です。",
+      "zh-cn": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU 使用共享系统内存，没有高速独立显存。通过 CPU/Vulkan 可以运行 3B–7B 轻量对话模型，但速度较慢。日常使用免费云端 AI（ChatGPT Free、Gemini Notebook、Perplexity），响应速度会快得多。",
+      "zh-tw": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU 仰賴共享系統 RAM，而非高速獨立 VRAM。精巧的 3B–7B 對話模型可透過 CPU/Vulkan 緩慢執行，而免費雲端 AI（ChatGPT 免費版、Gemini Notebook、Perplexity）在日常使用上則能提供明顯更快的回應。",
+      "vi": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU phụ thuộc vào RAM hệ thống dùng chung thay vì VRAM riêng tốc độ cao. Các mô hình chat gọn nhẹ 3B–7B có thể chạy chậm qua CPU/Vulkan, trong khi các Cloud AI miễn phí (ChatGPT Free, Gemini Notebook, Perplexity) cho kết quả hằng ngày nhanh hơn vượt trội.",
+      "id": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU mengandalkan RAM sistem yang dipakai bersama, bukan VRAM khusus berkecepatan tinggi. Model chat ringan 3B–7B bisa berjalan lambat lewat CPU/Vulkan, sedangkan Cloud AI gratis (ChatGPT Free, Gemini Notebook, Perplexity) memberikan hasil jauh lebih cepat untuk kebutuhan sehari-hari.",
+      "th": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU ใช้ RAM ระบบแบบแชร์ร่วมกันแทนที่จะเป็น VRAM แยกความเร็วสูง โมเดลแชตขนาดกะทัดรัด 3B–7B สามารถรันได้ช้าๆ ผ่าน CPU/Vulkan ขณะที่ Cloud AI ฟรี (ChatGPT Free, Gemini Notebook, Perplexity) ให้ผลลัพธ์การใช้งานประจำวันที่เร็วกว่าอย่างเห็นได้ชัด",
+      "es": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU comparte la RAM del sistema en lugar de VRAM dedicada. Puede probar modelos ligeros de 3B–7B, pero para uso diario rápido conviene combinarlo con IAs gratuitas en la nube (ChatGPT Free, Gemini Notebook y Perplexity).",
+      "hi": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU साझा सिस्टम RAM का उपयोग करता है। छोटे 3B मॉडल हल्के नोट्स के लिए चल सकते हैं, जबकि रोज़मर्रा के काम के लिए 100% मुफ्त Cloud AI कॉम्बो (ChatGPT Free, Gemini Notebook, Perplexity) कहीं अधिक तेज़ है।",
+      "ar": "HUAWEI MateBook 14 (2024) · يعتمد Intel Core Ultra Arc Integrated GPU على ذاكرة النظام المشتركة. يمكن تشغيل نماذج 3B الخفيفة للملاحظات، بينما توفر أدوات Cloud AI المجانية (ChatGPT Free وGemini Notebook وPerplexity) سرعة وجودة أعلى بكثير.",
+      "fr": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU utilise la RAM partagée. Les modèles légers 3B conviennent aux notes rapides, tandis que le Combo Cloud AI 100 % gratuit (ChatGPT Free, Gemini Notebook, Perplexity) offre des réponses bien plus rapides.",
+      "de": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU nutzt geteilten Arbeitsspeicher. Kompakte 3B-Modelle funktionieren für kurze Notizen, während kostenlose Cloud-KI (ChatGPT Free, Gemini Notebook, Perplexity) deutlich schneller arbeitet.",
+      "pt": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU usa memória RAM compartilhada. Modelos leves 3B funcionam para notas rápidas, mas o Combo Cloud AI 100% grátis (ChatGPT Free, Gemini Notebook, Perplexity) entrega resultados muito mais rápidos.",
+      "it": "HUAWEI MateBook 14 (2024) · Intel Core Ultra Arc Integrated GPU utilizza RAM condivisa. I modelli leggeri 3B vanno bene per note offline, mentre il Combo Cloud AI 100% gratis (ChatGPT Free, Gemini Notebook, Perplexity) è molto più veloce."
+    },
+    "highlights": {
+      "en": [
+        "Core Ultra 7 155H · Intel Arc",
+        "System RAM 16 GB · Safe Usable AI Memory ≈ 8 GB"
+      ],
+      "ko": [
+        "Core Ultra 7 155H · Intel Arc",
+        "시스템 RAM 16 GB · 안전 가용 AI 메모리 ≈ 8 GB"
+      ],
+      "ja": [
+        "Core Ultra 7 155H · Intel Arc",
+        "システムRAM 16 GB · 安全利用可能AIメモリ ≈ 8 GB"
+      ],
+      "zh-cn": [
+        "Core Ultra 7 155H · Intel Arc",
+        "系统内存 (RAM) 16 GB · 系统安全可用 AI 显存 ≈ 8 GB"
+      ],
+      "zh-tw": [
+        "Core Ultra 7 155H · Intel Arc",
+        "系統記憶體 (RAM) 16 GB · 系統安全可用 AI 記憶體 ≈ 8 GB"
+      ],
+      "vi": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM hệ thống 16 GB · Bộ nhớ AI khả dụng an toàn ≈ 8 GB"
+      ],
+      "id": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM Sistem 16 GB · Memori AI Aman Tersedia ≈ 8 GB"
+      ],
+      "th": [
+        "Core Ultra 7 155H · Intel Arc",
+        "แรมระบบ (RAM) 16 GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 8 GB"
+      ],
+      "es": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM del Sistema 16 GB · Memoria Segura para IA ≈ 8 GB"
+      ],
+      "hi": [
+        "Core Ultra 7 155H · Intel Arc",
+        "सिस्टम RAM 16 GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 8 GB"
+      ],
+      "ar": [
+        "Core Ultra 7 155H · Intel Arc",
+        "ذاكرة RAM للنظام 16 GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 8 GB"
+      ],
+      "fr": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM système 16 GB · Mémoire IA sûre disponible ≈ 8 GB"
+      ],
+      "de": [
+        "Core Ultra 7 155H · Intel Arc",
+        "System-RAM 16 GB · Sicher nutzbarer KI-Speicher ≈ 8 GB"
+      ],
+      "pt": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM do Sistema 16 GB · Memória Segura para IA ≈ 8 GB"
+      ],
+      "it": [
+        "Core Ultra 7 155H · Intel Arc",
+        "RAM di Sistema 16 GB · Memoria IA Sicura Disponibile ≈ 8 GB"
+      ]
+    }
+  },
+  {
+    "slug": "lenovo-legion-5-16irx9-4060",
+    "name": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB",
+    "shortName": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB",
+    "aliases": [
+      "lenovo legion 5 16irx9 4060",
+      "legion 5 4060"
+    ],
+    "category": "laptop-gpu",
+    "vendor": "nvidia",
+    "architecture": "cuda",
+    "memoryType": "dedicated-vram",
+    "vramGB": 8,
+    "defaultRamGB": 16,
+    "memoryBandwidthGBs": 256,
+    "fp16Tflops": 26,
+    "supportsMultiGpu": false,
+    "isLaptop": true,
+    "isIntegrated": false,
+    "releaseYear": 2024,
+    "popularityRank": 163,
+    "benchmarkScore": 58,
+    "architectureTip": {
+      "en": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) runs CUDA natively for fast LLM chat and coding via LM Studio or Ollama. Always plug in your laptop power adapter and ensure Windows Graphics Settings routes AI apps to the discrete NVIDIA GPU instead of integrated graphics.",
+      "ko": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB)은(는) NVIDIA CUDA를 네이티브로 지원해 LM Studio·Ollama에서 빠른 로컬 AI 실행이 가능합니다. 노트북 전원 어댑터를 반드시 연결하고, 윈도우 그래픽 설정에서 내장 GPU 대신 외장 RTX가 선택되도록 확인하세요.",
+      "ja": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB)はNVIDIA CUDAにネイティブ対応し、LM StudioやOllamaで高速に動作します。ノートPCでは必ずACアダプターを接続し、内蔵GPUではなくRTX側が使われていることを確認してください。",
+      "zh-cn": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) 原生支持 CUDA，通过 LM Studio 或 Ollama 运行大语言模型，聊天和编程响应迅速。使用时请始终为笔记本电脑接通电源，并在 Windows「图形设置」中确认 AI 应用使用的是 NVIDIA 独显，而非集成显卡。",
+      "zh-tw": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) 原生支援 CUDA，透過 LM Studio 或 Ollama 可快速進行 LLM 對話與寫程式。使用時務必插上筆電電源變壓器，並確認在 Windows 圖形設定中將 AI 應用程式指定由獨立 NVIDIA GPU 執行，而非內建顯示晶片。",
+      "vi": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) hỗ trợ chạy CUDA gốc cho tốc độ chat LLM và lập trình nhanh qua LM Studio hoặc Ollama. Hãy luôn cắm sạc laptop và đảm bảo Windows Graphics Settings định tuyến các ứng dụng AI sang GPU rời NVIDIA thay vì đồ họa tích hợp.",
+      "id": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) mendukung CUDA secara native untuk chat dan coding cepat dengan LLM lewat LM Studio atau Ollama. Selalu sambungkan adaptor daya laptop dan pastikan Pengaturan Grafis Windows mengarahkan aplikasi AI ke GPU diskret NVIDIA, bukan grafis terintegrasi.",
+      "th": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) รัน CUDA ได้โดยตรงเพื่อการแชตและเขียนโค้ดด้วย LLM ที่รวดเร็วผ่าน LM Studio หรือ Ollama ควรเสียบสายชาร์จโน้ตบุ๊กไว้เสมอ และตั้งค่าใน Windows Graphics Settings ให้แอป AI เรียกใช้การ์ดจอแยก NVIDIA GPU แทนการ์ดจอออนบอร์ด",
+      "es": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) usa CUDA de forma nativa para ejecutar modelos rápidos en LM Studio u Ollama. Conecta siempre el cargador de tu portátil y verifica que Windows asigne la GPU NVIDIA dedicada y no los gráficos integrados.",
+      "hi": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) (8GB VRAM, 256 GB/s) CUDA के माध्यम से LM Studio और Ollama में तेज़ लोकल AI चलाता है। बेहतर प्रदर्शन के लिए Flash Attention चालू करें और लैपटॉप चार्जर लगाकर रखें।",
+      "ar": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · يدعم NVIDIA GeForce RTX 4060 Laptop (8GB) (8GB VRAM، عرض نطاق 256 GB/s) تقنية CUDA أصلياً لتشغيل LM Studio وOllama بسرعة عالية. احرص على توصيل الشاحن وتفعيل البطاقة المنفصلة في إعدادات Windows.",
+      "fr": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) (8 Go VRAM, 256 Go/s) exploite CUDA nativement pour exécuter LM Studio et Ollama rapidement. Gardez le chargeur branché pour éviter le bridage GPU.",
+      "de": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) (8 GB VRAM, 256 GB/s) nutzt CUDA nativ für schnelle lokale LLMs in LM Studio und Ollama. Schließen Sie das Netzteil an und prüfen Sie die Windows-GPU-Zuweisung.",
+      "pt": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) (8GB VRAM, 256 GB/s) roda CUDA nativamente com alta velocidade no LM Studio e Ollama. Mantenha o carregador conectado para desempenho máximo.",
+      "it": "Lenovo Legion 5 16IRX9 · RTX 4060 8GB · NVIDIA GeForce RTX 4060 Laptop (8GB) (8GB VRAM, 256 GB/s) sfrutta CUDA nativamente per chat e codice veloci in LM Studio e Ollama. Tieni collegato il caricatore per la massima velocità."
+    },
+    "highlights": {
+      "en": [
+        "RTX 4060 Laptop 8GB",
+        "System RAM 16 GB · Safe Usable AI Memory ≈ 7 GB"
+      ],
+      "ko": [
+        "RTX 4060 Laptop 8GB",
+        "시스템 RAM 16 GB · 안전 가용 AI 메모리 ≈ 7 GB"
+      ],
+      "ja": [
+        "RTX 4060 Laptop 8GB",
+        "システムRAM 16 GB · 安全利用可能AIメモリ ≈ 7 GB"
+      ],
+      "zh-cn": [
+        "RTX 4060 Laptop 8GB",
+        "系统内存 (RAM) 16 GB · 系统安全可用 AI 显存 ≈ 7 GB"
+      ],
+      "zh-tw": [
+        "RTX 4060 Laptop 8GB",
+        "系統記憶體 (RAM) 16 GB · 系統安全可用 AI 記憶體 ≈ 7 GB"
+      ],
+      "vi": [
+        "RTX 4060 Laptop 8GB",
+        "RAM hệ thống 16 GB · Bộ nhớ AI khả dụng an toàn ≈ 7 GB"
+      ],
+      "id": [
+        "RTX 4060 Laptop 8GB",
+        "RAM Sistem 16 GB · Memori AI Aman Tersedia ≈ 7 GB"
+      ],
+      "th": [
+        "RTX 4060 Laptop 8GB",
+        "แรมระบบ (RAM) 16 GB · หน่วยความจำ AI ที่ใช้ได้ปลอดภัย ≈ 7 GB"
+      ],
+      "es": [
+        "RTX 4060 Laptop 8GB",
+        "RAM del Sistema 16 GB · Memoria Segura para IA ≈ 7 GB"
+      ],
+      "hi": [
+        "RTX 4060 Laptop 8GB",
+        "सिस्टम RAM 16 GB · सुरक्षित उपलब्ध AI मेमोरी ≈ 7 GB"
+      ],
+      "ar": [
+        "RTX 4060 Laptop 8GB",
+        "ذاكرة RAM للنظام 16 GB · الذاكرة الآمنة المتاحة للذكاء الاصطناعي ≈ 7 GB"
+      ],
+      "fr": [
+        "RTX 4060 Laptop 8GB",
+        "RAM système 16 GB · Mémoire IA sûre disponible ≈ 7 GB"
+      ],
+      "de": [
+        "RTX 4060 Laptop 8GB",
+        "System-RAM 16 GB · Sicher nutzbarer KI-Speicher ≈ 7 GB"
+      ],
+      "pt": [
+        "RTX 4060 Laptop 8GB",
+        "RAM do Sistema 16 GB · Memória Segura para IA ≈ 7 GB"
+      ],
+      "it": [
+        "RTX 4060 Laptop 8GB",
+        "RAM di Sistema 16 GB · Memoria IA Sicura Disponibile ≈ 7 GB"
       ]
     }
   }

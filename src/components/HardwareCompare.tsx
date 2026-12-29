@@ -30,7 +30,7 @@ export function HardwareCompare({ lang, family, devices, models, labels }: Props
     const valid = (slug: string | null): slug is string => devices.some(d => d.slug === slug);
     setPair([valid(first) ? first : a, valid(second) ? second : first === b ? a : b]);
     setTask(query.get('task') === 'coding' && !mobile ? 'coding' : 'chat');
-    setLong(query.get('context') === 'long' && !mobile);
+    setLong(query.get('context') === 'long');
   }, [family, devices, mobile]);
 
   const rows = models.filter(m => mobile || (task === 'chat' ? m.category !== 'coding' : m.category === 'coding'))
@@ -48,20 +48,20 @@ export function HardwareCompare({ lang, family, devices, models, labels }: Props
     : ['mistral-5-nano-preview', 'qwen-4-35b-a3b', 'gemma-4-31b', 'qwen-3-8-27b', 'gemma-4-12b', 'qwen-3-5-9b', 'qwen-3-5-4b-mobile', 'qwen-3-5-2b'];
   return (
     <section className="space-y-4">
-      {!mobile && <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        {!mobile && <div className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">
           {(['chat', 'coding'] as const).map(k => (
             <button key={k} type="button" aria-pressed={task === k} onClick={() => setTask(k)}
               className="rounded-lg px-3 py-2 text-sm font-bold aria-pressed:bg-blue-600 aria-pressed:text-white">
               {labels[k]}
             </button>
           ))}
-        </div>
+        </div>}
         <label className="flex cursor-pointer items-center gap-2 text-sm font-semibold">
           <input className="size-4 accent-blue-600" type="checkbox" checked={long} onChange={e => setLong(e.target.checked)} />
           {labels.long} (32K+)
         </label>
-      </div>}
+      </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {cards.map(({ device, profile, budget, results }, i) => {
           const side = i ? 'B' : 'A';

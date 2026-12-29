@@ -38,8 +38,15 @@ const LOCALES = [
   'it',
 ];
 const PRIORITY_LOCALES = ['en', 'ko', 'ja', 'zh-cn', 'zh-tw', 'vi', 'id', 'th', 'es'];
-const CORE_PATHS = ['', 'mac/', 'rtx/', 'laptop/', 'iphone/', 'galaxy/', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
+const CORE_PATHS = ['', 'mac/', 'rtx/', 'laptop/', 'iphone/', 'galaxy/', 'android/', 'shorts/', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
 const PRIORITY_DEVICES = [
+  'mac-mini-m4-16gb',
+  'oneplus-15-16gb',
+  'xiaomi-18-pro-12gb',
+  'redmi-note-15-pro-plus-5g-8gb',
+  'poco-f8-ultra-12gb',
+  'huawei-matebook-14-2024',
+  'lenovo-legion-5-16irx9-4060',
   'nvidia-dgx-spark-128gb',
   'mac-mini-m4-24gb',
   'mac-mini-m4-pro-64gb',
