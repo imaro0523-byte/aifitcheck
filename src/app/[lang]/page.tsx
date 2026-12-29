@@ -26,6 +26,9 @@ import {
   TRENDS_CATALOG,
 } from '@/lib/catalog';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
+import { MacLink } from '@/components/mac/MacLink';
+import { trendWindow } from '@/lib/trend-window';
+import { macCopy } from '@/lib/mac-copy';
 import { AdSlot } from '@/components/AdSlot';
 
 export function generateStaticParams() {
@@ -62,6 +65,7 @@ export default async function LocaleHomePage({
   const newsCopy = translateUi(lang, getNewsUiCopy(lang));
   const roiCopy = translateUi(lang, getRoiUiCopy(lang));
   const trendsCopy = translateUi(lang, getTrendsUiCopy(lang));
+  const week = trendWindow(NEWS_ISSUES);
   const popularDevices = getPopularDevices(12);
   const topModels = LOCAL_MODELS.slice(0, 12);
 
@@ -117,6 +121,7 @@ export default async function LocaleHomePage({
         )}
         midEditorialSlot={
           <div className="space-y-6">
+            <MacLink lang={lang} />
             {/* Hardware ROI Calculator + AI Practical Trends Feature Strip */}
             <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Link
@@ -151,11 +156,20 @@ export default async function LocaleHomePage({
                     {trendsCopy.homeCardBadge}
                   </span>
                   <h2 className="mt-3 text-lg font-extrabold leading-snug text-slate-900 group-hover:text-violet-700 dark:text-white dark:group-hover:text-violet-300">
-                    {trendsCopy.homeCardTitle}
+                    {trendsCopy.navLabel} · {macCopy(lang).week}
                   </h2>
                   <p className="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-                    {trendsCopy.homeCardSubtitle}
+                    {week?.total ? macCopy(lang).share : trendsCopy.homeCardSubtitle}
                   </p>
+                  {week && week.total > 0 && week.topics.slice(0, 3).map(topic => (
+                    <div key={topic.category} className="mt-2 flex items-center gap-2 text-xs">
+                      <span className="flex-1">{newsCopy.categories[topic.category]}</span>
+                      <span className="w-24 rounded bg-slate-200 dark:bg-slate-700">
+                        <span className="block h-1.5 rounded bg-violet-500" style={{width: `${topic.share}%`}} />
+                      </span>
+                      <bdi dir="ltr">{topic.prior != null && `${topic.prior}% → `}{topic.share}%</bdi>
+                    </div>
+                  ))}
                 </div>
                 <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-extrabold text-violet-700 dark:text-violet-400">
                   <span>{trendsCopy.homeCardCta}</span>

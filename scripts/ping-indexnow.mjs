@@ -38,7 +38,7 @@ const LOCALES = [
   'it',
 ];
 const PRIORITY_LOCALES = ['en', 'ko', 'ja', 'zh-cn', 'zh-tw', 'vi', 'id', 'th', 'es'];
-const CORE_PATHS = ['', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
+const CORE_PATHS = ['', 'mac/', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
 const PRIORITY_DEVICES = [
   'nvidia-dgx-spark-128gb',
   'mac-mini-m4-24gb',
@@ -66,7 +66,7 @@ const PRIORITY_MODELS = [
 function collectUrls() {
   const urls = new Set([`${SITE_URL}/`]);
 
-  // All 10 locales x core hubs (70 URLs)
+  // All locales and core hubs
   for (const lang of LOCALES) {
     for (const p of CORE_PATHS) {
       urls.add(`${SITE_URL}/${lang}/${p}`);

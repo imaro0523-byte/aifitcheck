@@ -202,7 +202,8 @@ export default async function NewsIssueDetailPage({
         {issue.stories.map((story, idx) => (
           <div
             key={story.id}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7 dark:border-slate-800 dark:bg-slate-900"
+            id={`story-${story.id}`}
+            className="scroll-mt-32 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-7 dark:border-slate-800 dark:bg-slate-900"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">

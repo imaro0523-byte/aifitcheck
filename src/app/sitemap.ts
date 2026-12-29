@@ -73,6 +73,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
 
     entries.push({
+      url: `${SITE_URL}/${locale}/mac/`,
+      lastModified: new Date(Math.max(siteLatestDate.getTime(), Date.parse('2026-12-29'))),
+      changeFrequency: 'weekly',
+      priority: 0.9,
+      alternates: getAlts('/mac/'),
+    });
+
+    entries.push({
       url: `${SITE_URL}/${locale}/rankings/`,
       lastModified: rankingsDate,
       changeFrequency: 'weekly',
@@ -90,7 +98,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     entries.push({
       url: `${SITE_URL}/${locale}/trends/`,
-      lastModified: trendsDate,
+      lastModified: new Date(Math.max(trendsDate.getTime(), newsDate.getTime(), rankingsDate.getTime(), Date.parse('2026-12-29'))),
       changeFrequency: 'daily',
       priority: 0.9,
       alternates: getAlts('/trends/'),
