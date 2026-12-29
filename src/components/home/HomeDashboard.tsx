@@ -1,6 +1,7 @@
 'use client';
 
 import { fillUi } from '@/lib/fill-ui';
+import { modelsFor } from '@/lib/compare';
 import type { HomeCopy } from '@/lib/home-i18n';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
@@ -313,7 +314,13 @@ export function HomeDashboard({
   }, [runLiveScan]);
 
   const report = useMemo(
-    () => buildHybridDiagnosisReport(profile, models, cloudServices),
+    () => {
+      if (profile.memoryType !== 'mobile-ram' || !profile.deviceSlug) {
+        return buildHybridDiagnosisReport(profile, models, cloudServices);
+      }
+      const apps = modelsFor(profile.deviceSlug.startsWith('iphone-') ? 'iphone' : 'galaxy', models);
+      return buildHybridDiagnosisReport(profile, [...models.filter(m => m.category !== 'mobile'), ...apps], cloudServices);
+    },
     [profile, models, cloudServices]
   );
 

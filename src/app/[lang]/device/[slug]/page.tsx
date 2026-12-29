@@ -1,3 +1,4 @@
+import { familyOf, modelsFor, portableTextModel } from '@/lib/compare';
 import { translateUi } from '@/lib/ui-text';
 import { fillUi } from '@/lib/fill-ui';
 import { pickLang } from '@/lib/pick-lang';
@@ -30,7 +31,7 @@ import {
   buildProfileFromDevice,
 } from '@/lib/calculator';
 import { AdSlot } from '@/components/AdSlot';
-import { MacLink } from '@/components/mac/MacLink';
+import { CompareLinks } from '@/components/CompareLinks';
 
 export function generateStaticParams() {
   const params: { lang: string; slug: string }[] = [];
@@ -96,9 +97,15 @@ export default async function DeviceDetailPage({
 
   const dict = getDictionary(lang);
   const profile = buildProfileFromDevice(device, { source: 'manual-selection' });
+  const family = familyOf(device);
+  const mobile = device.memoryType === 'mobile-ram';
+  const candidates = mobile
+    ? modelsFor(family === 'iphone' ? 'iphone' : 'galaxy', LOCAL_MODELS)
+    : LOCAL_MODELS.filter(m => m.category !== 'mobile' || portableTextModel(m) ||
+      (family === 'mac' && m.slug === 'draw-things-sdxl-turbo'));
   const report = buildHybridDiagnosisReport(
     profile,
-    LOCAL_MODELS,
+    candidates,
     CLOUD_AI_CATALOG.services
   );
 
@@ -191,7 +198,7 @@ export default async function DeviceDetailPage({
             </h1>
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
               {dict.scanner.scoreLabel}: <strong>{report.score}/100</strong> ({report.grade}) ·{' '}
-              {dict.deviceDetail.runnableModelsCount}: <strong>{report.runnableCount}/{LOCAL_MODELS.length}</strong>
+              {dict.deviceDetail.runnableModelsCount}: <strong>{report.runnableCount}/{candidates.length}</strong>
             </p>
           </div>
 
@@ -204,8 +211,8 @@ export default async function DeviceDetailPage({
           </Link>
         </div>
 
-        {device.category === 'apple-silicon' && (
-          <div className="mt-5"><MacLink lang={lang} slug={device.slug} /></div>
+        {family && (
+          <div className="mt-5"><CompareLinks lang={lang} device={device} /></div>
         )}
         {/* Spec Cards */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -357,7 +364,7 @@ export default async function DeviceDetailPage({
                 <th className="px-4 py-3">Model</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Est. Speed</th>
-                <th className="px-4 py-3">{device.category === 'apple-silicon' ? 'Artificial Analysis' : dict.modelCard.cloudEquivPrefix}</th>
+                <th className="px-4 py-3">{mobile ? dict.modelCard.installButton : family ? 'Artificial Analysis' : dict.modelCard.cloudEquivPrefix}</th>
                 <th className="px-4 py-3">{dict.modelCard.diskLabel}</th>
               </tr>
             </thead>
@@ -386,9 +393,9 @@ export default async function DeviceDetailPage({
                       {rec.estimatedSpeed} {rec.model.speedUnit}
                     </td>
                     <td className="px-4 py-3 text-xs text-blue-700 dark:text-blue-300">
-                      {device.category === 'apple-silicon'
-                        ? ['qwen-3-5-9b', 'gemma-4-26b-a4b'].includes(rec.model.slug)
-                          ? <Link className="hover:underline" href={`/${lang}/mac/?mac=${device.slug}#quality`}>Claude · Codex · Gemini ↗</Link>
+                      {mobile ? rec.model.installGuide.guiToolName : family
+                        ? ['qwen-4-35b-a3b', 'meta-muse-glimmer-1-5-30b', 'deepseek-v4-1-flash-1214'].includes(rec.model.slug)
+                          ? <Link className="hover:underline" href={`/${lang}/${family}/?device=${device.slug}#quality`}>Claude · Codex · Gemini ↗</Link>
                           : '—'
                         : rec.model.cloudEquivalent}
                     </td>

@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { isTranslated } from '@/lib/translation-coverage';
+import { families } from '@/lib/compare';
 import type { Locale } from '@/types/schema';
 import {
   buildLocaleAlternates,
@@ -72,12 +73,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: getAlts('/'),
     });
 
-    entries.push({
-      url: `${SITE_URL}/${locale}/mac/`,
+    for (const family of families) entries.push({
+      url: `${SITE_URL}/${locale}/${family}/`,
       lastModified: new Date(Math.max(siteLatestDate.getTime(), Date.parse('2026-12-29'))),
       changeFrequency: 'weekly',
       priority: 0.9,
-      alternates: getAlts('/mac/'),
+      alternates: getAlts(`/${family}/`),
     });
 
     entries.push({

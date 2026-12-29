@@ -261,7 +261,9 @@ function speedTierFor(unit: LocalModelSpec['speedUnit'], value: number): SpeedTi
   }
 }
 
-function classifyStatus(model: LocalModelSpec, profile: HardwareProfile, usable: number): CompatibilityStatus {
+type InferenceSpec = Pick<LocalModelSpec, 'minMemoryGB' | 'recommendedMemoryGB' | 'workloadFactor' | 'speedUnit'>;
+
+function classifyStatus(model: InferenceSpec, profile: HardwareProfile, usable: number): CompatibilityStatus {
   const minMem = Math.max(0, safeNum(model.minMemoryGB));
   const recMem = Math.max(minMem, safeNum(model.recommendedMemoryGB, minMem));
   if (usable >= recMem) return 'optimal';
@@ -269,7 +271,7 @@ function classifyStatus(model: LocalModelSpec, profile: HardwareProfile, usable:
   if (
     isDiscreteGpu(profile) &&
     usable > 0 &&
-    minMem <= usable * 1.4 &&
+    minMem <= round1Ratio(usable * 1.4) &&
     safeNum(profile.ramGB) - 4 >= (minMem - usable) * 1.25
   ) {
     return 'partial-offload';
@@ -277,7 +279,7 @@ function classifyStatus(model: LocalModelSpec, profile: HardwareProfile, usable:
   return 'too-heavy';
 }
 
-export function evaluateModelCompatibility(model: LocalModelSpec, profile: HardwareProfile): ModelRecommendation {
+export function estimateInference(model: InferenceSpec, profile: HardwareProfile) {
   const { usableMemoryGB, totalEffectiveVramGB } = calculateUsableMemoryGB(profile);
   const status = classifyStatus(model, profile, usableMemoryGB);
 
@@ -330,17 +332,24 @@ export function evaluateModelCompatibility(model: LocalModelSpec, profile: Hardw
   const speedTier: SpeedTier = status === 'too-heavy' ? 'too-slow' : speedTierFor(model.speedUnit, estimatedSpeed);
 
   return {
-    model,
     status,
     usableMemoryGB,
     effectiveVramGB: totalEffectiveVramGB,
     offloadRatio,
     estimatedSpeed,
     speedTier,
+  };
+}
+
+export function evaluateModelCompatibility(model: LocalModelSpec, profile: HardwareProfile): ModelRecommendation {
+  const result = estimateInference(model, profile);
+  return {
+    model,
+    ...result,
     downloadMinutesAt100Mbps: calculateDownloadMinutes(model.diskSizeGB),
-    longPdfWarning: usableMemoryGB < minMem + Math.max(0, safeNum(model.longContextExtraGB)),
+    longPdfWarning: result.usableMemoryGB < round1Ratio(safeNum(model.minMemoryGB) + Math.max(0, safeNum(model.longContextExtraGB))),
     showAmdIntelCloudTip: profile.isAmdOrIntelWindows && model.amdIntelWindowsNote,
-    showPowerAdapterTip: profile.isLaptop && status !== 'too-heavy',
+    showPowerAdapterTip: profile.isLaptop && result.status !== 'too-heavy',
     showCloseBackgroundAppsTip: profile.isMobileDevice || profile.category === 'smartphone',
   };
 }
