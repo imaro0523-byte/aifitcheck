@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/es/</link>
     <description>Diagnóstico WebGPU 100% local, calculadora PC vs Cloud AI, rankings y boletín diario.</description>
     <language>es</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:16:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:14:12 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-es.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Test de Hardware IA Local y Noticias IA (Español)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/es/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/es/trends/</guid>
       <description>Diagnóstico WebGPU 100% local, calculadora PC vs Cloud AI, rankings y boletín diario.</description>
+    </item>
+    <item>
+      <title>Anthropic revela una prueba de verificación de dispositivos en Claude Desktop tras críticas de desarrolladores y 2 más</title>
+      <link>https://aispeclab.com/es/news/2026-12-30-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-30-daily-ai-briefing/</guid>
+      <description>Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente.</description>
+      <pubDate>Tue, 29 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Intel detalla el soporte de software y las primeras pruebas de Qwen4 en su GPU D270 de 480GB y 3 más</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-10-daily-ai-briefing/</guid>
       <description>Boletín diario AISpecLab #4: Despliegue de agentes empresariales, cambios en seguridad de código y despliegue local consciente del hardware.</description>
       <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Solar Mini 4.5 en una sola GPU, Amazon Ergo 1.1T Open-Weight y el informe real de 2026</title>
-      <link>https://aispeclab.com/es/news/2026-12-09-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/es/news/2026-12-09-daily-ai-briefing/</guid>
-      <description>Analizamos cómo los modelos compactos para una sola GPU y los agentes abiertos compiten con las suscripciones pagas.</description>
-      <pubDate>Tue, 08 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 para IA Local (2026): VRAM, Velocidad y Precio</title>
