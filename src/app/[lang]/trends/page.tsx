@@ -15,6 +15,9 @@ import { TRENDS_CATALOG } from '@/lib/catalog';
 import { pickText } from '@/lib/i18n';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import { TrendsExplorer } from '@/components/trends/TrendsExplorer';
+import { TrendBoard } from '@/components/trends/TrendBoard';
+import { MacLink } from '@/components/mac/MacLink';
+import { macCopy } from '@/lib/mac-copy';
 import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -34,7 +37,7 @@ export async function generateMetadata({
     locale: lang,
     subpath: '/trends/',
     title: copy.metaTitle,
-    description: copy.metaDescription,
+    description: `${macCopy(lang).share} · Hugging Face · OpenRouter · ${copy.metaDescription}`,
   });
 }
 
@@ -88,13 +91,15 @@ export default async function AiTrendsPage({
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
-          {copy.heroTitle}
+          {copy.navLabel} · {macCopy(lang).week}
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
           {copy.heroSubtitle}
         </p>
       </section>
 
+      <TrendBoard lang={lang} />
+      <MacLink lang={lang} />
       {/* Interactive Playbooks + Live Trend Pulse */}
       <TrendsExplorer copy={copy} locale={lang} catalog={localizeForClient(TRENDS_CATALOG, lang)} />
 

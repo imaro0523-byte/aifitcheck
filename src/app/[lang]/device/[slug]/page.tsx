@@ -30,6 +30,7 @@ import {
   buildProfileFromDevice,
 } from '@/lib/calculator';
 import { AdSlot } from '@/components/AdSlot';
+import { MacLink } from '@/components/mac/MacLink';
 
 export function generateStaticParams() {
   const params: { lang: string; slug: string }[] = [];
@@ -203,6 +204,9 @@ export default async function DeviceDetailPage({
           </Link>
         </div>
 
+        {device.category === 'apple-silicon' && (
+          <div className="mt-5"><MacLink lang={lang} slug={device.slug} /></div>
+        )}
         {/* Spec Cards */}
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-xl bg-slate-50 p-4 dark:bg-slate-950/60">
@@ -353,7 +357,7 @@ export default async function DeviceDetailPage({
                 <th className="px-4 py-3">Model</th>
                 <th className="px-4 py-3">Status</th>
                 <th className="px-4 py-3">Est. Speed</th>
-                <th className="px-4 py-3">{dict.modelCard.cloudEquivPrefix}</th>
+                <th className="px-4 py-3">{device.category === 'apple-silicon' ? 'Artificial Analysis' : dict.modelCard.cloudEquivPrefix}</th>
                 <th className="px-4 py-3">{dict.modelCard.diskLabel}</th>
               </tr>
             </thead>
@@ -382,7 +386,11 @@ export default async function DeviceDetailPage({
                       {rec.estimatedSpeed} {rec.model.speedUnit}
                     </td>
                     <td className="px-4 py-3 text-xs text-blue-700 dark:text-blue-300">
-                      {rec.model.cloudEquivalent}
+                      {device.category === 'apple-silicon'
+                        ? ['qwen-3-5-9b', 'gemma-4-26b-a4b'].includes(rec.model.slug)
+                          ? <Link className="hover:underline" href={`/${lang}/mac/?mac=${device.slug}#quality`}>Claude · Codex · Gemini ↗</Link>
+                          : '—'
+                        : rec.model.cloudEquivalent}
                     </td>
                     <td className="px-4 py-3 text-xs text-slate-600 dark:text-slate-400">
                       {rec.model.diskSizeGB} GB
