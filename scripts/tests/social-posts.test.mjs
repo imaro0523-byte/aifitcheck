@@ -1,6 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { blueskyRecord, devtoArticle, nextGuide, newsPost, guidePost, daysSince } from '../lib/social-posts.mjs';
+import {
+  blueskyRecord,
+  campaignPost,
+  daysSince,
+  DEVICE_CAMPAIGN_POSTS,
+  devtoArticle,
+  guidePost,
+  newsPost,
+  nextCampaignPost,
+  nextGuide,
+  stripTracking,
+  withUtm,
+} from '../lib/social-posts.mjs';
 
 const L = (s) => ({ en: s, ko: s });
 const SITE = 'https://aispeclab.com';
@@ -76,4 +88,27 @@ test('days since the latest date', () => {
   const now = Date.parse('2026-12-23T00:00:00Z');
   assert.equal(daysSince([], now), Infinity);
   assert.equal(daysSince(['2026-12-10T00:00:00Z', '2026-12-20T00:00:00Z'], now), 3);
+});
+
+test('UTM tagging preserves query params and hash fragments, and deduplication strips only UTM', () => {
+  const raw = 'https://aispeclab.com/en/mac/?mac=macbook-air-m4-16gb&compare=macbook-air-m4-24gb#top';
+  const tagged = withUtm(raw, { source: 'bluesky', campaign: 'mac_fit_en', content: 'air' });
+  assert.match(tagged, /mac=macbook-air-m4-16gb/);
+  assert.match(tagged, /utm_source=bluesky/);
+  assert.match(tagged, /utm_campaign=mac_fit_en/);
+  assert.match(tagged, /#top$/);
+  assert.equal(stripTracking(tagged), raw);
+});
+
+test('all curated Bluesky device campaign posts stay within 300 graphemes and deduplicate cleanly', () => {
+  assert.ok(DEVICE_CAMPAIGN_POSTS.length >= 10);
+  const posted = [];
+  for (const entry of DEVICE_CAMPAIGN_POSTS) {
+    const p = campaignPost(entry, SITE);
+    assert.ok(graphemes(p.text) <= 300, `${entry.id} exceeds 300 graphemes`);
+    assert.match(p.url, /utm_source=bluesky/);
+    assert.equal(nextCampaignPost(posted, SITE)?.id, entry.id);
+    posted.push(p.url);
+  }
+  assert.equal(nextCampaignPost(posted, SITE), null);
 });

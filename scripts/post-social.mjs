@@ -14,7 +14,18 @@
  */
 
 import fs from 'node:fs';
-import { blueskyRecord, daysSince, devtoArticle, guidePost, newsPost, newsUrl, nextGuide } from './lib/social-posts.mjs';
+import {
+  blueskyRecord,
+  daysSince,
+  devtoArticle,
+  guidePost,
+  newsPost,
+  newsUrl,
+  nextCampaignPost,
+  nextGuide,
+  stripTracking,
+  withUtm,
+} from './lib/social-posts.mjs';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://aispeclab.com').replace(/\/+$/, '');
 const DRY_RUN = process.argv.includes('--dry-run');
@@ -51,14 +62,40 @@ async function postToBluesky() {
     .map((r) => ({ url: r.value?.embed?.external?.uri, at: r.value?.createdAt }))
     .filter((r) => r.url);
   const urls = posted.map((p) => p.url);
+  const normalizedUrls = new Set(urls.map((u) => stripTracking(u)));
 
   const queue = [];
-  if (daysSince([issue.date]) <= 1 && !urls.includes(newsUrl(issue, SITE))) queue.push(newsPost(issue, SITE));
+  if (daysSince([issue.date]) <= 1 && !normalizedUrls.has(stripTracking(newsUrl(issue, SITE)))) {
+    const p = newsPost(issue, SITE);
+    queue.push({
+      ...p,
+      url: withUtm(p.url, { source: 'bluesky', medium: 'social', campaign: 'bluesky_daily', content: 'news' }),
+    });
+  }
   const guide = nextGuide(guides, urls, SITE);
-  if (guide && daysSince(posted.filter((p) => p.url.includes('/guides/')).map((p) => p.at)) >= 3) queue.push(guidePost(guide, SITE));
+  if (guide && daysSince(posted.filter((p) => p.url.includes('/guides/')).map((p) => p.at)) >= 3) {
+    const p = guidePost(guide, SITE);
+    queue.push({
+      ...p,
+      url: withUtm(p.url, { source: 'bluesky', medium: 'social', campaign: 'bluesky_daily', content: 'guide' }),
+    });
+  }
+
+  // Rotate curated device-comparison & search Shorts spotlights (at most 1 per day).
+  const campaignDates = posted
+    .filter((p) => /\/(shorts|mac|rtx|laptop|iphone|galaxy|android)\//.test(p.url))
+    .map((p) => p.at);
+  const campaign = nextCampaignPost(urls, SITE);
+  const hoursSinceCampaign = campaignDates.length
+    ? (Date.now() - Math.max(...campaignDates.map((d) => Date.parse(d)))) / 3600000
+    : Infinity;
+  if (campaign && hoursSinceCampaign >= 20) {
+    queue.push(campaign);
+  }
 
   for (const post of queue) {
-    if (!(await isLive(post.url))) throw new Error(`Page is not live: ${post.url}`);
+    const checkUrl = stripTracking(post.url).split('#')[0];
+    if (!(await isLive(checkUrl))) throw new Error(`Page is not live: ${checkUrl}`);
     if (DRY_RUN) {
       console.log(`[social] dry run, Bluesky would post ${post.url}`);
       continue;

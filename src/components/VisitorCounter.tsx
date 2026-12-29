@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { BarChart3 } from 'lucide-react';
 import type { Locale } from '@/types/schema';
 import { VISITOR_COUNTER_NAMESPACE } from '@/lib/site-config';
+import { buildAttributionPlan } from '@/lib/traffic-attribution';
 
 interface VisitorCounterProps {
   locale: Locale;
@@ -82,6 +83,35 @@ export function VisitorCounter({ locale }: VisitorCounterProps) {
     }
 
     const mode: 'hit' | 'get' = !isLocalHost && !alreadyCounted ? 'hit' : 'get';
+
+    if (!isLocalHost) {
+      const plan = buildAttributionPlan(dateKey, {
+        search: window.location.search,
+        pathname: window.location.pathname,
+        referrer: document.referrer || '',
+        currentHost: window.location.hostname,
+      });
+      const attrSessionKey = `aifitcheck-attr-${plan.dedupeId}`;
+      let attrRecorded = false;
+      try {
+        attrRecorded = sessionStorage.getItem(attrSessionKey) === '1';
+      } catch {
+        attrRecorded = false;
+      }
+
+      if ((mode === 'hit' || plan.hasExplicitUtm) && !attrRecorded) {
+        try {
+          sessionStorage.setItem(attrSessionKey, '1');
+        } catch {
+          // Ignore storage restrictions
+        }
+        void Promise.allSettled(
+          plan.keys.map((key) =>
+            fetchCount('hit', VISITOR_COUNTER_NAMESPACE, key)
+          )
+        );
+      }
+    }
 
     void Promise.all([
       fetchCount(mode, VISITOR_COUNTER_NAMESPACE, dailyKey),
