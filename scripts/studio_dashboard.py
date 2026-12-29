@@ -55,6 +55,7 @@ import auto_shorts_scheduler as auto_mod  # noqa: E402
 import feedback_triage as fb_mod  # noqa: E402
 import launch_scheduler as sched_mod  # noqa: E402
 import shorts_self_qa as qa_mod  # noqa: E402
+import traffic_report as tr_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 SAFE_FILENAME_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
@@ -717,6 +718,7 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
   </div>
   <div class="header-right">
     <button id="btnViewStudio" class="btn-primary" style="padding:8px 13px;font-size:12px;">🎬 쇼츠 스튜디오</button>
+    <button id="btnViewTraffic" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(56,189,248,0.55);color:#7dd3fc;">📈 유입·성장 리포트</button>
     <button id="btnViewPipeline" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(96,165,250,0.5);color:#93c5fd;">⚙️ 전체 자동화 현황</button>
     <button id="btnViewFeedback" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(245,158,11,0.55);color:#fcd34d;">💬 피드백·댓글 (<span id="cntFeedbackBadge">0</span>)</button>
     <button id="btnViewPromo" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">🌍 글로벌 무료 홍보</button>
@@ -728,6 +730,25 @@ DASHBOARD_HTML = r"""<!DOCTYPE html>
     <button id="btnReload" class="btn-ghost">↻ 목록 새로고침</button>
   </div>
 </header>
+
+<section id="trafficView" class="promo-wrap">
+  <div class="card">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div>
+        <h2 style="margin:0;font-size:20px;">📈 AISpecLab 사이트 유입·SNS 성장 자동 리포트</h2>
+        <div id="trafficMeta" style="font-size:12px;color:var(--muted);margin-top:4px;">실시간 익명 유입·채널별 UTM·YouTube/Bluesky 성과 집계 중...</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="btnRefreshTraffic" class="btn-primary" style="padding:8px 13px;font-size:12px;">🔄 지금 새로 집계</button>
+        <button id="btnNotifyTraffic" class="btn-ghost" style="padding:8px 13px;font-size:12px;border-color:rgba(16,185,129,0.55);color:#6ee7b7;">📲 텔레그램으로 리포트 보내기</button>
+      </div>
+    </div>
+    <div id="trafficAlert" class="alert"></div>
+    <div id="trafficKpis" class="pipe-grid" style="margin-top:14px;"></div>
+    <div id="trafficChart" style="margin-top:16px;padding:14px;border-radius:12px;background:#081022;border:1px solid var(--border);"></div>
+    <div id="trafficTables" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:16px;"></div>
+  </div>
+</section>
 
 <section id="pipelineView" class="promo-wrap">
   <div class="card">
@@ -1433,17 +1454,71 @@ function switchMainView(view) {
   const isPromo = view === "promo";
   const isPipe = view === "pipeline";
   const isFb = view === "feedback";
+  const isTr = view === "traffic";
   document.getElementById("promoView").classList.toggle("show", isPromo);
   document.getElementById("pipelineView").classList.toggle("show", isPipe);
   document.getElementById("feedbackView").classList.toggle("show", isFb);
-  document.getElementById("studioView").style.display = (!isPromo && !isPipe && !isFb) ? "grid" : "none";
-  document.getElementById("btnViewStudio").className = (!isPromo && !isPipe && !isFb) ? "btn-primary" : "btn-ghost";
+  document.getElementById("trafficView").classList.toggle("show", isTr);
+  document.getElementById("studioView").style.display = (!isPromo && !isPipe && !isFb && !isTr) ? "grid" : "none";
+  document.getElementById("btnViewStudio").className = (!isPromo && !isPipe && !isFb && !isTr) ? "btn-primary" : "btn-ghost";
+  document.getElementById("btnViewTraffic").className = isTr ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewPipeline").className = isPipe ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewFeedback").className = isFb ? "btn-primary" : "btn-ghost";
   document.getElementById("btnViewPromo").className = isPromo ? "btn-primary" : "btn-ghost";
   if (isPromo) loadPromoHub();
   if (isPipe) loadPipelineStatus();
   if (isFb) loadFeedbackInbox(false);
+  if (isTr) loadTrafficReport(false);
+}
+
+async function loadTrafficReport(forceRefresh = false) {
+  const meta = document.getElementById("trafficMeta");
+  meta.textContent = forceRefresh ? "사이트 익명 유입·YouTube·Bluesky 최신 수치 재집계 중..." : "유입·성장 리포트 불러오는 중...";
+  const res = await fetch(forceRefresh ? "/api/traffic?refresh=1" : "/api/traffic");
+  const data = await res.json();
+  if (!data.ok || !data.report) {
+    meta.textContent = "집계 실패: " + (data.error || "알 수 없는 오류");
+    return;
+  }
+  const r = data.report;
+  const s = r.site || {};
+  const g = s.growth || {};
+  const yt = r.youtube || {};
+  const fmtPct = (v) => (typeof v === "number" ? (v > 0 ? "+" : "") + v.toFixed(1) + "%" : "수집 중");
+  meta.textContent = `최종 집계: ${r.generatedAtKst} · 기준선(${g.baselineSince || "-"} 이전 평균 ${g.baselineDailyAvg || "-"}회/일) 대비 자동 비교`;
+
+  document.getElementById("trafficKpis").innerHTML = [
+    { lbl: "누적 사이트 방문", val: (s.totalVisits || 0).toLocaleString(), sub: `오늘(UTC): ${(g.todayVisits || 0).toLocaleString()}회` },
+    { lbl: `어제 방문 (${g.yesterdayDate || "-"})`, val: (g.yesterdayVisits || 0).toLocaleString(), sub: `전일 대비 ${fmtPct(g.dayOverDayPct)} · 기준선 대비 ${fmtPct(g.yesterdayVsBaselinePct)}` },
+    { lbl: "최근 7일 합계", val: (g.last7DaysSum || 0).toLocaleString(), sub: `일평균 ${g.last7DaysAvg || 0}회 · 직전 7일 대비 ${fmtPct(g.weekOverWeekPct)}` },
+    { lbl: "최근 7일 SNS / 검색 유입", val: `${(s.snsVisits7d || 0).toLocaleString()} / ${(s.searchVisits7d || 0).toLocaleString()}`, sub: "UTM·리퍼러 익명 집계" },
+    { lbl: "YouTube 누적 조회수", val: yt.available ? (yt.totalViews || 0).toLocaleString() : "-", sub: yt.available ? `영상 ${yt.videoCount}편 · 구독자 ${yt.subscribers}명` : "미연결" },
+  ].map(k => `<div class="pipe-stage"><div style="font-size:11px;color:var(--muted);">${esc(k.lbl)}</div><div style="font-size:24px;font-weight:800;margin-top:4px;">${esc(k.val)}</div><div style="font-size:11px;color:#93c5fd;margin-top:3px;">${esc(k.sub)}</div></div>`).join("");
+
+  const series = s.dailySeries || [];
+  const maxV = Math.max(1, ...series.map(x => x.visits || 0));
+  document.getElementById("trafficChart").innerHTML =
+    `<div style="font-size:13px;font-weight:800;margin-bottom:10px;color:#93c5fd;">일별 사이트 방문 추이 (최근 ${series.length}일 · UTC)</div>` +
+    `<div style="display:flex;align-items:flex-end;gap:6px;height:140px;">` +
+    series.map(it => {
+      const pct = Math.max(5, Math.round(((it.visits || 0) / maxV) * 100));
+      return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;height:100%;" title="${esc(it.date)}: ${it.visits}"><div style="font-size:10px;color:var(--muted);">${it.visits}</div><div style="flex:1;width:100%;display:flex;align-items:flex-end;background:rgba(148,163,184,0.1);border-radius:5px;overflow:hidden;"><div style="width:100%;height:${pct}%;background:linear-gradient(180deg,#38bdf8,#2563eb);"></div></div><div style="font-size:10px;color:var(--muted);margin-top:4px;">${esc(it.date.slice(5))}</div></div>`;
+    }).join("") + `</div>`;
+
+  const renderMapBox = (title, mapObj, prefix = "") => {
+    const entries = Object.entries(mapObj || {}).sort((a, b) => b[1] - a[1]);
+    const body = entries.length
+      ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.12);font-size:12px;"><span>${esc(prefix + k)}</span><strong>${Number(v).toLocaleString()}</strong></div>`).join("")
+      : `<div style="font-size:12px;color:var(--muted);">새 방문이 들어오면 자동 누적됩니다.</div>`;
+    return `<div class="pipe-stage"><div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#e2e8f0;">${esc(title)}</div>${body}</div>`;
+  };
+  const a7 = s.attribution7d || {};
+  const ytList = (yt.recentVideos || []).slice(0, 8).map(v => `<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px solid rgba(148,163,184,0.12);font-size:12px;"><a href="${esc(v.url)}" target="_blank" style="color:#93c5fd;text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(v.title)}</a><strong style="white-space:nowrap;">${Number(v.views || 0).toLocaleString()}회</strong></div>`).join("") || `<div style="font-size:12px;color:var(--muted);">데이터 없음</div>`;
+  document.getElementById("trafficTables").innerHTML =
+    renderMapBox("채널별 유입 (최근 7일)", a7.channels) +
+    renderMapBox("쇼츠·캠페인별 클릭 (최근 7일)", a7.clips) +
+    renderMapBox("인기 페이지 분류 (최근 7일)", a7.sections, "/") +
+    `<div class="pipe-stage"><div style="font-size:13px;font-weight:800;margin-bottom:8px;color:#e2e8f0;">▶️ YouTube 최신 쇼츠 조회수</div>${ytList}</div>`;
 }
 
 const VERDICT_META = {
@@ -1823,6 +1898,17 @@ function renderPromoGrid() {
 
 document.getElementById("btnRunQa").addEventListener("click", runSelfQaSelected);
 document.getElementById("btnViewStudio").addEventListener("click", () => switchMainView("studio"));
+document.getElementById("btnViewTraffic").addEventListener("click", () => switchMainView("traffic"));
+document.getElementById("btnRefreshTraffic").addEventListener("click", () => loadTrafficReport(true));
+document.getElementById("btnNotifyTraffic").addEventListener("click", async () => {
+  const el = document.getElementById("trafficAlert");
+  el.className = "alert show ok";
+  el.textContent = "텔레그램으로 최신 유입·성장 리포트를 전송 중입니다...";
+  const res = await fetch("/api/traffic-notify", { method: "POST" });
+  const data = await res.json();
+  el.className = "alert show " + (data.ok ? "ok" : "err");
+  el.textContent = data.ok ? "✅ 텔레그램으로 일일 유입·성장 리포트를 보냈습니다." : "❌ 전송 실패: " + (data.error || "");
+});
 document.getElementById("btnViewPipeline").addEventListener("click", () => switchMainView("pipeline"));
 document.getElementById("btnViewFeedback").addEventListener("click", () => switchMainView("feedback"));
 document.getElementById("btnViewPromo").addEventListener("click", () => switchMainView("promo"));
@@ -2057,6 +2143,19 @@ class StudioHandler(BaseHTTPRequestHandler):
                 self._send_json({"ok": False, "error": str(exc)}, 500)
             return
 
+        if path == "/api/traffic":
+            try:
+                force = qs.get("refresh", ["0"])[0] == "1"
+                paths = tr_mod.get_paths()
+                hist = tr_mod.load_history(paths["history"])
+                rep = hist.get("latestReport") if (not force and isinstance(hist.get("latestReport"), dict)) else None
+                if not rep:
+                    rep = tr_mod.collect_traffic_report()
+                self._send_json({"ok": True, "report": rep})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
+
         if path == "/api/pipeline":
             try:
                 self._send_json({"ok": True, "pipeline": collect_pipeline_status()})
@@ -2102,6 +2201,17 @@ class StudioHandler(BaseHTTPRequestHandler):
             return
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+
+        if path == "/api/traffic-notify":
+            try:
+                import telegram_review as tg_mod  # noqa: E402
+
+                rep = tr_mod.collect_traffic_report()
+                sent = tg_mod.say(tr_mod.format_telegram_summary(rep))
+                self._send_json({"ok": bool(sent), "report": rep, "error": "" if sent else "Telegram 전송 실패"})
+            except Exception as exc:
+                self._send_json({"ok": False, "error": str(exc)}, 500)
+            return
 
         if path == "/api/save-meta":
             try:
