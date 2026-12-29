@@ -27,7 +27,7 @@ import { localizeForClient } from '@/lib/localize';
 import { RANKINGS } from '@/lib/catalog';
 import { getRankingsUiCopy } from '@/lib/rankings-i18n';
 import { RankingsExplorer } from '@/components/rankings/RankingsExplorer';
-import { MacLink } from '@/components/mac/MacLink';
+import { CompareLinks } from '@/components/CompareLinks';
 import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -471,7 +471,7 @@ export default async function RankingsPage({
         </div>
       </section>
 
-      <MacLink lang={lang} />
+      <CompareLinks lang={lang} />
       {/* Interactive Local vs Cloud Rankings Explorer */}
       <RankingsExplorer copy={copy} locale={lang} catalog={localizeForClient(RANKINGS, lang)} />
 

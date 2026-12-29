@@ -52,7 +52,7 @@ const CATEGORY_BADGE_STYLE: Record<AiTrendCategory, string> = {
     'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300',
 };
 
-function SearchTrendsChart({
+export function SearchTrendsChart({
   copy,
   locale,
   groups,
@@ -376,11 +376,6 @@ export function TrendsExplorer({ copy, locale, catalog }: TrendsExplorerProps) {
 
   return (
     <div className="space-y-8">
-      {/* 1. Google Trends-Style AI Search Interest Visual Chart */}
-      {catalog.searchTrends && catalog.searchTrends.length > 0 && (
-        <SearchTrendsChart copy={copy} locale={locale} groups={catalog.searchTrends} />
-      )}
-
       {/* 2. Filter Tabs + Instant Search */}
       <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">

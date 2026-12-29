@@ -38,7 +38,7 @@ const LOCALES = [
   'it',
 ];
 const PRIORITY_LOCALES = ['en', 'ko', 'ja', 'zh-cn', 'zh-tw', 'vi', 'id', 'th', 'es'];
-const CORE_PATHS = ['', 'mac/', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
+const CORE_PATHS = ['', 'mac/', 'rtx/', 'laptop/', 'iphone/', 'galaxy/', 'rankings/', 'roi/', 'trends/', 'news/', 'cloud-ai/', 'guides/'];
 const PRIORITY_DEVICES = [
   'nvidia-dgx-spark-128gb',
   'mac-mini-m4-24gb',

@@ -16,8 +16,9 @@ import { pickText } from '@/lib/i18n';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import { TrendsExplorer } from '@/components/trends/TrendsExplorer';
 import { TrendBoard } from '@/components/trends/TrendBoard';
-import { MacLink } from '@/components/mac/MacLink';
+import { CompareLinks } from '@/components/CompareLinks';
 import { macCopy } from '@/lib/mac-copy';
+import { compareCopy } from '@/lib/compare';
 import { SocialShareBar } from '@/components/SocialShareBar';
 import { AdSlot } from '@/components/AdSlot';
 
@@ -36,7 +37,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     locale: lang,
     subpath: '/trends/',
-    title: copy.metaTitle,
+    title: [copy.navLabel, compareCopy(lang).daily, compareCopy(lang).weekly, compareCopy(lang).monthly].join(' · '),
     description: `${macCopy(lang).share} · Hugging Face · OpenRouter · ${copy.metaDescription}`,
   });
 }
@@ -91,17 +92,18 @@ export default async function AiTrendsPage({
         </div>
 
         <h1 className="mt-4 text-2xl font-extrabold tracking-tight sm:text-4xl">
-          {copy.navLabel} · {macCopy(lang).week}
+          {copy.navLabel}
         </h1>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-blue-100 sm:text-base">
-          {copy.heroSubtitle}
+          {compareCopy(lang).daily} / {compareCopy(lang).weekly} · {macCopy(lang).share} · {compareCopy(lang).mentions}
+          <br />{compareCopy(lang).monthly} · {copy.searchTrendsTitle}
         </p>
       </section>
 
       <TrendBoard lang={lang} />
-      <MacLink lang={lang} />
+      <CompareLinks lang={lang} />
       {/* Interactive Playbooks + Live Trend Pulse */}
-      <TrendsExplorer copy={copy} locale={lang} catalog={localizeForClient(TRENDS_CATALOG, lang)} />
+      <TrendsExplorer copy={copy} locale={lang} catalog={localizeForClient({...TRENDS_CATALOG, searchTrends:undefined}, lang)} />
 
       <AdSlot slotId="trends-mid-leaderboard" variant="horizontal" />
 

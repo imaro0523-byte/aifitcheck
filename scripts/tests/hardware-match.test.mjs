@@ -12,7 +12,7 @@ const ts = require('typescript');
 
 const out = fs.mkdtempSync(path.join(os.tmpdir(), 'hw-match-'));
 after(() => fs.rmSync(out, { recursive: true, force: true }));
-for (const file of ['types/schema', 'lib/known-gpus', 'lib/hardware-detector', 'lib/deep-scan-parser', 'lib/calculator']) {
+for (const file of ['types/schema', 'lib/known-gpus', 'lib/hardware-detector', 'lib/deep-scan-parser', 'lib/calculator', 'lib/compare']) {
   const source = fs.readFileSync(path.join(repo, `src/${file}.ts`), 'utf8');
   const { outputText } = ts.transpileModule(source, { compilerOptions: { module: 'commonjs', target: 'es2022' } });
   fs.writeFileSync(path.join(out, `${path.basename(file)}.js`), outputText.replace(/require\("@\/(lib|types)\//g, 'require("./'));
@@ -21,6 +21,37 @@ const { KNOWN_GPUS } = require(path.join(out, 'known-gpus.js'));
 const { detectHardwareProfile, findKnownGpu, isLikelyIntegratedRenderer, matchDeviceByRenderer } = require(path.join(out, 'hardware-detector.js'));
 const { applyDeepScanToProfile, parseDeepScanText } = require(path.join(out, 'deep-scan-parser.js'));
 const devices = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/devices.json'), 'utf8'));
+const models = JSON.parse(fs.readFileSync(path.join(repo, 'src/data/local-models.json'), 'utf8'));
+const { defaults, familyOf, modelsFor } = require(path.join(out,'compare.js'));
+const { estimateInference, buildProfileFromDevice } = require(path.join(out,'calculator.js'));
+
+test('comparison defaults resolve to real devices and filter OS-specific apps', () => {
+  for (const [family, pair] of Object.entries(defaults)) {
+    for (const slug of pair) assert.equal(familyOf(devices.find(d => d.slug === slug)), family);
+  }
+  const has = (family, slug) => modelsFor(family, models).some(m => m.slug === slug);
+  assert.ok(has('iphone','private-llm-gemma-2-2b'));
+  assert.ok(!has('galaxy','private-llm-gemma-2-2b'));
+  assert.ok(has('galaxy','qwen-3-5-2b'));
+  assert.ok(has('rtx','qwen-4-35b-a3b'));
+  assert.ok(has('mac','meta-muse-glimmer-1-5-30b'));
+});
+
+test('GPU offload ceiling and shared RAM budgets agree with the comparison', () => {
+  const profile = slug => buildProfileFromDevice(devices.find(d => d.slug === slug));
+  const gpu = profile('rtx-5060-8gb');
+  const gemma = models.find(m => m.slug === 'gemma-4-12b');
+  assert.equal(estimateInference(gemma, gpu).status, 'partial-offload');
+  assert.equal(estimateInference({...gemma,minMemoryGB:9.8}, gpu).status, 'partial-offload');
+  assert.equal(estimateInference({...gemma,minMemoryGB:9.81}, gpu).status, 'too-heavy');
+  for (const [slug, budget] of [['iphone-17',4.8],['galaxy-s26-ultra-16gb',9.6],['mac-mini-m6-16gb',11.2]]) {
+    assert.equal(estimateInference(gemma,profile(slug)).usableMemoryGB, budget);
+  }
+  const qwen = models.find(m => m.slug === 'qwen-3-5-9b');
+  const laptop = {...profile('intel-iris-xe'),ramGB:16};
+  assert.notEqual(estimateInference(qwen,laptop).status, 'too-heavy');
+  assert.equal(estimateInference({...qwen, minMemoryGB:qwen.minMemoryGB+qwen.longContextExtraGB},laptop).status, 'too-heavy');
+});
 
 const nvidia = (n) => `ANGLE (NVIDIA, NVIDIA GeForce ${n} (0x00002D04) Direct3D11 vs_5_0 ps_5_0, D3D11)`;
 const amd = (n) => `ANGLE (AMD, AMD Radeon${n} (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)`;
@@ -125,7 +156,8 @@ test('a Mac chip gets the smallest memory it was sold with, never another chip',
     ['M1 Max', 32, 400],
     ['M2 Ultra', 64, 800],
     ['M3 Max', 36, 300],
-    ['M3 Ultra', 96, 800],
+    ['M3 Ultra', 96, 819],
+    ['M5 Ultra', 96, 1200],
     ['M5', 16, 153],
     ['M5 Pro', 24, 307],
     ['M5 Max', 36, 460],
@@ -174,7 +206,9 @@ test('a pasted scan keeps the measured memory and the right speed', async () => 
 
   // The 5070 laptop chip is sold with 8 GB and with 12 GB.
   const laptop12 = await scan('NVIDIA GeForce RTX 5070 Laptop GPU, 12227 MiB\nRAM_BYTES: 34359738368', 'Intel(R) UHD Graphics');
-  assert.deepEqual([laptop12.matchedDevice?.slug, laptop12.vramGB, laptop12.memoryBandwidthGBs, laptop12.category], ['rtx-5070-laptop-8gb', 12, 384, 'laptop-gpu']);
+  assert.deepEqual([laptop12.matchedDevice?.slug, laptop12.vramGB, laptop12.memoryBandwidthGBs, laptop12.category], ['rtx-5070-laptop-12gb', 12, 384, 'laptop-gpu']);
+  const laptop8 = await scan('NVIDIA GeForce RTX 5070 Laptop GPU, 8188 MiB\nRAM_BYTES: 17179869184', 'Intel(R) UHD Graphics');
+  assert.equal(laptop8.matchedDevice?.slug, 'rtx-5070-laptop-8gb');
 
   const card12 = await scan('NVIDIA GeForce RTX 3080, 12288 MiB\nRAM_BYTES: 34359738368', nvidia('RTX 3080'));
   assert.equal(card12.vramGB, 12);

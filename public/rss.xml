@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/</link>
     <description>Privacy-first 100% local browser Local AI hardware checker, technical guides, Anti-Scam official downloads, and Cloud AI comparisons.</description>
     <language>ko</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:16:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 05:41:48 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Hardware Compatibility Checker (EN)</title>
@@ -607,13 +607,13 @@
       <title>Qwen 4 35B-A3B (MoE · 3B Active) 요구 사양 · VRAM 및 공식 안전 설치 가이드</title>
       <link>https://aispeclab.com/ko/model/qwen-4-35b-a3b/</link>
       <guid isPermaLink="true">https://aispeclab.com/ko/model/qwen-4-35b-a3b/</guid>
-      <description>알리바바가 2026년 12월 공개한 Qwen4-35B-A3B는 100만 토큰 컨텍스트와 토큰당 3B 활성 MoE 구조를 결합해 RTX 4090/5090 및 32~64GB 맥에서 초고속으로 동작하는 최강 워크스테이션 로컬 AI입니다.</description>
+      <description>UD-Q4_K_M · 필요 용량 ≈ 35.2 GB. 두 GGUF 파일을 모두 메모리에 올리는 조건입니다. 실행 도구가 조회 테이블을 SSD에서 읽으면 실제 메모리 사용량은 줄어들 수 있습니다.</description>
     </item>
     <item>
       <title>Qwen 4 35B-A3B (MoE · 3B Active) Requirements, VRAM &amp; Safe Official Download</title>
       <link>https://aispeclab.com/en/model/qwen-4-35b-a3b/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/model/qwen-4-35b-a3b/</guid>
-      <description>Alibaba&apos;s December 2026 Qwen4-35B-A3B pairs a 1M-token context window with sparse MoE routing (only 3B active parameters per token), delivering blazing token generation on 24GB GPUs and 32GB–64GB Apple Silicon Macs.</description>
+      <description>UD-Q4_K_M · Disk ≈ 35.2 GB. Estimate with both GGUF files in memory. A runtime that streams the lookup table from SSD may use less RAM.</description>
     </item>
     <item>
       <title>Qwen 3.8 27B (Dense Multimodal) 요구 사양 · VRAM 및 공식 안전 설치 가이드</title>

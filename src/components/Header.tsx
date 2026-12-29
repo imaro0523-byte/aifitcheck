@@ -15,6 +15,7 @@ import { saveUserPreferredLocale } from '@/lib/geo-locale';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 export interface HeaderNavLabels {
+  compare: string;
   home: string;
   rankings: string;
   roi: string;
@@ -68,7 +69,7 @@ export function Header({ locale, labels }: HeaderProps) {
 
   const navItems = [
     { href: `/${locale}/`, label: labels.home },
-    { href: `/${locale}/mac/`, label: 'Mac' },
+    { href: `/${locale}/mac/`, label: labels.compare },
     { href: `/${locale}/rankings/`, label: labels.rankings },
     { href: `/${locale}/roi/`, label: labels.roi },
     { href: `/${locale}/trends/`, label: labels.trends },
@@ -85,6 +86,7 @@ export function Header({ locale, labels }: HeaderProps) {
   const isActive = (href: string) => {
     const normalizedPath = pathname.endsWith('/') ? pathname : `${pathname}/`;
     if (href === `/${locale}/`) return normalizedPath === href;
+    if (href === `/${locale}/mac/`) return /^\/(mac|rtx|laptop|iphone|galaxy)\//.test(restPath);
     return normalizedPath.startsWith(href);
   };
 

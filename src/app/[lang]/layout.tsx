@@ -15,6 +15,7 @@ import { getNewsUiCopy } from '@/lib/news-i18n';
 import { getRoiUiCopy } from '@/lib/roi-data';
 import { getTrendsUiCopy } from '@/lib/trends-i18n';
 import { Header } from '@/components/Header';
+import { compareCopy } from '@/lib/compare';
 import { Footer } from '@/components/Footer';
 import { LanguageBanner } from '@/components/LanguageBanner';
 import { LocaleHtmlLang } from '@/components/LocaleHtmlLang';
@@ -145,6 +146,7 @@ export default async function LocaleLayout({
       <Header
         locale={lang}
         labels={{
+          compare: compareCopy(lang).title,
           home: dict.nav.home,
           rankings: rankingsNavLabel,
           roi: roiNavLabel,

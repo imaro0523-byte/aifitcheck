@@ -26,7 +26,7 @@ import {
   TRENDS_CATALOG,
 } from '@/lib/catalog';
 import { HomeDashboard } from '@/components/home/HomeDashboard';
-import { MacLink } from '@/components/mac/MacLink';
+import { CompareLinks } from '@/components/CompareLinks';
 import { trendWindow } from '@/lib/trend-window';
 import { macCopy } from '@/lib/mac-copy';
 import { AdSlot } from '@/components/AdSlot';
@@ -121,7 +121,7 @@ export default async function LocaleHomePage({
         )}
         midEditorialSlot={
           <div className="space-y-6">
-            <MacLink lang={lang} />
+            <CompareLinks lang={lang} />
             {/* Hardware ROI Calculator + AI Practical Trends Feature Strip */}
             <section className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <Link

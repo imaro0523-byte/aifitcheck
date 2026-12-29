@@ -7,14 +7,14 @@
     "subCategory": "coding-llm",
     "popularityRank": 2,
     "parameterCountB": 30,
-    "recommendedQuant": "INT4 / NVFP4",
-    "minMemoryGB": 22.4,
-    "recommendedMemoryGB": 28,
+    "recommendedQuant": "UD-Q4_K_XL",
+    "minMemoryGB": 17,
+    "recommendedMemoryGB": 20,
     "longContextExtraGB": 4,
-    "diskSizeGB": 21.8,
-    "workloadFactor": 17.5,
+    "diskSizeGB": 15.7,
+    "workloadFactor": 15.7,
     "speedUnit": "tok/s",
-    "cloudEquivalent": "≈ #1 <40B Open Model (DeepSWE 74.1% · 1M Ctx)",
+    "cloudEquivalent": "AA v5.1 · 31 (xhigh)",
     "koreanFluent": true,
     "japaneseFluent": true,
     "spanishFluent": true,
@@ -136,64 +136,64 @@
     },
     "limitations": {
       "en": [
-        "INT4/NVFP4 weights take ~21.8–22.1 GB, so 8GB–16GB GPUs cannot fit it without heavy offload",
-        "Full 1M context window needs 32GB+ memory (24GB GPUs handle up to ~512K context cleanly)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Start with a short prompt. Long chats, images and other apps use extra memory."
       ],
       "ko": [
-        "INT4/NVFP4 가중치가 약 21.8~22.1GB로 8~16GB GPU에서는 VRAM 단독 실행 불가",
-        "100만 풀 컨텍스트 활용에는 32GB 이상(RTX 5090·맥 32GB+) 권장, 24GB는 512K 이하 권장"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다."
       ],
       "ja": [
-        "INT4/NVFP4重みは約22GBのため8〜16GB GPUでは単体動作不可",
-        "100万トークン全活用には32GB以上を推奨（24GBでは512K程度まで快適）"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。"
       ],
       "zh-cn": [
-        "INT4/NVFP4 权重占用 ~21.8–22.1 GB，8GB–16GB 独显如果不大幅卸载到内存则无法装下",
-        "完整 1M 上下文窗口需要 32GB+ 显存/内存（24GB 独显可流畅运行至多 ~512K 上下文）"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "先试短问题。长对话、图片和其他应用会占用更多内存。"
       ],
       "zh-tw": [
-        "INT4/NVFP4 權重需要 ~21.8–22.1 GB，8GB–16GB 顯卡若不大幅卸載將無法容納",
-        "完整 1M 上下文視窗需要 32GB+ 記憶體（24GB 顯卡可流暢處理最高 ~512K 上下文）"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。"
       ],
       "vi": [
-        "Trọng số INT4/NVFP4 chiếm ~21.8–22.1 GB, nên GPU 8GB–16GB không thể chứa vừa nếu không offload nặng",
-        "Cửa sổ ngữ cảnh đủ 1M cần bộ nhớ 32GB+ (GPU 24GB xử lý mượt tới ngữ cảnh ~512K)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ."
       ],
       "id": [
-        "Bobot INT4/NVFP4 memakan ~21.8–22.1 GB, jadi GPU 8GB–16GB perlu memindahkan sebagian besar beban ke memori lain agar model bisa dimuat",
-        "Jendela konteks penuh 1M membutuhkan memori 32GB+ (GPU 24GB bisa menangani konteks hingga ~512K dengan lancar)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori."
       ],
       "th": [
-        "ไฟล์น้ำหนักแบบ INT4/NVFP4 ใช้พื้นที่ราว ~21.8–22.1 GB ทำให้ GPU 8GB–16GB รันไม่พอหากไม่ offload หนักๆ",
-        "การใช้งาน context window เต็ม 1M ต้องใช้หน่วยความจำ 32GB+ (GPU 24GB รองรับได้ลื่นๆ สูงสุดราว ~512K context)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม"
       ],
       "es": [
-        "Los pesos INT4/NVFP4 ocupan ~22GB; no cabe en GPUs de 8–16GB",
-        "El contexto completo de 1M requiere 32GB+ de memoria"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria."
       ],
       "hi": [
-        "INT4/NVFP4 वेट्स ~21.8–22.1 GB जगह लेते हैं, इसलिए भारी ऑफ़लोड के बिना यह 8GB–16GB GPUs में फिट नहीं हो सकता",
-        "पूरी 1M कॉन्टेक्स्ट विंडो के लिए 32GB+ मेमोरी चाहिए (24GB GPUs ~512K तक का कॉन्टेक्स्ट आसानी से संभाल लेते हैं)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।"
       ],
       "ar": [
-        "تشغل أوزان INT4/NVFP4 مساحة ~21.8–22.1 GB، لذا لا تتسع لها بطاقات الرسوميات بسعة 8GB–16GB دون تفريغ كثيف إلى ذاكرة النظام",
-        "تتطلب نافذة السياق الكاملة 1M ذاكرة بسعة 32GB+ (تتعامل بطاقات 24GB مع سياق يصل إلى ~512K بسلاسة)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية."
       ],
       "fr": [
-        "Les poids INT4/NVFP4 occupent ~21.8–22.1 GB. Sur les GPU de 8GB–16GB, il faut déporter une grande partie du modèle en RAM",
-        "La fenêtre de contexte complète de 1M nécessite 32GB+ de mémoire (les GPU de 24GB gèrent sans difficulté un contexte allant jusqu’à ~512K)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire."
       ],
       "de": [
-        "INT4/NVFP4-Gewichte belegen ~21.8–22.1 GB, sodass das Modell ohne starkes Offloading nicht auf 8GB–16GB-GPUs passt",
-        "Das volle 1M-Kontextfenster erfordert 32GB+ Speicher (24GB-GPUs bewältigen bis zu ~512K Kontext sauber)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher."
       ],
       "pt": [
-        "Os pesos em INT4/NVFP4 ocupam ~21.8–22.1 GB, então GPUs de 8GB–16GB precisam transferir boa parte deles para a RAM",
-        "A janela de contexto completa de 1M exige 32GB+ de memória (GPUs de 24GB lidam bem com até ~512K de contexto)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória."
       ],
       "it": [
-        "I pesi INT4/NVFP4 occupano ~21.8–22.1 GB, quindi sulle GPU da 8GB–16GB occorre trasferirne gran parte nella RAM di sistema",
-        "La finestra di contesto completa di 1M richiede 32GB+ di memoria (le GPU da 24GB gestiscono senza problemi contesti fino a ~512K)"
+        "GGUF · 15.69 GB · +1.66 GB (mmproj Q4_K_M)",
+        "Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
       ]
     },
     "officialLinks": [
@@ -216,6 +216,11 @@
         "label": "Ollama",
         "url": "https://ollama.com",
         "type": "website"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF"
       }
     ],
     "installGuide": {
@@ -223,181 +228,101 @@
       "guiToolUrl": "https://lmstudio.ai",
       "guiSteps": {
         "en": [
-          "Download LM Studio ONLY from the official domain (lmstudio.ai).",
-          "Search \"Muse-Glimmer-1.5-30B\" and choose an INT4/Q4_K_M GGUF (or NVFP4 on RTX 50-series).",
-          "Enable 4-bit KV cache quantization for ultra-long contexts up to 1M tokens."
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Pick a UD-Q4_K_XL GGUF build, download it, and run 100% offline."
         ],
         "ko": [
-          "검색 광고를 피해 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
-          "모델 검색에서 \"Muse-Glimmer-1.5-30B\"를 검색해 INT4/Q4_K_M(또는 RTX 50시리즈용 NVFP4)을 받으세요.",
-          "긴 코드/문서 처리 시 설정에서 4비트 KV 캐시 양자화를 켜면 32GB에서도 100만 컨텍스트를 안정적으로 씁니다."
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/Muse-Glimmer-1.5-30B-GGUF\"을(를) 검색합니다.",
+          "UD-Q4_K_XL GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
         ],
         "ja": [
-          "必ず公式サイト（lmstudio.ai）からLM Studioをインストールします。",
-          "「Muse-Glimmer-1.5-30B」を検索しINT4/Q4_K_M（RTX 50系はNVFP4）を取得します。",
-          "長文利用時は4bit KVキャッシュ量子化を有効にしてオフライン実行します。"
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
+          "モデル検索タブで「unsloth/Muse-Glimmer-1.5-30B-GGUF」を検索します。",
+          "UD-Q4_K_XL形式のGGUFをダウンロードすれば完全オフラインで動作します。"
         ],
         "zh-cn": [
-          "务必仅从官方域名（lmstudio.ai）下载 LM Studio。",
-          "搜索 \"Muse-Glimmer-1.5-30B\"，选择 INT4/Q4_K_M GGUF（RTX 50 系列可选 NVFP4）。",
-          "开启 4-bit KV 缓存量化，即可支持最高 1M token 的超长上下文。"
+          "务必仅从官网（lmstudio.ai）下载 LM Studio — 跳过搜索推广广告。",
+          "打开 Discover/Models 标签页并搜索 \"unsloth/Muse-Glimmer-1.5-30B-GGUF\"。",
+          "选择 UD-Q4_K_XL GGUF 版本，下载后即可 100% 离线运行。"
         ],
         "zh-tw": [
-          "請務必僅從官方網域（lmstudio.ai）下載 LM Studio。",
-          "搜尋 \"Muse-Glimmer-1.5-30B\"，並選擇 INT4/Q4_K_M GGUF（RTX 50-series 可選 NVFP4）。",
-          "啟用 4-bit KV cache 量化，以支援高達 1M tokens 的超長上下文。"
+          "請務必僅從官方網站（lmstudio.ai）下載 LM Studio，跳過搜尋引擎贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/Muse-Glimmer-1.5-30B-GGUF\"。",
+          "選擇 UD-Q4_K_XL GGUF 版本，下載後即可 100% 離線執行。"
         ],
         "vi": [
-          "CHỈ tải LM Studio từ tên miền chính thức (lmstudio.ai).",
-          "Tìm \"Muse-Glimmer-1.5-30B\" và chọn bản GGUF INT4/Q4_K_M (hoặc NVFP4 trên RTX 50-series).",
-          "Bật lượng tử hóa KV cache 4-bit để chạy ngữ cảnh siêu dài lên đến 1M token."
+          "CHỈ tải LM Studio từ trang chính thức (lmstudio.ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Chọn bản GGUF UD-Q4_K_XL, tải về và chạy 100% offline."
         ],
         "id": [
-          "Unduh LM Studio HANYA dari domain resmi (lmstudio.ai).",
-          "Cari \"Muse-Glimmer-1.5-30B\" dan pilih GGUF INT4/Q4_K_M (atau NVFP4 untuk RTX seri 50).",
-          "Aktifkan kuantisasi KV cache 4-bit untuk konteks ekstra panjang hingga 1M token."
+          "Unduh LM Studio HANYA dari situs resmi (lmstudio.ai). Lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Pilih versi GGUF UD-Q4_K_XL, unduh, lalu jalankan 100% offline."
         ],
         "th": [
-          "ดาวน์โหลด LM Studio จากโดเมนทางการเท่านั้น (lmstudio.ai)",
-          "ค้นหา \"Muse-Glimmer-1.5-30B\" แล้วเลือกไฟล์ INT4/Q4_K_M GGUF (หรือ NVFP4 บน RTX 50-series)",
-          "เปิดการบีบอัด 4-bit KV cache quantization เพื่อรองรับ context ยาวพิเศษสูงสุด 1M โทเคน"
+          "ดาวน์โหลด LM Studio จากเว็บทางการเท่านั้น (lmstudio.ai) — ข้ามโฆษณาสปอนเซอร์บนหน้าค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/Muse-Glimmer-1.5-30B-GGUF\"",
+          "เลือกเวอร์ชัน UD-Q4_K_XL GGUF ดาวน์โหลด แล้วรันแบบออฟไลน์ได้ 100%"
         ],
         "es": [
-          "Descarga LM Studio solo desde lmstudio.ai.",
-          "Busca \"Muse-Glimmer-1.5-30B\" y descarga INT4/Q4_K_M (o NVFP4 en RTX 50).",
-          "Activa la caché KV de 4 bits para contextos largos de hasta 1M."
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
+          "Busca \"unsloth/Muse-Glimmer-1.5-30B-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF UD-Q4_K_XL, descárgala y úsala 100% sin conexión."
         ],
         "hi": [
-          "LM Studio केवल आधिकारिक डोमेन (lmstudio.ai) से डाउनलोड करें।",
-          "\"Muse-Glimmer-1.5-30B\" सर्च करें और INT4/Q4_K_M GGUF (या RTX 50-series पर NVFP4) चुनें।",
-          "1M टोकन तक के अल्ट्रा-लॉन्ग कॉन्टेक्स्ट के लिए 4-bit KV cache क्वांटाइज़ेशन चालू करें।"
+          "LM Studio केवल आधिकारिक साइट (lmstudio.ai) से डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों को छोड़ दें।",
+          "Discover/Models टैब खोलें और \"unsloth/Muse-Glimmer-1.5-30B-GGUF\" सर्च करें।",
+          "UD-Q4_K_XL GGUF बिल्ड चुनें, डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
         ],
         "ar": [
-          "نزّل LM Studio فقط من النطاق الرسمي (lmstudio.ai).",
-          "ابحث عن \"Muse-Glimmer-1.5-30B\" واختر نسخة INT4/Q4_K_M GGUF (أو NVFP4 على بطاقات RTX 50-series).",
-          "فعّل تكميم ذاكرة KV cache بدقة 4-bit للسياقات الطويلة جدًا حتى 1M رمز."
+          "نزّل LM Studio فقط من الموقع الرسمي (lmstudio.ai) — وتخطَّ إعلانات البحث المموّلة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "اختر نسخة UD-Q4_K_XL GGUF ونزّلها وشغّلها 100% دون اتصال بالإنترنت."
         ],
         "fr": [
-          "Téléchargez LM Studio UNIQUEMENT depuis le domaine officiel (lmstudio.ai).",
-          "Recherchez « Muse-Glimmer-1.5-30B » et choisissez un fichier GGUF INT4/Q4_K_M (ou NVFP4 sur les RTX série 50).",
-          "Activez la quantification du cache KV sur 4 bits pour les contextes très longs, jusqu’à 1M de tokens."
+          "Téléchargez LM Studio UNIQUEMENT depuis le site officiel (lmstudio.ai). Ignorez les annonces sponsorisées des moteurs de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/Muse-Glimmer-1.5-30B-GGUF ».",
+          "Choisissez une version GGUF UD-Q4_K_XL, téléchargez-la et exécutez-la 100% hors ligne."
         ],
         "de": [
-          "Laden Sie LM Studio NUR von der offiziellen Domain (lmstudio.ai) herunter.",
-          "Suchen Sie nach \"Muse-Glimmer-1.5-30B\" und wählen Sie ein INT4/Q4_K_M GGUF (oder NVFP4 auf RTX 50-series).",
-          "Aktivieren Sie die 4-Bit-KV-Cache-Quantisierung für ultralange Kontexte bis zu 1M Token."
+          "Laden Sie LM Studio NUR von der offiziellen Website (lmstudio.ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Wählen Sie einen UD-Q4_K_XL GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
         ],
         "pt": [
-          "Baixe o LM Studio SOMENTE do domínio oficial (lmstudio.ai).",
-          "Busque por \"Muse-Glimmer-1.5-30B\" e escolha um GGUF em INT4/Q4_K_M (ou NVFP4 na série RTX 50).",
-          "Ative a quantização do cache KV em 4 bits para usar contextos ultralongos de até 1M de tokens."
+          "Baixe o LM Studio SOMENTE do site oficial (lmstudio.ai). Ignore os anúncios patrocinados nos buscadores.",
+          "Abra a aba Discover/Models e busque por \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Escolha uma versão GGUF em UD-Q4_K_XL, baixe e rode 100% offline."
         ],
         "it": [
-          "Scarica LM Studio SOLO dal dominio ufficiale (lmstudio.ai).",
-          "Cerca \"Muse-Glimmer-1.5-30B\" e scegli un GGUF INT4/Q4_K_M (o NVFP4 sulla serie RTX 50).",
-          "Attiva la quantizzazione a 4-bit della cache KV per contesti molto lunghi, fino a 1M di token."
+          "Scarica LM Studio SOLO dal sito ufficiale (lmstudio.ai) ed evita gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/Muse-Glimmer-1.5-30B-GGUF\".",
+          "Scegli una versione GGUF UD-Q4_K_XL, scaricala ed eseguila al 100% offline."
         ]
       },
       "scamWarningExample": {
-        "en": "Only download Meta Muse Glimmer 1.5 from huggingface.co/meta-models, ollama.com, or lmstudio.ai—never run random shell installers from search ads.",
-        "ko": "Meta Muse Glimmer 1.5는 반드시 huggingface.co/meta-models·ollama.com·lmstudio.ai에서만 받으시고 검색 상단 가짜 설치 광고를 주의하세요.",
-        "ja": "必ずhuggingface.co/meta-models・ollama.com・lmstudio.aiの公式リンクのみ利用してください。",
-        "zh-cn": "请仅从 huggingface.co/meta-models、ollama.com 或 lmstudio.ai 下载 Meta Muse Glimmer 1.5 — 切勿运行搜索广告中来路不明的脚本安装程序。",
-        "zh-tw": "請僅從 huggingface.co/meta-models、ollama.com 或 lmstudio.ai 下載 Meta Muse Glimmer 1.5，切勿執行搜尋廣告中來源不明的 shell 安裝腳本。",
-        "vi": "Chỉ tải Meta Muse Glimmer 1.5 từ huggingface.co/meta-models, ollama.com hoặc lmstudio.ai — tuyệt đối không chạy các trình cài đặt shell trôi nổi từ quảng cáo tìm kiếm.",
-        "id": "Unduh Meta Muse Glimmer 1.5 hanya dari huggingface.co/meta-models, ollama.com, atau lmstudio.ai. Jangan pernah menjalankan skrip instalasi shell sembarangan dari iklan di hasil pencarian.",
-        "th": "ดาวน์โหลด Meta Muse Glimmer 1.5 จาก huggingface.co/meta-models, ollama.com หรือ lmstudio.ai เท่านั้น — อย่ารันตัวติดตั้งแบบ shell แปลกๆ จากโฆษณาบนหน้าค้นหา",
-        "es": "Descarga únicamente desde huggingface.co/meta-models, ollama.com o lmstudio.ai.",
-        "hi": "Meta Muse Glimmer 1.5 को केवल huggingface.co/meta-models, ollama.com या lmstudio.ai से ही डाउनलोड करें—सर्च विज्ञापनों से मिलने वाले अनजान शेल इंस्टॉलर कभी न चलाएं।",
-        "ar": "نزّل Meta Muse Glimmer 1.5 فقط من huggingface.co/meta-models أو ollama.com أو lmstudio.ai — ولا تشغّل أبدًا مثبّتات سطر أوامر عشوائية من إعلانات البحث.",
-        "fr": "Téléchargez Meta Muse Glimmer 1.5 uniquement depuis huggingface.co/meta-models, ollama.com ou lmstudio.ai. N’exécutez jamais de scripts d’installation shell de provenance inconnue proposés dans les annonces des moteurs de recherche.",
-        "de": "Laden Sie Meta Muse Glimmer 1.5 nur von huggingface.co/meta-models, ollama.com oder lmstudio.ai herunter – führen Sie niemals beliebige Shell-Installer aus Suchanzeigen aus.",
-        "pt": "Baixe o Meta Muse Glimmer 1.5 somente de huggingface.co/meta-models, ollama.com ou lmstudio.ai. Nunca execute instaladores de shell de procedência desconhecida encontrados em anúncios nos buscadores.",
-        "it": "Scarica Meta Muse Glimmer 1.5 solo da huggingface.co/meta-models, ollama.com o lmstudio.ai. Non eseguire mai script di installazione da shell di provenienza sconosciuta trovati negli annunci dei motori di ricerca."
+        "en": "Avoid lookalike domains in search ads impersonating LM Studio or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 LM Studio·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中伪装成 LM Studio 或 Ollama 的仿冒域名，请务必核对上方准确的 HTTPS 域名。",
+        "zh-tw": "請避開搜尋廣告中冒充 LM Studio 或 Ollama 的相似網域，務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền na ná trong quảng cáo tìm kiếm giả mạo LM Studio hoặc Ollama; kiểm tra đúng tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai LM Studio atau Ollama di iklan hasil pencarian. Pastikan domain HTTPS sama persis dengan yang tercantum di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น LM Studio หรือ Ollama และตรวจสอบโดเมน HTTPS ด้านบนให้ตรงเป๊ะ",
+        "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में LM Studio या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच करें।",
+        "ar": "تجنّب النطاقات الشبيهة في إعلانات البحث التي تنتحل صفة LM Studio أو Ollama؛ وتحقّق بدقة من نطاق HTTPS المذكور أعلاه.",
+        "fr": "Évitez les domaines trompeurs des annonces qui se font passer pour LM Studio ou Ollama sur les moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als LM Studio oder Ollama ausgeben; prüfen Sie genau die oben genannte HTTPS-Domain.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-22",
-      "cliToolName": "Ollama",
-      "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run muse-glimmer-1.5",
-      "cliSteps": {
-        "en": [
-          "Install Ollama from ollama.com.",
-          "Open Terminal or PowerShell.",
-          "Run: ollama run muse-glimmer-1.5"
-        ],
-        "ko": [
-          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
-          "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "실행: ollama run muse-glimmer-1.5"
-        ],
-        "ja": [
-          "公式サイト（ollama.com）からOllamaをインストールします。",
-          "ターミナルまたはPowerShellを開きます。",
-          "実行: ollama run muse-glimmer-1.5"
-        ],
-        "zh-cn": [
-          "从 ollama.com 安装 Ollama。",
-          "打开 Terminal 或 PowerShell。",
-          "运行：ollama run muse-glimmer-1.5"
-        ],
-        "zh-tw": [
-          "從 ollama.com 安裝 Ollama。",
-          "開啟 Terminal 或 PowerShell。",
-          "執行：ollama run muse-glimmer-1.5"
-        ],
-        "vi": [
-          "Cài đặt Ollama từ ollama.com.",
-          "Mở Terminal hoặc PowerShell.",
-          "Chạy: ollama run muse-glimmer-1.5"
-        ],
-        "id": [
-          "Instal Ollama dari ollama.com.",
-          "Buka Terminal atau PowerShell.",
-          "Jalankan: ollama run muse-glimmer-1.5"
-        ],
-        "th": [
-          "ติดตั้ง Ollama จาก ollama.com",
-          "เปิด Terminal หรือ PowerShell",
-          "รันคำสั่ง: ollama run muse-glimmer-1.5"
-        ],
-        "es": [
-          "Instala Ollama desde ollama.com.",
-          "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run muse-glimmer-1.5"
-        ],
-        "hi": [
-          "ollama.com से Ollama इंस्टॉल करें।",
-          "Terminal या PowerShell खोलें।",
-          "चलाएं: ollama run muse-glimmer-1.5"
-        ],
-        "ar": [
-          "ثبّت Ollama من ollama.com.",
-          "افتح Terminal أو PowerShell.",
-          "شغّل الأمر: ollama run muse-glimmer-1.5"
-        ],
-        "fr": [
-          "Installez Ollama depuis ollama.com.",
-          "Ouvrez Terminal ou PowerShell.",
-          "Exécutez : ollama run muse-glimmer-1.5"
-        ],
-        "de": [
-          "Installieren Sie Ollama von ollama.com.",
-          "Öffnen Sie Terminal oder PowerShell.",
-          "Führen Sie aus: ollama run muse-glimmer-1.5"
-        ],
-        "pt": [
-          "Instale o Ollama pelo site ollama.com.",
-          "Abra o Terminal ou o PowerShell.",
-          "Execute: ollama run muse-glimmer-1.5"
-        ],
-        "it": [
-          "Installa Ollama da ollama.com.",
-          "Apri Terminal o PowerShell.",
-          "Esegui: ollama run muse-glimmer-1.5"
-        ]
-      }
+      "lastVerified": "2026-12-29"
     },
-    "lastVerified": "2026-12-22"
+    "lastVerified": "2026-12-29"
   },
   {
     "slug": "deepseek-v4-1-flash-1214",
@@ -797,14 +722,14 @@
     "subCategory": "llm",
     "popularityRank": 1,
     "parameterCountB": 35,
-    "recommendedQuant": "IQ4_XS",
-    "minMemoryGB": 21,
-    "recommendedMemoryGB": 24,
+    "recommendedQuant": "UD-Q4_K_M",
+    "minMemoryGB": 36.5,
+    "recommendedMemoryGB": 40,
     "longContextExtraGB": 4,
-    "diskSizeGB": 32,
+    "diskSizeGB": 35.2,
     "workloadFactor": 4.5,
     "speedUnit": "tok/s",
-    "cloudEquivalent": "≈ Frontier Mid-Tier (2026 MoE Speed King)",
+    "cloudEquivalent": "AA v5.1 · 24 (xhigh)",
     "koreanFluent": true,
     "japaneseFluent": true,
     "spanishFluent": true,
@@ -814,176 +739,161 @@
     "hfRepoId": "Qwen/Qwen4-35B-A3B",
     "openRouterId": "qwen/qwen4-35b-a3b",
     "tagline": {
-      "en": "December 2026 35B MoE with only 3B active params—35B intelligence at tiny-model tok/s speeds.",
-      "ko": "2026년 12월 신작 35B MoE(토큰당 3B만 활성)! 24GB GPU·32GB 맥에서 압도적 속도와 한국어·다국어 지능을 동시에.",
-      "ja": "2026年12月登場の35B MoE（活性3B）。24GB GPU・32GB Macで爆速かつ高精度なApache 2.0新定番。",
-      "zh-cn": "2026 年 12 月推出的 35B MoE 模型，仅激活 3B 参数 — 具备 35B 模型的智能水平，tok/s 却能媲美超小型模型。",
-      "zh-tw": "2026 年 12 月推出的 35B MoE 模型，僅啟用 3B 參數——以小模型等級的 tok/s 速度，發揮 35B 的智慧實力。",
-      "vi": "Mô hình MoE 35B tháng 12/2026 chỉ kích hoạt 3B tham số — trí thông minh tầm 35B ở tốc độ tok/s của mô hình siêu nhỏ.",
-      "id": "MoE 35B keluaran Desember 2026 dengan hanya 3B parameter aktif. Kecerdasan model 35B dengan kecepatan tok/s setara model mungil.",
-      "th": "โมเดล 35B แบบ MoE เดือนธันวาคม 2026 ที่ใช้งานจริงเพียง 3B พารามิเตอร์ — ความฉลาดระดับ 35B แต่เร็ว tok/s เหมือนโมเดลจิ๋ว",
-      "es": "MoE de 35B (diciembre 2026) con solo 3B activos: velocidad extrema e inteligencia de 35B bajo Apache 2.0.",
-      "hi": "दिसंबर 2026 का 35B MoE जिसमें केवल 3B एक्टिव पैरामीटर हैं—छोटे मॉडल जैसी tok/s स्पीड पर 35B की समझ।",
-      "ar": "نموذج MoE بحجم 35B من ديسمبر 2026 مع 3B معلمة نشطة فقط — ذكاء 35B بسرعة tok/s للنماذج الصغيرة.",
-      "fr": "Décembre 2026, un MoE de 35B avec seulement 3B de paramètres actifs : l’intelligence d’un 35B avec le débit en tok/s d’un tout petit modèle.",
-      "de": "35B-MoE vom Dezember 2026 mit nur 3B aktiven Parametern – 35B-Intelligenz bei tok/s-Geschwindigkeiten eines kleinen Modells.",
-      "pt": "MoE de 35B de dezembro de 2026 com apenas 3B de parâmetros ativos. Inteligência de um modelo de 35B com a velocidade em tok/s de um modelo minúsculo.",
-      "it": "MoE da 35B di dicembre 2026 con soli 3B di parametri attivi: l'intelligenza di un 35B con la velocità in tok/s di un modello minuscolo."
+      "en": "Qwen4 · 35B MoE · A3B · Chat & Docs",
+      "ko": "Qwen4 · 35B MoE · A3B · 채팅·문서 요약",
+      "ja": "Qwen4 · 35B MoE · A3B · チャット・文書要約",
+      "zh-cn": "Qwen4 · 35B MoE · A3B · 对话与文档",
+      "zh-tw": "Qwen4 · 35B MoE · A3B · 對話與文件",
+      "vi": "Qwen4 · 35B MoE · A3B · Chat & Tài liệu",
+      "id": "Qwen4 · 35B MoE · A3B · Chat & Dokumen",
+      "th": "Qwen4 · 35B MoE · A3B · แชตและเอกสาร",
+      "es": "Qwen4 · 35B MoE · A3B · Chat y Documentos",
+      "hi": "Qwen4 · 35B MoE · A3B · चैट और डॉक्स",
+      "ar": "Qwen4 · 35B MoE · A3B · المحادثة والمستندات",
+      "fr": "Qwen4 · 35B MoE · A3B · Chat & Docs",
+      "de": "Qwen4 · 35B MoE · A3B · Chat & Dokumente",
+      "pt": "Qwen4 · 35B MoE · A3B · Chat e Docs",
+      "it": "Qwen4 · 35B MoE · A3B · Chat e Documenti"
     },
     "description": {
-      "en": "Alibaba's December 2026 Qwen4-35B-A3B pairs a 1M-token context window with sparse MoE routing (only 3B active parameters per token), delivering blazing token generation on 24GB GPUs and 32GB–64GB Apple Silicon Macs.",
-      "ko": "알리바바가 2026년 12월 공개한 Qwen4-35B-A3B는 100만 토큰 컨텍스트와 토큰당 3B 활성 MoE 구조를 결합해 RTX 4090/5090 및 32~64GB 맥에서 초고속으로 동작하는 최강 워크스테이션 로컬 AI입니다.",
-      "ja": "2026年12月公開のQwen4-35B-A3Bは100万トークン対応・3B活性MoE構造により、単体24GB GPUや32GB+ Macで高速動作します。",
-      "zh-cn": "阿里巴巴于 2026 年 12 月推出的 Qwen4-35B-A3B 将 1M token 上下文窗口与稀疏 MoE 路由相结合（每个 token 仅激活 3B 参数），在 24GB 显卡和 32GB–64GB Apple Silicon Mac 上都能实现高速 token 生成。",
-      "zh-tw": "Alibaba 於 2026 年 12 月推出的 Qwen4-35B-A3B 結合了 1M-token 上下文視窗與稀疏 MoE 路由（每個 token 僅啟用 3B 參數），在 24GB 顯卡與 32GB–64GB Apple Silicon Mac 上展現極快的生成速度。",
-      "vi": "Qwen4-35B-A3B ra mắt tháng 12/2026 của Alibaba kết hợp cửa sổ ngữ cảnh 1M token với cơ chế định tuyến MoE thưa (chỉ kích hoạt 3B tham số mỗi token), mang lại tốc độ sinh token cực nhanh trên GPU 24GB và Mac Apple Silicon 32GB–64GB.",
-      "id": "Qwen4-35B-A3B keluaran Alibaba pada Desember 2026 memadukan jendela konteks 1M token dengan mekanisme perutean MoE sparse (hanya 3B parameter aktif per token), sehingga menghasilkan token dengan sangat cepat di GPU 24GB dan Mac Apple Silicon 32GB–64GB.",
-      "th": "Qwen4-35B-A3B จาก Alibaba เดือนธันวาคม 2026 ผสาน context window 1M โทเคนเข้ากับโครงสร้าง sparse MoE (ใช้งานจริงเพียง 3B พารามิเตอร์ต่อโทเคน) ทำให้สร้างคำตอบได้เร็วมากบน GPU 24GB และ Mac ชิป Apple Silicon แรม 32GB–64GB",
-      "es": "Qwen4-35B-A3B combina 1M de contexto y arquitectura MoE con solo 3B activos por token para volar en GPUs de 24GB y Macs de 32–64GB.",
-      "hi": "Alibaba का दिसंबर 2026 मॉडल Qwen4-35B-A3B, 1M-टोकन कॉन्टेक्स्ट विंडो को स्पार्स MoE राउटिंग (प्रति टोकन केवल 3B एक्टिव पैरामीटर) के साथ जोड़ता है, जिससे 24GB GPUs और 32GB–64GB Apple Silicon Macs पर बेहद तेज़ टोकन जनरेशन मिलता है।",
-      "ar": "يجمع نموذج Qwen4-35B-A3B من Alibaba الصادر في ديسمبر 2026 بين نافذة سياق 1M رمز وتوجيه MoE متفرق (3B معلمة نشطة فقط لكل رمز)، ليقدّم توليدًا فائق السرعة للرموز على بطاقات الرسوميات بسعة 24GB وأجهزة Mac بمعالجات Apple Silicon بسعة 32GB–64GB.",
-      "fr": "Sorti en décembre 2026, Qwen4-35B-A3B d’Alibaba associe une fenêtre de contexte de 1M de tokens à un routage MoE parcimonieux (seulement 3B de paramètres actifs par token). Il génère des tokens à très grande vitesse sur les GPU de 24GB et les Mac Apple Silicon de 32GB–64GB.",
-      "de": "Alibabas Qwen4-35B-A3B vom Dezember 2026 kombiniert ein 1M-Token-Kontextfenster mit Sparse-MoE-Routing (nur 3B aktive Parameter pro Token) und liefert pfeilschnelle Token-Generierung auf 24GB-GPUs und 32GB–64GB Apple Silicon Macs.",
-      "pt": "O Qwen4-35B-A3B da Alibaba, de dezembro de 2026, combina uma janela de contexto de 1M de tokens com roteamento esparso MoE (apenas 3B de parâmetros ativos por token). Gera tokens em altíssima velocidade em GPUs de 24GB e Macs com Apple Silicon e 32GB–64GB de memória.",
-      "it": "Qwen4-35B-A3B di Alibaba, uscito a dicembre 2026, abbina una finestra di contesto di 1M di token al routing sparso MoE (solo 3B di parametri attivi per token), con una generazione di token velocissima su GPU da 24GB e Mac Apple Silicon da 32GB–64GB."
+      "en": "UD-Q4_K_M · Disk ≈ 35.2 GB. Estimate with both GGUF files in memory. A runtime that streams the lookup table from SSD may use less RAM.",
+      "ko": "UD-Q4_K_M · 필요 용량 ≈ 35.2 GB. 두 GGUF 파일을 모두 메모리에 올리는 조건입니다. 실행 도구가 조회 테이블을 SSD에서 읽으면 실제 메모리 사용량은 줄어들 수 있습니다.",
+      "ja": "UD-Q4_K_M · 必要容量 ≈ 35.2 GB. 両方のGGUFファイルをメモリに読み込んだ場合の推定値です。SSDからテーブルを読み出せる環境では必要なメモリが減ります。",
+      "zh-cn": "UD-Q4_K_M · 硬盘占用 ≈ 35.2 GB. 估算以两个 GGUF 文件均载入内存为准。若运行工具能从 SSD 读取查找表，内存用量可能更低。",
+      "zh-tw": "UD-Q4_K_M · 硬碟空間 ≈ 35.2 GB. 以兩個 GGUF 檔案都載入記憶體估算。若執行工具可從 SSD 讀取查找表，記憶體用量可能較低。",
+      "vi": "UD-Q4_K_M · Dung lượng ≈ 35.2 GB. Ước tính khi cả hai tệp GGUF đều ở trong bộ nhớ. Đọc bảng tra cứu từ SSD có thể giảm lượng RAM cần dùng.",
+      "id": "UD-Q4_K_M · Penyimpanan ≈ 35.2 GB. Perkiraan ini memuat kedua berkas GGUF di memori. Membaca tabel dari SSD dapat menghemat RAM.",
+      "th": "UD-Q4_K_M · พื้นที่ดิสก์ ≈ 35.2 GB. ประเมินเมื่อโหลดไฟล์ GGUF ทั้งสองไว้ในหน่วยความจำ การอ่านตารางจาก SSD อาจลดการใช้ RAM",
+      "es": "UD-Q4_K_M · Disco ≈ 35.2 GB. Estimación con ambos archivos GGUF en memoria. Leer la tabla desde un SSD puede reducir el uso de RAM.",
+      "hi": "UD-Q4_K_M · डिस्क ≈ 35.2 GB. अनुमान दोनों GGUF फ़ाइलें मेमोरी में रखकर लगाया गया है। SSD से तालिका पढ़ने पर कम RAM लग सकती है।",
+      "ar": "UD-Q4_K_M · المساحة ≈ 35.2 GB. التقدير لتحميل ملفي GGUF في الذاكرة. قد تقل الحاجة إلى الذاكرة عند قراءة الجدول من SSD.",
+      "fr": "UD-Q4_K_M · Disque ≈ 35.2 GB. Estimation avec les deux fichiers GGUF en mémoire. Lire la table sur SSD peut réduire la mémoire nécessaire.",
+      "de": "UD-Q4_K_M · Speicher ≈ 35.2 GB. Schätzung mit beiden GGUF-Dateien im Speicher. Das Lesen der Tabelle von einer SSD kann RAM sparen.",
+      "pt": "UD-Q4_K_M · Disco ≈ 35.2 GB. Estimativa com os dois arquivos GGUF na memória. Ler a tabela do SSD pode reduzir o uso de RAM.",
+      "it": "UD-Q4_K_M · Disco ≈ 35.2 GB. Stima con entrambi i file GGUF in memoria. Leggere la tabella da SSD può ridurre la RAM necessaria."
     },
     "bestFor": {
       "en": [
-        "Blazing-fast 24GB GPU & 32GB+ Mac daily flagship",
-        "Korean/Chinese/Japanese/English multilingual work",
-        "Long-context 1M document & agent tasks"
+        "Chat & Docs",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "ko": [
-        "RTX 3090/4090/5090 · 32GB+ 맥북/맥미니 최우선 추천",
-        "한국어·중국어·일본어·영어 고품질 다국어 처리",
-        "긴 문서 요약과 빠른 에이전트 워크플로"
+        "채팅·문서 요약",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "ja": [
-        "24GB GPU・32GB+ Macの最優先ローカル主力",
-        "日本語・英語の高精度マルチリンガル処理",
-        "長文要約と高速エージェント運用"
+        "チャット・文書要約",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "zh-cn": [
-        "24GB 独显与 32GB+ Mac 的极速日常主力旗舰",
-        "韩/中/日/英多语言任务",
-        "1M 超长上下文文档处理与智能体任务"
+        "对话与文档",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "zh-tw": [
-        "24GB 顯卡與 32GB+ Mac 的極速日常旗艦",
-        "韓文/中文/日文/英文多語工作",
-        "1M 長上下文文件與代理任務"
+        "對話與文件",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "vi": [
-        "Lựa chọn chủ lực hằng ngày cực nhanh cho GPU 24GB và máy Mac 32GB+",
-        "Xử lý đa ngôn ngữ Hàn/Trung/Nhật/Anh",
-        "Tác vụ tài liệu dài ngữ cảnh 1M và agent"
+        "Chat & Tài liệu",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "id": [
-        "Model unggulan yang sangat cepat untuk penggunaan sehari-hari di GPU 24GB dan Mac 32GB+",
-        "Pekerjaan multibahasa dalam bahasa Korea/Mandarin/Jepang/Inggris",
-        "Pengolahan dokumen dan tugas agen dengan konteks panjang 1M"
+        "Chat & Dokumen",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "th": [
-        "โมเดลตัวหลักประจำวันสุดเร็วสำหรับ GPU 24GB และ Mac แรม 32GB+",
-        "งานหลายภาษา ทั้งเกาหลี/จีน/ญี่ปุ่น/อังกฤษ",
-        "งานเอกสารและเอเจนต์ที่ต้องการ context ยาว 1M"
+        "แชตและเอกสาร",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "es": [
-        "Mejor opción en GPUs de 24GB y Macs de 32GB+",
-        "Trabajo multilingüe de alta calidad",
-        "Documentos largos con respuesta instantánea"
+        "Chat y Documentos",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "hi": [
-        "24GB GPU और 32GB+ Mac के लिए बेहद तेज़ रोज़मर्रा का फ़्लैगशिप",
-        "कोरियन/चाइनीज़/जापानी/अंग्रेज़ी बहुभाषी काम",
-        "लॉन्ग-कॉन्टेक्स्ट 1M डॉक्यूमेंट और एजेंट टास्क"
+        "चैट और डॉक्स",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "ar": [
-        "نموذج يومي رائد فائق السرعة لبطاقات الرسوميات بسعة 24GB وأجهزة Mac بسعة 32GB+",
-        "العمل متعدد اللغات بالكورية/الصينية/اليابانية/الإنجليزية",
-        "مهام المستندات والوكلاء ذات السياق الطويل 1M"
+        "المحادثة والمستندات",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "fr": [
-        "Modèle phare ultrarapide pour un usage quotidien sur GPU de 24GB et Mac de 32GB+",
-        "Travail multilingue en coréen, chinois, japonais et anglais",
-        "Traitement de documents et tâches confiées à des agents avec un contexte long de 1M"
+        "Chat & Docs",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "de": [
-        "Pfeilschnelles Alltags-Flaggschiff für 24GB-GPUs & 32GB+ Macs",
-        "Mehrsprachige Aufgaben auf Koreanisch, Chinesisch, Japanisch und Englisch",
-        "Dokumenten- & Agenten-Aufgaben mit langem 1M-Kontext"
+        "Chat & Dokumente",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "pt": [
-        "Modelo de ponta ultrarrápido para o dia a dia em GPUs de 24GB e Macs de 32GB+",
-        "Trabalho multilíngue em coreano, chinês, japonês e inglês",
-        "Análise de documentos e tarefas com agentes que exigem contexto longo de 1M"
+        "Chat e Docs",
+        "中文 · 한국어 · 日本語 · English"
       ],
       "it": [
-        "Modello di punta velocissimo per l'uso quotidiano su GPU da 24GB e Mac da 32GB+",
-        "Lavoro multilingue in coreano, cinese, giapponese e inglese",
-        "Attività su documenti e con agenti che richiedono un contesto lungo di 1M"
+        "Chat e Documenti",
+        "中文 · 한국어 · 日本語 · English"
       ]
     },
     "limitations": {
       "en": [
-        "The version for 24GB GPUs (IQ4_XS) is a 32GB download: about 20.5GB goes into memory and an 11.5GB lookup table (Engram) can stay on the SSD",
-        "8GB–16GB VRAM PCs should use Qwen 3.5 9B or Gemma 4 12B instead"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Start with a short prompt. Long chats, images and other apps use extra memory."
       ],
       "ko": [
-        "24GB 그래픽카드용(IQ4_XS)은 내려받는 크기가 32GB입니다. 약 20.5GB가 메모리에 올라가고, 11.5GB짜리 참조 표(Engram)는 SSD에 둘 수 있습니다",
-        "8~16GB PC는 Qwen 3.5 9B나 Gemma 4 12B를 권장"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다."
       ],
       "ja": [
-        "24GB GPU向け（IQ4_XS）は32GBのダウンロード。約20.5GBをメモリに読み込み、11.5GBの参照テーブル（Engram）はSSDに置けます",
-        "8〜16GB機はQwen 3.5 9BやGemma 4 12Bを推奨"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。"
       ],
       "zh-cn": [
-        "面向 24GB 独显的 IQ4_XS 版本下载体积为 32GB：其中约 20.5GB 加载进显存/内存，另有一个 11.5GB 的查找表（Engram）可直接留在 SSD 上",
-        "8GB–16GB 显存的 PC 建议改用 Qwen 3.5 9B 或 Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "先试短问题。长对话、图片和其他应用会占用更多内存。"
       ],
       "zh-tw": [
-        "適用 24GB 顯卡的 IQ4_XS 版本下載大小為 32GB：其中約 20.5GB 載入記憶體，11.5GB 查表資料（Engram）可留在 SSD 上",
-        "8GB–16GB VRAM PC 建議改用 Qwen 3.5 9B 或 Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。"
       ],
       "vi": [
-        "Bản dành cho GPU 24GB (IQ4_XS) có dung lượng tải 32GB: khoảng 20.5GB nạp vào bộ nhớ và bảng tra cứu 11.5GB (Engram) có thể giữ trên SSD",
-        "PC có 8GB–16GB VRAM nên dùng Qwen 3.5 9B hoặc Gemma 4 12B thay thế"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ."
       ],
       "id": [
-        "Ukuran unduhan versi untuk GPU 24GB (IQ4_XS) adalah 32GB. Sekitar 20.5GB dimuat ke memori dan tabel pencarian (Engram) sebesar 11.5GB bisa tetap tersimpan di SSD",
-        "Untuk PC dengan VRAM 8GB–16GB, sebaiknya gunakan Qwen 3.5 9B atau Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori."
       ],
       "th": [
-        "รุ่นสำหรับ GPU 24GB (IQ4_XS) มีขนาดดาวน์โหลด 32GB โดยโหลดเข้าหน่วยความจำราว 20.5GB และส่วนตารางค้นหา (Engram) 11.5GB สามารถเก็บไว้บน SSD ได้",
-        "พีซีที่มี VRAM 8GB–16GB ควรใช้ Qwen 3.5 9B หรือ Gemma 4 12B แทน"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม"
       ],
       "es": [
-        "La versión para GPUs de 24GB (IQ4_XS) descarga 32GB: unos 20,5GB van a memoria y una tabla de 11,5GB (Engram) puede quedarse en el SSD",
-        "Para 8–16GB conviene Qwen 3.5 9B o Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria."
       ],
       "hi": [
-        "24GB GPUs के लिए वर्ज़न (IQ4_XS) का डाउनलोड साइज़ 32GB है: इसमें लगभग 20.5GB मेमोरी में जाता है और 11.5GB की लुकअप टेबल (Engram) SSD पर रह सकती है",
-        "8GB–16GB VRAM वाले PC को इसके बजाय Qwen 3.5 9B या Gemma 4 12B इस्तेमाल करना चाहिए"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।"
       ],
       "ar": [
-        "يبلغ حجم تنزيل نسخة بطاقات 24GB (IQ4_XS) نحو 32GB: يوضع حوالي 20.5GB في الذاكرة ويمكن إبقاء جدول البحث (Engram) بحجم 11.5GB على قرص SSD",
-        "ينبغي لأجهزة الحاسوب ذات ذاكرة 8GB–16GB VRAM استخدام Qwen 3.5 9B أو Gemma 4 12B بدلًا منه"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية."
       ],
       "fr": [
-        "La version pour GPU de 24GB (IQ4_XS) représente 32GB à télécharger. Environ 20.5GB sont chargés en mémoire et une table de correspondance de 11.5GB (Engram) peut rester sur le SSD",
-        "Sur les PC équipés de 8GB–16GB de VRAM, privilégiez Qwen 3.5 9B ou Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire."
       ],
       "de": [
-        "Die Version für 24GB-GPUs (IQ4_XS) ist ein 32GB-Download: Rund 20.5GB landen im Arbeitsspeicher, während eine 11.5GB große Nachschlagetabelle (Engram) auf der SSD bleiben kann",
-        "PCs mit 8GB–16GB VRAM sollten stattdessen Qwen 3.5 9B oder Gemma 4 12B nutzen"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher."
       ],
       "pt": [
-        "O download da versão para GPUs de 24GB (IQ4_XS) tem 32GB. Cerca de 20.5GB vão para a memória, e uma tabela de consulta de 11.5GB (Engram) pode ficar no SSD",
-        "Para PCs com 8GB–16GB de VRAM, prefira o Qwen 3.5 9B ou o Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória."
       ],
       "it": [
-        "La versione per GPU da 24GB (IQ4_XS) richiede un download di 32GB: circa 20.5GB vengono caricati in memoria e una tabella di ricerca da 11.5GB (Engram) può restare sull'SSD",
-        "Su PC con 8GB–16GB di VRAM è meglio usare Qwen 3.5 9B o Gemma 4 12B"
+        "GGUF 1 + 2 · 23.66 GB + 11.52 GB",
+        "Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
       ]
     },
     "officialLinks": [
@@ -1001,6 +911,11 @@
         "label": "Ollama",
         "url": "https://ollama.com",
         "type": "website"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF"
       }
     ],
     "installGuide": {
@@ -1009,78 +924,78 @@
       "guiSteps": {
         "en": [
           "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
-          "Open the Discover/Models tab and search \"Qwen4-35B-A3B\".",
-          "24GB GPU: pick the IQ4_XS build. 32GB or more: pick Q4_K_M. Then it runs 100% offline."
+          "Open the Discover/Models tab and search \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Pick a UD-Q4_K_M GGUF build, download it, and run 100% offline."
         ],
         "ko": [
           "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
-          "모델 검색 탭에서 \"Qwen4-35B-A3B\"을(를) 검색합니다.",
-          "24GB 그래픽카드는 IQ4_XS, 메모리 32GB 이상은 Q4_K_M 버전을 내려받으세요. 이후에는 인터넷 없이 실행됩니다."
+          "모델 검색 탭에서 \"unsloth/Qwen4-35B-A3B-GGUF\"을(를) 검색합니다.",
+          "UD-Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
         ],
         "ja": [
           "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
-          "モデル検索タブで「Qwen4-35B-A3B」を検索します。",
-          "24GB GPUはIQ4_XS、32GB以上はQ4_K_Mを選んでダウンロードすれば、以後は完全オフラインで動作します。"
+          "モデル検索タブで「unsloth/Qwen4-35B-A3B-GGUF」を検索します。",
+          "UD-Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
         ],
         "zh-cn": [
           "务必仅从官网（lmstudio.ai）下载 LM Studio — 跳过搜索推广广告。",
-          "打开 Discover/Models 标签页并搜索 \"Qwen4-35B-A3B\"。",
-          "24GB 独显选 IQ4_XS 版本，32GB 及以上选 Q4_K_M，随后即可 100% 离线运行。"
+          "打开 Discover/Models 标签页并搜索 \"unsloth/Qwen4-35B-A3B-GGUF\"。",
+          "选择 UD-Q4_K_M GGUF 版本，下载后即可 100% 离线运行。"
         ],
         "zh-tw": [
           "請務必僅從官方網站（lmstudio.ai）下載 LM Studio，跳過搜尋引擎贊助廣告。",
-          "開啟 Discover/Models 分頁並搜尋 \"Qwen4-35B-A3B\"。",
-          "24GB 顯卡請選 IQ4_XS 版本；32GB 以上請選 Q4_K_M。下載後即可 100% 離線執行。"
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/Qwen4-35B-A3B-GGUF\"。",
+          "選擇 UD-Q4_K_M GGUF 版本，下載後即可 100% 離線執行。"
         ],
         "vi": [
           "CHỈ tải LM Studio từ trang chính thức (lmstudio.ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
-          "Mở tab Discover/Models và tìm \"Qwen4-35B-A3B\".",
-          "GPU 24GB: chọn bản IQ4_XS. Từ 32GB trở lên: chọn Q4_K_M. Sau đó chạy 100% offline."
+          "Mở tab Discover/Models và tìm \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Chọn bản GGUF UD-Q4_K_M, tải về và chạy 100% offline."
         ],
         "id": [
           "Unduh LM Studio HANYA dari situs resmi (lmstudio.ai). Lewati iklan bersponsor di hasil pencarian.",
-          "Buka tab Discover/Models dan cari \"Qwen4-35B-A3B\".",
-          "GPU 24GB: pilih versi IQ4_XS. 32GB atau lebih: pilih Q4_K_M. Setelah itu, model bisa dijalankan 100% offline."
+          "Buka tab Discover/Models dan cari \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Pilih versi GGUF UD-Q4_K_M, unduh, lalu jalankan 100% offline."
         ],
         "th": [
           "ดาวน์โหลด LM Studio จากเว็บทางการเท่านั้น (lmstudio.ai) — ข้ามโฆษณาสปอนเซอร์บนหน้าค้นหา",
-          "เปิดแท็บ Discover/Models แล้วค้นหา \"Qwen4-35B-A3B\"",
-          "GPU 24GB: เลือกเวอร์ชัน IQ4_XS ส่วน 32GB ขึ้นไป: เลือก Q4_K_M จากนั้นก็รันแบบออฟไลน์ได้ 100%"
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/Qwen4-35B-A3B-GGUF\"",
+          "เลือกเวอร์ชัน UD-Q4_K_M GGUF ดาวน์โหลด แล้วรันแบบออฟไลน์ได้ 100%"
         ],
         "es": [
           "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
-          "Busca \"Qwen4-35B-A3B\" en la pestaña de modelos.",
-          "Con 24GB de GPU elige IQ4_XS; con 32GB o más, Q4_K_M. Después funciona 100% sin conexión."
+          "Busca \"unsloth/Qwen4-35B-A3B-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF UD-Q4_K_M, descárgala y úsala 100% sin conexión."
         ],
         "hi": [
           "LM Studio केवल आधिकारिक साइट (lmstudio.ai) से डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों को छोड़ दें।",
-          "Discover/Models टैब खोलें और \"Qwen4-35B-A3B\" सर्च करें।",
-          "24GB GPU: IQ4_XS बिल्ड चुनें। 32GB या अधिक: Q4_K_M चुनें। इसके बाद यह 100% ऑफ़लाइन चलता है।"
+          "Discover/Models टैब खोलें और \"unsloth/Qwen4-35B-A3B-GGUF\" सर्च करें।",
+          "UD-Q4_K_M GGUF बिल्ड चुनें, डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
         ],
         "ar": [
           "نزّل LM Studio فقط من الموقع الرسمي (lmstudio.ai) — وتخطَّ إعلانات البحث المموّلة.",
-          "افتح تبويب Discover/Models وابحث عن \"Qwen4-35B-A3B\".",
-          "لبطاقة رسوميات 24GB: اختر نسخة IQ4_XS. ولسعة 32GB فأكثر: اختر Q4_K_M. بعدها يعمل 100% دون اتصال بالإنترنت."
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "اختر نسخة UD-Q4_K_M GGUF ونزّلها وشغّلها 100% دون اتصال بالإنترنت."
         ],
         "fr": [
           "Téléchargez LM Studio UNIQUEMENT depuis le site officiel (lmstudio.ai). Ignorez les annonces sponsorisées des moteurs de recherche.",
-          "Ouvrez l’onglet Discover/Models et recherchez « Qwen4-35B-A3B ».",
-          "GPU de 24GB : choisissez la version IQ4_XS. À partir de 32GB, choisissez Q4_K_M. Le modèle fonctionne ensuite 100% hors ligne."
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/Qwen4-35B-A3B-GGUF ».",
+          "Choisissez une version GGUF UD-Q4_K_M, téléchargez-la et exécutez-la 100% hors ligne."
         ],
         "de": [
           "Laden Sie LM Studio NUR von der offiziellen Website (lmstudio.ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
-          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"Qwen4-35B-A3B\".",
-          "24GB-GPU: Wählen Sie den IQ4_XS-Build. 32GB oder mehr: Wählen Sie Q4_K_M. Danach läuft es 100% offline."
+          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Wählen Sie einen UD-Q4_K_M GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
         ],
         "pt": [
           "Baixe o LM Studio SOMENTE do site oficial (lmstudio.ai). Ignore os anúncios patrocinados nos buscadores.",
-          "Abra a aba Discover/Models e busque por \"Qwen4-35B-A3B\".",
-          "GPU de 24GB: escolha a versão IQ4_XS. Com 32GB ou mais, escolha Q4_K_M. Depois disso, o modelo roda 100% offline."
+          "Abra a aba Discover/Models e busque por \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Escolha uma versão GGUF em UD-Q4_K_M, baixe e rode 100% offline."
         ],
         "it": [
           "Scarica LM Studio SOLO dal sito ufficiale (lmstudio.ai) ed evita gli annunci sponsorizzati nei risultati di ricerca.",
-          "Apri la scheda Discover/Models e cerca \"Qwen4-35B-A3B\".",
-          "GPU da 24GB: scegli la versione IQ4_XS. Con 32GB o più, scegli Q4_K_M. A quel punto gira al 100% offline."
+          "Apri la scheda Discover/Models e cerca \"unsloth/Qwen4-35B-A3B-GGUF\".",
+          "Scegli una versione GGUF UD-Q4_K_M, scaricala ed eseguila al 100% offline."
         ]
       },
       "scamWarningExample": {
@@ -1100,104 +1015,9 @@
         "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
         "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
       },
-      "lastVerified": "2026-12-26",
-      "cliToolName": "Ollama",
-      "cliToolUrl": "https://ollama.com",
-      "cliCommand": "ollama run qwen4:35b-a3b",
-      "cliSteps": {
-        "en": [
-          "Install Ollama from the official site (ollama.com).",
-          "Open Terminal (macOS/Linux) or PowerShell (Windows).",
-          "Run: ollama run qwen4:35b-a3b",
-          "This Ollama version is a 37GB download, so keep at least 16GB of system RAM free besides a 24GB GPU."
-        ],
-        "ko": [
-          "공식 사이트(ollama.com)에서 Ollama를 설치합니다.",
-          "PowerShell(윈도우) 또는 터미널(macOS)을 엽니다.",
-          "아래 명령어를 붙여넣어 실행하세요: ollama run qwen4:35b-a3b",
-          "Ollama 버전은 내려받는 크기가 37GB입니다. 24GB 그래픽카드 외에 시스템 램도 16GB 이상 비워 두세요."
-        ],
-        "ja": [
-          "公式サイト（ollama.com）からOllamaをインストールします。",
-          "ターミナルまたはPowerShellを開きます。",
-          "次を実行してください: ollama run qwen4:35b-a3b",
-          "Ollama版は37GBのダウンロードです。24GB GPUに加え、システムRAMも16GB以上空けておいてください。"
-        ],
-        "zh-cn": [
-          "从官网（ollama.com）安装 Ollama。",
-          "打开 Terminal（macOS/Linux）或 PowerShell（Windows）。",
-          "运行：ollama run qwen4:35b-a3b",
-          "此 Ollama 版本下载体积为 37GB，除 24GB 独显外，请确保系统内存至少有 16GB 空闲。"
-        ],
-        "zh-tw": [
-          "從官方網站（ollama.com）安裝 Ollama。",
-          "開啟 Terminal（macOS/Linux）或 PowerShell（Windows）。",
-          "執行：ollama run qwen4:35b-a3b",
-          "此 Ollama 版本下載大小為 37GB，除了 24GB 顯卡外，請保留至少 16GB 可用系統 RAM。"
-        ],
-        "vi": [
-          "Cài đặt Ollama từ trang chính thức (ollama.com).",
-          "Mở Terminal (macOS/Linux) hoặc PowerShell (Windows).",
-          "Chạy: ollama run qwen4:35b-a3b",
-          "Bản Ollama này có dung lượng tải 37GB, nên cần để trống ít nhất 16GB RAM hệ thống bên cạnh GPU 24GB."
-        ],
-        "id": [
-          "Instal Ollama dari situs resmi (ollama.com).",
-          "Buka Terminal (macOS/Linux) atau PowerShell (Windows).",
-          "Jalankan: ollama run qwen4:35b-a3b",
-          "Ukuran unduhan versi Ollama ini adalah 37GB. Selain GPU 24GB, sediakan setidaknya 16GB RAM sistem yang masih kosong."
-        ],
-        "th": [
-          "ติดตั้ง Ollama จากเว็บทางการ (ollama.com)",
-          "เปิด Terminal (macOS/Linux) หรือ PowerShell (Windows)",
-          "รันคำสั่ง: ollama run qwen4:35b-a3b",
-          "เวอร์ชันบน Ollama นี้มีขนาดดาวน์โหลด 37GB จึงควรมี RAM เครื่องว่างอย่างน้อย 16GB นอกเหนือจาก GPU 24GB"
-        ],
-        "es": [
-          "Instala Ollama desde su sitio oficial (ollama.com).",
-          "Abre Terminal o PowerShell.",
-          "Ejecuta: ollama run qwen4:35b-a3b",
-          "Esta versión de Ollama descarga 37GB: además de una GPU de 24GB, deja libres al menos 16GB de RAM."
-        ],
-        "hi": [
-          "आधिकारिक साइट (ollama.com) से Ollama इंस्टॉल करें।",
-          "Terminal (macOS/Linux) या PowerShell (Windows) खोलें।",
-          "चलाएं: ollama run qwen4:35b-a3b",
-          "इस Ollama वर्ज़न का डाउनलोड 37GB का है, इसलिए 24GB GPU के अलावा कम से कम 16GB सिस्टम RAM खाली रखें।"
-        ],
-        "ar": [
-          "ثبّت Ollama من الموقع الرسمي (ollama.com).",
-          "افتح Terminal (macOS/Linux) أو PowerShell (Windows).",
-          "شغّل الأمر: ollama run qwen4:35b-a3b",
-          "يبلغ حجم تنزيل نسخة Ollama هذه 37GB، لذا أبقِ ما لا يقل عن 16GB من ذاكرة النظام RAM فارغة إلى جانب بطاقة رسوميات بسعة 24GB."
-        ],
-        "fr": [
-          "Installez Ollama depuis le site officiel (ollama.com).",
-          "Ouvrez Terminal (macOS/Linux) ou PowerShell (Windows).",
-          "Exécutez : ollama run qwen4:35b-a3b",
-          "Cette version d’Ollama représente 37GB à télécharger. Prévoyez donc au moins 16GB de RAM système libre en plus d’un GPU de 24GB."
-        ],
-        "de": [
-          "Installieren Sie Ollama von der offiziellen Website (ollama.com).",
-          "Öffnen Sie Terminal (macOS/Linux) oder PowerShell (Windows).",
-          "Führen Sie aus: ollama run qwen4:35b-a3b",
-          "Diese Ollama-Version ist ein 37GB-Download – halten Sie neben einer 24GB-GPU mindestens 16GB System-RAM frei."
-        ],
-        "pt": [
-          "Instale o Ollama pelo site oficial (ollama.com).",
-          "Abra o Terminal (macOS/Linux) ou o PowerShell (Windows).",
-          "Execute: ollama run qwen4:35b-a3b",
-          "O download dessa versão do Ollama tem 37GB. Além de uma GPU de 24GB, mantenha pelo menos 16GB de RAM do sistema livres."
-        ],
-        "it": [
-          "Installa Ollama dal sito ufficiale (ollama.com).",
-          "Apri Terminal (macOS/Linux) o PowerShell (Windows).",
-          "Esegui: ollama run qwen4:35b-a3b",
-          "Questa versione per Ollama richiede un download di 37GB, quindi oltre alla GPU da 24GB tieni liberi almeno 16GB di RAM di sistema."
-        ]
-      }
+      "lastVerified": "2026-12-29"
     },
-    "lastVerified": "2026-12-26"
+    "lastVerified": "2026-12-29"
   },
   {
     "slug": "qwen-3-8-27b",
@@ -16360,5 +16180,1494 @@
       "lastVerified": "2026-12-21"
     },
     "lastVerified": "2026-12-21"
+  },
+  {
+    "slug": "qwen-3-5-2b",
+    "name": "Qwen3.5 2B",
+    "developer": "Alibaba",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 8,
+    "parameterCountB": 2,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 1.9,
+    "recommendedMemoryGB": 2.6,
+    "longContextExtraGB": 1,
+    "diskSizeGB": 1.3,
+    "workloadFactor": 1.3,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "—",
+    "koreanFluent": false,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen3.5-2B",
+    "tagline": {
+      "en": "Qwen3.5 2B · Chat & Docs · Q4_K_M",
+      "ko": "Qwen3.5 2B · 채팅·문서 요약 · Q4_K_M",
+      "ja": "Qwen3.5 2B · チャット・文書要約 · Q4_K_M",
+      "zh-cn": "Qwen3.5 2B · 对话与文档 · Q4_K_M",
+      "zh-tw": "Qwen3.5 2B · 對話與文件 · Q4_K_M",
+      "vi": "Qwen3.5 2B · Chat & Tài liệu · Q4_K_M",
+      "id": "Qwen3.5 2B · Chat & Dokumen · Q4_K_M",
+      "th": "Qwen3.5 2B · แชตและเอกสาร · Q4_K_M",
+      "es": "Qwen3.5 2B · Chat y Documentos · Q4_K_M",
+      "hi": "Qwen3.5 2B · चैट और डॉक्स · Q4_K_M",
+      "ar": "Qwen3.5 2B · المحادثة والمستندات · Q4_K_M",
+      "fr": "Qwen3.5 2B · Chat & Docs · Q4_K_M",
+      "de": "Qwen3.5 2B · Chat & Dokumente · Q4_K_M",
+      "pt": "Qwen3.5 2B · Chat e Docs · Q4_K_M",
+      "it": "Qwen3.5 2B · Chat e Documenti · Q4_K_M"
+    },
+    "description": {
+      "en": "Qwen3.5 2B · GGUF Q4_K_M · Disk ≈ 1.3 GB. Safe Mem Req ≈ 2.6 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Qwen3.5 2B · GGUF Q4_K_M · 필요 용량 ≈ 1.3 GB. 권장 가용 메모리 ≈ 2.6 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Qwen3.5 2B · GGUF Q4_K_M · 必要容量 ≈ 1.3 GB. 安全メモリ要件 ≈ 2.6 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Qwen3.5 2B · GGUF Q4_K_M · 硬盘占用 ≈ 1.3 GB. 安全内存需求 ≈ 2.6 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Qwen3.5 2B · GGUF Q4_K_M · 硬碟空間 ≈ 1.3 GB. 安全記憶體需求 ≈ 2.6 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Qwen3.5 2B · GGUF Q4_K_M · Dung lượng ≈ 1.3 GB. Bộ nhớ an toàn ≈ 2.6 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Qwen3.5 2B · GGUF Q4_K_M · Penyimpanan ≈ 1.3 GB. Memori Aman ≈ 2.6 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Qwen3.5 2B · GGUF Q4_K_M · พื้นที่ดิสก์ ≈ 1.3 GB. หน่วยความจำปลอดภัย ≈ 2.6 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Qwen3.5 2B · GGUF Q4_K_M · Disco ≈ 1.3 GB. Memoria Segura Req. ≈ 2.6 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Qwen3.5 2B · GGUF Q4_K_M · डिस्क ≈ 1.3 GB. सुरक्षित मेमोरी आवश्यकता ≈ 2.6 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Qwen3.5 2B · GGUF Q4_K_M · المساحة ≈ 1.3 GB. الذاكرة الآمنة المطلوبة ≈ 2.6 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Qwen3.5 2B · GGUF Q4_K_M · Disque ≈ 1.3 GB. Mémoire sûre req. ≈ 2.6 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Qwen3.5 2B · GGUF Q4_K_M · Speicher ≈ 1.3 GB. Sicherer Speicherbedarf ≈ 2.6 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Qwen3.5 2B · GGUF Q4_K_M · Disco ≈ 1.3 GB. Memória Segura Req. ≈ 2.6 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Qwen3.5 2B · GGUF Q4_K_M · Disco ≈ 1.3 GB. Memoria Sicura Req. ≈ 2.6 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "bestFor": {
+      "en": [
+        "Chat & Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ko": [
+        "채팅·문서 요약",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ja": [
+        "チャット・文書要約",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "zh-cn": [
+        "对话与文档",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "zh-tw": [
+        "對話與文件",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "vi": [
+        "Chat & Tài liệu",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "id": [
+        "Chat & Dokumen",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "th": [
+        "แชตและเอกสาร",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "es": [
+        "Chat y Documentos",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "hi": [
+        "चैट और डॉक्स",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ar": [
+        "المحادثة والمستندات",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "fr": [
+        "Chat & Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "de": [
+        "Chat & Dokumente",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "pt": [
+        "Chat e Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "it": [
+        "Chat e Documenti",
+        "PocketPal AI · Q4_K_M"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "32K+ · +1 GB",
+        "Mobile tip: Close background apps to prevent OS memory kills"
+      ],
+      "ko": [
+        "32K+ · +1 GB",
+        "모바일 팁: 백그라운드 앱을 닫아야 튕김(OOM)을 방지합니다"
+      ],
+      "ja": [
+        "32K+ · +1 GB",
+        "スマホのコツ：他の重いアプリを閉じると強制終了を防げます"
+      ],
+      "zh-cn": [
+        "32K+ · +1 GB",
+        "手机提示：运行前清理后台应用，避免系统杀后台闪退"
+      ],
+      "zh-tw": [
+        "32K+ · +1 GB",
+        "手機提醒：執行前關閉背景 App 以避免系統記憶體不足閃退"
+      ],
+      "vi": [
+        "32K+ · +1 GB",
+        "Mẹo điện thoại: Đóng ứng dụng chạy nền để tránh bị tràn RAM"
+      ],
+      "id": [
+        "32K+ · +1 GB",
+        "Tips HP: Tutup aplikasi latar belakang agar tidak crash (OOM)"
+      ],
+      "th": [
+        "32K+ · +1 GB",
+        "ทิปมือถือ: ปิดแอปเบื้องหลังก่อนรันเพื่อกันแอปเด้งเพราะแรมเต็ม"
+      ],
+      "es": [
+        "32K+ · +1 GB",
+        "Consejo móvil: cierra apps en segundo plano para evitar cierres (OOM)"
+      ],
+      "hi": [
+        "32K+ · +1 GB",
+        "मोबाइल टिप: क्रैश से बचने के लिए बैकग्राउंड ऐप्स बंद करें"
+      ],
+      "ar": [
+        "32K+ · +1 GB",
+        "نصيحة للهاتف: أغلق التطبيقات بالخلفية لتجنب الإغلاق المفاجئ"
+      ],
+      "fr": [
+        "32K+ · +1 GB",
+        "Astuce mobile : fermez les apps en arrière-plan pour éviter les fermetures (OOM)"
+      ],
+      "de": [
+        "32K+ · +1 GB",
+        "Mobil-Tipp: Hintergrund-Apps schließen gegen Speicher-Abstürze"
+      ],
+      "pt": [
+        "32K+ · +1 GB",
+        "Dica celular: feche apps em segundo plano para evitar fechamentos (OOM)"
+      ],
+      "it": [
+        "32K+ · +1 GB",
+        "Consiglio mobile: chiudi le app in background per evitare crash (OOM)"
+      ]
+    },
+    "officialLinks": [
+      {
+        "type": "huggingface",
+        "label": "Alibaba",
+        "url": "https://huggingface.co/Qwen/Qwen3.5-2B"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF"
+      },
+      {
+        "label": "PocketPal AI",
+        "type": "github",
+        "url": "https://github.com/a-ghorbani/pocketpal-ai"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "PocketPal AI",
+      "guiToolUrl": "https://github.com/a-ghorbani/pocketpal-ai",
+      "guiSteps": {
+        "en": [
+          "Download PocketPal AI ONLY from the official site (github.com/a-ghorbani/pocketpal-ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+        ],
+        "ko": [
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(github.com/a-ghorbani/pocketpal-ai)에서 PocketPal AI를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/Qwen3.5-2B-GGUF\"을(를) 검색합니다.",
+          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（github.com/a-ghorbani/pocketpal-ai）からPocketPal AIを入手してください。",
+          "モデル検索タブで「unsloth/Qwen3.5-2B-GGUF」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+        ],
+        "zh-cn": [
+          "仅从官网（github.com/a-ghorbani/pocketpal-ai）下载 PocketPal AI — 跳过搜索结果中的赞助广告。",
+          "打开 Discover/Models 选项卡，搜索“unsloth/Qwen3.5-2B-GGUF”。",
+          "选择 Q4_K_M 量化版 GGUF 文件，下载后即可 100% 离线运行。"
+        ],
+        "zh-tw": [
+          "僅從官方網站（github.com/a-ghorbani/pocketpal-ai）下載 PocketPal AI — 請跳過搜尋結果中的贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/Qwen3.5-2B-GGUF\"。",
+          "選擇 Q4_K_M GGUF 版本下載後，即可 100% 離線執行。"
+        ],
+        "vi": [
+          "CHỈ tải PocketPal AI từ trang chính thức (github.com/a-ghorbani/pocketpal-ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Chọn bản dựng Q4_K_M GGUF, tải xuống và chạy 100% offline."
+        ],
+        "id": [
+          "Unduh PocketPal AI HANYA dari situs resmi (github.com/a-ghorbani/pocketpal-ai) — lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Pilih versi GGUF Q4_K_M, unduh, lalu jalankan 100% offline."
+        ],
+        "th": [
+          "ดาวน์โหลด PocketPal AI จากเว็บไซต์ทางการเท่านั้น (github.com/a-ghorbani/pocketpal-ai) — ข้ามโฆษณาสปอนเซอร์ในผลการค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/Qwen3.5-2B-GGUF\"",
+          "เลือกไฟล์ Q4_K_M GGUF ดาวน์โหลดให้เสร็จ แล้วรันแบบออฟไลน์ 100%"
+        ],
+        "es": [
+          "Descarga PocketPal AI SOLO desde la web oficial (github.com/a-ghorbani/pocketpal-ai), evitando anuncios.",
+          "Busca \"unsloth/Qwen3.5-2B-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+        ],
+        "hi": [
+          "PocketPal AI को केवल आधिकारिक साइट (github.com/a-ghorbani/pocketpal-ai) से ही डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों से बचें।",
+          "Discover/Models टैब खोलें और \"unsloth/Qwen3.5-2B-GGUF\" सर्च करें।",
+          "कोई Q4_K_M GGUF बिल्ड चुनें, उसे डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
+        ],
+        "ar": [
+          "نزّل PocketPal AI حصراً من الموقع الرسمي (github.com/a-ghorbani/pocketpal-ai) — وتجاهل إعلانات البحث الممولة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/Qwen3.5-2B-GGUF\".",
+          "اختر نسخة Q4_K_M GGUF، ثم نزّلها وشغّلها دون اتصال 100%."
+        ],
+        "fr": [
+          "Téléchargez PocketPal AI UNIQUEMENT depuis le site officiel (github.com/a-ghorbani/pocketpal-ai) — ignorez les annonces sponsorisées dans les résultats de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/Qwen3.5-2B-GGUF ».",
+          "Choisissez une version GGUF Q4_K_M, téléchargez-la et lancez-la 100% hors ligne."
+        ],
+        "de": [
+          "Laden Sie PocketPal AI AUSSCHLIESSLICH von der offiziellen Seite (github.com/a-ghorbani/pocketpal-ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab „Discover/Models“ und suchen Sie nach \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Wählen Sie einen Q4_K_M GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
+        ],
+        "pt": [
+          "Baixe o PocketPal AI SOMENTE do site oficial (github.com/a-ghorbani/pocketpal-ai) — ignore os anúncios patrocinados nos resultados de busca.",
+          "Abra a aba Discover/Models e pesquise por \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Escolha uma versão GGUF em Q4_K_M, baixe e rode 100% offline."
+        ],
+        "it": [
+          "Scarica PocketPal AI SOLO dal sito ufficiale (github.com/a-ghorbani/pocketpal-ai) — ignora gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/Qwen3.5-2B-GGUF\".",
+          "Scegli una versione GGUF Q4_K_M, scaricala ed eseguila 100% offline."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid lookalike domains in search ads impersonating PocketPal AI or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 PocketPal AI·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "PocketPal AIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中冒充 PocketPal AI 或 Ollama 官网的仿冒域名，请核对 HTTPS 域名是否与上方完全一致。",
+        "zh-tw": "請留意搜尋廣告中冒充 PocketPal AI 或 Ollama 的相似網域；務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền giả mạo trong quảng cáo tìm kiếm mạo danh PocketPal AI hoặc Ollama; kiểm tra chính xác tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai PocketPal AI atau Ollama di iklan pencarian. Pastikan domain HTTPS sama persis dengan yang tertera di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น PocketPal AI หรือ Ollama ตรวจสอบโดเมน HTTPS ด้านบนให้ถูกต้องตรงกัน",
+        "es": "Evita dominios falsos en anuncios que imitan a PocketPal AI u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में PocketPal AI या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच ज़रूर करें।",
+        "ar": "تجنّب النطاقات المشابهة في إعلانات البحث التي تنتحل صفة PocketPal AI أو Ollama؛ وتحقق من نطاق HTTPS الدقيق أعلاه.",
+        "fr": "Méfiez-vous des noms de domaine trompeurs qui imitent PocketPal AI ou Ollama dans les annonces des moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als PocketPal AI oder Ollama ausgeben; prüfen Sie die exakte HTTPS-Domain oben.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo PocketPal AI ou pelo Ollama. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini ingannevoli degli annunci di ricerca che si spacciano per PocketPal AI o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
+      },
+      "lastVerified": "2026-12-29",
+      "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+      "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
+    },
+    "lastVerified": "2026-12-29"
+  },
+  {
+    "slug": "gemma-4-e4b",
+    "name": "Gemma 4 E4B",
+    "developer": "Google",
+    "category": "mobile",
+    "subCategory": "mobile-app",
+    "popularityRank": 9,
+    "parameterCountB": 8,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 5.7,
+    "recommendedMemoryGB": 7,
+    "longContextExtraGB": 1.6,
+    "diskSizeGB": 5,
+    "workloadFactor": 3.6,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "—",
+    "koreanFluent": false,
+    "mobileCompatible": true,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "google/gemma-4-E4B-it",
+    "tagline": {
+      "en": "Gemma 4 E4B · Chat & Docs · Q4_K_M",
+      "ko": "Gemma 4 E4B · 채팅·문서 요약 · Q4_K_M",
+      "ja": "Gemma 4 E4B · チャット・文書要約 · Q4_K_M",
+      "zh-cn": "Gemma 4 E4B · 对话与文档 · Q4_K_M",
+      "zh-tw": "Gemma 4 E4B · 對話與文件 · Q4_K_M",
+      "vi": "Gemma 4 E4B · Chat & Tài liệu · Q4_K_M",
+      "id": "Gemma 4 E4B · Chat & Dokumen · Q4_K_M",
+      "th": "Gemma 4 E4B · แชตและเอกสาร · Q4_K_M",
+      "es": "Gemma 4 E4B · Chat y Documentos · Q4_K_M",
+      "hi": "Gemma 4 E4B · चैट और डॉक्स · Q4_K_M",
+      "ar": "Gemma 4 E4B · المحادثة والمستندات · Q4_K_M",
+      "fr": "Gemma 4 E4B · Chat & Docs · Q4_K_M",
+      "de": "Gemma 4 E4B · Chat & Dokumente · Q4_K_M",
+      "pt": "Gemma 4 E4B · Chat e Docs · Q4_K_M",
+      "it": "Gemma 4 E4B · Chat e Documenti · Q4_K_M"
+    },
+    "description": {
+      "en": "Gemma 4 E4B · GGUF Q4_K_M · Disk ≈ 5 GB. Safe Mem Req ≈ 7 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Gemma 4 E4B · GGUF Q4_K_M · 필요 용량 ≈ 5 GB. 권장 가용 메모리 ≈ 7 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Gemma 4 E4B · GGUF Q4_K_M · 必要容量 ≈ 5 GB. 安全メモリ要件 ≈ 7 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Gemma 4 E4B · GGUF Q4_K_M · 硬盘占用 ≈ 5 GB. 安全内存需求 ≈ 7 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Gemma 4 E4B · GGUF Q4_K_M · 硬碟空間 ≈ 5 GB. 安全記憶體需求 ≈ 7 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Gemma 4 E4B · GGUF Q4_K_M · Dung lượng ≈ 5 GB. Bộ nhớ an toàn ≈ 7 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Gemma 4 E4B · GGUF Q4_K_M · Penyimpanan ≈ 5 GB. Memori Aman ≈ 7 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Gemma 4 E4B · GGUF Q4_K_M · พื้นที่ดิสก์ ≈ 5 GB. หน่วยความจำปลอดภัย ≈ 7 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Gemma 4 E4B · GGUF Q4_K_M · Disco ≈ 5 GB. Memoria Segura Req. ≈ 7 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Gemma 4 E4B · GGUF Q4_K_M · डिस्क ≈ 5 GB. सुरक्षित मेमोरी आवश्यकता ≈ 7 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Gemma 4 E4B · GGUF Q4_K_M · المساحة ≈ 5 GB. الذاكرة الآمنة المطلوبة ≈ 7 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Gemma 4 E4B · GGUF Q4_K_M · Disque ≈ 5 GB. Mémoire sûre req. ≈ 7 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Gemma 4 E4B · GGUF Q4_K_M · Speicher ≈ 5 GB. Sicherer Speicherbedarf ≈ 7 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Gemma 4 E4B · GGUF Q4_K_M · Disco ≈ 5 GB. Memória Segura Req. ≈ 7 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Gemma 4 E4B · GGUF Q4_K_M · Disco ≈ 5 GB. Memoria Sicura Req. ≈ 7 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "bestFor": {
+      "en": [
+        "Chat & Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ko": [
+        "채팅·문서 요약",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ja": [
+        "チャット・文書要約",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "zh-cn": [
+        "对话与文档",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "zh-tw": [
+        "對話與文件",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "vi": [
+        "Chat & Tài liệu",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "id": [
+        "Chat & Dokumen",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "th": [
+        "แชตและเอกสาร",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "es": [
+        "Chat y Documentos",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "hi": [
+        "चैट और डॉक्स",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "ar": [
+        "المحادثة والمستندات",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "fr": [
+        "Chat & Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "de": [
+        "Chat & Dokumente",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "pt": [
+        "Chat e Docs",
+        "PocketPal AI · Q4_K_M"
+      ],
+      "it": [
+        "Chat e Documenti",
+        "PocketPal AI · Q4_K_M"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "32K+ · +1.6 GB",
+        "Mobile tip: Close background apps to prevent OS memory kills"
+      ],
+      "ko": [
+        "32K+ · +1.6 GB",
+        "모바일 팁: 백그라운드 앱을 닫아야 튕김(OOM)을 방지합니다"
+      ],
+      "ja": [
+        "32K+ · +1.6 GB",
+        "スマホのコツ：他の重いアプリを閉じると強制終了を防げます"
+      ],
+      "zh-cn": [
+        "32K+ · +1.6 GB",
+        "手机提示：运行前清理后台应用，避免系统杀后台闪退"
+      ],
+      "zh-tw": [
+        "32K+ · +1.6 GB",
+        "手機提醒：執行前關閉背景 App 以避免系統記憶體不足閃退"
+      ],
+      "vi": [
+        "32K+ · +1.6 GB",
+        "Mẹo điện thoại: Đóng ứng dụng chạy nền để tránh bị tràn RAM"
+      ],
+      "id": [
+        "32K+ · +1.6 GB",
+        "Tips HP: Tutup aplikasi latar belakang agar tidak crash (OOM)"
+      ],
+      "th": [
+        "32K+ · +1.6 GB",
+        "ทิปมือถือ: ปิดแอปเบื้องหลังก่อนรันเพื่อกันแอปเด้งเพราะแรมเต็ม"
+      ],
+      "es": [
+        "32K+ · +1.6 GB",
+        "Consejo móvil: cierra apps en segundo plano para evitar cierres (OOM)"
+      ],
+      "hi": [
+        "32K+ · +1.6 GB",
+        "मोबाइल टिप: क्रैश से बचने के लिए बैकग्राउंड ऐप्स बंद करें"
+      ],
+      "ar": [
+        "32K+ · +1.6 GB",
+        "نصيحة للهاتف: أغلق التطبيقات بالخلفية لتجنب الإغلاق المفاجئ"
+      ],
+      "fr": [
+        "32K+ · +1.6 GB",
+        "Astuce mobile : fermez les apps en arrière-plan pour éviter les fermetures (OOM)"
+      ],
+      "de": [
+        "32K+ · +1.6 GB",
+        "Mobil-Tipp: Hintergrund-Apps schließen gegen Speicher-Abstürze"
+      ],
+      "pt": [
+        "32K+ · +1.6 GB",
+        "Dica celular: feche apps em segundo plano para evitar fechamentos (OOM)"
+      ],
+      "it": [
+        "32K+ · +1.6 GB",
+        "Consiglio mobile: chiudi le app in background per evitare crash (OOM)"
+      ]
+    },
+    "officialLinks": [
+      {
+        "type": "huggingface",
+        "label": "Google",
+        "url": "https://huggingface.co/google/gemma-4-E4B-it"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF"
+      },
+      {
+        "label": "PocketPal AI",
+        "type": "github",
+        "url": "https://github.com/a-ghorbani/pocketpal-ai"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "PocketPal AI",
+      "guiToolUrl": "https://github.com/a-ghorbani/pocketpal-ai",
+      "guiSteps": {
+        "en": [
+          "Download PocketPal AI ONLY from the official site (github.com/a-ghorbani/pocketpal-ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+        ],
+        "ko": [
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(github.com/a-ghorbani/pocketpal-ai)에서 PocketPal AI를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/gemma-4-E4B-it-GGUF\"을(를) 검색합니다.",
+          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（github.com/a-ghorbani/pocketpal-ai）からPocketPal AIを入手してください。",
+          "モデル検索タブで「unsloth/gemma-4-E4B-it-GGUF」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+        ],
+        "zh-cn": [
+          "仅从官网（github.com/a-ghorbani/pocketpal-ai）下载 PocketPal AI — 跳过搜索结果中的赞助广告。",
+          "打开 Discover/Models 选项卡，搜索“unsloth/gemma-4-E4B-it-GGUF”。",
+          "选择 Q4_K_M 量化版 GGUF 文件，下载后即可 100% 离线运行。"
+        ],
+        "zh-tw": [
+          "僅從官方網站（github.com/a-ghorbani/pocketpal-ai）下載 PocketPal AI — 請跳過搜尋結果中的贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/gemma-4-E4B-it-GGUF\"。",
+          "選擇 Q4_K_M GGUF 版本下載後，即可 100% 離線執行。"
+        ],
+        "vi": [
+          "CHỈ tải PocketPal AI từ trang chính thức (github.com/a-ghorbani/pocketpal-ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Chọn bản dựng Q4_K_M GGUF, tải xuống và chạy 100% offline."
+        ],
+        "id": [
+          "Unduh PocketPal AI HANYA dari situs resmi (github.com/a-ghorbani/pocketpal-ai) — lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Pilih versi GGUF Q4_K_M, unduh, lalu jalankan 100% offline."
+        ],
+        "th": [
+          "ดาวน์โหลด PocketPal AI จากเว็บไซต์ทางการเท่านั้น (github.com/a-ghorbani/pocketpal-ai) — ข้ามโฆษณาสปอนเซอร์ในผลการค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/gemma-4-E4B-it-GGUF\"",
+          "เลือกไฟล์ Q4_K_M GGUF ดาวน์โหลดให้เสร็จ แล้วรันแบบออฟไลน์ 100%"
+        ],
+        "es": [
+          "Descarga PocketPal AI SOLO desde la web oficial (github.com/a-ghorbani/pocketpal-ai), evitando anuncios.",
+          "Busca \"unsloth/gemma-4-E4B-it-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+        ],
+        "hi": [
+          "PocketPal AI को केवल आधिकारिक साइट (github.com/a-ghorbani/pocketpal-ai) से ही डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों से बचें।",
+          "Discover/Models टैब खोलें और \"unsloth/gemma-4-E4B-it-GGUF\" सर्च करें।",
+          "कोई Q4_K_M GGUF बिल्ड चुनें, उसे डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
+        ],
+        "ar": [
+          "نزّل PocketPal AI حصراً من الموقع الرسمي (github.com/a-ghorbani/pocketpal-ai) — وتجاهل إعلانات البحث الممولة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "اختر نسخة Q4_K_M GGUF، ثم نزّلها وشغّلها دون اتصال 100%."
+        ],
+        "fr": [
+          "Téléchargez PocketPal AI UNIQUEMENT depuis le site officiel (github.com/a-ghorbani/pocketpal-ai) — ignorez les annonces sponsorisées dans les résultats de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/gemma-4-E4B-it-GGUF ».",
+          "Choisissez une version GGUF Q4_K_M, téléchargez-la et lancez-la 100% hors ligne."
+        ],
+        "de": [
+          "Laden Sie PocketPal AI AUSSCHLIESSLICH von der offiziellen Seite (github.com/a-ghorbani/pocketpal-ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab „Discover/Models“ und suchen Sie nach \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Wählen Sie einen Q4_K_M GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
+        ],
+        "pt": [
+          "Baixe o PocketPal AI SOMENTE do site oficial (github.com/a-ghorbani/pocketpal-ai) — ignore os anúncios patrocinados nos resultados de busca.",
+          "Abra a aba Discover/Models e pesquise por \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Escolha uma versão GGUF em Q4_K_M, baixe e rode 100% offline."
+        ],
+        "it": [
+          "Scarica PocketPal AI SOLO dal sito ufficiale (github.com/a-ghorbani/pocketpal-ai) — ignora gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/gemma-4-E4B-it-GGUF\".",
+          "Scegli una versione GGUF Q4_K_M, scaricala ed eseguila 100% offline."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid lookalike domains in search ads impersonating PocketPal AI or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 PocketPal AI·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "PocketPal AIやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中冒充 PocketPal AI 或 Ollama 官网的仿冒域名，请核对 HTTPS 域名是否与上方完全一致。",
+        "zh-tw": "請留意搜尋廣告中冒充 PocketPal AI 或 Ollama 的相似網域；務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền giả mạo trong quảng cáo tìm kiếm mạo danh PocketPal AI hoặc Ollama; kiểm tra chính xác tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai PocketPal AI atau Ollama di iklan pencarian. Pastikan domain HTTPS sama persis dengan yang tertera di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น PocketPal AI หรือ Ollama ตรวจสอบโดเมน HTTPS ด้านบนให้ถูกต้องตรงกัน",
+        "es": "Evita dominios falsos en anuncios que imitan a PocketPal AI u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में PocketPal AI या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच ज़रूर करें।",
+        "ar": "تجنّب النطاقات المشابهة في إعلانات البحث التي تنتحل صفة PocketPal AI أو Ollama؛ وتحقق من نطاق HTTPS الدقيق أعلاه.",
+        "fr": "Méfiez-vous des noms de domaine trompeurs qui imitent PocketPal AI ou Ollama dans les annonces des moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als PocketPal AI oder Ollama ausgeben; prüfen Sie die exakte HTTPS-Domain oben.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios de busca que se passam pelo PocketPal AI ou pelo Ollama. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini ingannevoli degli annunci di ricerca che si spacciano per PocketPal AI o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
+      },
+      "lastVerified": "2026-12-29",
+      "iosStoreUrl": "https://apps.apple.com/app/pocketpal-ai/id6502579498",
+      "androidStoreUrl": "https://play.google.com/store/apps/details?id=com.pocketpalai"
+    },
+    "lastVerified": "2026-12-29"
+  },
+  {
+    "slug": "gemma-4-31b",
+    "name": "Gemma 4 31B",
+    "developer": "Google",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 18,
+    "parameterCountB": 31,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 19.5,
+    "recommendedMemoryGB": 22,
+    "longContextExtraGB": 4,
+    "diskSizeGB": 18.4,
+    "workloadFactor": 18.4,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "—",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "google/gemma-4-31B-it",
+    "tagline": {
+      "en": "Gemma 4 31B · Chat & Docs · Q4_K_M",
+      "ko": "Gemma 4 31B · 채팅·문서 요약 · Q4_K_M",
+      "ja": "Gemma 4 31B · チャット・文書要約 · Q4_K_M",
+      "zh-cn": "Gemma 4 31B · 对话与文档 · Q4_K_M",
+      "zh-tw": "Gemma 4 31B · 對話與文件 · Q4_K_M",
+      "vi": "Gemma 4 31B · Chat & Tài liệu · Q4_K_M",
+      "id": "Gemma 4 31B · Chat & Dokumen · Q4_K_M",
+      "th": "Gemma 4 31B · แชตและเอกสาร · Q4_K_M",
+      "es": "Gemma 4 31B · Chat y Documentos · Q4_K_M",
+      "hi": "Gemma 4 31B · चैट और डॉक्स · Q4_K_M",
+      "ar": "Gemma 4 31B · المحادثة والمستندات · Q4_K_M",
+      "fr": "Gemma 4 31B · Chat & Docs · Q4_K_M",
+      "de": "Gemma 4 31B · Chat & Dokumente · Q4_K_M",
+      "pt": "Gemma 4 31B · Chat e Docs · Q4_K_M",
+      "it": "Gemma 4 31B · Chat e Documenti · Q4_K_M"
+    },
+    "description": {
+      "en": "Gemma 4 31B · GGUF Q4_K_M · Disk ≈ 18.4 GB. Safe Mem Req ≈ 22 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Gemma 4 31B · GGUF Q4_K_M · 필요 용량 ≈ 18.4 GB. 권장 가용 메모리 ≈ 22 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Gemma 4 31B · GGUF Q4_K_M · 必要容量 ≈ 18.4 GB. 安全メモリ要件 ≈ 22 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Gemma 4 31B · GGUF Q4_K_M · 硬盘占用 ≈ 18.4 GB. 安全内存需求 ≈ 22 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Gemma 4 31B · GGUF Q4_K_M · 硬碟空間 ≈ 18.4 GB. 安全記憶體需求 ≈ 22 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Gemma 4 31B · GGUF Q4_K_M · Dung lượng ≈ 18.4 GB. Bộ nhớ an toàn ≈ 22 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Gemma 4 31B · GGUF Q4_K_M · Penyimpanan ≈ 18.4 GB. Memori Aman ≈ 22 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Gemma 4 31B · GGUF Q4_K_M · พื้นที่ดิสก์ ≈ 18.4 GB. หน่วยความจำปลอดภัย ≈ 22 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Gemma 4 31B · GGUF Q4_K_M · Disco ≈ 18.4 GB. Memoria Segura Req. ≈ 22 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Gemma 4 31B · GGUF Q4_K_M · डिस्क ≈ 18.4 GB. सुरक्षित मेमोरी आवश्यकता ≈ 22 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Gemma 4 31B · GGUF Q4_K_M · المساحة ≈ 18.4 GB. الذاكرة الآمنة المطلوبة ≈ 22 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Gemma 4 31B · GGUF Q4_K_M · Disque ≈ 18.4 GB. Mémoire sûre req. ≈ 22 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Gemma 4 31B · GGUF Q4_K_M · Speicher ≈ 18.4 GB. Sicherer Speicherbedarf ≈ 22 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Gemma 4 31B · GGUF Q4_K_M · Disco ≈ 18.4 GB. Memória Segura Req. ≈ 22 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Gemma 4 31B · GGUF Q4_K_M · Disco ≈ 18.4 GB. Memoria Sicura Req. ≈ 22 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "bestFor": {
+      "en": [
+        "Chat & Docs",
+        "LM Studio · Q4_K_M"
+      ],
+      "ko": [
+        "채팅·문서 요약",
+        "LM Studio · Q4_K_M"
+      ],
+      "ja": [
+        "チャット・文書要約",
+        "LM Studio · Q4_K_M"
+      ],
+      "zh-cn": [
+        "对话与文档",
+        "LM Studio · Q4_K_M"
+      ],
+      "zh-tw": [
+        "對話與文件",
+        "LM Studio · Q4_K_M"
+      ],
+      "vi": [
+        "Chat & Tài liệu",
+        "LM Studio · Q4_K_M"
+      ],
+      "id": [
+        "Chat & Dokumen",
+        "LM Studio · Q4_K_M"
+      ],
+      "th": [
+        "แชตและเอกสาร",
+        "LM Studio · Q4_K_M"
+      ],
+      "es": [
+        "Chat y Documentos",
+        "LM Studio · Q4_K_M"
+      ],
+      "hi": [
+        "चैट और डॉक्स",
+        "LM Studio · Q4_K_M"
+      ],
+      "ar": [
+        "المحادثة والمستندات",
+        "LM Studio · Q4_K_M"
+      ],
+      "fr": [
+        "Chat & Docs",
+        "LM Studio · Q4_K_M"
+      ],
+      "de": [
+        "Chat & Dokumente",
+        "LM Studio · Q4_K_M"
+      ],
+      "pt": [
+        "Chat e Docs",
+        "LM Studio · Q4_K_M"
+      ],
+      "it": [
+        "Chat e Documenti",
+        "LM Studio · Q4_K_M"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "32K+ · +4 GB",
+        "Long PDF (32K+) may slow down — tighten context length"
+      ],
+      "ko": [
+        "32K+ · +4 GB",
+        "긴 PDF(32K+) 입력 시 속도 저하 주의"
+      ],
+      "ja": [
+        "32K+ · +4 GB",
+        "長文PDF（32K+）は速度低下の可能性あり"
+      ],
+      "zh-cn": [
+        "32K+ · +4 GB",
+        "超长 PDF (32K+) 可能明显变慢 — 建议调低上下文长度"
+      ],
+      "zh-tw": [
+        "32K+ · +4 GB",
+        "超長 PDF (32K+) 可能變慢 — 建議適度縮短上下文長度"
+      ],
+      "vi": [
+        "32K+ · +4 GB",
+        "PDF dài (32K+) có thể chậm — hãy giảm độ dài ngữ cảnh"
+      ],
+      "id": [
+        "32K+ · +4 GB",
+        "PDF panjang (32K+) bisa melambat — kurangi panjang konteks"
+      ],
+      "th": [
+        "32K+ · +4 GB",
+        "PDF ยาว (32K+) อาจช้าลง — แนะนำลดความยาวบริบท"
+      ],
+      "es": [
+        "32K+ · +4 GB",
+        "PDFs largos (32K+) pueden ir más lentos"
+      ],
+      "hi": [
+        "32K+ · +4 GB",
+        "लंबी PDF (32K+) धीमी हो सकती है — कॉन्टेक्स्ट छोटा रखें"
+      ],
+      "ar": [
+        "32K+ · +4 GB",
+        "ملفات PDF الطويلة (+32K) قد تبطئ الأداء"
+      ],
+      "fr": [
+        "32K+ · +4 GB",
+        "Les PDF longs (32K+) peuvent ralentir le modèle"
+      ],
+      "de": [
+        "32K+ · +4 GB",
+        "Lange PDFs (32K+) können verlangsamen"
+      ],
+      "pt": [
+        "32K+ · +4 GB",
+        "PDFs longos (32K+) podem deixar mais lento"
+      ],
+      "it": [
+        "32K+ · +4 GB",
+        "PDF lunghi (32K+) possono rallentare"
+      ]
+    },
+    "officialLinks": [
+      {
+        "type": "huggingface",
+        "label": "Google",
+        "url": "https://huggingface.co/google/gemma-4-31B-it"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/gemma-4-31B-it-GGUF"
+      },
+      {
+        "label": "LM Studio",
+        "type": "website",
+        "url": "https://lmstudio.ai"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+        ],
+        "ko": [
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/gemma-4-31B-it-GGUF\"을(를) 검색합니다.",
+          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
+          "モデル検索タブで「unsloth/gemma-4-31B-it-GGUF」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+        ],
+        "zh-cn": [
+          "务必仅从官网（lmstudio.ai）下载 LM Studio — 跳过搜索推广广告。",
+          "打开 Discover/Models 标签页并搜索 \"unsloth/gemma-4-31B-it-GGUF\"。",
+          "选择 Q4_K_M GGUF 版本，下载后即可 100% 离线运行。"
+        ],
+        "zh-tw": [
+          "請務必僅從官方網站（lmstudio.ai）下載 LM Studio，跳過搜尋引擎贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/gemma-4-31B-it-GGUF\"。",
+          "選擇 Q4_K_M GGUF 版本，下載後即可 100% 離線執行。"
+        ],
+        "vi": [
+          "CHỈ tải LM Studio từ trang chính thức (lmstudio.ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Chọn bản GGUF Q4_K_M, tải về và chạy 100% offline."
+        ],
+        "id": [
+          "Unduh LM Studio HANYA dari situs resmi (lmstudio.ai). Lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Pilih versi GGUF Q4_K_M, unduh, lalu jalankan 100% offline."
+        ],
+        "th": [
+          "ดาวน์โหลด LM Studio จากเว็บทางการเท่านั้น (lmstudio.ai) — ข้ามโฆษณาสปอนเซอร์บนหน้าค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/gemma-4-31B-it-GGUF\"",
+          "เลือกเวอร์ชัน Q4_K_M GGUF ดาวน์โหลด แล้วรันแบบออฟไลน์ได้ 100%"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
+          "Busca \"unsloth/gemma-4-31B-it-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+        ],
+        "hi": [
+          "LM Studio केवल आधिकारिक साइट (lmstudio.ai) से डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों को छोड़ दें।",
+          "Discover/Models टैब खोलें और \"unsloth/gemma-4-31B-it-GGUF\" सर्च करें।",
+          "Q4_K_M GGUF बिल्ड चुनें, डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
+        ],
+        "ar": [
+          "نزّل LM Studio فقط من الموقع الرسمي (lmstudio.ai) — وتخطَّ إعلانات البحث المموّلة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/gemma-4-31B-it-GGUF\".",
+          "اختر نسخة Q4_K_M GGUF ونزّلها وشغّلها 100% دون اتصال بالإنترنت."
+        ],
+        "fr": [
+          "Téléchargez LM Studio UNIQUEMENT depuis le site officiel (lmstudio.ai). Ignorez les annonces sponsorisées des moteurs de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/gemma-4-31B-it-GGUF ».",
+          "Choisissez une version GGUF Q4_K_M, téléchargez-la et exécutez-la 100% hors ligne."
+        ],
+        "de": [
+          "Laden Sie LM Studio NUR von der offiziellen Website (lmstudio.ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Wählen Sie einen Q4_K_M GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
+        ],
+        "pt": [
+          "Baixe o LM Studio SOMENTE do site oficial (lmstudio.ai). Ignore os anúncios patrocinados nos buscadores.",
+          "Abra a aba Discover/Models e busque por \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Escolha uma versão GGUF em Q4_K_M, baixe e rode 100% offline."
+        ],
+        "it": [
+          "Scarica LM Studio SOLO dal sito ufficiale (lmstudio.ai) ed evita gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/gemma-4-31B-it-GGUF\".",
+          "Scegli una versione GGUF Q4_K_M, scaricala ed eseguila al 100% offline."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid lookalike domains in search ads impersonating LM Studio or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 LM Studio·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中伪装成 LM Studio 或 Ollama 的仿冒域名，请务必核对上方准确的 HTTPS 域名。",
+        "zh-tw": "請避開搜尋廣告中冒充 LM Studio 或 Ollama 的相似網域，務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền na ná trong quảng cáo tìm kiếm giả mạo LM Studio hoặc Ollama; kiểm tra đúng tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai LM Studio atau Ollama di iklan hasil pencarian. Pastikan domain HTTPS sama persis dengan yang tercantum di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น LM Studio หรือ Ollama และตรวจสอบโดเมน HTTPS ด้านบนให้ตรงเป๊ะ",
+        "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में LM Studio या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच करें।",
+        "ar": "تجنّب النطاقات الشبيهة في إعلانات البحث التي تنتحل صفة LM Studio أو Ollama؛ وتحقّق بدقة من نطاق HTTPS المذكور أعلاه.",
+        "fr": "Évitez les domaines trompeurs des annonces qui se font passer pour LM Studio ou Ollama sur les moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als LM Studio oder Ollama ausgeben; prüfen Sie genau die oben genannte HTTPS-Domain.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
+      },
+      "lastVerified": "2026-12-29"
+    },
+    "lastVerified": "2026-12-29"
+  },
+  {
+    "slug": "qwen-3-coder-next",
+    "name": "Qwen3 Coder Next (80B MoE)",
+    "developer": "Alibaba",
+    "category": "coding",
+    "subCategory": "coding-llm",
+    "popularityRank": 10,
+    "parameterCountB": 80,
+    "recommendedQuant": "Q4_K_M",
+    "minMemoryGB": 51,
+    "recommendedMemoryGB": 56,
+    "longContextExtraGB": 5,
+    "diskSizeGB": 48.6,
+    "workloadFactor": 5.5,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "—",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Apache 2.0",
+    "hfRepoId": "Qwen/Qwen3-Coder-Next",
+    "tagline": {
+      "en": "Qwen3 Coder Next (80B MoE) · Coding · Q4_K_M",
+      "ko": "Qwen3 Coder Next (80B MoE) · 코딩 어시스턴트 · Q4_K_M",
+      "ja": "Qwen3 Coder Next (80B MoE) · コーディング支援 · Q4_K_M",
+      "zh-cn": "Qwen3 Coder Next (80B MoE) · 代码编程 · Q4_K_M",
+      "zh-tw": "Qwen3 Coder Next (80B MoE) · 程式開發 · Q4_K_M",
+      "vi": "Qwen3 Coder Next (80B MoE) · Lập trình · Q4_K_M",
+      "id": "Qwen3 Coder Next (80B MoE) · Coding · Q4_K_M",
+      "th": "Qwen3 Coder Next (80B MoE) · เขียนโค้ด · Q4_K_M",
+      "es": "Qwen3 Coder Next (80B MoE) · Programación · Q4_K_M",
+      "hi": "Qwen3 Coder Next (80B MoE) · कोडिंग · Q4_K_M",
+      "ar": "Qwen3 Coder Next (80B MoE) · البرمجة · Q4_K_M",
+      "fr": "Qwen3 Coder Next (80B MoE) · Programmation · Q4_K_M",
+      "de": "Qwen3 Coder Next (80B MoE) · Programmierung · Q4_K_M",
+      "pt": "Qwen3 Coder Next (80B MoE) · Programação · Q4_K_M",
+      "it": "Qwen3 Coder Next (80B MoE) · Programmazione · Q4_K_M"
+    },
+    "description": {
+      "en": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Disk ≈ 48.6 GB. Safe Mem Req ≈ 56 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · 필요 용량 ≈ 48.6 GB. 권장 가용 메모리 ≈ 56 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · 必要容量 ≈ 48.6 GB. 安全メモリ要件 ≈ 56 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · 硬盘占用 ≈ 48.6 GB. 安全内存需求 ≈ 56 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · 硬碟空間 ≈ 48.6 GB. 安全記憶體需求 ≈ 56 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Dung lượng ≈ 48.6 GB. Bộ nhớ an toàn ≈ 56 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Penyimpanan ≈ 48.6 GB. Memori Aman ≈ 56 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · พื้นที่ดิสก์ ≈ 48.6 GB. หน่วยความจำปลอดภัย ≈ 56 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Disco ≈ 48.6 GB. Memoria Segura Req. ≈ 56 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · डिस्क ≈ 48.6 GB. सुरक्षित मेमोरी आवश्यकता ≈ 56 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · المساحة ≈ 48.6 GB. الذاكرة الآمنة المطلوبة ≈ 56 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Disque ≈ 48.6 GB. Mémoire sûre req. ≈ 56 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Speicher ≈ 48.6 GB. Sicherer Speicherbedarf ≈ 56 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Disco ≈ 48.6 GB. Memória Segura Req. ≈ 56 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Qwen3 Coder Next (80B MoE) · GGUF Q4_K_M · Disco ≈ 48.6 GB. Memoria Sicura Req. ≈ 56 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "bestFor": {
+      "en": [
+        "Coding",
+        "LM Studio · Q4_K_M"
+      ],
+      "ko": [
+        "코딩 어시스턴트",
+        "LM Studio · Q4_K_M"
+      ],
+      "ja": [
+        "コーディング支援",
+        "LM Studio · Q4_K_M"
+      ],
+      "zh-cn": [
+        "代码编程",
+        "LM Studio · Q4_K_M"
+      ],
+      "zh-tw": [
+        "程式開發",
+        "LM Studio · Q4_K_M"
+      ],
+      "vi": [
+        "Lập trình",
+        "LM Studio · Q4_K_M"
+      ],
+      "id": [
+        "Coding",
+        "LM Studio · Q4_K_M"
+      ],
+      "th": [
+        "เขียนโค้ด",
+        "LM Studio · Q4_K_M"
+      ],
+      "es": [
+        "Programación",
+        "LM Studio · Q4_K_M"
+      ],
+      "hi": [
+        "कोडिंग",
+        "LM Studio · Q4_K_M"
+      ],
+      "ar": [
+        "البرمجة",
+        "LM Studio · Q4_K_M"
+      ],
+      "fr": [
+        "Programmation",
+        "LM Studio · Q4_K_M"
+      ],
+      "de": [
+        "Programmierung",
+        "LM Studio · Q4_K_M"
+      ],
+      "pt": [
+        "Programação",
+        "LM Studio · Q4_K_M"
+      ],
+      "it": [
+        "Programmazione",
+        "LM Studio · Q4_K_M"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "32K+ · +5 GB",
+        "Long PDF (32K+) may slow down — tighten context length"
+      ],
+      "ko": [
+        "32K+ · +5 GB",
+        "긴 PDF(32K+) 입력 시 속도 저하 주의"
+      ],
+      "ja": [
+        "32K+ · +5 GB",
+        "長文PDF（32K+）は速度低下の可能性あり"
+      ],
+      "zh-cn": [
+        "32K+ · +5 GB",
+        "超长 PDF (32K+) 可能明显变慢 — 建议调低上下文长度"
+      ],
+      "zh-tw": [
+        "32K+ · +5 GB",
+        "超長 PDF (32K+) 可能變慢 — 建議適度縮短上下文長度"
+      ],
+      "vi": [
+        "32K+ · +5 GB",
+        "PDF dài (32K+) có thể chậm — hãy giảm độ dài ngữ cảnh"
+      ],
+      "id": [
+        "32K+ · +5 GB",
+        "PDF panjang (32K+) bisa melambat — kurangi panjang konteks"
+      ],
+      "th": [
+        "32K+ · +5 GB",
+        "PDF ยาว (32K+) อาจช้าลง — แนะนำลดความยาวบริบท"
+      ],
+      "es": [
+        "32K+ · +5 GB",
+        "PDFs largos (32K+) pueden ir más lentos"
+      ],
+      "hi": [
+        "32K+ · +5 GB",
+        "लंबी PDF (32K+) धीमी हो सकती है — कॉन्टेक्स्ट छोटा रखें"
+      ],
+      "ar": [
+        "32K+ · +5 GB",
+        "ملفات PDF الطويلة (+32K) قد تبطئ الأداء"
+      ],
+      "fr": [
+        "32K+ · +5 GB",
+        "Les PDF longs (32K+) peuvent ralentir le modèle"
+      ],
+      "de": [
+        "32K+ · +5 GB",
+        "Lange PDFs (32K+) können verlangsamen"
+      ],
+      "pt": [
+        "32K+ · +5 GB",
+        "PDFs longos (32K+) podem deixar mais lento"
+      ],
+      "it": [
+        "32K+ · +5 GB",
+        "PDF lunghi (32K+) possono rallentare"
+      ]
+    },
+    "officialLinks": [
+      {
+        "type": "huggingface",
+        "label": "Alibaba",
+        "url": "https://huggingface.co/Qwen/Qwen3-Coder-Next"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/Qwen3-Coder-Next-GGUF"
+      },
+      {
+        "label": "LM Studio",
+        "type": "website",
+        "url": "https://lmstudio.ai"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Pick a Q4_K_M GGUF build, download it, and run 100% offline."
+        ],
+        "ko": [
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/Qwen3-Coder-Next-GGUF\"을(를) 검색합니다.",
+          "Q4_K_M GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
+          "モデル検索タブで「unsloth/Qwen3-Coder-Next-GGUF」を検索します。",
+          "Q4_K_M形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+        ],
+        "zh-cn": [
+          "务必仅从官网（lmstudio.ai）下载 LM Studio — 跳过搜索推广广告。",
+          "打开 Discover/Models 标签页并搜索 \"unsloth/Qwen3-Coder-Next-GGUF\"。",
+          "选择 Q4_K_M GGUF 版本，下载后即可 100% 离线运行。"
+        ],
+        "zh-tw": [
+          "請務必僅從官方網站（lmstudio.ai）下載 LM Studio，跳過搜尋引擎贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/Qwen3-Coder-Next-GGUF\"。",
+          "選擇 Q4_K_M GGUF 版本，下載後即可 100% 離線執行。"
+        ],
+        "vi": [
+          "CHỈ tải LM Studio từ trang chính thức (lmstudio.ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Chọn bản GGUF Q4_K_M, tải về và chạy 100% offline."
+        ],
+        "id": [
+          "Unduh LM Studio HANYA dari situs resmi (lmstudio.ai). Lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Pilih versi GGUF Q4_K_M, unduh, lalu jalankan 100% offline."
+        ],
+        "th": [
+          "ดาวน์โหลด LM Studio จากเว็บทางการเท่านั้น (lmstudio.ai) — ข้ามโฆษณาสปอนเซอร์บนหน้าค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/Qwen3-Coder-Next-GGUF\"",
+          "เลือกเวอร์ชัน Q4_K_M GGUF ดาวน์โหลด แล้วรันแบบออฟไลน์ได้ 100%"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
+          "Busca \"unsloth/Qwen3-Coder-Next-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF Q4_K_M, descárgala y úsala 100% sin conexión."
+        ],
+        "hi": [
+          "LM Studio केवल आधिकारिक साइट (lmstudio.ai) से डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों को छोड़ दें।",
+          "Discover/Models टैब खोलें और \"unsloth/Qwen3-Coder-Next-GGUF\" सर्च करें।",
+          "Q4_K_M GGUF बिल्ड चुनें, डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
+        ],
+        "ar": [
+          "نزّل LM Studio فقط من الموقع الرسمي (lmstudio.ai) — وتخطَّ إعلانات البحث المموّلة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "اختر نسخة Q4_K_M GGUF ونزّلها وشغّلها 100% دون اتصال بالإنترنت."
+        ],
+        "fr": [
+          "Téléchargez LM Studio UNIQUEMENT depuis le site officiel (lmstudio.ai). Ignorez les annonces sponsorisées des moteurs de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/Qwen3-Coder-Next-GGUF ».",
+          "Choisissez une version GGUF Q4_K_M, téléchargez-la et exécutez-la 100% hors ligne."
+        ],
+        "de": [
+          "Laden Sie LM Studio NUR von der offiziellen Website (lmstudio.ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Wählen Sie einen Q4_K_M GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
+        ],
+        "pt": [
+          "Baixe o LM Studio SOMENTE do site oficial (lmstudio.ai). Ignore os anúncios patrocinados nos buscadores.",
+          "Abra a aba Discover/Models e busque por \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Escolha uma versão GGUF em Q4_K_M, baixe e rode 100% offline."
+        ],
+        "it": [
+          "Scarica LM Studio SOLO dal sito ufficiale (lmstudio.ai) ed evita gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/Qwen3-Coder-Next-GGUF\".",
+          "Scegli una versione GGUF Q4_K_M, scaricala ed eseguila al 100% offline."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid lookalike domains in search ads impersonating LM Studio or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 LM Studio·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中伪装成 LM Studio 或 Ollama 的仿冒域名，请务必核对上方准确的 HTTPS 域名。",
+        "zh-tw": "請避開搜尋廣告中冒充 LM Studio 或 Ollama 的相似網域，務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền na ná trong quảng cáo tìm kiếm giả mạo LM Studio hoặc Ollama; kiểm tra đúng tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai LM Studio atau Ollama di iklan hasil pencarian. Pastikan domain HTTPS sama persis dengan yang tercantum di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น LM Studio หรือ Ollama และตรวจสอบโดเมน HTTPS ด้านบนให้ตรงเป๊ะ",
+        "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में LM Studio या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच करें।",
+        "ar": "تجنّب النطاقات الشبيهة في إعلانات البحث التي تنتحل صفة LM Studio أو Ollama؛ وتحقّق بدقة من نطاق HTTPS المذكور أعلاه.",
+        "fr": "Évitez les domaines trompeurs des annonces qui se font passer pour LM Studio ou Ollama sur les moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als LM Studio oder Ollama ausgeben; prüfen Sie genau die oben genannte HTTPS-Domain.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
+      },
+      "lastVerified": "2026-12-29"
+    },
+    "lastVerified": "2026-12-29"
+  },
+  {
+    "slug": "mistral-5-nano-preview",
+    "name": "Mistral 5 Nano Preview (95B MoE)",
+    "developer": "Mistral AI",
+    "category": "chat",
+    "subCategory": "llm",
+    "popularityRank": 19,
+    "parameterCountB": 95.2,
+    "recommendedQuant": "UD-Q4_K_XL",
+    "minMemoryGB": 55,
+    "recommendedMemoryGB": 62,
+    "longContextExtraGB": 7,
+    "diskSizeGB": 53.4,
+    "workloadFactor": 8,
+    "speedUnit": "tok/s",
+    "cloudEquivalent": "—",
+    "koreanFluent": false,
+    "mobileCompatible": false,
+    "amdIntelWindowsNote": false,
+    "license": "Mistral 5 Ecosystem Open-Weight License",
+    "hfRepoId": "mistralai/NemoChonk-Nano-95B-A7B-Preview",
+    "tagline": {
+      "en": "Mistral 5 Nano Preview (95B MoE) · Chat & Docs · UD-Q4_K_XL",
+      "ko": "Mistral 5 Nano Preview (95B MoE) · 채팅·문서 요약 · UD-Q4_K_XL",
+      "ja": "Mistral 5 Nano Preview (95B MoE) · チャット・文書要約 · UD-Q4_K_XL",
+      "zh-cn": "Mistral 5 Nano Preview (95B MoE) · 对话与文档 · UD-Q4_K_XL",
+      "zh-tw": "Mistral 5 Nano Preview (95B MoE) · 對話與文件 · UD-Q4_K_XL",
+      "vi": "Mistral 5 Nano Preview (95B MoE) · Chat & Tài liệu · UD-Q4_K_XL",
+      "id": "Mistral 5 Nano Preview (95B MoE) · Chat & Dokumen · UD-Q4_K_XL",
+      "th": "Mistral 5 Nano Preview (95B MoE) · แชตและเอกสาร · UD-Q4_K_XL",
+      "es": "Mistral 5 Nano Preview (95B MoE) · Chat y Documentos · UD-Q4_K_XL",
+      "hi": "Mistral 5 Nano Preview (95B MoE) · चैट और डॉक्स · UD-Q4_K_XL",
+      "ar": "Mistral 5 Nano Preview (95B MoE) · المحادثة والمستندات · UD-Q4_K_XL",
+      "fr": "Mistral 5 Nano Preview (95B MoE) · Chat & Docs · UD-Q4_K_XL",
+      "de": "Mistral 5 Nano Preview (95B MoE) · Chat & Dokumente · UD-Q4_K_XL",
+      "pt": "Mistral 5 Nano Preview (95B MoE) · Chat e Docs · UD-Q4_K_XL",
+      "it": "Mistral 5 Nano Preview (95B MoE) · Chat e Documenti · UD-Q4_K_XL"
+    },
+    "description": {
+      "en": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Disk ≈ 53.4 GB. Safe Mem Req ≈ 62 GB. Start with a short prompt. Long chats, images and other apps use extra memory.",
+      "ko": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · 필요 용량 ≈ 53.4 GB. 권장 가용 메모리 ≈ 62 GB. 짧은 질문부터 시작하세요. 긴 대화, 이미지와 다른 앱은 메모리를 더 사용합니다.",
+      "ja": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · 必要容量 ≈ 53.4 GB. 安全メモリ要件 ≈ 62 GB. まず短い質問から始めましょう。長い会話、画像、ほかのアプリには追加のメモリが必要です。",
+      "zh-cn": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · 硬盘占用 ≈ 53.4 GB. 安全内存需求 ≈ 62 GB. 先试短问题。长对话、图片和其他应用会占用更多内存。",
+      "zh-tw": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · 硬碟空間 ≈ 53.4 GB. 安全記憶體需求 ≈ 62 GB. 先試短問題。長對話、圖片與其他應用程式會佔用更多記憶體。",
+      "vi": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Dung lượng ≈ 53.4 GB. Bộ nhớ an toàn ≈ 62 GB. Hãy thử câu hỏi ngắn trước. Hội thoại dài, hình ảnh và ứng dụng khác cần thêm bộ nhớ.",
+      "id": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Penyimpanan ≈ 53.4 GB. Memori Aman ≈ 62 GB. Mulai dengan pertanyaan singkat. Obrolan panjang, gambar dan aplikasi lain memakai lebih banyak memori.",
+      "th": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · พื้นที่ดิสก์ ≈ 53.4 GB. หน่วยความจำปลอดภัย ≈ 62 GB. เริ่มจากคำถามสั้น ๆ บทสนทนายาว รูปภาพ และแอปอื่น ๆ ใช้หน่วยความจำเพิ่ม",
+      "es": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Disco ≈ 53.4 GB. Memoria Segura Req. ≈ 62 GB. Empieza con una pregunta corta. Los chats largos, las imágenes y otras aplicaciones consumen más memoria.",
+      "hi": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · डिस्क ≈ 53.4 GB. सुरक्षित मेमोरी आवश्यकता ≈ 62 GB. छोटे सवाल से शुरू करें। लंबी बातचीत, तस्वीरों और दूसरे ऐप के लिए अधिक मेमोरी चाहिए।",
+      "ar": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · المساحة ≈ 53.4 GB. الذاكرة الآمنة المطلوبة ≈ 62 GB. ابدأ بسؤال قصير. تحتاج المحادثات الطويلة والصور والتطبيقات الأخرى إلى ذاكرة إضافية.",
+      "fr": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Disque ≈ 53.4 GB. Mémoire sûre req. ≈ 62 GB. Commencez par une question courte. Les longues conversations, les images et les autres applications utilisent plus de mémoire.",
+      "de": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Speicher ≈ 53.4 GB. Sicherer Speicherbedarf ≈ 62 GB. Beginne mit einer kurzen Frage. Lange Chats, Bilder und andere Apps brauchen mehr Speicher.",
+      "pt": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Disco ≈ 53.4 GB. Memória Segura Req. ≈ 62 GB. Comece com uma pergunta curta. Conversas longas, imagens e outros aplicativos usam mais memória.",
+      "it": "Mistral 5 Nano Preview (95B MoE) · GGUF UD-Q4_K_XL · Disco ≈ 53.4 GB. Memoria Sicura Req. ≈ 62 GB. Inizia con una domanda breve. Le chat lunghe, le immagini e le altre app richiedono più memoria."
+    },
+    "bestFor": {
+      "en": [
+        "Chat & Docs",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "ko": [
+        "채팅·문서 요약",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "ja": [
+        "チャット・文書要約",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "zh-cn": [
+        "对话与文档",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "zh-tw": [
+        "對話與文件",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "vi": [
+        "Chat & Tài liệu",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "id": [
+        "Chat & Dokumen",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "th": [
+        "แชตและเอกสาร",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "es": [
+        "Chat y Documentos",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "hi": [
+        "चैट और डॉक्स",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "ar": [
+        "المحادثة والمستندات",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "fr": [
+        "Chat & Docs",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "de": [
+        "Chat & Dokumente",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "pt": [
+        "Chat e Docs",
+        "LM Studio · UD-Q4_K_XL"
+      ],
+      "it": [
+        "Chat e Documenti",
+        "LM Studio · UD-Q4_K_XL"
+      ]
+    },
+    "limitations": {
+      "en": [
+        "32K+ · +7 GB",
+        "Long PDF (32K+) may slow down — tighten context length"
+      ],
+      "ko": [
+        "32K+ · +7 GB",
+        "긴 PDF(32K+) 입력 시 속도 저하 주의"
+      ],
+      "ja": [
+        "32K+ · +7 GB",
+        "長文PDF（32K+）は速度低下の可能性あり"
+      ],
+      "zh-cn": [
+        "32K+ · +7 GB",
+        "超长 PDF (32K+) 可能明显变慢 — 建议调低上下文长度"
+      ],
+      "zh-tw": [
+        "32K+ · +7 GB",
+        "超長 PDF (32K+) 可能變慢 — 建議適度縮短上下文長度"
+      ],
+      "vi": [
+        "32K+ · +7 GB",
+        "PDF dài (32K+) có thể chậm — hãy giảm độ dài ngữ cảnh"
+      ],
+      "id": [
+        "32K+ · +7 GB",
+        "PDF panjang (32K+) bisa melambat — kurangi panjang konteks"
+      ],
+      "th": [
+        "32K+ · +7 GB",
+        "PDF ยาว (32K+) อาจช้าลง — แนะนำลดความยาวบริบท"
+      ],
+      "es": [
+        "32K+ · +7 GB",
+        "PDFs largos (32K+) pueden ir más lentos"
+      ],
+      "hi": [
+        "32K+ · +7 GB",
+        "लंबी PDF (32K+) धीमी हो सकती है — कॉन्टेक्स्ट छोटा रखें"
+      ],
+      "ar": [
+        "32K+ · +7 GB",
+        "ملفات PDF الطويلة (+32K) قد تبطئ الأداء"
+      ],
+      "fr": [
+        "32K+ · +7 GB",
+        "Les PDF longs (32K+) peuvent ralentir le modèle"
+      ],
+      "de": [
+        "32K+ · +7 GB",
+        "Lange PDFs (32K+) können verlangsamen"
+      ],
+      "pt": [
+        "32K+ · +7 GB",
+        "PDFs longos (32K+) podem deixar mais lento"
+      ],
+      "it": [
+        "32K+ · +7 GB",
+        "PDF lunghi (32K+) possono rallentare"
+      ]
+    },
+    "officialLinks": [
+      {
+        "type": "huggingface",
+        "label": "Mistral AI",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      {
+        "type": "huggingface",
+        "label": "Unsloth GGUF",
+        "url": "https://huggingface.co/unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF"
+      },
+      {
+        "label": "LM Studio",
+        "type": "website",
+        "url": "https://lmstudio.ai"
+      }
+    ],
+    "installGuide": {
+      "guiToolName": "LM Studio",
+      "guiToolUrl": "https://lmstudio.ai",
+      "guiSteps": {
+        "en": [
+          "Download LM Studio ONLY from the official site (lmstudio.ai) — skip sponsored search ads.",
+          "Open the Discover/Models tab and search \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Pick a UD-Q4_K_XL GGUF build, download it, and run 100% offline."
+        ],
+        "ko": [
+          "검색 상단 스폰서 광고를 피하고 반드시 공식 사이트(lmstudio.ai)에서 LM Studio를 설치하세요.",
+          "모델 검색 탭에서 \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\"을(를) 검색합니다.",
+          "UD-Q4_K_XL GGUF 버전을 내려받아 로드하면 인터넷 없이 바로 실행됩니다."
+        ],
+        "ja": [
+          "検索広告を避け、必ず公式サイト（lmstudio.ai）からLM Studioを入手してください。",
+          "モデル検索タブで「unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF」を検索します。",
+          "UD-Q4_K_XL形式のGGUFをダウンロードすれば完全オフラインで動作します。"
+        ],
+        "zh-cn": [
+          "务必仅从官网（lmstudio.ai）下载 LM Studio — 跳过搜索推广广告。",
+          "打开 Discover/Models 标签页并搜索 \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\"。",
+          "选择 UD-Q4_K_XL GGUF 版本，下载后即可 100% 离线运行。"
+        ],
+        "zh-tw": [
+          "請務必僅從官方網站（lmstudio.ai）下載 LM Studio，跳過搜尋引擎贊助廣告。",
+          "開啟 Discover/Models 分頁並搜尋 \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\"。",
+          "選擇 UD-Q4_K_XL GGUF 版本，下載後即可 100% 離線執行。"
+        ],
+        "vi": [
+          "CHỈ tải LM Studio từ trang chính thức (lmstudio.ai) — bỏ qua các quảng cáo tìm kiếm được tài trợ.",
+          "Mở tab Discover/Models và tìm \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Chọn bản GGUF UD-Q4_K_XL, tải về và chạy 100% offline."
+        ],
+        "id": [
+          "Unduh LM Studio HANYA dari situs resmi (lmstudio.ai). Lewati iklan bersponsor di hasil pencarian.",
+          "Buka tab Discover/Models dan cari \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Pilih versi GGUF UD-Q4_K_XL, unduh, lalu jalankan 100% offline."
+        ],
+        "th": [
+          "ดาวน์โหลด LM Studio จากเว็บทางการเท่านั้น (lmstudio.ai) — ข้ามโฆษณาสปอนเซอร์บนหน้าค้นหา",
+          "เปิดแท็บ Discover/Models แล้วค้นหา \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\"",
+          "เลือกเวอร์ชัน UD-Q4_K_XL GGUF ดาวน์โหลด แล้วรันแบบออฟไลน์ได้ 100%"
+        ],
+        "es": [
+          "Descarga LM Studio SOLO desde la web oficial (lmstudio.ai), evitando anuncios.",
+          "Busca \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\" en la pestaña de modelos.",
+          "Elige la versión GGUF UD-Q4_K_XL, descárgala y úsala 100% sin conexión."
+        ],
+        "hi": [
+          "LM Studio केवल आधिकारिक साइट (lmstudio.ai) से डाउनलोड करें — स्पॉन्सर्ड सर्च विज्ञापनों को छोड़ दें।",
+          "Discover/Models टैब खोलें और \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\" सर्च करें।",
+          "UD-Q4_K_XL GGUF बिल्ड चुनें, डाउनलोड करें और 100% ऑफ़लाइन चलाएं।"
+        ],
+        "ar": [
+          "نزّل LM Studio فقط من الموقع الرسمي (lmstudio.ai) — وتخطَّ إعلانات البحث المموّلة.",
+          "افتح تبويب Discover/Models وابحث عن \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "اختر نسخة UD-Q4_K_XL GGUF ونزّلها وشغّلها 100% دون اتصال بالإنترنت."
+        ],
+        "fr": [
+          "Téléchargez LM Studio UNIQUEMENT depuis le site officiel (lmstudio.ai). Ignorez les annonces sponsorisées des moteurs de recherche.",
+          "Ouvrez l’onglet Discover/Models et recherchez « unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF ».",
+          "Choisissez une version GGUF UD-Q4_K_XL, téléchargez-la et exécutez-la 100% hors ligne."
+        ],
+        "de": [
+          "Laden Sie LM Studio NUR von der offiziellen Website (lmstudio.ai) herunter – überspringen Sie gesponserte Suchanzeigen.",
+          "Öffnen Sie den Tab Discover/Models und suchen Sie nach \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Wählen Sie einen UD-Q4_K_XL GGUF-Build, laden Sie ihn herunter und nutzen Sie das Modell 100% offline."
+        ],
+        "pt": [
+          "Baixe o LM Studio SOMENTE do site oficial (lmstudio.ai). Ignore os anúncios patrocinados nos buscadores.",
+          "Abra a aba Discover/Models e busque por \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Escolha uma versão GGUF em UD-Q4_K_XL, baixe e rode 100% offline."
+        ],
+        "it": [
+          "Scarica LM Studio SOLO dal sito ufficiale (lmstudio.ai) ed evita gli annunci sponsorizzati nei risultati di ricerca.",
+          "Apri la scheda Discover/Models e cerca \"unsloth/NemoChonk-Nano-95B-A7B-Preview-GGUF\".",
+          "Scegli una versione GGUF UD-Q4_K_XL, scaricala ed eseguila al 100% offline."
+        ]
+      },
+      "scamWarningExample": {
+        "en": "Avoid lookalike domains in search ads impersonating LM Studio or Ollama; verify the exact HTTPS domain above.",
+        "ko": "검색 광고 상단에 뜨는 LM Studio·Ollama 사칭 도메인을 주의하고 반드시 공식 HTTPS 주소를 확인하세요.",
+        "ja": "LM StudioやOllamaを装う検索広告の偽サイトに注意し、必ず公式ドメインを確認してください。",
+        "zh-cn": "警惕搜索广告中伪装成 LM Studio 或 Ollama 的仿冒域名，请务必核对上方准确的 HTTPS 域名。",
+        "zh-tw": "請避開搜尋廣告中冒充 LM Studio 或 Ollama 的相似網域，務必核對上方正確的 HTTPS 網域。",
+        "vi": "Tránh các tên miền na ná trong quảng cáo tìm kiếm giả mạo LM Studio hoặc Ollama; kiểm tra đúng tên miền HTTPS ở trên.",
+        "id": "Hindari domain tiruan yang menyamar sebagai LM Studio atau Ollama di iklan hasil pencarian. Pastikan domain HTTPS sama persis dengan yang tercantum di atas.",
+        "th": "หลีกเลี่ยงโดเมนเลียนแบบในโฆษณาค้นหาที่แอบอ้างเป็น LM Studio หรือ Ollama และตรวจสอบโดเมน HTTPS ด้านบนให้ตรงเป๊ะ",
+        "es": "Evita dominios falsos en anuncios que imitan a LM Studio u Ollama; verifica siempre la URL oficial.",
+        "hi": "सर्च विज्ञापनों में LM Studio या Ollama की नकल करने वाले मिलते-जुलते डोमेन से बचें; ऊपर दिए गए सटीक HTTPS डोमेन की जांच करें।",
+        "ar": "تجنّب النطاقات الشبيهة في إعلانات البحث التي تنتحل صفة LM Studio أو Ollama؛ وتحقّق بدقة من نطاق HTTPS المذكور أعلاه.",
+        "fr": "Évitez les domaines trompeurs des annonces qui se font passer pour LM Studio ou Ollama sur les moteurs de recherche. Vérifiez que le domaine HTTPS correspond exactement à celui indiqué ci-dessus.",
+        "de": "Meiden Sie ähnlich aussehende Domains in Suchanzeigen, die sich als LM Studio oder Ollama ausgeben; prüfen Sie genau die oben genannte HTTPS-Domain.",
+        "pt": "Evite domínios parecidos com os oficiais em anúncios que se passam pelo LM Studio ou pelo Ollama nos buscadores. Confira se o domínio HTTPS é exatamente o indicado acima.",
+        "it": "Evita i domini simili a quelli ufficiali negli annunci che si spacciano per LM Studio o Ollama. Verifica che il dominio HTTPS corrisponda esattamente a quello indicato sopra."
+      },
+      "lastVerified": "2026-12-29"
+    },
+    "lastVerified": "2026-12-29"
   }
 ]
