@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/vi/</link>
     <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
     <language>vi</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:16:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:14:12 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-vi.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Kiểm tra cấu hình Local AI · So sánh PC vs Cloud (Tiếng Việt)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/vi/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/vi/trends/</guid>
       <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
+    </item>
+    <item>
+      <title>Anthropic discloses Claude Desktop device-check test after developer backlash (+2 more AI stories)</title>
+      <link>https://aispeclab.com/vi/news/2026-12-30-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-30-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Tue, 29 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Intel details 480GB GPU D270 software support and early Qwen4 benchmarks (+3 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-10-daily-ai-briefing/</guid>
       <description>AISpecLab Daily Issue #4: Practical breakdowns on new enterprise agent rollouts, benchmark shifts in code security, and hardware-conscious local AI deployment.</description>
       <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Single-GPU Solar Mini 4.5, Amazon’s 1.1T Open Ergo Agent &amp; OpenRouter’s 3.13Q-Token Reality Check</title>
-      <link>https://aispeclab.com/vi/news/2026-12-09-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-09-daily-ai-briefing/</guid>
-      <description>Today’s briefing breaks down how compact single-GPU models and open-weight coding agents are eating into paid subscription share—plus real developer reactions from HN, GeekNews, and Reddit.</description>
-      <pubDate>Tue, 08 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 cho Local AI (2026): VRAM, Tốc độ &amp; Giá</title>

@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Mon, 28 Dec 2026 10:16:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 22:14:12 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
+    </item>
+    <item>
+      <title>Anthropic、開発者の反発を受けてClaude Desktopの端末検査テストを公表 ほか2件</title>
+      <link>https://aispeclab.com/ja/news/2026-12-30-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-30-daily-ai-briefing/</guid>
+      <description>元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。</description>
+      <pubDate>Tue, 29 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Intel、480GBメモリ搭載GPU D270のAIモデル対応と初期Qwen4性能を発表 ほか3件</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-10-daily-ai-briefing/</guid>
       <description>AISpecLabデイリー第4号：企業向けエージェント展開、コードセキュリティのベンチマーク変動、ハードウェア最適化の最新動向。</description>
       <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>単一GPUで動くSolar Mini 4.5・Amazonの1.1TオープンモデルErgo・2026年AI利用実態レポート</title>
-      <link>https://aispeclab.com/ja/news/2026-12-09-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-09-daily-ai-briefing/</guid>
-      <description>単一GPU軽量モデルやオープンウェイトコーディングAIが有料サブスク市場をどう変えているか、実ユーザーの声とともに整理します。</description>
-      <pubDate>Tue, 08 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>
