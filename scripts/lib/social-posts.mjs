@@ -135,9 +135,20 @@ export const DEVICE_CAMPAIGN_POSTS = [
 
 export function campaignPost(entry, site) {
   const baseUrl = `${site}${entry.path}`;
+  const topicTag =
+    entry.id === 'mini' || entry.id === 'air' || entry.id === 'studio'
+      ? 'AppleSilicon'
+      : entry.id === '4060' || entry.id === '5090'
+        ? 'RTX'
+        : entry.id === 'oneplus' || entry.id === 'galaxy' || entry.id === 'redmi'
+          ? 'Android'
+          : entry.id === 'iphone'
+            ? 'iPhone'
+            : 'Hardware';
   return {
     id: entry.id,
     text: clip(entry.text, BLUESKY_LIMIT),
+    tags: ['LocalAI', 'LocalLLM', topicTag],
     url: withUtm(baseUrl, {
       source: 'bluesky',
       medium: 'social',
@@ -175,12 +186,45 @@ export function guidePost(guide, site) {
   };
 }
 
+/** Extract Bluesky ATProto UTF-8 byte-offset hashtag facets so posts surface in tag feeds. */
+export function extractHashtagFacets(text) {
+  const facets = [];
+  const encoder = new TextEncoder();
+  const re = /(^|[\s\n])#([A-Za-z][A-Za-z0-9_]{1,40})/g;
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    const hashCharIdx = m.index + m[1].length;
+    const tag = m[2];
+    const byteStart = encoder.encode(text.slice(0, hashCharIdx)).length;
+    const byteEnd = byteStart + encoder.encode(`#${tag}`).length;
+    facets.push({
+      index: { byteStart, byteEnd },
+      features: [{ $type: 'app.bsky.richtext.facet#tag', tag }],
+    });
+  }
+  return facets;
+}
+
+/** Appends space-separated hashtags if they fit inside Bluesky's 300-grapheme limit. */
+export function appendTags(text, tags = []) {
+  const clean = (tags || []).filter(Boolean).map((t) => (t.startsWith('#') ? t : `#${t}`));
+  if (!clean.length) return clip(text, BLUESKY_LIMIT);
+  const tagLine = clean.join(' ');
+  const reserve = [...segmenter.segment(`\n\n${tagLine}`)].length;
+  if (reserve >= BLUESKY_LIMIT - 40) return clip(text, BLUESKY_LIMIT);
+  const body = clip(text, BLUESKY_LIMIT - reserve);
+  return `${body}\n\n${tagLine}`;
+}
+
 export function blueskyRecord(post, createdAt) {
+  const text = post.tags?.length ? appendTags(post.text, post.tags) : clip(post.text, BLUESKY_LIMIT);
+  const facets = extractHashtagFacets(text);
   return {
     $type: 'app.bsky.feed.post',
-    text: post.text,
+    text,
     langs: ['en'],
     createdAt,
+    ...(facets.length ? { facets } : {}),
     embed: {
       $type: 'app.bsky.embed.external',
       external: { uri: post.url, title: clip(post.title, 200), description: clip(post.description, 250) },

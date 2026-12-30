@@ -1,11 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  appendTags,
   blueskyRecord,
   campaignPost,
   daysSince,
   DEVICE_CAMPAIGN_POSTS,
   devtoArticle,
+  extractHashtagFacets,
   guidePost,
   newsPost,
   nextCampaignPost,
@@ -105,10 +107,21 @@ test('all curated Bluesky device campaign posts stay within 300 graphemes and de
   const posted = [];
   for (const entry of DEVICE_CAMPAIGN_POSTS) {
     const p = campaignPost(entry, SITE);
-    assert.ok(graphemes(p.text) <= 300, `${entry.id} exceeds 300 graphemes`);
+    const rec = blueskyRecord(p, '2026-12-30T00:00:00Z');
+    assert.ok(graphemes(rec.text) <= 300, `${entry.id} exceeds 300 graphemes`);
+    assert.ok(rec.facets?.length >= 2, `${entry.id} missing hashtag facets`);
     assert.match(p.url, /utm_source=bluesky/);
     assert.equal(nextCampaignPost(posted, SITE)?.id, entry.id);
     posted.push(p.url);
   }
   assert.equal(nextCampaignPost(posted, SITE), null);
+});
+
+test('hashtag facets compute accurate UTF-8 byte offsets even after multibyte characters', () => {
+  const txt = appendTags('Check local AI on Mac mini M4 — 16GB vs 24GB', ['LocalAI', 'AppleSilicon']);
+  const facets = extractHashtagFacets(txt);
+  assert.equal(facets.length, 2);
+  const buf = Buffer.from(txt, 'utf8');
+  assert.equal(buf.subarray(facets[0].index.byteStart, facets[0].index.byteEnd).toString('utf8'), '#LocalAI');
+  assert.equal(buf.subarray(facets[1].index.byteStart, facets[1].index.byteEnd).toString('utf8'), '#AppleSilicon');
 });

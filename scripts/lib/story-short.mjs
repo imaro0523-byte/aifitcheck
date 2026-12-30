@@ -1,8 +1,9 @@
 /**
- * Rules for story Shorts (network-free). See SHORTS_VIRAL_FORMULA.md for the evidence behind them.
+ * Rules for story Shorts (network-free, KO & EN). See SHORTS_VIRAL_FORMULA.md for the evidence behind them.
  *
  * A story Short tells one incident, not a spec sheet: a fixed two-line headline, a real object on
- * screen from the first frame, a new shot every couple of seconds, and no channel promotion.
+ * screen from the first frame, a new shot every couple of seconds, and no mid-video channel promotion.
+ * Conversion links live strictly outside the video canvas (description + pinned comment).
  */
 import { unsupportedNumbers, numberValues } from './news-grounding.mjs';
 
@@ -24,8 +25,15 @@ export const PHOTO_TOPICS = {
 
 export const LIMITS = { headline: 14, say: 24, minShots: 11, maxShots: 22, minLetters: 130, maxLetters: 250 };
 
-const PROMO = /프로필|링크|구독|좋아요|댓글로 남|댓글에 남|관련 ?영상|aispeclab|팩트 ?체크|총정리/i;
-const LIST_TITLE = /추천|총정리|가이드|\d+가지|비교 정리|등급/;
+export const LIMITS_BY_LANG = {
+  ko: { ...LIMITS, titleMax: 40, bigMax: 9, stampMax: 4 },
+  en: { headline: 24, say: 54, minShots: 11, maxShots: 22, minLetters: 240, maxLetters: 560, titleMax: 72, bigMax: 12, stampMax: 10 },
+};
+
+const PROMO_KO = /프로필|링크|구독|좋아요|댓글로 남|댓글에 남|관련 ?영상|aispeclab|팩트 ?체크|총정리/i;
+const PROMO_EN = /\b(link in bio|subscribe|hit like|comment below|aispeclab|fact[- ]?check|check our profile)\b/i;
+const LIST_TITLE_KO = /추천|총정리|가이드|\d+가지|비교 정리|등급/;
+const LIST_TITLE_EN = /\b(buying guide|top \d+|best \d+|tier list|ranked|full guide)\b/i;
 
 const PEOPLE = new Set(['jensen-huang', 'sam-altman', 'dario-amodei']);
 
@@ -49,29 +57,69 @@ function derivedNumbers(story, known) {
 export const topicsWithPhotos = (index, min = 3) =>
   Object.fromEntries(Object.entries(PHOTO_TOPICS).filter(([k]) => (index[k] || []).filter((p) => !p.skip).length >= min));
 
+/** Picks the most relevant AISpecLab conversion page for a story Short with UTM attribution. */
+export function resolveStorySiteUrl(story, { lang = 'ko', site = 'https://aispeclab.com', source = 'youtube' } = {}) {
+  const base = site.replace(/\/+$/, '');
+  const locale = lang === 'en' ? 'en' : 'ko';
+  const hay = [
+    story?.slug,
+    story?.title,
+    ...(story?.headline || []),
+    ...shotsOf(story).map((s) => `${s.photo || ''} ${s.say || ''}`),
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .toLowerCase();
+
+  let subpath = `/${locale}/`;
+  if (/rtx[- ]?5090/.test(hay)) subpath = `/${locale}/device/rtx-5090-32gb/`;
+  else if (/rtx[- ]?5080/.test(hay)) subpath = `/${locale}/device/rtx-5080-16gb/`;
+  else if (/rtx[- ]?4090/.test(hay)) subpath = `/${locale}/device/rtx-4090-24gb/`;
+  else if (/rtx[- ]?4060/.test(hay)) subpath = `/${locale}/rtx/`;
+  else if (/rtx[- ]?3090/.test(hay)) subpath = `/${locale}/device/rtx-3090-24gb/`;
+  else if (/rtx[- ]?3060/.test(hay)) subpath = `/${locale}/device/rtx-3060-12gb/`;
+  else if (/rtx-card|gpu-board|gpu-memory|gtx|rtx|geforce|vram/.test(hay)) subpath = `/${locale}/rtx/`;
+  else if (/mac[- ]?mini|mac[- ]?studio|macbook/.test(hay)) subpath = `/${locale}/mac/`;
+  else if (/iphone/.test(hay)) subpath = `/${locale}/iphone/`;
+  else if (/galaxy/.test(hay)) subpath = `/${locale}/galaxy/`;
+  else if (/broken-phone|phone-inside|\bphone\b|oneplus|xiaomi|android/.test(hay)) subpath = `/${locale}/android/`;
+  else if (/gaming-laptop|laptop-code|\blaptop\b/.test(hay)) subpath = `/${locale}/laptop/`;
+
+  const url = new URL(`${base}${subpath}`);
+  url.searchParams.set('utm_source', source);
+  url.searchParams.set('utm_medium', 'social');
+  url.searchParams.set('utm_campaign', `story_short_${locale}`);
+  url.searchParams.set('utm_content', 'story');
+  return url.toString();
+}
+
 /** Returns the reasons a story must not be produced (empty = fine). `facts` is trusted text such as device specs. */
-export function storyProblems(story, { source, facts = '', topics = PHOTO_TOPICS }) {
+export function storyProblems(story, { source, facts = '', topics = PHOTO_TOPICS, lang = 'ko' }) {
+  const lim = LIMITS_BY_LANG[lang] || LIMITS_BY_LANG.ko;
+  const promoRe = lang === 'en' ? PROMO_EN : PROMO_KO;
+  const listRe = lang === 'en' ? LIST_TITLE_EN : LIST_TITLE_KO;
+
   const out = [];
   const shots = shotsOf(story);
   const [top, bottom] = story?.headline || [];
   if (!top || !bottom) return ['headline needs exactly two lines'];
-  for (const line of [top, bottom]) if ([...line].length > LIMITS.headline) out.push(`headline line over ${LIMITS.headline} characters: ${line}`);
-  if (LIST_TITLE.test(`${top} ${bottom} ${story.title}`)) out.push('headline reads like a guide or list, not an incident');
-  if (!story.title || [...story.title].length > 40) out.push('title is missing or over 40 characters');
+  for (const line of [top, bottom]) if ([...line].length > lim.headline) out.push(`headline line over ${lim.headline} characters: ${line}`);
+  if (listRe.test(`${top} ${bottom} ${story.title}`)) out.push('headline reads like a guide or list, not an incident');
+  if (!story.title || [...story.title].length > lim.titleMax) out.push(`title is missing or over ${lim.titleMax} characters`);
   for (const k of ['question', 'answer', 'meaning']) if (!story.arc?.[k]?.trim()) out.push(`arc.${k} is missing`);
   if ((story.beats || []).length < 4 || story.beats.length > 6) out.push('needs 5 beats (4 to 6 at most)');
-  if (shots.length < LIMITS.minShots || shots.length > LIMITS.maxShots) out.push(`needs ${LIMITS.minShots}-${LIMITS.maxShots} shots, has ${shots.length}`);
+  if (shots.length < lim.minShots || shots.length > lim.maxShots) out.push(`needs ${lim.minShots}-${lim.maxShots} shots, has ${shots.length}`);
 
   const spoken = shots.map((s) => s.say || '').join(' ');
   const n = letters(spoken);
-  if (n < LIMITS.minLetters || n > LIMITS.maxLetters) out.push(`narration has ${n} letters, allowed ${LIMITS.minLetters}-${LIMITS.maxLetters}`);
+  if (n < lim.minLetters || n > lim.maxLetters) out.push(`narration has ${n} letters, allowed ${lim.minLetters}-${lim.maxLetters}`);
 
   shots.forEach((s, i) => {
     if (!s.say?.trim()) out.push(`shot ${i + 1} has no line`);
-    else if ([...s.say].length > LIMITS.say) out.push(`shot ${i + 1} line over ${LIMITS.say} characters: ${s.say}`);
+    else if ([...s.say].length > lim.say) out.push(`shot ${i + 1} line over ${lim.say} characters: ${s.say}`);
     if (!topics[s.photo]) out.push(`shot ${i + 1} unknown photo topic: ${s.photo}`);
-    if (s.big && [...s.big].length > 9) out.push(`shot ${i + 1} big text too long: ${s.big}`);
-    if (s.stamp && [...s.stamp].length > 4) out.push(`shot ${i + 1} stamp too long: ${s.stamp}`);
+    if (s.big && [...s.big].length > lim.bigMax) out.push(`shot ${i + 1} big text too long: ${s.big}`);
+    if (s.stamp && [...s.stamp].length > lim.stampMax) out.push(`shot ${i + 1} stamp too long: ${s.stamp}`);
     if (PEOPLE.has(s.photo) && (s.stamp || s.mark)) out.push(`shot ${i + 1} puts a stamp or mark on a real person`);
     if (s.bars && !(s.bars.length === 2 && s.bars.every((b) => b.label && b.value > 0 && b.unit))) out.push(`shot ${i + 1} bars need two labelled values`);
     if (i >= 3 && [1, 2, 3].every((k) => shots[i - k].photo === s.photo)) out.push(`shot ${i + 1} is the fourth in a row of ${s.photo}`);
@@ -80,7 +128,7 @@ export function storyProblems(story, { source, facts = '', topics = PHOTO_TOPICS
 
   const visible = [top, bottom, story.title, spoken, story.comment, story.description,
     ...shots.flatMap((s) => [s.big, s.card, s.stamp, ...(s.bars || []).map((b) => `${b.label} ${b.value}${b.unit}`)])].filter(Boolean).join(' \n ');
-  if (PROMO.test([top, bottom, story.title, spoken].join(' '))) out.push('promotion or fact-check wording in the story');
+  if (promoRe.test([top, bottom, story.title, spoken].join(' '))) out.push('promotion or fact-check wording in the story');
   const trusted = `${source} ${facts}`;
   const { good, bad } = derivedNumbers(story, numberValues(trusted));
   out.push(...bad);
@@ -91,19 +139,29 @@ export function storyProblems(story, { source, facts = '', topics = PHOTO_TOPICS
 
 export const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
 
-/** Shape the renderer, reviewer and uploader already understand, plus the shot list. */
-export function toScript(story, { date, article }) {
+/** Shape the renderer, reviewer and uploader already understand, plus the shot list and conversion link. */
+export function toScript(story, { date, article, lang = 'ko', site = 'https://aispeclab.com' }) {
+  const locale = lang === 'en' ? 'en' : 'ko';
   const slug = slugify(story.slug) || 'story';
+  const siteLink = resolveStorySiteUrl(story, { lang: locale, site, source: 'youtube' });
+  const baseComment = (story.comment || '').trim();
+  const ctaLine =
+    locale === 'en'
+      ? `Check which local AI models fit your hardware (100% in-browser): ${siteLink}`
+      : `내 그래픽카드·맥·폰에서 돌아가는 로컬 AI 무료 확인: ${siteLink}`;
+  const pinnedCommentText = baseComment ? `${baseComment}\n\n${ctaLine}` : ctaLine;
+
   return {
-    id: `story-${date}-${slug}-ko`,
-    lang: 'ko',
+    id: `story-${date}-${slug}-${locale}`,
+    lang: locale,
     format: 'story',
     title: story.title.trim(),
     arc: story.arc,
     headline: story.headline.map((l) => l.trim()),
     description: story.description.trim(),
-    pinnedCommentText: story.comment.trim(),
-    hashtags: ['#AI', '#로컬AI', '#IT뉴스'],
+    siteLink,
+    pinnedCommentText,
+    hashtags: locale === 'en' ? ['#LocalAI', '#Hardware', '#TechNews'] : ['#AI', '#로컬AI', '#IT뉴스'],
     source: { name: article.source, url: article.url },
     beats: story.beats.map((b) => ({ narration: b.shots.map((s) => s.say.trim()).join(' '), shots: b.shots })),
   };

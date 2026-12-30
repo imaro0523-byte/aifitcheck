@@ -30,7 +30,9 @@ MEDIA_TOP, MEDIA_H = 450, 960
 SUBTITLE_Y = 1290
 YELLOW, RED = (255, 229, 0), (239, 38, 38)
 VOICE_STYLE = "quick, relaxed, deadpan Korean storyteller telling a friend an odd tech story, natural and conversational"
-LETTERS_PER_SEC = 6.4  # pace of the Shorts that worked
+VOICE_STYLE_EN = "quick, relaxed, deadpan American tech storyteller telling a friend an odd hardware story, natural and conversational"
+LETTERS_PER_SEC = 6.4  # pace of the Korean Shorts that worked
+LETTERS_PER_SEC_EN = 15.0  # brisk ~3 words/sec English Shorts cadence
 MAX_SPEEDUP = 1.18
 BEAT_GAP = 0.10
 PEOPLE = ("jensen-huang", "sam-altman", "dario-amodei")
@@ -111,9 +113,9 @@ def silences(wav: Path, min_len: float = 0.07) -> list[float]:
     return out
 
 
-def shot_cuts(says: list[str], duration: float, pauses: list[float]) -> list[float]:
+def shot_cuts(says: list[str], duration: float, pauses: list[float], lang: str = "ko") -> list[float]:
     """Start time of each line: proportional to its spoken length, moved onto a nearby pause."""
-    weights = [max(2, len(re.findall(r"[^\W_]", rs.prepare_tts_text(s, "ko")))) for s in says]
+    weights = [max(2, len(re.findall(r"[^\W_]", rs.prepare_tts_text(s, lang)))) for s in says]
     total, acc, cuts = sum(weights), 0, [0.0]
     for w in weights[:-1]:
         acc += w
@@ -124,40 +126,40 @@ def shot_cuts(says: list[str], duration: float, pauses: list[float]) -> list[flo
 
 
 # ------------------------------------------------------------------ drawing
-def font(size: int) -> ImageFont.FreeTypeFont:
-    return rs.get_font("ko", size, bold=True, black=True)
+def font(size: int, lang: str = "ko") -> ImageFont.FreeTypeFont:
+    return rs.get_font(lang, size, bold=True, black=True)
 
 
-def fitted(text: str, size: int, max_width: int) -> ImageFont.FreeTypeFont:
-    while size > 30 and font(size).getlength(text) > max_width:
+def fitted(text: str, size: int, max_width: int, lang: str = "ko") -> ImageFont.FreeTypeFont:
+    while size > 30 and font(size, lang).getlength(text) > max_width:
         size -= 3
-    return font(size)
+    return font(size, lang)
 
 
-def base_canvas(headline: list[str]) -> Image.Image:
+def base_canvas(headline: list[str], lang: str = "ko") -> Image.Image:
     im = Image.new("RGB", (W, H), "black")
     d = ImageDraw.Draw(im)
-    size = min(fitted(line, 104, 1000).size for line in headline)
+    size = min(fitted(line, 104, 1000, lang).size for line in headline)
     for line, y, colour in ((headline[0], 262, "white"), (headline[1], 262 + int(size * 1.2), YELLOW)):
-        d.text((W // 2, y), line, font=font(size), fill=colour, anchor="mm")
+        d.text((W // 2, y), line, font=font(size, lang), fill=colour, anchor="mm")
     return im
 
 
-def subtitle_layer(text: str, strong: bool) -> Image.Image:
-    f = fitted(text, 72, 1000)
+def subtitle_layer(text: str, strong: bool, lang: str = "ko") -> Image.Image:
+    f = fitted(text, 72, 1000, lang)
     im = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
     ImageDraw.Draw(im).text((W // 2, 75), text, font=f, fill=YELLOW if strong else "white", anchor="mm", stroke_width=9, stroke_fill="black")
     return im
 
 
-def big_text(text: str) -> Image.Image:
+def big_text(text: str, lang: str = "ko") -> Image.Image:
     im = Image.new("RGBA", (W, 400), (0, 0, 0, 0))
-    ImageDraw.Draw(im).text((W // 2, 200), text, font=fitted(text, 230, 960), fill="white", anchor="mm", stroke_width=20, stroke_fill="black")
+    ImageDraw.Draw(im).text((W // 2, 200), text, font=fitted(text, 230, 960, lang), fill="white", anchor="mm", stroke_width=20, stroke_fill="black")
     return im.rotate(3, resample=Image.BICUBIC)
 
 
-def stamp(text: str) -> Image.Image:
-    f = font(170)
+def stamp(text: str, lang: str = "ko") -> Image.Image:
+    f = fitted(text, 170, 760, lang)
     w = int(f.getlength(text)) + 110
     im = Image.new("RGBA", (w + 40, 300), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
@@ -178,15 +180,16 @@ def wrap(text: str, f: ImageFont.FreeTypeFont, width: int) -> list[str]:
     return [*lines, cur]
 
 
-def quote_card(text: str, source: str) -> Image.Image:
-    f, small = font(62), rs.get_font("ko", 36)
+def quote_card(text: str, source: str, lang: str = "ko") -> Image.Image:
+    f, small = font(62, lang), rs.get_font(lang, 36)
     lines = wrap(text, f, 780)
     h = 150 + 86 * len(lines)
     im = Image.new("RGBA", (900, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, 899, h - 1), 28, fill="white")
     d.rectangle((0, 40, 12, h - 40), fill=RED)
-    d.text((56, 62), f"{source} 보도 내용", font=small, fill=(110, 110, 110), anchor="lm")
+    header = f"{source} report" if lang == "en" else f"{source} 보도 내용"
+    d.text((56, 62), header, font=small, fill=(110, 110, 110), anchor="lm")
     for i, line in enumerate(lines):
         y = 140 + 86 * i
         if i == len(lines) - 1:
@@ -258,9 +261,10 @@ def paste_pop(im: Image.Image, layer: Image.Image, centre: tuple[int, int], t: f
     im.paste(layer, (centre[0] - layer.width // 2, centre[1] - layer.height // 2), layer)
 
 
-def staged_label() -> Image.Image:
+def staged_label(lang: str = "ko") -> Image.Image:
     im = Image.new("RGBA", (190, 46), (0, 0, 0, 120))
-    ImageDraw.Draw(im).text((95, 23), "연출 이미지", font=rs.get_font("ko", 28), fill=(255, 255, 255, 220), anchor="mm")
+    txt = "Illustrative" if lang == "en" else "연출 이미지"
+    ImageDraw.Draw(im).text((95, 23), txt, font=rs.get_font(lang, 28), fill=(255, 255, 255, 220), anchor="mm")
     return im
 
 
@@ -294,34 +298,48 @@ def speed_up(ffmpeg: str, wav: Path, factor: float) -> None:
 
 
 def record_voice(script: dict, tts_mode: str, ffmpeg: str, work: Path) -> tuple[list[Path], str]:
+    lang = "en" if script.get("lang") == "en" else "ko"
+    style = VOICE_STYLE_EN if lang == "en" else VOICE_STYLE
+    target_lps = LETTERS_PER_SEC_EN if lang == "en" else LETTERS_PER_SEC
     wavs, engines = [], set()
     for i, beat in enumerate(script["beats"]):
         wav = work / f"voice_{i}.wav"
-        engine = rs.synthesize_voice(beat["narration"], "ko", tts_mode, ffmpeg, wav, work, f"b{i}", style=VOICE_STYLE)
+        engine = rs.synthesize_voice(beat["narration"], lang, tts_mode, ffmpeg, wav, work, f"b{i}", style=style)
         if tts_mode == "gemini" and not engine.startswith("gemini"):
             raise RuntimeError("Gemini voice unavailable (daily quota or key); not mixing in another voice.")
         engines.add(engine)
         wavs.append(wav)
-    letters = sum(len(re.findall(r"[^\W_]", rs.prepare_tts_text(b["narration"], "ko"))) for b in script["beats"])
+    letters = sum(len(re.findall(r"[^\W_]", rs.prepare_tts_text(b["narration"], lang))) for b in script["beats"])
     pace = letters / sum(rs.get_audio_duration(ffmpeg, w) for w in wavs)
-    factor = min(MAX_SPEEDUP, LETTERS_PER_SEC / pace)
+    factor = min(MAX_SPEEDUP, target_lps / pace)
     if factor > 1.02:
         for w in wavs:
             speed_up(ffmpeg, w, factor)
-    print(f"[story] pace {pace:.1f} letters/s, speed x{max(1.0, factor):.2f}")
+    print(f"[story:{lang}] pace {pace:.1f} letters/s, speed x{max(1.0, factor):.2f}")
     return wavs, ",".join(sorted(engines))
 
 
 # ------------------------------------------------------------------ main
 def write_sidecar(script: dict, photos: list[dict]) -> None:
+    lang = "en" if script.get("lang") == "en" else "ko"
     credits = credit_lines(photos)
+    site_link = script.get("siteLink") or f"https://{rs.SITE_DOMAIN}/{lang}/"
+    if lang == "en":
+        source_line = f"Source: {script['source']['name']} {script['source']['url']}"
+        cta_line = f"Check which local AI runs on your PC, Mac, or phone (100% in-browser): {site_link}"
+        credit_header = "Photos (Wikimedia Commons, cropped/colour-adjusted):"
+        ai_note = "Some scenes use AI-generated illustrative imagery."
+    else:
+        source_line = f"출처: {script['source']['name']} {script['source']['url']}"
+        cta_line = f"내 PC·맥·폰에서 돌아가는 로컬 AI 무료 확인: {site_link}"
+        credit_header = "사진 (Wikimedia Commons, 크기·색 편집):"
+        ai_note = yt_mod.AI_IMAGE_NOTE
     parts = [
         f"TITLE:\n{script['title']}", "",
-        "DESCRIPTION:", script["description"], "",
-        f"출처: {script['source']['name']} {script['source']['url']}",
-        f"내 PC·폰에서 돌아가는 AI 확인: {rs.SITE_DOMAIN}", "",
-        *(["사진 (Wikimedia Commons, 크기·색 편집):", *credits, ""] if credits else []),
-        *([yt_mod.AI_IMAGE_NOTE, ""] if any(p["licence"] == "generated" for p in photos) else []),
+        "DESCRIPTION:", cta_line, "", script["description"], "",
+        source_line, "",
+        *([credit_header, *credits, ""] if credits else []),
+        *([ai_note, ""] if any(p["licence"] == "generated" for p in photos) else []),
         " ".join(script["hashtags"]) + " #Shorts", "",
         "PINNED COMMENT:", script.get("pinnedCommentText", ""),
     ]
@@ -330,6 +348,8 @@ def write_sidecar(script: dict, photos: list[dict]) -> None:
 
 def unreadable_words(script: dict) -> list[str]:
     """Words the voice would have to guess at because no Korean reading is defined."""
+    if script.get("lang") == "en":
+        return []
     import shorts_self_qa
 
     return shorts_self_qa.audit_pronunciation_text(script, "ko")["unconvertedTokens"]
@@ -338,6 +358,7 @@ def unreadable_words(script: dict) -> list[str]:
 def render_story(script: dict, tts_mode: str = "gemini", photo_index: dict | None = None) -> Path:
     import imageio_ffmpeg
 
+    lang = "en" if script.get("lang") == "en" else "ko"
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     index = photo_index if photo_index is not None else json.loads((LIBRARY / "index.json").read_text(encoding="utf-8"))
     shots = [dict(s) for b in script["beats"] for s in b["shots"]]
@@ -354,7 +375,7 @@ def render_story(script: dict, tts_mode: str = "gemini", photo_index: dict | Non
         for beat, wav in zip(script["beats"], wavs):
             dur = rs.get_audio_duration(ffmpeg, wav)
             voice_at.append(t)
-            starts += [t + c for c in shot_cuts([s["say"] for s in beat["shots"]], dur, silences(wav))]
+            starts += [t + c for c in shot_cuts([s["say"] for s in beat["shots"]], dur, silences(wav), lang)]
             t += dur + BEAT_GAP
         total = t - BEAT_GAP + TAIL
         ends = [*starts[1:], total]
@@ -362,11 +383,11 @@ def render_story(script: dict, tts_mode: str = "gemini", photo_index: dict | Non
         for i, (shot, photo) in enumerate(zip(shots, photos)):
             shot.update(
                 first=i == 0, style=i, media=load_media(LIBRARY / photo["file"], bool(shot.get("card") or shot.get("bars"))),
-                staged=staged_label() if photo["licence"] == "generated" and not (shot.get("card") or shot.get("bars")) else None,
-                sub_layer=subtitle_layer(shot["say"], bool(shot.get("big") or shot.get("stamp"))),
-                big_layer=big_text(shot["big"]) if shot.get("big") else None,
-                stamp_layer=stamp(shot["stamp"]) if shot.get("stamp") else None,
-                card_layer=quote_card(shot["card"], script["source"]["name"]) if shot.get("card") else None,
+                staged=staged_label(lang) if photo["licence"] == "generated" and not (shot.get("card") or shot.get("bars")) else None,
+                sub_layer=subtitle_layer(shot["say"], bool(shot.get("big") or shot.get("stamp")), lang),
+                big_layer=big_text(shot["big"], lang) if shot.get("big") else None,
+                stamp_layer=stamp(shot["stamp"], lang) if shot.get("stamp") else None,
+                card_layer=quote_card(shot["card"], script["source"]["name"], lang) if shot.get("card") else None,
             )
 
         bed = shorts_audio_fx.build_v4_soundbed(
@@ -385,7 +406,7 @@ def render_story(script: dict, tts_mode: str = "gemini", photo_index: dict | Non
              "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(part)],
             stdin=subprocess.PIPE,
         )
-        base, k = base_canvas(script["headline"]), 0
+        base, k = base_canvas(script["headline"], lang), 0
         for n in range(int(total * FPS)):
             now = n / FPS
             while now >= ends[k] and k < len(shots) - 1:
@@ -397,7 +418,7 @@ def render_story(script: dict, tts_mode: str = "gemini", photo_index: dict | Non
         write_sidecar(script, photos)
         out.write_bytes(part.read_bytes())
 
-    print(f"[OK] Rendered story {out.name} ({total:.1f}s, {len(shots)} shots, TTS={engine}, SFX=ON)")
+    print(f"[OK] Rendered story {out.name} ({total:.1f}s, {len(shots)} shots, lang={lang}, TTS={engine}, SFX=ON)")
     return out
 
 
