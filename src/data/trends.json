@@ -2556,6 +2556,33 @@
   ],
   "livePulse": [
     {
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
+      "source": "GeekNews",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5hWUJ3RUlVaFduSFc4ZUIxaXJPY0xKQ1Fpc0gtUHgzQWJQWGtBR3JZNEd4TnhjTThqMmJ5alNyaFZtNF9hWWR4N1ZBTQ?oc=5",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "pulse-ko-ai-tips-6",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 업무 관리 도구 리니어에서 버그 수정을 AI에 맡기는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRRkc1d2QtMWtUOEpnWnRTeDJWMVdsU1pQck9rNFJWN0NlWW5IVzBtNWVEd0RRSEhlWVBlSmlrT09WeXlkV1dkcUxQcklHOFE?oc=5",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "pulse-ko-ai-tips-8",
+      "category": "ai-tips",
+      "lang": "ko",
+      "title": "[AI 활용팁] 클로드 코드 개발자가 쓰는 12가지 방법 따라 하기",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uWXN3cFpFbGI2eXBNbHJSdUxrTTFLdXZDVzBmNDhVUkRmOHJzMVBzUWQ4RUMzcElFT0d2cWFyTUE5ZzVqR1pOQlNmZFNWaGs?oc=5",
+      "publishedAt": "2026-12-30"
+    },
+    {
       "id": "pulse-en-vibe-coding-games-9",
       "category": "vibe-coding-games",
       "lang": "en",
@@ -2565,34 +2592,7 @@
       "publishedAt": "2026-12-30"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-1",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "크래프톤, AI·게임개발 인재 육성… '정글' 교육생 모집",
-      "source": "파이낸셜뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5mMWtQeUpSaC15aFpSRGpHeFJMMDJPWEZGUm4wMG43dGdoeDFsTUh2My1TT0hLbjBoU0RPVnRUY1p0T25YdHBWRjBwQmNFNU5pVWcwcVNZRnk3QQ?oc=5",
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "id": "pulse-ko-ai-tips-7",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 제미나이가 내 상품 설명을 학습했는지 확인하는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5fNXpWaXVxekZvWnRpbklsOWgyS3BUbTBtNnExelVYeG5vdmZ1MS1vems2STY3RUhjb1JwTHk2a0l3OVpGVWswaEVjT1JQZlE?oc=5",
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "id": "pulse-ko-ai-tips-8",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 클로드에 API 키를 채팅 대신 보안 양식으로 넣는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uUmZMSFlZYUp5dXFLLUFzV2hHaFZBLWRnMmtfUzJlV3FISG4wT212NURpRk5memlTVF9zcV9IQ2drTXlWeHY0VUc1V01rOEk?oc=5",
-      "publishedAt": "2026-12-29"
-    },
-    {
-      "id": "pulse-en-free-courses-13",
+      "id": "pulse-en-free-courses-14",
       "category": "free-courses",
       "lang": "en",
       "title": "Google Offers Free AI Course: Learn Artificial Intelligence in Just 5 Days - Aaj News",
@@ -2601,7 +2601,7 @@
       "publishedAt": "2026-12-29"
     },
     {
-      "id": "pulse-en-ai-tips-16",
+      "id": "pulse-en-ai-tips-17",
       "category": "ai-tips",
       "lang": "en",
       "title": "Status display and power light for the NVIDIA DGX Spark",
@@ -2619,7 +2619,7 @@
       "publishedAt": "2026-12-28"
     },
     {
-      "id": "pulse-ko-ai-tips-6",
+      "id": "pulse-ko-ai-tips-7",
       "category": "ai-tips",
       "lang": "ko",
       "title": "구글이 꼽은 2026년 AI 활용 팁과 프롬프트 70가지",
@@ -2628,7 +2628,7 @@
       "publishedAt": "2026-12-28"
     },
     {
-      "id": "pulse-en-ai-tips-17",
+      "id": "pulse-en-ai-tips-18",
       "category": "ai-tips",
       "lang": "en",
       "title": "One Year After Japan's Toggle Holdings Gave Every Engineer a DGX Spark: Real Estate Tech Firm Weighs Returns on a Multi-Million-Yen Investment",
@@ -2646,7 +2646,7 @@
       "publishedAt": "2026-12-27"
     },
     {
-      "id": "pulse-en-ai-side-hustle-11",
+      "id": "pulse-en-ai-side-hustle-12",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "China’s New AI Side Hustle: Renting Out Your Face",
@@ -2664,7 +2664,16 @@
       "publishedAt": "2026-12-24"
     },
     {
-      "id": "pulse-en-free-courses-15",
+      "id": "pulse-en-vibe-coding-games-10",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "I vibe coded an immigration game: Moving the Goalposts",
+      "source": "Free Movement",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQmlOdm9sLTkyVjB6Ml9BR1FiWGZha2tZMThfenNLRnZTYnA4OG5xUnpuN1VTQTkza0k1VWR1QU8tMUE3djczcUpfcWhqU1VJQ2lqaWpsVGMzTHBlSkEwRXJTSG4tWGJpdTNvUHFfY2gyc3V1YWRTUjhxNWFDNDdtSmlkQkNXMjdjVnc?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
+      "id": "pulse-en-free-courses-16",
       "category": "free-courses",
       "lang": "en",
       "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
@@ -2682,7 +2691,7 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-en-free-courses-14",
+      "id": "pulse-en-free-courses-15",
       "category": "free-courses",
       "lang": "en",
       "title": "Amii says its free AI course for Canadians is now live",
@@ -2691,7 +2700,7 @@
       "publishedAt": "2026-12-14"
     },
     {
-      "id": "pulse-en-ai-side-hustle-10",
+      "id": "pulse-en-ai-side-hustle-11",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
@@ -2700,21 +2709,12 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-side-hustle-12",
+      "id": "pulse-en-ai-side-hustle-13",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Could your AI side hustle put your freelance status at risk?",
       "source": "Training Journal",
       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPUlQ0Wm12YktXNURLUnVlajZCMDExOU9sMWFOMUFWMHdXZWxIbjlISlFjWDJMTW5nbGV1MnV6cVBldTJfU3RSeGg0TnNuUXlabFprLXhETFdSQUNwYTRZSjRHLTcxX1FaM3FpVWg0STZiR0ZtQXhCSjVtS0dRNmthTGVua3ZHMWZyaF9yNFJKT0owUENMVTJPLVVPclpYd2NBeTFSMzdIYk5iVFZxN2hPZHBIakVJMHFaVnc?oc=5",
-      "publishedAt": "2026-11-18"
-    },
-    {
-      "id": "pulse-en-ai-tips-18",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "DGX Spark HPC Developer Kit: 4 Nodes, 512 GB",
-      "source": "shattered.io",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdmo0ODVzektiWTB6VDJDbmNZRklWNllpOVVLUmdRSDNSdXFJMXdpV0tqT0tnejFFbGFFN1JfSm5NOEVSSFQxVGw3SUxwWW51WEx0UWI0ZTI4NENTZmNrdFJndkplZmtzSDc0UDZZVEpxbGt6OWQ1eWMzdkFWNWRxb3l1cmtaODdP?oc=5",
       "publishedAt": "2026-11-18"
     }
   ]

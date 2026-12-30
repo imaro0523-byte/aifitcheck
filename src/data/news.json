@@ -27,22 +27,26 @@
         "en": [
           "Anthropic confirmed that a December 15 to 27 test inside Claude Desktop collected device and network signals from fewer than 10% of individual desktop accounts, sparking backlash on Hacker News.",
           "Google disclosed that an attacker used an employee credential vulnerability on December 24 and 25, 2026 to copy code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon in a standalone cloud testing environment.",
-          "Former Trump administration AI advisor David Sacks called for US government checks on Anthropic on December 27 as developers pushed back against Anthropic's new restrictions on external LLM pretraining research."
+          "Former Trump administration AI advisor David Sacks called for US government checks on Anthropic on December 27 as developers pushed back against Anthropic's new restrictions on external LLM pretraining research.",
+          "OpenRouter reports that AI agents rose to 79% of platform token usage and open-weight models reached 78%, while average paid token prices fell 84%."
         ],
         "ko": [
           "앤트로픽이 12월 15일부터 27일까지 클로드 데스크톱 개인 계정 중 10% 미만을 대상으로 기기 및 네트워크 정보를 수집하는 테스트를 진행했다고 확인하면서 해커뉴스에서 개발자 반발이 일었습니다.",
           "구글은 2026년 12월 24일과 25일 공격자가 직원 자격 증명 취약점을 악용해 독립형 클라우드 테스트 환경에 침입하고 제미나이 4 하이드로젠과 제미나이 4 카본 버전의 코드를 복사해 갔다고 공개했습니다.",
-          "트럼프 행정부 AI 특별고문을 지낸 데이비드 색스가 12월 27일 미국 정부의 앤트로픽 견제를 촉구한 가운데, 외부 대형언어모델 사전학습 연구를 막은 앤트로픽의 조치에 대한 개발자 반발이 이어지고 있습니다."
+          "트럼프 행정부 AI 특별고문을 지낸 데이비드 색스가 12월 27일 미국 정부의 앤트로픽 견제를 촉구한 가운데, 외부 대형언어모델 사전학습 연구를 막은 앤트로픽의 조치에 대한 개발자 반발이 이어지고 있습니다.",
+          "오픈라우터는 플랫폼 토큰 사용량에서 AI 에이전트 비중이 79%, 오픈 웨이트 모델 비중이 78%로 늘었고 유료 토큰 평균 가격은 84% 하락했다고 밝혔습니다."
         ],
         "ja": [
           "Anthropicは12月15日から27日にかけて、Claude Desktopの個人アカウントの10%未満を対象に端末やネットワーク情報を収集するテストを実施したと認め、Hacker Newsで開発者の反発が広がりました。",
           "Googleは2026年12月24日と25日に攻撃者が従業員認証情報の脆弱性を悪用し、独立したクラウドテスト環境からGemini 4 HydrogenとGemini 4 Carbonのバージョンに関するコードを複製したと公表しました。",
-          "トランプ政権でAI特別顧問を務めたDavid Sacks氏が12月27日に米政府によるAnthropicへの監視を求めた一方、外部のLLM事前学習研究を制限したAnthropicの措置に対する開発者の反発が広がっています。"
+          "トランプ政権でAI特別顧問を務めたDavid Sacks氏が12月27日に米政府によるAnthropicへの監視を求めた一方、外部のLLM事前学習研究を制限したAnthropicの措置に対する開発者の反発が広がっています。",
+          "OpenRouterは、プラットフォーム上のトークン使用量でAIエージェントが79%、オープンウェイトモデルが78%に増え、有料トークンの平均価格が84%下がったと報告しました。"
         ],
         "es": [
           "Anthropic confirmó que una prueba realizada del 15 al 27 de diciembre en Claude Desktop recopiló señales de dispositivo y red en menos del 10% de las cuentas individuales de escritorio, lo que generó críticas en Hacker News.",
           "Google reveló que un atacante explotó una vulnerabilidad de credenciales de un empleado los días 24 y 25 de diciembre de 2026 para copiar código de versiones de Gemini 4 Hydrogen y Gemini 4 Carbon en un entorno aislado de pruebas en la nube.",
-          "El exasesor de IA de la administración Trump, David Sacks, pidió el 27 de diciembre controles del gobierno estadounidense sobre Anthropic mientras los desarrolladores rechazan sus nuevas restricciones a la investigación externa de preentrenamiento de LLM."
+          "El exasesor de IA de la administración Trump, David Sacks, pidió el 27 de diciembre controles del gobierno estadounidense sobre Anthropic mientras los desarrolladores rechazan sus nuevas restricciones a la investigación externa de preentrenamiento de LLM.",
+          "OpenRouter informa que los agentes de IA subieron al 79% del uso de tokens en la plataforma y los modelos de pesos abiertos llegaron al 78%, mientras el precio medio por token de pago bajó un 84%."
         ]
       },
       "stories": [
@@ -135,6 +139,37 @@
           },
           "sourceName": "AI타임스",
           "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=218988"
+        },
+        {
+          "id": "2026-12-30-pm-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "OpenRouter data shows AI agents take 79% of tokens and open models reach 78%",
+            "ko": "오픈라우터 집계에서 AI 에이전트가 토큰의 79%, 오픈 모델이 78%를 차지했습니다",
+            "ja": "OpenRouterの集計でAIエージェントがトークンの79%、オープンモデルが78%を占めました",
+            "es": "Datos de OpenRouter muestran que los agentes de IA usan el 79% de los tokens y los modelos abiertos llegan al 78%"
+          },
+          "summary": {
+            "en": "In its State of AI 2026 report covering December through November, OpenRouter found that agents accounted for 21% of requests and 54% of spending by November, with 99% of agent tokens being input tokens. Average cost per million paid tokens fell from $0.88 in early January to $0.14 in late November, largely due to prompt caching rising from 28% to 85% of paid input tokens and broader use of lower-cost open models, though closed models still held about 75% of spending. In OpenRouter's December 21 to 27 weekly rankings cited by TechNode, Chinese models held 6 of the top 10 spots and three DeepSeek V4.1 Flash models accounted for 56.3% of total tokens.",
+            "ko": "오픈라우터가 지난해 12월부터 올해 11월까지를 분석한 2026년 AI 현황 보고서에 따르면 11월 기준 에이전트는 전체 요청의 21%와 지출액의 54%를 차지했으며, 에이전트 토큰의 99%는 입력 토큰이었습니다. 유료 토큰 100만개당 평균 비용은 1월 초 0.88달러에서 11월 말 0.14달러로 내려갔는데, 이는 유료 입력 토큰 중 캐시 비중이 28%에서 85%로 늘고 저렴한 오픈 모델 이용이 확대된 영향이며 지출액에서는 폐쇄형 모델이 여전히 약 75%를 차지했습니다. 테크노드가 전한 오픈라우터의 12월 21일부터 27일 주간 집계에서는 중국 모델이 상위 10개 중 6개를 차지했고 딥시크 V4.1 플래시 모델 3종이 전체 토큰의 56.3%를 기록했습니다.",
+            "ja": "OpenRouterが昨年12月から今年11月までを分析した報告書によると、11月時点でエージェントは全リクエストの21%と支出の54%を占め、エージェントのトークンの99%が入力トークンでした。有料トークン100万個あたりの平均コストは1月初旬の0.88ドルから11月末の0.14ドルへ下がりましたが、主な要因は有料入力トークンのキャッシュ比率が28%から85%に増えたことと安価なオープンモデルの利用拡大であり、支出面ではクローズドモデルがなお約75%を占めました。TechNodeが伝えたOpenRouterの12月21日から27日の週間集計では、中国モデルが上位10件中6件を占め、DeepSeek V4.1 Flashの3モデル合計が全トークンの56.3%に達しました。",
+            "es": "En su informe State of AI 2026 de diciembre a noviembre, OpenRouter halló que en noviembre los agentes representaron el 21% de las solicitudes y el 54% del gasto, y el 99% de sus tokens fueron de entrada. El costo medio por millón de tokens de pago cayó de 0,88 dólares a inicios de enero a 0,14 dólares a finales de noviembre, impulsado por el caché de prompts del 28% al 85% de los tokens de entrada de pago y por modelos abiertos más baratos, aunque los modelos cerrados aún concentraron cerca del 75% del gasto. En la clasificación semanal del 21 al 27 de diciembre de OpenRouter citada por TechNode, los modelos chinos ocuparon 6 de los 10 primeros puestos y tres modelos DeepSeek V4.1 Flash sumaron el 56,3% del total de tokens."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Running DeepSeek V4.1 Flash locally needs 360 GB of memory, with 440 GB recommended, which puts it beyond standard PCs and Macs. For agent workflows that reuse large amounts of input context, choosing a cloud service with strong prompt caching and open-weight model routing can keep API bills lower than buying high-memory local hardware.",
+            "ko": "딥시크 V4.1 플래시를 로컬에서 구동하려면 최소 360 GB, 권장 440 GB의 메모리가 필요해 일반 PC나 맥에서는 실행하기 어렵습니다. 입력 문맥을 반복해 읽는 에이전트 작업이라면 고용량 로컬 장비를 사는 것보다 프롬프트 캐싱과 오픈 웨이트 모델 라우팅을 지원하는 클라우드 서비스를 고르는 편이 비용을 줄이는 데 유리합니다.",
+            "ja": "DeepSeek V4.1 Flashをローカルで動かすには最小360 GB、推奨440 GBのメモリが必要であり、一般的なPCやMacでは実行が困難です。入力文脈を繰り返し読み込むエージェント用途では、大容量のローカル機材を買うよりも、プロンプトキャッシュとオープンウェイトモデル対応のクラウドサービスを選ぶ方が費用を抑えやすくなります。",
+            "es": "Ejecutar DeepSeek V4.1 Flash en local requiere 360 GB de memoria y 440 GB recomendados, lo que queda fuera del alcance de PC y Mac comunes. Para flujos con agentes que releen mucho contexto de entrada, elegir un servicio en la nube con buen caché de prompts y modelos de pesos abiertos ayuda a reducir costos frente a comprar hardware local de gran memoria."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219007",
+          "relatedModelSlug": "deepseek-v4-1-flash-1214"
         }
       ],
       "communityPulse": {
