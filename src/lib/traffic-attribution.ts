@@ -28,6 +28,7 @@ export const SECTION_BUCKETS = [
   'shorts',
   'trends',
   'device',
+  'model',
   'guides',
   'news',
   'rankings',
@@ -46,6 +47,8 @@ export const CAMPAIGN_BUCKETS = [
   'bluesky_daily',
   'bluesky_device',
   'youtube_shorts',
+  'story_short_ko',
+  'story_short_en',
   'social_profile',
 ] as const;
 
@@ -63,6 +66,7 @@ export const CLIP_BUCKETS = [
   'laptop',
   'iphone',
   'galaxy',
+  'story',
   'profile',
   'channel_profile',
   'news',
@@ -156,6 +160,8 @@ export function classifySection(pathname: string): SectionBucket {
       return 'trends';
     case 'device':
       return 'device';
+    case 'model':
+      return 'model';
     case 'guides':
       return 'guides';
     case 'news':

@@ -72,6 +72,7 @@ SECTIONS = (
     "shorts",
     "trends",
     "device",
+    "model",
     "guides",
     "news",
     "rankings",
@@ -88,6 +89,8 @@ CAMPAIGNS = (
     "bluesky_daily",
     "bluesky_device",
     "youtube_shorts",
+    "story_short_ko",
+    "story_short_en",
     "social_profile",
 )
 
@@ -103,6 +106,7 @@ CLIPS = (
     "laptop",
     "iphone",
     "galaxy",
+    "story",
     "profile",
     "channel_profile",
     "news",

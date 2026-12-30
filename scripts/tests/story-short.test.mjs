@@ -3,8 +3,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
-import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, viewerProblems, viewerPrompt, writePrompt } from '../write-story-short.mjs';
+import { resolveStorySiteUrl, storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
+import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, verifyPromptEn, viewerProblems, viewerPrompt, viewerPromptEn, writePrompt, writePromptEn } from '../write-story-short.mjs';
 
 const SOURCE = 'Two broken phones bought for $340 run a 35B model at 25 tokens per second with 14GB each.';
 const topics = ['phone', 'dollar', 'ram'];
@@ -186,4 +186,38 @@ test('the viewer sees the narration only, never the article or the planned answe
   const p = viewerPrompt(story());
   assert.ok(p.includes('깨진 폰으로 인공지능을 돌림'));
   assert.ok(!p.includes('인공지능을 돌리려고'));
+});
+
+test('English story validation, prompts, and UTM conversion links work cleanly', () => {
+  const enSource = 'Two cracked OnePlus phones bought for $340 run a 35B model with 14GB each at 25 tokens per second.';
+  const enShots = Array.from({ length: 12 }, (_, i) => ({
+    say: 'Two cracked phones run a 35B model for $340 total.',
+    photo: topics[i % 3],
+  }));
+  enShots[1].big = '$340';
+  const enStory = {
+    slug: 'broken-phones-local-ai',
+    title: 'Why two $340 cracked phones run a 35B local AI',
+    headline: ['Two $340 cracked phones', 'running a 35B local AI'],
+    description: 'Two cracked phones with 14GB each run a 35B model.',
+    comment: 'Time to check the old drawer.',
+    derived: [],
+    arc: { question: 'How did two cheap phones run 35B?', answer: 'Combined 14GB each across two devices.', meaning: 'Old high-RAM phones can run real offline AI.' },
+    beats: [0, 3, 6, 9].map((n) => ({ shots: enShots.slice(n, n + 3) })),
+  };
+  assert.deepEqual(storyProblems(enStory, { source: enSource, lang: 'en' }), []);
+
+  const script = toScript(enStory, { date: '2026-12-30', article: { source: 'Wccftech', url: 'https://wccftech.com/x/' }, lang: 'en' });
+  assert.equal(script.id, 'story-2026-12-30-broken-phones-local-ai-en');
+  assert.equal(script.lang, 'en');
+  assert.match(script.siteLink, /^https:\/\/aispeclab\.com\/en\/android\/\?utm_source=youtube&utm_medium=social&utm_campaign=story_short_en&utm_content=story$/);
+  assert.match(script.pinnedCommentText, /utm_campaign=story_short_en/);
+
+  const gpuUrl = resolveStorySiteUrl({ slug: 'rtx-5090-96gb-mod', title: '96GB RTX 5090', headline: ['96GB RTX 5090', 'appears online'], beats: [] }, { lang: 'en' });
+  assert.match(gpuUrl, /\/en\/device\/rtx-5090-32gb\/\?/);
+
+  const pEn = writePromptEn({ source: 'Wccftech', published: '2026-12-30', title: 'Phones', body: enSource }, '', { phone: 'Android phone' }, []);
+  assert.match(pEn, /viral English YouTube Shorts/);
+  assert.match(verifyPromptEn(enStory, { published: '2026-12-30', title: 'Phones', body: enSource }, ''), /Check a short English video script/);
+  assert.match(viewerPromptEn(enStory), /ordinary English-speaking viewer/);
 });

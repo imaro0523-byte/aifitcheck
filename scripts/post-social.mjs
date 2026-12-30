@@ -54,6 +54,39 @@ async function postToBluesky() {
     body: { identifier: env('BLUESKY_HANDLE').replace(/^@/, ''), password: env('BLUESKY_APP_PASSWORD') },
   });
   const headers = { Authorization: `Bearer ${session.accessJwt}` };
+
+  // Ensure the Bluesky profile bio is populated so visitors know what AISpecLab does.
+  if (!DRY_RUN) {
+    try {
+      const existing = await request(
+        `${xrpc}/com.atproto.repo.getRecord?repo=${encodeURIComponent(session.did)}&collection=app.bsky.actor.profile&rkey=self`,
+        { headers },
+      ).catch(() => null);
+      const val = existing?.value || { $type: 'app.bsky.actor.profile' };
+      if (!String(val.description || '').trim()) {
+        await request(`${xrpc}/com.atproto.repo.putRecord`, {
+          method: 'POST',
+          headers,
+          body: {
+            repo: session.did,
+            collection: 'app.bsky.actor.profile',
+            rkey: 'self',
+            record: {
+              ...val,
+              $type: 'app.bsky.actor.profile',
+              displayName: val.displayName || 'AISpecLab',
+              description:
+                'Check which Local AI models fit your Mac, RTX GPU, laptop, or phone — 100% locally in your browser. Zero upload. Free specs & comparisons: https://aispeclab.com/en/',
+            },
+          },
+        });
+        console.log('[social] Bluesky profile bio initialized.');
+      }
+    } catch (err) {
+      console.warn(`[social] Bluesky bio sync skipped: ${err.message}`);
+    }
+  }
+
   const { records } = await request(
     `${xrpc}/com.atproto.repo.listRecords?repo=${encodeURIComponent(session.did)}&collection=app.bsky.feed.post&limit=100`,
     { headers },
@@ -69,6 +102,7 @@ async function postToBluesky() {
     const p = newsPost(issue, SITE);
     queue.push({
       ...p,
+      tags: ['AI', 'LocalAI', 'AINews'],
       url: withUtm(p.url, { source: 'bluesky', medium: 'social', campaign: 'bluesky_daily', content: 'news' }),
     });
   }
@@ -77,6 +111,7 @@ async function postToBluesky() {
     const p = guidePost(guide, SITE);
     queue.push({
       ...p,
+      tags: ['LocalAI', 'LocalLLM', 'Hardware'],
       url: withUtm(p.url, { source: 'bluesky', medium: 'social', campaign: 'bluesky_daily', content: 'guide' }),
     });
   }

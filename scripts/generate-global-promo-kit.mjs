@@ -59,7 +59,7 @@ A few implementation details:
 - Static Next.js export on Cloudflare Pages: zero backend APIs, no login, and no hardware telemetry uploaded to any server.
 - Dual-adapter WebGPU probing (high-performance + low-power) with WebGL2 fallback. Because Safari/Firefox intentionally mask GPU adapter strings for anti-fingerprinting, it falls back cleanly to a searchable ${deviceCount}-device catalog and an optional read-only local diagnostic command (on Windows it queries nvidia-smi and 64-bit qwMemorySize to avoid the 32-bit 4GB WMI AdapterRAM overflow — strictly read-only, no curl/iwr/iex).
 - Memory heuristics use conservative OS defaults (Discrete VRAM - 1GB, Apple Unified 70%, Mobile 60%), a Q4_K_M quality floor, and up to +40% GPU+RAM partial-offload detection.
-- Also added a Mac mini / Mac Studio M5 Max / NVIDIA DGX Spark vs Cloud AI electricity & payback calculator (${SITE_URL}/en/roi/) and weekly automated HTTP checks on official download links.
+- Also added side-by-side device comparison pages (${SITE_URL}/en/mac/, /rtx/, /laptop/, /iphone/, /android/) with 32K long-context KV-cache memory overhead, Artificial Analysis v5.1 cloud-vs-local scores, a Mac mini / Mac Studio M5 Max / NVIDIA DGX Spark vs Cloud AI electricity & payback calculator (${SITE_URL}/en/roi/), and weekly automated HTTP checks on official download links.
 
 Known limitations: tok/s numbers are memory-bandwidth estimates rather than live model inference benchmarks, and advanced macOS users can raise wired memory limits past the conservative 70% default via sysctl.
 
@@ -94,7 +94,8 @@ Key takeaway from running the numbers:
 - If you only spend **$20/mo** on cloud AI ($720 over 3 years), buying dedicated hardware almost never wins on pure cost — you buy local hardware for **privacy, zero rate limits, no silent model regressions, or CUDA/fine-tuning**.
 - For single-user 70B token speed, **Mac Studio M5 Max (614 GB/s)** is over 2x faster than **DGX Spark (273 GB/s)**; DGX Spark pulls ahead on CUDA compatibility, prefill/batching, and local fine-tuning.
 
-If you want to plug in your own hardware price, electricity rate ($/kWh), 24/7 idle mode, and monthly cloud spend, I built a free client-side calculator (no login, zero hardware upload):
+If you want to plug in your own hardware price, electricity rate ($/kWh), 24/7 idle mode, and monthly cloud spend — or compare two Macs/GPUs/phones side by side including 32K long-context memory overhead (Qwen4 35B, Gemma 4, Qwen3.5, Qwen2.5 Coder 14B) — I built a free client-side tool (no login, zero hardware upload):
+- Side-by-side Mac / RTX / Android Comparison: ${SITE_URL}/en/mac/ · ${SITE_URL}/en/rtx/ · ${SITE_URL}/en/android/
 - PC vs Cloud Calculator: ${SITE_URL}/en/roi/
 - 3-Second Browser Compatibility Checker (${deviceCount} GPUs/Macs/Phones, ${modelCount} models): ${SITE_URL}/en/
 
@@ -116,11 +117,12 @@ If any wattage, street price, or bandwidth figure looks off for your setup, let 
 
 Since "how much RAM do I need on a Mac mini for Local AI?" comes up here almost daily, here is a realistic rule of thumb using a safe 70% macOS memory budget (so macOS and your browser don't start swapping):
 
-- **16GB (~11.2 GB safe):** Runs 7B–9B models (Qwen 2.5 7B, Llama 3.1 8B) and Whisper speech-to-text smoothly. Struggles once you try 14B+ models.
-- **24GB (~16.8 GB safe):** Best value starter — handles 14B reasoning/coding models (DeepSeek-R1 14B, Phi-4, Qwen 14B) at ~28W (~$2–$3/mo even if left on 24/7). Speed is ~8 tok/s due to 120 GB/s bandwidth — comfortable for reading, though slower than cloud.
-- **M4 Pro 48GB–64GB (~33.6–44.8 GB safe, 273 GB/s):** Runs 32B coding/chat models with long context and MoE models at ~45W.
+- **16GB (~11.2 GB safe):** Runs 7B–9B models (Qwen3.5 9B ~6.2 GB, Llama 3.1 8B) and Qwen2.5 Coder 14B on short single-function prompts (~9.8 GB). At 32K long-context coding (~13.3 GB), 16GB falls ~2.1 GB short.
+- **24GB (~16.8 GB safe):** Best value starter — handles 14B reasoning/coding models even with 32K long context (~13.3 GB) at ~28W (~$2–$3/mo even if left on 24/7). Speed is ~8 tok/s due to 120 GB/s bandwidth — comfortable for reading, though slower than cloud.
+- **M4 Pro / M5 Pro 48GB–64GB (~33.6–44.8 GB safe, 273+ GB/s):** Runs 32B coding/chat models (Gemma 4 31B, Qwen3 Coder) with long context and MoE models at ~45W.
 
-If you want to compare your exact Mac mini price and electricity rate against a $20–$100/mo ChatGPT/Claude plan, you can test it here (free, no signup, runs locally in the browser):
+If you want to compare 56 Mac configurations (Mac mini M4/M5 Pro/M6, MacBook Air/Pro, Mac Studio M5 Max/Ultra) side by side with short vs 32K long-context memory estimates (free, no signup, runs locally in the browser):
+- Side-by-side Mac Local AI Comparison (16GB vs 24GB long-context preset): ${SITE_URL}/en/mac/?mac=macbook-air-m4-16gb&compare=macbook-air-m4-24gb&task=coding&context=long
 - Mac mini vs Cloud Cost & Level Calculator: ${SITE_URL}/en/roi/
 - Mac mini M4 (24GB) Model Compatibility Sheet: ${SITE_URL}/en/device/mac-mini-m4-24gb/`,
   },
@@ -134,20 +136,21 @@ If you want to compare your exact Mac mini price and electricity rate against a 
     submitUrl: 'https://www.reddit.com/r/SideProject/submit',
     culturalAudit: '검토 완료: 수익 자랑/과장 표현 배제, $0 서버비 정적 아키텍처와 솔직한 피드백 요청 중심으로 작성.',
     tips: 'Feedback / Showoff 태그로 올리고, 댓글에 바로바로 진솔하게 답하면 노출이 크게 늘어납니다.',
-    title: `I built a $0-hosting, 10-language Local AI hardware checker (Next.js static export + Cloudflare Pages + WebGPU)`,
+    title: `I built a $0-hosting, 15-language Local AI hardware checker (Next.js static export + Cloudflare Pages + WebGPU)`,
     urlToSubmit: `${SITE_URL}/en/`,
     body: `Hi r/SideProject! Wanted to share a project I've been building and ask for UX feedback: **AISpecLab** (${SITE_URL}/en/).
 
-**What it does:** Checks which Local AI models (Qwen, DeepSeek, Llama, FLUX, Whisper, etc.) actually fit your PC GPU, Mac, or phone in 3 seconds — 100% locally in the browser with zero server uploads.
+**What it does:** Checks which Local AI models (Qwen4, Gemma 4, DeepSeek, Llama, FLUX, Whisper — ${modelCount} models total) actually fit your PC GPU, Mac, laptop, or phone (${deviceCount} configs) in 3 seconds — 100% locally in the browser with zero server uploads.
 
 **How I kept hosting at $0/mo:**
-- Next.js 15 static export on Cloudflare Pages (1,400+ pre-rendered pages across 10 languages, zero backend servers).
-- WebGPU/WebGL2 probing, VRAM/Unified Memory math, and PNG Spec Card export all run client-side.
+- Next.js 15 static export on Cloudflare Pages (3,950+ pre-rendered pages across 15 languages including RTL Arabic, zero backend servers).
+- WebGPU/WebGL2 probing, VRAM/Unified Memory math (including 32K long-context KV-cache overhead), and PNG Spec Card export all run client-side.
 - GitHub Actions runs scheduled scripts to verify official download URLs (so users don't click fake malware ads), refresh Hugging Face / OpenRouter metadata, and open reviewable Pull Requests.
 
-Recently added two pages I'd love honest feedback on:
+Recently added pages I'd love honest feedback on:
+- **Side-by-side Device Comparisons (Mac / RTX / Laptop / iPhone / Android):** ${SITE_URL}/en/mac/ · ${SITE_URL}/en/rtx/ · ${SITE_URL}/en/android/
 - **PC vs Cloud Cost & Reddit Parity Calculator:** ${SITE_URL}/en/roi/
-- **AI Search Trends & Verified Free Courses:** ${SITE_URL}/en/trends/
+- **Daily & Weekly AI Trends Explorer:** ${SITE_URL}/en/trends/
 
 Would appreciate any blunt feedback on mobile layout, clarity, or missing features!`,
   },
@@ -370,8 +373,8 @@ Calculator: ${SITE_URL}/en/roi/
     body: `내 PC·맥미니·맥북·스마트폰에서 로컬 AI(EXAONE, Qwen, DeepSeek, FLUX, Whisper 등)가 실제로 어느 수준까지 돌아가는지, 그리고 맥미니나 NVIDIA DGX 스파크를 구매하는 게 클라우드 구독보다 합리적인지 확인하는 무료 웹 도구입니다.
 
 주요 구현 포인트:
-1. 서버 전송 0% 정적 구조: Next.js 정적 Export + Cloudflare Pages로 백엔드 없이 브라우저 안에서만 WebGPU/WebGL2 진단이 동작합니다. (Safari/Firefox처럼 개인정보 보호로 GPU 모델명을 가리는 환경에서는 82종 수동 선택 및 읽기 전용 로컬 진단 복사 기능을 보조 제공합니다.)
-2. 보수적인 OS 안전 메모리 마진: 외장 GPU는 VRAM-1GB, 애플 실리콘은 기본 70%, 스마트폰은 60% 여유분과 GPU+RAM 하이브리드 오프로드(+40%)를 반영했습니다.
+1. 서버 전송 0% 정적 구조: Next.js 정적 Export + Cloudflare Pages로 백엔드 없이 브라우저 안에서만 WebGPU/WebGL2 진단이 동작합니다. (Safari/Firefox처럼 개인정보 보호로 GPU 모델명을 가리는 환경에서는 ${deviceCount}종 수동 선택 및 읽기 전용 로컬 진단 복사 기능을 보조 제공합니다.)
+2. 기기별 1:1 비교 & 32K 긴 문맥 메모리 반영 (${SITE_URL}/ko/mac/ · ${SITE_URL}/ko/rtx/ · ${SITE_URL}/ko/android/): 맥 56종·RTX 38종·노트북 23종·아이폰/갤럭시/샤오미/원플러스 등 ${deviceCount}종 구성과 ${modelCount}개 로컬 AI(Qwen4·Gemma 4·Qwen2.5 Coder 등)를 짧은 대화 vs 32K 긴 문서 기준으로 비교합니다.
 3. 장비 vs 구독 비교 (${SITE_URL}/ko/roi/): Reddit r/LocalLLaMA 실사용자 평 기반 체감 수준과 기기값·전기료 vs 월 구독료 본전 계산기를 제공합니다.
 4. 공식 링크 주간 자동 검증: 가짜 악성코드 광고를 피할 수 있도록 GitHub Actions로 공식 다운로드·무료 강의 링크의 HTTP 응답을 매주 점검합니다.
 
@@ -394,7 +397,7 @@ Calculator: ${SITE_URL}/en/roi/
     body: `「手元のPCやMacでどのローカルAI（Qwen・DeepSeek・Llama・FLUX・Whisperなど）が実用的に動くのか」「Mac mini M4やNVIDIA DGX Sparkを購入するのと、ChatGPT・Claudeの月額課金を続けるのではどちらが自分の用途に合うのか」を調べるため、**サーバー送信ゼロ・ブラウザ完結**の無料Webツール **AISpecLab** を公開しました。
 
 ### 主な特徴（無料・登録不要・日本語対応）
-- **ブラウザ内 WebGPU ローカル診断** (${SITE_URL}/ja/)：OSの安全メモリ枠（専用VRAMは-1GB、Apple Siliconは安全側の70%、スマホは60%）を考慮し、実行可能なモデルと帯域幅ベースの推定速度（tok/s）を算出します。ハードウェア情報は外部サーバーへ一切送信されません。
+- **ブラウザ内 WebGPU ローカル診断・機種別1対1比較** (${SITE_URL}/ja/ · ${SITE_URL}/ja/mac/ · ${SITE_URL}/ja/rtx/)：Mac 56構成・RTX 38構成・ノートPC・iPhone/Android 計${deviceCount}機種と${modelCount}モデル（Qwen4・Gemma 4・Qwen3.5等）に対応し、OSの安全メモリ枠（専用VRAMは-1GB、Apple Siliconは70%、スマホは60%）および32K長文コンテキスト時の追加メモリも考慮して推定速度（tok/s）を算出します。ハードウェア情報は外部サーバーへ一切送信されません。
 - **機材購入 vs クラウド月額課金の比較** (${SITE_URL}/ja/roi/)：Mac mini M4（16GB/24GB/64GB）・Mac Studio M5 Max（128GB）・NVIDIA DGX Spark（128GB）・RTX搭載PCの本体価格と電気代を、クラウド月額課金と比較できます。Reddit（r/LocalLLaMA等）の実使用レビューを整理したクラウド比の体感目安もまとめています。
 - **AIランキング・検索トレンド・公式リンク検証** (${SITE_URL}/ja/rankings/ · ${SITE_URL}/ja/trends/)：偽広告サイトを避けるため、掲載している公式ツール・無料講座のリンクはGitHub Actionsで毎週HTTP疎通を確認しています。
 
@@ -441,7 +444,7 @@ Cualquier sugerencia de hardware o corrección en los cálculos es más que bien
 
 于是做了一个 **100% 纯静态、零服务器上传** 的免费小工具 **AISpecLab**（简体中文版：${SITE_URL}/zh-cn/），针对国内网络环境也做了专门适配：
 
-- **纯浏览器本地 WebGPU 检测**：零 Google 字体/外部 API 阻塞，硬件信息绝不上传；若浏览器隐藏独显，也可按型号选择 82 款显卡/Mac/手机或使用透明只读命令解析。
+- **纯浏览器本地 WebGPU 检测 & 机型对比**（${SITE_URL}/zh-cn/mac/ · ${SITE_URL}/zh-cn/rtx/ · ${SITE_URL}/zh-cn/android/）：零 Google 字体/外部 API 阻塞，硬件信息绝不上传；内置 **${deviceCount} 款显卡/Mac/笔记本/手机配置**（包含小米 17/18 Pro、一加 15、OPPO Find X9 Pro、vivo X300/X500 Pro、荣耀 Magic8 Pro、REDMI/POCO、华为 MateBook 14、联想拯救者等）与 **${modelCount} 款开源模型**（Qwen4 35B、Gemma 4、Qwen3.5、DeepSeek 等），支持短对话与 32K 长上下文显存对比。
 - **保守系统安全余量**：独显扣除 1GB、苹果统一内存按 70%、手机按 60% 计算，并支持显存+内存混合卸载（+40%）提示与 tok/s 带宽速度估算。
 - **国内访问友好**：安装指引内置阿里官方 **魔搭社区 ModelScope** 直连检索提示（避开假冒下载广告），云端推荐也涵盖无需梯子直连的 DeepSeek / 通义千问 / Kimi。
 - **硬件 vs 订阅计算器（支持人民币 ¥）**（${SITE_URL}/zh-cn/roi/）：对比 Mac mini M4、Mac Studio M5 Max、DGX Spark 的购机+电费与月付订阅回本周期。

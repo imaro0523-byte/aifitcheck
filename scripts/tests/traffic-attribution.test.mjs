@@ -53,6 +53,7 @@ test('classifies localized paths into landing sections', () => {
   assert.equal(classifySection('/zh-cn/android/'), 'android');
   assert.equal(classifySection('/ko/shorts/'), 'shorts');
   assert.equal(classifySection('/en/device/rtx-4060-8gb/'), 'device');
+  assert.equal(classifySection('/en/model/qwen-4-35b-a3b/'), 'model');
   assert.equal(classifySection('/en/'), 'home');
   assert.equal(classifySection('/'), 'home');
   assert.equal(classifySection('/en/cloud-ai/'), 'cloud');
