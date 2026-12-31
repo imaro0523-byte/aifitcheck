@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:15:25 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:14:21 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
+    </item>
+    <item>
+      <title>SpaceX、知能指数を25点伸ばし作業コストを抑えたGrok 5ベータを公開 ほか3件</title>
+      <link>https://aispeclab.com/ja/news/2027-01-01-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2027-01-01-daily-ai-briefing/</guid>
+      <description>元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。</description>
+      <pubDate>Thu, 31 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>韓国中小ベンチャー企業部、保有データを活用したAIサービス開発で100社に100億ウォン支援 ほか2件</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-13-daily-ai-briefing/</guid>
       <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性ブリーフィング</description>
       <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>アンソロピックの「Claude Duet」グローバル展開、Gemini Transcribe 1の登場、オープンウェイト規制の議論</title>
-      <link>https://aispeclab.com/ja/news/2026-12-11-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-11-daily-ai-briefing/</guid>
-      <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性の毎日のブリーフィング</description>
-      <pubDate>Thu, 10 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>

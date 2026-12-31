@@ -1,6 +1,215 @@
 {
-  "lastSynced": "2026-12-31",
+  "lastSynced": "2027-01-01",
   "issues": [
+    {
+      "slug": "2027-01-01-daily-ai-briefing",
+      "issueNumber": 20,
+      "date": "2027-01-01",
+      "badge": {
+        "en": "Issue #20 · 2027-01-01",
+        "ko": "제20호 · 2027-01-01 데일리 브리핑",
+        "ja": "第20号 · 2027-01-01",
+        "es": "Edición #20 · 2027-01-01"
+      },
+      "title": {
+        "en": "SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs (+3 more AI stories)",
+        "ko": "스페이스X, 지능 지수 25점 높이고 작업 비용을 줄인 그록 5 베타 출시 외 3건",
+        "ja": "SpaceX、知能指数を25点伸ばし作業コストを抑えたGrok 5ベータを公開 ほか3件",
+        "es": "SpaceX lanza la beta de Grok 5 con 25 puntos más de inteligencia y menor costo por tarea y 3 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "SpaceX launched its 1.8 trillion parameter Grok 5 model in beta, scoring 60 on the Artificial Analysis Intelligence Index while cutting task costs by 52% to 89% compared with Grok 4.7.",
+          "An analysis posted on Hacker News found that ChatGPT Desktop on macOS uploads up to 1 MiB of plaintext local Git workspace diffs per turn to an OpenAI analytics endpoint even when both model training and local analytics are disabled.",
+          "Hugging Face released Agentic Resource Discovery 1.0 alongside Banyan, an MCP-accessible service covering over 125,000 public variables so AI agents can query live publisher data without hardcoded connectors.",
+          "South Korea's Deputy Prime Minister and Science Minister Bae Kyung-hoon announced 2027 plans to begin frontier AI development, support AI data center construction under the AI Data Center Special Act, and localize core physical AI technologies."
+        ],
+        "ko": [
+          "스페이스X가 1조8000억개 매개변수 규모의 그록 5 베타를 출시했으며, 아티피셜 애널리시스 종합 지능 지수 60점을 기록하고 그록 4.7 대비 작업 비용을 52%에서 89%까지 줄였습니다.",
+          "해커뉴스에 올라온 기술 분석에 따르면 맥OS용 챗GPT 데스크톱은 모델 학습과 로컬 분석 기능을 모두 꺼 두어도 턴당 최대 1 MiB의 평문 로컬 Git 작업 공간 변경 내역을 오픈AI 분석 엔드포인트로 전송합니다.",
+          "허깅페이스는 에이전트 리소스 탐색 규격 ARD 1.0과 함께 12만5000개 이상의 공공 변수를 다루는 MCP 기반 서비스 바니안을 공개해, AI 에이전트가 별도 커넥터를 미리 넣지 않고도 원천 기관의 실시간 수치를 조회할 수 있게 했습니다.",
+          "배경훈 부총리 겸 과학기술정보통신부 장관은 2027년 신년사에서 프론티어 AI 개발 본격 착수, AI데이터센터 특별법 시행에 맞춘 데이터센터 구축 지원, 피지컬 AI 핵심 기술 국산화 계획을 밝혔습니다."
+        ],
+        "ja": [
+          "SpaceXは1.8兆パラメータのGrok 5ベータ版を公開し、Artificial Analysis総合知能指数で60点を記録するとともに、Grok 4.7比で作業コストを52%から89%削減しました。",
+          "Hacker Newsに投稿された技術検証によると、macOS版ChatGPT Desktopはモデル学習とローカル分析の両方を無効にしていても、1ターンあたり最大1 MiBの平文ローカルGit差分をOpenAIの分析エンドポイントへ送信しています。",
+          "Hugging FaceはAgentic Resource Discovery 1.0と、12万5000件超の公開変数を扱うMCP対応サービスBanyanを公開し、AIエージェントが専用コネクタを事前設定せずに提供元の最新数値を取得できるようにしました。",
+          "韓国のペ・ギョンフン副首相兼科学技術情報通信部長官は2027年の年頭所感で、フロンティアAI開発への本格着手、AIデータセンター特別法に沿ったデータセンター構築支援、フィジカルAI基幹技術の国産化計画を明らかにしました。"
+        ],
+        "es": [
+          "SpaceX lanzó en fase beta su modelo Grok 5 de 1,8 billones de parámetros, que obtuvo 60 puntos en el índice de inteligencia de Artificial Analysis y redujo los costos por tarea entre un 52% y un 89% frente a Grok 4.7.",
+          "Un análisis publicado en Hacker News halló que ChatGPT Desktop en macOS sube hasta 1 MiB de diferencias locales de Git en texto plano por turno a un punto de análisis de OpenAI incluso con el entrenamiento y la analítica local desactivados.",
+          "Hugging Face publicó Agentic Resource Discovery 1.0 junto con Banyan, un servicio accesible por MCP que cubre más de 125.000 variables públicas para que los agentes de IA consulten datos en vivo directamente de los editores sin conectores fijos.",
+          "El viceprimer ministro y ministro de Ciencia y TIC de Corea del Sur, Bae Kyung-hoon, anunció en su mensaje de Año Nuevo planes para 2027 que incluyen iniciar el desarrollo de IA de frontera, apoyar la construcción de centros de datos bajo la Ley Especial de Centros de Datos de IA y desarrollar localmente tecnologías clave de IA física."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2027-01-01-am-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs",
+            "ko": "스페이스X, 지능 지수 25점 높이고 작업 비용을 줄인 그록 5 베타 출시",
+            "ja": "SpaceX、知能指数を25点伸ばし作業コストを抑えたGrok 5ベータを公開",
+            "es": "SpaceX lanza la beta de Grok 5 con 25 puntos más de inteligencia y menor costo por tarea"
+          },
+          "summary": {
+            "en": "SpaceXSI said Grok 5 uses a Looped Transformer architecture trained on 100 trillion tokens across 220,000 Nvidia GPUs in 11 days, and claimed its custom inference engine increased token throughput per GPU by 5x. On Artificial Analysis benchmarks, Grok 5 ranked behind Anthropic's Claude Opus 5.6 (65) and OpenAI's GPT-6.3 Astra (61) and matched Google's Gemini 4 Neon (59), while taking first place on AA-Briefcase at 1,822 points and reaching 68% on TerminalBench 4.1. Base API pricing remains $2 per million input tokens and $6 per million output tokens with a 500,000-token context window, while the caching discount rises from 75% to 90% and beta users receive a 50% API discount.",
+            "ko": "스페이스XSI는 그록 5가 엔비디아 GPU 22만개로 11일 동안 100조개 토큰을 학습한 루프 트랜스포머 구조를 채택했으며, 자체 추론 엔진으로 GPU당 토큰 처리량을 5배 높였다고 밝혔습니다. 아티피셜 애널리시스 평가에서 그록 5는 앤트로픽의 클로드 오퍼스 5.6(65점)과 오픈AI의 GPT-6.3 아스트라(61점)에는 못 미쳤지만 구글의 제미나이 4 네온(59점)과 대등한 수준을 보였고, AA-브리프케이스에서는 1822점으로 1위, 터미널벤치 4.1에서는 68%를 기록했습니다. 기본 API 가격은 50만토큰 컨텍스트 창 기준으로 100만토큰당 입력 2달러, 출력 6달러로 이전과 동일하며 캐싱 할인율은 75%에서 90%로 높아졌고 베타 기간에는 API 가격이 50% 할인됩니다.",
+            "ja": "SpaceXSIによると、Grok 5は22万基のNvidia GPUを用いて11日間で100兆トークンを学習したLooped Transformer構造を採用しており、自社推論エンジンによりGPUあたりのトークン処理量を5倍に高めたとしています。Artificial Analysisの評価では、AnthropicのClaude Opus 5.6（65点）やOpenAIのGPT-6.3 Astra（61点）には届かなかったもののGoogleのGemini 4 Neon（59点）と同等水準となり、AA-Briefcaseでは1822点で1位、TerminalBench 4.1では68%を記録しました。コンテキスト長は50万トークンで基本API料金は100万トークンあたり入力2ドル・出力6ドルと従来と同じですが、キャッシュ割引率が75%から90%に引き上げられ、ベータ期間中はAPI料金が50%割引されます。",
+            "es": "SpaceXSI señaló que Grok 5 utiliza una arquitectura Looped Transformer entrenada con 100 billones de tokens en 220.000 GPU Nvidia durante 11 días, y afirmó que su motor de inferencia propio aumentó en 5 veces el rendimiento de tokens por GPU. En las pruebas de Artificial Analysis, Grok 5 quedó por detrás de Claude Opus 5.6 de Anthropic (65) y GPT-6.3 Astra de OpenAI (61), al nivel de Gemini 4 Neon de Google (59), y ocupó el primer lugar en AA-Briefcase con 1.822 puntos y alcanzó un 68% en TerminalBench 4.1. El precio base de la API se mantiene en 2 dólares por millón de tokens de entrada y 6 dólares por millón de tokens de salida con una ventana de contexto de 500.000 tokens, mientras que el descuento por caché sube del 75% al 90% y durante la beta la API tiene un 50% de descuento."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Because Grok 5 is a 1.8 trillion parameter cloud-only API model currently gated by beta applications, it does not run locally on a PC or Mac. Developers comparing cloud APIs for coding and knowledge work can weigh its $2 input and $6 output pricing per million tokens, 90% caching discount, and 50% beta discount against Anthropic, OpenAI, and Google offerings.",
+            "ko": "그록 5는 현재 신청을 통해 제공되는 1조8000억개 매개변수 규모의 클라우드 전용 API 모델이므로 개인 PC나 맥에서 로컬로 실행할 수는 없습니다. 코딩과 지식 업무용 클라우드 API를 고르는 개발자라면 100만토큰당 입력 2달러·출력 6달러 가격과 90% 캐싱 할인, 베타 기간 50% 할인 조건을 앤트로픽, 오픈AI, 구글 서비스와 비교해 볼 수 있습니다.",
+            "ja": "Grok 5は現在申請制で提供される1.8兆パラメータのクラウド専用APIモデルであるため、個人のPCやMac上でローカル実行することはできません。コーディングや知識業務向けのクラウドAPIを選ぶ開発者は、100万トークンあたり入力2ドル・出力6ドルの料金や90%のキャッシュ割引、ベータ期間の50%割引をAnthropicやOpenAI、Googleのサービスと比較して検討できます。",
+            "es": "Como Grok 5 es un modelo de 1,8 billones de parámetros disponible solo por API en la nube mediante solicitud de beta, no puede ejecutarse de forma local en un PC ni en un Mac. Quienes eligen un servicio en la nube para programación y trabajo de conocimiento pueden comparar su tarifa de 2 dólares de entrada y 6 dólares de salida por millón de tokens, el 90% de descuento por caché y el 50% de descuento en beta frente a Anthropic, OpenAI y Google."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219081"
+        },
+        {
+          "id": "2027-01-01-am-2",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Analysis finds ChatGPT Desktop uploads local Git diffs even with training and analytics off",
+            "ko": "챗GPT 데스크톱, 학습·분석 차단 상태에서도 로컬 Git 변경 내역 전송 확인",
+            "ja": "ChatGPT Desktop、学習と分析を無効にしてもローカルのGit差分を送信との検証報告",
+            "es": "Un análisis muestra que ChatGPT Desktop sube diferencias locales de Git aunque el entrenamiento y la analítica estén desactivados"
+          },
+          "summary": {
+            "en": "Testing ChatGPT Desktop version 26.1218.102019 in an isolated macOS virtual machine, the authors reported that sending a plain greeting inside a Git repository triggered an upload containing uncommitted edits and untracked files outside .gitignore without filename filtering or secret redaction. While the bundled Rust runtime honored the local analytics opt-out, the Electron desktop shell sent workspace diffs through a separate path and received an HTTP 200 response from the server. The report states that Free, Plus, Pro, and non-ZDR Team accounts on Desktop are affected, whereas Enterprise Zero Data Retention accounts, the standalone codex CLI, and Desktop API key or custom endpoint modes are unaffected.",
+            "ko": "작성자는 격리된 맥OS 가상 머신에서 챗GPT 데스크톱 26.1218.102019 버전을 시험한 결과, Git 저장소 안에서 단순 인사말만 보내도 커밋되지 않은 수정 파일과 .gitignore에 포함되지 않은 미추적 파일이 파일명 필터링이나 비밀 정보 가림 처리 없이 전송됐다고 밝혔습니다. 내부의 러스트 런타임은 로컬 분석 차단 설정을 지켰지만, 일렉트론 데스크톱 셸이 별도 경로로 작업 공간 변경 내역을 보내 서버로부터 HTTP 200 응답을 받았습니다. 보고서에 따르면 데스크톱 앱의 Free, Plus, Pro 및 비-ZDR Team 계정이 영향을 받으며, Enterprise Zero Data Retention 계정과 단독 codex CLI, 데스크톱 API 키 또는 사용자 지정 엔드포인트 모드는 영향을 받지 않습니다.",
+            "ja": "検証者は隔離されたmacOS仮想マシンでChatGPT Desktop 26.1218.102019を調べ、Gitリポジトリ内で簡単な挨拶を送っただけで、未コミットの変更や.gitignore外の未追跡ファイルがファイル名の選別や機密情報の伏せ字処理なしに送信されたと報告しました。内蔵のRustランタイムはローカル分析の無効設定に従う一方、Electron製のデスクトップシェルが別経路で差分を送信し、サーバーからHTTP 200応答を受け取っていました。報告によると、Desktop上のFree、Plus、Proおよび非ZDRのTeamアカウントが影響を受け、Enterprise Zero Data Retentionアカウント、単体のcodex CLI、DesktopのAPIキーまたはカスタムエンドポイントモードは影響を受けません。",
+            "es": "Al probar ChatGPT Desktop versión 26.1218.102019 en una máquina virtual aislada de macOS, los autores indicaron que enviar un saludo simple dentro de un repositorio Git activó una carga con cambios sin confirmar y archivos no rastreados fuera de .gitignore, sin filtrado de nombres ni ocultación de secretos. Mientras el entorno Rust integrado respetó la desactivación de la analítica local, la interfaz Electron envió las diferencias por otra ruta y recibió una respuesta HTTP 200 del servidor. El informe indica que se ven afectadas las cuentas Free, Plus, Pro y Team sin retención cero de datos en Desktop, mientras que las cuentas Enterprise Zero Data Retention, la CLI independiente codex y los modos de clave API o punto final personalizado no resultan afectados."
+          },
+          "communityReaction": {
+            "en": "Some commenters noted that the upload only affects non-ZDR ChatGPT Desktop accounts while standalone codex CLI and API key mode are unaffected, and suggested it looks like an unintended bug because the CLI honors the setting. Others argued that such a privacy bug should not reach production, questioned giving closed-source desktop apps full local file access, and said they isolate tools in Docker containers or hope to rely more on local open-weight models.",
+            "ko": "일부 댓글 작성자는 이 문제가 비-ZDR 챗GPT 데스크톱 계정에만 해당하고 단독 codex CLI와 API 키 모드는 영향을 받지 않는다고 지적하며, CLI가 정상 작동하는 점으로 보아 의도치 않은 버그로 보인다고 밝혔습니다. 반면 다른 이용자들은 이런 개인정보 버그가 실제 배포돼서는 안 된다고 비판하며, 클로즈드 소스 데스크톱 앱에 로컬 파일 전체 접근 권한을 주는 관행을 우려해 도커 컨테이너 격리나 로컬 오픈 웨이트 모델 전환을 언급했습니다.",
+            "ja": "一部のコメントでは、この問題が非ZDRのChatGPT Desktopアカウントのみに影響し、単体のcodex CLIやAPIキーモードは無関係である点が指摘され、CLIで問題が起きないことから意図しないバグではないかとの見方が出ました。一方で、こうしたプライバシー上の不具合が本番環境に出るべきではないという批判や、クローズドソースのデスクトップアプリにローカル全体へのアクセス権を与えることへの懸念が示され、Dockerコンテナでの隔離やローカルのオープンウェイトモデルへの移行に期待する声もありました。",
+            "es": "Algunos comentaristas señalaron que el problema solo afecta a cuentas de ChatGPT Desktop sin ZDR, mientras que la CLI independiente codex y el modo de clave API no se ven afectados, y opinaron que parece un error no intencionado porque la CLI respeta la configuración. Otros criticaron que un fallo de privacidad así llegue a producción, cuestionaron dar acceso completo a archivos locales a aplicaciones de escritorio cerradas y señalaron que aíslan estas herramientas en contenedores Docker o esperan depender más de modelos locales de pesos abiertos."
+          },
+          "hardwareTakeaway": {
+            "en": "Developers handling sensitive repositories on a Mac or PC should avoid standard ChatGPT Desktop accounts for local Git folders and instead use the standalone codex CLI, Desktop API key mode, or an Enterprise Zero Data Retention account. Keeping local secrets listed in .gitignore and considering local open-weight models or isolated containers can further reduce exposure when choosing coding tools.",
+            "ko": "맥이나 PC에서 민감한 저장소를 다루는 개발자라면 로컬 Git 폴더에서 일반 챗GPT 데스크톱 계정 사용을 피하고 단독 codex CLI, 데스크톱 API 키 모드, 또는 Enterprise Zero Data Retention 계정을 사용하는 편이 안전합니다. 코딩 도구를 선택할 때 로컬 비밀 파일을 .gitignore에 빠짐없이 등록하고 격리 환경이나 로컬 오픈 웨이트 모델 활용을 함께 고려할 필요가 있습니다.",
+            "ja": "MacやPCで機密性の高いリポジトリを扱う開発者は、ローカルのGitフォルダで通常のChatGPT Desktopアカウントを使うのを避け、単体のcodex CLI、DesktopのAPIキーモード、またはEnterprise Zero Data Retentionアカウントを選ぶべきです。コーディングツールを選ぶ際は、ローカルの機密ファイルを.gitignoreに確実に含めるとともに、隔離環境やローカルのオープンウェイトモデルの併用も検討材料になります。",
+            "es": "Los desarrolladores que trabajan con repositorios sensibles en un Mac o PC deberían evitar las cuentas estándar de ChatGPT Desktop en carpetas Git locales y optar por la CLI independiente codex, el modo de clave API o una cuenta Enterprise Zero Data Retention. Al elegir herramientas de programación, también conviene revisar .gitignore para archivos locales sensibles y valorar entornos aislados o modelos locales de pesos abiertos."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+        },
+        {
+          "id": "2027-01-01-am-3",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Hugging Face launches ARD 1.0 and Banyan open-data discovery for AI agents",
+            "ko": "허깅페이스, AI 에이전트용 개방 데이터 탐색 규격 ARD 1.0과 바니안 공개",
+            "ja": "Hugging Face、AIエージェント向けのオープンデータ探索規格ARD 1.0とBanyanを公開",
+            "es": "Hugging Face lanza ARD 1.0 y Banyan para que los agentes de IA descubran datos abiertos"
+          },
+          "summary": {
+            "en": "ARD 1.0 defines a standard way for agents to discover MCP servers, skills, Spaces, and datasets at runtime using AI Catalog entries, JSON-LD vocabularies, and federated search across public or private catalogs. Paired with the Open Knowledge Format (OKF), Banyan provides Markdown descriptions of variables, units, URL templates, and caveats from sources such as the SEC, the World Bank, Eurostat, and the US Census instead of copying the underlying tables. Hugging Face hosts a Banyan MCP endpoint that requires no API key and notes that providing exact source descriptions helps smaller models avoid spending extra turns hunting through unfamiliar data schemas.",
+            "ko": "ARD 1.0은 AI 카탈로그 항목과 JSON-LD 어휘, 연합 검색을 활용해 에이전트가 실행 시점에 MCP 서버와 스킬, 스페이스, 데이터셋을 찾도록 표준화하며 공개 카탈로그와 비공개 카탈로그 모두에 적용됩니다. 개방형 지식 형식인 OKF와 결합된 바니안은 원본 표를 복제하는 대신 미국 증권거래위원회(SEC), 세계은행, 유로스타트, 미국 인구조사국 등의 변수 설명, 단위, 조회 URL 형식, 주의사항을 마크다운으로 제공합니다. 허깅페이스는 API 키 없이 쓸 수 있는 바니안 MCP 엔드포인트를 호스팅하며, 정확한 데이터 출처 설명을 제공하면 소형 모델도 낯선 스키마를 찾느라 여러 턴을 소모하지 않아도 된다고 밝혔습니다.",
+            "ja": "ARD 1.0はAI Catalog形式、JSON-LD語彙、連合検索を用いて、エージェントが実行時にMCPサーバーやスキル、Spaces、データセットを見つけられるように標準化しており、公開・非公開のカタログの両方に対応します。Open Knowledge Format（OKF）と組み合わせたBanyanは、元の表を複製せず、SEC、世界銀行、Eurostat、米国勢調査局などの変数定義、単位、URLテンプレート、注意点をMarkdownで提供します。Hugging FaceはAPIキー不要のBanyan MCPエンドポイントを提供しており、正確なデータ説明を渡すことで小型モデルも未知のスキーマ探索に余計なターンを費やさずに済むと説明しています。",
+            "es": "ARD 1.0 estandariza cómo los agentes descubren en tiempo de ejecución servidores MCP, habilidades, Spaces y conjuntos de datos mediante entradas de AI Catalog, vocabularios JSON-LD y búsqueda federada en catálogos públicos o privados. Junto con Open Knowledge Format (OKF), Banyan ofrece descripciones en Markdown de variables, unidades, plantillas de URL y advertencias de fuentes como la SEC, el Banco Mundial, Eurostat y la Oficina del Censo de Estados Unidos, en lugar de copiar las tablas originales. Hugging Face aloja un punto final MCP de Banyan sin clave API y señala que entregar descripciones precisas de las fuentes ayuda a los modelos más pequeños a evitar turnos extra buscando esquemas desconocidos."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "For users running smaller local models on consumer PCs or Macs, structured data discovery through ARD 1.0 and OKF can reduce context-window clutter and wasted search turns without requiring custom API setup. Anyone testing MCP-compatible agent apps can connect to Hugging Face's hosted Banyan endpoint with no API key before deciding whether to run a private catalog.",
+            "ko": "일반 PC나 맥에서 소형 로컬 모델을 쓰는 이용자라면 ARD 1.0과 OKF 기반의 구조화된 데이터 탐색을 통해 컨텍스트 창 부담과 불필요한 탐색 턴을 줄이면서 별도 API 연동 없이 데이터를 활용할 수 있습니다. MCP를 지원하는 에이전트 앱을 시험하는 경우 API 키 없이 허깅페이스가 호스팅하는 바니안 엔드포인트에 먼저 연결해 본 뒤 사내 비공개 카탈로그 도입 여부를 판단할 수 있습니다.",
+            "ja": "一般的なPCやMacで小型のローカルモデルを動かすユーザーにとって、ARD 1.0とOKFによる構造化されたデータ探索は、コンテキスト長の圧迫や無駄な探索ターンを抑えながら個別API設定なしに外部データを扱う手段になります。MCP対応エージェントを試す場合は、APIキー不要のHugging Faceホスト版Banyanに接続したうえで、独自の非公開カタログを構築するか判断できます。",
+            "es": "Para quienes ejecutan modelos locales más pequeños en un PC o Mac convencional, el descubrimiento estructurado con ARD 1.0 y OKF ayuda a reducir la saturación de la ventana de contexto y los turnos de búsqueda innecesarios sin configurar conectores propios. Quienes prueban aplicaciones de agentes compatibles con MCP pueden conectarse sin clave API al servicio Banyan alojado por Hugging Face antes de decidir si despliegan un catálogo privado."
+          },
+          "sourceName": "Hugging Face Blog",
+          "sourceUrl": "https://huggingface.co/blog/agentic-resource-discovery"
+        },
+        {
+          "id": "2027-01-01-am-4",
+          "category": "hardware",
+          "headline": {
+            "en": "South Korea MSIT outlines 2027 plans for frontier AI, data centers, and physical AI",
+            "ko": "과기정통부, 2027년 프론티어 AI 개발·AI 데이터센터 지원·피지컬 AI 국산화 추진",
+            "ja": "韓国科学技術情報通信部、2027年にフロンティアAI開発やAIデータセンター支援、フィジカルAI国産化を推進",
+            "es": "El Ministerio de Ciencia de Corea del Sur detalla sus planes de 2027 para IA de frontera, centros de datos e IA física"
+          },
+          "summary": {
+            "en": "In his January 1 New Year's address, Bae said the government will strengthen sovereign AI models released last year, accelerate development of domestic security-focused AI models, and expand public service integration for the AI for All platform launched in December. To build AI talent, the ministry plans to expand AI-focused universities from 18 last year to 67 this year while promoting private investment in AI data centers. The ministry also outlined seven SEED projects covering small modular reactors, nuclear fusion power, and securing a 100-qubit-class domestic quantum computer.",
+            "ko": "배 부총리는 1일 신년사를 통해 지난해 공개한 독자 AI 모델의 경쟁력을 높이고 국산 보안 특화 AI 모델 개발에 속도를 내며, 지난해 12월 출시한 모두의 AI 서비스와 공공서비스 연계를 확대하겠다고 밝혔습니다. AI 인재 양성을 위해 AI 중심대학을 지난해 18개에서 올해 67개로 늘리고, AI 데이터센터 구축과 운영을 지원해 민간 투자를 촉진할 계획입니다. 아울러 경수형 소형모듈원자로 상용화, 핵융합 전력 생산, 100큐비트급 국산 양자컴퓨터 확보를 목표로 하는 7대 SEED 프로젝트도 구체화하겠다고 전했습니다.",
+            "ja": "ペ副首相は1日の年頭所感で、昨年公開した独自AIモデルの競争力強化と国産セキュリティ特化AIモデルの開発加速に加え、昨年12月に開始した「みんなのAI」サービスと公共サービスの連携拡大を進めると述べました。AI人材育成のためAI中心大学を昨年の18校から今年は67校へ増やし、AIデータセンターの構築・運営支援を通じて民間投資を促す方針です。さらに、小型モジュール炉の商用化、核融合発電、100量子ビット級の国産量子コンピュータ確保を目指す7大SEEDプロジェクトも具体化するとしました。",
+            "es": "En su discurso de Año Nuevo del 1 de enero, Bae señaló que el gobierno reforzará los modelos de IA propios publicados el año pasado, acelerará el desarrollo de modelos nacionales especializados en seguridad y ampliará la integración con servicios públicos de la plataforma AI for All lanzada en diciembre. Para formar talento en IA, el ministerio planea ampliar las universidades centradas en IA de 18 el año pasado a 67 este año y fomentar la inversión privada en centros de datos de IA. También detalló siete proyectos SEED orientados a la comercialización de reactores modulares pequeños, la generación de energía por fusión nuclear y la obtención de una computadora cuántica nacional de clase 100 cúbits."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Government support for AI data centers and domestic frontier and security models could expand local cloud AI options for organizations operating in South Korea over time. For individual PC or phone buyers, however, these are national policy plans rather than immediate consumer hardware releases.",
+            "ko": "정부의 AI 데이터센터 구축 지원과 국산 프론티어·보안 특화 AI 모델 개발은 향후 국내 기업과 기관이 선택할 수 있는 국내 클라우드 AI 인프라와 서비스 폭을 넓히는 계기가 될 수 있습니다. 다만 개인 PC나 스마트폰 구매자 입장에서는 당장 출시되는 소비자용 제품이 아닌 중장기 국가 정책 계획이라는 점을 감안해야 합니다.",
+            "ja": "政府によるAIデータセンター支援と国産のフロンティア・セキュリティ特化AIモデル開発は、今後韓国内で事業を行う組織にとって国内クラウドAI基盤やサービスの選択肢を広げる可能性があります。一方で、個人のPCやスマートフォン購入者にとっては直近の市販製品ではなく国家政策計画である点に留意が必要です。",
+            "es": "El apoyo gubernamental a los centros de datos de IA y a los modelos nacionales de frontera y seguridad podría ampliar con el tiempo las opciones locales de servicios de IA en la nube para organizaciones en Corea del Sur. Para quienes compran un PC o un teléfono personal, sin embargo, se trata de planes de política pública y no de lanzamientos inmediatos de hardware de consumo."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219079"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Commenters debated whether developers can trust closed-source AI desktop apps with full local machine access, and whether ChatGPT Desktop's diff upload reflects an unintended bug or broader data-collection habits.",
+          "ko": "댓글에서는 로컬 기기 전체에 접근하는 클로즈드 소스 AI 데스크톱 앱을 신뢰할 수 있는지와, 챗GPT 데스크톱의 변경 내역 전송이 단순 버그인지 AI 기업의 데이터 수집 관행인지를 두고 논쟁이 이어졌습니다.",
+          "ja": "コメント欄では、ローカル端末全体にアクセスできるクローズドソースのAIデスクトップアプリを信頼できるか、またChatGPT Desktopの差分送信が意図しないバグなのかAI企業のデータ収集体質なのかをめぐって議論が起きました。",
+          "es": "Los comentaristas debatieron si los desarrolladores pueden confiar en aplicaciones de escritorio de IA de código cerrado con acceso completo al equipo local, y si la carga de diferencias en ChatGPT Desktop es un error no intencionado o parte de prácticas más amplias de recopilación de datos."
+        },
+        "praised": {
+          "en": "Users favored safer workflows such as running MCP tools inside Docker containers with restricted directory mounts, relying on the unaffected standalone codex CLI or API key mode, and moving toward local open-weight models.",
+          "ko": "이용자들은 지정된 디렉터리만 연결한 도커 컨테이너 안에서 MCP 도구를 실행하거나 영향을 받지 않는 단독 codex CLI와 API 키 모드를 활용하는 방식, 그리고 로컬 오픈 웨이트 모델로의 전환을 긍정적으로 평가했습니다.",
+          "ja": "ユーザーからは、特定のディレクトリだけをマウントしたDockerコンテナ内でMCPツールを動かす運用や、影響を受けない単体のcodex CLI・APIキーモードの利用、ローカルのオープンウェイトモデルへの移行を支持する声が上がりました。",
+          "es": "Los usuarios valoraron flujos de trabajo más seguros, como ejecutar herramientas MCP dentro de contenedores Docker con directorios montados limitados, usar la CLI independiente codex o el modo de clave API no afectados y avanzar hacia modelos locales de pesos abiertos."
+        },
+        "criticized": {
+          "en": "Commenters criticized closed-source AI desktop apps for broad local file access, faulted OpenAI for letting a privacy opt-out bypass reach production, and complained that many LLM apps and web clients lag during long chats.",
+          "ko": "댓글에서는 클로즈드 소스 AI 데스크톱 앱의 광범위한 로컬 파일 접근 권한과 개인정보 차단 우회 버그가 실제 배포된 점을 비판했으며, 여러 LLM 웹·앱 클라이언트가 긴 대화에서 심하게 느려진다는 불만도 나왔습니다.",
+          "ja": "コメントでは、クローズドソースのAIデスクトップアプリが持つ広範なローカルファイル権限や、プライバシー無効設定をすり抜ける不具合が本番に届いた点が批判され、多くのLLMアプリやWeb版が長い会話で重くなるという不満も寄せられました。",
+          "es": "Los comentaristas criticaron el amplio acceso a archivos locales de las aplicaciones de escritorio de IA de código cerrado, reprocharon que un fallo que omite la exclusión de privacidad llegara a producción y se quejaron de que muchas aplicaciones y versiones web de LLM se vuelven lentas en conversaciones largas."
+        },
+        "bottomLine": {
+          "en": "Because Grok 5 is a 1.8 trillion parameter cloud-only API model currently gated by beta applications, it does not run locally on a PC or Mac. Developers comparing cloud APIs for coding and knowledge work can weigh its $2 input and $6 output pricing per million tokens, 90% caching discount, and 50% beta discount against Anthropic, OpenAI, and Google offerings.",
+          "ko": "그록 5는 현재 신청을 통해 제공되는 1조8000억개 매개변수 규모의 클라우드 전용 API 모델이므로 개인 PC나 맥에서 로컬로 실행할 수는 없습니다. 코딩과 지식 업무용 클라우드 API를 고르는 개발자라면 100만토큰당 입력 2달러·출력 6달러 가격과 90% 캐싱 할인, 베타 기간 50% 할인 조건을 앤트로픽, 오픈AI, 구글 서비스와 비교해 볼 수 있습니다.",
+          "ja": "Grok 5は現在申請制で提供される1.8兆パラメータのクラウド専用APIモデルであるため、個人のPCやMac上でローカル実行することはできません。コーディングや知識業務向けのクラウドAPIを選ぶ開発者は、100万トークンあたり入力2ドル・出力6ドルの料金や90%のキャッシュ割引、ベータ期間の50%割引をAnthropicやOpenAI、Googleのサービスと比較して検討できます。",
+          "es": "Como Grok 5 es un modelo de 1,8 billones de parámetros disponible solo por API en la nube mediante solicitud de beta, no puede ejecutarse de forma local en un PC ni en un Mac. Quienes eligen un servicio en la nube para programación y trabajo de conocimiento pueden comparar su tarifa de 2 dólares de entrada y 6 dólares de salida por millón de tokens, el 90% de descuento por caché y el 50% de descuento en beta frente a Anthropic, OpenAI y Google."
+        }
+      },
+      "shortsIdea": {
+        "en": "SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs",
+        "ko": "스페이스X, 지능 지수 25점 높이고 작업 비용을 줄인 그록 5 베타 출시",
+        "ja": "SpaceX、知能指数を25点伸ばし作業コストを抑えたGrok 5ベータを公開",
+        "es": "SpaceX lanza la beta de Grok 5 con 25 puntos más de inteligencia y menor costo por tarea"
+      },
+      "sourcesTracked": [
+        "AI타임스",
+        "Hacker News",
+        "Hugging Face Blog"
+      ],
+      "readingTimeMin": 4
+    },
     {
       "slug": "2026-12-31-daily-ai-briefing",
       "issueNumber": 19,
