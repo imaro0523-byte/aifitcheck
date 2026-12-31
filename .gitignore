@@ -44,3 +44,10 @@ youtube_token*.json
 
 # Python bytecode
 __pycache__/
+
+# Build output & session handoff notes
+node_modules/
+dist/
+build/
+정리.md
+auto_handoff_*.md
