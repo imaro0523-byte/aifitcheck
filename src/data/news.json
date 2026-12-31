@@ -27,22 +27,30 @@
         "en": [
           "South Korea's Ministry of SMEs and Startups revamped its 2027 smart service program to fund data processing, cloud storage, and AI training GPU usage for 100 service-sector SMEs, while excluding general hardware purchases.",
           "According to a Financial Times report cited by AI Times, Chinese firms linked to alleged Nvidia chip smuggling continue operating legitimate AI and data center businesses with major financial and political backing.",
-          "Healthcare software firm Commure reports its AI agents now write and send 70% of insurance appeals, even as some insurers contractually forbid automated bots from calling."
+          "Healthcare software firm Commure reports its AI agents now write and send 70% of insurance appeals, even as some insurers contractually forbid automated bots from calling.",
+          "Alibaba shipped Qwen-Image-3.5 and Qwen Audio 4 as hosted models without open weights by default, posting high independent rankings in image editing and speech synthesis.",
+          "A CNNIC report shows generative AI usage in China passed half the population at 711 million users while major Chinese AI developers accelerate training and inference on domestic chips."
         ],
         "ko": [
           "중소벤처기업부는 2027년 중소기업 스마트서비스 지원사업을 개편해 서비스 분야 중소기업 100개사의 데이터 가공과 클라우드 저장·관리, AI 학습 및 GPU 활용을 지원하며 범용 장비 구입비는 제외했습니다.",
           "AI타임스가 인용한 파이낸셜타임스(FT) 보도에 따르면, 수출 규제 대상 엔비디아 칩 유통 의혹을 받는 중국 기업이 합법적인 AI·데이터센터 사업을 운영하며 대규모 자금과 정치적 지원을 받고 있는 것으로 전해졌습니다.",
-          "의료 소프트웨어 기업 코뮤어는 자사 AI 에이전트가 보험 이의 신청의 70%를 작성해 발송하고 있지만, 일부 보험사는 계약상 자동화 봇의 전화를 명시적으로 금지하고 있다고 밝혔습니다."
+          "의료 소프트웨어 기업 코뮤어는 자사 AI 에이전트가 보험 이의 신청의 70%를 작성해 발송하고 있지만, 일부 보험사는 계약상 자동화 봇의 전화를 명시적으로 금지하고 있다고 밝혔습니다.",
+          "알리바바가 오픈 가중치를 기본 공개하지 않는 호스팅 모델로 Qwen-Image-3.5와 Qwen Audio 4를 출시해 이미지 편집과 음성 합성 평가에서 상위권에 올랐습니다.",
+          "중국 인터넷정보센터(CNNIC) 보고서에 따르면 중국의 생성 AI 이용자가 전체 인구의 절반을 넘는 7억 1100만 명에 달했고, 주요 중국 AI 개발사들은 자국산 반도체 기반 학습과 추론을 가속하고 있습니다."
         ],
         "ja": [
           "韓国の中小ベンチャー企業部は2027年の中小企業スマートサービス支援事業を再編し、サービス分野の100社を対象にデータ加工やクラウド保管、AI学習・GPU利用を支援する一方、汎用機器の購入費は対象外としました。",
           "AIタイムズが引用したFinancial Times（FT）の報道によると、輸出規制対象のNvidiaチップ流通疑惑に関わる中国企業が、合法的なAIやデータセンター事業を営みながら多額の資金や政治的支援を得ているといいます。",
-          "医療ソフトウェア企業Commureは、同社のAIエージェントが保険への異議申し立ての70%を作成・送信している一方、一部の保険会社は契約で自動ボットからの通話を明確に禁止していると明らかにしました。"
+          "医療ソフトウェア企業Commureは、同社のAIエージェントが保険への異議申し立ての70%を作成・送信している一方、一部の保険会社は契約で自動ボットからの通話を明確に禁止していると明らかにしました。",
+          "Alibabaはオープンウェイトを標準公開しないホスト型モデルとしてQwen-Image-3.5とQwen Audio 4をリリースし、画像編集と音声合成の外部評価で上位に入りました。",
+          "中国インターネット情報センター（CNNIC）の報告書によると、中国の生成AI利用者は人口の過半数となる7億1100万人に達し、主要AI開発企業は国産半導体での学習と推論を加速させています。"
         ],
         "es": [
           "El Ministerio de Pymes y Startups de Corea del Sur renovó su programa de servicios inteligentes 2027 para financiar procesamiento de datos, nube y uso de GPU de entrenamiento para 100 pymes, excluyendo la compra de hardware general.",
           "Según un informe del Financial Times citado por AI Times, empresas chinas vinculadas al presunto contrabando de chips de Nvidia siguen operando negocios legales de IA y centros de datos con fuerte respaldo financiero y político.",
-          "La firma de software médico Commure informa que sus agentes de IA redactan y envían el 70% de las apelaciones de seguros, aunque algunas aseguradoras prohíben por contrato las llamadas de bots."
+          "La firma de software médico Commure informa que sus agentes de IA redactan y envían el 70% de las apelaciones de seguros, aunque algunas aseguradoras prohíben por contrato las llamadas de bots.",
+          "Alibaba lanzó Qwen-Image-3.5 y Qwen Audio 4 como modelos alojados sin pesos abiertos por defecto, logrando puestos altos en evaluaciones independientes de edición de imagen y síntesis de voz.",
+          "Un informe del CNNIC indica que el uso de IA generativa en China superó la mitad de la población con 711 millones de usuarios, mientras los principales desarrolladores chinos aceleran el entrenamiento y la inferencia con chips locales."
         ]
       },
       "stories": [
@@ -135,6 +143,67 @@
           },
           "sourceName": "Latent Space",
           "sourceUrl": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/"
+        },
+        {
+          "id": "2026-12-31-pm-1",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Alibaba releases cloud-only Qwen-Image-3.5 and top-ranked Qwen Audio 4 TTS",
+            "ko": "알리바바, 클라우드 전용 Qwen-Image-3.5와 TTS 1위 Qwen Audio 4 출시",
+            "ja": "Alibaba、クラウド専用のQwen-Image-3.5とTTS首位のQwen Audio 4を公開",
+            "es": "Alibaba lanza Qwen-Image-3.5 solo en la nube y Qwen Audio 4 en el primer puesto de TTS"
+          },
+          "summary": {
+            "en": "Qwen-Image-3.5 handles text-to-image, image-to-image, and multi-turn editing on QwenCloud and fal, with Alibaba claiming stability across 100+ edit rounds, fusion of up to 10 reference images, 4-channel RGBA transparency, and outputs up to 4.2 megapixels. Pricing is $0.008 per 1K or 2K input image and $0.012 per 1K or $0.024 per 2K output image, down from $40 per 1,000 1K outputs on Qwen-Image-3.0-Pro. On Arena, Qwen-Image-3.5 debuted tied for #3 in Image Edit with 1,481 points, while Artificial Analysis placed it #5 in Image Editing, #8 in Text to Image, and ranked Qwen Audio 4 #1 in text-to-speech above Mistral Voxtral, Fish Audio, and ElevenLabs v4.",
+            "ko": "Qwen-Image-3.5는 QwenCloud와 fal에서 텍스트-이미지 생성, 이미지-이미지 변환, 다중 턴 편집을 지원하며, 알리바바는 100회 이상 편집 안정성, 최대 10장 참조 이미지 결합, 4채널 RGBA 투명도, 최대 4.2메가픽셀 출력을 지원한다고 밝혔습니다. 요금은 1K·2K 입력 이미지당 0.008달러, 출력 이미지당 1K 0.012달러·2K 0.024달러로, Qwen-Image-3.0-Pro의 1K 출력 1,000장당 40달러에서 낮아졌습니다. Qwen-Image-3.5는 Arena 이미지 편집 부문에서 1,481점으로 공동 3위에 올랐고, Artificial Analysis에서는 이미지 편집 5위와 텍스트-이미지 8위를 기록했으며, Qwen Audio 4는 미스트랄 Voxtral, Fish Audio, ElevenLabs v4를 제치고 텍스트 음성 변환 1위를 차지했습니다.",
+            "ja": "Qwen-Image-3.5はQwenCloudとfalで提供されるテキストからの画像生成、画像変換、マルチターン編集モデルで、Alibabaは100回以上の編集での安定性、最大10枚の参照画像の統合、4チャンネルRGBA透過、最大4.2メガピクセル出力をうたっています。料金は1K・2K入力画像あたり0.008ドル、出力は1Kが0.012ドル、2Kが0.024ドルで、Qwen-Image-3.0-Proの1K出力1,000枚あたり40ドルから引き下げられました。Arenaでは画像編集で1,481点の同率3位となり、Artificial Analysisでは画像編集5位、テキストからの画像生成8位に入ったほか、Qwen Audio 4はMistral Voxtral、Fish Audio、ElevenLabs v4を上回りTTSで1位にランクされました。",
+            "es": "Qwen-Image-3.5 ofrece generación de texto a imagen, imagen a imagen y edición en varios turnos en QwenCloud y fal, y Alibaba afirma que mantiene estabilidad tras más de 100 rondas de edición, combina hasta 10 imágenes de referencia, admite transparencia RGBA de 4 canales y genera hasta 4,2 megapíxeles. El precio es de 0,008 dólares por imagen de entrada en 1K o 2K y de 0,012 dólares en 1K o 0,024 dólares en 2K por salida, frente a los 40 dólares por 1.000 salidas 1K de Qwen-Image-3.0-Pro. En Arena debutó empatado en el puesto 3 en edición de imagen con 1.481 puntos, mientras que Artificial Analysis lo ubicó en el puesto 5 en edición de imagen y 8 en texto a imagen, y situó a Qwen Audio 4 en el puesto 1 de texto a voz por delante de Mistral Voxtral, Fish Audio y ElevenLabs v4."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Because Alibaba is not releasing open weights for Qwen-Image-3.5 by default, users who want its editing capabilities must pay per image via QwenCloud or fal rather than running it on a local PC or Mac. Readers who prefer local image generation without API fees can look at Alibaba Z-Image-Turbo, a 6B parameter model that needs 6.5 GB of memory with 9 GB recommended.",
+            "ko": "알리바바가 Qwen-Image-3.5의 오픈 가중치를 기본 공개하지 않으므로 해당 편집 기능을 원한다면 로컬 PC나 맥 대신 QwenCloud나 fal에서 이미지당 요금을 내고 사용해야 합니다. API 비용 없이 로컬에서 이미지를 생성하려는 독자라면 6B 파라미터 규모에 최소 6.5 GB, 권장 9 GB 메모리가 필요한 알리바바 Z-Image-Turbo를 대안으로 고려할 수 있습니다.",
+            "ja": "AlibabaはQwen-Image-3.5のオープンウェイトを標準公開していないため、この編集機能を使うにはローカルのPCやMacではなくQwenCloudやfalで画像ごとの従量課金を選ぶ必要があります。API料金なしでローカル生成を望む場合は、6Bパラメータで必要メモリ6.5 GB、推奨9 GBのAlibaba Z-Image-Turboが選択肢になります。",
+            "es": "Como Alibaba no publica pesos abiertos de Qwen-Image-3.5 por defecto, quienes busquen sus funciones de edición deben pagar por imagen en QwenCloud o fal en lugar de ejecutarlo en una PC o Mac local. Quienes prefieran generar imágenes en local sin cuotas de API pueden optar por Alibaba Z-Image-Turbo, un modelo de 6B parámetros que requiere 6,5 GB de memoria y recomienda 9 GB."
+          },
+          "sourceName": "Latent Space",
+          "sourceUrl": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+          "relatedModelSlug": "z-image-turbo"
+        },
+        {
+          "id": "2026-12-31-pm-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "China's generative AI users reach 711 million as developers expand domestic chip use",
+            "ko": "중국 생성 AI 이용자 7억 1100만 명 돌파, 자국산 반도체 인프라 활용 가속",
+            "ja": "中国の生成AI利用者が7億1100万人に到達、開発各社は国産半導体インフラの活用を加速",
+            "es": "Los usuarios de IA generativa en China alcanzan los 711 millones mientras los desarrolladores amplían el uso de chips locales"
+          },
+          "summary": {
+            "en": "In its 58th statistical report on internet development, the China Internet Network Information Center said generative AI users reached 711 million as of September, up 109 million or 18.1% from 602 million in December last year. Population penetration rose 7.7 percentage points from 42.9% to 50.6%, users aged 40 and older accounted for 35.7%, and 191 million internet users used AI for shopping decisions. CNNIC also reported that AI adoption across major industries exceeded 80% and that leading Chinese AI developers are speeding up deployment of domestic semiconductors and infrastructure for model training and inference.",
+            "ko": "중국 인터넷정보센터(CNNIC)는 제58차 인터넷 발전 현황 통계 보고서에서 9월 기준 생성 AI 이용자가 7억 1100만 명으로 지난해 12월의 6억 200만 명보다 1억 900만 명(18.1%) 늘었다고 밝혔습니다. 전체 인구 대비 보급률은 42.9%에서 50.6%로 7.7%포인트 상승했고 40세 이상 비중은 35.7%였으며, 쇼핑 의사결정에 AI를 활용하는 인터넷 이용자는 1억 9100만 명으로 집계됐습니다. CNNIC는 주요 산업 분야의 AI 활용률이 80%를 넘어섰으며 중국 주요 AI 개발사들이 모델 학습과 추론에 자국산 반도체와 인프라를 도입하는 속도를 높이고 있다고 전했습니다.",
+            "ja": "中国インターネット情報センター（CNNIC）は第58回インターネット発展状況統計報告書で、9月時点の生成AI利用者が7億1100万人となり、昨年12月の6億200万人から1億900万人（18.1%）増加したと発表しました。人口普及率は42.9%から50.6%へ7.7ポイント上昇し、40歳以上の割合は35.7%となったほか、買い物に関する判断にAIを使うインターネット利用者は1億9100万人でした。CNNICはまた、主要産業分野でのAI活用率が80%を超え、中国の主要AI開発企業がモデルの学習と推論に国産半導体とインフラを導入する動きを速めていると報告しました。",
+            "es": "En su 58.º informe estadístico sobre el desarrollo de internet, el Centro de Información de la Red de Internet de China señaló que los usuarios de IA generativa llegaron a 711 millones en septiembre, un aumento de 109 millones o 18,1% frente a los 602 millones de diciembre del año pasado. La penetración en la población subió 7,7 puntos porcentuales del 42,9% al 50,6%, los usuarios de 40 años o más representaron el 35,7% y 191 millones de internautas usaron IA para decisiones de compra. El CNNIC también informó que la adopción de IA en las principales industrias superó el 80% y que los grandes desarrolladores chinos aceleran el uso de semiconductores e infraestructura locales para el entrenamiento y la inferencia."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Large-scale domestic usage and over 80% uptake in major industries are pushing Chinese AI providers to scale training and inference on local chip ecosystems rather than relying solely on imported GPUs. For buyers comparing cloud services and open models, this points to continued supply of competitive models built and served outside Western hardware stacks.",
+            "ko": "대규모 내수 이용과 주요 산업의 80%를 넘는 AI 도입은 중국 AI 기업들이 수입 GPU에만 의존하지 않고 자국산 반도체 생태계에서 학습과 추론 인프라를 확장하도록 이끌고 있습니다. 클라우드 서비스와 오픈 모델을 비교하는 사용자 입장에서는 서구 하드웨어 스택 밖에서 개발되고 제공되는 경쟁 모델이 계속 늘어날 가능성을 시사합니다.",
+            "ja": "大規模な国内利用と主要産業での80%超の導入が、中国のAI事業者に対し輸入GPUのみに頼らず国産半導体基盤で学習と推論のインフラを拡大する動きを後押ししています。クラウドサービスやオープンモデルを比較する利用者にとっては、欧米のハードウェア基盤以外で開発・提供される競合モデルの供給が続くことを示しています。",
+            "es": "El uso interno a gran escala y una adopción superior al 80% en las principales industrias impulsan a los proveedores chinos de IA a escalar el entrenamiento y la inferencia sobre ecosistemas locales de chips en lugar de depender solo de GPU importadas. Para quienes comparan servicios en la nube y modelos abiertos, esto apunta a una oferta sostenida de modelos competitivos desarrollados y servidos fuera de las plataformas de hardware occidentales."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219075"
         }
       ],
       "communityPulse": {
