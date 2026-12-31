@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/zh-tw/</link>
     <description>100% 瀏覽器本地隱私檢測顯示卡與記憶體，支援新台幣 NT$ 買機試算、AI 排行榜與最新 AI 簡報。</description>
     <language>zh-tw</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:13:54 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:34:22 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-zh-tw.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — 本地 AI 規格檢測 · 買機試算 · AI 日報 (繁體中文)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/zh-tw/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/zh-tw/trends/</guid>
       <description>100% 瀏覽器本地隱私檢測顯示卡與記憶體，支援新台幣 NT$ 買機試算、AI 排行榜與最新 AI 簡報。</description>
+    </item>
+    <item>
+      <title>South Korea to allocate 10 billion won to help 100 SMEs build AI services with their own data (+2 more AI stories)</title>
+      <link>https://aispeclab.com/zh-tw/news/2026-12-31-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2026-12-31-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Wed, 30 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic discloses Claude Desktop device-check test after developer backlash (+2 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2026-12-11-daily-ai-briefing/</guid>
       <description>Your daily privacy-first local AI and cloud hardware compatibility briefing.</description>
       <pubDate>Thu, 10 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Google Enters Enterprise Agents, Kimi K3.1 Pro Shocks Cyber Ranges, and OpenAI Real-World Energy Data Released</title>
-      <link>https://aispeclab.com/zh-tw/news/2026-12-10-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2026-12-10-daily-ai-briefing/</guid>
-      <description>AISpecLab Daily Issue #4: Practical breakdowns on new enterprise agent rollouts, benchmark shifts in code security, and hardware-conscious local AI deployment.</description>
-      <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 本地 AI 比較（2026）：VRAM、速度與性價比</title>

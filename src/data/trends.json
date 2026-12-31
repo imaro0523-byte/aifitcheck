@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2026-12-30",
+  "lastSynced": "2026-12-31",
   "playbooks": [
     {
       "id": "vibe-coding-1hr-web-game",
@@ -2559,28 +2559,55 @@
       "id": "pulse-ko-vibe-coding-games-1",
       "category": "vibe-coding-games",
       "lang": "ko",
-      "title": "바이브 코딩으로 만든 프로젝트는 오픈소스라도 믿지 말라",
-      "source": "GeekNews",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5hWUJ3RUlVaFduSFc4ZUIxaXJPY0xKQ1Fpc0gtUHgzQWJQWGtBR3JZNEd4TnhjTThqMmJ5alNyaFZtNF9hWWR4N1ZBTQ?oc=5",
-      "publishedAt": "2026-12-30"
+      "title": "대전대, AI기반 바이브코딩 활용 빅데이터 교육 운영",
+      "source": "충청뉴스",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBQU0RXS2RLQlUwdzZsVXVJR1B0M2ZXWEhiNDEzaXNPS2hWVHRGNWpfNXROZEI3X2xmUlhzWUVGYlM2dHlJRnR3Sm9kQkdBTHVyaXRfbERIWmlVZGRZSHdFQTU2QlRacDRIZTU4?oc=5",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "전남 초·중학생, '바이브 코딩'으로 자신만의 앱 만들었다…'2026년 AI·디지털 교실' 성료",
+      "source": "AI포스트",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBLS3FhNnZ6VHRGTkQzb2lrSXdjVm1qUURmWDhYdzNKcloxcm1XX0F4dDd5Si15bVFGRS1OU05PWWphd0hzTTMtZDhBNnJmS1poYXZmYXJOcE5mUjRUUDFxUFBaS2dmUU9VTzZpYUJB0gFyQVVfeXFMT09FaUpsRzdSeDY2bEJaM3IwVkRLSTg2NUEzR2NlaUptY0xQSnJHcl9fSDduWVAzbkVRMS1pZlMxUUxjVXkyR1lrdjM2WF9uZWd1VEJieTJxT2hkX1l3R1pXSmxOU1JlVXc4ZS1wdGd2QkNB?oc=5",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "바이브 코딩으로 처음 만든 게임이 1위를 했다",
+      "source": "브런치",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9KMHFia1ZuVGJQTEFiME53TVNoQ1pGazZnblFlMkNPMno0TFR5WHZ3RU9fVWJRVDlGUzd0emVDbmxjNWNUaVRmSg?oc=5",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": "pulse-ko-ai-tips-6",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 업무 관리 도구 리니어에서 버그 수정을 AI에 맡기는 법",
+      "title": "[AI 활용팁] 클로드 코드가 잘못 고친 코드를 되돌리는 법",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRRkc1d2QtMWtUOEpnWnRTeDJWMVdsU1pQck9rNFJWN0NlWW5IVzBtNWVEd0RRSEhlWVBlSmlrT09WeXlkV1dkcUxQcklHOFE?oc=5",
-      "publishedAt": "2026-12-30"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1PUk5ickUyZ1YxVl9iMWRRMVJlaFlNZjVFN1Q2LS1pUTQwaHcwN3VjYVB1ZDg1c0ZMcHNhMmkzVnlQYTZEUkk0aTUwU3lBOHM?oc=5",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": "pulse-ko-ai-tips-8",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 클로드 코드 개발자가 쓰는 12가지 방법 따라 하기",
+      "title": "[AI 활용팁] 챗GPT 닷에 아이폰 미리 알림과 연락처 연결하는 법",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9uWXN3cFpFbGI2eXBNbHJSdUxrTTFLdXZDVzBmNDhVUkRmOHJzMVBzUWQ4RUMzcElFT0d2cWFyTUE5ZzVqR1pOQlNmZFNWaGs?oc=5",
-      "publishedAt": "2026-12-30"
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1CbVRxUnRoY1ZfbXVVOGhzYmREZ2RRM0Z4akNidngzMno0bWtYb2JEM0dvb0NMZjZvczh4YnVDT2hBSERTSVA4THJTb3J5Q00?oc=5",
+      "publishedAt": "2026-12-31"
+    },
+    {
+      "id": "pulse-en-vibe-coding-games-10",
+      "category": "vibe-coding-games",
+      "lang": "en",
+      "title": "From Vibe Coding to Vibe Creating: CapaLeap Brings AI Creativity for Kids to CES 2027",
+      "source": "The Malaysian Reserve",
+      "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPSlQ3ZW1yT0JXUFNpRGFGOEJoS0Vwc2NuSXlrVnluVDh2bHRRSHVhNF9nZmlWRldKRG1hSFZyU3BpZGF5Vzd2MUpwb29fcWdEa2NRNGdMQW1aWmpZUkd0azBMbnVZQkFnZTdMXzVBNjllblNkbHBiR3pYVHpLS0ZJQVRkNGs2cXpNTVB6M2NnR09mbFIyS3l0YWdHUVVzNXVlUjB1TDdabDBzYm1kZ1EzbTUtMUdaVkhIWWNqTDRjUFlTSXowek04?oc=5",
+      "publishedAt": "2026-12-31"
     },
     {
       "id": "pulse-en-vibe-coding-games-9",
@@ -2589,6 +2616,15 @@
       "title": "'Make the Fighting Like GTA 6 and Def Jam Vendetta' — Soulja Boy Is Vibe Coding His Own Official AI Video Game",
       "source": "IGN",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1IZkppc1p0UW9jc3EwV2Y4RmRhc2VlN3FLTEQ1QjJIcnl2ZUFmNzNxWnFOVUo3VGZhUUl4czVLUmJtTTdrMmdTUlR1bjVTMFE2VmR2Wnp4VFZxWlRUR0VsV2NhMW9CNnRmM1hJLWVGZmRfQWVCdklZ?oc=5",
+      "publishedAt": "2026-12-30"
+    },
+    {
+      "id": "pulse-en-free-courses-15",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "IIIT Surat, AICTE Offer Free AI Course for Engineering Faculty",
+      "source": "Elets Technomedia",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzNNcWJBUUtWZmY1WFVpbkxXc1hldk12UUNzZkQtNEZUM2J4c0dFdkxjVzdCLUt5eUh4ZWpsWnh6S0I0UHJwTzRuSzhybEdYQXRoZlpXYlBlMGQwOUtpb2hjN0JMSUI2amRwV3NGemRNMzZUUnItLTZRZkxOZXRMUA?oc=5",
       "publishedAt": "2026-12-30"
     },
     {
@@ -2610,15 +2646,6 @@
       "publishedAt": "2026-12-29"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "[기고] ‘바이브 코딩’ 시대, 책임은 누가 질까",
-      "source": "아이티데일리",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1UclZZMHVRTDB3bkU1OU5qSjJxMk1kdU5QMlNGZGRjcG1nVGFQdnhuNXN3R0RRQllrbkhqYWQ2b1lSWVpvanBONk15dW5tbXpaYVhsTEljM2dWNVcwU0otLV9wOHlkTmRJ?oc=5",
-      "publishedAt": "2026-12-28"
-    },
-    {
       "id": "pulse-ko-ai-tips-7",
       "category": "ai-tips",
       "lang": "ko",
@@ -2626,24 +2653,6 @@
       "source": "GeekNews",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5jZzNsUEN6LTRjbFpPaVp4X2pkVHVua2xNY1JQOS1tYmZHZTE5cjJCX09BeXhSWkloaVVIQkVLdkVJTGhjUmpSRUNZWQ?oc=5",
       "publishedAt": "2026-12-28"
-    },
-    {
-      "id": "pulse-en-ai-tips-18",
-      "category": "ai-tips",
-      "lang": "en",
-      "title": "One Year After Japan's Toggle Holdings Gave Every Engineer a DGX Spark: Real Estate Tech Firm Weighs Returns on a Multi-Million-Yen Investment",
-      "source": "BigGo Finance",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5UY29CQzlfNTdkU1hPQjdQY0V4LWJBOHdRNTlkcWEtNEt6cVVQUExnc1RHRVFWOWlaWWdPRDdXY0l6ajFOWmZEVndnNHFLTWQ1VElpQnpZaUd6dDZ5R2FpcVI3c1NHMldtZUJrN0M1TWdSQ050OGc?oc=5",
-      "publishedAt": "2026-12-28"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "포항TP, AI·바이브코딩 인재육성 성과 공유… 직업계고 MVP·창업 사례 공개",
-      "source": "경상매일신문",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1VbGJLNGNzb0tTWWNrY2Jndk15N244RHItUGtLenB6ZWVvUkZXdDVYaVgwSWRCOGJQZmRDTUotR05rUXg1ZDRPb3JzLWt4UzNIWk0ta0xhQ0hmZEFuZlpj?oc=5",
-      "publishedAt": "2026-12-27"
     },
     {
       "id": "pulse-en-ai-side-hustle-12",
@@ -2664,24 +2673,6 @@
       "publishedAt": "2026-12-24"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
-      "category": "vibe-coding-games",
-      "lang": "en",
-      "title": "I vibe coded an immigration game: Moving the Goalposts",
-      "source": "Free Movement",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPQmlOdm9sLTkyVjB6Ml9BR1FiWGZha2tZMThfenNLRnZTYnA4OG5xUnpuN1VTQTkza0k1VWR1QU8tMUE3djczcUpfcWhqU1VJQ2lqaWpsVGMzTHBlSkEwRXJTSG4tWGJpdTNvUHFfY2gyc3V1YWRTUjhxNWFDNDdtSmlkQkNXMjdjVnc?oc=5",
-      "publishedAt": "2026-12-23"
-    },
-    {
-      "id": "pulse-en-free-courses-16",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
-      "source": "AICERTs",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZkRndUhxVGtUMDIxX3FFSmpLV1hYQlJUUE5vaW5KTHdtNDZVSmR0RUR3QU1HOTB5b3ZHVThNSFRVWkNtMGhnbnFrMzh2NUhXRHRfYUt3cVItV09lNDVCdFdfUEdhRFRneVVpTWVOMV9PTVRNRC1McUhFd3VHMDA5ZTJjbXJIU1NiZkhNVWc0c2FNQndjZF9tUE9Pc2FRb25ubEhDUkp4Z1U?oc=5",
-      "publishedAt": "2026-12-23"
-    },
-    {
       "id": "pulse-ko-ai-side-hustle-4",
       "category": "ai-side-hustle",
       "lang": "ko",
@@ -2691,7 +2682,7 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-en-free-courses-15",
+      "id": "pulse-en-free-courses-16",
       "category": "free-courses",
       "lang": "en",
       "title": "Amii says its free AI course for Canadians is now live",
@@ -2707,6 +2698,15 @@
       "source": "CNBC",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNTEhHYWVuUEVxYnZTX3VTNmxnTFNxcjFGNkVNNmZrb1RtOEFVanVjTk14ZWRjc040OU5iSjl6Uy1VUldHLVRSeDhMN0Y3Q0FvYTM2RkFyajdfSlYtSU9VMzNhWDlYWExoZnAwRzZBWnkzeUZNdjNkdWg5bHRpVkZ3azN3SzDSAYoBQVVfeXFMT1lYY0tvM2JxVVlZWlFvbGJmdVotVmJPemRUQXRiNnlpd2tacVhLeGN6S3pveF9EUTh5T0kxSUU0dTBZUFFXUFdYZ2tFd2FoNTBPcXB4WmNrU1RYekc1OGhSeTBHam1QS0VkeXdJRl9WOGgybEtrT2hhOGNXQ0VZYTg0ZVlDOC1VaG5n?oc=5",
       "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-tips-18",
+      "category": "ai-tips",
+      "lang": "en",
+      "title": "Qwen4-35B-A3B on DGX Spark: FP8 Works, NVFP4 Fails",
+      "source": "OrcaRouter",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0wQW1TVVhGb09LNnFLeGFOcHNRSUlSOFkxYWF5Z2tXb0dyNG5NQU9aMU9HRnNrOHByOGpCN3NfdnJUekpjaFBidVZZdzNQZ1prRHp1Mmt6SVFVcjRDNndtUElVYy1Vd2w3dHc?oc=5",
+      "publishedAt": "2026-12-05"
     },
     {
       "id": "pulse-en-ai-side-hustle-13",
