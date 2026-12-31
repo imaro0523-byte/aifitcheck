@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:13:54 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:34:22 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
+    </item>
+    <item>
+      <title>韓国中小ベンチャー企業部、保有データを活用したAIサービス開発で100社に100億ウォン支援 ほか2件</title>
+      <link>https://aispeclab.com/ja/news/2026-12-31-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-31-daily-ai-briefing/</guid>
+      <description>元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。</description>
+      <pubDate>Wed, 30 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic、開発者の反発を受けてClaude Desktopの端末検査テストを公表 ほか2件</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-11-daily-ai-briefing/</guid>
       <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性の毎日のブリーフィング</description>
       <pubDate>Thu, 10 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Googleのエンタープライズエージェント参入、サイバー攻防で躍進するKimi K3.1 Pro、OpenAIの現実的エネルギーデータ公開</title>
-      <link>https://aispeclab.com/ja/news/2026-12-10-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-10-daily-ai-briefing/</guid>
-      <description>AISpecLabデイリー第4号：企業向けエージェント展開、コードセキュリティのベンチマーク変動、ハードウェア最適化の最新動向。</description>
-      <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>

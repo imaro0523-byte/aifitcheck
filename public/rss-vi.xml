@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/vi/</link>
     <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
     <language>vi</language>
-    <lastBuildDate>Wed, 30 Dec 2026 10:13:54 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 06:34:22 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-vi.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Kiểm tra cấu hình Local AI · So sánh PC vs Cloud (Tiếng Việt)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/vi/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/vi/trends/</guid>
       <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
+    </item>
+    <item>
+      <title>South Korea to allocate 10 billion won to help 100 SMEs build AI services with their own data (+2 more AI stories)</title>
+      <link>https://aispeclab.com/vi/news/2026-12-31-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-31-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Wed, 30 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>Anthropic discloses Claude Desktop device-check test after developer backlash (+2 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-11-daily-ai-briefing/</guid>
       <description>Your daily privacy-first local AI and cloud hardware compatibility briefing.</description>
       <pubDate>Thu, 10 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Google Enters Enterprise Agents, Kimi K3.1 Pro Shocks Cyber Ranges, and OpenAI Real-World Energy Data Released</title>
-      <link>https://aispeclab.com/vi/news/2026-12-10-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-10-daily-ai-briefing/</guid>
-      <description>AISpecLab Daily Issue #4: Practical breakdowns on new enterprise agent rollouts, benchmark shifts in code security, and hardware-conscious local AI deployment.</description>
-      <pubDate>Wed, 09 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 cho Local AI (2026): VRAM, Tốc độ &amp; Giá</title>
