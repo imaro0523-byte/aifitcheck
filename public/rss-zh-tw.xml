@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/zh-tw/</link>
     <description>100% 瀏覽器本地隱私檢測顯示卡與記憶體，支援新台幣 NT$ 買機試算、AI 排行榜與最新 AI 簡報。</description>
     <language>zh-tw</language>
-    <lastBuildDate>Thu, 31 Dec 2026 10:15:25 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 22:14:21 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-zh-tw.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — 本地 AI 規格檢測 · 買機試算 · AI 日報 (繁體中文)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/zh-tw/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/zh-tw/trends/</guid>
       <description>100% 瀏覽器本地隱私檢測顯示卡與記憶體，支援新台幣 NT$ 買機試算、AI 排行榜與最新 AI 簡報。</description>
+    </item>
+    <item>
+      <title>SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs (+3 more AI stories)</title>
+      <link>https://aispeclab.com/zh-tw/news/2027-01-01-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2027-01-01-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Thu, 31 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>South Korea to allocate 10 billion won to help 100 SMEs build AI services with their own data (+2 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2026-12-13-daily-ai-briefing/</guid>
       <description>Your Privacy-First Local AI &amp; Cloud Hardware Compatibility Briefing</description>
       <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Anthropic Claude Duet Global Launch, Gemini Transcribe 1 Breakthrough, and Open-Weight Regulation Debates</title>
-      <link>https://aispeclab.com/zh-tw/news/2026-12-11-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/zh-tw/news/2026-12-11-daily-ai-briefing/</guid>
-      <description>Your daily privacy-first local AI and cloud hardware compatibility briefing.</description>
-      <pubDate>Thu, 10 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 本地 AI 比較（2026）：VRAM、速度與性價比</title>
