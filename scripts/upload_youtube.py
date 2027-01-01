@@ -43,12 +43,30 @@ SECRETS_DIR = ROOT / "shorts-secrets"
 TOKEN_PATH = SECRETS_DIR / "youtube_token.json"
 HISTORY_PATH = ROOT / "shorts-videos" / "upload-history.json"
 EXPECTED_CHANNEL_ID = "UCVtFeePYNcELBjmGl9yGNSg"
+# Each channel keeps its own login and history. The unattended scripts use the Korean channel unless told otherwise.
+CHANNELS = {
+    "ko": {"id": EXPECTED_CHANNEL_ID, "name": "@AISpecLab", "token": "youtube_token.json", "history": "upload-history.json"},
+    "en": {"id": "UC3gjPQ-Ljk0fVhkRtSqTJ9A", "name": "@AISpecLabEN", "token": "youtube_token_en.json", "history": "upload-history-en.json"},
+}
 AI_IMAGE_NOTE = "일부 장면은 이해를 돕기 위해 AI로 만든 이미지입니다."
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
     "https://www.googleapis.com/auth/youtube.force-ssl",
 ]
+
+
+def use_channel(key: str) -> None:
+    """Point this process at one channel's login and history."""
+    global TOKEN_PATH, HISTORY_PATH, EXPECTED_CHANNEL_ID
+    channel = CHANNELS[key]
+    TOKEN_PATH = SECRETS_DIR / channel["token"]
+    HISTORY_PATH = ROOT / "shorts-videos" / channel["history"]
+    EXPECTED_CHANNEL_ID = channel["id"]
+
+
+def channel_name() -> str:
+    return next((c["name"] for c in CHANNELS.values() if c["id"] == EXPECTED_CHANNEL_ID), EXPECTED_CHANNEL_ID)
 
 
 def write_safely(path: Path, text: str) -> None:
@@ -75,7 +93,7 @@ def find_client_secret_file(explicit_path: str | None = None) -> Path | None:
         for cand in sorted(SECRETS_DIR.glob("client_secret*.json")):
             return cand
         for cand in sorted(SECRETS_DIR.glob("*.json")):
-            if cand.name != TOKEN_PATH.name:
+            if not cand.name.startswith("youtube_token"):
                 return cand
     return None
 
@@ -175,9 +193,14 @@ def get_youtube_service(client_secret_override: str | None = None, force_reauth:
                     f"  {SECRETS_DIR / 'youtube_client_secret.json'}"
                 )
             print(f"[auth] Launching local browser OAuth consent using {secret_path.name}...")
-            print("[auth] IMPORTANT: When Google asks which YouTube channel to use, select '@AISpecLab'!")
+            print(f"[auth] 구글이 채널을 물으면 {channel_name()} 을 고르세요.")
             flow = InstalledAppFlow.from_client_secrets_file(str(secret_path), SCOPES)
             creds = flow.run_local_server(port=0, prompt="consent")
+            # Checked before saving, so a wrong choice cannot replace a login that works.
+            mine = build("youtube", "v3", credentials=creds).channels().list(part="id,snippet", mine=True).execute().get("items") or []
+            if EXPECTED_CHANNEL_ID not in [c["id"] for c in mine]:
+                got = mine[0]["snippet"]["title"] if mine else "채널 없음"
+                raise RuntimeError(f"다른 채널({got})로 로그인했습니다. 저장하지 않았으니 다시 실행해 {channel_name()} 을 골라 주세요.")
         write_safely(TOKEN_PATH, creds.to_json())
         print(f"[auth] Saved reusable OAuth token -> {TOKEN_PATH}")
 
@@ -199,8 +222,8 @@ def verify_connected_channel(youtube) -> dict:
     print(f"[channel] Connected -> {info['title']} ({info['customUrl']}) | ID={info['id']} | Videos={info['videoCount']}")
     if info["id"] != EXPECTED_CHANNEL_ID:
         print(
-            f"[WARN] Connected channel ID ({info['id']}) differs from expected @AISpecLab ({EXPECTED_CHANNEL_ID})!\n"
-            f"       Re-run with `--auth-only --reauth` and choose the AISpecLab Brand Account if needed."
+            f"[WARN] Connected channel ID ({info['id']}) differs from expected {channel_name()} ({EXPECTED_CHANNEL_ID})!\n"
+            f"       Re-run with `--auth-only --reauth` and choose {channel_name()} if needed."
         )
     return info
 
@@ -310,6 +333,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Upload AISpecLab videos to YouTube via Data API v3")
     parser.add_argument("--auth-only", action="store_true", help="Run one-time OAuth browser consent and verify connected channel")
     parser.add_argument("--reauth", action="store_true", help="Force re-authentication (e.g. to switch Brand Account)")
+    parser.add_argument("--channel", default="", choices=["", *CHANNELS], help="Which channel (default: by video language; ko for --auth-only)")
     parser.add_argument("--client-secret", default="", help="Optional path to Google OAuth desktop client_secret.json")
     parser.add_argument("--file", default="", help="Path to MP4 file to upload")
     parser.add_argument("--title", default="", help="Override video title")
@@ -323,6 +347,7 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.auth_only:
+        use_channel(args.channel or "ko")
         yt = get_youtube_service(args.client_secret or None, force_reauth=args.reauth, interactive=True)
         verify_connected_channel(yt)
         return
@@ -341,6 +366,7 @@ def main() -> None:
     description = (args.description or meta["description"]).strip()
     comment = (args.comment or meta["comment"]).strip()
     lang = args.lang or ("en" if mp4_path.stem.endswith("-en") else "ko")
+    use_channel(args.channel or lang)  # an English video never goes to the Korean channel by accident
     tags = extract_tags(title, description)
     publish_at_utc = parse_schedule_to_utc_iso(args.schedule) if args.schedule else None
 
@@ -354,6 +380,7 @@ def main() -> None:
             "descriptionPreview": description[:240] + ("..." if len(description) > 240 else ""),
             "tags": tags,
             "lang": lang,
+            "channel": channel_name(),
             "privacyStatus": "private" if publish_at_utc else args.privacy,
             "publishAtUTC": publish_at_utc or "",
             "madeForKids": False,
