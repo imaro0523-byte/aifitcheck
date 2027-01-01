@@ -259,18 +259,16 @@ class VerdictTests(unittest.TestCase):
 class QueueOrderTests(unittest.TestCase):
     def test_news_goes_out_first_newest_day_first_then_oldest_render(self) -> None:
         # Listed in render order, oldest first.
-        rendered = ["roi-b-ko", "news-2026-12-20-x-ko", "capacity-a-en", "news-2026-12-22-y-ko", "news-2026-12-22-y-en", "device-c-ko"]
+        rendered = ["roi-b-ko", "news-2026-12-20-x-ko", "capacity-a-en", "news-2026-12-22-y-ko", "news-2026-12-22-y-en", "device-c-ko", "story-2026-12-22-z-en"]
         with tempfile.TemporaryDirectory() as d:
             for i, stem in enumerate(rendered):
                 f = Path(d) / f"{stem}.mp4"
                 f.write_bytes(b"x")
                 os.utime(f, (1_800_000_000 + i, 1_800_000_000 + i))
             with mock.patch.object(sched, "VIDEOS_DIR", Path(d)):
-                got = [p["stem"] for p in sched.find_pending_rendered_shorts("both", [], set())]
-        self.assertEqual(got, [
-            "news-2026-12-22-y-ko", "news-2026-12-22-y-en", "news-2026-12-20-x-ko",
-            "roi-b-ko", "capacity-a-en", "device-c-ko",
-        ])
+                got, english = ([p["stem"] for p in sched.find_pending_rendered_shorts(x, [], set())] for x in ("ko", "en"))
+        self.assertEqual(got, ["news-2026-12-22-y-ko", "news-2026-12-20-x-ko", "roi-b-ko", "device-c-ko"])
+        self.assertEqual(english, ["story-2026-12-22-z-en"])
 
     def test_a_story_goes_before_other_news_of_the_same_day(self) -> None:
         with tempfile.TemporaryDirectory() as d:
@@ -353,6 +351,19 @@ class MakeStoryTests(unittest.TestCase):
         self.assertEqual(self._run("RuntimeError: Gemini voice unavailable (quota)")[2], [".json"])
         self.assertEqual(self._run("RuntimeError: No photo for 'wafer'")[2], [".failed"])
 
+    def test_a_korean_script_is_never_used_for_the_english_channel(self) -> None:
+        with tempfile.TemporaryDirectory() as d, mock.patch.multiple(sched, STORIES_DIR=Path(d), VIDEOS_DIR=Path(d)):
+            for lang in ("ko", "en"):
+                (Path(d) / f"story-2027-01-01-a-{lang}.json").write_text("{}", encoding="utf-8")
+            self.assertEqual([sched.unrendered_story([], x).stem[-2:] for x in ("ko", "en")], ["ko", "en"])
+            with mock.patch.object(sched.subprocess, "run", return_value=mock.Mock(returncode=1, stdout="")) as proc:
+                (Path(d) / "story-2027-01-01-a-en.json").unlink()
+                sched.make_story([], "en")
+            self.assertEqual(proc.call_args_list[0].args[0][2:], ["--lang", "en"])
+
+    def test_a_hashtag_added_in_youtube_studio_does_not_hide_a_duplicate(self) -> None:
+        self.assertEqual(sched.norm_title("96GB RTX 5090 for $3,888 — Can This GPU Be Real? #Shorts"), sched.norm_title("96GB RTX 5090 for $3,888 —  Can This GPU Be Real?"))
+
     def test_published_story_is_not_made_again(self) -> None:
         made, steps, _ = self._run("", history=[{"file": f"C:/x/{self.SID}.mp4"}])
         self.assertEqual((made, steps), (False, ["write-story-short.mjs"]))
@@ -393,7 +404,7 @@ class StoryRenderTests(unittest.TestCase):
         self.assertEqual(title, "단종된 그래픽카드 근황")
 
     def test_generated_photos_are_disclosed_to_youtube(self) -> None:
-        for note, expected in ((sched.yt_mod.AI_IMAGE_NOTE, True), ("", None)):
+        for note, expected in ((sched.yt_mod.AI_IMAGE_NOTE, True), (sched.yt_mod.AI_IMAGE_NOTE_EN, True), ("", None)):
             yt = mock.MagicMock()
             yt.videos().insert().next_chunk.return_value = (None, {"id": "x"})
             with tempfile.TemporaryDirectory() as d, mock.patch.object(sched.yt_mod, "record_history"):

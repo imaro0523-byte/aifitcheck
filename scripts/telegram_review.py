@@ -153,8 +153,10 @@ def is_fresh(item: dict) -> bool:
 
 
 def is_uploaded(item: dict) -> bool:
+    """Each YouTube channel keeps its own history."""
+    path = HISTORY_PATH.with_name("upload-history-en.json") if item["file"].endswith("-en.mp4") else HISTORY_PATH
     try:
-        history = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        history = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return False
     return any(Path(str(h.get("file", ""))).name == item["file"] for h in history)
@@ -168,9 +170,9 @@ def open_items() -> list[dict]:
     return [i for i in all_items() if i["status"] in OPEN]
 
 
-def asked_today() -> int:
+def asked_today(lang: str = "ko") -> int:
     day = lambda ts: dt.datetime.fromtimestamp(ts, KST).date()  # noqa: E731
-    return sum(day(i["sentAt"]) == day(time.time()) for i in all_items())
+    return sum(day(i["sentAt"]) == day(time.time()) and i["file"].endswith("-en.mp4") == (lang == "en") for i in all_items())
 
 
 def keyboard(key: str, rows: tuple) -> dict:
@@ -187,12 +189,12 @@ def set_buttons(item: dict, rows: tuple = ()) -> None:
 
 
 def caption(mp4: Path, meta: dict, qa: dict) -> str:
-    source = re.search(r"^출처: (.+)$", meta["description"], re.M)
+    source = re.search(r"^(?:출처|Source): (.+)$", meta["description"], re.M)
     kind = "사건형" if mp4.stem.startswith("story-") else "뉴스" if mp4.stem.startswith("news-") else "기존 형식"
     lines = [
         "🎬 [AISpecLab 쇼츠 검수]",
         f"제목: {meta['title']}",
-        f"종류: {kind} · {'영어' if mp4.stem.endswith('-en') else '한국어'}",
+        f"종류: {kind} · {'영어 채널' if mp4.stem.endswith('-en') else '한국어'}",
         f"자동 검수 통과: 발음 {qa.get('pronunciationScore', 0)}점 · 유창성 {qa.get('fluencyScore', 0)}점",
         *([f"출처: {source.group(1)}"] if source else []),
         "",
@@ -300,6 +302,14 @@ def handle(update: dict) -> None:
     if not is_ours(update) or not chat or chat != credentials()[1]:
         return
     _, action, key = (str(press["data"]).split(":") + ["", ""])[:3]
+    if action in ("posted", "stop"):
+        import post_reminders
+
+        try:
+            api("answerCallbackQuery", {"callback_query_id": press["id"]})
+        except TelegramError:
+            pass
+        return post_reminders.press(action, key)
     item = load_item(key)
     if not item or update["update_id"] in item["updates"]:
         return
@@ -354,6 +364,8 @@ def tidy(now: float | None = None) -> list[dict]:
 def listen() -> int:
     import msvcrt
 
+    import post_reminders
+
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
     with (VIDEOS_DIR / ".telegram-review.lock").open("a+") as lock:
         try:
@@ -363,9 +375,9 @@ def listen() -> int:
             return 0
         reader = Reader()
         # This can run for days, so stop when the code is updated; the task starts the new version.
-        code = [SCRIPTS_DIR / n for n in ("telegram_review.py", "auto_shorts_scheduler.py")]
+        code = [SCRIPTS_DIR / n for n in ("telegram_review.py", "auto_shorts_scheduler.py", "post_reminders.py")]
         version = [p.stat().st_mtime for p in code]
-        while (waiting := tidy()) and version == [p.stat().st_mtime for p in code]:
+        while ((waiting := tidy()) or post_reminders.is_open()) and version == [p.stat().st_mtime for p in code]:
             for item in waiting:
                 if item["status"] == "approved" and item.get("retryAt", float("inf")) <= time.time():
                     publish(item)

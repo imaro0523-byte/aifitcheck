@@ -226,14 +226,22 @@ def http_get_json(url: str, timeout: int = 10) -> object:
 
 
 # --- Source 1: YouTube Comments ---
-def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), can_reply: bool = True) -> tuple[list[dict], str]:
-    """Comments by others. can_reply is False for a channel our token does not own: a reply would come from the wrong account."""
+def youtube_token(lang: str) -> Path:
+    return yt_mod.SECRETS_DIR / yt_mod.CHANNELS[lang]["token"]
+
+
+def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), lang: str = "ko") -> tuple[list[dict], str]:
+    """Comments by others, read with the login of that channel so a reply comes from the right account."""
     items: list[dict] = []
     ours = {channel_id, *own_ids}
-    if not yt_mod.TOKEN_PATH.exists():
+    token = youtube_token(lang)
+    can_reply = token.exists()
+    if not can_reply:  # comments are public, so the Korean login can still read them
+        token = youtube_token("ko")
+    if not token.exists():
         return items, "YouTube OAuth 토큰 없음 (미연결)"
     try:
-        yt = yt_mod.get_youtube_service()
+        yt = yt_mod.get_youtube_service(token_path=token)
         resp = (
             yt.commentThreads()
             .list(
@@ -269,8 +277,8 @@ def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), can_r
             items.append(
                 {
                     "id": f"yt:{thread_id}",
-                    "source": "youtube" if can_reply else "youtube-en",
-                    "sourceLabel": "YouTube 댓글" if can_reply else "YouTube 댓글 (영어 채널)",
+                    "source": "youtube" if lang == "ko" else "youtube-en",
+                    "sourceLabel": "YouTube 댓글" if lang == "ko" else "YouTube 댓글 (영어 채널)",
                     "externalId": thread_id,
                     "author": top_snip.get("authorDisplayName") or "YouTube User",
                     "contextTitle": f"YouTube 영상 ({video_id})",
@@ -763,7 +771,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
 
     kr_id, en_id = cfg["youtubeChannelId"], cfg["youtubeGlobalChannelId"]
     yt_items, yt_status = fetch_youtube_comments(kr_id, (en_id,))
-    en_items, en_status = fetch_youtube_comments(en_id, (kr_id,), can_reply=False)
+    en_items, en_status = fetch_youtube_comments(en_id, (kr_id,), lang="en")
     bsky_items, bsky_status = fetch_bluesky_replies(cfg["blueskyHandle"])
     listings, listing_alerts, listing_status = check_listing_requests(inbox.get("listings") or {})
     gh_items, gh_status = fetch_github_issues(cfg["githubRepo"])
@@ -782,6 +790,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
         if prev and not force_reeval:
             # Refresh live metadata while preserving owner's status/edits
             prev["alreadyRepliedRemote"] = raw["alreadyRepliedRemote"]
+            prev["canAutoReply"] = raw["canAutoReply"]
             if raw["alreadyRepliedRemote"] and prev.get("replyStatus") == "pending":
                 prev["replyStatus"] = "replied"
             continue
@@ -856,14 +865,14 @@ def post_youtube_reply(item_id: str, reply_text: str) -> dict:
     target = next((it for it in inbox["items"] if it.get("id") == item_id), None)
     if not target:
         raise ValueError("해당 항목을 찾을 수 없습니다.")
-    if target.get("source") != "youtube":
+    if target.get("source") not in ("youtube", "youtube-en"):
         raise ValueError("자동 대댓글 API 게시는 YouTube 댓글에서만 지원됩니다.")
 
     parent_id = target.get("externalId", "")
     if not parent_id:
         raise ValueError("YouTube 댓글 스레드 ID가 없습니다.")
 
-    yt = yt_mod.get_youtube_service()
+    yt = yt_mod.get_youtube_service(token_path=youtube_token("en" if target["source"] == "youtube-en" else "ko"))
     res = (
         yt.comments()
         .insert(

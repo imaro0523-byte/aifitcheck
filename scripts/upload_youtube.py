@@ -49,6 +49,7 @@ CHANNELS = {
     "en": {"id": "UC3gjPQ-Ljk0fVhkRtSqTJ9A", "name": "@AISpecLabEN", "token": "youtube_token_en.json", "history": "upload-history-en.json"},
 }
 AI_IMAGE_NOTE = "일부 장면은 이해를 돕기 위해 AI로 만든 이미지입니다."
+AI_IMAGE_NOTE_EN = "Some scenes use AI-generated illustrative imagery."
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.upload",
@@ -136,13 +137,13 @@ def parse_upload_sidecar(mp4_path: Path) -> dict[str, str]:
     }
 
 
-def extract_tags(title: str, description: str) -> list[str]:
+def extract_tags(title: str, description: str, lang: str = "ko") -> list[str]:
     """Extract unique clean tags from hashtags + baseline AISpecLab tags within YouTube's 500-char cap."""
     found = re.findall(r"#([^\s#]+)", f"{title}\n{description}")
     seen: set[str] = set()
     tags: list[str] = []
     total_chars = 0
-    for raw_tag in found + ["AISpecLab", "로컬AI", "AI"]:
+    for raw_tag in found + ["AISpecLab", "로컬AI" if lang == "ko" else "LocalAI", "AI"]:
         t = raw_tag.strip()
         if not t or t.lower() in seen or len(t) > 40:
             continue
@@ -166,7 +167,9 @@ def parse_schedule_to_utc_iso(schedule_str: str) -> str:
     return utc_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def get_youtube_service(client_secret_override: str | None = None, force_reauth: bool = False, interactive: bool = False):
+def get_youtube_service(
+    client_secret_override: str | None = None, force_reauth: bool = False, interactive: bool = False, token_path: Path | None = None,
+):
     """Without `interactive` a missing login is an error: a scheduled run would wait for ever for someone to sign in."""
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
@@ -175,9 +178,10 @@ def get_youtube_service(client_secret_override: str | None = None, force_reauth:
 
     SECRETS_DIR.mkdir(parents=True, exist_ok=True)
     creds = None
+    token_path = token_path or TOKEN_PATH
 
-    if TOKEN_PATH.exists() and not force_reauth:
-        creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
+    if token_path.exists() and not force_reauth:
+        creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
 
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token and not force_reauth:
@@ -201,8 +205,8 @@ def get_youtube_service(client_secret_override: str | None = None, force_reauth:
             if EXPECTED_CHANNEL_ID not in [c["id"] for c in mine]:
                 got = mine[0]["snippet"]["title"] if mine else "채널 없음"
                 raise RuntimeError(f"다른 채널({got})로 로그인했습니다. 저장하지 않았으니 다시 실행해 {channel_name()} 을 골라 주세요.")
-        write_safely(TOKEN_PATH, creds.to_json())
-        print(f"[auth] Saved reusable OAuth token -> {TOKEN_PATH}")
+        write_safely(token_path, creds.to_json())
+        print(f"[auth] Saved reusable OAuth token -> {token_path}")
 
     return build("youtube", "v3", credentials=creds)
 
@@ -258,7 +262,7 @@ def upload_video(
         "privacyStatus": "private" if publish_at_utc else privacy,
         "selfDeclaredMadeForKids": False,
     }
-    if AI_IMAGE_NOTE in description:
+    if AI_IMAGE_NOTE in description or AI_IMAGE_NOTE_EN in description:
         status_body["containsSyntheticMedia"] = True  # YouTube's own disclosure for realistic generated images
     if publish_at_utc:
         status_body["publishAt"] = publish_at_utc
@@ -367,7 +371,7 @@ def main() -> None:
     comment = (args.comment or meta["comment"]).strip()
     lang = args.lang or ("en" if mp4_path.stem.endswith("-en") else "ko")
     use_channel(args.channel or lang)  # an English video never goes to the Korean channel by accident
-    tags = extract_tags(title, description)
+    tags = extract_tags(title, description, lang)
     publish_at_utc = parse_schedule_to_utc_iso(args.schedule) if args.schedule else None
 
     if args.dry_run:

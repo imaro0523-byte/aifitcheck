@@ -201,6 +201,14 @@ class TidyTests(Sandbox):
         self.assertEqual([tg.load_item(i["id"])["status"] for i in (old, done)], ["expired", "published"])
 
 
+class ChannelTests(Sandbox):
+    def test_each_channel_has_its_own_history_and_daily_count(self) -> None:
+        en, ko = (tg.request_review(self.video(n), META, QA_OK) for n in ("story-a-en.mp4", "story-a-ko.mp4"))
+        (self.dir / "upload-history-en.json").write_text(json.dumps([{"file": "C:/x/story-a-en.mp4"}]), encoding="utf-8")
+        self.assertEqual((tg.is_uploaded(en), tg.is_uploaded(ko)), (True, False))
+        self.assertEqual((tg.asked_today("en"), tg.asked_today()), (1, 1))
+
+
 class ListenTests(Sandbox):
     def test_a_press_is_handled_and_listening_ends_when_nothing_is_open(self) -> None:
         self.assertEqual(tg.listen(), 0)
@@ -231,7 +239,7 @@ class ReviewGateTests(Sandbox):
             fetch_live_channel_schedule=mock.Mock(return_value=live), in_publish_window=mock.Mock(return_value=window),
             count_uploads_today_kst=mock.Mock(return_value=uploads), hours_since_last_upload=mock.Mock(return_value=spacing),
             notify_windows_toast=mock.Mock(), story_ready=mock.Mock(return_value=story),
-            make_story=mock.Mock(side_effect=lambda _history: meanwhile() or (False, "note")),
+            make_story=mock.Mock(side_effect=lambda *_: meanwhile() or (False, "note")),
         ), mock.patch.object(sched.yt_mod, "get_youtube_service"), mock.patch.object(
             sched.yt_mod, "upload_video", return_value={"videoId": "x", "watchUrl": "https://y/x"}
         ) as upload, mock.patch.object(sched.qa_mod, "run_self_qa", return_value=qa or QA_OK):
@@ -292,6 +300,32 @@ class ReviewGateTests(Sandbox):
 
     def test_a_story_is_made_before_the_older_queue_is_asked_about(self) -> None:
         self.assertEqual((self._run(["a-ko.mp4"], story=False)[0], self.made), (1, 1))
+
+    def test_an_english_video_goes_to_the_english_channel_only(self) -> None:
+        seen = []
+        with mock.patch.object(sched.yt_mod, "use_channel", side_effect=seen.append):
+            self.assertEqual(self._run(["story-a-en.mp4", "b-ko.mp4"], {"story-a-en.mp4": "approved"}, only="story-a-en.mp4"), (0, ["story-a-en.mp4"]))
+            self.assertEqual(seen, ["en", "ko"])
+        self.assertEqual(self.report["channel"], "en")
+        self.assertIn("영어 채널", self.said()[0])
+
+    def test_old_english_cards_and_a_login_to_another_channel_publish_nothing(self) -> None:
+        self.assertEqual(self._run(["guide-a-en.mp4"], lang="en"), (0, []))
+        live = {"channelId": "UC-other", "channelTitle": "x"}
+        with mock.patch.multiple(sched, VIDEOS_DIR=self.dir, HISTORY_PATH=self.dir / "h.json", CONFIG_PATH=self.dir / "c.json",
+                                 LOG_PATH=self.dir / "l.json", LOCK_PATH=self.dir / ".lock", notify_owner=mock.Mock(),
+                                 fetch_live_channel_schedule=mock.Mock(return_value=live)), mock.patch.object(
+            sched.yt_mod, "get_youtube_service"
+        ), mock.patch.object(sched.yt_mod, "upload_video") as upload:
+            report = sched.run_autopilot(lang="en")
+        upload.assert_not_called()
+        self.assertIn("다른 채널", report["summary"])
+        saved = json.loads((self.dir / "c.json").read_text(encoding="utf-8"))
+        self.assertEqual((saved["authErrorEn"], saved.get("authError", False)), (True, False))
+
+    def test_the_english_switch_stops_the_hourly_pass(self) -> None:
+        (self.dir / "c.json").write_text('{"englishShorts": false}', encoding="utf-8")
+        self.assertEqual(self._run(["story-a-en.mp4"], lang="en"), (0, []))
 
     def test_held_video_is_reported_once_and_a_listening_outage_is_not(self) -> None:
         held = {"passed": False, "blockingReasons": ["발음"], "gates": {"audioListeningAi": {"ran": True}}}
