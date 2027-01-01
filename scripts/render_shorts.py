@@ -376,6 +376,39 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (rf"{_L}AA{_R}", "더블에이"),
     (rf"{_L}OS{_R}", "오에스"),
     (rf"{_L}PC{_R}", "피씨"),
+    # Shown in Latin letters on screen; without a reading here the writer had to put Hangul in the title.
+    (rf"{_L}GTX{_R}", "지티엑스"),
+    (rf"{_L}DLSS{_R}", "디엘에스에스"),
+    (rf"{_L}USB{_R}", "유에스비"),
+    (rf"{_L}HDMI{_R}", "에이치디엠아이"),
+    (rf"{_L}NVMe{_R}", "엔브이엠이"),
+    (rf"{_L}SATA{_R}", "사타"),
+    (rf"{_L}BIOS{_R}", "바이오스"),
+    (rf"{_L}LED{_R}", "엘이디"),
+    (rf"{_L}OLED{_R}", "올레드"),
+    (rf"{_L}DRAM{_R}", "디램"),
+    (rf"{_L}AMD{_R}", "에이엠디"),
+    (rf"{_L}ASUS{_R}", "에이수스"),
+    (rf"{_L}MSI{_R}", "엠에스아이"),
+    (rf"{_L}EVGA{_R}", "이브이지에이"),
+    (rf"{_L}Intel{_R}", "인텔"),
+    (rf"{_L}Ryzen{_R}", "라이젠"),
+    (rf"{_L}Radeon{_R}", "라데온"),
+    (rf"{_L}GeForce{_R}", "지포스"),
+    (rf"{_L}Ti{_R}", "티아이"),
+    (rf"{_L}LPDDR5X{_R}", "엘피디디알 파이브 엑스"),
+    (rf"{_L}LPDDR5{_R}", "엘피디디알 파이브"),
+    (rf"{_L}DDR5{_R}", "디디알 파이브"),
+    (rf"{_L}DDR4{_R}", "디디알 포"),
+    (rf"{_L}PS5{_R}", "피에스 파이브"),
+    (rf"{_L}Xbox{_R}", "엑스박스"),
+    (rf"{_L}Steam{_R}", "스팀"),
+    (rf"{_L}Windows{_R}", "윈도우"),
+    (rf"{_L}Linux{_R}", "리눅스"),
+    (rf"{_L}Android{_R}", "안드로이드"),
+    (rf"{_L}Reddit{_R}", "레딧"),
+    (rf"{_L}eBay{_R}", "이베이"),
+    (rf"{_L}Wi-?Fi{_R}", "와이파이"),
     (rf"{_L}AI{_R}", "에이아이"),
     (rf"{_L}V4\.1{_R}", "브이사점일"),
     (rf"{_L}V4{_R}", "브이포"),
@@ -390,6 +423,9 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (rf"{_L}A(\d+)B{_R}", r"에이 \1비"),
     (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*GB(?![A-Za-z0-9])", r"\1기가"),
     (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*TB(?![A-Za-z0-9])", r"\1테라"),
+    (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*MB(?![A-Za-z0-9])", r"\1메가"),
+    (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*GHz(?![A-Za-z0-9])", r"\1기가헤르츠"),
+    (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*MHz(?![A-Za-z0-9])", r"\1메가헤르츠"),
     (r"(?<![A-Za-z0-9])(\d+(?:\.\d+)?)\s*B(?![A-Za-z0-9])", r"\1비"),
     (r"(?<![A-Za-z0-9])(\d+)K(?![A-Za-z0-9])", r"\1케이"),
     (r"(?<![A-Za-z0-9])S\s*등급", "에스 등급"),
@@ -427,6 +463,14 @@ def english_number(n: int) -> str:
     return ones[n - 1]
 
 
+LETTER_NAMES = dict(zip("BCDFGHJKLMNPQRSTVWXYZ", "비 씨 디 에프 지 에이치 제이 케이 엘 엠 엔 피 큐 알 에스 티 브이 더블유 엑스 와이 제트".split()))
+
+
+def spell_abbreviations(text: str) -> str:
+    """RGB -> 알지비. Only without vowels: NASA or SLI may be read as a word, so those still need a rule."""
+    return re.sub(r"(?<![A-Za-z0-9])[B-DF-HJ-NP-TV-Z]{2,5}(?![A-Za-z0-9])", lambda m: "".join(LETTER_NAMES[c] for c in m[0]), text)
+
+
 def prepare_tts_text(text: str, lang: str) -> str:
     clean = clean_caption_text(text)
     if lang != "ko":
@@ -442,7 +486,7 @@ def prepare_tts_text(text: str, lang: str) -> str:
     out = re.sub(r"(?<![A-Za-z0-9.])(\d{1,4})\s*(?:와트|W(?![A-Za-z0-9]))", lambda m: f"{sino_korean(int(m[1]))} 와트", out)
     for pattern, repl in KO_PRONUNCIATION_RULES:
         out = re.sub(pattern, repl, out, flags=re.IGNORECASE)
-    return out
+    return spell_abbreviations(out)
 
 
 # ============================================================================

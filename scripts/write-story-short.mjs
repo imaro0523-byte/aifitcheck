@@ -13,7 +13,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { askAi } from './lib/ask-ai.mjs';
 import { extractArticleText, isReadableUrl } from './lib/news-grounding.mjs';
-import { LIMITS, LIMITS_BY_LANG, storyProblems, topicsWithPhotos, toScript } from './lib/story-short.mjs';
+import { LIMITS, LIMITS_BY_LANG, storyProblems, topicsWithPhotos, toScript, withScreenText } from './lib/story-short.mjs';
 
 const OUT_DIR = path.resolve('shorts-scripts/stories');
 const BANK_PATH = path.resolve('shorts-scripts/story-bank.json');
@@ -246,7 +246,8 @@ ends in 근황 / 이유 / 정체 / 결과 or a blunt statement. It must make peo
 
 FACTS: every number must come from the article or the device facts. If you add or multiply two of those numbers, list it in "derived".
 Say who claims it when it is one person's claim. Do not invent reactions. Write brand names people read aloud in Hangul (원플러스, 레딧),
-but keep AI, RTX 4090, GB, Qwen4 and similar model names as they are. Convert no currencies.
+but write abbreviations and model names the way people see them, in Latin letters: AI, GPU, USB, SSD, DLSS, GTX 1650, RTX 4090, GB, Qwen4.
+Never spell them out by sound (유에스비, 지티엑스); the voice already knows how to read them. Convert no currencies.
 
 DEVICE FACTS (trusted):
 ${facts}
@@ -412,12 +413,13 @@ async function write(item, lang = 'ko') {
     const prompt = lang === 'en'
       ? writePromptEn(article, facts, topics, problems)
       : writePrompt(article, facts, topics, problems);
-    const { json: story } = await askAi(prompt);
-    if (story.skip) throw new Error(`no ending in the article: ${story.skip}`);
+    const { json } = await askAi(prompt);
+    if (json.skip) throw new Error(`no ending in the article: ${json.skip}`);
+    const story = lang === 'ko' ? withScreenText(json) : json;
     problems = storyProblems(story, { source: `${title} ${article.body} ${article.published || ''}`, facts, topics, lang });
     if (!problems.length) {
       const script = toScript(story, { date: kstDate(), article, lang });
-      problems = unreadable(script).map((w) => `the voice cannot read "${w}"; write it in Hangul`);
+      problems = unreadable(script).map((w) => `the voice cannot read "${w}"; write that word in Hangul and leave the other abbreviations in Latin letters`);
       if (!problems.length) problems = (await Promise.all([verify(story, article, facts, lang), watch(story, lang)])).flat();
       if (!problems.length) return script;
     }
