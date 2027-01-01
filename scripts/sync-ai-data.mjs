@@ -23,7 +23,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, withRadarFeed, withoutIgnored } from './lib/radar-feed.mjs';
+import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, popularityBox, withRadarFeed, withoutIgnored } from './lib/radar-feed.mjs';
 
 /* ==========================================================================
    Config
@@ -863,21 +863,8 @@ async function runRadarOnly() {
     (m) => !knownOrIds.has(String(m.id).toLowerCase().split(':')[0]),
   );
 
-  // Merge Big-6 HF org drops first (highest signal), then general HF trending (deduped)
-  const mergedHf = [];
-  const seenHf = new Set();
-  for (const item of [...big6Hf.untracked, ...big6Hf.items, ...(trending.items || [])]) {
-    const key = String(item.id || '').toLowerCase();
-    if (!key || seenHf.has(key)) continue;
-    seenHf.add(key);
-    mergedHf.push({
-      id: item.id,
-      likes: item.likes ?? null,
-      downloads: item.downloads ?? null,
-      url: `https://huggingface.co/${item.id}`,
-    });
-    if (mergedHf.length >= 8) break;
-  }
+  // Big-6 HF org drops first (highest signal), then general HF trending
+  const mergedHf = popularityBox(big6Hf.untracked, big6Hf.items, trending.items || []);
 
   const nextTrendingFeed = {
     hfTrendingLocal: mergedHf.length > 0 ? mergedHf : rankings.trendingFromApis?.hfTrendingLocal || [],
@@ -1149,20 +1136,7 @@ async function main() {
       }
     }
 
-    const mergedHfTrending = [];
-    const seenHfTrending = new Set();
-    for (const t of [...(big6Hf.untracked || []), ...(trending.items || []), ...(big6Hf.items || [])]) {
-      const k = String(t.id || '').toLowerCase();
-      if (!k || seenHfTrending.has(k)) continue;
-      seenHfTrending.add(k);
-      mergedHfTrending.push({
-        id: t.id,
-        likes: t.likes ?? null,
-        downloads: t.downloads ?? null,
-        url: `https://huggingface.co/${t.id}`,
-      });
-      if (mergedHfTrending.length >= 8) break;
-    }
+    const mergedHfTrending = popularityBox(big6Hf.untracked || [], trending.items || [], big6Hf.items || []);
 
     const nextTrendingFeed = {
       hfTrendingLocal: mergedHfTrending.length > 0

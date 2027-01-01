@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { reasonsToWait, withRadarFeed, withoutIgnored } from '../lib/radar-feed.mjs';
+import { popularityBox, reasonsToWait, withRadarFeed, withoutIgnored } from '../lib/radar-feed.mjs';
 
 const hf = (id, downloads = 1000) => ({ id, likes: 5, downloads, url: `https://huggingface.co/${id}` });
 const FEED = { hfTrendingLocal: [hf('google/gemma-x')], openRouterNewest: [{ id: 'openai/gpt-x', name: 'GPT X' }] };
@@ -42,6 +42,20 @@ test('models from accounts we do not follow wait for a person', () => {
   assert.equal(by({ hfTrendingLocal: [hf('google-fan/gemma-x')] }), 1);
   assert.equal(by({ hfTrendingLocal: [{ ...hf('google/gemma-x'), url: 'https://example.com/' }] }), 1);
   assert.equal(by({ openRouterNewest: [{ id: 'someone/gpt-x', name: 'GPT X' }] }), 1);
+});
+
+test('a trending model from an account we do not follow is left out instead of holding back the box', () => {
+  const box = popularityBox([{ id: 'google/gemma-x', likes: 5, downloads: 9 }], [{ id: 'someone/anything' }, { id: 'Qwen/qwen-x' }]);
+  assert.deepEqual(box.map((m) => m.id), ['google/gemma-x', 'Qwen/qwen-x']);
+  assert.deepEqual(box[1], { id: 'Qwen/qwen-x', likes: null, downloads: null, url: 'https://huggingface.co/Qwen/qwen-x' });
+  assert.deepEqual(reasonsToWait(RANKINGS, withRadarFeed(RANKINGS, fresh({ hfTrendingLocal: box })).rankings), []);
+});
+
+test('the box keeps the first of each model and at most eight', () => {
+  const many = Array.from({ length: 12 }, (_, i) => ({ id: `google/m${i}`, downloads: i }));
+  const box = popularityBox(many, [{ id: 'Google/M0', downloads: 99 }]);
+  assert.equal(box.length, 8);
+  assert.equal(popularityBox(many.slice(0, 1), [{ id: 'google/M0', downloads: 99 }])[0].downloads, 0);
 });
 
 test('an empty or missing box waits for a person', () => {

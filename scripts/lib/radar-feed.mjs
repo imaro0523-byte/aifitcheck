@@ -32,6 +32,22 @@ export const FRONTIER_PROVIDERS = [
   'amazon',
 ];
 
+/**
+ * The models shown in the box: first list first, no repeats, at most eight. Accounts we do not follow
+ * are left out here, because one of them would make `reasonsToWait` hold back every other number too.
+ */
+export function popularityBox(...lists) {
+  const box = new Map();
+  for (const m of lists.flat()) {
+    const id = String(m?.id || '');
+    const key = id.toLowerCase();
+    if (!BIG6_HF_ORGS.includes(id.split('/')[0]) || box.has(key)) continue;
+    box.set(key, { id, likes: m.likes ?? null, downloads: m.downloads ?? null, url: `https://huggingface.co/${id}` });
+    if (box.size >= 8) break;
+  }
+  return [...box.values()];
+}
+
 /** Puts new numbers in the box. `lastSynced` stays: the page shows it as the date of the ranking, and nothing was re-ranked. */
 export function withRadarFeed(rankings, feed) {
   if (JSON.stringify(rankings.trendingFromApis || {}) === JSON.stringify(feed)) return { changed: false, rankings };
