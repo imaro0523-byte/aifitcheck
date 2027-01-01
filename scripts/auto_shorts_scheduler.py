@@ -62,6 +62,7 @@ if str(SCRIPTS_DIR) not in sys.path:
 import shorts_self_qa as qa_mod  # noqa: E402
 import telegram_review as tg_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
+import x_drafts  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
 # Two unpublished failures in a row point to a pipeline fault, so making more only burns API budget.
@@ -747,6 +748,8 @@ def _run_channel(
                 hours_since_last = 0.0
                 history = load_history(lang)
                 notify_owner(f"🎉 AISpecLab 쇼츠 공개 완료{label}", f"{meta['title'][:90]}\n{res.get('watchUrl', '')}")
+                if english and res.get("watchUrl"):  # our X account is in English
+                    x_drafts.offer(meta, res["watchUrl"])
                 social_note = _crosspost_after_youtube(cfg, mp4_path, meta, res, lang)
                 return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}{social_note}"
 
