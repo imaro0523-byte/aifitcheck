@@ -2556,7 +2556,16 @@
   ],
   "livePulse": [
     {
-      "id": "pulse-ko-vibe-coding-games-3",
+      "id": "pulse-ko-vibe-coding-games-1",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "개발자가 된 공무원…‘바이브 코딩’이 부른 변화",
+      "source": "KBS 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CLUQ1d3AtVkV6RFJIaFlnNld1N3QyRzBLQ082TzZrUm5rUHFReVNsVlFuYUtLZUNYN0tGWlZGWjNDYThxRHBXVUwzNS1HcXJlR0dKUXV5MThZMk5ZZElLUmp0Z0ZHdw?oc=5",
+      "publishedAt": "2027-01-01"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-2",
       "category": "vibe-coding-games",
       "lang": "ko",
       "title": "바이브 코딩으로 처음 만든 게임이 1위를 했다",
@@ -2574,39 +2583,30 @@
       "publishedAt": "2027-01-01"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-1",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "개발자가 된 공무원…‘바이브 코딩’이 부른 변화",
-      "source": "KBS 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAwWk1ZaFBWT1hrYjBELWhablEwOGIzaGsyRWtvb2dSVFNhTEZRcDJKenN5N3FuNGxWN1E3RUJEeEhZaW9XZjFBbldVd1A0WnIxeWotanBtTTZVXzA?oc=5",
-      "publishedAt": "2026-12-31"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "대전대, AI기반 바이브코딩 활용 빅데이터 교육 운영",
-      "source": "충청뉴스",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbkF6ek8yVzRiSklBMi1rS1R5bHphbEVQMFlBYzZvV1BuQnI0RlJrcVlfNF9ORTI1QmF6YmpMQUIzanNZT3YtWHFXcllWLVlvajBpaXotR05JNlQ3RXJucVplOEI0S0ZpRU0xTw?oc=5",
-      "publishedAt": "2026-12-31"
-    },
-    {
       "id": "pulse-ko-ai-tips-7",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 사진 편집 AI 큐원으로 상품 사진 5번 무료로 고치기",
+      "title": "[AI 활용팁] 챗GPT 스카이다이브로 경비 입력, 영상 편집해 본 후기",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9QLU5rd1FHSV90WkdtQ2U3bXhuVE5DTXhzTmd6RWxWVUFCV1lWVFpJTXM5d0wza09ibDBqekFsWFN4aVZVRDRJa1FLQ3lNZ00?oc=5",
-      "publishedAt": "2026-12-31"
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9MbkltZmxfZnQ2WHJWVDROVW9SYXlQdTEtZUh3Qko4dVJyajdtc29EY3ZwMklTOGNzdVNaVjFuTUNBbjlFUWtqSlNzTnpOak8wc1VaQw?oc=5",
+      "publishedAt": "2027-01-01"
     },
     {
       "id": "pulse-ko-ai-tips-9",
       "category": "ai-tips",
       "lang": "ko",
-      "title": "[AI 활용팁] 챗GPT 닷에 아이폰 미리 알림과 연락처 연결하는 법",
+      "title": "[AI 활용팁] 클로드 코드가 작업하는 도중에 추가 지시 보내는 법",
       "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1CbVRxUnRoY1ZfbXVVOGhzYmREZ2RRM0Z4akNidngzMno0bWtYb2JEM0dvb0NMZjZvczh4YnVDT2hBSERTSVA4THJTb3J5Q00?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE84eldncmx5eHFJODdOX0U1VmR1bUhLLVdvUktGdmE1T0VUZzJmQ2tKTWhySkl3dlNfYlpndDZka1hZZElKTUM0S2JrUU1FSVk?oc=5",
+      "publishedAt": "2027-01-01"
+    },
+    {
+      "id": "pulse-ko-vibe-coding-games-3",
+      "category": "vibe-coding-games",
+      "lang": "ko",
+      "title": "대전대, AI기반 바이브코딩 활용 빅데이터 교육 운영",
+      "source": "충청뉴스",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbkF6ek8yVzRiSklBMi1rS1R5bHphbEVQMFlBYzZvV1BuQnI0RlJrcVlfNF9ORTI1QmF6YmpMQUIzanNZT3YtWHFXcllWLVlvajBpaXotR05JNlQ3RXJucVplOEI0S0ZpRU0xTw?oc=5",
       "publishedAt": "2026-12-31"
     },
     {
@@ -2637,22 +2637,13 @@
       "publishedAt": "2026-12-30"
     },
     {
-      "id": "pulse-en-free-courses-16",
+      "id": "pulse-en-free-courses-15",
       "category": "free-courses",
       "lang": "en",
       "title": "IIIT Surat, AICTE Offer Free AI Course for Engineering Faculty",
       "source": "Elets Technomedia",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNMzNNcWJBUUtWZmY1WFVpbkxXc1hldk12UUNzZkQtNEZUM2J4c0dFdkxjVzdCLUt5eUh4ZWpsWnh6S0I0UHJwTzRuSzhybEdYQXRoZlpXYlBlMGQwOUtpb2hjN0JMSUI2amRwV3NGemRNMzZUUnItLTZRZkxOZXRMUA?oc=5",
       "publishedAt": "2026-12-30"
-    },
-    {
-      "id": "pulse-en-free-courses-15",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Google Offers Free AI Course: Learn Artificial Intelligence in Just 5 Days - Aaj News",
-      "source": "Aaj TV",
-      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA5MHE3MGEtSThCVTh0TEdGY25xZlRmQmhSMHIxRldCTjZSWmEyOXpHNzZDRWc1WHpudDVFS1BCcy00dnJFSlBGeDRzVzTSAUxBVV95cUxQOTBxNzBhLUk4QlU4dExHRmNucWZUZkJoUjByMUZXQk42UlphMjl6Rzc2Q0VnNVh6bnQ1RUtQQnMtNHZyRUpQRng0c1c0?oc=5",
-      "publishedAt": "2026-12-29"
     },
     {
       "id": "pulse-en-ai-tips-19",
@@ -2673,6 +2664,15 @@
       "publishedAt": "2026-12-28"
     },
     {
+      "id": "pulse-en-free-courses-17",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
+      "source": "AICERTs",
+      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPZkRndUhxVGtUMDIxX3FFSmpLV1hYQlJUUE5vaW5KTHdtNDZVSmR0RUR3QU1HOTB5b3ZHVThNSFRVWkNtMGhnbnFrMzh2NUhXRHRfYUt3cVItV09lNDVCdFdfUEdhRFRneVVpTWVOMV9PTVRNRC1McUhFd3VHMDA5ZTJjbXJIU1NiZkhNVWc0c2FNQndjZF9tUE9Pc2FRb25ubEhDUkp4Z1U?oc=5",
+      "publishedAt": "2026-12-23"
+    },
+    {
       "id": "pulse-ko-ai-side-hustle-5",
       "category": "ai-side-hustle",
       "lang": "ko",
@@ -2682,7 +2682,7 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-en-free-courses-17",
+      "id": "pulse-en-free-courses-16",
       "category": "free-courses",
       "lang": "en",
       "title": "Amii says its free AI course for Canadians is now live",
