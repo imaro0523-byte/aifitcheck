@@ -350,6 +350,8 @@ KO_PRONUNCIATION_RULES: list[tuple[str, str]] = [
     (rf"{_L}FP8{_R}", "에프피팔"),
     (rf"{_L}FP4{_R}", "에프피사"),
     (rf"{_L}VRAM{_R}", "브이램"),
+    (rf"{_L}GPU-Z{_R}", "지피유 제트"),
+    (rf"{_L}CPU-Z{_R}", "씨피유 제트"),
     (rf"{_L}RAM{_R}", "램"),
     (rf"{_L}GPU{_R}", "지피유"),
     (rf"{_L}CPU{_R}", "씨피유"),

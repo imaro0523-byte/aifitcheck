@@ -139,6 +139,7 @@ class KoreanNumberTests(unittest.TestCase):
         self.assertEqual(say("USB 툴로 GTX 1650을 깨움"), "유에스비 툴로 지티엑스 1650을 깨움")
         self.assertEqual(say("DLSS 켜면 RGB도 번쩍"), "디엘에스에스 켜면 알지비도 번쩍")
         self.assertEqual(say("RX 7900 XTX"), "알엑스 7900 엑스티엑스")
+        self.assertEqual(say("GPU-Z로 확인"), "지피유 제트로 확인")
         self.assertEqual(say("512MB, 2TB, 3.5GHz"), "512메가, 2테라, 3.5기가헤르츠")
         for term in "GTX RTX DLSS USB GPU CPU NPU SSD HDD VRAM HBM HDMI PCIe NVMe AMD TSMC LLM GPT AI".split():
             script = {"beats": [{"narration": f"{term}를 켰음"}]}
