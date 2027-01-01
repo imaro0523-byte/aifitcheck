@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ko/</link>
     <description>100% 브라우저 로컬 진단, 맥미니·DGX 스파크 vs 클라우드 비교, AI 랭킹·검색 트렌드·데일리 뉴스.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:14:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:15:05 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ko.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — 로컬 AI 사양 진단 · 장비 비교 · 데일리 브리핑 (한국어)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ko/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ko/trends/</guid>
       <description>100% 브라우저 로컬 진단, 맥미니·DGX 스파크 vs 클라우드 비교, AI 랭킹·검색 트렌드·데일리 뉴스.</description>
+    </item>
+    <item>
+      <title>개발자들, AI 코딩 에이전트로 OLED 모니터 펌웨어 개조 외 2건</title>
+      <link>https://aispeclab.com/ko/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ko/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>스페이스X, 지능 지수 25점 높이고 작업 비용을 줄인 그록 5 베타 출시 외 3건</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ko/news/2026-12-14-daily-ai-briefing/</guid>
       <description>대규모 클라우드 모델의 도약, 로컬 개발 환경의 공급망 보안 리스크, 하드웨어 제약 속 에이전트 구동 전략을 점검합니다.</description>
       <pubDate>Sun, 13 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>오픈AI, 재정 압박 속 GPT-6.3 아스트라 전격 공개 및 코딩 에이전트용 &apos;No Slop UI&apos; 등장</title>
-      <link>https://aispeclab.com/ko/news/2026-12-13-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ko/news/2026-12-13-daily-ai-briefing/</guid>
-      <description>프라이버시 중심 로컬 AI 및 클라우드 하드웨어 호환성 브리핑</description>
-      <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs 5080 로컬 AI 비교 (2026): VRAM·속도·가격</title>

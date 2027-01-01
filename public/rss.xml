@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/</link>
     <description>Privacy-first 100% local browser Local AI hardware checker, technical guides, Anti-Scam official downloads, and Cloud AI comparisons.</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:14:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:15:05 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Local &amp; Cloud AI Hardware Compatibility Checker (EN)</title>
@@ -144,6 +144,20 @@
       <link>https://aispeclab.com/en/news/</link>
       <guid isPermaLink="true">https://aispeclab.com/en/news/</guid>
       <description>Daily curated digests combining Local &amp; Cloud AI releases, Reddit &amp; Hacker News community sentiment, and practical PC/Mac hardware impact.</description>
+    </item>
+    <item>
+      <title>개발자들, AI 코딩 에이전트로 OLED 모니터 펌웨어 개조 외 2건</title>
+      <link>https://aispeclab.com/ko/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ko/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Developers use AI coding agents to modify OLED monitor firmware (+2 more AI stories)</title>
+      <link>https://aispeclab.com/en/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/en/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>스페이스X, 지능 지수 25점 높이고 작업 비용을 줄인 그록 5 베타 출시 외 3건</title>
@@ -410,20 +424,6 @@
       <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-08-daily-ai-briefing/</guid>
       <description>How real developers are choosing between December’s closed flagships and brand-new open-weight models like Qwen4-35B-A3B, DeepSeek V4.1 Flash, and Kimi K3.1 Pro.</description>
       <pubDate>Mon, 07 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>연말 로컬 AI 그래픽카드 진실(8GB vs 12GB+), 맥북 M4 6개월 실사용 평 &amp; 가짜 AI 광고 주의보</title>
-      <link>https://aispeclab.com/ko/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ko/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>창간호에서는 레딧 r/LocalLLaMA, 퀘이사존·클리앙, 국내외 AI 유튜브에서 매일 반복되는 가장 실용적인 하드웨어 선택법과 보안 경고를 한눈에 정리했습니다.</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>Year-End GPU Buying Truth (8GB vs 12GB+), MacBook M4 Local AI Reviews &amp; Fake AI Ad Scams Alert</title>
-      <link>https://aispeclab.com/en/news/2026-12-07-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/en/news/2026-12-07-daily-ai-briefing/</guid>
-      <description>Our founding digest distills the top real-world lessons repeated daily across r/LocalLLaMA, Quasarzone, Clien, and YouTube AI security channels.</description>
-      <pubDate>Sun, 06 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs 5080 로컬 AI 비교 (2026): VRAM·속도·가격</title>

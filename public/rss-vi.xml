@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/vi/</link>
     <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
     <language>vi</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:14:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:15:05 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-vi.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — Kiểm tra cấu hình Local AI · So sánh PC vs Cloud (Tiếng Việt)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/vi/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/vi/trends/</guid>
       <description>Quét phần cứng WebGPU 100% cục bộ, tính chi phí mua máy bằng VNĐ và combo Cloud AI miễn phí 0đ.</description>
+    </item>
+    <item>
+      <title>Developers use AI coding agents to modify OLED monitor firmware (+2 more AI stories)</title>
+      <link>https://aispeclab.com/vi/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/vi/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs (+3 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-14-daily-ai-briefing/</guid>
       <description>Navigating massive cloud model leaps, supply chain security risks in local development, and hardware-constrained agent deployment.</description>
       <pubDate>Sun, 13 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>OpenAI Launches GPT-6.3 Astra Amid Financial Pressures; No Slop UI Emerges for Coding Agents</title>
-      <link>https://aispeclab.com/vi/news/2026-12-13-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/vi/news/2026-12-13-daily-ai-briefing/</guid>
-      <description>Your Privacy-First Local AI &amp; Cloud Hardware Compatibility Briefing</description>
-      <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 cho Local AI (2026): VRAM, Tốc độ &amp; Giá</title>
