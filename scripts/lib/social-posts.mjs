@@ -251,6 +251,19 @@ function markdownTable({ caption, headers, rows }) {
   return [`**${caption.en}**`, '', line(headers.en), line(headers.en.map(() => '---')), ...rows.map((r) => line(r.en))].join('\n');
 }
 
+const DEVTO_TAG = 'abotwrotethis';
+
+/**
+ * A guide this script saved and the owner has not reviewed yet. DEV also imports our RSS feed as a new
+ * draft every day: a title and one line, without this tag. Those must not hold the queue up.
+ */
+const savedByUs = (a) => [a.tag_list ?? a.tags ?? []].flat().join(',').split(/,\s*/).includes(DEVTO_TAG);
+
+export const guideAwaitingReview = (articles) => articles.find((a) => !a.published && savedByUs(a)) || null;
+
+/** Addresses that already have a real article, so an imported stub does not count as the guide. */
+export const devtoCovered = (articles) => articles.filter((a) => a.published || savedByUs(a)).map((a) => a.canonical_url).filter(Boolean);
+
 /**
  * DEV allows AI-assisted articles only when disclosed, and company-blog cross-posts only
  * under the company's own organization. Without an organization id this stays a draft.
@@ -268,7 +281,7 @@ export function devtoArticle(guide, site, organizationId) {
       title: guide.title.en,
       body_markdown: body.filter(Boolean).join('\n\n'),
       description: clip(guide.summary.en, 150),
-      tags: 'ai, hardware, llm, abotwrotethis',
+      tags: `ai, hardware, llm, ${DEVTO_TAG}`,
       canonical_url: guideUrl(guide, site),
       published: Boolean(organizationId),
       ...(organizationId ? { organization_id: Number(organizationId) } : {}),

@@ -18,6 +18,8 @@ import {
   blueskyRecord,
   daysSince,
   devtoArticle,
+  devtoCovered,
+  guideAwaitingReview,
   guidePost,
   newsPost,
   newsUrl,
@@ -148,12 +150,12 @@ async function postToBluesky() {
 async function postToDevto() {
   const headers = { 'api-key': env('DEVTO_API_KEY'), Accept: 'application/vnd.forem.api-v1+json' };
   const mine = await request('https://dev.to/api/articles/me/all?per_page=1000', { headers });
-  // Drafts carry no date, so an unpublished one means "wait until it is reviewed".
-  if (mine.some((a) => !a.published && a.canonical_url?.startsWith(SITE))) {
-    console.log('[social] Dev.to: a draft is still waiting for review.');
+  const waiting = guideAwaitingReview(mine);
+  if (waiting) {
+    console.log(`[social] Dev.to: a draft is still waiting for review: ${waiting.title}`);
     return;
   }
-  const guide = nextGuide(guides, mine.map((a) => a.canonical_url), SITE);
+  const guide = nextGuide(guides, devtoCovered(mine), SITE);
   if (!guide || daysSince(mine.map((a) => a.published_at).filter(Boolean)) < 7) {
     console.log('[social] Dev.to: nothing due this week.');
     return;
