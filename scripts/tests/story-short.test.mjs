@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { resolveStorySiteUrl, storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
-import { loadBankStories, mergeCandidates, pickPrompt, verifyPrompt, verifyPromptEn, viewerProblems, viewerPrompt, viewerPromptEn, writePrompt, writePromptEn } from '../write-story-short.mjs';
+import { loadBankStories, mergeCandidates, pickPrompt, sameEvent, verifyPrompt, verifyPromptEn, viewerProblems, viewerPrompt, viewerPromptEn, writePrompt, writePromptEn } from '../write-story-short.mjs';
 
 const SOURCE = 'Two broken phones bought for $340 run a 35B model at 25 tokens per second with 14GB each.';
 const topics = ['phone', 'dollar', 'ram'];
@@ -220,4 +220,19 @@ test('English story validation, prompts, and UTM conversion links work cleanly',
   assert.match(pEn, /viral English YouTube Shorts/);
   assert.match(verifyPromptEn(enStory, { published: '2026-12-30', title: 'Phones', body: enSource }, ''), /Check a short English video script/);
   assert.match(viewerPromptEn(enStory), /ordinary English-speaking viewer/);
+});
+
+test('two reports of one event are recognised, two events around one card are not', () => {
+  const wccf = { url: 'https://wccftech.com/nvidia-geforce-gtx-1650-goes-rtx-hidden-2304-cuda-cores-rt-tensor-cores-unlocked-cyberpunk-2077-runs-up-to-3-54x-faster/' };
+  const toms = { url: 'https://www.tomshardware.com/pc-components/gpus/gtx-1650-owner-unlocks-full-rtx-2070-core-count-from-salvaged-tu106-silicon-on-budget-card-software-tool-takes-card-from-896-to-2-304-cuda-cores-and-wakes-up-dormant-tensor-cores' };
+  const tape = { url: 'https://www.tomshardware.com/pc-components/gpus/used-gtx-1650-has-tape-on-its-vram-chips' };
+  assert.equal(sameEvent(wccf, toms), true);
+  assert.equal(sameEvent(wccf, tape), false);
+  assert.equal(sameEvent({ title: '제목만 있음', url: '' }, toms), false);
+});
+
+test('the picker is told which events the channel already covered', () => {
+  const list = [{ source: 'S', title: 'T' }];
+  assert.match(pickPrompt(list, [{ title: '1650 근황', url: 'https://a.b/c' }]), /ALREADY TOLD[\s\S]*1650 근황/);
+  assert.doesNotMatch(pickPrompt(list), /ALREADY TOLD/);
 });

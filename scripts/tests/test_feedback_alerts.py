@@ -1,0 +1,101 @@
+"""New comments and listing changes reach the owner once, in the daytime, and nothing is posted by itself."""
+
+import datetime as dt
+import sys
+import unittest
+from pathlib import Path
+from unittest import mock
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import feedback_triage as ft  # noqa: E402
+
+NOON = dt.datetime(2027, 1, 1, 12, tzinfo=ft.KST)
+NIGHT = dt.datetime(2027, 1, 1, 4, tzinfo=ft.KST)
+
+
+def comment(**over) -> dict:
+    return {"sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
+            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, **over}
+
+
+class NotifyTests(unittest.TestCase):
+    def send(self, inbox: dict, now: dt.datetime = NOON, ok: bool = True) -> list[str]:
+        with mock.patch.object(ft.tg_mod, "say", return_value=ok) as say:
+            ft.notify_owner(inbox, now)
+        return [c.args[0] for c in say.call_args_list]
+
+    def test_a_comment_is_sent_once(self):
+        inbox = {"items": [comment()]}
+        self.assertIn("고맙습니다", self.send(inbox)[0])
+        self.assertEqual(self.send(inbox), [])
+
+    def test_night_and_failed_messages_wait(self):
+        inbox = {"items": [comment()], "alerts": ["목록 변경"]}
+        self.assertEqual(self.send(inbox, NIGHT), [])
+        self.send(inbox, ok=False)
+        self.assertEqual(len(self.send(inbox)), 2)
+        self.assertEqual(inbox["alerts"], [])
+
+    def test_an_insult_gets_no_reply_suggestion(self):
+        text = self.send({"items": [comment(verdict="spam_or_troll")]})[0]
+        self.assertIn("권하지 않습니다", text)
+        self.assertNotIn("고맙습니다", text)
+
+    def test_handled_comments_stay_silent(self):
+        self.assertEqual(self.send({"items": [comment(replyStatus="replied"), comment(ownerStatus="ignored")]}), [])
+
+
+class ListingTests(unittest.TestCase):
+    REQ = [{"repo": "o/r", "number": 1, "autoCloseDays": 14}]
+
+    def check(self, known: dict, state: str = "open", merged=None, updated: str = "2026-12-31T00:00:00Z"):
+        pr = {"state": state, "merged_at": merged, "updated_at": updated}
+        with mock.patch.object(ft, "LISTING_REQUESTS", self.REQ), mock.patch.object(ft, "http_get_json", return_value=pr):
+            return ft.check_listing_requests(known, dt.datetime(2027, 1, 1, tzinfo=dt.timezone.utc))
+
+    def test_first_look_is_silent_and_a_change_is_reported_once(self):
+        known, alerts, _ = self.check({})
+        self.assertEqual(alerts, [])
+        known, alerts, _ = self.check(known, "closed")
+        self.assertIn("닫힘", alerts[0])
+        self.assertEqual(self.check(known, "closed")[1], [])
+
+    def test_a_merge_is_a_listing(self):
+        known = self.check({})[0]
+        _, alerts, status = self.check(known, "closed", merged="2027-01-01T00:00:00Z")
+        self.assertIn("등록 완료", alerts[0])
+        self.assertIn("등록 1", status)
+
+    def test_warns_once_before_the_auto_close(self):
+        known, alerts, _ = self.check({}, updated="2026-12-21T00:00:00Z")
+        self.assertIn("자동으로 닫힙니다", alerts[0])
+        self.assertEqual(self.check(known, updated="2026-12-21T00:00:00Z")[1], [])
+
+    def test_a_failed_lookup_keeps_the_last_state(self):
+        known = self.check({})[0]
+        with mock.patch.object(ft, "LISTING_REQUESTS", self.REQ), mock.patch.object(ft, "http_get_json", side_effect=OSError):
+            states, alerts, status = ft.check_listing_requests(known)
+        self.assertEqual((states, alerts), (known, []))
+        self.assertIn("조회 실패 1", status)
+
+
+class CollectTests(unittest.TestCase):
+    def test_bluesky_replies_by_others_are_collected(self):
+        post = {"uri": "at://me/app.bsky.feed.post/1", "replyCount": 2, "record": {"text": "post"}}
+        reply = lambda who: {"post": {"uri": f"at://{who}/app.bsky.feed.post/2", "author": {"handle": who}, "record": {"text": "hi"}}}  # noqa: E731
+        with mock.patch.object(ft, "http_get_json", side_effect=[{"feed": [{"post": post}]}, {"thread": {"replies": [reply("me"), reply("you")]}}]):
+            items, _ = ft.fetch_bluesky_replies("me")
+        self.assertEqual([i["author"] for i in items], ["you"])
+
+    def test_the_english_channel_cannot_be_answered_from_the_korean_account(self):
+        thread = {"id": "t", "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "x"}, "textDisplay": "hi", "videoId": "v"}}}}
+        own = {"id": "o", "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "KR"}, "textDisplay": "link"}}}}
+        yt = mock.MagicMock()
+        yt.commentThreads().list().execute.return_value = {"items": [thread, own]}
+        with mock.patch.object(ft.yt_mod, "TOKEN_PATH", Path(__file__)), mock.patch.object(ft.yt_mod, "get_youtube_service", return_value=yt):
+            items, _ = ft.fetch_youtube_comments("EN", ("KR",), can_reply=False)
+        self.assertEqual([(i["source"], i["canAutoReply"]) for i in items], [("youtube-en", False)])
+
+
+if __name__ == "__main__":
+    unittest.main()

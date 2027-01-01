@@ -86,6 +86,12 @@ const WORDS = [
   [9, /\bnine\b|아홉/i], [10, /\bten\b/i], [11, /\beleven\b/i], [12, /\btwelve\b/i],
 ];
 
+const COUNT_WORDS = { a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+// "one million", "a million-token window", "per million tokens". "Millions of" is not a number.
+const SPELLED_SCALE_RE = /(?<![\d.,]\s?-?)\b(?:(a|one|two|three|four|five|six|seven|eight|nine|ten)[\s-])?(thousand|million|billion|trillion)\b/gi;
+const ONE_PERIOD_RE = /\ban?\s(?:year|month|week|day|hour|minute|second)\b/i;
+const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
 /** Every way a digit group can be read: "1,250" is 1250 in English and 1.25 in Spanish. */
 function readings(raw) {
   if (/^\d+$/.test(raw)) return [Number(raw)];
@@ -161,6 +167,16 @@ function sourceNumbers(source) {
     const month = `(?:${names})[a-z]*\\.?`;
     if (new RegExp(`\\b${month}\\s+(?:de\\s+)?\\d|\\d\\s+(?:de\\s+)?${month}`, 'i').test(source)) values.add(i + 1);
   });
+  MONTH_NAMES.forEach((name, i) => {
+    // "May" and "March" are also ordinary words, so those two need a date-like word in front.
+    const lead = name === 'May' || name === 'March' ? '\\b(?:[Ii]n|[Ss]ince|[Uu]ntil|[Bb]y|[Ee]arly|[Ll]ate|[Ll]ast|[Tt]his|[Nn]ext) ' : '\\b';
+    if (new RegExp(`${lead}${name}\\b`).test(source)) values.add(i + 1);
+  });
+  for (const [, count, scale] of String(source || '').matchAll(SPELLED_SCALE_RE)) {
+    values.add(COUNT_WORDS[(count || 'one').toLowerCase()] * SCALE[scale.toLowerCase()]);
+  }
+  if (/\bdecade\b/i.test(source)) values.add(10);
+  if (ONE_PERIOD_RE.test(source)) values.add(1);
   for (const [value, re] of TIMES_WORDS) if (re.test(source)) values.add(`x${value}`);
   WORDS.forEach(([value, re]) => {
     const times = new RegExp(`(?:${re.source})[\\s-]?(?:times|fold)`, 'i');

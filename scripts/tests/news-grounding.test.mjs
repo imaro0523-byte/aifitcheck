@@ -179,3 +179,23 @@ test('units directly followed by a Korean or Japanese particle are still read', 
   assert.deepEqual(unsupportedNumbers('GSM8K scores', "'GSM8K'에서는, GSM8K에서"), []);
   assert.deepEqual(unsupportedNumbers('10x로 증가', 'costs $10'), [10]);
 });
+
+test('spelled-out scales, bare month names and periods in the source count as numbers', () => {
+  for (const [text, source] of [
+    ['100만 토큰', 'It has a million-token context window.'],
+    ['100만 토큰당 0.3달러', 'It costs $0.3 per million tokens.'],
+    ['200만 명', 'Two million people use it.'],
+    ['11월', 'The test started in November.'],
+    ['5월', 'It shipped in May.'],
+    ['10년', 'The first change in a decade.'],
+    ['1개월', 'It took a month.'],
+  ]) assert.deepEqual(unsupportedNumbers(text, source), [], `${text} <- ${source}`);
+});
+
+test('the wider reading does not prove numbers the source never gave', () => {
+  assert.deepEqual(unsupportedNumbers('100만 토큰', 'Millions of people use it.'), [1000000]);
+  assert.deepEqual(unsupportedNumbers('100만 토큰', 'It has 5 million users.'), [1000000]);
+  assert.deepEqual(unsupportedNumbers('200만 명', 'One million people use it.'), [2000000]);
+  assert.deepEqual(unsupportedNumbers('5월', 'It may ship soon.'), [5]);
+  assert.deepEqual(unsupportedNumbers('12월', 'It shipped in November.'), [12]);
+});
