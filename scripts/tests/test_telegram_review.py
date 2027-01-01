@@ -263,6 +263,7 @@ class ReviewGateTests(Sandbox):
         got = self._run(["a-ko.mp4", "b-ko.mp4"], {"a-ko.mp4": "rejected", "b-ko.mp4": "approved"})
         self.assertEqual(got, (0, ["b-ko.mp4"]))
         self.assertIn("https://y/x", self.said()[0])
+        self.assertFalse(any("X 초안" in t for t in self.said()))
 
     def test_approval_waits_for_the_slot_but_publish_now_does_not(self) -> None:
         for limits in ({"spacing": 1.0}, {"uploads": 2}, {"window": False}):
@@ -308,6 +309,7 @@ class ReviewGateTests(Sandbox):
             self.assertEqual(seen, ["en", "ko"])
         self.assertEqual(self.report["channel"], "en")
         self.assertIn("영어 채널", self.said()[0])
+        self.assertIn("X 초안", self.said()[1])
 
     def test_old_english_cards_and_a_login_to_another_channel_publish_nothing(self) -> None:
         self.assertEqual(self._run(["guide-a-en.mp4"], lang="en"), (0, []))
