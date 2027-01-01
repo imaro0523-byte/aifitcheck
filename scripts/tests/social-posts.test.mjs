@@ -7,6 +7,8 @@ import {
   daysSince,
   DEVICE_CAMPAIGN_POSTS,
   devtoArticle,
+  devtoCovered,
+  guideAwaitingReview,
   extractHashtagFacets,
   guidePost,
   newsPost,
@@ -124,4 +126,15 @@ test('hashtag facets compute accurate UTF-8 byte offsets even after multibyte ch
   const buf = Buffer.from(txt, 'utf8');
   assert.equal(buf.subarray(facets[0].index.byteStart, facets[0].index.byteEnd).toString('utf8'), '#LocalAI');
   assert.equal(buf.subarray(facets[1].index.byteStart, facets[1].index.byteEnd).toString('utf8'), '#AppleSilicon');
+});
+
+test('drafts that DEV imports from our feed do not hold up the weekly guide', () => {
+  const imported = { published: false, canonical_url: `${SITE}/en/news/x/`, tag_list: [] };
+  const ours = { published: false, title: 'G', canonical_url: `${SITE}/en/guides/g/`, tag_list: ['ai', 'abotwrotethis'] };
+  assert.equal(guideAwaitingReview([imported]), null);
+  assert.equal(guideAwaitingReview([imported, ours]), ours);
+  assert.equal(guideAwaitingReview([{ ...ours, tag_list: 'ai, abotwrotethis' }])?.title, 'G');
+  assert.equal(guideAwaitingReview([{ ...ours, published: true }]), null);
+  assert.deepEqual(devtoCovered([imported, ours]), [ours.canonical_url]);
+  assert.deepEqual(devtoCovered([{ ...imported, published: true }]), [imported.canonical_url]);
 });
