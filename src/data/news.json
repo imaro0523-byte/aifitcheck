@@ -1,6 +1,180 @@
 {
-  "lastSynced": "2027-01-01",
+  "lastSynced": "2027-01-02",
   "issues": [
+    {
+      "slug": "2027-01-02-daily-ai-briefing",
+      "issueNumber": 21,
+      "date": "2027-01-02",
+      "badge": {
+        "en": "Issue #21 · 2027-01-02",
+        "ko": "제21호 · 2027-01-02 데일리 브리핑",
+        "ja": "第21号 · 2027-01-02",
+        "es": "Edición #21 · 2027-01-02"
+      },
+      "title": {
+        "en": "Developers use AI coding agents to modify OLED monitor firmware (+2 more AI stories)",
+        "ko": "개발자들, AI 코딩 에이전트로 OLED 모니터 펌웨어 개조 외 2건",
+        "ja": "開発者らがAIコーディングエージェントでOLEDモニターのファームウェアを改造 ほか2件",
+        "es": "Desarrolladores usan agentes de programación con IA para modificar el firmware de monitores OLED y 2 más"
+      },
+      "subtitle": {
+        "en": "Written from the original articles, with every figure checked against its source.",
+        "ko": "원문을 직접 읽고 쓴 소식입니다. 본문의 숫자는 모두 출처와 대조했습니다.",
+        "ja": "元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。",
+        "es": "Escrito a partir de los artículos originales, con cada cifra contrastada con su fuente."
+      },
+      "tldr": {
+        "en": [
+          "Developers used OpenAI Codex and Anthropic Claude Opus 5.5 to reverse-engineer and modify firmware on MSI and Gigabyte OLED monitors, unlocking hidden settings without replacing hardware.",
+          "An investigation by The Times found a Sri Lankan online course charging £17 per attendee to teach people how to use ChatGPT and fake British pages to earn Facebook engagement payouts from racist AI-generated videos.",
+          "Cloud management provider Bespin Global announced its 2027 plan to roll out a 7 Layer AI Stack and security framework while reporting that 511 internal AI agents save it 36,800 work hours per year."
+        ],
+        "ko": [
+          "개발자들이 오픈AI 코덱스와 앤트로픽 클로드 오퍼스 5.5를 활용해 MSI와 기가바이트 OLED 모니터 펌웨어를 역설계하고 수정해 부품 교체 없이 숨겨진 기능을 열었습니다.",
+          "더타임스 조사 결과 스리랑카의 한 온라인 강의가 수강생 1인당 17파운드를 받고 챗GPT와 영국 현지 사칭 페이지를 활용해 인종차별적 AI 영상으로 페이스북 수익을 올리는 법을 가르치고 있는 것으로 나타났습니다.",
+          "클라우드 관리 기업 베스핀글로벌이 7 레이어 AI 스택과 보안 체계를 중심으로 한 2027년 계획을 발표하며 사내 AI 에이전트 511개로 연간 3만6800시간의 업무시간을 줄이고 있다고 밝혔습니다."
+        ],
+        "ja": [
+          "開発者らがOpenAIのCodexやAnthropicのClaude Opus 5.5を使い、MSIとGigabyteのOLEDモニターのファームウェアを解析・改変して、部品交換なしに隠れた機能を有効化しました。",
+          "英タイムズ紙の調査により、スリランカのオンライン講座が1人17ポンドで、ChatGPTや英国の事業者になりすましたページを使い差別的なAI生成動画でFacebookの収益を得る手法を教えていることが明らかになりました。",
+          "クラウド管理企業のBespin Globalが、7 Layer AI Stackとセキュリティ体制を軸とする2027年計画を発表し、社内AIエージェント511体で年間3万6800時間の業務時間を削減していると明らかにしました。"
+        ],
+        "es": [
+          "Unos desarrolladores usaron Codex de OpenAI y Claude Opus 5.5 de Anthropic para aplicar ingeniería inversa y modificar el firmware de monitores OLED de MSI y Gigabyte, desbloqueando funciones ocultas sin cambiar piezas.",
+          "Una investigación de The Times reveló que un curso en línea en Sri Lanka cobra 17 libras por asistente para enseñar a usar ChatGPT y páginas británicas falsas con el fin de obtener pagos de Facebook mediante videos racistas generados con IA.",
+          "El proveedor de gestión en la nube Bespin Global anunció su plan para 2027 con el marco 7 Layer AI Stack y medidas de seguridad, al tiempo que informó que sus 511 agentes internos de IA ahorran 36.800 horas de trabajo al año."
+        ]
+      },
+      "stories": [
+        {
+          "id": "2027-01-02-am-1",
+          "category": "coding-agent",
+          "headline": {
+            "en": "Developers use AI coding agents to modify OLED monitor firmware",
+            "ko": "개발자들, AI 코딩 에이전트로 OLED 모니터 펌웨어 개조",
+            "ja": "開発者らがAIコーディングエージェントでOLEDモニターのファームウェアを改造",
+            "es": "Desarrolladores usan agentes de programación con IA para modificar el firmware de monitores OLED"
+          },
+          "summary": {
+            "en": "According to TechPowerUp, a developer used ChatGPT and Codex to reverse-engineer MSI MPG 322URX QD-OLED firmware, adding anti-flicker, brightness, and color calibration controls that were largely hidden in the existing firmware; in the developer's own test on a 5% white window, a smartphone sensor reading rose from 603 lux to 1833 lux, about 3 times higher. Separately, a Reddit user reported modifying 1 byte of Gigabyte OLED monitor firmware with Claude Opus 5.5 to let users disable automatic dimming, though both cases were single-monitor tests that carry risks of device failure, voided warranties, and unverified effects on panel lifespan. The report also notes AI labs applying coding models to hardware and chip design, including OpenAI reporting 10 to 13% smaller circuit area on some arithmetic units for its Jalapeño chip and up to 14% PPA gains in GPU circuits with AMD, and MiniMax announcing an FPGA-verified AI accelerator designed with its M4 model.",
+            "ko": "테크파워업에 따르면 한 개발자는 챗GPT와 코덱스로 MSI MPG 322URX QD-OLED 모니터 펌웨어를 역설계해 기존 펌웨어에 숨겨져 있던 깜빡임 방지, 밝기 조절, 색상 보정 기능을 추가했으며, 화면 5%를 흰색으로 표시한 자체 실험에서 스마트폰 조도 센서 값이 603럭스에서 1833럭스로 약 3배 높아졌습니다. 별도로 한 레딧 이용자는 클로드 오퍼스 5.5로 기가바이트 OLED 모니터 펌웨어에서 1바이트를 수정해 자동 밝기 저하 기능을 끌 수 있게 했으나, 두 사례 모두 모니터 한 대씩을 대상으로 한 실험으로 기기 고장, 보증 상실, 패널 수명 미검증 위험이 따릅니다. 기사는 AI 기업들이 하드웨어와 반도체 설계로도 AI 코딩을 넓히고 있다며, 오픈AI가 자체 칩 할라페뇨 일부 연산 장치 회로 면적을 10~13% 줄이고 AMD와 협력해 GPU 일부 회로 PPA 지표를 최대 14% 개선했으며, 미니맥스도 M4 모델로 설계한 AI 가속기를 FPGA에서 검증했다고 전했습니다.",
+            "ja": "TechPowerUpによると、ある開発者がChatGPTとCodexでMSI MPG 322URX QD-OLEDモニターのファームウェアを解析し、既存のファームウェアに隠れていたちらつき防止、輝度調整、色補正機能を追加し、画面の5%を白表示にした独自テストではスマートフォンの照度センサー値が603ルクスから1833ルクスへと約3倍になりました。別にRedditのユーザーもClaude Opus 5.5でGigabyteのOLEDモニターのファームウェアを1バイト修正して自動減光をオフにできるようにしましたが、いずれもモニター1台での実験であり、故障や保証対象外になる恐れ、パネル寿命への未検証の影響があります。記事はAI企業がハードウェアや半導体設計にもAIコーディングを広げていると伝えており、OpenAIは自社チップJalapeñoの一部演算回路の面積を10〜13%削減しAMDとの協力でGPU一部回路のPPA指標を最大14%改善したとし、MiniMaxもM4モデルで設計したAIアクセラレータをFPGAで検証したと発表しました。",
+            "es": "Según TechPowerUp, un desarrollador usó ChatGPT y Codex para aplicar ingeniería inversa al firmware de un monitor MSI MPG 322URX QD-OLED y añadir controles contra parpadeos, de brillo y de calibración de color que en gran parte estaban ocultos; en su propia prueba con un 5% de pantalla blanca, un sensor de teléfono pasó de 603 lux a 1833 lux, unas 3 veces más. Por separado, un usuario de Reddit informó haber modificado 1 byte del firmware de un monitor OLED de Gigabyte con Claude Opus 5.5 para desactivar la atenuación automática, aunque ambos casos fueron pruebas en un solo monitor con riesgo de fallos, pérdida de garantía y efectos no verificados en la vida útil del panel. El artículo también señala el uso de modelos de programación en diseño de hardware y chips: OpenAI informó reducciones de 10 a 13% en el área de circuitos de algunas unidades aritméticas de su chip Jalapeño y mejoras de hasta 14% en PPA de circuitos de GPU junto con AMD, mientras MiniMax anunció un acelerador de IA diseñado con su modelo M4 y verificado en FPGA."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Users shopping for monitors or peripherals should still rely on official manufacturer features and warranties rather than unofficial AI-modified firmware, which can break hardware and void support. For developers working on embedded firmware or hardware debugging, cloud coding agents are becoming practical tools for analyzing binaries.",
+            "ko": "모니터나 주변기기를 고를 때는 기기 고장과 보증 상실 위험이 있는 비공식 AI 개조 펌웨어보다 제조사의 공식 기능과 보증을 기준으로 삼아야 합니다. 반면 임베디드 펌웨어나 하드웨어 분석 작업을 하는 개발자에게는 클라우드 코딩 에이전트가 바이너리 분석 도구로 활용 범위를 넓히고 있습니다.",
+            "ja": "モニターや周辺機器を選ぶ際は、故障や保証喪失のリスクがある非公式のAI改造ファームウェアではなく、メーカー公式の機能と保証を基準にすべきです。一方、組み込みファームウェアやハードウェア解析を行う開発者にとって、クラウドのコーディングエージェントはバイナリ解析に使える実用的な手段になりつつあります。",
+            "es": "Quienes elijan un monitor o periférico deben basarse en las funciones oficiales y la garantía del fabricante, no en firmware no oficial modificado con IA que puede dañar el equipo y anular la cobertura. Para desarrolladores que trabajan con firmware embebido o depuración de hardware, los agentes de programación en la nube se están volviendo herramientas útiles para analizar binarios."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219104"
+        },
+        {
+          "id": "2027-01-02-am-2",
+          "category": "community-pulse",
+          "headline": {
+            "en": "The Times: Sri Lankan online academy trains hundreds to monetize AI-generated hate videos on Facebook",
+            "ko": "더타임스, 스리랑카 온라인 학원이 수백 명에게 페이스북용 AI 혐오 영상 수익화 교육 보도",
+            "ja": "英タイムズ紙、スリランカのオンライン講座がFacebook向けAIヘイト動画の収益化を数百人に指導と報道",
+            "es": "The Times informa que una academia en línea en Sri Lanka entrena a cientos para monetizar videos de odio con IA en Facebook"
+          },
+          "summary": {
+            "en": "The Times observed nearly 300 paying students in a single online class run by Geeth Sooriyapura's Soori Academy, earning about £5,000 from that session, and reports he has taught thousands of people to use ChatGPT and false UK page locations to generate divisive videos for Facebook engagement payouts. One active student page with 12,000 followers used the address and phone number of a 70-year-old London garage without its knowledge, and Sooriyapura claims to have earned $300,000 from Facebook after opening the academy in 2024, though in 2025 he denied wrongdoing and said he only taught Facebook monetization. Although a November 2025 investigation linked his network to 128 pages and groups with about 1.6 million followers and Meta said it removed flagged pages, The Times reports Meta has refused to remove his three main accounts.",
+            "ko": "더타임스는 기스 수리야푸라가 운영하는 수리 아카데미의 한 온라인 수업에서 300명 가까운 유료 수강생이 참여해 한 차례 수업만으로 약 5000파운드의 수익을 올린 현장을 확인했으며, 그가 수천 명에게 챗GPT와 영국 위치 사칭 페이지를 이용해 페이스북 참여 수익용 자극적 영상을 만드는 법을 가르쳤다고 보도했습니다. 팔로워 1만2000명을 보유한 한 수강생 페이지는 70년 된 런던 정비소의 주소와 전화번호를 무단 사용했으며, 2024년 아카데미를 연 수리야푸라는 페이스북으로 30만달러를 벌었다고 주장하지만 2025년에는 잘못을 부인하며 페이스북 수익화만 가르쳤다고 말했습니다. 2025년 11월 합동 조사에서 그의 네트워크가 팔로워 약 160만명 규모의 페이지와 그룹 128개와 연결된 것으로 드러나 메타가 신고된 페이지를 삭제했다고 밝혔지만, 더타임스는 메타가 그의 주요 계정 3개 삭제를 거부했다고 전했습니다.",
+            "ja": "タイムズ紙は、ギース・スリヤプラ氏が運営するSoori Academyの1回のオンライン講座に300人近い有料受講生が参加して約5000ポンドの収益を上げているのを確認し、これまでに数千人へChatGPTや英国の所在地を偽装したページを使ってFacebookの収益向け過激動画を作る手法を教えてきたと報じました。フォロワー1万2000人の受講生ページは70年の歴史を持つロンドンの修理工場の住所と電話番号を無断使用しており、2024年に講座を開いたスリヤプラ氏はFacebookから30万ドルを得たと主張していますが、2025年には不正を否定し収益化を教えただけだと述べています。2025年11月の合同調査で彼のネットワークが合計約160万人のフォロワーを持つ128のページとグループと結び付けられ、Metaは通報されたページを削除したと説明しましたが、タイムズ紙によるとMetaは彼の主要アカウント3件の削除を拒んでいます。",
+            "es": "The Times observó a casi 300 alumnos de pago en una sola clase en línea de la Soori Academy de Geeth Sooriyapura, lo que le generó unas 5.000 libras en esa sesión, e informó que ha enseñado a miles de personas a usar ChatGPT y ubicaciones falsas del Reino Unido para crear videos divisivos que cobran por interacción en Facebook. Una página activa de alumnos con 12.000 seguidores usaba sin permiso la dirección y el teléfono de un taller londinense de 70 años; Sooriyapura afirma haber ganado 300.000 dólares en Facebook desde que abrió la academia en 2024, aunque en 2025 negó irregularidades y dijo que solo enseñaba monetización en Facebook. Pese a que una investigación de noviembre de 2025 vinculó su red con 128 páginas y grupos con unos 1,6 millones de seguidores y Meta afirmó haber eliminado páginas reportadas, The Times señala que Meta se ha negado a retirar sus tres cuentas principales."
+          },
+          "communityReaction": {
+            "en": "Hacker News commenters largely blame social media engagement payouts and recommendation algorithms on platforms such as Facebook, Instagram, and YouTube for making divisive AI content profitable, while questioning why Meta and ad networks are not held accountable. Others note that profit-driven propaganda predates AI and is also amplified by domestic politicians and media, with proposed responses ranging from direct UK account blocking to relying on trusted subnets or paid news.",
+            "ko": "해커뉴스 댓글에서는 페이스북과 인스타그램, 유튜브 같은 플랫폼의 참여 기반 수익 배분과 추천 알고리즘이 자극적 AI 콘텐츠를 돈벌이로 만들고 있다는 비판이 주를 이루며, 메타와 광고 네트워크가 책임을 지지 않는 이유를 묻는 의견이 많습니다. 한편 수익 목적의 선전은 AI 이전부터 있었고 현지 정치인과 언론도 비슷한 주장을 퍼뜨린다는 시각과 함께, 영국이 계정을 직접 차단해야 한다는 주장부터 신뢰 네트워크나 유료 정보로의 이동을 예상하는 의견까지 대응책이 엇갈렸습니다.",
+            "ja": "Hacker Newsのコメントでは、FacebookやInstagram、YouTubeなどのエンゲージメント報酬や推薦アルゴリズムが分断をあおるAIコンテンツを収益源にしているとの批判が多く、Metaや広告ネットワークの責任を問う声が目立ちます。一方で、利益目的のプロパガンダはAI以前から存在し国内の政治家やメディアも同様の主張を広げているという指摘もあり、英国による直接的なアカウント遮断を求める意見から信頼できるネットワークや有料情報への移行を予想する声まで対応策は分かれています。",
+            "es": "Los comentarios en Hacker News culpan sobre todo a los pagos por interacción y a los algoritmos de recomendación de plataformas como Facebook, Instagram y YouTube por volver rentable el contenido divisivo con IA, y cuestionan que Meta y las redes publicitarias no rindan cuentas. Otros señalan que la propaganda con fines de lucro es anterior a la IA y también la difunden políticos y medios locales, con propuestas que van desde el bloqueo directo de cuentas por parte del Reino Unido hasta depender de redes de confianza o información de pago."
+          },
+          "hardwareTakeaway": {
+            "en": "This case does not depend on specialized local hardware because the network relies on cloud services like ChatGPT and social platform monetization. For people choosing cloud AI and social platforms, it highlights how content moderation policies and automated-content enforcement remain weak points.",
+            "ko": "이 사례는 챗GPT 같은 클라우드 서비스와 소셜 플랫폼 수익화 구조를 활용하므로 별도의 고성능 로컬 하드웨어가 필요하지 않습니다. 클라우드 AI와 소셜 플랫폼을 선택하거나 이용하는 독자에게는 AI 생성 콘텐츠 단속과 플랫폼 관리 정책의 허점을 보여주는 사례입니다.",
+            "ja": "この事例はChatGPTなどのクラウドサービスとSNSの収益化仕組みを利用しているため、専用のローカルハードウェアは不要です。クラウドAIやSNSを選ぶ利用者にとっては、AI生成コンテンツの監視やプラットフォームの対策ポリシーに課題が残っていることを示しています。",
+            "es": "Este caso no depende de hardware local especializado porque la red utiliza servicios en la nube como ChatGPT y programas de monetización social. Para quienes eligen plataformas de IA en la nube y redes sociales, deja ver las debilidades actuales en la moderación de contenido generado por IA."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite"
+        },
+        {
+          "id": "2027-01-02-am-3",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Bespin Global outlines 2027 enterprise AI stack and reports running 511 internal agents",
+            "ko": "베스핀글로벌, 2027년 기업용 7 레이어 AI 스택 제시…사내 AI 에이전트 511개 운영",
+            "ja": "Bespin Global、2027年の企業向け7層AIスタックを提示し社内AIエージェント511体の運用を公表",
+            "es": "Bespin Global presenta su estrategia empresarial de IA para 2027 e informa que opera 511 agentes internos"
+          },
+          "summary": {
+            "en": "In a January 1 address, CEO Huh Yang-ho said Bespin Global will introduce a 7 Layer AI Stack covering infrastructure, data pipelines, model management, agent development, governance, and security, while building an AI Safeguard compliance system and upgrading its HelpNow AutoMSP tool. The company says its role as a cloud managed service provider is shifting from operating infrastructure to linking AI deployments to business outcomes across enterprise systems. Bespin Global also reported 12.3 billion won in cumulative South Korean public-sector digital service contracts over the past 3 years, selection as an OpenAI Select Partner, and 511 internal AI agents currently running to save 36,800 hours annually.",
+            "ko": "허양호 대표는 1월 1일 신년사에서 인프라, 데이터 파이프라인, 모델 관리, 에이전트 구축, 거버넌스와 보안을 아우르는 7 레이어 AI 스택을 제시하고 AI 세이프가드 체계 구축과 헬프나우 오토MSP 고도화를 추진한다고 밝혔습니다. 회사는 클라우드 관리 서비스 기업의 역할이 인프라 운영에서 기업 업무 시스템과 AI를 연결해 성과를 내는 방향으로 옮겨가고 있다고 설명했습니다. 또한 최근 3년간 조달청 디지털서비스 누적 계약금액 123억원, 오픈AI 셀렉트 파트너 선정과 함께 임직원이 발굴한 511개 사내 AI 에이전트를 상시 운영해 연간 3만6800시간을 절감하고 있다고 밝혔습니다.",
+            "ja": "ホ・ヤンホ代表は1月1日の年頭所感で、インフラ、データパイプライン、モデル管理、エージェント構築、ガバナンスとセキュリティを網羅する7 Layer AI Stackを提示し、AI Safeguard体制の構築とHelpNow AutoMSPの高度化を進めると述べました。同社はクラウド管理サービス企業の役割がインフラ運用から既存業務システムとAIを結んで成果を出すことへ移っていると説明しています。また、直近3年間の公共デジタルサービス累計契約額が123億ウォンに達し、OpenAIのSelect Partnerに選ばれたほか、社内で511体のAIエージェントを常時運用して年間3万6800時間を削減していると発表しました。",
+            "es": "En un discurso el 1 de enero, el director ejecutivo Huh Yang-ho anunció que Bespin Global introducirá el marco 7 Layer AI Stack para cubrir infraestructura, canalizaciones de datos, gestión de modelos, creación de agentes, gobernanza y seguridad, junto con el sistema de cumplimiento AI Safeguard y mejoras en HelpNow AutoMSP. La empresa señala que el papel de los proveedores de servicios gestionados en la nube pasa de operar infraestructura a vincular la IA con resultados en sistemas empresariales. Bespin Global también informó contratos públicos acumulados por 12.300 millones de wones en los últimos 3 años, su designación como OpenAI Select Partner y la operación continua de 511 agentes internos de IA que ahorran 36.800 horas anuales."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Organizations adopting AI agents across existing enterprise software can use managed cloud frameworks rather than building dedicated on-premises servers. Buyers comparing cloud service providers should ask for concrete governance, security, and operational cost figures.",
+            "ko": "기존 기업 업무 시스템에 AI 에이전트를 도입하려는 조직은 별도의 자체 서버를 구축하는 대신 클라우드 관리 프레임워크를 활용할 수 있습니다. 클라우드 서비스 파트너를 비교할 때는 거버넌스, 보안 체계, 실제 운영 절감 지표를 구체적으로 확인해야 합니다.",
+            "ja": "既存の業務システムにAIエージェントを導入したい組織は、専用の自社サーバーを構築する代わりにクラウド管理フレームワークを活用できます。クラウドサービス事業者を比較する際は、ガバナンスやセキュリティ体制、実際の運用削減実績を具体的に確認する必要があります。",
+            "es": "Las organizaciones que deseen conectar agentes de IA a sus sistemas empresariales pueden recurrir a marcos gestionados en la nube en lugar de montar servidores locales dedicados. Al comparar proveedores de servicios en la nube, conviene pedir datos concretos de gobernanza, seguridad y ahorro operativo."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219097"
+        }
+      ],
+      "communityPulse": {
+        "hotDebate": {
+          "en": "Whether AI-generated political hate content is best curbed by holding social media platforms accountable for engagement payouts and recommendation algorithms, or through direct government blocking and shifting to trusted networks.",
+          "ko": "AI로 생성된 정치적 혐오 콘텐츠를 막기 위해 소셜 플랫폼의 참여 수익 배분과 추천 알고리즘에 책임을 물어야 하는지, 아니면 정부의 직접 차단이나 신뢰 네트워크 전환이 필요한지가 핵심 논쟁으로 떠올랐습니다.",
+          "ja": "AI生成による政治的ヘイトコンテンツを抑えるには、SNSのエンゲージメント報酬や推薦アルゴリズムの責任を問うべきか、それとも政府による直接遮断や信頼できるネットワークへの移行が必要かが主な議論となっています。",
+          "es": "El debate principal gira en torno a si el contenido político de odio generado con IA debe frenarse responsabilizando a las plataformas sociales por sus pagos de interacción y algoritmos de recomendación, o mediante bloqueos directos del gobierno y el paso a redes de confianza."
+        },
+        "praised": {
+          "en": "No commenters praised the AI video network, the paid courses, or how social media platforms handled the accounts.",
+          "ko": "댓글에서는 AI 영상 네트워크나 유료 강의, 또는 소셜 미디어 플랫폼의 대응을 긍정적으로 평가한 의견이 없었습니다.",
+          "ja": "コメントでは、AI動画ネットワークや有料講座、あるいはSNS側の対応を評価する意見は見られませんでした。",
+          "es": "Ningún comentario elogió la red de videos con IA, los cursos de pago ni la forma en que las plataformas sociales manejaron las cuentas."
+        },
+        "criticized": {
+          "en": "Commenters strongly criticized Meta and other platforms for rewarding engagement on divisive AI videos without adequate accountability, as well as recommendation algorithms that rapidly push users toward extreme political content.",
+          "ko": "댓글에서는 메타를 비롯한 플랫폼이 충분한 책임 없이 자극적인 AI 영상의 참여도에 수익을 지급하는 구조와 이용자를 빠르게 극단적 정치 콘텐츠로 유도하는 추천 알고리즘을 강하게 비판했습니다.",
+          "ja": "コメントでは、十分な責任を取らないまま分断をあおるAI動画のエンゲージメントに報酬を支払うMetaなどのプラットフォームや、利用者を急速に過激な政治コンテンツへ誘導する推薦アルゴリズムが強く批判されました。",
+          "es": "Los comentarios criticaron con dureza a Meta y otras plataformas por recompensar la interacción en videos divisivos con IA sin asumir responsabilidad suficiente, así como a los algoritmos de recomendación que empujan rápidamente a los usuarios hacia contenido político extremo."
+        },
+        "bottomLine": {
+          "en": "Users shopping for monitors or peripherals should still rely on official manufacturer features and warranties rather than unofficial AI-modified firmware, which can break hardware and void support. For developers working on embedded firmware or hardware debugging, cloud coding agents are becoming practical tools for analyzing binaries.",
+          "ko": "모니터나 주변기기를 고를 때는 기기 고장과 보증 상실 위험이 있는 비공식 AI 개조 펌웨어보다 제조사의 공식 기능과 보증을 기준으로 삼아야 합니다. 반면 임베디드 펌웨어나 하드웨어 분석 작업을 하는 개발자에게는 클라우드 코딩 에이전트가 바이너리 분석 도구로 활용 범위를 넓히고 있습니다.",
+          "ja": "モニターや周辺機器を選ぶ際は、故障や保証喪失のリスクがある非公式のAI改造ファームウェアではなく、メーカー公式の機能と保証を基準にすべきです。一方、組み込みファームウェアやハードウェア解析を行う開発者にとって、クラウドのコーディングエージェントはバイナリ解析に使える実用的な手段になりつつあります。",
+          "es": "Quienes elijan un monitor o periférico deben basarse en las funciones oficiales y la garantía del fabricante, no en firmware no oficial modificado con IA que puede dañar el equipo y anular la cobertura. Para desarrolladores que trabajan con firmware embebido o depuración de hardware, los agentes de programación en la nube se están volviendo herramientas útiles para analizar binarios."
+        }
+      },
+      "shortsIdea": {
+        "en": "Developers use AI coding agents to modify OLED monitor firmware",
+        "ko": "개발자들, AI 코딩 에이전트로 OLED 모니터 펌웨어 개조",
+        "ja": "開発者らがAIコーディングエージェントでOLEDモニターのファームウェアを改造",
+        "es": "Desarrolladores usan agentes de programación con IA para modificar el firmware de monitores OLED"
+      },
+      "sourcesTracked": [
+        "AI타임스",
+        "Hacker News"
+      ],
+      "readingTimeMin": 3
+    },
     {
       "slug": "2027-01-01-daily-ai-briefing",
       "issueNumber": 20,

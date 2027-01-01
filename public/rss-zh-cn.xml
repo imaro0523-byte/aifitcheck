@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/zh-cn/</link>
     <description>100% 浏览器本地检测，支持 Qwen/DeepSeek、Mac mini/DGX Spark 人民币成本对比与魔搭 ModelScope 官方直连指南。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:14:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:15:05 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-zh-cn.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — 本地 AI 配置检测 · 硬件对比 · AI 日报 (简体中文)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/zh-cn/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/zh-cn/trends/</guid>
       <description>100% 浏览器本地检测，支持 Qwen/DeepSeek、Mac mini/DGX Spark 人民币成本对比与魔搭 ModelScope 官方直连指南。</description>
+    </item>
+    <item>
+      <title>Developers use AI coding agents to modify OLED monitor firmware (+2 more AI stories)</title>
+      <link>https://aispeclab.com/zh-cn/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>Written from the original articles, with every figure checked against its source.</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>SpaceX launches Grok 5 beta with 25-point intelligence gain and lower task costs (+3 more AI stories)</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2026-12-14-daily-ai-briefing/</guid>
       <description>Navigating massive cloud model leaps, supply chain security risks in local development, and hardware-constrained agent deployment.</description>
       <pubDate>Sun, 13 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>OpenAI Launches GPT-6.3 Astra Amid Financial Pressures; No Slop UI Emerges for Coding Agents</title>
-      <link>https://aispeclab.com/zh-cn/news/2026-12-13-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/zh-cn/news/2026-12-13-daily-ai-briefing/</guid>
-      <description>Your Privacy-First Local AI &amp; Cloud Hardware Compatibility Briefing</description>
-      <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 本地 AI 对比（2026）：显存、速度与性价比</title>

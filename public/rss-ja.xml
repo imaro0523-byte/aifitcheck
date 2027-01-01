@@ -5,7 +5,7 @@
     <link>https://aispeclab.com/ja/</link>
     <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
     <language>ja</language>
-    <lastBuildDate>Fri, 01 Jan 2027 10:14:59 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 22:15:05 GMT</lastBuildDate>
     <atom:link href="https://aispeclab.com/rss-ja.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>AISpecLab — ローカルAIスペック診断・比較・最新AIニュース (日本語)</title>
@@ -30,6 +30,13 @@
       <link>https://aispeclab.com/ja/trends/</link>
       <guid isPermaLink="true">https://aispeclab.com/ja/trends/</guid>
       <description>ブラウザ完結ローカルAI診断、Mac mini/DGX Spark比較、AIランキングと最新AIニュース。</description>
+    </item>
+    <item>
+      <title>開発者らがAIコーディングエージェントでOLEDモニターのファームウェアを改造 ほか2件</title>
+      <link>https://aispeclab.com/ja/news/2027-01-02-daily-ai-briefing/</link>
+      <guid isPermaLink="true">https://aispeclab.com/ja/news/2027-01-02-daily-ai-briefing/</guid>
+      <description>元記事を読んで書いたニュースです。本文の数値はすべて出典と照合しています。</description>
+      <pubDate>Fri, 01 Jan 2027 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>SpaceX、知能指数を25点伸ばし作業コストを抑えたGrok 5ベータを公開 ほか3件</title>
@@ -128,13 +135,6 @@
       <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-14-daily-ai-briefing/</guid>
       <description>クラウドモデルの飛躍的進化、ローカル開発におけるサプライチェーンセキュリティリスク、ハード웨어制約下でのエージェント運用を解説。</description>
       <pubDate>Sun, 13 Dec 2026 22:00:00 GMT</pubDate>
-    </item>
-    <item>
-      <title>OpenAIが財務プレッシャーの中でGPT-6.3 Astraを発表、コーディングエージェント向け「No Slop UI」が登場</title>
-      <link>https://aispeclab.com/ja/news/2026-12-13-daily-ai-briefing/</link>
-      <guid isPermaLink="true">https://aispeclab.com/ja/news/2026-12-13-daily-ai-briefing/</guid>
-      <description>プライバシー重視のローカルAIおよびクラウドハードウェア互換性ブリーフィング</description>
-      <pubDate>Sat, 12 Dec 2026 22:00:00 GMT</pubDate>
     </item>
     <item>
       <title>RTX 5090 vs RTX 5080 ローカルAI比較（2026）：VRAM・速度・価格</title>
