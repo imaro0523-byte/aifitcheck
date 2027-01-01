@@ -88,7 +88,7 @@ DEFAULT_CONFIG: dict = {
     "hardStopUsd": 9.6,
     "maxAutoUploadsPerDay": 2,
     "minHoursBetweenPublishes": 5.0,
-    "lang": "both",
+    "lang": "ko",  # this token belongs to the Korean channel; English videos go to @AISpecLabEN by hand
     "instagramReelsEnabled": False,
     "threadsEnabled": False,
     "socialKoreanOnly": True,

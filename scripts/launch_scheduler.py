@@ -295,6 +295,27 @@ $n.Dispose()
         return False
 
 
+def sync_feedback(notify: bool) -> str:
+    """Collect comments and listing changes; returns the first line of the result."""
+    try:
+        p = subprocess.run(
+            [str(PYTHON_EXE), str(SCRIPTS_DIR / "feedback_triage.py"), "--sync", *(["--notify"] if notify else [])],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            errors="replace",
+            env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+            timeout=600,
+        )
+        lines = (p.stdout if p.returncode == 0 else p.stderr or p.stdout or "").strip().splitlines()
+        if p.returncode != 0:
+            return f"error: {lines[-1] if lines else p.returncode}"[:160]
+        return (lines[0] if lines else "ok")[:160]
+    except Exception as exc:
+        return f"error: {exc}"
+
+
 def run_daily_check(notify: bool = False, ping_indexnow: bool = True) -> dict[str, Any]:
     now_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
     log: dict[str, Any] = {
@@ -307,18 +328,7 @@ def run_daily_check(notify: bool = False, ping_indexnow: bool = True) -> dict[st
     }
 
     # 1. Sync feedback inbox across all 6 live channels
-    try:
-        p = subprocess.run(
-            [str(PYTHON_EXE), str(SCRIPTS_DIR / "feedback_triage.py"), "--sync"],
-            cwd=str(ROOT),
-            capture_output=True,
-            text=True,
-            timeout=600,
-        )
-        first_line = (p.stdout or p.stderr or "").strip().splitlines()[0] if (p.stdout or p.stderr) else "ok"
-        log["feedbackSync"] = first_line[:160]
-    except Exception as exc:
-        log["feedbackSync"] = f"error: {exc}"
+    log["feedbackSync"] = sync_feedback(notify)
 
     # 2. Ping IndexNow (Bing China/Taiwan/SEA + ChatGPT Search)
     if ping_indexnow:
@@ -585,6 +595,8 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.radar_check:
+        # The radar task runs every 6 hours, so comments do not wait for the daily check.
+        print(sync_feedback(args.notify))
         res = run_radar_check(notify=args.notify)
         print(json.dumps(res["summary"], ensure_ascii=False, indent=2))
     elif args.daily_check:

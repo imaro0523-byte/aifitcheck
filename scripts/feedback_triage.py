@@ -3,9 +3,12 @@
 AISpecLab — Multi-Channel Feedback Collector, AI Fact-Checker & Humble Reply Engine
 
 Monitors incoming community feedback across:
-  1. YouTube (@AISpecLab) comments via official YouTube Data API v3 (`youtube.force-ssl`)
+  1. YouTube comments on @AISpecLab and @AISpecLabEN via official YouTube Data API v3 (`youtube.force-ssl`)
   2. Dev.to article comments via Dev.to public API
   3. Website Bug Reports / Spec Corrections / Feature Ideas via GitHub Issues API
+  4. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
+
+With --notify, anything new is sent to the owner's Telegram room between 08:00 and 22:00 KST.
 
 For every new item, evaluates factual accuracy & product improvement merit against
 AISpecLab's real catalogs, prepares a clear Korean report for the owner BEFORE
@@ -41,6 +44,7 @@ APPROVED_MD_PATH = INBOX_DIR / "approved-improvements.md"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import telegram_review as tg_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
 KST = dt.timezone(dt.timedelta(hours=9))
@@ -50,8 +54,19 @@ DEFAULT_CONFIG = {
     "mediumUsername": "imaro0523",
     "hnUsername": "Aispeclab",
     "youtubeChannelId": yt_mod.EXPECTED_CHANNEL_ID,
+    "youtubeGlobalChannelId": "UC3gjPQ-Ljk0fVhkRtSqTJ9A",
+    "blueskyHandle": "aispeclab.bsky.social",
     "geminiModel": "gemini-3.5-flash-lite",
 }
+
+# Requests to be listed in other people's GitHub lists. Nothing here posts to them: a maintainer decides, we only watch.
+# autoCloseDays: that list's own bot closes a request after so many days without activity.
+LISTING_REQUESTS = [
+    {"repo": "mahseema/awesome-ai-tools", "number": 3236},
+    {"repo": "rafska/awesome-local-llm", "number": 510},
+    {"repo": "ikaijua/Awesome-AITools", "number": 2443, "autoCloseDays": 14},
+]
+NOTIFY_HOURS_KST = (8, 22)
 
 LAUNCHED_CHANNELS = [
     {
@@ -69,25 +84,25 @@ LAUNCHED_CHANNELS = [
     {
         "id": "alternativeto",
         "name": "AlternativeTo",
-        "mode": "승인·리뷰 확인",
+        "mode": "공개 페이지 없음 (1/1 확인) · 제출 상태 확인",
         "url": "https://alternativeto.net/user/profile/",
     },
     {
         "id": "uneed",
         "name": "Uneed",
-        "mode": "대시보드 확인",
+        "mode": "공개 페이지 없음 (1/1 확인) · 대시보드 확인",
         "url": "https://www.uneed.best/edit/waiting-line/91768?new=true&tab=media",
     },
     {
         "id": "saashub",
         "name": "SaaSHub",
-        "mode": "등록 상태 확인",
-        "url": "https://www.saashub.com/",
+        "mode": "승인 대기 중 (1/1 확인)",
+        "url": "https://www.saashub.com/aispeclab",
     },
     {
         "id": "betalist",
         "name": "BetaList",
-        "mode": "제출 상태 확인",
+        "mode": "공개 페이지 없음 (1/1 확인) · 제출 상태 확인",
         "url": "https://betalist.com/submissions/210250/wizard/review",
     },
     {
@@ -111,8 +126,26 @@ LAUNCHED_CHANNELS = [
     {
         "id": "geeknews",
         "name": "GeekNews (12/21~)",
-        "mode": "프로필 완료 · 7일 대기",
+        "mode": "프로필 완료 · 글 미등록 (1/1 확인)",
         "url": "https://news.hada.io/@aispeclab",
+    },
+    {
+        "id": "x",
+        "name": "X",
+        "mode": "알림 확인 + 붙여넣기",
+        "url": "https://x.com/notifications",
+    },
+    {
+        "id": "threads",
+        "name": "Threads",
+        "mode": "알림 확인 + 붙여넣기",
+        "url": "https://www.threads.com/activity",
+    },
+    {
+        "id": "instagram",
+        "name": "Instagram",
+        "mode": "알림 확인 + 붙여넣기",
+        "url": "https://www.instagram.com/aispeclab/",
     },
 ]
 
@@ -193,8 +226,10 @@ def http_get_json(url: str, timeout: int = 10) -> object:
 
 
 # --- Source 1: YouTube Comments ---
-def fetch_youtube_comments(channel_id: str) -> tuple[list[dict], str]:
+def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), can_reply: bool = True) -> tuple[list[dict], str]:
+    """Comments by others. can_reply is False for a channel our token does not own: a reply would come from the wrong account."""
     items: list[dict] = []
+    ours = {channel_id, *own_ids}
     if not yt_mod.TOKEN_PATH.exists():
         return items, "YouTube OAuth 토큰 없음 (미연결)"
     try:
@@ -215,7 +250,7 @@ def fetch_youtube_comments(channel_id: str) -> tuple[list[dict], str]:
             top_snip = top.get("snippet", {})
             author_ch = (top_snip.get("authorChannelId") or {}).get("value", "")
             # Skip our own pinned/channel comments
-            if author_ch == channel_id:
+            if author_ch in ours:
                 continue
 
             thread_id = thread.get("id", "") or top.get("id", "")
@@ -227,28 +262,127 @@ def fetch_youtube_comments(channel_id: str) -> tuple[list[dict], str]:
             # Check if @AISpecLab already replied to this thread
             replies = (thread.get("replies") or {}).get("comments") or []
             already_replied = any(
-                ((r.get("snippet") or {}).get("authorChannelId") or {}).get("value") == channel_id
+                ((r.get("snippet") or {}).get("authorChannelId") or {}).get("value") in ours
                 for r in replies
             )
 
             items.append(
                 {
                     "id": f"yt:{thread_id}",
-                    "source": "youtube",
-                    "sourceLabel": "YouTube 댓글",
+                    "source": "youtube" if can_reply else "youtube-en",
+                    "sourceLabel": "YouTube 댓글" if can_reply else "YouTube 댓글 (영어 채널)",
                     "externalId": thread_id,
                     "author": top_snip.get("authorDisplayName") or "YouTube User",
                     "contextTitle": f"YouTube 영상 ({video_id})",
                     "contextUrl": f"https://www.youtube.com/watch?v={video_id}&lc={thread_id}",
                     "text": text,
                     "createdAt": top_snip.get("publishedAt", ""),
-                    "canAutoReply": True,
+                    "canAutoReply": can_reply,
                     "alreadyRepliedRemote": already_replied,
                 }
             )
         return items, f"정상 조회 (외부 댓글 {len(items)}건)"
     except Exception as exc:
         return items, f"조회 실패: {str(exc)[:140]}"
+
+
+def fetch_bluesky_replies(handle: str) -> tuple[list[dict], str]:
+    """Replies under our own posts. The public API needs no sign-in."""
+    api = "https://public.api.bsky.app/xrpc"
+    items: list[dict] = []
+    try:
+        feed = http_get_json(f"{api}/app.bsky.feed.getAuthorFeed?actor={urllib.parse.quote(handle)}&limit=50")
+        posts = [row["post"] for row in feed.get("feed", []) if (row.get("post") or {}).get("replyCount")]
+        for post in posts:
+            thread = http_get_json(f"{api}/app.bsky.feed.getPostThread?uri={urllib.parse.quote(post['uri'], safe='')}&depth=2")
+            for node in (thread.get("thread") or {}).get("replies") or []:
+                reply = node.get("post") or {}
+                author = (reply.get("author") or {}).get("handle", "")
+                text = str((reply.get("record") or {}).get("text") or "").strip()
+                if not text or author == handle:
+                    continue
+                rkey = reply["uri"].rsplit("/", 1)[-1]
+                items.append(
+                    {
+                        "id": f"bsky:{reply['uri']}",
+                        "source": "bluesky",
+                        "sourceLabel": "Bluesky 답글",
+                        "externalId": reply["uri"],
+                        "author": author or "Bluesky User",
+                        "contextTitle": str((post.get("record") or {}).get("text") or "Bluesky")[:120],
+                        "contextUrl": f"https://bsky.app/profile/{author}/post/{rkey}",
+                        "text": text[:1800],
+                        "createdAt": (reply.get("record") or {}).get("createdAt", ""),
+                        "canAutoReply": False,
+                        "alreadyRepliedRemote": any(
+                            ((n.get("post") or {}).get("author") or {}).get("handle") == handle for n in node.get("replies") or []
+                        ),
+                    }
+                )
+        return items, f"정상 조회 (답글 {len(items)}건)"
+    except Exception as exc:
+        return items, f"조회 실패: {str(exc)[:140]}"
+
+
+def check_listing_requests(known: dict, now: dt.datetime | None = None) -> tuple[dict, list[str], str]:
+    """State of each awesome-list request, what the owner should hear about it, and a one-line status."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    states, alerts, failed = dict(known), [], 0
+    for req in LISTING_REQUESTS:
+        key = f"{req['repo']}#{req['number']}"
+        try:
+            pr = http_get_json(f"https://api.github.com/repos/{req['repo']}/pulls/{req['number']}")
+            state = "merged" if pr.get("merged_at") else str(pr["state"])
+            updated = str(pr["updated_at"])
+        except Exception:
+            failed += 1
+            continue
+        prev = known.get(key) or {}
+        entry = {"state": state, "updatedAt": updated, "warnedFor": prev.get("warnedFor", "")}
+        link = f"https://github.com/{req['repo']}/pull/{req['number']}"
+        if prev and prev.get("state") != state:
+            label = {"merged": "✅ 등록 완료", "closed": "⛔ 등록 없이 닫힘", "open": "🔄 다시 열림"}.get(state, state)
+            alerts.append(f"[소개 사이트] {req['repo']}: {label}\n{link}")
+        limit = req.get("autoCloseDays")
+        idle = (now - dt.datetime.fromisoformat(updated.replace("Z", "+00:00"))).days
+        if state == "open" and limit and idle >= limit - 4 and entry["warnedFor"] != updated:
+            alerts.append(f"[소개 사이트] {req['repo']}: {idle}일째 움직임이 없습니다. {limit}일이 되면 자동으로 닫힙니다.\n{link}")
+            entry["warnedFor"] = updated
+        states[key] = entry
+    count = lambda s: sum(v["state"] == s for v in states.values())  # noqa: E731
+    status = f"등록 {count('merged')} · 대기 {count('open')} · 닫힘 {count('closed')}" + (f" · 조회 실패 {failed}" if failed else "")
+    return states, alerts, status
+
+
+def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
+    """Send what the owner has not heard yet. Kept for the next run at night or when Telegram does not answer."""
+    hour = (now or dt.datetime.now(KST)).hour
+    if not NOTIFY_HOURS_KST[0] <= hour < NOTIFY_HOURS_KST[1]:
+        return 0
+    sent = 0
+    waiting = []
+    for text in inbox.get("alerts") or []:
+        if tg_mod.say(text):
+            sent += 1
+        else:
+            waiting.append(text)
+    inbox["alerts"] = waiting
+    for item in inbox.get("items", []):
+        if item.get("notifiedAt") or item.get("ownerStatus") != "new" or item.get("replyStatus") != "pending":
+            continue
+        troll = item.get("verdict") == "spam_or_troll"
+        lines = [
+            f"💬 [AISpecLab 새 댓글] {item['sourceLabel']}",
+            f"{item['author']}: {item['text'][:500]}",
+            "",
+            "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {item.get('draftReply', '')[:800]}",
+            "답글은 Creator Studio(127.0.0.1:43123)에서 승인해야 올라갑니다." if item.get("canAutoReply") and not troll else "",
+            item["contextUrl"],
+        ]
+        if tg_mod.say("\n".join(x for i, x in enumerate(lines) if x or i == 2)):
+            item["notifiedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+            sent += 1
+    return sent
 
 
 def fetch_github_issues(repo: str) -> tuple[list[dict], str]:
@@ -466,6 +600,7 @@ def import_manual_feedback(source_name: str, author: str, context_url: str, text
         "replyStatus": "pending",
         "repliedAt": "",
         "ownerNote": "",
+        "notifiedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),  # the owner typed it in
         "syncedAt": now_kst.strftime("%Y-%m-%d %H:%M KST"),
     }
     inbox["items"] = [item] + [x for x in inbox.get("items", []) if x.get("id") != iid]
@@ -477,8 +612,8 @@ def import_manual_feedback(source_name: str, author: str, context_url: str, text
 def load_site_grounding_summary() -> str:
     """Compact factual snapshot of AISpecLab's catalogs so Gemini fact-checks accurately."""
     parts = [
-        "AISpecLab (https://aispeclab.com): 100% browser-local WebGPU/WebGL2 Local AI hardware checker (zero server upload), 10 languages.",
-        "Exact Data Files: src/data/devices.json (82+ hardware specs), src/data/hardware-roi.json (PC vs Cloud prices/wattage/Reddit reviews), src/data/local-models.json (models), src/data/rankings.json (rankings), src/data/trends.json (trends/free courses).",
+        "AISpecLab (https://aispeclab.com): 100% browser-local WebGPU/WebGL2 Local AI hardware checker (zero server upload), 15 languages.",
+        "Exact Data Files: src/data/devices.json (hardware specs), src/data/hardware-roi.json (PC vs Cloud prices/wattage/Reddit reviews), src/data/local-models.json (models), src/data/rankings.json (rankings), src/data/trends.json (trends/free courses).",
         "OS Safe Memory Margins: Discrete GPU = VRAM - 1GB; Apple Silicon = 70% unified default (note sysctl can raise); Smartphones = 60%.",
     ]
     try:
@@ -621,12 +756,16 @@ Return raw JSON with this exact schema:
         return fallback_triage(item)
 
 
-def sync_all_feedback(force_reeval: bool = False) -> dict:
+def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     cfg = load_config()
     inbox = load_inbox()
     existing_by_id = {it["id"]: it for it in inbox.get("items", []) if isinstance(it, dict) and it.get("id")}
 
-    yt_items, yt_status = fetch_youtube_comments(cfg["youtubeChannelId"])
+    kr_id, en_id = cfg["youtubeChannelId"], cfg["youtubeGlobalChannelId"]
+    yt_items, yt_status = fetch_youtube_comments(kr_id, (en_id,))
+    en_items, en_status = fetch_youtube_comments(en_id, (kr_id,), can_reply=False)
+    bsky_items, bsky_status = fetch_bluesky_replies(cfg["blueskyHandle"])
+    listings, listing_alerts, listing_status = check_listing_requests(inbox.get("listings") or {})
     gh_items, gh_status = fetch_github_issues(cfg["githubRepo"])
     devto_items, devto_status = fetch_devto_comments(cfg["devtoUsername"])
     hn_items, hn_status = fetch_hn_mentions(cfg.get("hnUsername", "Aispeclab"))
@@ -634,7 +773,7 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
     medium_status = check_medium_rss(cfg.get("mediumUsername", "imaro0523"))
 
     grounding = load_site_grounding_summary()
-    all_fetched = yt_items + gh_items + devto_items + hn_items + web_items
+    all_fetched = yt_items + en_items + bsky_items + gh_items + devto_items + hn_items + web_items
     new_count = 0
 
     for raw in all_fetched:
@@ -659,6 +798,7 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
             ),
             "repliedAt": prev.get("repliedAt", "") if prev else "",
             "ownerNote": prev.get("ownerNote", "") if prev else "",
+            "notifiedAt": prev.get("notifiedAt", "") if prev else "",
             "syncedAt": dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST"),
         }
         existing_by_id[iid] = merged
@@ -688,6 +828,9 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
     inbox["lastSyncedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
     inbox["sourcesStatus"] = {
         "youtube": yt_status,
+        "youtubeGlobal": en_status,
+        "bluesky": bsky_status,
+        "githubListings": listing_status,
         "github": gh_status,
         "devto": devto_status,
         "hackernews": hn_status,
@@ -696,7 +839,11 @@ def sync_all_feedback(force_reeval: bool = False) -> dict:
     }
     inbox["launchedChannels"] = LAUNCHED_CHANNELS
     inbox["items"] = items_sorted[:200]
-    save_inbox(inbox)
+    inbox["listings"] = listings
+    inbox["alerts"] = (inbox.get("alerts") or []) + listing_alerts
+    save_inbox(inbox)  # before the messages, so a crash while sending loses nothing
+    if notify and notify_owner(inbox):
+        save_inbox(inbox)
     return {"inbox": inbox, "newCount": new_count}
 
 
@@ -786,6 +933,7 @@ def append_approved_improvement(item: dict) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="AISpecLab Feedback Collector & Humble Reply Triage Engine")
     parser.add_argument("--sync", action="store_true", help="Collect and evaluate feedback across YouTube, Dev.to, GitHub")
+    parser.add_argument("--notify", action="store_true", help="Send new comments and listing changes to the owner on Telegram")
     parser.add_argument("--force-reeval", action="store_true", help="Re-evaluate existing items with Gemini")
     parser.add_argument("--test-reply", type=str, default="", help="Test humble reply evaluation on a sample comment text")
     args = parser.parse_args()
@@ -804,7 +952,7 @@ def main() -> None:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return
 
-    res = sync_all_feedback(force_reeval=args.force_reeval)
+    res = sync_all_feedback(force_reeval=args.force_reeval, notify=args.notify)
     inbox = res["inbox"]
     print(f"[feedback] Synced at {inbox['lastSyncedAt']} | New: {res['newCount']} | Total: {len(inbox['items'])}")
     for k, v in inbox["sourcesStatus"].items():
