@@ -35,6 +35,29 @@ const PROMO_EN = /\b(link in bio|subscribe|hit like|comment below|aispeclab|fact
 const LIST_TITLE_KO = /추천|총정리|가이드|\d+가지|비교 정리|등급/;
 const LIST_TITLE_EN = /\b(buying guide|top \d+|best \d+|tier list|ranked|full guide)\b/i;
 
+/** Abbreviations the writer sometimes spells out the way they sound. The voice has its own readings (render_shorts.py). */
+const SPELLED_OUT = {
+  지티엑스: 'GTX', 알티엑스: 'RTX', 디엘에스에스: 'DLSS', 유에스비: 'USB', 지피유: 'GPU', 씨피유: 'CPU', 시피유: 'CPU', 엔피유: 'NPU',
+  에스에스디: 'SSD', 에이치디디: 'HDD', 브이램: 'VRAM', 에이치비엠: 'HBM', 에이치디엠아이: 'HDMI', 피씨아이이: 'PCIe', 엔브이엠이: 'NVMe',
+  에이엠디: 'AMD', 티에스엠씨: 'TSMC', 엘엘엠: 'LLM', 지피티: 'GPT', 에이아이: 'AI',
+};
+const SPELLED_RE = new RegExp(Object.keys(SPELLED_OUT).join('|'), 'g');
+export const screenText = (text) => String(text).replace(SPELLED_RE, (w) => SPELLED_OUT[w]);
+
+/** The same Korean story with every on-screen text in the usual spelling: "유에스비 툴" -> "USB 툴". */
+export function withScreenText(story) {
+  const fix = (v) => (typeof v === 'string' ? screenText(v) : v);
+  const shot = (s) => ({
+    ...s, say: fix(s.say), big: fix(s.big), stamp: fix(s.stamp), card: fix(s.card),
+    ...(Array.isArray(s.bars) && { bars: s.bars.map((b) => ({ ...b, label: fix(b.label) })) }),
+  });
+  return {
+    ...story, title: fix(story.title), description: fix(story.description), comment: fix(story.comment),
+    ...(Array.isArray(story.headline) && { headline: story.headline.map(fix) }),
+    ...(Array.isArray(story.beats) && { beats: story.beats.map((b) => ({ ...b, shots: (b.shots || []).map(shot) })) }),
+  };
+}
+
 const PEOPLE = new Set(['jensen-huang', 'sam-altman', 'dario-amodei']);
 
 const letters = (t) => (String(t).match(/[\p{L}\p{N}]/gu) || []).length;

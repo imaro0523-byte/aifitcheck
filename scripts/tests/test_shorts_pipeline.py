@@ -134,6 +134,19 @@ class KoreanNumberTests(unittest.TestCase):
         self.assertIn("이십팔 와트", say("28와트 무소음"))
         self.assertIn("구십오 와트", say("95W 저전력"))
 
+    def test_abbreviations_on_screen_have_a_korean_reading(self):
+        say = lambda t: rs.prepare_tts_text(t, "ko")
+        self.assertEqual(say("USB 툴로 GTX 1650을 깨움"), "유에스비 툴로 지티엑스 1650을 깨움")
+        self.assertEqual(say("DLSS 켜면 RGB도 번쩍"), "디엘에스에스 켜면 알지비도 번쩍")
+        self.assertEqual(say("RX 7900 XTX"), "알엑스 7900 엑스티엑스")
+        self.assertEqual(say("GPU-Z로 확인"), "지피유 제트로 확인")
+        self.assertEqual(say("512MB, 2TB, 3.5GHz"), "512메가, 2테라, 3.5기가헤르츠")
+        for term in "GTX RTX DLSS USB GPU CPU NPU SSD HDD VRAM HBM HDMI PCIe NVMe AMD TSMC LLM GPT AI".split():
+            script = {"beats": [{"narration": f"{term}를 켰음"}]}
+            self.assertEqual(qa.audit_pronunciation_text(script, "ko")["unconvertedTokens"], [], term)
+        # May be read as a word, so nothing is guessed and the writer is told.
+        self.assertEqual(say("NASA"), "NASA")
+
     def test_bandwidth_uses_natural_word_order(self):
         self.assertIn("초당 614기가바이트 대역폭", rs.prepare_tts_text("614 GB/s 대역폭", "ko"))
         self.assertIn("초당 1792기가바이트", rs.prepare_tts_text("1,792 GB/s", "ko"))

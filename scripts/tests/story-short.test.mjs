@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { resolveStorySiteUrl, storyProblems, topicsWithPhotos, toScript } from '../lib/story-short.mjs';
+import { resolveStorySiteUrl, storyProblems, topicsWithPhotos, toScript, withScreenText } from '../lib/story-short.mjs';
 import { loadBankStories, mergeCandidates, pickPrompt, sameEvent, verifyPrompt, verifyPromptEn, viewerProblems, viewerPrompt, viewerPromptEn, writePrompt, writePromptEn } from '../write-story-short.mjs';
 
 const SOURCE = 'Two broken phones bought for $340 run a 35B model at 25 tokens per second with 14GB each.';
@@ -26,6 +26,20 @@ test('a sound story passes and becomes a script the pipeline understands', () =>
   const s = toScript(story(), { date: '2026-12-24', article: { source: 'Wccftech', url: 'https://wccftech.com/x/' } });
   assert.equal(s.id, 'story-2026-12-24-broken-phones-ko');
   assert.equal(s.beats[0].narration, '깨진 폰으로 인공지능을 돌림 깨진 폰으로 인공지능을 돌림 깨진 폰으로 인공지능을 돌림');
+});
+
+test('abbreviations spelled out by sound go back to their usual spelling everywhere on screen', () => {
+  const s = story({ title: '유에스비 툴 돌렸더니 지티엑스 1650 근황', headline: ['유에스비 꽂았더니', '지티엑스 1650 근황'], description: '지티엑스를 다시 켰다.' });
+  Object.assign(s.beats[1].shots[0], { say: '디엘에스에스 켜면 빨라짐', card: '에이아이 칩', bars: [{ label: '브이램', value: 14, unit: 'GB' }] });
+  const fixed = withScreenText(s);
+  assert.equal(fixed.title, 'USB 툴 돌렸더니 GTX 1650 근황');
+  assert.deepEqual(fixed.headline, ['USB 꽂았더니', 'GTX 1650 근황']);
+  assert.equal(fixed.description, 'GTX를 다시 켰다.');
+  const shot = fixed.beats[1].shots[0];
+  assert.deepEqual([shot.say, shot.card, shot.bars[0].label], ['DLSS 켜면 빨라짐', 'AI 칩', 'VRAM']);
+  assert.equal(toScript(fixed, { date: '2027-01-02', article: { source: 'x', url: 'https://x.com/' } }).beats[1].narration.includes('DLSS 켜면'), true);
+  assert.deepEqual(withScreenText(story()).beats.map((b) => b.shots.map((x) => x.say)), story().beats.map((b) => b.shots.map((x) => x.say)));
+  assert.deepEqual(withScreenText({ title: '깨진 답' }).title, '깨진 답');
 });
 
 test('numbers must come from the source or a correct sum', () => {
