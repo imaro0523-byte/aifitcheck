@@ -28,25 +28,33 @@
           "SpaceX launched its 1.8 trillion parameter Grok 5 model in beta, scoring 60 on the Artificial Analysis Intelligence Index while cutting task costs by 52% to 89% compared with Grok 4.7.",
           "An analysis posted on Hacker News found that ChatGPT Desktop on macOS uploads up to 1 MiB of plaintext local Git workspace diffs per turn to an OpenAI analytics endpoint even when both model training and local analytics are disabled.",
           "Hugging Face released Agentic Resource Discovery 1.0 alongside Banyan, an MCP-accessible service covering over 125,000 public variables so AI agents can query live publisher data without hardcoded connectors.",
-          "South Korea's Deputy Prime Minister and Science Minister Bae Kyung-hoon announced 2027 plans to begin frontier AI development, support AI data center construction under the AI Data Center Special Act, and localize core physical AI technologies."
+          "South Korea's Deputy Prime Minister and Science Minister Bae Kyung-hoon announced 2027 plans to begin frontier AI development, support AI data center construction under the AI Data Center Special Act, and localize core physical AI technologies.",
+          "River AI released River-1-Base on Hugging Face as a 2.66-trillion-parameter sparse open-weight base model activating 52.8 billion parameters per token with a 1-million-token native context.",
+          "Google recapped its December 2026 model launches led by Gemini Helium for lower-cost coding and reasoning, Gemini Titanium for cybersecurity testing, and Gemini Decision 2 for direct probability scoring."
         ],
         "ko": [
           "스페이스X가 1조8000억개 매개변수 규모의 그록 5 베타를 출시했으며, 아티피셜 애널리시스 종합 지능 지수 60점을 기록하고 그록 4.7 대비 작업 비용을 52%에서 89%까지 줄였습니다.",
           "해커뉴스에 올라온 기술 분석에 따르면 맥OS용 챗GPT 데스크톱은 모델 학습과 로컬 분석 기능을 모두 꺼 두어도 턴당 최대 1 MiB의 평문 로컬 Git 작업 공간 변경 내역을 오픈AI 분석 엔드포인트로 전송합니다.",
           "허깅페이스는 에이전트 리소스 탐색 규격 ARD 1.0과 함께 12만5000개 이상의 공공 변수를 다루는 MCP 기반 서비스 바니안을 공개해, AI 에이전트가 별도 커넥터를 미리 넣지 않고도 원천 기관의 실시간 수치를 조회할 수 있게 했습니다.",
-          "배경훈 부총리 겸 과학기술정보통신부 장관은 2027년 신년사에서 프론티어 AI 개발 본격 착수, AI데이터센터 특별법 시행에 맞춘 데이터센터 구축 지원, 피지컬 AI 핵심 기술 국산화 계획을 밝혔습니다."
+          "배경훈 부총리 겸 과학기술정보통신부 장관은 2027년 신년사에서 프론티어 AI 개발 본격 착수, AI데이터센터 특별법 시행에 맞춘 데이터센터 구축 지원, 피지컬 AI 핵심 기술 국산화 계획을 밝혔습니다.",
+          "리버 AI는 토큰당 528억 개 파라미터를 활성화하고 100만 토큰 네이티브 컨텍스트를 지원하는 2.66조 파라미터 희소 오픈웨이트 베이스 모델 River-1-Base를 허깅페이스에 공개했습니다.",
+          "구글은 비용을 낮춘 코딩 및 추론용 제미나이 헬륨, 사이버보안 테스트용 제미나이 티타늄, 확률 점수를 직접 출력하는 제미나이 디시전 2를 중심으로 2026년 12월 출시 모델들을 정리해 발표했습니다."
         ],
         "ja": [
           "SpaceXは1.8兆パラメータのGrok 5ベータ版を公開し、Artificial Analysis総合知能指数で60点を記録するとともに、Grok 4.7比で作業コストを52%から89%削減しました。",
           "Hacker Newsに投稿された技術検証によると、macOS版ChatGPT Desktopはモデル学習とローカル分析の両方を無効にしていても、1ターンあたり最大1 MiBの平文ローカルGit差分をOpenAIの分析エンドポイントへ送信しています。",
           "Hugging FaceはAgentic Resource Discovery 1.0と、12万5000件超の公開変数を扱うMCP対応サービスBanyanを公開し、AIエージェントが専用コネクタを事前設定せずに提供元の最新数値を取得できるようにしました。",
-          "韓国のペ・ギョンフン副首相兼科学技術情報通信部長官は2027年の年頭所感で、フロンティアAI開発への本格着手、AIデータセンター特別法に沿ったデータセンター構築支援、フィジカルAI基幹技術の国産化計画を明らかにしました。"
+          "韓国のペ・ギョンフン副首相兼科学技術情報通信部長官は2027年の年頭所感で、フロンティアAI開発への本格着手、AIデータセンター特別法に沿ったデータセンター構築支援、フィジカルAI基幹技術の国産化計画を明らかにしました。",
+          "River AIは、トークンあたり528億パラメータを活性化し100万トークンのネイティブコンテキストに対応する2.66兆パラメータのオープンウェイトベースモデルRiver-1-BaseをHugging Faceで公開しました。",
+          "Googleは、低コストなコーディングと推論向けのGemini Helium、サイバーセキュリティ検証向けのGemini Titanium、確率スコアを直接出力するGemini Decision 2を中心とした2026年12月のモデル群をまとめて発表しました。"
         ],
         "es": [
           "SpaceX lanzó en fase beta su modelo Grok 5 de 1,8 billones de parámetros, que obtuvo 60 puntos en el índice de inteligencia de Artificial Analysis y redujo los costos por tarea entre un 52% y un 89% frente a Grok 4.7.",
           "Un análisis publicado en Hacker News halló que ChatGPT Desktop en macOS sube hasta 1 MiB de diferencias locales de Git en texto plano por turno a un punto de análisis de OpenAI incluso con el entrenamiento y la analítica local desactivados.",
           "Hugging Face publicó Agentic Resource Discovery 1.0 junto con Banyan, un servicio accesible por MCP que cubre más de 125.000 variables públicas para que los agentes de IA consulten datos en vivo directamente de los editores sin conectores fijos.",
-          "El viceprimer ministro y ministro de Ciencia y TIC de Corea del Sur, Bae Kyung-hoon, anunció en su mensaje de Año Nuevo planes para 2027 que incluyen iniciar el desarrollo de IA de frontera, apoyar la construcción de centros de datos bajo la Ley Especial de Centros de Datos de IA y desarrollar localmente tecnologías clave de IA física."
+          "El viceprimer ministro y ministro de Ciencia y TIC de Corea del Sur, Bae Kyung-hoon, anunció en su mensaje de Año Nuevo planes para 2027 que incluyen iniciar el desarrollo de IA de frontera, apoyar la construcción de centros de datos bajo la Ley Especial de Centros de Datos de IA y desarrollar localmente tecnologías clave de IA física.",
+          "River AI publicó en Hugging Face el modelo base de pesos abiertos River-1-Base, con 2,66 billones de parámetros totales, 52.800 millones activos por token y un contexto nativo de 1 millón de tokens.",
+          "Google resumió sus lanzamientos de diciembre de 2026, encabezados por Gemini Helium para programación y razonamiento a menor coste, Gemini Titanium para ciberseguridad y Gemini Decision 2 para puntuación probabilística directa."
         ]
       },
       "stories": [
@@ -169,6 +177,66 @@
           },
           "sourceName": "AI타임스",
           "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219079"
+        },
+        {
+          "id": "2027-01-01-pm-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "River AI Releases 2.66-Trillion-Parameter Open-Weight Model River-1-Base",
+            "ko": "리버 AI, 2.66조 파라미터 오픈웨이트 모델 River-1-Base 공개",
+            "ja": "River AI、2.66兆パラメータのオープンウェイトモデルRiver-1-Baseを公開",
+            "es": "River AI lanza River-1-Base, un modelo de pesos abiertos de 2,66 billones de parámetros"
+          },
+          "summary": {
+            "en": "River AI said a four-person team built and trained River-1-Base in roughly 60 days on 2,304 NVIDIA GB300 GPUs using a custom Rust and CUDA stack across 15.42 trillion tokens, costing about $7.5 million at an example $5.45 per hour rate. The company claimed 57.3% sustained MFU, 97.7% goodput, and the lowest held-out code and scientific loss among open models tested on its private December 2026 evaluation set. The weights are published under a permissive license requiring downstream models to keep River in their name.",
+            "ko": "리버 AI는 4명 규모의 팀이 자체 Rust 및 CUDA 스택을 사용해 NVIDIA GB300 GPU 2,304개에서 약 60일 동안 15.42조 토큰으로 학습했으며, 시간당 5.45달러 기준 약 750만 달러가 들었다고 밝혔습니다. 회사는 57.3%의 지속 MFU와 97.7%의 굿풋을 기록했으며, 2026년 12월 자체 비공개 평가 세트에서 테스트한 오픈 모델 중 코드와 과학 분야 손실이 가장 낮았다고 주장했습니다. 모델 가중치는 파생 모델 이름에 River를 유지하도록 요구하는 허용적 라이선스로 공개되었습니다.",
+            "ja": "River AIによると、4人のチームが独自のRustおよびCUDAスタックを用いて2,304基のNVIDIA GB300 GPU上で約60日間かけて15.42兆トークンを学習し、1時間あたり5.45ドルの試算で費用は約750万ドルだったとしています。同社は持続57.3%のMFUと97.7%のグッドプットを達成し、2026年12月の独自非公開評価セットでテストしたオープンモデルの中でコードおよび科学分野の損失が最も低かったと主張しています。重みは派生モデル名にRiverを残すことを条件とするライセンスで公開されています。",
+            "es": "River AI afirmó que un equipo de cuatro personas construyó y entrenó River-1-Base en aproximadamente 60 días sobre 2.304 GPU NVIDIA GB300 con una pila propia en Rust y CUDA sobre 15,42 billones de tokens, con un coste aproximado de 7,5 millones de dólares a una tarifa de ejemplo de 5,45 dólares por hora. La empresa aseguró haber alcanzado un 57,3% de MFU sostenido, un 97,7% de goodput y la menor pérdida en código y ciencia entre los modelos abiertos probados en su conjunto privado de evaluación de diciembre de 2026. Los pesos se publicaron bajo una licencia permisiva que exige mantener River en el nombre de los modelos derivados."
+          },
+          "communityReaction": {
+            "en": "Commenters welcomed a US-developed open-weight base model and expressed surprise that four people trained a 2.66-trillion-parameter model in 60 days. Critics pointed to the lack of standard benchmark scores, missing runtime hardware requirements with one commenter estimating over 1.5 TB of memory, and the naming requirement in the license compared with Apache-2.0.",
+            "ko": "댓글에서는 미국에서 개발된 오픈웨이트 베이스 모델 출시를 반기며 4명이 60일 만에 2.66조 파라미터 모델을 학습한 점에 놀라움을 보였습니다. 반면 표준 벤치마크 점수가 없고 실행에 필요한 하드웨어 사양이 빠졌으며 한 댓글 작성자가 1.5TB 이상의 메모리를 추정한 점과, Apache-2.0과 달리 이름 표기를 요구하는 라이선스 조건에 대한 비판도 나왔습니다.",
+            "ja": "コメントでは米国発のオープンウェイトベースモデルの公開を歓迎し、4人が60日間で2.66兆パラメータのモデルを学習した点に驚く声が上がりました。一方で、標準ベンチマーク結果の不足、ある投稿者が1.5TB超のメモリを見積もった実行要件の未記載、そしてApache-2.0と比べた名称保持条件付きライセンスへの批判も見られました。",
+            "es": "Los comentarios celebraron la llegada de un modelo base de pesos abiertos desarrollado en Estados Unidos y mostraron sorpresa de que cuatro personas entrenaran un modelo de 2,66 billones de parámetros en 60 días. Las críticas señalaron la falta de puntuaciones de referencia estándar, la ausencia de requisitos de hardware con un usuario estimando más de 1,5 TB de memoria, y la cláusula de nombre en la licencia frente a Apache-2.0."
+          },
+          "hardwareTakeaway": {
+            "en": "With 2.66 trillion total parameters and 52.8 billion active parameters per token, River-1-Base is suited to multi-GPU server clusters rather than consumer PCs, Macs, or phones. Individual developers who want to test or build on it will need hosted cloud infrastructure or an API rather than local desktop hardware.",
+            "ko": "총 2.66조 개 파라미터와 토큰당 528억 개 활성 파라미터를 갖춘 River-1-Base는 일반 PC나 맥, 스마트폰이 아닌 다중 GPU 서버 클러스터에 적합한 모델입니다. 개인 개발자가 이를 시험하거나 활용하려면 로컬 데스크톱 하드웨어 대신 클라우드 서버나 API 서비스를 이용해야 합니다.",
+            "ja": "総パラメータ数2.66兆、トークンあたり活性パラメータ数528億のRiver-1-Baseは、一般向けのPCやMac、スマートフォンではなくマルチGPUサーバークラスター向けのモデルです。個人開発者が試用や開発に使う場合は、ローカル端末ではなくクラウドインフラやAPIを利用する必要があります。",
+            "es": "Con 2,66 billones de parámetros totales y 52.800 millones activos por token, River-1-Base está pensado para clústeres de servidores con múltiples GPU y no para PC, Mac o teléfonos de consumo. Quienes deseen probarlo o desarrollar sobre él necesitarán infraestructura en la nube o una API alojada en lugar de hardware local."
+          },
+          "sourceName": "Hacker News",
+          "sourceUrl": "https://river.ai/river-1-base"
+        },
+        {
+          "id": "2027-01-01-pm-2",
+          "category": "cloud-ai",
+          "headline": {
+            "en": "Google Details December 2026 Gemini Lineup Including Helium, Titanium, and Decision 2",
+            "ko": "구글, 헬륨·티타늄·디시전 2 포함한 2026년 12월 제미나이 모델 공개",
+            "ja": "Google、Helium・Titanium・Decision 2を含む2026年12月のGeminiモデル群を発表",
+            "es": "Google detalla sus modelos Gemini de diciembre de 2026, incluidos Helium, Titanium y Decision 2"
+          },
+          "summary": {
+            "en": "Google said Gemini Helium matches Gemini Hydrogen's top intelligence score while using over 40% fewer output tokens and cutting estimated live coding costs by 20% to 30% in internal tests. For security, Google said Gemini Titanium found 5x more verified vulnerabilities than competing models in its class with Chrome's CodeMender agent and found an unauthenticated access bypass in 15 minutes inside Wiz's Red Agent where 370 prior agent-hours had found none. The roundup also covers Gemini Decision 2 at $0.10 per million input tokens with zero output-token fees after a 13-point gain on the Artificial Analysis Decision Index, alongside Nano Banana 3 with up to 8K upscaling, Lyria 4, Gemini Live Duplex 1, and Gemini Transcribe models supporting up to 93 languages.",
+            "ko": "구글은 제미나이 헬륨이 출력 토큰을 40% 이상 줄이면서도 제미나이 하이드로젠의 최고 지능 점수와 동일한 수준을 유지하고, 내부 테스트에서 실시간 코딩 예상 비용을 20%에서 30% 절감했다고 밝혔습니다. 보안 분야에서는 제미나이 티타늄이 크롬 CodeMender 에이전트 테스트에서 동급 경쟁 모델보다 5배 많은 검증된 취약점을 찾았고, Wiz의 Red Agent 테스트에서는 기존 370에이전트 시간 동안 찾지 못한 치명적 비인증 접근 우회 결함을 15분 만에 발견했다고 전했습니다. 또한 입력 100만 토큰당 0.10달러에 출력 토큰 요금이 없고 Artificial Analysis Decision Index에서 13점 상승한 제미나이 디시전 2와 함께 최대 8K 업스케일링을 지원하는 Nano Banana 3, Lyria 4, 제미나이 라이브 듀플렉스 1, 최대 93개 언어를 지원하는 제미나이 트랜스크라이브 모델도 함께 소개했습니다.",
+            "ja": "Googleによると、Gemini Heliumは出力トークン数を40%以上削減しながらGemini Hydrogenの最高知能スコアに並び、社内テストではライブコーディングの推定コストを20%から30%抑えたとしています。セキュリティ面では、Gemini TitaniumがChromeのCodeMenderエージェント検証で同クラス競合モデルの5倍の検証済み脆弱性を発見し、WizのRed Agent検証では従来の370エージェント時間で見つからなかった未認証アクセス回避を15分で特定したと述べています。あわせて、入力100万トークンあたり0.10ドルで出力トークン課金がなくArtificial Analysis Decision Indexで13ポイント上昇したGemini Decision 2や、最大8Kアップスケーリング対応のNano Banana 3、Lyria 4、Gemini Live Duplex 1、最大93言語対応のGemini Transcribeモデルも紹介されました。",
+            "es": "Google señaló que Gemini Helium iguala la puntuación máxima de inteligencia de Gemini Hydrogen usando más de un 40% menos de tokens de salida y reduciendo entre un 20% y un 30% el coste estimado de programación en vivo en pruebas internas. En seguridad, Google afirmó que Gemini Titanium halló 5 veces más vulnerabilidades verificadas que los modelos competidores de su clase con el agente CodeMender de Chrome y detectó una evasión crítica de acceso no autenticado en 15 minutos dentro de Red Agent de Wiz, donde 370 horas previas de agentes no habían encontrado nada. El resumen también incluye Gemini Decision 2 a 0,10 dólares por millón de tokens de entrada sin coste por tokens de salida tras subir 13 puntos en el Artificial Analysis Decision Index, además de Nano Banana 3 con escalado de hasta 8K, Lyria 4, Gemini Live Duplex 1 y los modelos Gemini Transcribe con soporte para hasta 93 idiomas."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Because these Gemini models run in Google's cloud and mobile apps, users do not need extra local GPU memory on a PC, Mac, or phone to access them. Teams choosing a cloud API can compare Google's stated 20% to 30% lower live coding costs on Gemini Helium and $0.10 per million input tokens with zero output-token fees on Gemini Decision 2.",
+            "ko": "이번 제미나이 모델들은 구글 클라우드와 모바일 앱에서 실행되므로 PC, 맥, 스마트폰에 별도의 대용량 로컬 GPU 메모리가 필요하지 않습니다. 클라우드 API를 고르는 팀은 구글이 밝힌 제미나이 헬륨의 20%에서 30% 수준의 실시간 코딩 비용 절감과 제미나이 디시전 2의 입력 100만 토큰당 0.10달러 및 출력 토큰 무료 조건을 비교해 볼 수 있습니다.",
+            "ja": "これらのGeminiモデルはGoogleのクラウドとモバイルアプリ上で動作するため、PC、Mac、スマートフォンに追加のローカルGPUメモリを用意する必要はありません。クラウドAPIを選ぶ開発チームは、Googleが示すGemini Heliumのライブコーディング費用20%から30%削減や、Gemini Decision 2の入力100万トークンあたり0.10ドル・出力トークン無料という条件を比較検討できます。",
+            "es": "Como estos modelos Gemini funcionan en la nube y las aplicaciones móviles de Google, no hace falta memoria GPU local adicional en un PC, Mac o teléfono para usarlos. Los equipos que elijan una API en la nube pueden evaluar la reducción del 20% al 30% en costes de programación en vivo que Google atribuye a Gemini Helium y el precio de 0,10 dólares por millón de tokens de entrada sin coste por salida en Gemini Decision 2."
+          },
+          "sourceName": "Google AI Blog",
+          "sourceUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/"
         }
       ],
       "communityPulse": {
@@ -206,7 +274,8 @@
       "sourcesTracked": [
         "AI타임스",
         "Hacker News",
-        "Hugging Face Blog"
+        "Hugging Face Blog",
+        "Google AI Blog"
       ],
       "readingTimeMin": 4
     },
