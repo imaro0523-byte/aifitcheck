@@ -113,8 +113,8 @@ DEFAULT_MILESTONES: list[dict[str, Any]] = [
         "id": "reddit-hn-launch",
         "dueDate": "2026-12-19",
         "category": "launch-dday",
-        "title": "🔥 [D-Day] Reddit (r/LocalLLaMA · r/macmini) & Show HN 본등록",
-        "detail": "워밍업 완료 시점! [🌍 글로벌 무료 홍보] 탭에서 문화·예절 검수를 마친 텍스트 포스트(표 포함)를 복사해 Reddit과 Hacker News(Show HN)에 등록하세요.",
+        "title": "Reddit (r/LocalLLaMA) & Show HN 직접 등록",
+        "detail": "좋은 시간에 텔레그램으로 등록 주소와 사실 정리를 보내 드립니다. Hacker News는 AI가 쓰거나 다듬은 글을 금지하므로 준비된 원고를 복사하지 말고 직접 써 주세요.",
         "actionUrl": "https://news.ycombinator.com/submit",
         "promoChannelId": "hacker-news-show",
         "policyNote": "HN은 미국 동부 오전 9~11시(한국 밤 11시~새벽 1시) 등록 추천",
@@ -123,8 +123,8 @@ DEFAULT_MILESTONES: list[dict[str, Any]] = [
         "id": "geeknews-launch",
         "dueDate": "2026-12-21",
         "category": "launch-dday",
-        "title": "🔥 [D-Day] GeekNews (Show GN) 7일 제한 해제 — 직접 등록일!",
-        "detail": "가입 7일 경과로 글쓰기 제한이 풀리는 날입니다! GeekNews는 AI 대리 포스팅 금지 정책이므로 사용자님이 직접 [🌍 글로벌 무료 홍보] 원고를 복사해 등록해 주세요 (Disquiet 동시 등록 추천).",
+        "title": "GeekNews (Show GN) 직접 등록",
+        "detail": "평일 오전에 텔레그램으로 등록 주소와 사실 정리를 보내 드립니다. GeekNews는 AI가 글을 쓰거나 등록하는 것을 금지하므로 준비된 원고를 복사하지 말고 직접 써 주세요.",
         "actionUrl": "https://news.hada.io/write",
         "promoChannelId": "korea-geeknews-disquiet",
         "policyNote": "GeekNews AI 대리 금지 정책 준수 — 반드시 사용자 직접 등록",
@@ -597,6 +597,10 @@ def main() -> None:
     if args.radar_check:
         # The radar task runs every 6 hours, so comments do not wait for the daily check.
         print(sync_feedback(args.notify))
+        if args.notify:
+            import post_reminders
+
+            print(f"[reminder] {post_reminders.send_due() or 'none'}")
         res = run_radar_check(notify=args.notify)
         print(json.dumps(res["summary"], ensure_ascii=False, indent=2))
     elif args.daily_check:

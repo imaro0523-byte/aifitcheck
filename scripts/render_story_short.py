@@ -328,7 +328,7 @@ def write_sidecar(script: dict, photos: list[dict]) -> None:
         source_line = f"Source: {script['source']['name']} {script['source']['url']}"
         cta_line = f"Check which local AI runs on your PC, Mac, or phone (100% in-browser): {site_link}"
         credit_header = "Photos (Wikimedia Commons, cropped/colour-adjusted):"
-        ai_note = "Some scenes use AI-generated illustrative imagery."
+        ai_note = yt_mod.AI_IMAGE_NOTE_EN
     else:
         source_line = f"출처: {script['source']['name']} {script['source']['url']}"
         cta_line = f"내 PC·맥·폰에서 돌아가는 로컬 AI 무료 확인: {site_link}"

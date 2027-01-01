@@ -2,6 +2,7 @@
 
 import datetime as dt
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -87,14 +88,23 @@ class CollectTests(unittest.TestCase):
             items, _ = ft.fetch_bluesky_replies("me")
         self.assertEqual([i["author"] for i in items], ["you"])
 
-    def test_the_english_channel_cannot_be_answered_from_the_korean_account(self):
+    def test_english_comments_are_answered_with_the_english_login_only(self):
         thread = {"id": "t", "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "x"}, "textDisplay": "hi", "videoId": "v"}}}}
         own = {"id": "o", "snippet": {"topLevelComment": {"snippet": {"authorChannelId": {"value": "KR"}, "textDisplay": "link"}}}}
         yt = mock.MagicMock()
         yt.commentThreads().list().execute.return_value = {"items": [thread, own]}
-        with mock.patch.object(ft.yt_mod, "TOKEN_PATH", Path(__file__)), mock.patch.object(ft.yt_mod, "get_youtube_service", return_value=yt):
-            items, _ = ft.fetch_youtube_comments("EN", ("KR",), can_reply=False)
-        self.assertEqual([(i["source"], i["canAutoReply"]) for i in items], [("youtube-en", False)])
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ft.yt_mod, "SECRETS_DIR", Path(d)), mock.patch.object(
+            ft.yt_mod, "get_youtube_service", return_value=yt
+        ) as login:
+            (Path(d) / "youtube_token.json").write_text("{}")
+            for can_reply in (False, True):
+                items, _ = ft.fetch_youtube_comments("EN", ("KR",), lang="en")
+                self.assertEqual([(i["source"], i["canAutoReply"]) for i in items], [("youtube-en", can_reply)])
+                (Path(d) / "youtube_token_en.json").write_text("{}")
+            self.assertEqual([c.kwargs["token_path"].name for c in login.call_args_list], ["youtube_token.json", "youtube_token_en.json"])
+            with mock.patch.object(ft, "load_inbox", return_value={"items": items}), mock.patch.object(ft, "save_inbox"):
+                ft.post_youtube_reply(items[0]["id"], "thanks")
+            self.assertEqual(login.call_args.kwargs["token_path"].name, "youtube_token_en.json")
 
 
 if __name__ == "__main__":

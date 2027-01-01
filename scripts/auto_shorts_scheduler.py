@@ -69,7 +69,7 @@ MAX_HELD_BEFORE_PAUSE = 2
 # Voice quota is 100 requests a day and a story needs about 5.
 MAX_STORIES_PER_DAY = 3
 # Turning down a video brings the next one, so keep a picky day from filling the chat.
-MAX_REVIEWS_PER_DAY = 5
+MAX_REVIEWS_PER_DAY = {"ko": 5, "en": 2}
 SAFE_MP4_RE = re.compile(r"^[A-Za-z0-9._-]+\.mp4$")
 
 DEFAULT_CONFIG: dict = {
@@ -88,7 +88,10 @@ DEFAULT_CONFIG: dict = {
     "hardStopUsd": 9.6,
     "maxAutoUploadsPerDay": 2,
     "minHoursBetweenPublishes": 5.0,
-    "lang": "ko",  # this token belongs to the Korean channel; English videos go to @AISpecLabEN by hand
+    # A second pass publishes English stories on @AISpecLabEN. 8-14 KST is the evening before in the United States.
+    "englishShorts": True,
+    "englishMaxPerDay": 1,
+    "englishPublishHoursKst": [8, 14],
     "instagramReelsEnabled": False,
     "threadsEnabled": False,
     "socialKoreanOnly": True,
@@ -121,16 +124,33 @@ def save_config(cfg: dict) -> None:
     yt_mod.write_safely(CONFIG_PATH, json.dumps(cfg, ensure_ascii=False, indent=2))
 
 
-def remember_run(ran_at: str, summary: str, auth_error: bool) -> None:
+def remember_run(ran_at: str, summary: str, auth_error: bool, lang: str = "ko") -> None:
     """Note the result on the settings as they are now: the owner may have changed one during a long run."""
-    save_config({**load_config(), "lastRunAt": ran_at, "lastSummary": summary, "authError": auth_error})
+    suffix = "" if lang == "ko" else lang.title()
+    save_config({
+        **load_config(), f"lastRunAt{suffix}": ran_at, f"lastSummary{suffix}": summary, f"authError{suffix}": auth_error,
+    })
 
 
-def load_history() -> list[dict]:
-    if not HISTORY_PATH.exists():
+def history_path(lang: str) -> Path:
+    return HISTORY_PATH if lang == "ko" else HISTORY_PATH.with_name(yt_mod.CHANNELS[lang]["history"])
+
+
+def is_lang(stem: str, lang: str) -> bool:
+    return stem.endswith("-en") == (lang == "en")
+
+
+def norm_title(title: str) -> str:
+    """Same video, same text: a title typed in YouTube Studio often carries an extra #Shorts."""
+    return re.sub(r"\s+", " ", re.sub(r"#shorts\b", "", title, flags=re.I)).strip().lower()
+
+
+def load_history(lang: str = "ko") -> list[dict]:
+    path = history_path(lang)
+    if not path.exists():
         return []
     try:
-        data = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+        data = json.loads(path.read_text(encoding="utf-8"))
         return data if isinstance(data, list) else []
     except Exception:
         return []
@@ -197,9 +217,9 @@ def hours_since_last_upload(history: list[dict]) -> float:
     return min_h
 
 
-def sync_history_with_live_channel(live_by_id: dict[str, dict]) -> list[dict]:
+def sync_history_with_live_channel(live_by_id: dict[str, dict], lang: str = "ko") -> list[dict]:
     """Keep local upload-history.json accurate when videos are manually published in YouTube Studio."""
-    history = load_history()
+    history = load_history(lang)
     changed = False
     for h in history:
         vid = h.get("videoId")
@@ -212,7 +232,7 @@ def sync_history_with_live_channel(live_by_id: dict[str, dict]) -> list[dict]:
                 h["publishAt"] = new_pub
                 changed = True
     if changed:
-        yt_mod.write_safely(HISTORY_PATH, json.dumps(history, ensure_ascii=False, indent=2))
+        yt_mod.write_safely(history_path(lang), json.dumps(history, ensure_ascii=False, indent=2))
     return history
 
 
@@ -248,10 +268,9 @@ def fetch_live_channel_schedule(youtube) -> dict:
                 live_by_id[v["id"]] = st
                 priv = st.get("privacyStatus", "")
                 pub_at = st.get("publishAt", "")
-                norm_title = re.sub(r"\s+", " ", sn.get("title", "")).strip().lower()
                 # Ignore taken-down unscheduled private videos so improved V4/V5 remakes are NOT blocked!
                 if priv in ("public", "unlisted") or pub_at:
-                    active_titles.add(norm_title)
+                    active_titles.add(norm_title(sn.get("title", "")))
                 if pub_at:
                     try:
                         pub_dt = dt.datetime.fromisoformat(pub_at.replace("Z", "+00:00"))
@@ -327,17 +346,15 @@ def find_pending_rendered_shorts(
             continue
         if mp4.stem.startswith("bridge-"):
             continue
-        if lang == "ko" and mp4.stem.endswith("-en"):
+        if not is_lang(mp4.stem, lang):
             continue
-        if lang == "en" and not mp4.stem.endswith("-en"):
+        if lang == "en" and not mp4.stem.startswith("story-"):  # the English channel never gets the old card videos
             continue
-        # lang == "both": allow BOTH Korean (-ko) and Global English (-en) Shorts!
         if mp4.name in uploaded_files:
             continue
 
         meta = yt_mod.parse_upload_sidecar(mp4)
-        norm_title = re.sub(r"\s+", " ", meta["title"]).strip().lower()
-        if norm_title in active_titles:
+        if norm_title(meta["title"]) in active_titles:
             continue
 
         age_hours = max(0.0, (now_ts - mp4.stat().st_mtime) / 3600.0)
@@ -361,17 +378,17 @@ def story_ready(pending: list[dict]) -> bool:
     )
 
 
-def unrendered_story(history: list[dict]) -> Path | None:
+def unrendered_story(history: list[dict], lang: str = "ko") -> Path | None:
     """A recent script whose video was never made, for example because the voice quota had run out."""
     done = {Path(str(h.get("file", ""))).stem for h in history}
     fresh = [
         p for p in STORIES_DIR.glob("story-*.json")
-        if time.time() - p.stat().st_mtime < 2 * 86400 and p.stem not in done and not (VIDEOS_DIR / f"{p.stem}.mp4").exists()
+        if is_lang(p.stem, lang) and time.time() - p.stat().st_mtime < 2 * 86400 and p.stem not in done and not (VIDEOS_DIR / f"{p.stem}.mp4").exists()
     ]
     return max(fresh, key=lambda p: p.stat().st_mtime, default=None)
 
 
-def make_story(history: list[dict]) -> tuple[bool, str]:
+def make_story(history: list[dict], lang: str = "ko") -> tuple[bool, str]:
     """Render a waiting story script, or write one about today's news first (text comes from the subscription)."""
 
     def run(*args: str, timeout: int = 900) -> tuple[bool, str]:
@@ -382,13 +399,13 @@ def make_story(history: list[dict]) -> tuple[bool, str]:
         return done.returncode == 0, (done.stdout or "").strip()
 
     try:
-        script = unrendered_story(history)
+        script = unrendered_story(history, lang)
         if script is None:
             today = dt.datetime.now(KST).strftime("%Y-%m-%d")
-            if len(list(STORIES_DIR.glob(f"story-{today}-*"))) >= MAX_STORIES_PER_DAY:
+            if sum(is_lang(p.stem, lang) for p in STORIES_DIR.glob(f"story-{today}-*")) >= MAX_STORIES_PER_DAY:
                 return False, f"사건형 쇼츠: 오늘 제작 한도({MAX_STORIES_PER_DAY}편)를 썼습니다."
-            ok, out = run("node", str(SCRIPTS_DIR / "write-story-short.mjs"), timeout=2400)  # up to 3 stories, 3 drafts each
-            script = unrendered_story(history)
+            ok, out = run("node", str(SCRIPTS_DIR / "write-story-short.mjs"), "--lang", lang, timeout=2400)  # up to 3 stories, 3 drafts each
+            script = unrendered_story(history, lang)
             if not ok or script is None:
                 return False, f"사건형 쇼츠 대본 실패: {out[-200:]}"
         ok, out = run("node", str(SCRIPTS_DIR / "generate-shorts-scripts.mjs"))
@@ -557,18 +574,36 @@ def _crosspost_after_youtube(
         return " [SNS: error]"
 
 
-def run_autopilot(
+def run_autopilot(only: str | None = None, lang: str = "ko", **options) -> dict:
+    """One pass over one channel. A video named by `only` decides the channel itself."""
+    if only:
+        lang = "en" if is_lang(Path(only).stem, "en") else "ko"
+    yt_mod.use_channel(lang)
+    try:
+        return _run_channel(lang=lang, only=only, **options)
+    finally:
+        yt_mod.use_channel("ko")
+
+
+def _run_channel(
+    lang: str,
     dry_run: bool = False,
     force_now: bool = False,
     schedule_only: bool = False,
     ignore_enabled: bool = False,
     only: str | None = None,
 ) -> dict:
-    """One pass. `only` names a video the owner has just approved: nothing else is made, asked about or published."""
+    """`only` names a video the owner has just approved: nothing else is made, asked about or published."""
     cfg = load_config()
+    english = lang == "en"
+    label = " (영어 채널)" if english else ""
+    auth_key = "authErrorEn" if english else "authError"
+    if english:
+        cfg.update(maxAutoUploadsPerDay=cfg["englishMaxPerDay"], publishHoursKst=cfg["englishPublishHoursKst"])
     now_kst_str = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S KST")
     report: dict = {
         "ranAt": now_kst_str,
+        "channel": lang,
         "dryRun": dry_run,
         "enabled": bool(cfg.get("enabled", True)),
         "actions": [],
@@ -582,15 +617,21 @@ def run_autopilot(
         report["summary"] = "Auto-Pilot이 꺼져 있어 건너뛰었습니다."
         return report
 
+    if english and not only and not cfg.get("englishShorts", True):
+        report["summary"] = "영어 쇼츠가 꺼져 있어 건너뛰었습니다."
+        return report
+
     if not acquire_lock():
         report["summary"] = "다른 Auto-Pilot 작업이 이미 실행 중입니다."
         return report
 
     try:
-        history = load_history()
+        history = load_history(lang)
         try:
             yt = yt_mod.get_youtube_service()
             ch_state = fetch_live_channel_schedule(yt)
+            if ch_state.get("channelId", yt_mod.EXPECTED_CHANNEL_ID) != yt_mod.EXPECTED_CHANNEL_ID:
+                raise RuntimeError(f"다른 채널({ch_state.get('channelTitle')})에 로그인되어 있습니다. {yt_mod.channel_name()} 이어야 합니다.")
         except Exception as auth_exc:
             err_txt = str(auth_exc)
             # Not simply "token": a lost connection names the address .../token as well.
@@ -604,24 +645,24 @@ def run_autopilot(
             report["summary"] = summary
             report["waiting"].append(summary)
             if not dry_run:
-                remember_run(now_kst_str, summary, auth_error=True)
+                remember_run(now_kst_str, summary, auth_error=True, lang=lang)
                 append_autopilot_log(report)
                 if is_expired:
                     alert_owner(
-                        AUTH_ALERT_STAMP_PATH,
-                        "⚠️ AISpecLab 유튜브 인증 만료",
+                        AUTH_ALERT_STAMP_PATH.with_name(AUTH_ALERT_STAMP_PATH.name + ("-en" if english else "")),
+                        f"⚠️ AISpecLab 유튜브 인증 만료{label}",
                         "YouTube 토큰이 만료되어 쇼츠 자동 예약이 중단되었습니다. Google Cloud에서 앱 게시 후 재인증하세요."
                     )
-                elif cfg.get("authError"):  # the previous run failed as well, so it is more than a short outage
+                elif cfg.get(auth_key):  # the previous run failed as well, so it is more than a short outage
                     alert_owner(
-                        CONNECTION_ALERT_STAMP_PATH,
-                        "⚠️ AISpecLab 유튜브 연결 실패",
+                        CONNECTION_ALERT_STAMP_PATH.with_name(CONNECTION_ALERT_STAMP_PATH.name + ("-en" if english else "")),
+                        f"⚠️ AISpecLab 유튜브 연결 실패{label}",
                         f"두 번 연속 연결하지 못해 쇼츠가 멈춰 있습니다. 연결되면 저절로 이어집니다.\n{err_txt[:160]}",
                     )
             return report
         booked_dates: set[str] = set(ch_state["bookedDatesKst"])
         report["futureScheduled"] = list(ch_state["futureScheduled"])
-        history = sync_history_with_live_channel(ch_state.get("liveById") or {})
+        history = sync_history_with_live_channel(ch_state.get("liveById") or {}, lang)
 
         publish_mode = str(cfg.get("publishMode", "self_qa_immediate_public"))
         immediate_mode = publish_mode == "self_qa_immediate_public"
@@ -629,7 +670,6 @@ def run_autopilot(
         max_ahead = int(cfg.get("maxScheduledAhead", 4))
         grace_hours = float(cfg.get("graceHours", 0.0 if immediate_mode else 6.0))
         daily_slot = str(cfg.get("dailySlotKst", "18:00"))
-        lang = str(cfg.get("lang", "both"))
         review = bool(cfg.get("telegramReview", True))
         max_per_day = int(cfg.get("maxAutoUploadsPerDay", 2))
         min_spacing_h = float(cfg.get("minHoursBetweenPublishes", 5.0))
@@ -684,8 +724,7 @@ def run_autopilot(
                     return False, held
                 qa_note = f" [자체검수 통과: 발음 {qa_res.get('pronunciationScore', 0)}점 · 유창성 {qa_res.get('fluencyScore', 0)}점]"
 
-            tags = yt_mod.extract_tags(meta["title"], meta["description"])
-            video_lang = "en" if stem.endswith("-en") else "ko"
+            tags = yt_mod.extract_tags(meta["title"], meta["description"], lang)
 
             if immediate_mode:
                 if dry_run:
@@ -697,7 +736,7 @@ def run_autopilot(
                     title=meta["title"],
                     description=meta["description"],
                     tags=tags,
-                    lang=video_lang,
+                    lang=lang,
                     privacy="public",
                     publish_at_utc=None,
                     comment_text=meta["comment"],
@@ -706,9 +745,9 @@ def run_autopilot(
                 scheduled_this_run += 1
                 uploads_today += 1
                 hours_since_last = 0.0
-                history = load_history()
-                notify_owner("🎉 AISpecLab 쇼츠 공개 완료", f"{meta['title'][:90]}\n{res.get('watchUrl', '')}")
-                social_note = _crosspost_after_youtube(cfg, mp4_path, meta, res, video_lang)
+                history = load_history(lang)
+                notify_owner(f"🎉 AISpecLab 쇼츠 공개 완료{label}", f"{meta['title'][:90]}\n{res.get('watchUrl', '')}")
+                social_note = _crosspost_after_youtube(cfg, mp4_path, meta, res, lang)
                 return True, f"자체검수 통과 → 즉시 공개 완료: {filename} (ID={res['videoId']}){qa_note}{social_note}"
 
             dkey, slot_kst_iso = pick_next_free_slot_kst(booked_dates, daily_slot)
@@ -724,7 +763,7 @@ def run_autopilot(
                 title=meta["title"],
                 description=meta["description"],
                 tags=tags,
-                lang=video_lang,
+                lang=lang,
                 privacy="private",
                 publish_at_utc=slot_utc,
                 comment_text=meta["comment"],
@@ -735,7 +774,7 @@ def run_autopilot(
             scheduled_this_run += 1
             uploads_today += 1
             hours_since_last = 0.0
-            history = load_history()
+            history = load_history(lang)
             report["futureScheduled"].append(
                 {
                     "videoId": res["videoId"],
@@ -754,7 +793,7 @@ def run_autopilot(
             """Make a story unless one is ready among the candidates. True when the queue has a new video."""
             if not cfg.get("storyShorts", True) or story_ready(candidates):
                 return False
-            made, note = make_story(history)
+            made, note = make_story(history, lang)
             print(f"[autopilot] {note}")
             if not made:
                 report["waiting"].append(note)
@@ -767,8 +806,8 @@ def run_autopilot(
             wanted = window_open and not only and uploads_today + len(out) < max_per_day
             if wanted and dry_run:
                 report["actions"] += [f"[DRY-RUN] 텔레그램 검수 요청 예정: {p['filename']}" for p in pending if not p["review"]][:1]
-            elif wanted and tg_mod.asked_today() >= MAX_REVIEWS_PER_DAY:
-                report["waiting"].append(f"오늘 텔레그램 검수 요청 {MAX_REVIEWS_PER_DAY}편을 모두 보냈습니다.")
+            elif wanted and tg_mod.asked_today(lang) >= MAX_REVIEWS_PER_DAY[lang]:
+                report["waiting"].append(f"오늘 텔레그램 검수 요청 {MAX_REVIEWS_PER_DAY[lang]}편을 모두 보냈습니다.")
             elif wanted:
                 if _refresh_with_story([p for p in pending if not p["review"]]):
                     pending = _load_pending()
@@ -843,7 +882,7 @@ def run_autopilot(
             and scheduled_ahead < max_ahead
         )
         # Paid renders in the older format only when stories are off: the median video in that format got 7 views.
-        if not schedule_only and not only and not cfg.get("storyShorts", True) and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
+        if not english and not schedule_only and not only and not cfg.get("storyShorts", True) and cfg.get("autoRenderWhenLow", True) and (can_render_immediate or can_render_scheduled):
             est_usd = get_monthly_estimated_usd()
             hard_stop = float(cfg.get("hardStopUsd", 9.6))
             soft_cap = float(cfg.get("monthlyBudgetCapUsd", 8.5))
@@ -925,7 +964,7 @@ def run_autopilot(
             report["summary"] = f"정상 대기 중 (선예약 {scheduled_ahead}/{max_ahead}일 확보)"
 
         if not dry_run and not only:
-            remember_run(now_kst_str, report["summary"], auth_error=False)
+            remember_run(now_kst_str, report["summary"], auth_error=False, lang=lang)
             append_autopilot_log(report)
 
         return report
@@ -944,12 +983,9 @@ def main() -> None:
     parser.add_argument("--schedule-only", action="store_true", help="Only auto-schedule ready rendered videos (skip rendering new ones)")
     args = parser.parse_args()
 
-    res = run_autopilot(
-        dry_run=args.dry_run,
-        force_now=args.force_now,
-        schedule_only=args.schedule_only,
-    )
-    print(json.dumps(res, ensure_ascii=False, indent=2))
+    for lang in ("ko", "en"):
+        res = run_autopilot(lang=lang, dry_run=args.dry_run, force_now=args.force_now, schedule_only=args.schedule_only)
+        print(json.dumps(res, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
