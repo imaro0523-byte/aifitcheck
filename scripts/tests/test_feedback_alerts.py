@@ -135,6 +135,7 @@ class CheckTests(Sandbox):
         empty = mock.Mock(return_value=([], "ok"))
         with mock.patch.multiple(
             ft, fetch_youtube_comments=mock.Mock(side_effect=[(fetched, "ok"), ([], "ok")]), fetch_instagram_comments=empty,
+            fetch_threads_replies=empty,
             fetch_bluesky_replies=empty, fetch_github_issues=empty, fetch_devto_comments=empty, fetch_hn_mentions=empty, fetch_web_mentions=empty,
             check_listing_requests=mock.Mock(return_value=({}, [], "ok")), check_medium_rss=mock.Mock(return_value="ok"),
             load_config=mock.Mock(return_value=dict(ft.DEFAULT_CONFIG)), evaluate_item=mock.Mock(side_effect=check),
@@ -279,6 +280,58 @@ class InstagramTests(unittest.TestCase):
         self.assertIn("키 없음", ft.fetch_instagram_comments({"accessToken": "", "userId": ""})[1])
         with mock.patch.object(ft.social_mod, "http_json", side_effect=RuntimeError("down")):
             self.assertEqual(ft.fetch_instagram_comments(self.CREDS), ([], "조회 실패: down"))
+
+
+class ThreadsTests(unittest.TestCase):
+    CREDS = {"accessToken": "k", "userId": "1", "username": "aispeclab"}
+
+    def test_replies_by_others_come_with_the_article_of_the_short(self):
+        posts = [{"id": "p1", "text": "제목\n\n출처: Wccftech\n", "has_replies": True}, {"id": "p2", "has_replies": False}]
+        rows = [
+            {"id": "r3", "text": "네", "timestamp": "3", "is_reply_owned_by_me": True, "replied_to": {"id": "r2"}},
+            {"id": "r1", "text": "우리 링크", "timestamp": "1", "is_reply_owned_by_me": True, "replied_to": {"id": "p1"}},
+            {"id": "r2", "text": "되나요", "timestamp": "2", "username": "a", "replied_to": {"id": "p1"}},
+            {"id": "r4", "text": "저는요?", "timestamp": "4", "username": "b", "replied_to": {"id": "r3"}, "permalink": "https://t/r4"},
+        ]
+        answers = lambda url, **_: {"data": rows if "/p1/conversation" in url else posts}  # noqa: E731
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(ft, "ROOT", Path(d)), \
+                mock.patch.object(ft.social_mod, "http_json", side_effect=answers) as http:
+            (Path(d) / "shorts-videos").mkdir()
+            (Path(d) / "shorts-scripts" / "stories").mkdir(parents=True)
+            (Path(d) / "shorts-videos" / "social-history.json").write_text(json.dumps([{"mediaId": "p1", "stem": "s"}]), encoding="utf-8")
+            story = {"beats": [{"narration": "대본"}], "source": {"name": "Wccftech", "url": "https://wccftech.com/x/"}}
+            (Path(d) / "shorts-scripts" / "stories" / "s.json").write_text(json.dumps(story), encoding="utf-8")
+            items, _ = ft.fetch_threads_replies(self.CREDS)
+        self.assertEqual(http.call_count, 2)
+        self.assertEqual([(i["id"], i["externalId"], i["alreadyRepliedRemote"]) for i in items], [("th:r2", "r2", True), ("th:r4", "r4", False)])
+        self.assertIn("대본", items[0]["postText"])
+        with mock.patch.object(ft.subprocess, "run", side_effect=TimeoutError()) as run:
+            ft.evaluate_item(items[0], "")
+        self.assertEqual(json.loads(run.call_args.kwargs["input"])["sourceUrl"], "https://wccftech.com/x/")
+
+    def reply(self, *results):
+        with mock.patch.object(ft.social_mod, "load_credentials", return_value=self.CREDS), \
+                mock.patch.object(ft.social_mod, "http_json", side_effect=results) as http:
+            try:
+                return ft.send_threads_reply({"externalId": "r4"}, "답"), http
+            except Exception as exc:  # noqa: BLE001
+                return exc, http
+
+    def test_a_reply_is_made_and_then_published(self):
+        result, http = self.reply({"id": "d"}, {"status": "FINISHED"}, {"id": "n"})
+        self.assertEqual(result, "n")
+        self.assertEqual(http.call_args_list[0].kwargs["form_data"], {"media_type": "TEXT", "text": "답", "reply_to_id": "r4"})
+        self.assertEqual(http.call_args_list[2].kwargs["form_data"], {"creation_id": "d"})
+
+    def test_only_a_failure_in_the_last_step_is_unclear(self):
+        self.assertTrue(ft.was_refused(self.reply(TimeoutError())[0]))
+        self.assertTrue(ft.was_refused(self.reply({"id": "d"}, {"status": "ERROR"})[0]))
+        self.assertFalse(ft.was_refused(self.reply({"id": "d"}, {"status": "FINISHED"}, TimeoutError())[0]))
+
+    def test_a_missing_key_or_failure_does_not_stop_the_others(self):
+        self.assertIn("키 없음", ft.fetch_threads_replies({"accessToken": "", "userId": ""})[1])
+        with mock.patch.object(ft.social_mod, "http_json", side_effect=RuntimeError("down")):
+            self.assertEqual(ft.fetch_threads_replies(self.CREDS), ([], "조회 실패: down"))
 
 
 class ListingTests(unittest.TestCase):
