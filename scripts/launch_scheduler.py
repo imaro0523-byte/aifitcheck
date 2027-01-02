@@ -306,7 +306,7 @@ def sync_feedback(notify: bool) -> str:
             encoding="utf-8",
             errors="replace",
             env={**os.environ, "PYTHONIOENCODING": "utf-8"},
-            timeout=600,
+            timeout=1200,  # new replies are checked against their articles
         )
         lines = (p.stdout if p.returncode == 0 else p.stderr or p.stdout or "").strip().splitlines()
         if p.returncode != 0:

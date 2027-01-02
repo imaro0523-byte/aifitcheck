@@ -1,6 +1,7 @@
 """New comments and listing changes reach the owner once, in the daytime, and nothing is posted by itself."""
 
 import datetime as dt
+import json
 import sys
 import tempfile
 import unittest
@@ -18,7 +19,8 @@ NIGHT = dt.datetime(2027, 1, 1, 4, tzinfo=ft.KST)
 def comment(**over) -> dict:
     return {"id": "yt:1", "source": "youtube", "externalId": "1", "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
             "sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
-            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, **over}
+            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True,
+            "review": {"passed": True, "claims": [], "problems": []}, **over}
 
 
 class Sandbox(unittest.TestCase):
@@ -79,6 +81,78 @@ class NotifyTests(Sandbox):
         self.assertEqual(btn.load("yt:1")["reply"], "@u 고맙습니다")
         self.assertEqual(self.send(inbox), [])
         self.assertEqual(self.send({"items": [comment(id="yt:2", notifiedAt="x", createdAt="2026-01-01T00:00:00Z")]}), [])
+
+
+class CheckTests(Sandbox):
+    """Experts read the replies, so only a checked one may be posted with a press."""
+
+    CLAIM = {"claim": "소프트웨어로 해제", "type": "stated", "quote": "through software alone"}
+
+    def buttons(self) -> int:
+        return sum("reply_markup" in p and bool(p["reply_markup"]["inline_keyboard"]) for m, p in self.calls if m == "sendMessage")
+
+    def test_the_owner_sees_what_the_reply_rests_on(self):
+        text = self.send({"items": [comment(review={"passed": True, "claims": [self.CLAIM], "problems": []})]})[0]
+        self.assertIn("through software alone", text)
+        self.assertEqual(self.buttons(), 1)
+
+    def test_no_button_without_a_passed_check(self):
+        failed = comment(review={"passed": False, "claims": [], "problems": ["원문에 없음"]})
+        old = comment(id="yt:2")
+        del old["review"]
+        texts = self.send({"items": [failed, old]})
+        self.assertIn("원문에 없음", texts[0])
+        self.assertTrue(all("그대로 올리지 말고" in t for t in texts))
+        self.assertEqual(self.buttons(), 0)
+
+    def test_a_check_that_breaks_never_passes(self):
+        for run in (mock.Mock(side_effect=TimeoutError()), mock.Mock(return_value=mock.Mock(stdout="{}"))):
+            with mock.patch.object(ft.subprocess, "run", run):
+                self.assertFalse(ft.evaluate_item(comment(), "")["review"]["passed"])
+
+    def test_the_writer_gets_the_post_and_its_article(self):
+        answer = {"verdict": "question_or_thanks", "draftReply": "네", "review": {"passed": True, "claims": [], "problems": []}}
+        with mock.patch.object(ft.subprocess, "run", return_value=mock.Mock(stdout=json.dumps(answer))) as run:
+            ft.evaluate_item(comment(postText="제목\n\n출처: Wccftech (https://wccftech.com/a-b/)\n사진 https://x.org/p"), "")
+        asked = json.loads(run.call_args.kwargs["input"])
+        self.assertEqual(asked["sourceUrl"], "https://wccftech.com/a-b/")
+        self.assertIn("제목", asked["post"])
+
+    def sync(self, fetched: list[dict], meanwhile=lambda: None) -> mock.Mock:
+        def check(*_):
+            meanwhile()
+            return {"draftReply": "새 답글", "verdict": "question_or_thanks", "review": {"passed": True, "claims": [], "problems": []}}
+
+        empty = mock.Mock(return_value=([], "ok"))
+        with mock.patch.multiple(
+            ft, fetch_youtube_comments=mock.Mock(side_effect=[(fetched, "ok"), ([], "ok")]), fetch_instagram_comments=empty,
+            fetch_bluesky_replies=empty, fetch_github_issues=empty, fetch_devto_comments=empty, fetch_hn_mentions=empty, fetch_web_mentions=empty,
+            check_listing_requests=mock.Mock(return_value=({}, [], "ok")), check_medium_rss=mock.Mock(return_value="ok"),
+            load_config=mock.Mock(return_value=dict(ft.DEFAULT_CONFIG)), evaluate_item=mock.Mock(side_effect=check),
+        ):
+            ft.sync_all_feedback()
+            return ft.evaluate_item
+
+    def test_an_unchecked_draft_is_written_again_once_and_a_withdrawn_button_returns(self):
+        old = comment(notifiedAt="x")
+        del old["review"]
+        ft.save_inbox({"items": [old]})
+        btn.save({"id": btn.key_of("yt:1"), "status": "withdrawn"})
+        raw = {**comment(), "alreadyRepliedRemote": False}
+        self.assertEqual(self.sync([raw]).call_count, 1)
+        self.assertEqual(self.sync([raw]).call_count, 0)
+        inbox = ft.load_inbox()
+        self.assertIn("새 답글", self.send(inbox)[0])
+        self.assertEqual(btn.load("yt:1")["status"], "waiting")
+
+    def test_a_long_check_keeps_the_owners_decision_and_leaves_the_rest_for_later(self):
+        ft.save_inbox({"items": [comment(id="yt:0")]})
+        decide = lambda: ft.save_inbox({"items": [comment(id="yt:0", ownerStatus="done")]})  # noqa: E731
+        raws = [{**comment(id=f"yt:{i}"), "alreadyRepliedRemote": False} for i in range(ft.MAX_CHECKS_PER_SYNC + 3)]
+        self.sync(raws, decide)
+        items = {i["id"]: i for i in ft.load_inbox()["items"]}
+        self.assertEqual(items["yt:0"]["ownerStatus"], "done")
+        self.assertEqual(len(items), 1 + ft.MAX_CHECKS_PER_SYNC)
 
 
 class ButtonTests(Sandbox):
@@ -160,7 +234,8 @@ class InstagramTests(unittest.TestCase):
         replies = {"data": [{"id": "c2", "text": "풀칩 아님?", "timestamp": "2"}]}
         items, status = self.fetch([{"id": "c1", "text": "1660Ti도?", "timestamp": "1", "replies": replies}])
         self.assertEqual([i["id"] for i in items], ["ig:c1", "ig:c2"])
-        self.assertIn("1660Ti도?", items[1]["contextDetail"])
+        self.assertIn("1660Ti도?", items[1]["threadBefore"])
+        self.assertNotIn("1660Ti도?", items[1]["postText"])  # a stranger's words are no source
         self.assertEqual(items[0]["contextTitle"], "제목")
         self.assertIn("2건", status)
 

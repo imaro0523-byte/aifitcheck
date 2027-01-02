@@ -34,6 +34,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -73,6 +74,8 @@ LISTING_REQUESTS = [
 NOTIFY_HOURS_KST = (8, 22)
 RESEND_DAYS = 14  # a comment the owner already heard about comes again when its reply button becomes available
 MAX_REPLY_CHARS = 1000
+REPLY_TIMEOUT_SEC = 300
+MAX_CHECKS_PER_SYNC = 6  # a reply takes one to three minutes; the rest waits for the next run
 
 
 class ReplyUncertain(RuntimeError):
@@ -240,6 +243,29 @@ def youtube_token(lang: str) -> Path:
     return yt_mod.SECRETS_DIR / yt_mod.CHANNELS[lang]["token"]
 
 
+def video_texts(yt, video_ids: set[str]) -> dict[str, str]:
+    """Title, description and, for our story Shorts, the narration: what the commenter has just watched."""
+    texts = {}
+    if video_ids:
+        for v in yt.videos().list(part="snippet", id=",".join(sorted(video_ids)[:50])).execute().get("items", []):
+            texts[v["id"]] = f"{v['snippet'].get('title', '')}\n\n{v['snippet'].get('description', '')}"
+    for name in ("upload-history.json", "upload-history-en.json"):
+        try:
+            uploads = json.loads((ROOT / "shorts-videos" / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for up in uploads:
+            if up.get("videoId") not in texts:
+                continue
+            story = ROOT / "shorts-scripts" / "stories" / f"{re.split(r'[\\/]', str(up.get('file')))[-1].removesuffix('.mp4')}.json"
+            try:
+                beats = json.loads(story.read_text(encoding="utf-8"))["beats"]
+            except (OSError, ValueError, KeyError):
+                continue
+            texts[up["videoId"]] += "\n\nNarration: " + " ".join(str(b.get("narration", "")) for b in beats)
+    return texts
+
+
 def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), lang: str = "ko") -> tuple[list[dict], str]:
     """Comments by others, read with the login of that channel so a reply comes from the right account."""
     items: list[dict] = []
@@ -297,8 +323,15 @@ def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), lang:
                     "createdAt": top_snip.get("publishedAt", ""),
                     "canAutoReply": can_reply,
                     "alreadyRepliedRemote": already_replied,
+                    "videoId": video_id,
+                    "threadBefore": "",
                 }
             )
+        texts = video_texts(yt, {i["videoId"] for i in items if i["videoId"]})
+        for i in items:
+            i["postText"] = texts.get(i["videoId"], "")
+            if i["postText"]:
+                i["contextTitle"] = i["postText"].split("\n")[0][:120]
         return items, f"정상 조회 (외부 댓글 {len(items)}건)"
     except Exception as exc:
         return items, f"조회 실패: {str(exc)[:140]}"
@@ -354,7 +387,8 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
                             "mention": f"@{row['username']} " if row is not top and row.get("username") else "",
                             "author": row.get("username") or "Instagram 사용자",
                             "contextTitle": caption.split("\n")[0][:120] or "Instagram 게시물",
-                            "contextDetail": f"{caption}\n\nEarlier in this thread:\n{before}" if before else caption,
+                            "postText": caption,
+                            "threadBefore": before,
                             "contextUrl": post.get("permalink") or "https://www.instagram.com/aispeclab/",
                             "text": text[:1800],
                             "createdAt": row.get("timestamp", ""),
@@ -435,6 +469,19 @@ def check_listing_requests(known: dict, now: dt.datetime | None = None) -> tuple
     return states, alerts, status
 
 
+def review_text(review: dict) -> str:
+    """What the reply rests on, so the owner can judge it without opening the article."""
+    if not review["passed"]:
+        return "\n".join(["⚠️ 검수를 통과하지 못했습니다.", *(f"- {str(p)[:160]}" for p in review["problems"][:3])])
+    if not review["claims"]:
+        return "🔎 검수 통과: 사실을 주장하지 않는 인사말입니다."
+    lines = ["🔎 검수 통과: 영상·기사 원문과 대조했습니다."]
+    for c in review["claims"][:5]:
+        proof = f"원문: “{str(c.get('quote'))[:160]}”" if c.get("type") == "stated" else f"원문에 “{c.get('term')}” 언급 없음 확인"
+        lines.append(f"- {str(c.get('claim'))[:120]}\n  {proof}")
+    return "\n".join(lines)
+
+
 def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
     """Send what the owner has not heard yet. Kept for the next run at night or when Telegram does not answer."""
     hour = (now or dt.datetime.now(KST)).hour
@@ -454,16 +501,20 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
             continue
         troll = item.get("verdict") == "spam_or_troll"
         reply = f"{item.get('mention', '')}{item.get('draftReply', '')}".strip()
-        button = bool(item.get("canAutoReply") and reply and not troll and len(reply) <= MAX_REPLY_CHARS)
-        if item.get("notifiedAt") and not (button and str(item.get("createdAt")) > recent and not btn_mod.load(item["id"])):
+        review = item.get("review") or {"passed": False, "claims": [], "problems": ["검수 전에 쓴 초안입니다"]}
+        button = bool(item.get("canAutoReply") and reply and not troll and review["passed"] and len(reply) <= MAX_REPLY_CHARS)
+        offered = (btn_mod.load(item["id"]) or {"status": "withdrawn"})["status"] != "withdrawn"
+        if item.get("notifiedAt") and not (button and str(item.get("createdAt")) > recent and not offered):
             continue
         lines = [
             f"💬 [AISpecLab 새 댓글] {item['sourceLabel']}",
             f"{item['author']}: {item['text'][:500]}",
             "",
             "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {reply[:MAX_REPLY_CHARS]}",
+            "" if troll else review_text(review),
             "" if troll
             else "버튼을 누르면 위 초안이 그대로 올라갑니다." if button
+            else "초안을 그대로 올리지 말고, 답글을 달려면 내용을 직접 확인해 주세요." if not review["passed"]
             else "답글을 달려면 초안을 복사해 아래 링크에서 직접 올려 주세요.",
             item["contextUrl"],
         ]
@@ -776,74 +827,56 @@ def fallback_triage(item: dict) -> dict:
 
 
 def evaluate_item(item: dict, grounding: str) -> dict:
-    """Uses the Claude Code subscription through `ask-ai.mjs`, so it costs no API money."""
-    prompt = f"""You are the honest, humble community & product triage assistant for AISpecLab.
-Analyze this incoming user comment / bug report / suggestion and return ONLY valid raw JSON (no markdown fences).
+    """A reply written from the article behind the post and checked against it (`write-comment-reply.mjs`).
 
-SITE CONTEXT:
-{grounding}
-
-INCOMING MESSAGE:
-- Source: {item.get('sourceLabel')}
-- Context: {item.get('contextTitle')}
-- Our post: {str(item.get('contextDetail') or '(not available)')[:2500]}
-- Author: {item.get('author')}
-- Message:
-{item.get('text')}
-
-STRICT EVALUATION & REPLY RULES:
-1. Fact-check objectively: Is the user pointing out a real mistake/outdated fact, proposing a genuinely helpful feature/device, asking a question, or posting spam/trolling?
-2. NEVER auto-modify anything; write `reportToOwnerKo` (in clear Korean) advising the owner whether this is factually true / genuinely valuable and what file or content to update if approved.
-3. Draft `draftReply` in the SAME LANGUAGE as the user's message (Korean->Korean, English->English, Japanese->Japanese, etc.) obeying these exact tone rules:
-   - NEVER provoke, argue defensively, talk down, lecture, or sound sarcastic ("글 올린 사람을 절대 긁지 말고 따뜻하고 친절하게").
-   - If the user caught an actual error or valid correction: admit it openly without excuses, thank them warmly, and say you will fix it thanks to them ("확인해 보니 제가 틀렸네요! 덕분에 바로 고쳐서 반영하겠습니다. 정말 고맙습니다!").
-   - If you are NOT 100% certain of a fact/claim: NEVER bluff or make up an answer—honestly say you don't know yet / need to verify it yourself first ("솔직히 이 부분은 제가 아직 직접 확인해 보지 못해 확답드리기 어렵네요. 꼼꼼히 확인해 보고 알려드리겠습니다!").
-   - If the user shared a great idea: thank them sincerely and note it's queued for review/improvement.
-   - If the user slightly misunderstood something: empathize first without making them feel wrong, gently clarify, and offer to make the UI/wording clearer.
-   - If it is obvious spam/abusive trolling (`spam_or_troll`): leave `draftReply` as empty string `""` (do not feed trolls).
-   - Keep `draftReply` concise (2–3 natural, human sentences, at most 250 characters — never robotic corporate boilerplate).
-
-Return raw JSON with this exact schema:
-{{
-  "verdict": "factual_error_confirmed | good_idea | uncertain_needs_check | question_or_thanks | spam_or_troll",
-  "shouldUpdateSite": true,
-  "confidence": "high | medium | low",
-  "reportToOwnerKo": "운영자에게 보고하는 2~3문장 한국어 분석 (사실 여부 + 반영 가치)",
-  "proposedChangeKo": "승인 시 수정 제안 (예: src/data/devices.json 스펙 수정 / 수정 불필요)",
-  "draftReply": "상대방 언어에 맞춘 따뜻하고 솔직한 대댓글 초안 (스팸이면 빈 문자열)"
-}}"""
-
+    Runs on the subscriptions, so it costs no API money. Without a finished check there is no post button.
+    """
+    post = str(item.get("postText") or item.get("contextTitle") or "")
+    source = re.search(r"(?:출처|Source)\s*:[^\n]*?(https://[^\s)]+)", post)
+    question = {
+        "comment": item.get("text", ""),
+        "earlier": item.get("threadBefore", ""),
+        "author": item.get("author", ""),
+        "where": item.get("sourceLabel", ""),
+        "post": post[:5000],
+        "sourceUrl": source.group(1) if source else "",
+        "facts": grounding,
+    }
     try:
         p = subprocess.run(
-            ["node", str(Path(__file__).with_name("ask-ai.mjs"))],
-            input=prompt,
+            ["node", str(Path(__file__).with_name("write-comment-reply.mjs"))],
+            input=json.dumps(question, ensure_ascii=False),
             capture_output=True,
             encoding="utf-8",
-            timeout=180,
+            timeout=REPLY_TIMEOUT_SEC,
             check=True,
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
         answer = json.loads(p.stdout)
-        parsed = answer["json"]
-        valid_verdicts = {
-            "factual_error_confirmed",
-            "good_idea",
-            "uncertain_needs_check",
-            "question_or_thanks",
-            "spam_or_troll",
-        }
-        verdict = parsed.get("verdict") if parsed.get("verdict") in valid_verdicts else "uncertain_needs_check"
+        valid = {"factual_error_confirmed", "good_idea", "uncertain_needs_check", "question_or_thanks", "spam_or_troll"}
+        review = answer["review"]
         return {
-            "verdict": verdict,
-            "shouldUpdateSite": bool(parsed.get("shouldUpdateSite", False)),
-            "confidence": str(parsed.get("confidence", "medium")),
-            "reportToOwnerKo": str(parsed.get("reportToOwnerKo", "")).strip(),
-            "proposedChangeKo": str(parsed.get("proposedChangeKo", "")).strip(),
-            "draftReply": str(parsed.get("draftReply", "")).strip(),
-            "evaluatedBy": answer["model"],
+            "verdict": answer.get("verdict") if answer.get("verdict") in valid else "uncertain_needs_check",
+            "shouldUpdateSite": bool(answer.get("shouldUpdateSite", False)),
+            "confidence": str(answer.get("confidence", "medium")),
+            "reportToOwnerKo": str(answer.get("reportToOwnerKo", "")).strip(),
+            "proposedChangeKo": str(answer.get("proposedChangeKo", "")).strip(),
+            "draftReply": str(answer.get("draftReply", "")).strip(),
+            "evaluatedBy": str(answer.get("evaluatedBy", "")),
+            "review": {"passed": review["passed"] is True, "claims": review["claims"], "problems": review["problems"]},
         }
-    except Exception:
-        return fallback_triage(item)
+    except Exception as exc:
+        print(f"[feedback] reply check failed: {type(exc).__name__} {str(getattr(exc, 'stderr', '') or '')[:200]}", file=sys.stderr)
+        return {**fallback_triage(item), "review": {"passed": False, "claims": [], "problems": ["검수를 끝내지 못했습니다"]}}
+
+
+def needs_check(item: dict, now: dt.datetime | None = None) -> bool:
+    """Open comments drafted before replies were checked. They are written again once."""
+    recent = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(days=RESEND_DAYS)).isoformat()
+    return (
+        "review" not in item and item.get("source") in SENDERS and item.get("verdict") != "spam_or_troll"
+        and item.get("ownerStatus") == "new" and item.get("replyStatus") == "pending" and str(item.get("createdAt")) > recent
+    )
 
 
 def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
@@ -863,14 +896,25 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     web_items, web_status = fetch_web_mentions()
     medium_status = check_medium_rss(cfg.get("mediumUsername", "imaro0523"))
 
-    grounding = load_site_grounding_summary()
     all_fetched = yt_items + en_items + ig_items + bsky_items + gh_items + devto_items + hn_items + web_items
     new_count = 0
+    waiting = [
+        raw for raw in all_fetched
+        if force_reeval or raw["id"] not in existing_by_id or needs_check(existing_by_id[raw["id"]])
+    ][:MAX_CHECKS_PER_SYNC]
+    grounding = load_site_grounding_summary()
+    with ThreadPoolExecutor(3) as pool:
+        checked = dict(zip((r["id"] for r in waiting), pool.map(lambda r: evaluate_item(r, grounding), waiting)))
+    # The checks take minutes, so read again what the owner decided in Creator Studio meanwhile.
+    inbox = load_inbox()
+    existing_by_id = {it["id"]: it for it in inbox.get("items", []) if isinstance(it, dict) and it.get("id")}
 
     for raw in all_fetched:
         iid = raw["id"]
         prev = existing_by_id.get(iid)
-        if prev and not force_reeval:
+        if not prev and iid not in checked:
+            continue  # found again by the next run
+        if prev and iid not in checked:
             # Refresh live metadata while preserving owner's status/edits
             prev["alreadyRepliedRemote"] = raw["alreadyRepliedRemote"]
             prev["canAutoReply"] = raw["canAutoReply"]
@@ -880,10 +924,9 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
                 prev["replyStatus"] = "replied"
             continue
 
-        triage = evaluate_item(raw, grounding)
         merged = {
             **raw,
-            **triage,
+            **checked[iid],
             "ownerStatus": prev.get("ownerStatus", "new") if prev else "new",  # new | approved_for_site | done | ignored
             "replyStatus": (
                 "replied"
