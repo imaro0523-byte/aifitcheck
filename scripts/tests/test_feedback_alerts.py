@@ -46,6 +46,37 @@ class NotifyTests(unittest.TestCase):
         self.assertEqual(self.send({"items": [comment(replyStatus="replied"), comment(ownerStatus="ignored")]}), [])
 
 
+class InstagramTests(unittest.TestCase):
+    CREDS = {"accessToken": "k", "userId": "1", "username": "aispeclab", "apiVersion": "v1", "apiMode": "unified"}
+
+    def fetch(self, comments: list[dict]):
+        posts = [{"id": "p1", "caption": "제목\n\n본문", "permalink": "https://ig/p1", "comments_count": 1}, {"id": "p2", "comments_count": 0}]
+        answers = lambda url, **_: {"data": comments if "/p1/comments" in url else posts}  # noqa: E731
+        with mock.patch.object(ft.social_mod, "http_json", side_effect=answers) as http:
+            items, status = ft.fetch_instagram_comments(self.CREDS)
+        self.assertEqual(http.call_count, 2)  # a post without comments is not asked about
+        self.assertTrue(all(c.kwargs.get("method", "GET") == "GET" for c in http.call_args_list))
+        return items, status
+
+    def test_comments_and_replies_come_with_what_was_said_before(self):
+        replies = {"data": [{"id": "c2", "text": "풀칩 아님?", "timestamp": "2"}]}
+        items, status = self.fetch([{"id": "c1", "text": "1660Ti도?", "timestamp": "1", "replies": replies}])
+        self.assertEqual([i["id"] for i in items], ["ig:c1", "ig:c2"])
+        self.assertIn("1660Ti도?", items[1]["contextDetail"])
+        self.assertEqual(items[0]["contextTitle"], "제목")
+        self.assertIn("2건", status)
+
+    def test_our_own_reply_is_skipped_and_closes_the_comment(self):
+        replies = {"data": [{"id": "c2", "text": "네", "timestamp": "2", "username": "aispeclab"}]}
+        items, _ = self.fetch([{"id": "c1", "text": "되나요", "timestamp": "1", "username": "u", "replies": replies}])
+        self.assertEqual([(i["id"], i["alreadyRepliedRemote"]) for i in items], [("ig:c1", True)])
+
+    def test_a_failure_or_missing_key_does_not_stop_the_other_channels(self):
+        self.assertIn("키 없음", ft.fetch_instagram_comments({"accessToken": "", "userId": ""})[1])
+        with mock.patch.object(ft.social_mod, "http_json", side_effect=RuntimeError("down")):
+            self.assertEqual(ft.fetch_instagram_comments(self.CREDS), ([], "조회 실패: down"))
+
+
 class ListingTests(unittest.TestCase):
     REQ = [{"repo": "o/r", "number": 1, "autoCloseDays": 14}]
 
