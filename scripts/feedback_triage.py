@@ -6,7 +6,8 @@ Monitors incoming community feedback across:
   1. YouTube comments on @AISpecLab and @AISpecLabEN via official YouTube Data API v3 (`youtube.force-ssl`)
   2. Dev.to article comments via Dev.to public API
   3. Website Bug Reports / Spec Corrections / Feature Ideas via GitHub Issues API
-  4. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
+  4. Instagram comments and replies via the Graph API, read with the key that publishes our Reels
+  5. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
 
 With --notify, anything new is sent to the owner's Telegram room between 08:00 and 22:00 KST.
 
@@ -44,6 +45,7 @@ APPROVED_MD_PATH = INBOX_DIR / "approved-improvements.md"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import post_social_video as social_mod  # noqa: E402
 import telegram_review as tg_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
 
@@ -144,7 +146,7 @@ LAUNCHED_CHANNELS = [
     {
         "id": "instagram",
         "name": "Instagram",
-        "mode": "알림 확인 + 붙여넣기",
+        "mode": "API 자동 수집 중 · 답글은 앱에서 직접",
         "url": "https://www.instagram.com/aispeclab/",
     },
 ]
@@ -294,6 +296,59 @@ def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), lang:
         return items, f"조회 실패: {str(exc)[:140]}"
 
 
+def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str]:
+    """Comments and replies under our posts. Read only: a reply needs the permission instagram_manage_comments.
+
+    Without that permission Instagram leaves out who wrote a comment, so a reply of our own cannot be told apart.
+    """
+    items: list[dict] = []
+    creds = creds or social_mod.load_credentials("instagram")
+    if not social_mod.has_credentials(creds):
+        return items, "Instagram 키 없음 (미연결)"
+    token, me = creds["accessToken"], str(creds.get("username") or "").lower()
+
+    def get(path: str, **query: str) -> list[dict]:
+        url = f"{social_mod._ig_host(creds)}/{creds['apiVersion']}/{path}?{urllib.parse.urlencode(query)}"
+        return social_mod.http_json(url, headers={"Authorization": f"Bearer {token}"}, secrets=(token,)).get("data") or []
+
+    def is_mine(row: dict) -> bool:
+        return bool(me) and str(row.get("username") or "").lower() == me
+
+    try:
+        for post in get(f"{creds['userId']}/media", fields="id,caption,permalink,comments_count", limit="50"):
+            if not post.get("comments_count"):
+                continue
+            caption = str(post.get("caption") or "").strip()
+            fields = "id,text,username,timestamp,replies.limit(50){id,text,username,timestamp}"
+            for top in get(f"{post['id']}/comments", fields=fields, limit="50"):
+                thread = [top, *((top.get("replies") or {}).get("data") or [])]
+                thread.sort(key=lambda c: str(c.get("timestamp") or ""))
+                for i, row in enumerate(thread):
+                    text = str(row.get("text") or "").strip()
+                    if not text or is_mine(row):
+                        continue
+                    before = "\n".join(f"- {c.get('text', '')}" for c in thread[:i])
+                    items.append(
+                        {
+                            "id": f"ig:{row['id']}",
+                            "source": "instagram",
+                            "sourceLabel": "Instagram 댓글" if row is top else "Instagram 답글",
+                            "externalId": str(row["id"]),
+                            "author": row.get("username") or "Instagram 사용자",
+                            "contextTitle": caption.split("\n")[0][:120] or "Instagram 게시물",
+                            "contextDetail": f"{caption}\n\nEarlier in this thread:\n{before}" if before else caption,
+                            "contextUrl": post.get("permalink") or "https://www.instagram.com/aispeclab/",
+                            "text": text[:1800],
+                            "createdAt": row.get("timestamp", ""),
+                            "canAutoReply": False,
+                            "alreadyRepliedRemote": any(is_mine(c) for c in thread[i + 1 :]),
+                        }
+                    )
+        return items, f"정상 조회 (댓글·답글 {len(items)}건)"
+    except Exception as exc:
+        return items, f"조회 실패: {str(exc)[:140]}"
+
+
 def fetch_bluesky_replies(handle: str) -> tuple[list[dict], str]:
     """Replies under our own posts. The public API needs no sign-in."""
     api = "https://public.api.bsky.app/xrpc"
@@ -384,7 +439,9 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
             f"{item['author']}: {item['text'][:500]}",
             "",
             "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {item.get('draftReply', '')[:800]}",
-            "답글은 Creator Studio(127.0.0.1:43123)에서 승인해야 올라갑니다." if item.get("canAutoReply") and not troll else "",
+            "" if troll
+            else "답글은 Creator Studio(127.0.0.1:43123)에서 승인해야 올라갑니다." if item.get("canAutoReply")
+            else "답글을 달려면 초안을 복사해 아래 링크에서 직접 올려 주세요.",
             item["contextUrl"],
         ]
         if tg_mod.say("\n".join(x for i, x in enumerate(lines) if x or i == 2)):
@@ -705,6 +762,7 @@ SITE CONTEXT:
 INCOMING MESSAGE:
 - Source: {item.get('sourceLabel')}
 - Context: {item.get('contextTitle')}
+- Our post: {str(item.get('contextDetail') or '(not available)')[:2500]}
 - Author: {item.get('author')}
 - Message:
 {item.get('text')}
@@ -772,6 +830,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     kr_id, en_id = cfg["youtubeChannelId"], cfg["youtubeGlobalChannelId"]
     yt_items, yt_status = fetch_youtube_comments(kr_id, (en_id,))
     en_items, en_status = fetch_youtube_comments(en_id, (kr_id,), lang="en")
+    ig_items, ig_status = fetch_instagram_comments()
     bsky_items, bsky_status = fetch_bluesky_replies(cfg["blueskyHandle"])
     listings, listing_alerts, listing_status = check_listing_requests(inbox.get("listings") or {})
     gh_items, gh_status = fetch_github_issues(cfg["githubRepo"])
@@ -781,7 +840,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     medium_status = check_medium_rss(cfg.get("mediumUsername", "imaro0523"))
 
     grounding = load_site_grounding_summary()
-    all_fetched = yt_items + en_items + bsky_items + gh_items + devto_items + hn_items + web_items
+    all_fetched = yt_items + en_items + ig_items + bsky_items + gh_items + devto_items + hn_items + web_items
     new_count = 0
 
     for raw in all_fetched:
@@ -838,6 +897,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     inbox["sourcesStatus"] = {
         "youtube": yt_status,
         "youtubeGlobal": en_status,
+        "instagram": ig_status,
         "bluesky": bsky_status,
         "githubListings": listing_status,
         "github": gh_status,
