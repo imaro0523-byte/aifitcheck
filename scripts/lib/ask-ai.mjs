@@ -55,7 +55,9 @@ export function parseClaudeOutput(stdout) {
   return parseJsonAnswer(String(out.result));
 }
 
-export function parseAntigravityOutput(stdout) {
+const SEARCH_TOOL = 'search_web';
+
+export function parseAntigravityOutput(stdout, { search = false } = {}) {
   let result = null;
   let tool = '';
   for (const raw of String(stdout || '').split(/\r?\n/)) {
@@ -64,7 +66,9 @@ export function parseAntigravityOutput(stdout) {
     try {
       const evt = JSON.parse(line);
       if (evt?.event === 'result' && evt.result) result = evt.result;
-      if (evt?.step_update?.step_type === 'tool') tool = evt.step_update.tool_name || 'unknown';
+      if (evt?.step_update?.step_type === 'tool' && !(search && evt.step_update.tool_name === SEARCH_TOOL)) {
+        tool = evt.step_update.tool_name || 'unknown';
+      }
     } catch {}
   }
   // The deny list has no rule for web search, so an answer made with any tool is not trusted.
@@ -85,7 +89,7 @@ export function subscriptionEnv(env) {
   );
 }
 
-export function askAntigravitySubscription(prompt) {
+export function askAntigravitySubscription(prompt, { search = false } = {}) {
   // Prompts contain untrusted web text: empty temp cwd, strict + deny-all settings, stdin stream-json.
   const cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'aispeclab-agy-'));
   const cleanup = () => {
@@ -103,20 +107,20 @@ export function askAntigravitySubscription(prompt) {
       cwd,
       env: subscriptionEnv(process.env),
       windowsHide: true,
-      timeout: 300000, // the story writer as a whole gets 15 minutes
+      timeout: search ? 150000 : 300000, // the story writer as a whole gets 15 minutes
     });
     let out = '';
     let err = '';
     child.stdout.setEncoding('utf8').on('data', (d) => {
       out += d;
-      if (/"step_type":"tool".*\n/.test(out)) child.kill();
+      if (!search && /"step_type":"tool".*\n/.test(out)) child.kill();
     });
     child.stderr.setEncoding('utf8').on('data', (d) => (err += d));
     child.stdin.on('error', () => {});
     child.on('error', (e) => finish(reject, new Error(`Antigravity could not start: ${e.message}`)));
     child.on('close', (code, signal) => {
       try {
-        finish(resolve, { json: parseAntigravityOutput(out), model: `agy-${AGY_MODEL} (subscription)` });
+        finish(resolve, { json: parseAntigravityOutput(out, { search }), model: `agy-${AGY_MODEL} (subscription)` });
       } catch (e) {
         const fallback = signal
           ? `Antigravity terminated (${signal})`
@@ -124,19 +128,31 @@ export function askAntigravitySubscription(prompt) {
         finish(reject, new Error(out.trim() ? e.message : fallback));
       }
     });
-    const content = `Follow the task exactly and answer with JSON only. Do not call any tools.\n\n${prompt}`;
+    const tools = search ? `Use no tool except ${SEARCH_TOOL}, at most 4 times.` : 'Do not call any tools.';
+    const content = `Follow the task exactly and answer with JSON only. ${tools}\n\n${prompt}`;
     child.stdin.end(`${JSON.stringify({ event: 'user', message: { content } })}\n`, 'utf8');
   });
 }
 
-export function askClaudeSubscription(prompt) {
-  // Prompts contain untrusted web text, so the session gets no tools, no MCP servers and no settings.
-  const args = [
-    '-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--tools', '', '--strict-mcp-config',
+/** Prompts contain untrusted web text, so the session gets no MCP servers, no settings and no tool but web search. */
+export function claudeArgs({ search = false } = {}) {
+  return [
+    '-p', '--model', CLAUDE_MODEL, '--output-format', 'json', '--tools', search ? 'WebSearch' : '', '--strict-mcp-config',
+    ...(search ? ['--allowedTools', 'WebSearch'] : []),
     '--setting-sources', '', '--no-session-persistence', '--system-prompt', 'Follow the task exactly and answer with JSON only.',
   ];
+}
+
+/** An answer made with web search. Use it only to find pages; what they say has to be read separately. */
+export const searchWeb = (prompt) => askAi(prompt, {
+  antigravity: (p) => askAntigravitySubscription(p, { search: true }),
+  claude: (p) => askClaudeSubscription(p, { search: true }),
+  allowPaid: false,
+});
+
+export function askClaudeSubscription(prompt, { search = false } = {}) {
   return new Promise((resolve, reject) => {
-    const child = spawn('claude', args, { cwd: os.tmpdir(), env: subscriptionEnv(process.env), windowsHide: true, timeout: 600000 });
+    const child = spawn('claude', claudeArgs({ search }), { cwd: os.tmpdir(), env: subscriptionEnv(process.env), windowsHide: true, timeout: search ? 240000 : 600000 });
     let out = '';
     let err = '';
     child.stdout.setEncoding('utf8').on('data', (d) => (out += d));

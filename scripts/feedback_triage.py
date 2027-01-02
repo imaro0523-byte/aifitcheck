@@ -75,7 +75,8 @@ LISTING_REQUESTS = [
 NOTIFY_HOURS_KST = (8, 22)
 RESEND_DAYS = 14  # a comment the owner already heard about comes again when its reply button becomes available
 MAX_REPLY_CHARS = 1000
-REPLY_TIMEOUT_SEC = 300
+REPLY_TIMEOUT_SEC = 600  # with a web search when the article does not answer the question
+CHECK_VERSION = 3  # raise it to judge open comments again after the rules change
 MAX_CHECKS_PER_SYNC = 6  # a reply takes one to three minutes; the rest waits for the next run
 
 
@@ -544,11 +545,14 @@ def review_text(review: dict) -> str:
         return "\n".join(["⚠️ 검수를 통과하지 못했습니다.", *(f"- {str(p)[:160]}" for p in review["problems"][:3])])
     if not review["claims"]:
         return "🔎 검수 통과: 사실을 주장하지 않는 인사말입니다."
-    lines = ["🔎 검수 통과: 영상·기사 원문과 대조했습니다."]
+    lines = ["🔎 검수 통과: 원문과 대조했습니다."]
     for c in review["claims"][:5]:
-        proof = f"원문: “{str(c.get('quote'))[:160]}”" if c.get("type") == "stated" else f"원문에 “{c.get('term')}” 언급 없음 확인"
+        where = urllib.parse.urlparse(str(c.get("url") or "")).netloc.removeprefix("www.") or "원문"
+        label = f"{where}에서 추론" if c.get("type") == "derived" else where
+        proof = f"기사에 “{c.get('term')}” 언급 없음 확인" if c.get("type") == "absent" else f"{label}: “{str(c.get('quote'))[:160]}”"
         lines.append(f"- {str(c.get('claim'))[:120]}\n  {proof}")
-    return "\n".join(lines)
+    looked_up = list(dict.fromkeys(str(c["url"]) for c in review["claims"] if c.get("url")))
+    return "\n".join([*lines, *(["조사한 자료:", *looked_up[:4]] if looked_up else [])])
 
 
 def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
@@ -943,20 +947,21 @@ def evaluate_item(item: dict, grounding: str) -> dict:
             "proposedChangeKo": str(answer.get("proposedChangeKo", "")).strip(),
             "draftReply": str(answer.get("draftReply", "")).strip(),
             "needsReply": answer.get("needsReply") is True,
+            "checkVersion": CHECK_VERSION,
             "needsReplyReasonKo": str(answer.get("needsReplyReasonKo", "")).strip(),
             "evaluatedBy": str(answer.get("evaluatedBy", "")),
             "review": {"passed": review["passed"] is True, "claims": review["claims"], "problems": review["problems"]},
         }
     except Exception as exc:
-        print(f"[feedback] reply check failed: {type(exc).__name__} {str(getattr(exc, 'stderr', '') or '')[:200]}", file=sys.stderr)
-        return {**fallback_triage(item), "needsReply": True, "review": {"passed": False, "claims": [], "problems": ["검수를 끝내지 못했습니다"]}}
+        print(f"[feedback] reply check failed: {type(exc).__name__} {str(getattr(exc, 'stderr', '') or '')[-300:]}", file=sys.stderr)
+        return {**fallback_triage(item), "needsReply": True, "checkVersion": CHECK_VERSION, "review": {"passed": False, "claims": [], "problems": ["검수를 끝내지 못했습니다"]}}
 
 
 def needs_check(item: dict, now: dt.datetime | None = None) -> bool:
-    """Open comments judged before we chose which ones need a reply. They are judged again once."""
+    """Open comments that may need a reply and were judged by older rules. They are judged again once."""
     recent = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(days=RESEND_DAYS)).isoformat()
     return (
-        "needsReply" not in item and item.get("source") in SENDERS and item.get("verdict") != "spam_or_troll"
+        item.get("needsReply") is not False and item.get("checkVersion") != CHECK_VERSION and item.get("source") in SENDERS and item.get("verdict") != "spam_or_troll"
         and item.get("ownerStatus") == "new" and item.get("replyStatus") == "pending" and str(item.get("createdAt")) > recent
     )
 

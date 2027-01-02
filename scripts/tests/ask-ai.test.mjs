@@ -4,6 +4,7 @@ import {
   AGY_SETTINGS,
   agyArgs,
   askAi,
+  claudeArgs,
   parseAntigravityOutput,
   parseClaudeOutput,
   parseJsonAnswer,
@@ -176,4 +177,22 @@ test('paid API keys and parent-session settings are not handed to subscription C
     ORCA_AGENT_SESSION_ID: 'os',
   });
   assert.deepEqual(env, { PATH: 'p' });
+});
+
+test('Claude gets no tools, or web search alone when asked to look something up', () => {
+  const tools = (args) => args[args.indexOf('--tools') + 1];
+  assert.equal(tools(claudeArgs()), '');
+  assert.ok(!claudeArgs().includes('--allowedTools'));
+  assert.equal(tools(claudeArgs({ search: true })), 'WebSearch');
+  assert.ok(claudeArgs({ search: true }).includes('--strict-mcp-config'));
+});
+
+test('Antigravity may search only when asked to, and no other tool is ever accepted', () => {
+  const out = (tool) => [
+    JSON.stringify({ event: 'step_update', step_update: { step_type: 'tool', tool_name: tool } }),
+    JSON.stringify({ event: 'result', result: { status: 'SUCCESS', response: '{"ok":1}' } }),
+  ].join('\n');
+  assert.deepEqual(parseAntigravityOutput(out('search_web'), { search: true }), { ok: 1 });
+  assert.throws(() => parseAntigravityOutput(out('search_web')), /used a tool/);
+  assert.throws(() => parseAntigravityOutput(out('run_command'), { search: true }), /used a tool/);
 });
