@@ -1,5 +1,5 @@
 {
-  "lastSynced": "2027-01-01",
+  "lastSynced": "2027-01-02",
   "usdToKrw": 1330,
   "presets": [
     {
@@ -1207,22 +1207,6 @@
   ],
   "newHardwareWatchlist": [
     {
-      "id": "hw-apple-silicon-4",
-      "title": "M6 Mac mini and Mac Studio hit best Amazon prices ever at up to $300 off to kick off 2027",
-      "source": "9to5Toys",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPTVdqaXdPbW1FVUFhOEh4S2VLc2JCOGhyVmZxdlpiNnFCZWE0RGQ0NnBKUXpKYmI0aVRjWklweUU4V1A5aFd4RmFKU19DY3ZHd2VRSV9wODlsS2lkc0MyejRFWURWeUl4b2Q2NlVzcjhFUDlienhKMk5PdFNLVkptLW9nem5MZw?oc=5",
-      "publishedAt": "2027-01-01",
-      "tag": "apple-silicon"
-    },
-    {
-      "id": "hw-gpu-price-5",
-      "title": "RTX 5090 32GB GPU 대여, $0.66/시간부터 (2026년 12월) | OrcaCompute",
-      "source": "OrcaRouter",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5IQmV1NVRJUFA5ZGVwMVpRVnVScEladDZnMDRoMWJQZjNCQzVveEw5NVMxSnBJVGtKWC1Gbm5faVVzUmVNWl9jV3Z0UGVzdTE0bzdN?oc=5",
-      "publishedAt": "2026-12-31",
-      "tag": "gpu-price"
-    },
-    {
       "id": "hw-apple-silicon-3",
       "title": "The M6 Mac mini offers a huge performance boost, but you'll pay for it",
       "source": "Macworld",
@@ -1231,7 +1215,23 @@
       "tag": "apple-silicon"
     },
     {
+      "id": "hw-apple-silicon-4",
+      "title": "M6 Mac mini with 24GB RAM is $130 off for the New Year",
+      "source": "AppleInsider",
+      "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRmRxalRwam9tOVlwbFhFVUp4ZmN3XzZjUFktaEMwSUlJUEpaMUJpZVJWXzl2OFVoejFVSUt1bFZySlcwM1Zrd25FclE5M09PZzRvNXhaQnJOTVNXdGJpWV9qQnJxRDVzdGl2LU9mbVByN3Via2p0UUJZUEJTSm1fOFdkQjVCZTVSWkE5a0RJSkJkMWZsdHhUeHVjTHM0TnVva3hIeg?oc=5",
+      "publishedAt": "2026-12-30",
+      "tag": "apple-silicon"
+    },
+    {
       "id": "hw-gpu-price-6",
+      "title": "中 무어 스레드, 메모리 96GB 그래픽카드 공개…RTX 5090의 3배",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9jX01TcXFsZGdQNi15S0laN3phTDJwbUhUNXFCbXNFT1l2OG9CMzkzakNlWElRWEt3cjBNN2VlYlNwSzV3OGEzMktvZ1BfMzFnQ3NRNQ?oc=5",
+      "publishedAt": "2026-12-29",
+      "tag": "gpu-price"
+    },
+    {
+      "id": "hw-gpu-price-5",
       "title": "엔비디아 그래픽카드 RTX 5090, 韓 물량 中 유출",
       "source": "전자신문",
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBfOGprS0Y5ZnJGZWxkenp3OF9LbFVyOFpmNGQtaG1MN3RLV0xFakREMGprNDB0WXA5RE5iNWVTcHgwNjE4U3lUT0NCUVctQQ?oc=5",

@@ -23,6 +23,7 @@
 import { readFile, writeFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { isRentalAd } from './lib/hardware-news.mjs';
 import { BIG6_HF_ORGS, FRONTIER_PROVIDERS, popularityBox, withRadarFeed, withoutIgnored } from './lib/radar-feed.mjs';
 
 /* ==========================================================================
@@ -787,6 +788,7 @@ async function syncHardwareRoiCatalog() {
       const items = parseSimpleRss(xml, 5);
       let added = 0;
       for (const it of items) {
+        if (isRentalAd(it.title)) continue;
         const key = it.title.toLowerCase().replace(/[^a-z0-9가-힣]+/g, '').slice(0, 32);
         if (seen.has(key)) continue;
         seen.add(key);
