@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import comment_buttons as btn  # noqa: E402
 import feedback_triage as ft  # noqa: E402
 
 NOON = dt.datetime(2027, 1, 1, 12, tzinfo=ft.KST)
@@ -15,16 +16,40 @@ NIGHT = dt.datetime(2027, 1, 1, 4, tzinfo=ft.KST)
 
 
 def comment(**over) -> dict:
-    return {"sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
+    return {"id": "yt:1", "source": "youtube", "externalId": "1", "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
             "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, **over}
 
 
-class NotifyTests(unittest.TestCase):
-    def send(self, inbox: dict, now: dt.datetime = NOON, ok: bool = True) -> list[str]:
-        with mock.patch.object(ft.tg_mod, "say", return_value=ok) as say:
-            ft.notify_owner(inbox, now)
-        return [c.args[0] for c in say.call_args_list]
+class Sandbox(unittest.TestCase):
+    """Telegram and the files are replaced, so a test never reaches the owner or a real comment."""
 
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.telegram_works, self.calls = True, []
+        for patcher in (
+            mock.patch.object(btn, "RECORDS_DIR", Path(tmp.name) / "replies"),
+            mock.patch.multiple(ft, INBOX_DIR=Path(tmp.name), INBOX_PATH=Path(tmp.name) / "inbox.json"),
+            mock.patch.multiple(ft.tg_mod, credentials=mock.Mock(return_value=("t", "1")), api=mock.Mock(side_effect=self.fake_api)),
+        ):
+            patcher.start()
+            self.addCleanup(patcher.stop)
+
+    def fake_api(self, method: str, payload: dict, **_):
+        self.calls.append((method, payload))
+        if not self.telegram_works:
+            raise ft.tg_mod.TelegramError(0, "down")
+        return {"message_id": 7}
+
+    def send(self, inbox: dict, now: dt.datetime = NOON, ok: bool = True) -> list[str]:
+        self.telegram_works, before = ok, len(self.calls)
+        ft.notify_owner(inbox, now)
+        self.telegram_works = True
+        return [p["text"] for m, p in self.calls[before:] if m == "sendMessage"]
+
+
+class NotifyTests(Sandbox):
     def test_a_comment_is_sent_once(self):
         inbox = {"items": [comment()]}
         self.assertIn("고맙습니다", self.send(inbox)[0])
@@ -45,16 +70,89 @@ class NotifyTests(unittest.TestCase):
     def test_handled_comments_stay_silent(self):
         self.assertEqual(self.send({"items": [comment(replyStatus="replied"), comment(ownerStatus="ignored")]}), [])
 
+    def test_a_comment_told_without_a_button_comes_again_once_it_can_be_answered(self):
+        inbox = {"items": [comment(canAutoReply=False)]}
+        self.assertIn("직접", self.send(inbox)[0])
+        self.assertEqual(self.send(inbox), [])
+        inbox["items"][0].update(canAutoReply=True, mention="@u ")
+        self.assertIn("답글 초안: @u 고맙습니다", self.send(inbox)[0])
+        self.assertEqual(btn.load("yt:1")["reply"], "@u 고맙습니다")
+        self.assertEqual(self.send(inbox), [])
+        self.assertEqual(self.send({"items": [comment(id="yt:2", notifiedAt="x", createdAt="2026-01-01T00:00:00Z")]}), [])
+
+
+class ButtonTests(Sandbox):
+    def setUp(self) -> None:
+        super().setUp()
+        self.inbox = {"items": [comment()]}
+        self.send(self.inbox)
+        ft.save_inbox(self.inbox)
+        self.poster = mock.Mock(return_value="r1")
+        patcher = mock.patch.dict(ft.SENDERS, {"youtube": self.poster})
+        patcher.start()
+        self.addCleanup(patcher.stop)
+
+    def press(self, button: int, chat: int = 1) -> str:
+        """Press the real button through the listener and return the last thing the owner was told."""
+        data = self.calls[0][1]["reply_markup"]["inline_keyboard"][0][button]["callback_data"]
+        self.assertLessEqual(len(data.encode()), 64)
+        ft.tg_mod.handle({"update_id": 1, "callback_query": {"id": "q", "data": data, "message": {"chat": {"id": chat}}}})
+        return [p["text"] for m, p in self.calls if m == "sendMessage"][-1]
+
+    def test_the_shown_reply_is_posted_once(self):
+        self.assertTrue(btn.is_open())
+        self.assertIn("✅", self.press(0))
+        self.press(0)
+        self.assertEqual([c.args[1] for c in self.poster.call_args_list], ["고맙습니다"])
+        self.assertEqual(ft.load_inbox()["items"][0]["replyStatus"], "replied")
+        self.assertFalse(btn.is_open())
+
+    def test_skip_and_strangers_post_nothing(self):
+        self.press(0, chat=999)
+        self.press(1)
+        self.press(0)
+        self.poster.assert_not_called()
+        ft.apply_presses(self.inbox)
+        self.assertEqual(self.inbox["items"][0]["ownerStatus"], "ignored")
+
+    def test_a_refusal_can_be_tried_again(self):
+        self.poster.side_effect = ft.social_mod.SocialError("HTTP 400: no", http_status=400)
+        self.assertIn("올리지 못했습니다", self.press(0))
+        self.poster.side_effect = None
+        self.assertIn("올렸습니다", self.press(0))
+
+    def test_an_unclear_result_is_never_sent_again(self):
+        self.poster.side_effect = TimeoutError("slow")
+        self.assertIn("알 수 없습니다", self.press(0))
+        self.press(0)
+        with self.assertRaises(ft.ReplyUncertain):  # Creator Studio is stopped as well
+            ft.post_reply("yt:1", "다시")
+        self.assertEqual(self.poster.call_count, 1)
+
+    def test_a_sync_that_ran_during_the_press_keeps_the_result(self):
+        self.press(0)
+        ft.apply_presses(self.inbox)  # loaded before the press
+        self.assertEqual(self.inbox["items"][0]["replyStatus"], "replied")
+
+    def test_buttons_go_away_when_it_was_answered_elsewhere_or_after_three_days(self):
+        self.inbox["items"][0]["replyStatus"] = "replied"
+        ft.apply_presses(self.inbox)
+        self.assertEqual((btn.load("yt:1")["status"], self.calls[-1][0]), ("answered", "editMessageReplyMarkup"))
+        self.send({"items": [comment(id="yt:9")]})
+        self.assertFalse(btn.is_open(dt.datetime.now().timestamp() + btn.LISTEN_SEC + 60))
+        self.assertEqual(btn.load("yt:9")["status"], "expired")
+
 
 class InstagramTests(unittest.TestCase):
     CREDS = {"accessToken": "k", "userId": "1", "username": "aispeclab", "apiVersion": "v1", "apiMode": "unified"}
 
-    def fetch(self, comments: list[dict]):
+    def fetch(self, comments: list[dict], may_reply: bool = False):
         posts = [{"id": "p1", "caption": "제목\n\n본문", "permalink": "https://ig/p1", "comments_count": 1}, {"id": "p2", "comments_count": 0}]
-        answers = lambda url, **_: {"data": comments if "/p1/comments" in url else posts}  # noqa: E731
+        granted = [{"permission": "instagram_manage_comments", "status": "granted" if may_reply else "declined"}]
+        answers = lambda url, **_: {"data": granted if "permissions" in url else comments if "/p1/comments" in url else posts}  # noqa: E731
         with mock.patch.object(ft.social_mod, "http_json", side_effect=answers) as http:
             items, status = ft.fetch_instagram_comments(self.CREDS)
-        self.assertEqual(http.call_count, 2)  # a post without comments is not asked about
+        self.assertEqual(http.call_count, 3)  # a post without comments is not asked about
         self.assertTrue(all(c.kwargs.get("method", "GET") == "GET" for c in http.call_args_list))
         return items, status
 
@@ -70,6 +168,21 @@ class InstagramTests(unittest.TestCase):
         replies = {"data": [{"id": "c2", "text": "네", "timestamp": "2", "username": "aispeclab"}]}
         items, _ = self.fetch([{"id": "c1", "text": "되나요", "timestamp": "1", "username": "u", "replies": replies}])
         self.assertEqual([(i["id"], i["alreadyRepliedRemote"]) for i in items], [("ig:c1", True)])
+
+    def test_a_reply_goes_under_the_top_comment_and_names_the_person(self):
+        replies = {"data": [
+            {"id": "c2", "text": "풀칩 아님?", "timestamp": "2", "username": "b"}, {"id": "c3", "text": "가능", "timestamp": "3", "username": "c"},
+            {"id": "c4", "text": "@b 맞아요", "timestamp": "4", "username": "aispeclab"},
+        ]}
+        items, _ = self.fetch([{"id": "c1", "text": "되나요", "timestamp": "1", "username": "a", "replies": replies}], may_reply=True)
+        self.assertEqual([(i["id"], i["externalId"], i["mention"], i["alreadyRepliedRemote"]) for i in items],
+                         [("ig:c1", "c1", "", False), ("ig:c2", "c1", "@b ", True), ("ig:c3", "c1", "@c ", False)])
+        self.assertTrue(all(i["canAutoReply"] for i in items))
+        with mock.patch.object(ft.social_mod, "http_json", return_value={"id": "n"}) as http, \
+                mock.patch.object(ft.social_mod, "load_credentials", return_value=self.CREDS):
+            ft.send_instagram_reply(items[2], "@c 네")
+        self.assertTrue(http.call_args.args[0].endswith("/v1/c1/replies"))
+        self.assertEqual((http.call_args.kwargs["method"], http.call_args.kwargs["form_data"]), ("POST", {"message": "@c 네"}))
 
     def test_a_failure_or_missing_key_does_not_stop_the_other_channels(self):
         self.assertIn("키 없음", ft.fetch_instagram_comments({"accessToken": "", "userId": ""})[1])
@@ -111,7 +224,7 @@ class ListingTests(unittest.TestCase):
         self.assertIn("조회 실패 1", status)
 
 
-class CollectTests(unittest.TestCase):
+class CollectTests(Sandbox):
     def test_bluesky_replies_by_others_are_collected(self):
         post = {"uri": "at://me/app.bsky.feed.post/1", "replyCount": 2, "record": {"text": "post"}}
         reply = lambda who: {"post": {"uri": f"at://{who}/app.bsky.feed.post/2", "author": {"handle": who}, "record": {"text": "hi"}}}  # noqa: E731
@@ -134,7 +247,7 @@ class CollectTests(unittest.TestCase):
                 (Path(d) / "youtube_token_en.json").write_text("{}")
             self.assertEqual([c.kwargs["token_path"].name for c in login.call_args_list], ["youtube_token.json", "youtube_token_en.json"])
             with mock.patch.object(ft, "load_inbox", return_value={"items": items}), mock.patch.object(ft, "save_inbox"):
-                ft.post_youtube_reply(items[0]["id"], "thanks")
+                ft.post_reply(items[0]["id"], "thanks")
             self.assertEqual(login.call_args.kwargs["token_path"].name, "youtube_token_en.json")
 
 

@@ -310,6 +310,14 @@ def handle(update: dict) -> None:
         except TelegramError:
             pass
         return post_reminders.press(action, key)
+    if action in ("reply", "skip"):
+        import comment_buttons
+
+        try:
+            api("answerCallbackQuery", {"callback_query_id": press["id"], "text": "처리 중..."})
+        except TelegramError:
+            pass
+        return comment_buttons.press(action, key)
     item = load_item(key)
     if not item or update["update_id"] in item["updates"]:
         return
@@ -364,6 +372,7 @@ def tidy(now: float | None = None) -> list[dict]:
 def listen() -> int:
     import msvcrt
 
+    import comment_buttons
     import post_reminders
 
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
@@ -375,9 +384,11 @@ def listen() -> int:
             return 0
         reader = Reader()
         # This can run for days, so stop when the code is updated; the task starts the new version.
-        code = [SCRIPTS_DIR / n for n in ("telegram_review.py", "auto_shorts_scheduler.py", "post_reminders.py")]
+        code = [SCRIPTS_DIR / n for n in (
+            "telegram_review.py", "auto_shorts_scheduler.py", "post_reminders.py", "comment_buttons.py", "feedback_triage.py",
+        )]
         version = [p.stat().st_mtime for p in code]
-        while ((waiting := tidy()) or post_reminders.is_open()) and version == [p.stat().st_mtime for p in code]:
+        while ((waiting := tidy()) or post_reminders.is_open() or comment_buttons.is_open()) and version == [p.stat().st_mtime for p in code]:
             for item in waiting:
                 if item["status"] == "approved" and item.get("retryAt", float("inf")) <= time.time():
                     publish(item)
