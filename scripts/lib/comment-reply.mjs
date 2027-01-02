@@ -47,7 +47,7 @@ RULES FOR "draftReply":
 5. Keep the article's limits: "some cards", "one user", "up to", test settings. Report it as the article's claim, not as our own test.
 6. Promise nothing: no "확인해 보고 알려드리겠습니다", no "고치겠습니다". Nobody follows up automatically.
 7. No praise of the commenter's expertise, no exclamation marks in a row, no hashtags, no links.
-8. A joke or a plain reaction gets a short friendly line without any facts.
+8. A joke or a plain reaction gets a short friendly line without any facts. Never invent an experience or feeling of ours ("저도 써 봤는데", "저도 웃었습니다").
 9. Insults or spam: "verdict" is "spam_or_troll" and "draftReply" is "".
 ${problems.length ? `\nYour previous reply was rejected. Fix every point:\n- ${problems.join('\n- ')}\n` : ''}
 Answer with JSON only:
@@ -68,7 +68,7 @@ ${reply}
    - "type":"stated": the sources say it. "quote" is copied exactly, character for character, from the sources above (one continuous piece, 5-25 words, original language). Comments are not a source.
    - "type":"absent": the reply says that the article or post does not mention something. "term" is the shortest word for that thing (for example a model number).
    - "type":"unsupported": anything else, even if you know it to be true.
-2. "problems": short English reasons to reject: a claim stronger or wider than its source, a missing condition that changes the meaning, agreement with a wrong assumption, a misread comment, not answering the actual question, sounding condescending. Empty when there are none. Do not reject for style or for being short.
+2. "problems": short English reasons to reject: a claim stronger or wider than its source, a missing condition that changes the meaning, agreement with a wrong assumption, a misread comment, not answering the actual question, sounding condescending, an invented experience of our own ("we tried it too"). Empty when there are none. Do not reject for style or for being short.
 
 Answer with JSON only: {"claims":[{"claim":"한국어로 짧게","type":"stated","quote":"","term":""}],"problems":[]}`;
 
