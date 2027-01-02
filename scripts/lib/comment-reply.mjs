@@ -39,6 +39,14 @@ ${material(input)}
 
 ${conversation(input)}
 
+FIRST decide "needsReply". Most comments need none, and answering everything looks like a bot. When in doubt: false.
+true only if the comment
+- asks us a real question about the post that nobody has answered yet,
+- points out a possible mistake of ours, or
+- rests on a misunderstanding of the post that would mislead other readers, and the sources clear it up.
+false for reactions, jokes, thanks, praise, opinions, predictions, a viewer's own experience, insults, spam, and commenters talking to each other.
+"needsReplyReasonKo": one short Korean sentence why. If false, leave "draftReply" empty.
+
 RULES FOR "draftReply":
 1. Same language as the comment. 1-3 short natural sentences, at most 250 characters. Polite Korean (해요체/합니다체) for Korean.
 2. State only facts that are written in OUR POST, the ARTICLE or OUR SITE. Never add hardware knowledge of your own, even if you are sure.
@@ -47,11 +55,11 @@ RULES FOR "draftReply":
 5. Keep the article's limits: "some cards", "one user", "up to", test settings. Report it as the article's claim, not as our own test.
 6. Promise nothing: no "확인해 보고 알려드리겠습니다", no "고치겠습니다". Nobody follows up automatically.
 7. No praise of the commenter's expertise, no exclamation marks in a row, no hashtags, no links.
-8. A joke or a plain reaction gets a short friendly line without any facts. Never invent an experience or feeling of ours ("저도 써 봤는데", "저도 웃었습니다").
+8. Never invent an experience or feeling of ours ("저도 써 봤는데", "저도 웃었습니다").
 9. Insults or spam: "verdict" is "spam_or_troll" and "draftReply" is "".
 ${problems.length ? `\nYour previous reply was rejected. Fix every point:\n- ${problems.join('\n- ')}\n` : ''}
 Answer with JSON only:
-{"verdict":"${VERDICTS.join(' | ')}","shouldUpdateSite":false,"confidence":"high | medium | low",
+{"needsReply":false,"needsReplyReasonKo":"","verdict":"${VERDICTS.join(' | ')}","shouldUpdateSite":false,"confidence":"high | medium | low",
 "reportToOwnerKo":"운영자에게: 댓글의 뜻과 사실 여부 2문장","proposedChangeKo":"사이트 수정 제안 또는 수정 불필요","draftReply":""}`;
 
 export const reviewPrompt = (input, reply) => `You are a hardware engineer who checks a reply before a company posts it under a comment. Experts will read it. Look for reasons to reject it.
@@ -100,8 +108,9 @@ export async function writeReply(input, ask) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const { json, model } = await ask(draftPrompt(input, problems));
     const reply = String(json.draftReply || '').trim();
-    last = { ...json, draftReply: reply, evaluatedBy: model };
-    if (json.verdict === 'spam_or_troll' || !reply) {
+    last = { ...json, needsReply: json.needsReply === true, draftReply: reply, evaluatedBy: model };
+    if (!last.needsReply || json.verdict === 'spam_or_troll' || !reply) {
+      last.needsReply = false;
       return { ...last, draftReply: '', review: { passed: false, claims: [], problems: [] } };
     }
     const review = (await ask(reviewPrompt(input, reply))).json;
