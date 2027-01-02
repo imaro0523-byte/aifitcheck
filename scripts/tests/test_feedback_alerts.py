@@ -376,6 +376,14 @@ class ListingTests(unittest.TestCase):
 
 
 class CollectTests(Sandbox):
+    def test_a_web_mention_keeps_its_number_in_every_run(self):
+        rss = "<item><title>AISpecLab review</title><link>https://example.com/a</link></item>"
+        with mock.patch.object(ft.urllib.request, "urlopen") as opened:
+            opened.return_value.__enter__.return_value.read.return_value = rss.encode()
+            items, _ = ft.fetch_web_mentions()
+        # A fixed number: Python's own hash() changes with every start, so the same page looked new each time.
+        self.assertEqual([i["id"] for i in items], ["web:1767998846"])
+
     def test_bluesky_replies_by_others_are_collected(self):
         post = {"uri": "at://me/app.bsky.feed.post/1", "replyCount": 2, "record": {"text": "post"}}
         reply = lambda who: {"post": {"uri": f"at://{who}/app.bsky.feed.post/2", "author": {"handle": who}, "record": {"text": "hi"}}}  # noqa: E731

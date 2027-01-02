@@ -11,6 +11,7 @@ Monitors incoming community feedback across:
   6. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
 
 With --notify, anything new is sent to the owner's Telegram room between 08:00 and 22:00 KST.
+The task AISpecLab-Comments runs --sync --notify every hour from 08:35 to 21:35.
 YouTube, Instagram and Threads comments carry a button there that posts the drafted reply (`comment_buttons.py`).
 
 For every new item, evaluates factual accuracy & product improvement merit against
@@ -35,6 +36,7 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -776,7 +778,7 @@ def fetch_web_mentions() -> tuple[list[dict], str]:
                 continue
             items.append(
                 {
-                    "id": f"web:{abs(hash(url or title)) % 10**9}",
+                    "id": f"web:{zlib.crc32((url or title).encode())}",
                     "source": "web-mention",
                     "sourceLabel": "웹·뉴스 언급",
                     "externalId": str(idx),
