@@ -19,7 +19,7 @@ NIGHT = dt.datetime(2027, 1, 1, 4, tzinfo=ft.KST)
 def comment(**over) -> dict:
     return {"id": "yt:1", "source": "youtube", "externalId": "1", "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
             "sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
-            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, "needsReply": True,
+            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, "needsReply": True, "checkVersion": ft.CHECK_VERSION,
             "review": {"passed": True, "claims": [], "problems": []}, **over}
 
 
@@ -104,6 +104,13 @@ class CheckTests(Sandbox):
         self.assertIn("through software alone", text)
         self.assertEqual(self.buttons(), 1)
 
+    def test_looked_up_facts_name_their_page(self):
+        claims = [{**self.CLAIM, "url": "https://www.nvidia.com/a"}, {**self.CLAIM, "type": "derived", "url": "https://www.nvidia.com/a"}]
+        text = ft.review_text({"passed": True, "claims": claims, "problems": []})
+        self.assertIn("nvidia.com: “through", text)
+        self.assertIn("nvidia.com에서 추론", text)
+        self.assertEqual(text.count("https://www.nvidia.com/a"), 1)
+
     def test_no_button_without_a_passed_check(self):
         failed = comment(review={"passed": False, "claims": [], "problems": ["원문에 없음"]})
         old = comment(id="yt:2")
@@ -129,7 +136,7 @@ class CheckTests(Sandbox):
     def sync(self, fetched: list[dict], meanwhile=lambda: None) -> mock.Mock:
         def check(*_):
             meanwhile()
-            return {"draftReply": "새 답글", "verdict": "question_or_thanks", "needsReply": True,
+            return {"draftReply": "새 답글", "verdict": "question_or_thanks", "needsReply": True, "checkVersion": ft.CHECK_VERSION,
                     "review": {"passed": True, "claims": [], "problems": []}}
 
         empty = mock.Mock(return_value=([], "ok"))
@@ -145,7 +152,7 @@ class CheckTests(Sandbox):
 
     def test_an_unchecked_draft_is_written_again_once_and_a_withdrawn_button_returns(self):
         old = comment(notifiedAt="x")
-        del old["review"], old["needsReply"]
+        old["checkVersion"] = 1
         ft.save_inbox({"items": [old]})
         btn.save({"id": btn.key_of("yt:1"), "status": "withdrawn"})
         raw = {**comment(), "alreadyRepliedRemote": False}
