@@ -43,7 +43,7 @@ test('a rejected draft is rewritten with the reasons, and never passes by runnin
   const ask = (reviews) => async (prompt) => {
     prompts.push(prompt);
     const isReview = prompt.includes('REPLY TO CHECK');
-    return { model: 'm', json: isReview ? reviews.shift() : { verdict: 'question_or_thanks', draftReply: GOOD } };
+    return { model: 'm', json: isReview ? reviews.shift() : { needsReply: true, verdict: 'question_or_thanks', draftReply: GOOD } };
   };
   const bad = { claims: [], problems: ['agrees that soldering is needed'] };
   const fixed = await writeReply(input, ask([bad, fine]));
@@ -55,6 +55,13 @@ test('a rejected draft is rewritten with the reasons, and never passes by runnin
 
 test('an insult gets no reply and no check', async () => {
   let calls = 0;
-  const r = await writeReply(input, async () => { calls++; return { model: 'm', json: { verdict: 'spam_or_troll', draftReply: '네?' } }; });
+  const r = await writeReply(input, async () => { calls++; return { model: 'm', json: { needsReply: true, verdict: 'spam_or_troll', draftReply: '네?' } }; });
   assert.deepEqual([calls, r.draftReply, r.review.passed], [1, '', false]);
+});
+
+test('a comment that needs no reply gets none, also when the answer does not say', async () => {
+  for (const needsReply of [false, undefined, 'true']) {
+    const r = await writeReply(input, async () => ({ model: 'm', json: { needsReply, verdict: 'question_or_thanks', draftReply: GOOD } }));
+    assert.deepEqual([r.needsReply, r.draftReply, r.review.passed], [false, '', false]);
+  }
 });

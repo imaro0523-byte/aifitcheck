@@ -496,13 +496,17 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
             waiting.append(text)
     inbox["alerts"] = waiting
     recent = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=RESEND_DAYS)).isoformat()
+    quiet = []
     for item in inbox.get("items", []):
         if item.get("ownerStatus") != "new" or item.get("replyStatus") != "pending":
             continue
-        troll = item.get("verdict") == "spam_or_troll"
+        if item.get("needsReply") is False or item.get("verdict") == "spam_or_troll":
+            if not item.get("notifiedAt"):
+                quiet.append(item)
+            continue
         reply = f"{item.get('mention', '')}{item.get('draftReply', '')}".strip()
         review = item.get("review") or {"passed": False, "claims": [], "problems": ["검수 전에 쓴 초안입니다"]}
-        button = bool(item.get("canAutoReply") and reply and not troll and review["passed"] and len(reply) <= MAX_REPLY_CHARS)
+        button = bool(item.get("canAutoReply") and reply and review["passed"] and len(reply) <= MAX_REPLY_CHARS)
         offered = (btn_mod.load(item["id"]) or {"status": "withdrawn"})["status"] != "withdrawn"
         if item.get("notifiedAt") and not (button and str(item.get("createdAt")) > recent and not offered):
             continue
@@ -510,10 +514,10 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
             f"💬 [AISpecLab 새 댓글] {item['sourceLabel']}",
             f"{item['author']}: {item['text'][:500]}",
             "",
-            "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {reply[:MAX_REPLY_CHARS]}",
-            "" if troll else review_text(review),
-            "" if troll
-            else "버튼을 누르면 위 초안이 그대로 올라갑니다." if button
+            f"답글이 필요한 이유: {item['needsReplyReasonKo'][:200]}" if item.get("needsReplyReasonKo") else "",
+            f"답글 초안: {reply[:MAX_REPLY_CHARS]}",
+            review_text(review),
+            "버튼을 누르면 위 초안이 그대로 올라갑니다." if button
             else "초안을 그대로 올리지 말고, 답글을 달려면 내용을 직접 확인해 주세요." if not review["passed"]
             else "답글을 달려면 초안을 복사해 아래 링크에서 직접 올려 주세요.",
             item["contextUrl"],
@@ -521,6 +525,13 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
         text = "\n".join(x for i, x in enumerate(lines) if x or i == 2)
         if btn_mod.send(item["id"], text, reply, item["contextUrl"]) if button else tg_mod.say(text):
             item["notifiedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
+            sent += 1
+    for start in range(0, len(quiet), 10):  # one message for all of them
+        group = quiet[start : start + 10]
+        lines = [f"- {i['sourceLabel']}: {' '.join(i['text'].split())[:120]}" for i in group]
+        if tg_mod.say("\n".join([f"💬 [AISpecLab] 답글이 필요 없는 새 댓글 {len(group)}개", *lines])):
+            for i in group:
+                i["notifiedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
             sent += 1
     return sent
 
@@ -862,19 +873,21 @@ def evaluate_item(item: dict, grounding: str) -> dict:
             "reportToOwnerKo": str(answer.get("reportToOwnerKo", "")).strip(),
             "proposedChangeKo": str(answer.get("proposedChangeKo", "")).strip(),
             "draftReply": str(answer.get("draftReply", "")).strip(),
+            "needsReply": answer.get("needsReply") is True,
+            "needsReplyReasonKo": str(answer.get("needsReplyReasonKo", "")).strip(),
             "evaluatedBy": str(answer.get("evaluatedBy", "")),
             "review": {"passed": review["passed"] is True, "claims": review["claims"], "problems": review["problems"]},
         }
     except Exception as exc:
         print(f"[feedback] reply check failed: {type(exc).__name__} {str(getattr(exc, 'stderr', '') or '')[:200]}", file=sys.stderr)
-        return {**fallback_triage(item), "review": {"passed": False, "claims": [], "problems": ["검수를 끝내지 못했습니다"]}}
+        return {**fallback_triage(item), "needsReply": True, "review": {"passed": False, "claims": [], "problems": ["검수를 끝내지 못했습니다"]}}
 
 
 def needs_check(item: dict, now: dt.datetime | None = None) -> bool:
-    """Open comments drafted before replies were checked. They are written again once."""
+    """Open comments judged before we chose which ones need a reply. They are judged again once."""
     recent = ((now or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(days=RESEND_DAYS)).isoformat()
     return (
-        "review" not in item and item.get("source") in SENDERS and item.get("verdict") != "spam_or_troll"
+        "needsReply" not in item and item.get("source") in SENDERS and item.get("verdict") != "spam_or_troll"
         and item.get("ownerStatus") == "new" and item.get("replyStatus") == "pending" and str(item.get("createdAt")) > recent
     )
 
@@ -994,6 +1007,8 @@ def apply_presses(inbox: dict) -> None:
             item["replyStatus"] = "replied"
         elif status == "skipped" and item.get("ownerStatus") == "new":
             item["ownerStatus"] = "ignored"
+        elif status == "waiting" and item.get("needsReply") is False:
+            btn_mod.close(btn_mod.load(item["id"]), "withdrawn")
         elif status == "waiting" and (item.get("replyStatus") == "replied" or item.get("ownerStatus") in ("done", "ignored")):
             btn_mod.close(btn_mod.load(item["id"]), "answered")  # settled on the site or in Creator Studio
 

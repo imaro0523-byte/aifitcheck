@@ -19,7 +19,7 @@ NIGHT = dt.datetime(2027, 1, 1, 4, tzinfo=ft.KST)
 def comment(**over) -> dict:
     return {"id": "yt:1", "source": "youtube", "externalId": "1", "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
             "sourceLabel": "YouTube 댓글", "author": "a", "text": "좋아요", "contextUrl": "https://x", "draftReply": "고맙습니다",
-            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True,
+            "verdict": "question_or_thanks", "ownerStatus": "new", "replyStatus": "pending", "canAutoReply": True, "needsReply": True,
             "review": {"passed": True, "claims": [], "problems": []}, **over}
 
 
@@ -66,8 +66,16 @@ class NotifyTests(Sandbox):
 
     def test_an_insult_gets_no_reply_suggestion(self):
         text = self.send({"items": [comment(verdict="spam_or_troll")]})[0]
-        self.assertIn("권하지 않습니다", text)
+        self.assertIn("필요 없는", text)
         self.assertNotIn("고맙습니다", text)
+
+    def test_comments_without_need_for_a_reply_come_in_one_short_message(self):
+        inbox = {"items": [comment(id=f"yt:{i}", text=f"ㅋㅋ{i}", needsReply=False) for i in range(3)]}
+        texts = self.send(inbox)
+        self.assertEqual(len(texts), 1)
+        self.assertTrue(all(f"ㅋㅋ{i}" in texts[0] for i in range(3)))
+        self.assertFalse(any("reply_markup" in p for _, p in self.calls))
+        self.assertEqual(self.send(inbox), [])
 
     def test_handled_comments_stay_silent(self):
         self.assertEqual(self.send({"items": [comment(replyStatus="replied"), comment(ownerStatus="ignored")]}), [])
@@ -121,7 +129,8 @@ class CheckTests(Sandbox):
     def sync(self, fetched: list[dict], meanwhile=lambda: None) -> mock.Mock:
         def check(*_):
             meanwhile()
-            return {"draftReply": "새 답글", "verdict": "question_or_thanks", "review": {"passed": True, "claims": [], "problems": []}}
+            return {"draftReply": "새 답글", "verdict": "question_or_thanks", "needsReply": True,
+                    "review": {"passed": True, "claims": [], "problems": []}}
 
         empty = mock.Mock(return_value=([], "ok"))
         with mock.patch.multiple(
@@ -135,7 +144,7 @@ class CheckTests(Sandbox):
 
     def test_an_unchecked_draft_is_written_again_once_and_a_withdrawn_button_returns(self):
         old = comment(notifiedAt="x")
-        del old["review"]
+        del old["review"], old["needsReply"]
         ft.save_inbox({"items": [old]})
         btn.save({"id": btn.key_of("yt:1"), "status": "withdrawn"})
         raw = {**comment(), "alreadyRepliedRemote": False}
@@ -207,6 +216,13 @@ class ButtonTests(Sandbox):
         self.press(0)
         ft.apply_presses(self.inbox)  # loaded before the press
         self.assertEqual(self.inbox["items"][0]["replyStatus"], "replied")
+
+    def test_a_button_is_taken_back_when_no_reply_is_needed_after_all(self):
+        self.inbox["items"][0]["needsReply"] = False
+        ft.apply_presses(self.inbox)
+        self.assertEqual((btn.load("yt:1")["status"], self.calls[-1][0]), ("withdrawn", "editMessageReplyMarkup"))
+        self.press(0)
+        self.poster.assert_not_called()
 
     def test_buttons_go_away_when_it_was_answered_elsewhere_or_after_three_days(self):
         self.inbox["items"][0]["replyStatus"] = "replied"
