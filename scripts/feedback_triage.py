@@ -7,10 +7,11 @@ Monitors incoming community feedback across:
   2. Dev.to article comments via Dev.to public API
   3. Website Bug Reports / Spec Corrections / Feature Ideas via GitHub Issues API
   4. Instagram comments and replies via the Graph API, read with the key that publishes our Reels
-  5. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
+  5. Threads replies via the Threads API, with the key that publishes our posts
+  6. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
 
 With --notify, anything new is sent to the owner's Telegram room between 08:00 and 22:00 KST.
-YouTube and Instagram comments carry a button there that posts the drafted reply (`comment_buttons.py`).
+YouTube, Instagram and Threads comments carry a button there that posts the drafted reply (`comment_buttons.py`).
 
 For every new item, evaluates factual accuracy & product improvement merit against
 AISpecLab's real catalogs, prepares a clear Korean report for the owner BEFORE
@@ -80,6 +81,10 @@ MAX_CHECKS_PER_SYNC = 6  # a reply takes one to three minutes; the rest waits fo
 
 class ReplyUncertain(RuntimeError):
     """The reply may or may not be public, so it must not be sent again."""
+
+
+class ReplyNotSent(RuntimeError):
+    """It failed before anything could become public, so it may be tried again."""
 
 LAUNCHED_CHANNELS = [
     {
@@ -151,7 +156,7 @@ LAUNCHED_CHANNELS = [
     {
         "id": "threads",
         "name": "Threads",
-        "mode": "알림 확인 + 붙여넣기",
+        "mode": "API 자동 수집 중 · 답글은 승인 후 게시",
         "url": "https://www.threads.com/activity",
     },
     {
@@ -243,6 +248,26 @@ def youtube_token(lang: str) -> Path:
     return yt_mod.SECRETS_DIR / yt_mod.CHANNELS[lang]["token"]
 
 
+def story_text(stem: str) -> str:
+    """What one of our story Shorts says, and the article behind it."""
+    try:
+        story = json.loads((ROOT / "shorts-scripts" / "stories" / f"{stem}.json").read_text(encoding="utf-8"))
+        source = story.get("source") or {}
+        narration = " ".join(str(b.get("narration", "")) for b in story["beats"])
+    except (OSError, ValueError, KeyError, AttributeError):
+        return ""
+    return f"\n\nNarration: {narration}\nSource: {source.get('name', '')} ({source.get('url', '')})"
+
+
+def social_stories() -> dict[str, str]:
+    """Instagram or Threads post id -> the Short it was made from."""
+    try:
+        rows = json.loads((ROOT / "shorts-videos" / "social-history.json").read_text(encoding="utf-8"))
+        return {str(r["mediaId"]): str(r["stem"]) for r in rows if r.get("mediaId") and r.get("stem")}
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
+
+
 def video_texts(yt, video_ids: set[str]) -> dict[str, str]:
     """Title, description and, for our story Shorts, the narration: what the commenter has just watched."""
     texts = {}
@@ -257,12 +282,7 @@ def video_texts(yt, video_ids: set[str]) -> dict[str, str]:
         for up in uploads:
             if up.get("videoId") not in texts:
                 continue
-            story = ROOT / "shorts-scripts" / "stories" / f"{re.split(r'[\\/]', str(up.get('file')))[-1].removesuffix('.mp4')}.json"
-            try:
-                beats = json.loads(story.read_text(encoding="utf-8"))["beats"]
-            except (OSError, ValueError, KeyError):
-                continue
-            texts[up["videoId"]] += "\n\nNarration: " + " ".join(str(b.get("narration", "")) for b in beats)
+            texts[up["videoId"]] += story_text(re.split(r"[\\/]", str(up.get("file")))[-1].removesuffix(".mp4"))
     return texts
 
 
@@ -365,6 +385,7 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
     try:
         granted = {p.get("permission") for p in get("me/permissions") if p.get("status") == "granted"}
         can_reply = "instagram_manage_comments" in granted
+        stories = social_stories()
         for post in get(f"{creds['userId']}/media", fields="id,caption,permalink,comments_count", limit="50"):
             if not post.get("comments_count"):
                 continue
@@ -387,7 +408,7 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
                             "mention": f"@{row['username']} " if row is not top and row.get("username") else "",
                             "author": row.get("username") or "Instagram 사용자",
                             "contextTitle": caption.split("\n")[0][:120] or "Instagram 게시물",
-                            "postText": caption,
+                            "postText": caption + story_text(stories.get(str(post["id"]), "")),
                             "threadBefore": before,
                             "contextUrl": post.get("permalink") or "https://www.instagram.com/aispeclab/",
                             "text": text[:1800],
@@ -397,6 +418,54 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
                         }
                     )
         return items, f"정상 조회 (댓글·답글 {len(items)}건)"
+    except Exception as exc:
+        return items, f"조회 실패: {str(exc)[:140]}"
+
+
+def fetch_threads_replies(creds: dict | None = None) -> tuple[list[dict], str]:
+    """Replies by others under our Threads posts, at any depth."""
+    items: list[dict] = []
+    creds = creds or social_mod.load_credentials("threads")
+    if not social_mod.has_credentials(creds):
+        return items, "Threads 키 없음 (미연결)"
+    token = creds["accessToken"]
+
+    def get(path: str, **query: str) -> list[dict]:
+        url = f"{social_mod.THREADS_HOST}/{social_mod.THREADS_API_VERSION}/{path}?{urllib.parse.urlencode(query)}"
+        return social_mod.http_json(url, headers={"Authorization": f"Bearer {token}"}, secrets=(token,)).get("data") or []
+
+    try:
+        stories = social_stories()
+        for post in get(f"{creds['userId']}/threads", fields="id,text,permalink,has_replies", limit="50"):
+            if not post.get("has_replies"):
+                continue
+            said = str(post.get("text") or "").strip()
+            fields = "id,text,username,timestamp,permalink,is_reply_owned_by_me,replied_to"
+            rows = get(f"{post['id']}/conversation", fields=fields, limit="100")
+            rows.sort(key=lambda r: str(r.get("timestamp") or ""))
+            answered = {str((r.get("replied_to") or {}).get("id")) for r in rows if r.get("is_reply_owned_by_me")}
+            for i, row in enumerate(rows):
+                text = str(row.get("text") or "").strip()
+                if not text or row.get("is_reply_owned_by_me"):
+                    continue
+                items.append(
+                    {
+                        "id": f"th:{row['id']}",
+                        "source": "threads",
+                        "sourceLabel": "Threads 답글",
+                        "externalId": str(row["id"]),
+                        "author": row.get("username") or "Threads 사용자",
+                        "contextTitle": said.split("\n")[0][:120] or "Threads 게시물",
+                        "postText": said + story_text(stories.get(str(post["id"]), "")),
+                        "threadBefore": "\n".join(f"- {r.get('username', '')}: {r.get('text', '')}" for r in rows[:i]),
+                        "contextUrl": row.get("permalink") or post.get("permalink") or "https://www.threads.com/@aispeclab",
+                        "text": text[:1800],
+                        "createdAt": row.get("timestamp", ""),
+                        "canAutoReply": True,
+                        "alreadyRepliedRemote": str(row["id"]) in answered,
+                    }
+                )
+        return items, f"정상 조회 (답글 {len(items)}건)"
     except Exception as exc:
         return items, f"조회 실패: {str(exc)[:140]}"
 
@@ -901,6 +970,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     yt_items, yt_status = fetch_youtube_comments(kr_id, (en_id,))
     en_items, en_status = fetch_youtube_comments(en_id, (kr_id,), lang="en")
     ig_items, ig_status = fetch_instagram_comments()
+    th_items, th_status = fetch_threads_replies()
     bsky_items, bsky_status = fetch_bluesky_replies(cfg["blueskyHandle"])
     listings, listing_alerts, listing_status = check_listing_requests(inbox.get("listings") or {})
     gh_items, gh_status = fetch_github_issues(cfg["githubRepo"])
@@ -909,7 +979,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     web_items, web_status = fetch_web_mentions()
     medium_status = check_medium_rss(cfg.get("mediumUsername", "imaro0523"))
 
-    all_fetched = yt_items + en_items + ig_items + bsky_items + gh_items + devto_items + hn_items + web_items
+    all_fetched = yt_items + en_items + ig_items + th_items + bsky_items + gh_items + devto_items + hn_items + web_items
     new_count = 0
     waiting = [
         raw for raw in all_fetched
@@ -980,6 +1050,7 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
         "youtube": yt_status,
         "youtubeGlobal": en_status,
         "instagram": ig_status,
+        "threads": th_status,
         "bluesky": bsky_status,
         "githubListings": listing_status,
         "github": gh_status,
@@ -1027,11 +1098,35 @@ def send_instagram_reply(item: dict, text: str) -> str:
     return social_mod.http_json(url, method="POST", headers=headers, form_data={"message": text}, secrets=(token,)).get("id", "")
 
 
-SENDERS = {"youtube": send_youtube_reply, "youtube-en": send_youtube_reply, "instagram": send_instagram_reply}
+def send_threads_reply(item: dict, text: str) -> str:
+    """Threads publishes in two steps, and only the second one makes the reply public."""
+    creds = social_mod.load_credentials("threads")
+    token = creds["accessToken"]
+    base = f"{social_mod.THREADS_HOST}/{social_mod.THREADS_API_VERSION}/{creds['userId']}"
+
+    def post(path: str, **form: str) -> str:
+        headers = {"Authorization": f"Bearer {token}"}
+        return str(social_mod.http_json(f"{base}/{path}", method="POST", headers=headers, form_data=form, secrets=(token,)).get("id") or "")
+
+    try:
+        draft = post("threads", media_type="TEXT", text=text, reply_to_id=item["externalId"])
+        if not draft:
+            raise ValueError("Threads가 답글 번호를 주지 않았습니다")
+        social_mod._poll_threads_container(draft, token)
+    except Exception as exc:
+        raise ReplyNotSent(str(exc)[:200]) from None
+    return post("threads_publish", creation_id=draft)
+
+
+SENDERS = {
+    "youtube": send_youtube_reply, "youtube-en": send_youtube_reply, "instagram": send_instagram_reply, "threads": send_threads_reply,
+}
 
 
 def was_refused(exc: Exception) -> bool:
-    """True when the site answered with a refusal, so nothing was posted."""
+    """True when nothing was posted: the site refused it, or it failed before the last step."""
+    if isinstance(exc, ReplyNotSent):
+        return True
     status = getattr(exc, "http_status", 0) or getattr(getattr(exc, "resp", None), "status", 0)
     return 400 <= int(status or 0) < 500
 
@@ -1046,7 +1141,7 @@ def post_reply(item_id: str, reply_text: str) -> dict:
     if not target:
         raise ValueError("해당 항목을 찾을 수 없습니다.")
     if target.get("source") not in SENDERS or not target.get("externalId"):
-        raise ValueError("대댓글 자동 게시는 YouTube와 Instagram 댓글에서만 됩니다.")
+        raise ValueError("대댓글 자동 게시는 YouTube, Instagram, Threads 댓글에서만 됩니다.")
     if not btn_mod.claim(item_id):
         raise ReplyUncertain("이미 답글을 올렸거나 올리던 중에 멈춘 댓글입니다. 원문에서 확인해 주세요.")
     try:
