@@ -10,6 +10,7 @@ Monitors incoming community feedback across:
   5. Bluesky replies via the public API, and the state of our GitHub awesome-list requests
 
 With --notify, anything new is sent to the owner's Telegram room between 08:00 and 22:00 KST.
+YouTube and Instagram comments carry a button there that posts the drafted reply (`comment_buttons.py`).
 
 For every new item, evaluates factual accuracy & product improvement merit against
 AISpecLab's real catalogs, prepares a clear Korean report for the owner BEFORE
@@ -18,7 +19,7 @@ any site edit happens, and drafts a warm, humble, non-defensive reply:
   - Admits mistakes openly and thanks the commenter ("덕분에 고쳤습니다, 고맙습니다!").
   - Admits unknowns honestly ("이 부분은 아직 직접 확인 전이라 확인 후 공유드리겠습니다!").
 
-All outgoing replies and site changes require explicit Owner Approval in Creator Studio.
+All outgoing replies and site changes require explicit Owner Approval on Telegram or in Creator Studio.
 """
 
 from __future__ import annotations
@@ -45,6 +46,7 @@ APPROVED_MD_PATH = INBOX_DIR / "approved-improvements.md"
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import comment_buttons as btn_mod  # noqa: E402
 import post_social_video as social_mod  # noqa: E402
 import telegram_review as tg_mod  # noqa: E402
 import upload_youtube as yt_mod  # noqa: E402
@@ -69,6 +71,12 @@ LISTING_REQUESTS = [
     {"repo": "ikaijua/Awesome-AITools", "number": 2443, "autoCloseDays": 14},
 ]
 NOTIFY_HOURS_KST = (8, 22)
+RESEND_DAYS = 14  # a comment the owner already heard about comes again when its reply button becomes available
+MAX_REPLY_CHARS = 1000
+
+
+class ReplyUncertain(RuntimeError):
+    """The reply may or may not be public, so it must not be sent again."""
 
 LAUNCHED_CHANNELS = [
     {
@@ -146,7 +154,7 @@ LAUNCHED_CHANNELS = [
     {
         "id": "instagram",
         "name": "Instagram",
-        "mode": "API 자동 수집 중 · 답글은 앱에서 직접",
+        "mode": "API 자동 수집 중 · 답글은 승인 후 게시",
         "url": "https://www.instagram.com/aispeclab/",
     },
 ]
@@ -297,9 +305,10 @@ def fetch_youtube_comments(channel_id: str, own_ids: tuple[str, ...] = (), lang:
 
 
 def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str]:
-    """Comments and replies under our posts. Read only: a reply needs the permission instagram_manage_comments.
+    """Comments and replies under our posts.
 
-    Without that permission Instagram leaves out who wrote a comment, so a reply of our own cannot be told apart.
+    Without the permission instagram_manage_comments we cannot reply, and Instagram leaves out who wrote a comment,
+    so a reply of our own cannot be told apart.
     """
     items: list[dict] = []
     creds = creds or social_mod.load_credentials("instagram")
@@ -314,7 +323,15 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
     def is_mine(row: dict) -> bool:
         return bool(me) and str(row.get("username") or "").lower() == me
 
+    def answers(mine: dict, row: dict, top: dict) -> bool:
+        """Every reply lands under the top comment, so one meant for somebody else starts with their @name."""
+        said = str(mine.get("text") or "").strip().lower()
+        to_row = said.startswith(f"@{str(row.get('username') or '?').lower()}")
+        return is_mine(mine) and (to_row or (row is top and not said.startswith("@")))
+
     try:
+        granted = {p.get("permission") for p in get("me/permissions") if p.get("status") == "granted"}
+        can_reply = "instagram_manage_comments" in granted
         for post in get(f"{creds['userId']}/media", fields="id,caption,permalink,comments_count", limit="50"):
             if not post.get("comments_count"):
                 continue
@@ -333,15 +350,16 @@ def fetch_instagram_comments(creds: dict | None = None) -> tuple[list[dict], str
                             "id": f"ig:{row['id']}",
                             "source": "instagram",
                             "sourceLabel": "Instagram 댓글" if row is top else "Instagram 답글",
-                            "externalId": str(row["id"]),
+                            "externalId": str(top["id"]),  # Instagram takes a reply only under the top comment
+                            "mention": f"@{row['username']} " if row is not top and row.get("username") else "",
                             "author": row.get("username") or "Instagram 사용자",
                             "contextTitle": caption.split("\n")[0][:120] or "Instagram 게시물",
                             "contextDetail": f"{caption}\n\nEarlier in this thread:\n{before}" if before else caption,
                             "contextUrl": post.get("permalink") or "https://www.instagram.com/aispeclab/",
                             "text": text[:1800],
                             "createdAt": row.get("timestamp", ""),
-                            "canAutoReply": False,
-                            "alreadyRepliedRemote": any(is_mine(c) for c in thread[i + 1 :]),
+                            "canAutoReply": can_reply,
+                            "alreadyRepliedRemote": any(answers(c, row, top) for c in thread[i + 1 :]),
                         }
                     )
         return items, f"정상 조회 (댓글·답글 {len(items)}건)"
@@ -430,21 +448,27 @@ def notify_owner(inbox: dict, now: dt.datetime | None = None) -> int:
         else:
             waiting.append(text)
     inbox["alerts"] = waiting
+    recent = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=RESEND_DAYS)).isoformat()
     for item in inbox.get("items", []):
-        if item.get("notifiedAt") or item.get("ownerStatus") != "new" or item.get("replyStatus") != "pending":
+        if item.get("ownerStatus") != "new" or item.get("replyStatus") != "pending":
             continue
         troll = item.get("verdict") == "spam_or_troll"
+        reply = f"{item.get('mention', '')}{item.get('draftReply', '')}".strip()
+        button = bool(item.get("canAutoReply") and reply and not troll and len(reply) <= MAX_REPLY_CHARS)
+        if item.get("notifiedAt") and not (button and str(item.get("createdAt")) > recent and not btn_mod.load(item["id"])):
+            continue
         lines = [
             f"💬 [AISpecLab 새 댓글] {item['sourceLabel']}",
             f"{item['author']}: {item['text'][:500]}",
             "",
-            "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {item.get('draftReply', '')[:800]}",
+            "장난·비방으로 보여 답글을 권하지 않습니다." if troll else f"답글 초안: {reply[:MAX_REPLY_CHARS]}",
             "" if troll
-            else "답글은 Creator Studio(127.0.0.1:43123)에서 승인해야 올라갑니다." if item.get("canAutoReply")
+            else "버튼을 누르면 위 초안이 그대로 올라갑니다." if button
             else "답글을 달려면 초안을 복사해 아래 링크에서 직접 올려 주세요.",
             item["contextUrl"],
         ]
-        if tg_mod.say("\n".join(x for i, x in enumerate(lines) if x or i == 2)):
+        text = "\n".join(x for i, x in enumerate(lines) if x or i == 2)
+        if btn_mod.send(item["id"], text, reply, item["contextUrl"]) if button else tg_mod.say(text):
             item["notifiedAt"] = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M KST")
             sent += 1
     return sent
@@ -777,7 +801,7 @@ STRICT EVALUATION & REPLY RULES:
    - If the user shared a great idea: thank them sincerely and note it's queued for review/improvement.
    - If the user slightly misunderstood something: empathize first without making them feel wrong, gently clarify, and offer to make the UI/wording clearer.
    - If it is obvious spam/abusive trolling (`spam_or_troll`): leave `draftReply` as empty string `""` (do not feed trolls).
-   - Keep `draftReply` concise (2–4 natural, human sentences — never robotic corporate boilerplate).
+   - Keep `draftReply` concise (2–3 natural, human sentences, at most 250 characters — never robotic corporate boilerplate).
 
 Return raw JSON with this exact schema:
 {{
@@ -850,6 +874,8 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
             # Refresh live metadata while preserving owner's status/edits
             prev["alreadyRepliedRemote"] = raw["alreadyRepliedRemote"]
             prev["canAutoReply"] = raw["canAutoReply"]
+            if raw["source"] == "instagram":  # names appear once the key may manage comments
+                prev.update({k: raw[k] for k in ("author", "mention", "externalId")})
             if raw["alreadyRepliedRemote"] and prev.get("replyStatus") == "pending":
                 prev["replyStatus"] = "replied"
             continue
@@ -910,13 +936,49 @@ def sync_all_feedback(force_reeval: bool = False, notify: bool = False) -> dict:
     inbox["items"] = items_sorted[:200]
     inbox["listings"] = listings
     inbox["alerts"] = (inbox.get("alerts") or []) + listing_alerts
+    apply_presses(inbox)
     save_inbox(inbox)  # before the messages, so a crash while sending loses nothing
     if notify and notify_owner(inbox):
         save_inbox(inbox)
     return {"inbox": inbox, "newCount": new_count}
 
 
-def post_youtube_reply(item_id: str, reply_text: str) -> dict:
+def apply_presses(inbox: dict) -> None:
+    """Presses made while this sync was running are only in the button records."""
+    for item in inbox["items"]:
+        status = (btn_mod.load(item["id"]) or {}).get("status")
+        if status in ("posted", "uncertain"):
+            item["replyStatus"] = "replied"
+        elif status == "skipped" and item.get("ownerStatus") == "new":
+            item["ownerStatus"] = "ignored"
+        elif status == "waiting" and (item.get("replyStatus") == "replied" or item.get("ownerStatus") in ("done", "ignored")):
+            btn_mod.close(btn_mod.load(item["id"]), "answered")  # settled on the site or in Creator Studio
+
+
+def send_youtube_reply(item: dict, text: str) -> str:
+    yt = yt_mod.get_youtube_service(token_path=youtube_token("en" if item["source"] == "youtube-en" else "ko"))
+    body = {"snippet": {"parentId": item["externalId"], "textOriginal": text}}
+    return yt.comments().insert(part="snippet", body=body).execute().get("id", "")
+
+
+def send_instagram_reply(item: dict, text: str) -> str:
+    creds = social_mod.load_credentials("instagram")
+    token = creds["accessToken"]
+    url = f"{social_mod._ig_host(creds)}/{creds['apiVersion']}/{item['externalId']}/replies"
+    headers = {"Authorization": f"Bearer {token}"}
+    return social_mod.http_json(url, method="POST", headers=headers, form_data={"message": text}, secrets=(token,)).get("id", "")
+
+
+SENDERS = {"youtube": send_youtube_reply, "youtube-en": send_youtube_reply, "instagram": send_instagram_reply}
+
+
+def was_refused(exc: Exception) -> bool:
+    """True when the site answered with a refusal, so nothing was posted."""
+    status = getattr(exc, "http_status", 0) or getattr(getattr(exc, "resp", None), "status", 0)
+    return 400 <= int(status or 0) < 500
+
+
+def post_reply(item_id: str, reply_text: str) -> dict:
     reply_text = reply_text.strip()
     if not reply_text:
         raise ValueError("대댓글 내용이 비어 있습니다.")
@@ -925,27 +987,21 @@ def post_youtube_reply(item_id: str, reply_text: str) -> dict:
     target = next((it for it in inbox["items"] if it.get("id") == item_id), None)
     if not target:
         raise ValueError("해당 항목을 찾을 수 없습니다.")
-    if target.get("source") not in ("youtube", "youtube-en"):
-        raise ValueError("자동 대댓글 API 게시는 YouTube 댓글에서만 지원됩니다.")
-
-    parent_id = target.get("externalId", "")
-    if not parent_id:
-        raise ValueError("YouTube 댓글 스레드 ID가 없습니다.")
-
-    yt = yt_mod.get_youtube_service(token_path=youtube_token("en" if target["source"] == "youtube-en" else "ko"))
-    res = (
-        yt.comments()
-        .insert(
-            part="snippet",
-            body={
-                "snippet": {
-                    "parentId": parent_id,
-                    "textOriginal": reply_text,
-                }
-            },
-        )
-        .execute()
-    )
+    if target.get("source") not in SENDERS or not target.get("externalId"):
+        raise ValueError("대댓글 자동 게시는 YouTube와 Instagram 댓글에서만 됩니다.")
+    if not btn_mod.claim(item_id):
+        raise ReplyUncertain("이미 답글을 올렸거나 올리던 중에 멈춘 댓글입니다. 원문에서 확인해 주세요.")
+    try:
+        reply_id = SENDERS[target["source"]](target, reply_text)
+    except Exception as exc:
+        if was_refused(exc):
+            btn_mod.release(item_id)
+            raise
+        raise ReplyUncertain(f"답글이 올라갔는지 알 수 없습니다: {str(exc)[:140]}") from None
+    if (record := btn_mod.load(item_id)) and record["status"] == "waiting":
+        btn_mod.close(record, "posted")
+    inbox = load_inbox()  # a sync may have written it meanwhile
+    target = next((it for it in inbox["items"] if it.get("id") == item_id), target)
     target["draftReply"] = reply_text
     target["replyStatus"] = "replied"
     target["alreadyRepliedRemote"] = True
@@ -953,7 +1009,7 @@ def post_youtube_reply(item_id: str, reply_text: str) -> dict:
     if target.get("ownerStatus") == "new" and not target.get("shouldUpdateSite"):
         target["ownerStatus"] = "done"
     save_inbox(inbox)
-    return {"replyId": res.get("id", ""), "item": target}
+    return {"replyId": reply_id, "item": target}
 
 
 def update_item_status(item_id: str, owner_status: str, draft_reply: str | None = None, owner_note: str | None = None) -> dict:

@@ -1607,7 +1607,7 @@ async function loadFeedbackInbox(runSync) {
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;">
         ${it.canAutoReply
-          ? `<button type="button" class="btn-primary fb-post-yt" style="padding:7px 12px;font-size:12px;">💬 YouTube 대댓글 바로 게시</button>`
+          ? `<button type="button" class="btn-primary fb-post-yt" style="padding:7px 12px;font-size:12px;">💬 대댓글 바로 게시</button>`
           : `<button type="button" class="btn-primary fb-copy-open" style="padding:7px 12px;font-size:12px;">📋 대댓글 복사 &amp; 원문 열기 ↗</button>`}
         <button type="button" class="btn-ghost fb-approve-site" style="padding:7px 10px;font-size:12px;border-color:rgba(16,185,129,0.5);color:#6ee7b7;">📌 사이트 반영 승인 (개선 큐)</button>
         <button type="button" class="btn-ghost fb-mark-done" style="padding:7px 10px;font-size:12px;">✅ 처리 완료</button>
@@ -1626,7 +1626,7 @@ async function loadFeedbackInbox(runSync) {
         });
         const out = await r.json();
         ytBtn.disabled = false;
-        showFbMsg(!!out.ok, out.ok ? "✅ YouTube 대댓글을 성공적으로 게시했습니다!" : (out.error || "게시 실패"));
+        showFbMsg(!!out.ok, out.ok ? "✅ 대댓글을 성공적으로 게시했습니다!" : (out.error || "게시 실패"));
         if (out.ok) loadFeedbackInbox(false);
       });
     }
@@ -2404,7 +2404,7 @@ class StudioHandler(BaseHTTPRequestHandler):
         if path == "/api/feedback-reply":
             try:
                 body = self._read_json()
-                out = fb_mod.post_youtube_reply(str(body.get("id", "")), str(body.get("replyText", "")))
+                out = fb_mod.post_reply(str(body.get("id", "")), str(body.get("replyText", "")))
                 self._send_json({"ok": True, **out})
             except Exception as exc:
                 self._send_json({"ok": False, "error": str(exc)}, 500)

@@ -18,6 +18,7 @@ SCRIPTS_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(SCRIPTS_DIR))
 
 import auto_shorts_scheduler as sched  # noqa: E402
+import comment_buttons  # noqa: E402
 import telegram_review as tg  # noqa: E402
 
 CHAT = "1234567890"
@@ -40,7 +41,7 @@ class Sandbox(unittest.TestCase):
                 HISTORY_PATH=self.dir / "h.json", MARKET_STRIP_LISTENING=self.dir / "listening",
                 credentials=mock.Mock(return_value=("t", CHAT)), api=mock.Mock(side_effect=self.fake_api),
             ),
-            mock.patch.object(tg.time, "sleep"),
+            mock.patch.object(tg.time, "sleep"), mock.patch.object(comment_buttons, "RECORDS_DIR", self.dir / "replies"),
         ):
             patcher.start()
             self.addCleanup(patcher.stop)
@@ -217,6 +218,12 @@ class ListenTests(Sandbox):
         self.updates = [self.press("no", item["id"], 9)]
         self.assertEqual(tg.listen(), 0)
         self.assertEqual(tg.load_item(item["id"])["status"], "rejected")
+
+    def test_a_waiting_comment_alone_keeps_it_listening(self) -> None:
+        comment_buttons.send("yt:1", "comment", "reply", "https://x")
+        self.updates = [self.press("skip", comment_buttons.key_of("yt:1"), 9)]
+        self.assertEqual(tg.listen(), 0)
+        self.assertEqual(comment_buttons.load("yt:1")["status"], "skipped")
 
 
 class ReviewGateTests(Sandbox):
