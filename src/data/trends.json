@@ -2556,16 +2556,16 @@
   ],
   "livePulse": [
     {
-      "id": "pulse-ko-vibe-coding-games-1",
-      "category": "vibe-coding-games",
+      "id": "pulse-ko-ai-tips-4",
+      "category": "ai-tips",
       "lang": "ko",
-      "title": "바이브 코딩으로 처음 만든 게임이 1위를 했다",
-      "source": "브런치",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9KMHFia1ZuVGJQTEFiME53TVNoQ1pGazZnblFlMkNPMno0TFR5WHZ3RU9fVWJRVDlGUzd0emVDbmxjNWNUaVRmSg?oc=5",
+      "title": "[AI 활용팁] 어도비 파이어플라이에서 AI 모델 비교하고 고르는 법",
+      "source": "AI 매터스",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1yTjU5M2VDcWQxMnZBa2pJdERfeTVyS2t4anBTdUk0NWYzQTJyZGNtUFRyT3JwOGJJN0U4M2RmMkxaZWpiV2lzYk4ybkhPM00?oc=5",
       "publishedAt": "2027-01-02"
     },
     {
-      "id": "pulse-ko-ai-tips-7",
+      "id": "pulse-ko-ai-tips-6",
       "category": "ai-tips",
       "lang": "ko",
       "title": "[AI 활용팁] 지메일 스마트 기능 끄는 법과 함께 꺼지는 기능",
@@ -2574,25 +2574,7 @@
       "publishedAt": "2027-01-02"
     },
     {
-      "id": "pulse-ko-ai-tips-9",
-      "category": "ai-tips",
-      "lang": "ko",
-      "title": "[AI 활용팁] 무료 AI 큐원4를 내 컴퓨터에 설치하고 쓰는 법",
-      "source": "AI 매터스",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBRdThVQWdpNEtiT0Z2cFZJRkk4akhzODVFaXdSS1hGMGd0UzV4bmtJR00wREhUdjZ0R2tSSXhELWFLNm1vRkhycHBBUmQxSEU?oc=5",
-      "publishedAt": "2027-01-02"
-    },
-    {
-      "id": "pulse-ko-vibe-coding-games-2",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "개발자가 된 공무원…‘바이브 코딩’이 부른 변화",
-      "source": "KBS 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5CLUQ1d3AtVkV6RFJIaFlnNld1N3QyRzBLQ082TzZrUm5rUHFReVNsVlFuYUtLZUNYN0tGWlZGWjNDYThxRHBXVUwzNS1HcXJlR0dKUXV5MThZMk5ZZElLUmp0Z0ZHdw?oc=5",
-      "publishedAt": "2027-01-01"
-    },
-    {
-      "id": "pulse-ko-ai-side-hustle-4",
+      "id": "pulse-ko-ai-side-hustle-1",
       "category": "ai-side-hustle",
       "lang": "ko",
       "title": "정보문화사, '챗GPT 120% 활용 기술(초기 비용 없이 시작하는 AI 부업!)' 출간",
@@ -2601,16 +2583,7 @@
       "publishedAt": "2027-01-01"
     },
     {
-      "id": "pulse-ko-vibe-coding-games-3",
-      "category": "vibe-coding-games",
-      "lang": "ko",
-      "title": "대전대, AI기반 바이브코딩 활용 빅데이터 교육 운영",
-      "source": "충청뉴스",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBMbkF6ek8yVzRiSklBMi1rS1R5bHphbEVQMFlBYzZvV1BuQnI0RlJrcVlfNF9ORTI1QmF6YmpMQUIzanNZT3YtWHFXcllWLVlvajBpaXotR05JNlQ3RXJucVplOEI0S0ZpRU0xTw?oc=5",
-      "publishedAt": "2026-12-31"
-    },
-    {
-      "id": "pulse-en-vibe-coding-games-11",
+      "id": "pulse-en-vibe-coding-games-8",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "From Vibe Coding to Vibe Creating: CapaLeap Brings AI Creativity for Kids to CES 2027",
@@ -2619,16 +2592,7 @@
       "publishedAt": "2026-12-31"
     },
     {
-      "id": "pulse-en-free-courses-15",
-      "category": "free-courses",
-      "lang": "en",
-      "title": "Nvidia’s Free AI Course With Certificate Now Costs $90",
-      "source": "FourWeekMBA",
-      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOenVuREFtQ2NpV2llbDEtYzZIbEJ6UlA1V2c1dllsMWN0amRLVDVWZktoYXNQNURNeHNqN3Z0SGl1Tm1QQ01Lc2RoTWs4Z3JCdnV4NG1NRUIwM0FRcWx5Smt3LWRiZHF0bFR2ZkVCbV82VEJtUFFkWjFhMEk3eHRNWTJOWjgtbWtRWnpSRWNEYnR2OTBWNHdReEpn?oc=5",
-      "publishedAt": "2026-12-31"
-    },
-    {
-      "id": "pulse-en-ai-tips-18",
+      "id": "pulse-en-ai-tips-15",
       "category": "ai-tips",
       "lang": "en",
       "title": "With One DGX Spark, I Put a 120-Billion-Parameter AI on My Desk. Now I Can Use It From Anywhere",
@@ -2637,7 +2601,7 @@
       "publishedAt": "2026-12-31"
     },
     {
-      "id": "pulse-en-vibe-coding-games-10",
+      "id": "pulse-en-vibe-coding-games-7",
       "category": "vibe-coding-games",
       "lang": "en",
       "title": "'Make the Fighting Like GTA 6 and Def Jam Vendetta' — Soulja Boy Is Vibe Coding His Own Official AI Video Game",
@@ -2646,7 +2610,7 @@
       "publishedAt": "2026-12-30"
     },
     {
-      "id": "pulse-en-free-courses-16",
+      "id": "pulse-en-free-courses-12",
       "category": "free-courses",
       "lang": "en",
       "title": "IIIT Surat, AICTE Offer Free AI Course for Engineering Faculty",
@@ -2655,7 +2619,7 @@
       "publishedAt": "2026-12-30"
     },
     {
-      "id": "pulse-en-ai-tips-19",
+      "id": "pulse-en-ai-tips-16",
       "category": "ai-tips",
       "lang": "en",
       "title": "Status display and power light for the NVIDIA DGX Spark",
@@ -2664,7 +2628,7 @@
       "publishedAt": "2026-12-29"
     },
     {
-      "id": "pulse-ko-ai-tips-8",
+      "id": "pulse-ko-ai-tips-5",
       "category": "ai-tips",
       "lang": "ko",
       "title": "구글이 꼽은 2026년 AI 활용 팁과 프롬프트 70가지",
@@ -2673,7 +2637,7 @@
       "publishedAt": "2026-12-28"
     },
     {
-      "id": "pulse-en-free-courses-17",
+      "id": "pulse-en-free-courses-14",
       "category": "free-courses",
       "lang": "en",
       "title": "Lilly Puts $242M Into College AI, Canada Opens a Free AI Course. How Institutions Fund AI Certification Through Grants and Employer Sponsors - AICERTs - Empower with AI Certifications",
@@ -2682,7 +2646,7 @@
       "publishedAt": "2026-12-23"
     },
     {
-      "id": "pulse-ko-ai-side-hustle-5",
+      "id": "pulse-ko-ai-side-hustle-2",
       "category": "ai-side-hustle",
       "lang": "ko",
       "title": "AI 부업 아이디어, 코딩 모르던 22살 대학생이 2만 8천 원 앱으로 한 달 1,120만 원 번다",
@@ -2691,7 +2655,16 @@
       "publishedAt": "2026-12-15"
     },
     {
-      "id": "pulse-ko-ai-side-hustle-6",
+      "id": "pulse-en-free-courses-13",
+      "category": "free-courses",
+      "lang": "en",
+      "title": "Amii says its free AI course for Canadians is now live",
+      "source": "Digg",
+      "url": "https://news.google.com/rss/articles/CBMiQkFVX3lxTE1LU0RmWUFrYl9UNEhYNHZRbFdLWWdBY1Y5Y0ctOWd1ZkoyT1dkN04yNGVYUERNVnA1T19uMFJvMXpZdw?oc=5",
+      "publishedAt": "2026-12-14"
+    },
+    {
+      "id": "pulse-ko-ai-side-hustle-3",
       "category": "ai-side-hustle",
       "lang": "ko",
       "title": "AI 부업으로 가장 쉽게 돈 번 사람의 정체",
@@ -2700,7 +2673,7 @@
       "publishedAt": "2026-12-13"
     },
     {
-      "id": "pulse-en-ai-side-hustle-12",
+      "id": "pulse-en-ai-side-hustle-9",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "16-year-old ‘stayed up all night’ to build an AI side hustle—it brought in $23,000 in one day",
@@ -2709,13 +2682,22 @@
       "publishedAt": "2026-12-12"
     },
     {
-      "id": "pulse-en-ai-side-hustle-14",
+      "id": "pulse-en-ai-side-hustle-10",
       "category": "ai-side-hustle",
       "lang": "en",
       "title": "Teen Founder's Viral AI Side Hustle Fades",
       "source": "Briefs Finance",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNbXdMUENNWGxCNUhEbjB0YXJWWmJRUUs4a21VSlp0X0pZZm9uRTNvRVQ1UzVqSXR6UEJ5aXpwNG5EYVZTZE9vYXc2V0dpVEtUTVRfS2N3c2hxUjJyWW1ReVRFMGwzQUZLVkhMLUVrcnVkQVBLbktTUU84WXllNXJoQV8wcXE?oc=5",
       "publishedAt": "2026-12-12"
+    },
+    {
+      "id": "pulse-en-ai-side-hustle-11",
+      "category": "ai-side-hustle",
+      "lang": "en",
+      "title": "Best AI Side Hustles: 11 Proven Ways to Make Money (2027)",
+      "source": "Shopify",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5sMHNIUXlZZkVfQXpTSGVvSWxRbEpxemI3WlRjUDVFbzBocUpsRFFBNWl5M2I0WFRwOG1qWVdoeEk0RUFLNFh0LW9fTjFqczBZeVZQSEtWVQ?oc=5",
+      "publishedAt": "2026-12-10"
     }
   ]
 }

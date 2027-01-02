@@ -27,22 +27,30 @@
         "en": [
           "Developers used OpenAI Codex and Anthropic Claude Opus 5.5 to reverse-engineer and modify firmware on MSI and Gigabyte OLED monitors, unlocking hidden settings without replacing hardware.",
           "An investigation by The Times found a Sri Lankan online course charging £17 per attendee to teach people how to use ChatGPT and fake British pages to earn Facebook engagement payouts from racist AI-generated videos.",
-          "Cloud management provider Bespin Global announced its 2027 plan to roll out a 7 Layer AI Stack and security framework while reporting that 511 internal AI agents save it 36,800 work hours per year."
+          "Cloud management provider Bespin Global announced its 2027 plan to roll out a 7 Layer AI Stack and security framework while reporting that 511 internal AI agents save it 36,800 work hours per year.",
+          "Developer Copersil released Dyalith, a Rust-based AI inference engine that accesses Nvidia Linux GPU drivers directly without CUDA to run DeepSeek V4.1 Flash on four 2017 Volta GPUs.",
+          "Epoch AI's January 1 update across 103 large AI data centers ranks Elon Musk's Colossus 2 first with an estimated 1,475,000 Nvidia H100 equivalents and 1,246 MW of IT power capacity."
         ],
         "ko": [
           "개발자들이 오픈AI 코덱스와 앤트로픽 클로드 오퍼스 5.5를 활용해 MSI와 기가바이트 OLED 모니터 펌웨어를 역설계하고 수정해 부품 교체 없이 숨겨진 기능을 열었습니다.",
           "더타임스 조사 결과 스리랑카의 한 온라인 강의가 수강생 1인당 17파운드를 받고 챗GPT와 영국 현지 사칭 페이지를 활용해 인종차별적 AI 영상으로 페이스북 수익을 올리는 법을 가르치고 있는 것으로 나타났습니다.",
-          "클라우드 관리 기업 베스핀글로벌이 7 레이어 AI 스택과 보안 체계를 중심으로 한 2027년 계획을 발표하며 사내 AI 에이전트 511개로 연간 3만6800시간의 업무시간을 줄이고 있다고 밝혔습니다."
+          "클라우드 관리 기업 베스핀글로벌이 7 레이어 AI 스택과 보안 체계를 중심으로 한 2027년 계획을 발표하며 사내 AI 에이전트 511개로 연간 3만6800시간의 업무시간을 줄이고 있다고 밝혔습니다.",
+          "개발자 코퍼실이 CUDA를 거치지 않고 리눅스의 엔비디아 GPU 드라이버에 직접 접근해 2017년형 볼타 GPU 4개에서 딥시크 V4.1 플래시를 구동하는 러스트 기반 추론 엔진 다이알리스를 공개했습니다.",
+          "에포크 AI가 1월 1일 갱신한 전 세계 대형 AI 데이터센터 103곳의 조사에서 일론 머스크의 콜로서스 2가 엔비디아 H100 147만5000개 상당의 연산 능력과 1246MW의 IT 전력 용량으로 1위를 기록했습니다."
         ],
         "ja": [
           "開発者らがOpenAIのCodexやAnthropicのClaude Opus 5.5を使い、MSIとGigabyteのOLEDモニターのファームウェアを解析・改変して、部品交換なしに隠れた機能を有効化しました。",
           "英タイムズ紙の調査により、スリランカのオンライン講座が1人17ポンドで、ChatGPTや英国の事業者になりすましたページを使い差別的なAI生成動画でFacebookの収益を得る手法を教えていることが明らかになりました。",
-          "クラウド管理企業のBespin Globalが、7 Layer AI Stackとセキュリティ体制を軸とする2027年計画を発表し、社内AIエージェント511体で年間3万6800時間の業務時間を削減していると明らかにしました。"
+          "クラウド管理企業のBespin Globalが、7 Layer AI Stackとセキュリティ体制を軸とする2027年計画を発表し、社内AIエージェント511体で年間3万6800時間の業務時間を削減していると明らかにしました。",
+          "開発者のCopersil氏が、CUDAを使わずLinuxのNvidia GPUドライバーに直接アクセスして2017年製Volta GPU 4基でDeepSeek V4.1 Flashを動かすRust製AI推論エンジンDyalithを公開しました。",
+          "Epoch AIが1月1日に更新した世界の大型AIデータセンター103カ所の調査で、イーロン・マスク氏のColossus 2がNvidia H100換算147万5000基の演算能力と1246MWのIT電力容量で首位となりました。"
         ],
         "es": [
           "Unos desarrolladores usaron Codex de OpenAI y Claude Opus 5.5 de Anthropic para aplicar ingeniería inversa y modificar el firmware de monitores OLED de MSI y Gigabyte, desbloqueando funciones ocultas sin cambiar piezas.",
           "Una investigación de The Times reveló que un curso en línea en Sri Lanka cobra 17 libras por asistente para enseñar a usar ChatGPT y páginas británicas falsas con el fin de obtener pagos de Facebook mediante videos racistas generados con IA.",
-          "El proveedor de gestión en la nube Bespin Global anunció su plan para 2027 con el marco 7 Layer AI Stack y medidas de seguridad, al tiempo que informó que sus 511 agentes internos de IA ahorran 36.800 horas de trabajo al año."
+          "El proveedor de gestión en la nube Bespin Global anunció su plan para 2027 con el marco 7 Layer AI Stack y medidas de seguridad, al tiempo que informó que sus 511 agentes internos de IA ahorran 36.800 horas de trabajo al año.",
+          "El desarrollador Copersil publicó Dyalith, un motor de inferencia de IA en Rust que accede directamente al controlador de GPU de Nvidia en Linux sin CUDA para ejecutar DeepSeek V4.1 Flash en cuatro GPU Volta de 2017.",
+          "La actualización del 1 de enero de Epoch AI sobre 103 grandes centros de datos de IA sitúa en primer lugar a Colossus 2 de Elon Musk, con una capacidad estimada equivalente a 1.475.000 GPU Nvidia H100 y 1.246 MW de potencia para equipos TI."
         ]
       },
       "stories": [
@@ -135,6 +143,68 @@
           },
           "sourceName": "AI타임스",
           "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219097"
+        },
+        {
+          "id": "2027-01-02-pm-1",
+          "category": "local-ai",
+          "headline": {
+            "en": "Rust inference engine Dyalith runs DeepSeek V4.1 Flash on 2017 Volta GPUs without CUDA",
+            "ko": "CUDA 없이 2017년형 볼타 GPU 4개로 딥시크 V4.1 플래시 구동하는 추론 엔진 다이알리스 공개",
+            "ja": "CUDA不要で2017年製Volta GPU 4基でDeepSeek V4.1 Flashを動かすRust製推論エンジンDyalith公開",
+            "es": "El motor de inferencia en Rust Dyalith ejecuta DeepSeek V4.1 Flash en cuatro GPU Volta de 2017 sin CUDA"
+          },
+          "summary": {
+            "en": "On a test system with four 32GB Volta GPUs totaling 128GB of GPU memory, two Intel Xeon processors, and 640GB of system memory without NVLink, Copersil reported up to 284.1 tokens per second on a heavily quantized DeepSeek V4.1 Flash model and 102.2 tokens per second at an 829,000-token context length. Copersil also claimed support for up to about 10.5 million tokens of context through KV cache compression and reported 103.7 tokens per second for a quantized Meta Llama 3 8B model on an Nvidia RTX 5080, though speed was not measured at maximum context and neither independent verification nor quantization quality evaluations have been confirmed. The project works around Nvidia ending offline compilation support for Volta and older GPUs in CUDA 13.0 in 2025, and uses a custom MIT-NoClaude-OpenAI-1.0 license that prohibits use by Anthropic, OpenAI, and their affiliates.",
+            "ko": "코퍼실은 NV링크 없이 각각 32GB씩 총 128GB의 GPU 메모리를 갖춘 볼타 GPU 4개, 인텔 제온 프로세서 2개, 시스템 메모리 640GB 환경에서 높은 압축률로 양자화한 딥시크 V4.1 플래시 모델이 초당 최대 284.1토큰, 82만9000토큰 문맥에서 초당 102.2토큰을 기록했다고 밝혔습니다. 또한 KV 캐시 압축으로 최대 약 1050만토큰의 문맥을 지원하며 엔비디아 RTX 5080에서 양자화한 메타 라마 3 8B 모델을 CUDA 없이 초당 103.7토큰으로 구동했다고 발표했으나, 최대 문맥 길이의 속도는 측정되지 않았고 독립적인 검증이나 양자화 품질 평가도 아직 확인되지 않았습니다. 이 엔진은 엔비디아가 2025년 CUDA 13.0부터 볼타 등 구형 GPU의 오프라인 컴파일 지원을 중단한 제약을 우회하며, 앤트로픽과 오픈AI 및 계열사의 사용을 금지하는 자체 MIT-NoClaude-OpenAI-1.0 라이선스를 적용했습니다.",
+            "ja": "Copersil氏は、NVLinkなしで1基32GB・合計128GBのGPUメモリを備えたVolta GPU 4基、Intel Xeonプロセッサ2基、640GBのシステムメモリという構成で、高圧縮量子化版のDeepSeek V4.1 Flashが最大毎秒284.1トークン、82万9000トークンの文脈で毎秒102.2トークンを記録したと報告しました。また、KVキャッシュ圧縮により最大約1050万トークンの文脈に対応し、Nvidia RTX 5080上で量子化版Meta Llama 3 8BをCUDAなしで毎秒103.7トークンで動かしたとしていますが、最大文脈長での速度は計測されておらず、第三者による検証や量子化に伴う品質評価も確認されていません。このエンジンはNvidiaが2025年のCUDA 13.0でVolta以前のGPU向けオフラインコンパイル支援を終了した制約を回避しており、AnthropicとOpenAIおよび関連会社の利用を禁じる独自ライセンスMIT-NoClaude-OpenAI-1.0を採用しています。",
+            "es": "En un equipo de prueba sin NVLink con cuatro GPU Volta de 32GB que suman 128GB de memoria de GPU, dos procesadores Intel Xeon y 640GB de memoria del sistema, Copersil informó hasta 284,1 tokens por segundo en una versión muy cuantizada de DeepSeek V4.1 Flash y 102,2 tokens por segundo con un contexto de 829.000 tokens. Copersil también afirmó admitir hasta unos 10,5 millones de tokens de contexto mediante compresión de caché KV y registró 103,7 tokens por segundo con un modelo Meta Llama 3 8B cuantizado en una Nvidia RTX 5080, aunque no midió la velocidad al contexto máximo y todavía no existen verificaciones independientes ni evaluaciones de calidad de la cuantización. El proyecto sortea el fin del soporte de compilación fuera de línea para GPU Volta y anteriores en CUDA 13.0 de 2025, y aplica una licencia propia MIT-NoClaude-OpenAI-1.0 que prohíbe su uso a Anthropic, OpenAI y sus filiales."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "DeepSeek V4.1 Flash needs 360 GB of memory (440 GB recommended), so splitting 511 GB MXFP4 weights across 128 GB of GPU memory and 640 GB of system RAM shows a potential path to run large models on older multi-GPU Linux machines without CUDA. Readers considering an Nvidia RTX 5080 or secondhand Volta GPUs should wait for independent benchmarks and output quality checks before choosing Dyalith over established runtimes.",
+            "ko": "딥시크 V4.1 플래시는 최소 360GB, 권장 440GB의 메모리가 필요하므로, 약 511GB 규모의 MXFP4 가중치를 GPU 메모리 128GB와 시스템 메모리 640GB에 나누어 올린 이번 사례는 CUDA 없이 구형 다중 GPU 리눅스 장비로 대형 모델을 돌릴 가능성을 보여 줍니다. 다만 엔비디아 RTX 5080이나 중고 볼타 GPU를 고려하는 사용자는 기존 실행 환경 대신 다이알리스를 선택하기 전에 독립적인 벤치마크와 응답 품질 검증을 기다리는 편이 안전합니다.",
+            "ja": "DeepSeek V4.1 Flashは最低360GB（推奨440GB）のメモリを必要とするため、約511GBのMXFP4重みを128GBのGPUメモリと640GBのシステムメモリに分散する手法は、CUDAなしで旧型マルチGPUのLinux機を使う選択肢を示しています。ただしNvidia RTX 5080や中古のVolta GPUを検討する利用者は、既存の推論環境の代わりにDyalithを採用する前に、第三者のベンチマークと品質検証を待つべきです。",
+            "es": "DeepSeek V4.1 Flash requiere 360 GB de memoria (440 GB recomendados), por lo que repartir pesos MXFP4 de unos 511 GB entre 128 GB de memoria de GPU y 640 GB de RAM del sistema muestra una vía para ejecutar modelos grandes en equipos Linux antiguos con varias GPU sin CUDA. Quienes evalúen una Nvidia RTX 5080 o GPU Volta usadas deben esperar pruebas independientes y evaluaciones de calidad antes de depender de Dyalith frente a motores consolidados."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219108",
+          "relatedModelSlug": "deepseek-v4-1-flash-1214",
+          "relatedDeviceSlug": "rtx-5080-16gb"
+        },
+        {
+          "id": "2027-01-02-pm-2",
+          "category": "hardware",
+          "headline": {
+            "en": "Epoch AI ranks Musk's Colossus 2 as largest AI data center by compute and IT power",
+            "ko": "에포크 AI, 머스크의 콜로서스 2를 세계 최대 AI 데이터센터로 추산",
+            "ja": "Epoch AI、マスク氏のColossus 2を演算能力とIT電力で世界最大のAIデータセンターと推計",
+            "es": "Epoch AI sitúa a Colossus 2 de Musk como el mayor centro de datos de IA por cómputo y potencia TI"
+          },
+          "summary": {
+            "en": "Using satellite imagery, construction permits, and company disclosures covering an estimated 48% of global AI compute, Epoch AI placed OpenAI and Oracle's Stargate second at 1,019,000 H100 equivalents and Meta's Prometheus third at 962,000 H100 equivalents, with Colossus 2 about 45% ahead of Stargate. Epoch AI projects Colossus 2 will expand to 2,122,000 H100 equivalents in the first quarter as its estimated build cost grows from 47.2 billion dollars to 67.3 billion dollars, while Elon Musk posted on December 30 that he has over 1.2 million Blackwell GPUs operational, including 1 million GB300s, without specifying whether all are in Colossus 2. Across all 103 tracked sites, Epoch AI estimated 19.5 million H100 equivalents and about 23.4 GW of total power including cooling, and noted that Colossus 2 is also used by external companies such as Anthropic, Cursor, and Reflection.",
+            "ko": "위성 사진과 건설 허가 자료, 기업 발표를 바탕으로 전 세계 AI 연산 자원의 약 48%를 추산한 이번 조사에서 오픈AI와 오라클의 스타게이트는 H100 101만9000개 상당으로 2위, 메타의 프로메테우스는 96만2000개 상당으로 3위에 올랐으며 콜로서스 2는 스타게이트를 약 45% 앞섰습니다. 에포크 AI는 콜로서스 2가 올해 1분기 H100 212만2000개 상당으로 늘고 구축 비용도 472억달러에서 673억달러로 증가할 것으로 예상했으며, 일론 머스크는 12월 30일 X에 GB300 100만개를 포함해 120만개 이상의 블랙웰 GPU를 가동 중이라고 밝혔으나 이 수치가 콜로서스 2에만 해당하는지는 명시하지 않았습니다. 조사 대상 103곳의 전체 규모는 H100 1950만개 상당, 냉각 설비 포함 전력 용량 약 23.4GW로 추산됐으며, 콜로서스 2는 스페이스X 외에 앤트로픽과 커서, 리플렉션 등 외부 기업도 사용하고 있습니다.",
+            "ja": "衛星写真や建設許可資料、企業発表を基に世界のAI演算資源の約48%を推計した今回のデータでは、OpenAIとOracleのStargateがH100換算101万9000基で2位、MetaのPrometheusが96万2000基で3位となり、Colossus 2はStargateを約45%上回りました。Epoch AIはColossus 2が第1四半期にH100換算212万2000基へ拡大し、建設費も472億ドルから673億ドルに増えると予測しており、イーロン・マスク氏は12月30日にXでGB300の100万基を含む120万基超のBlackwell GPUが稼働中と述べましたが、すべてがColossus 2のものかは明示していません。対象103カ所の合計はH100換算1950万基、冷却設備を含む電力容量は約23.4GWと推計されており、Colossus 2はSpaceXのほかAnthropic、Cursor、Reflectionなどの外部企業にも利用されています。",
+            "es": "Con base en imágenes satelitales, permisos de obra y anuncios empresariales que cubren alrededor del 48% del cómputo mundial de IA, Epoch AI ubicó en segundo lugar a Stargate de OpenAI y Oracle con 1.019.000 equivalentes de H100 y en tercero a Prometheus de Meta con 962.000, con Colossus 2 aproximadamente un 45% por delante de Stargate. Epoch AI prevé que Colossus 2 alcance 2.122.000 equivalentes de H100 en el primer trimestre mientras su coste estimado sube de 47.200 millones a 67.300 millones de dólares, y Elon Musk afirmó el 30 de diciembre en X que tiene más de 1,2 millones de GPU Blackwell en operación, incluido 1 millón de GB300, sin precisar si todas están en Colossus 2. En conjunto, los 103 centros analizados suman unos 19,5 millones de equivalentes de H100 y alrededor de 23,4 GW de potencia total incluida la refrigeración, y Epoch AI señala que Colossus 2 también da servicio a empresas externas como Anthropic, Cursor y Reflection."
+          },
+          "communityReaction": {
+            "en": "We found no sizeable public discussion of this yet, so we are not guessing at reactions. See the original source.",
+            "ko": "아직 공개된 토론이 충분하지 않아 반응을 추측해 싣지 않았습니다. 자세한 내용은 원문에서 확인하세요.",
+            "ja": "まだ十分な公開議論が見つからないため、反応は推測で掲載していません。詳細は元記事をご確認ください。",
+            "es": "Aún no hay un debate público amplio, así que no inventamos reacciones. Consulta la fuente original."
+          },
+          "hardwareTakeaway": {
+            "en": "Continued GPU and power buildouts across SpaceX, OpenAI, Meta, Anthropic, Microsoft, and Google point to expanding cloud AI capacity for users who rely on hosted services rather than local PCs or phones. Because major clusters like Colossus 2 are shared with external AI companies, cloud AI buyers should note that competing services may draw on overlapping physical infrastructure.",
+            "ko": "스페이스X와 오픈AI, 메타, 앤트로픽, 마이크로소프트, 구글의 지속적인 GPU 및 전력 증설은 로컬 PC나 스마트폰 대신 클라우드 서비스를 이용하는 독자에게 클라우드 AI 공급 기반이 계속 커지고 있음을 보여 줍니다. 콜로서스 2 같은 대형 클러스터가 외부 AI 기업과도 공유되므로, 클라우드 AI 서비스를 고를 때는 서로 다른 서비스가 일부 물리 인프라를 함께 쓸 수 있다는 점도 참고할 필요가 있습니다.",
+            "ja": "SpaceX、OpenAI、Meta、Anthropic、Microsoft、GoogleによるGPUと電力の増強が続くことで、ローカルPCやスマートフォンではなくクラウドサービスを使う利用者向けの供給基盤が広がっています。Colossus 2のような大型クラスターは外部のAI企業にも共有されているため、クラウドAIを選ぶ際は競合サービス同士が物理インフラを一部共有している可能性も念頭に置く必要があります。",
+            "es": "La ampliación continua de GPU y potencia eléctrica por parte de SpaceX, OpenAI, Meta, Anthropic, Microsoft y Google amplía la base de infraestructura para quienes eligen servicios de IA en la nube en lugar de PC o teléfonos locales. Dado que grandes clústeres como Colossus 2 también prestan capacidad a empresas externas, quienes contratan IA en la nube deben tener en cuenta que distintos servicios pueden compartir infraestructura física."
+          },
+          "sourceName": "AI타임스",
+          "sourceUrl": "https://www.aitimes.com/news/articleView.html?idxno=219117"
         }
       ],
       "communityPulse": {
